@@ -5,8 +5,14 @@ config_version=5
 
 config/name="Velorne"
 run/main_scene="res://scenes/m02/summon_demo.tscn"
+run/main_scene.web="res://scenes/web/web_menu.tscn"
 config/features=PackedStringArray("4.3")
 
 [editor_plugins]
 
 enabled=PackedStringArray("res://addons/gut/plugin.cfg")
+
+[display]
+
+window/stretch/mode.web="canvas_items"
+window/stretch/aspect.web="keep"
