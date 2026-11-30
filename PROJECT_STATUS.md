@@ -41,3 +41,8 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - M-02 (scène de démonstration) : **testé** — 5/5 tests GUT, scène lancée, checklist 6/6 avec captures.
 - Branche `godot/m01-m02`, projet dans `godot/`. Rapport : `echanges/rapports/M-01_M-02/RAPPORT_M01_M02.md`.
 - Validation finale du créateur : en attente. Non vérifié dans l'éditeur Godot sur la machine du créateur.
+
+## Mise à jour du 30/11/2026 (soir) — M-03
+- M-01 / M-02 : validés techniquement (contrôle indépendant de ChatGPT). Scène M-02 réenregistrée par l'éditeur (commit séparé). Fusion dans `main` bloquée jusqu'à la validation F6 du créateur.
+- M-03 (arène jouable : joueur, 2 invocations, ennemi, délai 60 s, x10) : **testé** — 29/29 tests GUT (dont 13 nouveaux), checklist 7/7 avec captures, dans l'environnement de Claude. Rapport : `echanges/rapports/M-03/RAPPORT_M03.md`.
+- Non vérifié par le créateur en F6 sur sa machine.
