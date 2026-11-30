@@ -62,13 +62,17 @@ Aucune. Aucun fichier du paquet n'a été modifié.
   - R-07 (`ceil` et `%d`) : affichages « 60 s », « 40 s », « 21 s », « 1 s » conformes aux tests.
   - R-08 (conflit avec la configuration du dépôt) : aucun ; pas de `project.godot` préexistant.
 - **Autres problèmes** :
-  - Le plugin GUT n'est pas activé dans `project.godot` (inutile pour la ligne de commande ; nécessaire seulement pour le panneau GUT dans l'éditeur). Non modifié.
-  - Anomalie A-05 (inventaire du paquet : 13 annoncés, 17 listés, 18 présents) : constatée, non corrigée.
+  - Plugin GUT : non activé dans le paquet d'origine ; activé le 30/11 sur décision du créateur.
+  - Anomalie A-05 (inventaire du paquet : 13 annoncés, 17 listés, 18 présents) : constatée, paquet non modifié. Explication :
+    - **18 présents** : 17 fichiers listés dans le tableau d'`INVENTAIRE.md` + `INVENTAIRE.md` lui-même, qui ne se liste pas. Écart 17 → 18 entièrement expliqué.
+    - **17 listés** : le tableau d'`INVENTAIRE.md` compte 17 lignes, toutes présentes dans l'archive (vérifié fichier par fichier).
+    - **13 annoncés** : la phrase « 13 fichiers » ne correspond à aucun sous-ensemble confirmé. Hypothèse, non vérifiée : 17 − 4 = 13, si l'on retire les 4 fichiers de M-01 (`summon_slot_manager.gd`, `test_summon_slot_manager.gd`, `summon_slots_reference.py`, `test_reference.py`), qui pourraient faire partie des « 10 fichiers déjà reçus par ChatGPT » cités dans `INVENTAIRE.md` et `README.md`. Seul ChatGPT ou le créateur peut confirmer, à partir de la liste de ces 10 fichiers.
+  - Décisions du créateur du 30/11 (après rapport) : voir DECISIONS.md, D-011 à D-017. Plugin GUT activé (commit séparé) ; 16/16 tests toujours réussis (`preuves/sortie_tests_gut_apres_plugin.txt`).
 - **Propositions soumises au créateur** :
   - P-1 : garder le projet Godot dans `godot/` à l'intérieur du dépôt existant, ou créer un dépôt séparé.
   - P-2 : réenregistrer `summon_demo.tscn` depuis l'éditeur pour lui donner son format canonique (non fait).
-  - P-3 : activer le plugin GUT dans `project.godot` pour l'usage dans l'éditeur (non fait).
-- **Modifications en attente d'autorisation** : P-1 à P-3 ; fusion de la branche `godot/m01-m02` dans `main`.
+  - P-3 : activer le plugin GUT dans `project.godot` — **approuvé et fait** le 30/11 (commit séparé, tests et code inchangés).
+- **Modifications en attente** : réenregistrement de `summon_demo.tscn` (après validation F6 du créateur, commit séparé) ; fusion dans `main` (après validation locale du créateur).
 
 ## 7. Conclusion
 - M-01 : **testé** (11/11 tests GUT réussis dans Godot 4.3 avec GUT 9.4.0).
