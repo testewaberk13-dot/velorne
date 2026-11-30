@@ -1,0 +1,53 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+savepack: begin: Packing steps: 102
+	savepack: step 2: Storing File: res://scripts/web/touch_controls.gdc
+	savepack: step 6: Storing File: res://scripts/m05/m05_creature.gdc
+	savepack: step 10: Storing File: res://scripts/m02/summon_demo.gdc
+	savepack: step 15: Storing File: res://.godot/exported/133200997/export-c152b196d891ecc29e69ba37336d2a82-m05_arena.scn
+	savepack: step 19: Storing File: res://.godot/exported/133200997/export-7c2c09cbd92da12eaa07e0251a5a32a9-summon_demo.scn
+	savepack: step 23: Storing File: res://.godot/exported/133200997/export-7228cb16e47f4cf7727eebcf6d4fc7cb-m03_arena.scn
+	savepack: step 28: Storing File: res://scripts/web/web_menu.gdc
+	savepack: step 32: Storing File: res://scripts/m04/m04_player.gdc
+	savepack: step 36: Storing File: res://scripts/m04/m04_fx.gdc
+	savepack: step 41: Storing File: res://scripts/m04/m04_enemy.gdc
+	savepack: step 45: Storing File: res://scripts/m05/m05_fx.gdc
+	savepack: step 49: Storing File: res://scripts/m03/m03_creature.gdc
+	savepack: step 54: Storing File: res://.godot/exported/133200997/export-e7d8f252e628afffc5b8728428de2324-web_menu.scn
+	savepack: step 58: Storing File: res://scripts/m04/m04_arena.gdc
+	savepack: step 62: Storing File: res://scripts/m04/m04_creature.gdc
+	savepack: step 67: Storing File: res://scripts/m03/m03_arena.gdc
+	savepack: step 71: Storing File: res://scripts/m03/m03_player.gdc
+	savepack: step 75: Storing File: res://scripts/m03/m03_enemy.gdc
+	savepack: step 80: Storing File: res://scripts/summon/summon_slot_manager.gdc
+	savepack: step 84: Storing File: res://scripts/m05/m05_enemy.gdc
+	savepack: step 88: Storing File: res://scripts/m02/slot_presenter.gdc
+	savepack: step 93: Storing File: res://.godot/exported/133200997/export-12c27c236563f115590678c55b21590a-m04_arena.scn
+	savepack: step 97: Storing File: res://scripts/m05/m05_arena.gdc
+	savepack: step 97: Storing File: res://scripts/web/touch_controls.gd.remap
+	savepack: step 97: Storing File: res://scripts/m05/m05_creature.gd.remap
+	savepack: step 97: Storing File: res://scripts/m02/summon_demo.gd.remap
+	savepack: step 97: Storing File: res://scenes/m05/m05_arena.tscn.remap
+	savepack: step 97: Storing File: res://scenes/m02/summon_demo.tscn.remap
+	savepack: step 97: Storing File: res://scenes/m03/m03_arena.tscn.remap
+	savepack: step 97: Storing File: res://scripts/web/web_menu.gd.remap
+	savepack: step 97: Storing File: res://scripts/m04/m04_player.gd.remap
+	savepack: step 97: Storing File: res://scripts/m04/m04_fx.gd.remap
+	savepack: step 97: Storing File: res://scripts/m04/m04_enemy.gd.remap
+	savepack: step 97: Storing File: res://scripts/m05/m05_fx.gd.remap
+	savepack: step 97: Storing File: res://scripts/m03/m03_creature.gd.remap
+	savepack: step 97: Storing File: res://scenes/web/web_menu.tscn.remap
+	savepack: step 97: Storing File: res://scripts/m04/m04_arena.gd.remap
+	savepack: step 97: Storing File: res://scripts/m04/m04_creature.gd.remap
+	savepack: step 97: Storing File: res://scripts/m03/m03_arena.gd.remap
+	savepack: step 97: Storing File: res://scripts/m03/m03_player.gd.remap
+	savepack: step 97: Storing File: res://scripts/m03/m03_enemy.gd.remap
+	savepack: step 97: Storing File: res://scripts/summon/summon_slot_manager.gd.remap
+	savepack: step 97: Storing File: res://scripts/m05/m05_enemy.gd.remap
+	savepack: step 97: Storing File: res://scripts/m02/slot_presenter.gd.remap
+	savepack: step 97: Storing File: res://scenes/m04/m04_arena.tscn.remap
+	savepack: step 97: Storing File: res://scripts/m05/m05_arena.gd.remap
+	savepack: step 97: Storing File: res://.godot/global_script_class_cache.cfg
+	savepack: step 97: Storing File: res://.godot/uid_cache.bin
+	savepack: step 97: Storing File: res://project.binary
+savepack: end

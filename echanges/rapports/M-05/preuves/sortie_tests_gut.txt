@@ -1,0 +1,351 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Velorne] for temporary output.
+Godot version:  4.3.0
+GUT version:  9.4.0
+[4m
+
+res://tests/test_m03_arena.gd
+[0m* test_summon_one_occupies_slot
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+* test_selection_changes_summoned_type
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Bouclier invoque dans le slot 1.
+* test_two_summons_then_third_refused
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+[M03] Invocation refusee : aucun slot disponible.
+* test_creature_death_makes_slot_unavailable
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Invocation refusee : aucun slot disponible.
+* test_slot_available_again_after_60s_game_time
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Chasseur invoque dans le slot 2.
+[M03] Chasseur (slot 2) est mort : slot indisponible 60 s.
+[M03] Chasseur invoque dans le slot 1.
+* test_free_slot_reused_during_other_cooldown
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Bouclier invoque dans le slot 2.
+* test_slot_cooldowns_are_independent
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Bouclier (slot 2) est mort : slot indisponible 60 s.
+* test_speed_x10_counts_game_time
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Vitesse du temps : x10
+* test_enemy_takes_damage_dies_and_disappears
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Un ennemi apparait.
+* test_creature_attacks_enemy_in_range
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Lame invoque dans le slot 1.
+[M03] Un ennemi apparait.
+* test_enemy_moves_toward_nearest_creature
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Un ennemi apparait.
+* test_enemy_can_kill_creature
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Chasseur invoque dans le slot 1.
+[M03] Un ennemi apparait.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+* test_player_attack_hits_enemy_in_range
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Un ennemi apparait.
+[M03] Le joueur frappe l'ennemi (110 PV restants).
+[M03] Un ennemi apparait.
+[M03] Le joueur frappe l'ennemi (100 PV restants).
+[1m13/13 passed.
+[0m[4m
+
+res://tests/test_m04_arena.gd
+[0m* test_creature_damage_reduces_hp
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+* test_creature_death_spawns_death_effect
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+* test_enemy_death_effect_and_disappearance
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Un ennemi apparait.
+* test_attack_emits_hit_and_impact_effects
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Lame invoque dans le slot 1.
+[M03] Un ennemi apparait.
+* test_death_effect_frees_itself
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+* test_types_have_distinct_shapes
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+* test_enemy_respawns_after_delay
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Un ennemi apparait.
+[M03] Un ennemi apparait.
+* test_overlapping_units_are_separated
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+* test_creature_and_enemy_do_not_fully_overlap_in_combat
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Bouclier invoque dans le slot 1.
+[M03] Un ennemi apparait.
+* test_separation_keeps_attack_possible
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Bouclier invoque dans le slot 1.
+[M03] Un ennemi apparait.
+* test_slot_indicator_states
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+* test_ready_message_when_slot_available
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Slot 1 prêt : invocation de nouveau possible.
+* test_counters_kills_and_lost_summons
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Un ennemi apparait.
+[M03] Un ennemi apparait.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+* test_reset_restores_initial_state
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Un ennemi apparait.
+[M03] Un ennemi apparait.
+[M03] Vitesse du temps : x10
+[M03] Partie recommencée.
+[M03] Chasseur invoque dans le slot 1.
+* test_reset_spawns_one_enemy_when_auto_spawn
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Un ennemi apparait.
+[M03] Un ennemi apparait.
+[M03] Un ennemi apparait.
+[M03] Partie recommencée.
+* test_ready_signal_still_works_after_reset
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Partie recommencée.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Slot 1 prêt : invocation de nouveau possible.
+* test_m01_rules_unchanged_in_m04
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[M03] Chasseur invoque dans le slot 1.
+[M03] Bouclier invoque dans le slot 2.
+[M03] Invocation refusee : aucun slot disponible.
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[1m17/17 passed.
+[0m[4m
+
+res://tests/test_m05_arena.gd
+[0m* test_three_types_selectable_including_mage
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+* test_mage_can_be_summoned
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+* test_distinct_stats
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+* test_max_two_active_with_three_types
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Mage invoqué dans le slot 2 (-40 énergie).
+[M03] Invocation impossible : aucun slot libre.
+* test_summon_costs_energy
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+* test_not_enough_energy_message
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Invocation impossible : énergie insuffisante (10/25).
+* test_no_free_slot_message
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Chasseur invoqué dans le slot 2 (-25 énergie).
+[M03] Invocation impossible : aucun slot libre.
+* test_no_slot_and_no_energy_message
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Chasseur invoqué dans le slot 2 (-25 énergie).
+[M03] Invocation impossible : aucun slot libre et énergie insuffisante (5/35).
+* test_energy_regenerates_and_caps
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+* test_kill_gives_energy
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Un ennemi apparaît.
+* test_ability_costs_energy_and_starts_cooldown
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Bouclier invoqué dans le slot 1 (-35 énergie).
+[M03] Bouclier utilise Provocation (-25 énergie).
+[M03] Bouclier : Provocation en recharge (12 s).
+[M03] Bouclier utilise Provocation (-25 énergie).
+* test_ability_refused_without_energy_or_creature
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Capacité impossible : le slot 1 est vide.
+[M03] Bouclier invoqué dans le slot 1 (-35 énergie).
+[M03] Provocation : énergie insuffisante (5/25).
+* test_piercing_shot_hits_aligned_enemies
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+[M03] Chasseur utilise Tir perforant (-20 énergie).
+* test_explosion_hits_zone_only
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+[M03] Mage utilise Explosion (-30 énergie).
+* test_explosion_without_target_refused
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+[M03] Explosion : aucune cible à portée.
+* test_taunt_redirects_enemy_and_shield_absorbs
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Bouclier invoqué dans le slot 2 (-35 énergie).
+[M03] Un ennemi apparaît.
+[M03] Bouclier utilise Provocation (-25 énergie).
+* test_hunter_attacks_from_distance
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Un ennemi apparaît.
+* test_mage_basic_attack_hits_area
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+* test_shield_basic_attack_slows_enemy
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Bouclier invoqué dans le slot 1 (-35 énergie).
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+[M03] Un ennemi apparaît.
+* test_damage_texts_merge_in_melee
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Un ennemi apparaît.
+* test_card_text_contains_all_fields
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+* test_touch_layout_outside_touch_arena
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+* test_touch_ability_buttons_trigger_abilities
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Bouclier invoqué dans le slot 1 (-35 énergie).
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[M03] Bouclier utilise Provocation (-25 énergie).
+* test_touch_mode_uses_narrow_arena
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+* test_m01_rules_unchanged
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Bouclier invoqué dans le slot 2 (-35 énergie).
+[M03] Chasseur (slot 1) est mort : slot indisponible 60 s.
+[M03] Slot 1 prêt : invocation de nouveau possible.
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+* test_reset_restores_energy
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Invocation impossible : énergie insuffisante (3/25).
+[M03] Partie recommencée.
+* test_ranged_unit_backs_off_when_enemy_close
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[M03] Chasseur invoqué dans le slot 1 (-25 énergie).
+[M03] Un ennemi apparaît.
+[1m27/27 passed.
+[0m[4m
+
+res://tests/test_slot_presenter.gd
+[0m* test_free_slot_text
+* test_active_slot_text
+* test_cooldown_text_rounds_up
+* test_slot_free_again_after_delay
+* test_second_slot_text_independent
+[1m5/5 passed.
+[0m[4m
+
+res://tests/test_summon_slot_manager.gd
+[0m* test_starts_with_two_free_slots
+* test_fills_slots_in_order
+* test_third_summon_refused
+* test_empty_id_refused
+* test_dead_slot_blocked_until_60s
+* test_other_summon_stays_active
+* test_slot_cooldowns_are_independent
+* test_free_slot_usable_during_other_cooldown
+* test_kill_empty_or_invalid_slot
+* test_non_positive_tick_ignored
+* test_slot_ready_signal_emitted_once
+[1m11/11 passed.
+[0m[4m
+
+res://tests/test_web_touch.gd
+[0m* test_joystick_right_holds_d
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_joystick_diagonal_holds_two_keys
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_joystick_release_releases_keys
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_small_joystick_movement_ignored
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_button_hit_zones
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_buttons_cover_required_actions
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_touch_button_drives_arena
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[M03] Chasseur invoque dans le slot 1.
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_menu_opens_arenas
+[M03] Un ennemi apparait.
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Un ennemi apparait.
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_menu_opens_m05_with_side_layout
+[M03] Un ennemi apparaît.
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m[1m9/9 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+---- Totals ----
+Scripts           6
+Tests             82
+  Passing         82
+Asserts           249
+Time              0.437s
+
+
+[32m---- All tests passed! ----
+[0m

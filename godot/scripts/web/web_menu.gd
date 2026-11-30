@@ -5,6 +5,7 @@ extends Control
 const SCENES := {
 	"M-03 — Arène d'invocation": "res://scenes/m03/m03_arena.tscn",
 	"M-04 — Combat lisible": "res://scenes/m04/m04_arena.tscn",
+	"M-05 — Trois invocations et capacités": "res://scenes/m05/m05_arena.tscn",
 }
 
 var touch_enabled := DisplayServer.is_touchscreen_available()
@@ -21,7 +22,7 @@ func _ready() -> void:
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
 	add_child(bg)
 	_box = VBoxContainer.new()
-	_box.position = Vector2(376.0, 120.0)
+	_box.position = Vector2(376.0, 90.0)
 	_box.custom_minimum_size = Vector2(400.0, 0.0)
 	_box.add_theme_constant_override("separation", 18)
 	add_child(_box)
@@ -44,7 +45,7 @@ func _ready() -> void:
 		_update_touch_label())
 	_box.add_child(_touch_button)
 	var info := Label.new()
-	info.text = "Clavier : ZQSD/flèches, Espace, Tab, F, T, N (R : recommencer en M-04).\nTactile : joystick à gauche, boutons à droite."
+	info.text = "Clavier : ZQSD/flèches, Espace, Tab, F, T, N ; C/V : capacités (M-05) ; R : recommencer.\nTactile : joystick à gauche, boutons à droite."
 	info.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	info.add_theme_font_size_override("font_size", 14)
 	_box.add_child(info)
@@ -58,6 +59,8 @@ func open_scene(path: String) -> void:
 		if c is CanvasItem:
 			c.visible = false
 	arena = load(path).instantiate()
+	if "touch_mode" in arena:
+		arena.touch_mode = touch_enabled  # M-05+ : arene retrecie, commandes sur les cotes
 	add_child(arena)
 	var layer := CanvasLayer.new()
 	layer.layer = 10
@@ -65,6 +68,8 @@ func open_scene(path: String) -> void:
 	if touch_enabled:
 		touch = VelTouchControls.new()
 		layer.add_child(touch)
+		if arena.has_method("touch_layout"):
+			touch.apply_layout(arena.touch_layout())
 	var back := Button.new()
 	back.text = "Menu"
 	back.focus_mode = Control.FOCUS_NONE

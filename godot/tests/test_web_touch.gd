@@ -65,3 +65,13 @@ func test_menu_opens_arenas() -> void:
 		assert_not_null(m.arena)
 		assert_true(m.arena is M03Arena)
 		assert_not_null(m.touch)
+
+func test_menu_opens_m05_with_side_layout() -> void:
+	var m = load("res://scenes/web/web_menu.tscn").instantiate()
+	m.touch_enabled = true
+	add_child_autofree(m)
+	m.open_scene("res://scenes/m05/m05_arena.tscn")
+	assert_true(m.arena is M05Arena)
+	assert_true(m.arena.touch_mode)
+	assert_eq(m.touch.joy_center, M05Arena.touch_layout()["joy_center"])
+	assert_eq(m.touch.buttons.size(), 7)

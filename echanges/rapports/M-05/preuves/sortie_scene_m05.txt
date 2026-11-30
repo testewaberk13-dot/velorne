@@ -1,0 +1,66 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+WARNING: Could not set V-Sync mode, as changing V-Sync mode is not supported by the graphics driver.
+     at: set_use_vsync (platform/linuxbsd/x11/gl_manager_x11.cpp:360)
+OpenGL API 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.4 - Compatibility - Using Device: Mesa - llvmpipe (LLVM 20.1.2, 256 bits)
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ERROR: Condition "status < 0" is true. Returning: ERR_CANT_OPEN
+   at: init_output_device (drivers/alsa/audio_driver_alsa.cpp:90)
+WARNING: All audio drivers failed, falling back to the dummy driver.
+     at: initialize (servers/audio_server.cpp:247)
+
+[M03] Un ennemi apparaît.
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[PILOTE   0.00s] ÉTAPE 1 — lancement : fiches des 3 invocations, énergie
+[PILOTE   0.10s] capture m05_1_lancement — énergie 60 | Slot 1 - LIBRE | Slot 2 - LIBRE | msg:'' | Capacité (C) : — / Capacité (V) : —
+[PILOTE   0.10s] ÉTAPE 2 — choix du Mage (Tab x2) et invocation (F)
+[PILOTE   0.16s] touche Tab
+[PILOTE   0.20s] touche Tab
+[M03] Mage invoqué dans le slot 1 (-40 énergie).
+[PILOTE   0.25s] touche F
+[PILOTE   0.32s] capture m05_2_mage — énergie 21 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - LIBRE | msg:'' | Explosion (C) : prête — 30 énergie / Capacité (V) : —
+[PILOTE   0.32s] ÉTAPE 3 — Chasseur (Tab) : énergie insuffisante, puis invocation après régénération
+[PILOTE   0.36s] touche Tab
+[M03] Invocation impossible : énergie insuffisante (22/25).
+[PILOTE   0.41s] touche F
+[PILOTE   0.50s] capture m05_3_energie_insuffisante — énergie 22 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - LIBRE | msg:'Invocation impossible : énergie insuffisante (22/25).' | Explosion (C) : prête — 30 énergie / Capacité (V) : —
+[M03] Chasseur invoqué dans le slot 2 (-25 énergie).
+[PILOTE   1.10s] clic souris « Invoquer »
+[PILOTE   1.17s] capture m05_4_deux_invocations — énergie 0 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - OCCUPÉ : Chasseur 35/35 PV | msg:'Invocation impossible : énergie insuffisante (22/25).' | Explosion (C) : prête — 30 énergie / Tir perforant (V) : prête — 20 énergie
+[PILOTE   1.17s] ÉTAPE 4 — troisième invocation (Bouclier) : aucun slot libre
+[PILOTE   1.21s] touche Tab
+[M03] Ennemi vaincu (total : 1).
+[M03] Invocation impossible : aucun slot libre.
+[PILOTE   8.72s] touche F
+[PILOTE   8.78s] capture m05_5_aucun_slot — énergie 45 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - OCCUPÉ : Chasseur 35/35 PV | msg:'Invocation impossible : aucun slot libre.' | Explosion (C) : prête — 30 énergie / Tir perforant (V) : prête — 20 énergie
+[PILOTE   8.78s] ÉTAPE 5 — combat : tirs à distance du Chasseur, zone du Mage
+[PILOTE   8.85s] capture m05_6_tirs_distance — énergie 46 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - OCCUPÉ : Chasseur 35/35 PV | msg:'Invocation impossible : aucun slot libre.' | Explosion (C) : prête — 30 énergie / Tir perforant (V) : prête — 20 énergie
+[PILOTE   8.85s] ÉTAPE 6 — capacités : Explosion du Mage (C), Tir perforant du Chasseur (V)
+[M03] Un ennemi apparaît.
+[M03] Mage utilise Explosion (-30 énergie).
+[PILOTE  14.70s] touche C
+[PILOTE  14.76s] capture m05_7_explosion — énergie 39 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - OCCUPÉ : Chasseur 35/35 PV | msg:'' | Explosion (C) : recharge 10 s / Tir perforant (V) : prête — 20 énergie
+[M03] Chasseur utilise Tir perforant (-20 énergie).
+[PILOTE  14.81s] clic souris « Capacité 2 »
+[PILOTE  14.87s] capture m05_8_tir_perforant — énergie 20 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - OCCUPÉ : Chasseur 35/35 PV | msg:'' | Explosion (C) : recharge 10 s / Tir perforant (V) : recharge 8 s
+[M03] Mage : Explosion en recharge (10 s).
+[PILOTE  14.91s] touche C (encore)
+[PILOTE  14.98s] capture m05_9_recharge — énergie 20 | Slot 1 - OCCUPÉ : Mage 28/28 PV | Slot 2 - OCCUPÉ : Chasseur 35/35 PV | msg:'Mage : Explosion en recharge (10 s).' | Explosion (C) : recharge 10 s / Tir perforant (V) : recharge 8 s
+[PILOTE  14.98s] ÉTAPE 7 — Recommencer, Bouclier : provocation et ralentissement
+[M03] Un ennemi apparaît.
+[M03] Partie recommencée.
+[PILOTE  15.02s] clic souris « Recommencer »
+[PILOTE  15.05s] touche Tab
+[M03] Bouclier invoqué dans le slot 1 (-35 énergie).
+[PILOTE  15.08s] touche F
+[M03] Bouclier utilise Provocation (-25 énergie).
+[PILOTE  19.03s] touche C (Provocation)
+[PILOTE  19.26s] capture m05_10_provocation_ralenti — énergie 16 | Slot 1 - OCCUPÉ : Bouclier 80/80 PV | Slot 2 - LIBRE | msg:'' | Provocation (C) : recharge 12 s / Capacité (V) : —
+[PILOTE  19.26s] journal : tués=0 perdues=0
+[PILOTE  19.26s] FIN PILOTE

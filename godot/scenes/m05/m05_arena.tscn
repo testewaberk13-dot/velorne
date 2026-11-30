@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3 uid="uid://dlghosclic08a"]
+
+[ext_resource type="Script" path="res://scripts/m05/m05_arena.gd" id="1_arena"]
+
+[node name="M05Arena" type="Node2D"]
+script = ExtResource("1_arena")

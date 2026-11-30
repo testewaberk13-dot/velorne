@@ -18,10 +18,22 @@ const BUTTONS := [
 ]
 const DIR_KEYS := {KEY_W: Vector2.UP, KEY_S: Vector2.DOWN, KEY_A: Vector2.LEFT, KEY_D: Vector2.RIGHT}
 
+## Disposition modifiable (M-05+ : commandes sur les cotes, hors de l'arene). Par defaut : disposition M-03/M-04.
+var buttons: Array = BUTTONS.duplicate(true)
+var joy_center := JOY_CENTER
+var joy_r := JOY_R
+var joy_zone := JOY_ZONE
 var joy_vec := Vector2.ZERO
 var _joy_index := -1
 var _held := {}
 var _flash := {}
+
+func apply_layout(l: Dictionary) -> void:
+	buttons = l.get("buttons", buttons)
+	joy_center = l.get("joy_center", joy_center)
+	joy_r = l.get("joy_r", joy_r)
+	joy_zone = l.get("joy_zone", joy_zone)
+	queue_redraw()
 
 func _ready() -> void:
 	set_anchors_preset(Control.PRESET_FULL_RECT)
@@ -36,9 +48,9 @@ func _input(event: InputEvent) -> void:
 				press_button(i)
 				get_viewport().set_input_as_handled()
 				return
-			if _joy_index == -1 and JOY_ZONE.has_point(t.position):
+			if _joy_index == -1 and joy_zone.has_point(t.position):
 				_joy_index = t.index
-				set_joystick((t.position - JOY_CENTER) / JOY_R)
+				set_joystick((t.position - joy_center) / joy_r)
 				get_viewport().set_input_as_handled()
 		elif t.index == _joy_index:
 			_joy_index = -1
@@ -46,18 +58,18 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventScreenDrag:
 		var d := event as InputEventScreenDrag
 		if d.index == _joy_index:
-			set_joystick((d.position - JOY_CENTER) / JOY_R)
+			set_joystick((d.position - joy_center) / joy_r)
 			get_viewport().set_input_as_handled()
 
 func button_at(p: Vector2) -> int:
-	for i in BUTTONS.size():
-		if p.distance_to(BUTTONS[i]["pos"]) <= BUTTONS[i]["r"] * 1.15:
+	for i in buttons.size():
+		if p.distance_to(buttons[i]["pos"]) <= buttons[i]["r"] * 1.15:
 			return i
 	return -1
 
 func press_button(i: int) -> void:
-	_send_key(BUTTONS[i]["key"], true)
-	_send_key(BUTTONS[i]["key"], false)
+	_send_key(buttons[i]["key"], true)
+	_send_key(buttons[i]["key"], false)
 	_flash[i] = 0.15
 	queue_redraw()
 
@@ -92,12 +104,13 @@ func _process(delta: float) -> void:
 		queue_redraw()
 
 func _draw() -> void:
-	draw_circle(JOY_CENTER, JOY_R, Color(1, 1, 1, 0.10))
-	draw_arc(JOY_CENTER, JOY_R, 0.0, TAU, 48, Color(1, 1, 1, 0.35), 2.0)
-	draw_circle(JOY_CENTER + joy_vec * JOY_R, 30.0, Color(1, 1, 1, 0.35))
-	for i in BUTTONS.size():
-		var b: Dictionary = BUTTONS[i]
+	draw_circle(joy_center, joy_r, Color(1, 1, 1, 0.10))
+	draw_arc(joy_center, joy_r, 0.0, TAU, 48, Color(1, 1, 1, 0.35), 2.0)
+	draw_circle(joy_center + joy_vec * joy_r, 30.0, Color(1, 1, 1, 0.35))
+	for i in buttons.size():
+		var b: Dictionary = buttons[i]
 		var a := 0.55 if _flash.has(i) else 0.22
 		draw_circle(b["pos"], b["r"], Color(1, 1, 1, a))
 		draw_arc(b["pos"], b["r"], 0.0, TAU, 40, Color(1, 1, 1, 0.6), 2.0)
-		draw_string(ThemeDB.fallback_font, b["pos"] + Vector2(-b["r"], 6.0), b["label"], HORIZONTAL_ALIGNMENT_CENTER, b["r"] * 2.0, 16, Color(1, 1, 1, 0.95))
+		var fs := clampi(int(b["r"] * 0.45), 11, 16)  # petits boutons : texte plus petit pour ne pas etre coupe
+		draw_string(ThemeDB.fallback_font, b["pos"] + Vector2(-b["r"] - 14.0, fs * 0.35), b["label"], HORIZONTAL_ALIGNMENT_CENTER, b["r"] * 2.0 + 28.0, fs, Color(1, 1, 1, 0.95))

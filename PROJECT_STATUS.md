@@ -52,3 +52,7 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - M-04 (combat lisible) : **testé** — 46/46 tests GUT, checklist 10/10 avec captures (`echanges/rapports/M-04/RAPPORT_M04.md`).
 - Build Web M-03 + M-04 avec commandes tactiles : **testée dans Chrome automatisé** (touchers simulés), 54/54 tests GUT ; non essayée sur appareil réel (`echanges/rapports/M-04/RAPPORT_BUILD_WEB.md`).
 - `main`, jeu web, C-09, D-001, D-008 : inchangés.
+
+## Mise à jour du 30/11/2026 — M-05
+- M-05 (Chasseur / Bouclier / Mage, capacités C/V avec recharge, énergie, fiches, messages, commandes tactiles hors arène, dégâts regroupés) : **testé** — 82/82 tests GUT, checklist 14/14 ; build Web régénérée et essayée en tactile simulé. Rapport : `echanges/rapports/M-05/RAPPORT_M05.md`.
+- En attente de la validation du créateur dans Chrome avant M-06.

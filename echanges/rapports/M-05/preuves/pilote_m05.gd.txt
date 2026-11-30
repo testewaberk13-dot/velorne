@@ -1,0 +1,66 @@
+extends SceneTree
+# Pilote de la checklist M-05 (hors projet) : vrais evenements souris/clavier, temps reel, captures.
+var A
+var t0 := 0.0
+const OUT := "/home/claude/reception/captures_m05/"
+func now() -> float: return Time.get_ticks_msec() / 1000.0
+func say(s: String) -> void: print("[PILOTE %6.2fs] %s" % [now() - t0, s])
+func etat() -> String:
+	return "énergie %d | %s | %s | msg:'%s' | %s" % [int(A.energy), A._slot_states[0].text, A._slot_states[1].text, A._message_label.text, A._ability_labels[0].text + " / " + A._ability_labels[1].text]
+func shot(n: String) -> void:
+	await process_frame; await process_frame
+	root.get_viewport().get_texture().get_image().save_png(OUT + n + ".png"); say("capture " + n + " — " + etat())
+func btn(txt: String) -> Button:
+	for b in root.find_children("*", "Button", true, false):
+		if b.text.begins_with(txt): return b
+	return null
+func click(txt: String) -> void:
+	var b := btn(txt); var p := b.get_global_rect().get_center()
+	for pr in [true, false]:
+		var ev := InputEventMouseButton.new(); ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = pr; ev.position = p; ev.global_position = p
+		Input.parse_input_event(ev); await process_frame
+	say("clic souris « %s »" % txt)
+func key(code: Key, down: bool) -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = code; ev.keycode = code; ev.pressed = down
+	Input.parse_input_event(ev); await process_frame
+func tap(code: Key, nom: String) -> void:
+	await key(code, true); await key(code, false); say("touche " + nom)
+func wait_until(c: Callable, maxs: float) -> bool:
+	var e := now() + maxs
+	while now() < e:
+		if c.call(): return true
+		await process_frame
+	return false
+func near_enemy(slot: int, d: float) -> bool:
+	var c = A.creatures[slot]
+	if c == null or A.enemies.is_empty(): return false
+	for e in A.enemies:
+		if c.position.distance_to(e.position) < d: return true
+	return false
+func _initialize() -> void:
+	A = load("res://scenes/m05/m05_arena.tscn").instantiate(); root.add_child(A); run()
+func run() -> void:
+	await process_frame; await process_frame; t0 = now()
+	say("ÉTAPE 1 — lancement : fiches des 3 invocations, énergie"); await shot("m05_1_lancement")
+	say("ÉTAPE 2 — choix du Mage (Tab x2) et invocation (F)")
+	await tap(KEY_TAB, "Tab"); await tap(KEY_TAB, "Tab"); await tap(KEY_F, "F"); await shot("m05_2_mage")
+	say("ÉTAPE 3 — Chasseur (Tab) : énergie insuffisante, puis invocation après régénération")
+	await tap(KEY_TAB, "Tab"); await tap(KEY_F, "F"); await shot("m05_3_energie_insuffisante")
+	await wait_until(func(): return A.energy >= 25.0, 5.0); await click("Invoquer"); await shot("m05_4_deux_invocations")
+	say("ÉTAPE 4 — troisième invocation (Bouclier) : aucun slot libre")
+	await tap(KEY_TAB, "Tab"); await wait_until(func(): return A.energy >= 35.0, 10.0); await tap(KEY_F, "F"); await shot("m05_5_aucun_slot")
+	say("ÉTAPE 5 — combat : tirs à distance du Chasseur, zone du Mage")
+	await wait_until(func(): return A._fx_nodes.filter(func(f): return is_instance_valid(f) and f.kind == "trait").size() > 0, 20.0); await shot("m05_6_tirs_distance")
+	say("ÉTAPE 6 — capacités : Explosion du Mage (C), Tir perforant du Chasseur (V)")
+	await wait_until(func(): return near_enemy(0, 300.0) and A.energy >= 30.0, 20.0)
+	await tap(KEY_C, "C"); await shot("m05_7_explosion")
+	await wait_until(func(): return A.energy >= 20.0 and A.creatures[1] != null, 10.0)
+	await click("Capacité 2"); await shot("m05_8_tir_perforant")
+	await tap(KEY_C, "C (encore)"); await shot("m05_9_recharge")
+	say("ÉTAPE 7 — Recommencer, Bouclier : provocation et ralentissement")
+	await click("Recommencer"); await tap(KEY_TAB, "Tab"); await tap(KEY_F, "F")
+	await wait_until(func(): return near_enemy(0, 60.0), 20.0)
+	await tap(KEY_C, "C (Provocation)")
+	await wait_until(func(): return A.enemies.size() > 0 and A.enemies[0].slow_t > 0.0, 5.0)
+	await shot("m05_10_provocation_ralenti")
+	say("journal : tués=%d perdues=%d" % [A.kills, A.creature_deaths]); say("FIN PILOTE"); quit()
