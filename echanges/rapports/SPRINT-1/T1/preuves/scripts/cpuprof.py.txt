@@ -1,0 +1,30 @@
+import asyncio,json,collections,re
+from common import *
+import measure_js
+serve(9121)
+async def prof(pg,cdp,label,sec):
+    await cdp.send("Profiler.enable"); await cdp.send("Profiler.setSamplingInterval",{"interval":500})
+    await cdp.send("Profiler.start"); await pg.wait_for_timeout(sec*1000); r=await cdp.send("Profiler.stop")
+    p=r["profile"]; nodes={n["id"]:n for n in p["nodes"]}; self_c=collections.Counter()
+    dt=collections.defaultdict(float)
+    for i,s in enumerate(p["samples"]): dt[s]+=p["timeDeltas"][i]/1000 if i<len(p["timeDeltas"]) else 0
+    tot=sum(dt.values()); agg=collections.Counter(); files=collections.Counter()
+    for nid,ms in dt.items():
+        cf=nodes[nid]["callFrame"]; url=cf["url"].split('/')[-1] or '(natif)'; fn=cf["functionName"] or '(anonyme)'
+        agg[f"{fn} [{url}:{cf['lineNumber']+1}]"]+=ms; files[url]+=ms
+    return {"label":label,"total_ms":round(tot),"top_fonctions":[(k,round(v),round(100*v/tot,1)) for k,v in agg.most_common(25)],"par_fichier":[(k,round(v),round(100*v/tot,1)) for k,v in files.most_common(15)]}
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,9121)
+        await pg.evaluate("()=>{SET.gfx='haute'; V3D.setHour(12);}")
+        await pg.evaluate(measure_js.JS_SETUP)
+        cdp=await pg.context.new_cdp_session(pg); out=[]
+        await pg.evaluate("__tp('forest')"); await pg.wait_for_timeout(4000); await pg.evaluate("__walk(true)")
+        out.append(await prof(pg,cdp,"Forêt de Sylvemousse, exploration en marchant, PC haute",10)); await pg.evaluate("__walk(false)")
+        await pg.evaluate("__tp('volcan')"); await pg.wait_for_timeout(4000); await pg.evaluate("__fight(true)"); await pg.wait_for_timeout(1500)
+        out.append(await prof(pg,cdp,"Cratère de Cendrefeu, combat (8 ennemis, sorts de feu, attaques), PC haute",10)); await pg.evaluate("__fight(false)")
+        json.dump(out,open("cpuprof.json","w"),ensure_ascii=False,indent=1)
+        for o in out:
+            print("==",o["label"],o["total_ms"]); [print("  ",x) for x in o["top_fonctions"][:15]]; print("  fichiers",o["par_fichier"][:10])
+        await b.close()
+asyncio.run(main())

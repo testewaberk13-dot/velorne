@@ -1,0 +1,418 @@
+[
+ {
+  "label": "Forêt de Sylvemousse, exploration en marchant, PC haute",
+  "total_ms": 10568,
+  "top_fonctions": [
+   [
+    "(program) [(natif):0]",
+    10134,
+    95.9
+   ],
+   [
+    "texSubImage2D [(natif):0]",
+    49,
+    0.5
+   ],
+   [
+    "w [(natif):3]",
+    35,
+    0.3
+   ],
+   [
+    "updateEnemies [entities.js:75]",
+    31,
+    0.3
+   ],
+   [
+    "drawImage [(natif):0]",
+    26,
+    0.2
+   ],
+   [
+    "updatePlayer [mounts.js:36]",
+    22,
+    0.2
+   ],
+   [
+    "volumize [main3d.js:75]",
+    22,
+    0.2
+   ],
+   [
+    "getImageData [(natif):0]",
+    16,
+    0.2
+   ],
+   [
+    "updatePlayer [player.js:187]",
+    10,
+    0.1
+   ],
+   [
+    "intersectsObject [three.core.js:25911]",
+    9,
+    0.1
+   ],
+   [
+    "B.frame3d [main3d.js:403]",
+    9,
+    0.1
+   ],
+   [
+    "(anonyme) [entities.js:117]",
+    8,
+    0.1
+   ],
+   [
+    "tick [main.js:93]",
+    7,
+    0.1
+   ],
+   [
+    "ambientWorld [main.js:305]",
+    7,
+    0.1
+   ],
+   [
+    "updateActors [main3d.js:157]",
+    6,
+    0.1
+   ],
+   [
+    "(idle) [(natif):0]",
+    5,
+    0.1
+   ],
+   [
+    "upload [three.module.js:5932]",
+    5,
+    0.0
+   ],
+   [
+    "updateZones [main.js:205]",
+    5,
+    0.0
+   ],
+   [
+    "bindVertexArray [(natif):0]",
+    5,
+    0.0
+   ],
+   [
+    "PerformanceObserver.observe.type [(natif):2]",
+    4,
+    0.0
+   ],
+   [
+    "updateGuide3D [guide3d.js:98]",
+    4,
+    0.0
+   ],
+   [
+    "getContext [(natif):0]",
+    4,
+    0.0
+   ],
+   [
+    "querySelector [(natif):0]",
+    4,
+    0.0
+   ],
+   [
+    "updateNpc [main.js:241]",
+    4,
+    0.0
+   ],
+   [
+    "(anonyme) [core.js:161]",
+    4,
+    0.0
+   ]
+  ],
+  "par_fichier": [
+   [
+    "(natif)",
+    10308,
+    97.5
+   ],
+   [
+    "three.module.js",
+    47,
+    0.4
+   ],
+   [
+    "entities.js",
+    39,
+    0.4
+   ],
+   [
+    "main3d.js",
+    37,
+    0.4
+   ],
+   [
+    "three.core.js",
+    27,
+    0.3
+   ],
+   [
+    "main.js",
+    22,
+    0.2
+   ],
+   [
+    "mounts.js",
+    22,
+    0.2
+   ],
+   [
+    "core.js",
+    12,
+    0.1
+   ],
+   [
+    "player.js",
+    10,
+    0.1
+   ],
+   [
+    "brumevalLife.js",
+    6,
+    0.1
+   ],
+   [
+    "controles.js",
+    5,
+    0.0
+   ],
+   [
+    "guide3d.js",
+    4,
+    0.0
+   ],
+   [
+    "bridge2d.js",
+    4,
+    0.0
+   ],
+   [
+    "aventure.js",
+    4,
+    0.0
+   ],
+   [
+    "row3.js",
+    4,
+    0.0
+   ]
+  ]
+ },
+ {
+  "label": "Cratère de Cendrefeu, combat (8 ennemis, sorts de feu, attaques), PC haute",
+  "total_ms": 10176,
+  "top_fonctions": [
+   [
+    "(program) [(natif):0]",
+    9172,
+    90.1
+   ],
+   [
+    "texSubImage2D [(natif):0]",
+    124,
+    1.2
+   ],
+   [
+    "volumize [main3d.js:75]",
+    103,
+    1.0
+   ],
+   [
+    "drawImage [(natif):0]",
+    89,
+    0.9
+   ],
+   [
+    "getImageData [(natif):0]",
+    80,
+    0.8
+   ],
+   [
+    "w [(natif):3]",
+    58,
+    0.6
+   ],
+   [
+    "updateEnemies [entities.js:75]",
+    52,
+    0.5
+   ],
+   [
+    "updatePlayer [mounts.js:36]",
+    37,
+    0.4
+   ],
+   [
+    "(anonyme) [entities.js:117]",
+    32,
+    0.3
+   ],
+   [
+    "tick [main.js:93]",
+    30,
+    0.3
+   ],
+   [
+    "updatePlayer [player.js:187]",
+    25,
+    0.2
+   ],
+   [
+    "ambientWorld [main.js:305]",
+    21,
+    0.2
+   ],
+   [
+    "updateZones [main.js:205]",
+    13,
+    0.1
+   ],
+   [
+    "(anonyme) [core.js:161]",
+    10,
+    0.1
+   ],
+   [
+    "updateNpc [compagnons.js:47]",
+    9,
+    0.1
+   ],
+   [
+    "bindVertexArray [(natif):0]",
+    8,
+    0.1
+   ],
+   [
+    "getParameters [three.module.js:7118]",
+    7,
+    0.1
+   ],
+   [
+    "intersectsObject [three.core.js:25911]",
+    7,
+    0.1
+   ],
+   [
+    "updateGuide3D [guide3d.js:98]",
+    7,
+    0.1
+   ],
+   [
+    "updateMatrix [three.core.js:13144]",
+    6,
+    0.1
+   ],
+   [
+    "dist [core.js:10]",
+    6,
+    0.1
+   ],
+   [
+    "setValueT1 [three.module.js:5300]",
+    6,
+    0.1
+   ],
+   [
+    "updateMagic3 [magic3.js:313]",
+    6,
+    0.1
+   ],
+   [
+    "B2D.withView [bridge2d.js:15]",
+    5,
+    0.1
+   ],
+   [
+    "B.frame3d [main3d.js:403]",
+    5,
+    0.1
+   ]
+  ],
+  "par_fichier": [
+   [
+    "(natif)",
+    9577,
+    94.1
+   ],
+   [
+    "main3d.js",
+    112,
+    1.1
+   ],
+   [
+    "three.module.js",
+    88,
+    0.9
+   ],
+   [
+    "entities.js",
+    86,
+    0.8
+   ],
+   [
+    "main.js",
+    68,
+    0.7
+   ],
+   [
+    "mounts.js",
+    37,
+    0.4
+   ],
+   [
+    "three.core.js",
+    30,
+    0.3
+   ],
+   [
+    "core.js",
+    27,
+    0.3
+   ],
+   [
+    "player.js",
+    27,
+    0.3
+   ],
+   [
+    "bridge2d.js",
+    18,
+    0.2
+   ],
+   [
+    "aventure.js",
+    12,
+    0.1
+   ],
+   [
+    "fx.js",
+    9,
+    0.1
+   ],
+   [
+    "compagnons.js",
+    9,
+    0.1
+   ],
+   [
+    "ui.js",
+    7,
+    0.1
+   ],
+   [
+    "magic3d.js",
+    7,
+    0.1
+   ]
+  ]
+ }
+]
