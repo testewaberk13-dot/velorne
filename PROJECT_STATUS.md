@@ -46,3 +46,9 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - M-01 / M-02 : validés techniquement (contrôle indépendant de ChatGPT). Scène M-02 réenregistrée par l'éditeur (commit séparé). Fusion dans `main` bloquée jusqu'à la validation F6 du créateur.
 - M-03 (arène jouable : joueur, 2 invocations, ennemi, délai 60 s, x10) : **testé** — 29/29 tests GUT (dont 13 nouveaux), checklist 7/7 avec captures, dans l'environnement de Claude. Rapport : `echanges/rapports/M-03/RAPPORT_M03.md`.
 - Non vérifié par le créateur en F6 sur sa machine.
+
+## Mise à jour du 30/11/2026 (nuit) — M-04 et build Web
+- M-03 : validé techniquement (sous réserve du test F6 du créateur sur Chromebook). Vitesse x10 sur tout le jeu : acceptée provisoirement.
+- M-04 (combat lisible) : **testé** — 46/46 tests GUT, checklist 10/10 avec captures (`echanges/rapports/M-04/RAPPORT_M04.md`).
+- Build Web M-03 + M-04 avec commandes tactiles : **testée dans Chrome automatisé** (touchers simulés), 54/54 tests GUT ; non essayée sur appareil réel (`echanges/rapports/M-04/RAPPORT_BUILD_WEB.md`).
+- `main`, jeu web, C-09, D-001, D-008 : inchangés.
