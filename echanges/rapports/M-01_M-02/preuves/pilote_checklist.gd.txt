@@ -1,0 +1,54 @@
+extends SceneTree
+# Pilote de la checklist M-02 (hors dépôt, copie de travail). Simule les clics en émettant « pressed »
+# uniquement si le bouton est actif (comme un vrai clic), attend en temps réel, prend des captures.
+var demo
+var t0 := 0.0
+func now() -> float: return Time.get_ticks_msec() / 1000.0
+func shot(n: String) -> void:
+	await process_frame; await process_frame
+	root.get_viewport().get_texture().get_image().save_png("/home/claude/reception/captures/%s.png" % n)
+func st() -> String:
+	return "[%5.2fs] %s | %s | Invoquer:%s | Perdre1:%s Perdre2:%s | barres %.1f/%.1f | %s" % [now() - t0,
+		demo._slot_labels[0].text, demo._slot_labels[1].text,
+		"actif" if not demo._summon_button.disabled else "désactivé",
+		"actif" if not demo._kill_buttons[0].disabled else "désactivé",
+		"actif" if not demo._kill_buttons[1].disabled else "désactivé",
+		demo._bars[0].value, demo._bars[1].value, demo._speed_button.text]
+func click(b: Button, nom: String) -> void:
+	if b.disabled: print("  clic ignoré (désactivé) : ", nom)
+	else: b.pressed.emit(); print("  clic : ", nom)
+	await process_frame
+func wait(s: float) -> void:
+	var e := now() + s
+	while now() < e: await process_frame
+func _initialize() -> void:
+	demo = load("res://scenes/m02/summon_demo.tscn").instantiate()
+	root.add_child(demo)
+	run()
+func run() -> void:
+	await process_frame; await process_frame
+	t0 = now()
+	print("ÉTAPE 1 — lancement"); print(st()); await shot("etape1_lancement")
+	print("ÉTAPE 2 — deux invocations")
+	await click(demo._summon_button, "Invoquer"); await click(demo._summon_button, "Invoquer"); print(st()); await shot("etape2_deux_invocations")
+	print("ÉTAPE 3 — perdre le slot 1")
+	await click(demo._kill_buttons[0], "Perdre slot 1"); print(st()); await shot("etape3_perte_slot1")
+	print("ÉTAPE 4 — vitesse x10")
+	await click(demo._speed_button, "Vitesse"); var tk := now()
+	while demo._summon_button.disabled and now() - tk < 15.0: await process_frame
+	print("  slot 1 libre après %.2f s réelles (attendu ≈ 6 s)" % (now() - tk)); print(st()); await shot("etape4_x10_slot1_libre")
+	print("ÉTAPE 5 — pertes à des instants différents (x10)")
+	await click(demo._summon_button, "Invoquer")  # slot 1 réoccupé ; slot 2 toujours occupé
+	print(st())
+	await click(demo._kill_buttons[0], "Perdre slot 1"); var k1 := now(); print(st())
+	await wait(2.0)
+	await click(demo._kill_buttons[1], "Perdre slot 2"); var k2 := now(); print(st()); await shot("etape5_deux_delais")
+	var f1 := -1.0; var f2 := -1.0
+	while (f1 < 0 or f2 < 0) and now() - k1 < 20.0:
+		if f1 < 0 and demo.manager.cooldown_left(0) <= 0.0: f1 = now(); print("  slot 1 libre : ", st())
+		if f2 < 0 and demo.manager.cooldown_left(1) <= 0.0: f2 = now(); print("  slot 2 libre : ", st())
+		await process_frame
+	print("  slot 1 : perdu à +0.00 s, libre après %.2f s réelles" % (f1 - k1))
+	print("  slot 2 : perdu à +%.2f s, libre après %.2f s réelles" % [k2 - k1, f2 - k2])
+	await shot("etape5_fin")
+	print("FIN PILOTE"); quit()

@@ -34,3 +34,10 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 1. Le créateur décide de la visibilité du dépôt (D-010).
 2. ChatGPT émet la première fiche de mission dans `echanges/missions/`.
 3. Mission VEL-0001 sur la machine du créateur.
+
+## Mise à jour du 30/11/2026 — Godot 4 (cadrage ChatGPT/créateur)
+- Direction annoncée par le cadrage : Godot 4. D-001 / D-008 non encore marquées « remplacées » (autorisation du créateur attendue).
+- M-01 (gestionnaire des invocations) : **testé** — 11/11 tests GUT, Godot 4.3 + GUT 9.4.0, dans l'environnement de Claude.
+- M-02 (scène de démonstration) : **testé** — 5/5 tests GUT, scène lancée, checklist 6/6 avec captures.
+- Branche `godot/m01-m02`, projet dans `godot/`. Rapport : `echanges/rapports/M-01_M-02/RAPPORT_M01_M02.md`.
+- Validation finale du créateur : en attente. Non vérifié dans l'éditeur Godot sur la machine du créateur.
