@@ -10,6 +10,8 @@ var lock: TargetLockController
 var hud: P1Hud
 var im: InputManager
 var touch: P1Touch
+var save_sys: SaveSystem
+var quality := "standard"
 var dummies: Array[P1Enemy] = []
 var mobs: Array[P1Enemy] = []
 
@@ -37,6 +39,10 @@ func _ready() -> void:
 	hud = HUDPhase1.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
 	hero.message.connect(hud.log_line)
 	touch = P1Touch.new(); touch.name = "Touch"; add_child(touch); touch.setup(im, hero)
+	save_sys = SaveSystem.new(); save_sys.name = "Save"; save_sys.world = self; add_child(save_sys)
+	if not P1Mats.headless() and save_sys.has_save():
+		add_child(SaveSystem.StartMenu.new(save_sys))
+	if P1Mats.headless(): save_sys.autosave_s = 0.0   # tests : pas d'écriture automatique
 
 func _environment() -> void:
 	var env := WorldEnvironment.new(); var e := Environment.new()

@@ -101,6 +101,12 @@ func _initialize() -> void:
 			await shot("p1_11_hud_combat")
 		"touch":
 			W.touch.visible = true; await frames(10); await shot("p1_11_tactile")
+		"menu":
+			W.save_sys.path = "user://capture_menu_save.json"; W.save_sys.save()
+			var menu := SaveSystem.StartMenu.new(W.save_sys); W.add_child(menu)
+			await process_frame; await process_frame; await shot("p1_12_continuer_nouvelle_partie")
+			menu._choose(true); await frames(5); await shot("p1_12_partie_chargee")
+			W.save_sys.delete_save()
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)
