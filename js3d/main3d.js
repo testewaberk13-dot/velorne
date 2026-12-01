@@ -40,7 +40,7 @@ const PMIN = -32 * Math.PI / 180, PMAX = 82 * Math.PI / 180, // liberté complè
 const TP = { dist: 5.4, pitch: 0.32, dmin: 2.6, dmax: 12, fov: 55, fovAim: 40, sh: 0.55, lookH: 1.35 };
 const TPS = () => (SET.c3d && SET.c3d.cam) !== 'haut';
 const DMINf = () => TPS() ? TP.dmin : DMIN0, DMAXf = () => TPS() ? TP.dmax : DMAX0, PDEFf = () => TPS() ? TP.pitch : PDEF0, DDEFf = () => TPS() ? TP.dist : DDEF0;
-const C3 = () => { if (!SET.c3d) SET.c3d = {}; const c = SET.c3d; if (c.v !== 5) { c.v = 5; c.cam = 'tps'; c.pitch = TP.pitch; c.dist = TP.dist; c.follow = false; } if (c.follow == null) c.follow = false; if (c.pitch == null) c.pitch = PDEFf(); if (c.yaw == null) c.yaw = 0; if (c.dist == null) c.dist = DDEFf(); if (c.slow == null) c.slow = true; if (c.day == null) c.day = true; if (c.btns == null) c.btns = true; if (c.wx == null) c.wx = true; if (c.stick == null) c.stick = true; return c; };
+const C3 = () => { if (!SET.c3d) SET.c3d = {}; const c = SET.c3d; if (c.v !== 5) { c.v = 5; c.cam = 'tps'; c.pitch = TP.pitch; c.dist = TP.dist; c.follow = false; } if (c.follow == null) c.follow = false; if (c.pitch == null) c.pitch = PDEFf(); if (c.yaw == null) c.yaw = 0; if (c.dist == null) c.dist = DDEFf(); if (c.slow == null) c.slow = true; if (c.day == null) c.day = true; if (c.btns == null) c.btns = true; if (c.wx == null) c.wx = true; if (c.stick == null) c.stick = true; if (c.lod == null) c.lod = true; if (c.ombres === undefined) c.ombres = 'eco'; return c; }; // P3 et P4 activés par défaut (décision du créateur, 01/12)
 camera.fov = 30; camera.updateProjectionMatrix();
 let setDirty = 0; const markSet = () => { setDirty = performance.now(); };
 B.cam3d = {

@@ -255,7 +255,9 @@ export function updateWorld(px, pz, t) {
   // qualité graphique changée : les blocs sont reconstruits un par un avec la nouvelle finesse
   if (!built) for (const [k, ch] of CHUNKS) if (!ch.building && (ch.q !== STATE.qual || (ch.lk ?? null) !== lodFar())) { free(k, ch); buildChunk(ch.i, ch.j); break; }
   updateLods(px, pz);
-  const P = G.player || { x: -1e9, y: -1e9 }; // écran titre : pas encore de héros for (const ch of CHUNKS.values()) if (Math.abs(ch.i - ci) <= 1 && Math.abs(ch.j - cj) <= 1) for (const d of ch.dyn) refreshDyn(d, t, P);
+  const P = G.player || { x: -1e9, y: -1e9 }; // écran titre : pas encore de héros
+  // correctif 01/12 : cette boucle était restée dans le commentaire ci-dessus (coffres, flammes, cachettes, ressources jamais mis à jour)
+  for (const ch of CHUNKS.values()) if (Math.abs(ch.i - ci) <= 1 && Math.abs(ch.j - cj) <= 1) for (const d of ch.dyn) refreshDyn(d, t, P);
 }
 export function forceBuildAround(px, pz) { const ci = Math.floor(px / CH), cj = Math.floor(pz / CH); for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) if (i >= 0 && j >= 0 && i * CH < MW && j * CH < MH) buildChunk(i, j); }
 export { CHUNKS, BIOME };

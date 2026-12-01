@@ -1,0 +1,22 @@
+import asyncio,json
+import common; common.ROOT="/home/claude/perf_main"
+from common import *
+import measure_js
+serve(9301)
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,9301,vp={'width':960,'height':540})
+        await pg.evaluate(measure_js.JS_SETUP)
+        print("réglages", await pg.evaluate("JSON.stringify({lod:SET.c3d.lod, ombres:SET.c3d.ombres, shadowEvery:V3D.STATE.shadowEvery})"))
+        r=await pg.evaluate("""()=>{ const ch=WORLD.props.find(p=>/chest/.test(p.type)&&!p.opened); if(!ch) return 'pas de coffre'; G.player.x=ch.x; G.player.y=ch.y+40; window.__ch=ch; return [ch.type, Math.round(ch.x/32), Math.round(ch.y/32)]; }""")
+        print("coffre", r); await pg.wait_for_timeout(6000)
+        lid=lambda: pg.evaluate("()=>{ let r=null; for(const c of V3D.CHUNKS.values()) for(const d of c.dyn) if(d.pr===__ch && d.lid) r=+d.lid.rotation.x.toFixed(2); return r; }")
+        a=await lid(); await pg.evaluate("()=>{ __ch.opened=true; }"); await pg.wait_for_timeout(3000); b2=await lid()
+        print("couvercle avant/après ouverture :", a, b2)
+        h=await pg.evaluate("""()=>{ const pr=WORLD.props.find(p=>p.hidden); if(!pr) return 'aucune cachette'; G.player.x=pr.x+600; G.player.y=pr.y; window.__h=pr; return [pr.type,Math.round(pr.x/32),Math.round(pr.y/32)]; }""")
+        await pg.wait_for_timeout(6000)
+        vis=lambda: pg.evaluate("()=>{ let r=null; for(const c of V3D.CHUNKS.values()) for(const d of c.dyn) if(d.pr===__h) r=(d.root||d.mesh).visible; return r; }")
+        v1=await vis(); await pg.evaluate("()=>{ G.player.x=__h.x+10; G.player.y=__h.y; }"); await pg.wait_for_timeout(3000); v2=await vis()
+        print("cachette", h, "visible loin / près :", v1, v2)
+        print("erreurs", errs[:5]); await b.close()
+asyncio.run(main())
