@@ -115,5 +115,7 @@ func bru_say(n: P2Npc) -> void:
 
 func _page(title: String, lines: Array, i: int, n: P2Npc) -> void:
 	var last := i >= lines.size() - 1
-	if last: w.ui.show_dialog(title, str(lines[i]), [["Fermer", func(): n.talking = false]])
+	if last: w.ui.show_dialog(title, str(lines[i]), [["Fermer", func():
+		n.talking = false
+		if w.bru_life: w.bru_life.check_evolution()]])   # checkEvolution après la conversation, comme jeu3d
 	else: w.ui.show_dialog(title, str(lines[i]), [["Suite", func(): _page(title, lines, i + 1, n)]])

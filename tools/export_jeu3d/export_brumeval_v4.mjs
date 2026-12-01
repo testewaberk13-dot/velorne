@@ -30,6 +30,12 @@ const res = await p.evaluate(async () => {
   const roofOwner = new Map(), roofGroups = {};
   for (const bd of V.buildings) for (const g of [bd.roofG, bd.upG]) if (g) g.traverse(o => { if (o.isMesh) roofOwner.set(o, bd.id); });
   if (V.cave && V.cave.roof) V.cave.roof.traverse(o => { if (o.isMesh) roofOwner.set(o, 'grotte'); });   // voûte de la grotte (masquée dedans)
+  // éléments qui changent avec l'histoire du village (B-04) : exportés à part, avec leur visibilité de départ
+  const specialOwner = new Map(), specialGroups = {}, specialInfo = {};
+  const AB = V.abandoned;
+  const specials = { fete: V.festival, ab_toit_repare: AB && AB.repairedRoof, ab_echafaudage: AB && AB.scaffold, ab_planches: AB && AB.boardsM,
+    ab_toit_ancien: AB && AB.rf && AB.rf.roof, ab_toit_ancien_bord: AB && AB.rf && AB.rf.trimMesh, bibliotheque: V.bookcase && V.bookcase.m, statue_yeux: V.statue && V.statue.eyes };
+  for (const id in specials) { const o0 = specials[id]; if (!o0) continue; specialInfo[id] = { visible: !!o0.visible }; o0.traverse(o => { if (o.isMesh) specialOwner.set(o, id); }); }
   const skip = k => skipped[k] = (skipped[k] || 0) + 1;
   C.scene.traverse(o => {
     if (!o.isMesh || o.isPoints) return;
@@ -45,7 +51,8 @@ const res = await p.evaluate(async () => {
     // fusion par matériau (même couleur / texture / transparence)
     const key = [m.type, m.color ? m.color.getHexString() : '', m.map ? m.map.uuid : '', m.transparent, m.opacity, m.vertexColors, m.side, m.alphaTest].join('|');
     let G2 = grassSet.has(o) ? ggroups : groups;
-    if (roofOwner.has(o)) { const bid = roofOwner.get(o); roofGroups[bid] = roofGroups[bid] || new Map(); G2 = roofGroups[bid]; }
+    if (specialOwner.has(o)) { const sid = specialOwner.get(o); specialGroups[sid] = specialGroups[sid] || new Map(); G2 = specialGroups[sid]; }
+    else if (roofOwner.has(o)) { const bid = roofOwner.get(o); roofGroups[bid] = roofGroups[bid] || new Map(); G2 = roofGroups[bid]; }
     if (!G2.has(key)) G2.set(key, { mat: m, geos: [] });
     const g = G2.get(key);
     const base = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
@@ -86,6 +93,8 @@ const res = await p.evaluate(async () => {
     const mesh = new T.Mesh(merged, mkMat(g.mat, !!merged.attributes.color)); mesh.name = prefix + (gi++); root.add(mesh);
   } return root; };
   const root = buildMerged(groups, 'v4_'), grassRoot = buildMerged(ggroups, 'herbe_');
+  const specRoot = new T.Scene();
+  for (const sid in specialGroups) { const sc = buildMerged(specialGroups[sid], sid + '_'); const grp = new T.Group(); grp.name = sid; [...sc.children].forEach(c => grp.add(c)); specRoot.add(grp); }
   const roofRoot = new T.Scene();
   for (const bid in roofGroups) { const sc = buildMerged(roofGroups[bid], 'toit_' + bid + '_'); const grp = new T.Group(); grp.name = 'toit_' + bid; [...sc.children].forEach(c => grp.add(c)); roofRoot.add(grp); }
   // une scène pour les géométries de base des instances
@@ -96,7 +105,7 @@ const res = await p.evaluate(async () => {
     instances.push({ mesh: name, lod: it.lod, grass: it.grass, count: it.xf.length, xf: it.xf, colors: it.cols.length ? it.cols : null }); });
   const exp = new GLTFExporter();
   const toB64 = async obj => { const ab = await exp.parseAsync(obj, { binary: true, maxTextureSize: 512 }); let s = ''; const u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
-  const village = await toB64(root); const grassB64 = await toB64(grassRoot); const roofB64 = await toB64(roofRoot); const instB64 = await toB64(instRoot);
+  const village = await toB64(root); const grassB64 = await toB64(grassRoot); const roofB64 = await toB64(roofRoot); const specB64 = await toB64(specRoot); const instB64 = await toB64(instRoot);
   // terrain : géométrie et couleurs de sommets telles quelles
   const tg = terrain.geometry.clone(); for (const a of Object.keys(tg.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(a)) tg.deleteAttribute(a);
   const tScene = new T.Scene(); const tm = new T.Mesh(tg, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, map: terrain.material.map || null })); tm.name = 'terrain_v4'; tScene.add(tm);
@@ -120,6 +129,8 @@ const res = await p.evaluate(async () => {
     buildings: V.buildings.map(x => ({ id: x.id, name: x.name, x: x.x, z: x.z, rot: x.rot, w: x.w, d: x.d, h: x.h, roof: x.roof, style: x.style || 'wood', enter: !!x.enter, fakeDoor: !!x.fakeDoor, open: !!x.open })),
     doors: V.doors.map(d => ({ b: d.b && d.b.id, fake: !!d.fake, out: d.out ? { x: r3(d.out.x), z: r3(d.out.z) } : null, in: d.in ? { x: r3(d.in.x), z: r3(d.in.z) } : null })),
     text: ST.TEXT, levels: ST.LEVELS, chat: ST.CHAT,
+    evolution: specialInfo, coop: V.coop, pen: V.pen,
+    bookcase: V.bookcase ? { building: V.bookcase.b.id, slide: 1.25 } : null,
     day: { h0: C.DAY.h, speed: C.DAY.speed, lock_from: 22.5, lock_to: 6, open_at_night: ['auberge', 'chapelle'] },
     pois: V.pois, interact: V.interact.map(it => { const o = {}; for (const k in it) if (typeof it[k] !== 'function' && typeof it[k] !== 'object') o[k] = it[k]; return o; }),
     lights, secrets: ST.SECRETS,
@@ -127,10 +138,10 @@ const res = await p.evaluate(async () => {
     checks: Array.from({ length: 60 }, (_, k) => { const x = -40 + ((k * 37.13) % 76), z = -40 + ((k * 23.71) % 52); return { x: r3(x), z: r3(z), h: r3(C.walkH(x, z)), blocked: C.blocked(x, z, 0.32) || '' }; }), village_name: ST.VILLAGE_NAME,
     stats: { meshes: nMesh, instances: nInst, instanced_meshes: instList.length,  groups: groups.size, grass_groups: ggroups.size, triangles: tris, skipped, water_meshes: water.length, trees: N.trees.length }
   };
-  return { village, roofB64, grassB64, instB64, terrainB64, waterB64, data: JSON.stringify(data), inst: JSON.stringify({ repere: 'local village pilote', instances }) };
+  return { village, specB64, roofB64, grassB64, instB64, terrainB64, waterB64, data: JSON.stringify(data), inst: JSON.stringify({ repere: 'local village pilote', instances }) };
 });
 fs.writeFileSync(`${outDir}/brumeval_v4_instances.json`, res.inst);
-for (const [k, f] of [['village', 'brumeval_v4_village.glb'], ['roofB64', 'brumeval_v4_toits.glb'], ['instB64', 'brumeval_v4_instances.glb'], ['terrainB64', 'brumeval_v4_terrain.glb'], ['waterB64', 'brumeval_v4_eau.glb']]) fs.writeFileSync(`${outDir}/${f}`, Buffer.from(res[k], 'base64'));
+for (const [k, f] of [['village', 'brumeval_v4_village.glb'], ['roofB64', 'brumeval_v4_toits.glb'], ['specB64', 'brumeval_v4_evolution.glb'], ['instB64', 'brumeval_v4_instances.glb'], ['terrainB64', 'brumeval_v4_terrain.glb'], ['waterB64', 'brumeval_v4_eau.glb']]) fs.writeFileSync(`${outDir}/${f}`, Buffer.from(res[k], 'base64'));
 fs.writeFileSync(`${outDir}/brumeval_v4.json`, res.data);
 console.log(JSON.parse(res.data).stats);
 await b.close();

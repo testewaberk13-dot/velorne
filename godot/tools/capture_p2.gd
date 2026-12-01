@@ -167,3 +167,23 @@ func mode_b03() -> void:
 	W.day.set_hour(19.2); await frames(500)
 	await view(Vector3(48, 0.5, 64), 0.0, -0.4, 9.0); await shot("b03_soir_fontaine_conversations")
 	for n in W.villagers.list: print(n.npc_name, " : ", n.entry[1], " (", n.act, ")", " bulle " if n.bubble_t > 0 else "")
+func mode_b04() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(11.0)
+	var L: P2BruLife = W.bru_life
+	var pen: Dictionary = W.v4.D.pen
+	await view(W.v4.to_world((pen.x0 + pen.x1) / 2.0, pen.z1 + 4.0, 0.3), 0.0, -0.4, 6.0); await frames(30); await shot("b04_moutons_enclos")
+	var coop: Dictionary = W.v4.D.coop
+	await view(W.v4.to_world((coop.x0 + coop.x1) / 2.0, coop.z1 + 3.0, 0.3), 0.0, -0.4, 5.0); await frames(20); await shot("b04_poules")
+	await view(W.pois["Bassin de la cascade"] + Vector3(0, 0.3, 6), 0.0, -0.3, 6.0); await frames(20); await shot("b04_canards_bassin_statue")
+	var c := L.critter("mousse"); await view(W.v4.to_world(c.lx, c.lz + 2.0, 0.3), 0.0, -0.3, 3.5); await shot("b04_mousse_le_chat")
+	# bibliothèque d'Édran ouverte
+	for id in ["chat", "initiales", "grotte", "bibliotheque"]: L.discover(id)
+	await frames(120)
+	var it: Dictionary
+	for x in W.v4.D.interact: if x.id == "livres": it = x
+	await view(W.v4.to_world(float(it.x), float(it.z), 0.3), 0.0, -0.85, 6.0); await frames(10); await shot("b04_bibliotheque_ouverte")
+	W.day.set_hour(18.0); L.apply_evolution()
+	await view(Vector3(48, 0.5, 67), 0.0, -0.35, 10.0); await shot("b04_fete_sur_la_place")
+	W.day.set_hour(22.5); await frames(10)
+	var f := L.critter("renard"); await view(W.v4.to_world(f.lx - 4.0, f.lz, 0.3), -PI / 2, -0.25, 4.0); await frames(10); await shot("b04_renard_blanc_nuit")
+	print("journal : ", L.journal_bbcode().replace("\n", " | "))

@@ -70,8 +70,24 @@ func find_path(x0: float, z0: float, x1: float, z1: float) -> PackedVector2Array
 	out.append(pts[pts.size() - 1]); out.append(Vector2(x1, z1))
 	return out
 
+## schedFor de brumevalLife.js : Torven travaille à la maison des Vey pendant la réparation ; soirs de fête sur la place.
+func sched_for(def: Dictionary) -> Array:
+	var s: Array = def.sched
+	if str(def.id) == "torven" and int(w.bru.repair) >= 1 and int(w.bru.repair) < 2:
+		s = s.map(func(e): return [e[0], "ab_atelier", "work"] if str(e[2]) == "work" else e)
+	if w.bru.fete:
+		var spots := ["fontaine_0", "fontaine_1", "fontaine_2", "fontaine_3", "place_e", "place_o", "place_c", "place_s"]
+		var idx := 0
+		for k in V.npcs.size():
+			if V.npcs[k].id == def.id: idx = k
+		s = s.map(func(e): return [e[0], spots[idx], "chat"] if (float(e[0]) >= 17 and float(e[0]) < 21 and str(e[2]) != "sleep" and str(def.id) != "gwenna") else e)
+	return s
+
+func refresh_scheds() -> void:
+	for n in list: n.vdef = n.vdef.duplicate(); n.vdef["sched_now"] = sched_for(n.vdef); n.entry = null
+
 func add(n: P2Npc, def: Dictionary) -> void:
-	n.vdef = def; n.speed = float(def.get("speed", 1.35))
+	n.vdef = def.duplicate(); n.vdef["sched_now"] = def.sched; n.speed = float(def.get("speed", 1.35))
 	var st: Array = def.start
 	n.lx = float(st[0]); n.lz = float(st[1])
 	list.append(n); _place(n)
@@ -97,7 +113,7 @@ func _process(dt: float) -> void:
 		if n.bubble_t > 0.0:
 			n.bubble_t -= dt
 			if n.bubble_t <= 0.0 and n.bubble: n.bubble.visible = false
-		var e = current_entry(n.vdef.sched, h)
+		var e = current_entry(n.vdef.sched_now, h)
 		if e != n.entry:
 			n.entry = e; n.act = str(e[2]); n.arrived = false; n.set_shown(true); n.patrol_i = 0; n.wander_t = 0.0
 			var p = pois.get(str(e[1]))

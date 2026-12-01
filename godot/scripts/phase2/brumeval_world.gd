@@ -421,6 +421,7 @@ func _spawn_npcs() -> void:
 ## État du village (G.flags.bru de jeu3d) : secrets trouvés, objets, drapeaux, histoire, réparation, fête, jour.
 var bru := {"found": {}, "items": {}, "flags": {}, "story": {}, "repair": 0, "repairAt": 0, "fete": 0, "day": 1}
 var villagers: P2Villagers
+var bru_life: P2BruLife
 ## Habitants du jeu qui SONT des habitants du village pilote (js3d/brumevalLife.js MERGE) : ils suivent la routine.
 const INTRO_MERGE := {"borin": "borin", "maelle": "maelys"}
 
@@ -483,6 +484,7 @@ func _after_ready() -> void:
 	save_sys.title = "Vélorne — Brumeval"
 	if not legacy_2d:
 		day = P2DayNight.new(); add_child(day); day.setup(self); day.hour_changed.connect(_on_hour); _on_hour(day.h)
+		bru_life = P2BruLife.new(); add_child(bru_life); bru_life.setup(self)
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -502,6 +504,11 @@ func nearest_npc() -> P2Npc:
 func interact() -> bool:
 	if ui.is_open: return false
 	var n := nearest_npc()
+	# B-04 : chat et objets à examiner (le plus proche l'emporte, comme nearestAction de jeu3d)
+	if bru_life:
+		var a := bru_life.nearest_action()
+		if not a.is_empty() and (n == null or float(a.d) < n.global_position.distance_to(hero.global_position)):
+			bru_life.do_action(a); return true
 	if n == null:
 		var d := near_closed_door()
 		if d.is_empty(): return false
@@ -748,6 +755,7 @@ func _process(_dt: float) -> void:
 		inside_building = id
 		if v4.roofs.has(id): v4.roofs[id].visible = false
 		update_doors()
+		if bru_life: bru_life.apply_evolution()
 	var c := v4.in_cave(lx, lz)
 	if c != in_cave:
 		in_cave = c

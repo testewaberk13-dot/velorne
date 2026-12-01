@@ -23,12 +23,17 @@ const res = await p.evaluate(async (sheetsList) => {
   const L = await import('/assets/demo/v4/life.js');
   await L.loadSheets(sheetsList);
   const sheets = {}; for (const n of sheetsList) { const s = L.SHEETS[n]; sheets[n] = { cols: s.cols, png: s.t.image.toDataURL('image/png') }; }
+  // animaux : art dessiné en code (buildArt de life.js), récupéré en créant un Critter de chaque espèce
+  const animals = {};
+  for (const k of ['poule', 'mouton', 'cheval', 'canard', 'oiseau', 'chat', 'chien', 'renard']) { const c = new L.Critter(k); const A = c.A; animals[k] = { n: A.n, w: A.w, h: A.h, s: A.s, png: A.t.image.toDataURL('image/png') }; c.show(false); }
   const g = L.GRID; let bin = ''; const w = g.walk; for (let i = 0; i < w.length; i += 0x8000) bin += String.fromCharCode.apply(null, w.subarray(i, i + 0x8000));
-  return { sheets, grid: { x0: g.x0, z0: g.z0, cell: g.cell, n: g.n, walk_b64: btoa(bin), r: 0.34 } };
+  return { animals, sheets, grid: { x0: g.x0, z0: g.z0, cell: g.cell, n: g.n, walk_b64: btoa(bin), r: 0.34 } };
 }, sheetsList);
+for (const k in res.animals) fs.writeFileSync(`${outDir}/animal_${k}.png`, Buffer.from(res.animals[k].png.split(',')[1], 'base64'));
 for (const n in res.sheets) fs.writeFileSync(`${outDir}/${n}.png`, Buffer.from(res.sheets[n].png.split(',')[1], 'base64'));
 const data = { source: 'js3d/brumevalLife.js + assets/demo/v4/life.js (sprint1/v2.1)', frame: 64, rows: 8, sectors: 'S, SE, E, NE, N, NO, O, SO',
   sheets: Object.fromEntries(Object.entries(res.sheets).map(([k, v]) => [k, { cols: v.cols }])), grid: res.grid,
+  animals: Object.fromEntries(Object.entries(res.animals).map(([k, v]) => [k, { n: v.n, w: v.w, h: v.h, s: v.s }])),
   patrol: life.PATROL, npcs: life.NPC_DEFS, merge: life.MERGE,
   extra_pois: { lisiere: { x: -24.5, z: -21.5, face: null }, cascade: { x: -11.2, z: -23.8, face: null }, place_c: { x: 0, z: 4.2, face: Math.PI } } };
 fs.writeFileSync(`${outDir}/vie.json`, JSON.stringify(data));

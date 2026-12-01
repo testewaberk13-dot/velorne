@@ -41,6 +41,7 @@ func journal_bbcode() -> String:
 		s += "%s %s\n" % [mark, txt]
 	s += "\n[font_size=13]Récompense (paramètre de test) : +%d XP, +%d or.[/font_size]" % [P2IntroQuest.REWARD_XP, P2IntroQuest.REWARD_GOLD]
 	if w.main_quest_accepted: s += "\n\n[b]Le chef de guerre[/b]\n▶ Vaincre Grakhul au nord de la forêt (phase suivante)"
+	if w.bru_life: s += "\n\n" + w.bru_life.journal_bbcode()
 	return s
 
 func toggle_journal() -> void:
@@ -59,6 +60,9 @@ func _process(_dt: float) -> void:
 	var n: P2Npc = w.nearest_npc()
 	var free := n != null and not w.ui.is_open
 	prompt.text = ("[G] Parler à %s" % n.short_name) if free else ""
-	if n == null and not w.ui.is_open and w.v4 and not w.near_closed_door().is_empty(): prompt.text = "[G] Porte"
+	if w.bru_life and not w.ui.is_open:
+		var a := w.bru_life.nearest_action()
+		if not a.is_empty() and (n == null or float(a.d) < n.global_position.distance_to(w.hero.global_position)): prompt.text = "[G] " + str(a.label)
+	if prompt.text == "" and not w.ui.is_open and w.v4 and not w.near_closed_door().is_empty(): prompt.text = "[G] Porte"
 	talk_btn.visible = free and w.touch != null and w.touch.visible
 	if journal.visible: journal_text.text = journal_bbcode()

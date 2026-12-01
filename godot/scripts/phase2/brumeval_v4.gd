@@ -162,7 +162,7 @@ func _collisions() -> void:
 	for s in D.col.segs:
 		if s.kind == "porte": continue   # verrous de nuit : recréés par bâtiment ci-dessous (B-02)
 		var cs := _seg(Vector2(s.ax, s.az), Vector2(s.bx, s.bz), float(s.th), 3.2)
-		cs.disabled = bool(s.off)
+		cs.disabled = bool(s.off); cs.set_meta("kind", str(s.kind))
 	# verrous de porte (js3d/brumeval3d.js : segment de L2W(b, -0,7, d/2) à L2W(b, 0,7, d/2)), ouverts de jour
 	for d in D.doors:
 		if d.fake: continue
