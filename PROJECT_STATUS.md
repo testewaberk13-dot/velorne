@@ -56,3 +56,8 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 ## Mise à jour du 30/11/2026 — M-05
 - M-05 (Chasseur / Bouclier / Mage, capacités C/V avec recharge, énergie, fiches, messages, commandes tactiles hors arène, dégâts regroupés) : **testé** — 82/82 tests GUT, checklist 14/14 ; build Web régénérée et essayée en tactile simulé. Rapport : `echanges/rapports/M-05/RAPPORT_M05.md`.
 - En attente de la validation du créateur dans Chrome avant M-06.
+
+## Mise à jour du 01/12/2026 — Godot : données (G-01 à G-04) et Phase 1 (noyau jouable)
+- G-01 à G-04 : types de données, export de jeu3d gelé (176 tables), 954 Resources `.tres`, famille Feu traduite (0,00 % d'écart avec jeu3d). **Testés.**
+- Phase 1 (P1-01 à P1-14) : scène `godot/scenes/phase1/phase1_core.tscn`, avec héros, caméra, 10 sorts de Feu, 7 armes, lévitation, dégâts, 5 ennemis avec IA, boss de test, HUD, sauvegarde et niveaux de qualité. **Testés** : 195/195 tests GUT, pilotes en rendu OpenGL réel avec captures. Rapport : `echanges/rapports/GODOT/P1-14/RAPPORT_PHASE1_FINAL.md`.
+- **En attente** : test F6 et validation du créateur ; tests sur appareils réels. Branche `godot/v2-donnees`, non fusionnée.

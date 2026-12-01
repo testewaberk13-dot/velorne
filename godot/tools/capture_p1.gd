@@ -11,6 +11,9 @@ func shot(name: String) -> void:
 func _initialize() -> void:
 	var a := OS.get_cmdline_user_args()
 	out = a[0].trim_suffix("/") + "/"; var mode: String = a[1] if a.size() > 1 else "scene"
+	# une sauvegarde laissée par une session précédente afficherait le menu Continuer / Nouvelle partie
+	# (jeu en pause) : le pilote part d'une partie neuve.
+	if FileAccess.file_exists("user://velorne_phase1_save.json"): DirAccess.remove_absolute(ProjectSettings.globalize_path("user://velorne_phase1_save.json"))
 	W = load("res://scenes/phase1/phase1_core.tscn").instantiate(); root.add_child(W)
 	await frames(30)
 	for m in W.mobs: m.chase = false

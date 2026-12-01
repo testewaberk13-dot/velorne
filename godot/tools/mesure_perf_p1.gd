@@ -18,6 +18,9 @@ func measure(n: int) -> Dictionary:
 func _initialize() -> void:
 	var out: String = OS.get_cmdline_user_args()[0]
 	var lines := PackedStringArray(["| Qualité | Scénario | ms/image | IPS (llvmpipe) | appels de dessin | objets | primitives | temps « process » Godot ms | temps physique ms |", "|---|---|---|---|---|---|---|---|---|"])
+	# une sauvegarde laissée par une session précédente afficherait le menu Continuer / Nouvelle partie
+	# (jeu en pause) : le pilote part d'une partie neuve.
+	if FileAccess.file_exists("user://velorne_phase1_save.json"): DirAccess.remove_absolute(ProjectSettings.globalize_path("user://velorne_phase1_save.json"))
 	for q in P1Quality.LEVELS:
 		W = load("res://scenes/phase1/phase1_core.tscn").instantiate(); root.add_child(W)
 		await frames(20)

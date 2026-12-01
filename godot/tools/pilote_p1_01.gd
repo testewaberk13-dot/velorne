@@ -42,6 +42,9 @@ func _initialize() -> void:
 	t0 = Time.get_ticks_msec() / 1000.0
 	var args := OS.get_cmdline_user_args()
 	out = (args[0] if args.size() > 0 else "/tmp/") .trim_suffix("/") + "/"
+	# une sauvegarde laissée par une session précédente afficherait le menu Continuer / Nouvelle partie
+	# (jeu en pause) : le pilote part d'une partie neuve.
+	if FileAccess.file_exists("user://velorne_phase1_save.json"): DirAccess.remove_absolute(ProjectSettings.globalize_path("user://velorne_phase1_save.json"))
 	var sc: PackedScene = load("res://scenes/phase1/phase1_core.tscn")
 	W = sc.instantiate(); root.add_child(W)
 	await frames(30)
