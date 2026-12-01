@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "F1"
+family = "feu"
+slot = "C1"
+display_name = "Brasier initial"
+role = "Projectile"
+description = "Boule de feu concentrée qui accélère en vol, dévie légèrement, explose en étoile et projette des braises qui rebondissent. Brûlure légère."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.541176, 0.180392, 0.054902, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Premier souffle de destruction. Boule de feu concentrée, rapide et agressive."
+catalog_mechanic = "Projectile direct à légère courbe. Explosion courte + brûlure légère."
+catalog_function = "Accumulation rapide dans la main → projection. Accélère en vol. Explosion + 6-8 braises."
+catalog_visual = "Boule irrégulière, cœur blanc-jaune, enveloppe orange-rouge ondoyante."
+catalog_animation = "Main s’illumine → bras se projette → vol organique → explosion en étoile + braises qui rebondissent."
+catalog_vfx = "Distorsion de chaleur, particules de braise, onde thermique légère."
+catalog_sound = "Crépitement → sifflement → explosion sourde + crépitements."
+catalog_impact = "Recul léger + silhouette qui s’enflamme brièvement."
+catalog_environment = "Traces scorched + braises 1,5 s."
+catalog_upgrades = "Plus de braises, explosion plus large, brûlure renforcée, traînée de feu."
+catalog_interactions = "Lave (braises persistantes), Vent (trajectoire chaotique)."
+catalog_status = "conforme"
+catalog_name = "Brasier initial"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.17"
+source_code = "cast(P, E) {
+      sfx('fb_fly'); const a = E.a;
+      mfx({ life: 1.5, x: P.x + Math.cos(a) * 18, y: P.y - 2 + Math.sin(a) * 12, ang: a, spd: 120, z: 12, seed: rnd(0, 9), tgt: E.t, passes: ['glow'],
+        upd(o, dt) {
+          o.spd = Math.min(340, o.spd + 330 * dt);
+          let want = o.ang; if (o.tgt && !o.tgt.dead) want = Math.atan2(o.tgt.y - 10 - o.y, o.tgt.x - o.x);
+          const d = ((want - o.ang + Math.PI * 3) % (Math.PI * 2)) - Math.PI; o.ang += clamp(d, -1.5 * dt, 1.5 * dt) + Math.sin(o.t * 9 + o.seed) * 0.8 * dt;
+          o.x += Math.cos(o.ang) * o.spd * dt; o.y += Math.sin(o.ang) * o.spd * dt;
+          part(o.x, o.y - o.z, { col: fcol(), life: 0.35, size: 2, add: true, vx: rnd(-14, 14), vy: rnd(-14, 14), rise: 18 }); addLight(o.x, o.y - o.z, 64, '255,150,60', 0.9);
+          let hit = null; for (const e of G.enemies) if (inCircle(e, o.x, o.y, 9)) { hit = e; break; }
+          if (hit || isSolidTile(Math.floor(o.x / TILE), Math.floor(o.y / TILE)) || o.t > 1.4) {
+            o.dead = true; const x = o.x, y = o.y; sfx('fb_boom'); shake(3); boomRays(x, y, 40, 0.3); ring(x, y, 36, '#ffb35a', 0.3, 3); addLight(x, y, 110, '255,160,70', 1);
+            fireArea(P, x, y, 34, E.base(1.2), { kb: 100 }); embers(x, y, 7, 100, 190); scorch(x, y, 22, 11, 1.5, 1);
+          }
+        },
+        draw(o, ctx, cx, cy) {
+          const x = o.x - cx, y = o.y - cy - o.z; glow(ctx, x, y, 26, '255,120,40', 0.5);
+          ctx.globalAlpha = 0.25; for (let i = 1; i < 5; i++) fireBall(ctx, x - Math.cos(o.ang) * i * 5, y - Math.sin(o.ang) * i * 5, Math.max(2, 8 - i * 1.4), o.t, o.seed + i, 0.8); ctx.globalAlpha = 1;
+          fireBall(ctx, x, y, 8 + Math.sin(o.t * 16) * 1.2, o.t, o.seed);
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { for (let i = 0; i < 6; i++) R_(c, ['#c23a12', '#ff6a1a', '#ff9a2a'][i % 3], 5 + i * 2, 24 - i * 2, 3, 3); R_(c, '#ff5a1a', 17, 7, 9, 9); R_(c, '#ffb43a', 18, 8, 7, 7); R_(c, '#ffe9a0', 20, 10, 3, 3); R_(c, '#ffd24a', 9, 25, 2, 2); R_(c, '#ff8a2a', 25, 22, 2, 2); }"
+}
+}
+source_commit = "08c7b12"

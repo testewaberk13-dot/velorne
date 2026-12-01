@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal8"
+family = "cristal"
+slot = "C8"
+display_name = "Réfraction"
+role = "Zone — dévie les projectiles + éblouit (5 s)"
+description = "Un champ de prismes dévie les projectiles ennemis et aveugle ceux qui s'y trouvent."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Zone où la lumière et les projectiles sont réfractés."
+catalog_mechanic = "Zone. Réfraction des projectiles + gêne visuelle."
+catalog_function = "Zone de réfraction cristalline."
+catalog_visual = "Zone de reflets prismatiques, distorsion."
+catalog_animation = "Formation → maintien → dissipation."
+catalog_vfx = "Reflets, réfraction, lumière."
+catalog_sound = "Tintements constants."
+catalog_impact = "Réfraction + gêne."
+catalog_environment = "Zone de cristal."
+catalog_upgrades = "Densité, durée, rayon."
+catalog_interactions = "Lumière (très fort), Illusion (plus trompeur)."
+catalog_status = "conforme"
+catalog_name = "Réfraction"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3244"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["prism"]
+}
+source_commit = "08c7b12"

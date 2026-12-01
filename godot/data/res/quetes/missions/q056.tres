@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "n_ile_neant"
+targets = PackedStringArray("n_ile_neant")
+count = 1
+text = "Une silhouette d'obsidienne martèle un sceau sur l'enclume. Elle se redresse : « Le maître a dit que tu viendrais. »"
+hint = "Retourner sur l'Île du Néant, à dos de griffon"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "forgeron_sceaux"
+targets = PackedStringArray("forgeron_sceaux")
+count = 1
+text = ""
+hint = "Vaincre le Forgeron des sceaux"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "forgeron_sceaux",
+"n": 1.0,
+"place": "n_ile_neant"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Drazek, chef du dernier bastion"
+targets = PackedStringArray("Drazek, chef du dernier bastion")
+count = 1
+text = "La forge est brisée. Mais tu dis qu'un moule était vide ? Un dernier sceau… plus grand que les autres. Il l'a déjà emporté. Où qu'il soit, il prépare quelque chose que les quatre sceaux de Malvorak n'étaient qu'à essayer."
+hint = "Revenir voir Drazek"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q056"
+kind = "mission"
+arc = "a7"
+number = 56
+quest_type = "Principale de l'arc"
+display_name = "Le dernier sceau"
+giver = "Drazek, chef du dernier bastion"
+level = 66
+requirement = ""
+context = "Les sceaux noirs sont forgés sur l'Île du Néant. Le forgeron y travaille encore."
+trigger = "Drazek a recoupé tes indices."
+intro = "Une forge à sceaux sur l'<b>Île du Néant</b>… Si tu détruis la forge, le Sans-Nom ne pourra plus réveiller d'échos. Va. Et méfie-toi de ce qui la garde."
+goal = "Détruire la forge des sceaux sur l'Île du Néant."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le Sans-Nom a emporté un « dernier sceau », plus grand que tous les autres."
+events = "Combat contre le Forgeron des sceaux."
+outro = "La forge des sceaux est détruite."
+consequences = "Plus aucun nouvel écho ne sera réveillé. Le dernier sceau reste introuvable (suite à écrire)."
+link = "Conclusion de l'arc 7."
+reward = {
+"gold": 8000.0,
+"items": [["eclat_exception", 2.0], ["larme_dragon", 1.0]],
+"rel": ["Drazek, chef du dernier bastion", 80.0],
+"rep": ["voile", 300.0],
+"ws": "forge_detruite",
+"xp": 18000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q055') && narrClue('forge_sceaux')"
+}
+}

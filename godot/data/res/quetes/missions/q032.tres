@@ -1,0 +1,106 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_peage"
+targets = PackedStringArray("p_peage")
+count = 1
+text = "Derrière la barrière, une montagne de sacs de sel, de blé et de lingots. Un colosse se lève : « Le péage, voyageur. »"
+hint = "Trouver la barrière du col du péage"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "collecteur"
+targets = PackedStringArray("collecteur")
+count = 1
+text = ""
+hint = "Vaincre le Collecteur"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "collecteur",
+"n": 1.0,
+"place": "p_peage"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "choice"
+target = "Haldor, seigneur de la forteresse"
+targets = PackedStringArray("Haldor, seigneur de la forteresse")
+count = 1
+text = "Haldor regarde les sacs que tu as rapportés. « Que faisons-nous de tout cela ? »"
+hint = "Revenir voir Haldor avec les marchandises volées"
+choices = Array[Dictionary]([{
+"key": "rendre",
+"label": "Tout rendre aux caravanes",
+"result": "Haldor hoche la tête. « Bien. Les routes vivent de confiance. » Kharim, Samir et les convoyeurs récupèrent leur dû, et ton nom fait le tour des relais."
+}, {
+"key": "forteresse",
+"label": "Garder le fer pour la forteresse",
+"result": "Haldor sourit. « Le fer sera mieux employé ici. » Les caravanes récupèrent le sel et le blé, mais grommellent en voyant les lingots partir vers la forteresse."
+}, {
+"key": "peage",
+"label": "Créer un vrai péage, juste, pour entretenir la route",
+"result": "Haldor réfléchit longtemps. « Un péage léger, écrit, et qui paie des gardes… Pourquoi pas. » Les marchands paient désormais un peu, mais voyagent en sécurité."
+}])
+extra = {
+"key": "peage",
+"opts": [["Tout rendre aux caravanes", "rendre", "Haldor hoche la tête. « Bien. Les routes vivent de confiance. » Kharim, Samir et les convoyeurs récupèrent leur dû, et ton nom fait le tour des relais."], ["Garder le fer pour la forteresse", "forteresse", "Haldor sourit. « Le fer sera mieux employé ici. » Les caravanes récupèrent le sel et le blé, mais grommellent en voyant les lingots partir vers la forteresse."], ["Créer un vrai péage, juste, pour entretenir la route", "peage", "Haldor réfléchit longtemps. « Un péage léger, écrit, et qui paie des gardes… Pourquoi pas. » Les marchands paient désormais un peu, mais voyagent en sécurité."]]
+}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q032"
+kind = "mission"
+arc = "a4"
+number = 32
+quest_type = "Choix"
+display_name = "Le péage de fer"
+giver = "Haldor, seigneur de la forteresse"
+level = 38
+requirement = ""
+context = "Un « Collecteur » rançonne les convois au col des Monts de Fer en se réclamant de Haldor."
+trigger = "Haldor apprend qu'on usurpe son nom."
+intro = "Un péage à mon nom ? Je n'ai jamais rien réclamé à ceux qui nourrissent ma forteresse. Va au <b>col du péage</b> et ramène-moi ce « Collecteur » — ou ce qu'il en restera."
+goal = "Mettre fin au faux péage du col."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le Collecteur agissait seul, profitant du désordre laissé par Gorvak."
+events = "Combat contre le Collecteur."
+outro = "La route commerciale est rouverte."
+consequences = "La barrière disparaît. Ton choix change la réputation (Garde des Routes, Cercle des Artisans, Pacte des Peuples Libres)."
+link = "Conclusion de l'arc 4."
+reward = {
+"choice": {
+"forteresse": {
+"items": [["mithril", 3.0]],
+"rep": ["artisans", 200.0]
+},
+"peage": {
+"gold": 1200.0,
+"rep": ["garde", 200.0]
+},
+"rendre": {
+"gold": 600.0,
+"rep": ["pacte", 200.0]
+}
+},
+"gold": 3200.0,
+"items": [["mithril", 2.0]],
+"rel": ["Haldor, seigneur de la forteresse", 60.0],
+"xp": 7600.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q031') && sideDoneId('q030')"
+}
+}

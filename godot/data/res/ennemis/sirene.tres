@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "sirene"
+display_name = "Sirène de l'archipel"
+hp = 2000
+damage = 108
+speed = 44.0
+xp = 420
+gold_min = 100
+gold_max = 150
+element = "eau"
+ai = "caster"
+resistances = {
+"eau": 0.8,
+"foudre": -0.5
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 160.0
+attack_cooldown_s = 2.6
+windup_s = 0.6
+radius = 14.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "spellcast",
+"undead": 1.0
+}

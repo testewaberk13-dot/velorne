@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gelee_toxique"
+targets = PackedStringArray("gelee_toxique")
+count = 6
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "gelees"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Gelées toxiques"
+giver = "marais"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Les gelées empoisonnent l'eau du village. Détruis-en <b>6</b>."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 380.0,
+"items": [["potion", 3.0]],
+"xp": 240.0
+}
+lore_status = "PROPOSITION"
+extra = {}

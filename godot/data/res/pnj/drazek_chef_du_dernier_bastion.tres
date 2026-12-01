@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "drazek_chef_du_dernier_bastion"
+display_name = "Drazek, chef du dernier bastion"
+role = "south"
+tile = Vector2(236, 387)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "corrompues",
+"saga": "corrompues",
+"x": 7552.0,
+"y": 12384.0
+}

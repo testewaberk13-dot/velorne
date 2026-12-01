@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal7"
+family = "cristal"
+slot = "C7"
+display_name = "Colosse de cristal"
+role = "Invocation — protège, frappe, se fragmente (12 s)"
+description = "Un colosse de cristal protège et frappe lourdement ; en disparaissant, il explose en éclats."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Colosse de cristal qui protège et frappe."
+catalog_mechanic = "Invocation. Protection + coups + fragmentation."
+catalog_function = "Assemblage de cristaux."
+catalog_visual = "Colosse de cristaux, reflets, noyau."
+catalog_animation = "Assemblage → combats → fragmentation."
+catalog_vfx = "Reflets, éclats, lumière."
+catalog_sound = "Tintements lourds + impacts."
+catalog_impact = "Coups + fragmentation."
+catalog_environment = "Fragments."
+catalog_upgrades = "Durée, force, solidité."
+catalog_interactions = "Terre (plus massif), Lumière (plus brillant)."
+catalog_status = "conforme"
+catalog_name = "Colosse de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3231"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["gem", "fist"]
+}
+source_commit = "08c7b12"

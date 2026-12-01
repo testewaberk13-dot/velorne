@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "orvann_archeologue_du_temple"
+display_name = "Orvann, archéologue du temple"
+role = "south"
+tile = Vector2(236, 459)
+zone = ""
+source_look = "npc_mage"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "temple",
+"saga": "temple",
+"x": 7552.0,
+"y": 14688.0
+}

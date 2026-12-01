@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Games7"
+family = "ames"
+slot = "C7"
+display_name = "Marche des esprits"
+role = "Mobilité — furtivité spectrale (6 s)"
+description = "Ton corps devient éthéré : très rapide et difficile à toucher, laissant une traînée d'esprits."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.352941, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Déplacement en forme d’esprit."
+catalog_mechanic = "Mobilité. Traversée de certains obstacles + furtivité."
+catalog_function = "Transformation en esprit → déplacement → retour."
+catalog_visual = "Forme éthérée translucide."
+catalog_animation = "Transformation → déplacement → retour."
+catalog_vfx = "Traînée éthérée, particules."
+catalog_sound = "Chuchotements + déplacement."
+catalog_impact = "Aucun majeur."
+catalog_environment = "Aucun."
+catalog_upgrades = "Distance, durée, furtivité."
+catalog_interactions = "Ombre (plus furtif), Espace (plus loin)."
+catalog_status = "conforme"
+catalog_name = "Marche des esprits"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1867"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ames",
+"ic": ["ghost", "boot"]
+}
+source_commit = "08c7b12"

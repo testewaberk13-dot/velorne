@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SynergyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "bouclier:lumiere"
+style = "bouclier"
+family = "lumiere"
+display_name = "Impulsion sacrée"
+trigger = "parry"
+mana_cost = 4
+internal_cooldown_s = 2.0
+description = "Les parades réussies libèrent une impulsion qui soigne et repousse."
+effects = Array[ExtResource("ext_1")]([])
+extra = {}

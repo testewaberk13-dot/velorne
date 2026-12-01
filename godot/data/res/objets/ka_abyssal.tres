@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ka_abyssal"
+display_name = "Katana abyssal"
+kind = "weapon"
+slot = "weapon"
+style = "katana"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 30.0
+attack_speed = 1.25
+attack_range = 40.0
+critical_chance = 0.12
+critical_damage = 1.9
+stackable = false
+unique = true
+description = "Failles d'ombre, animations et éveil uniques."
+lore = "Forgé au fond du Gouffre sans Fond, il garde en lui un fragment de l'abîme qui ne demande qu'à s'ouvrir."
+extra = {
+"acquisition": "Spin d'Exception.",
+"activeSkills": ["faille_abyssale"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": {
+"form": "abyssale",
+"req": {
+"mastery": 3.0,
+"mats": {
+"coeur_eveil": 1.0
+}
+}
+},
+"category": "Katana",
+"combatStyle": "katana",
+"durability": 200.0,
+"icon": "Saber",
+"magicSynergies": ["ombre"],
+"passiveEffects": ["abyssRift"],
+"stack": 1.0,
+"tradeRules": "bound",
+"upgradePaths": {
+"type": "awaken"
+},
+"vis": "w_katana_abyss",
+"weaponId": "ka_abyssal",
+"weight": 3.0
+}

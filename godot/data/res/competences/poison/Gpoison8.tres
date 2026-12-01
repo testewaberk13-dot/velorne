@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gpoison8"
+family = "poison"
+slot = "C8"
+display_name = "Miasme ancestral"
+role = "Zone — affaiblit toutes les stats (6 s)"
+description = "Un miasme épais et ancien ronge la force des ennemis : dégâts, défense et vitesse diminuent."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.184314, 0.478431, 0.133333, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Zone de miasme qui affaiblit toutes les stats."
+catalog_mechanic = "Zone. Affaiblissement global + DoT."
+catalog_function = "Miasme dense et nauséeux."
+catalog_visual = "Brume pourpre-verte, particules, corrosion."
+catalog_animation = "Expansion → maintien → dissipation."
+catalog_vfx = "Brume, particules, réduction de stats visuelle."
+catalog_sound = "Sons nauséeux constants."
+catalog_impact = "Affaiblissement + DoT."
+catalog_environment = "Zone de miasme."
+catalog_upgrades = "Force, durée, rayon."
+catalog_interactions = "Malédiction (très fort), Vide (plus absurde)."
+catalog_status = "conforme"
+catalog_name = "Miasme ancestral"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1608"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "poison",
+"ic": ["skull", "cloud"]
+}
+source_commit = "08c7b12"

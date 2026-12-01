@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature10"
+family = "nature"
+slot = "ULT"
+display_name = "Réveil de l'Arbre-Monde"
+role = "Ultime — entrave massive + régénération"
+description = "Un arbre colossal déploie ses racines sur tout le terrain : entrave massive, régénération et frappe finale des racines."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Arbre colossal qui déploie ses racines sur tout le terrain."
+catalog_mechanic = "Ultime. Entrave massive + régénération alliés + frappe finale des racines."
+catalog_function = "Tronc gigantesque + couronne de feuilles + racines animées."
+catalog_visual = "Arbre immense, feuilles lumineuses, racines partout."
+catalog_animation = "Apparition → déploiement des racines → frappe finale."
+catalog_vfx = "Croissance massive, feuilles, lumière, terre."
+catalog_sound = "Grondement ancestral + craquements."
+catalog_impact = "Entrave + soin + frappe."
+catalog_environment = "Forêt massive temporaire."
+catalog_upgrades = "Taille, durée, force."
+catalog_interactions = "Temps (durée), Lumière (plus sacré)."
+catalog_status = "conforme"
+catalog_name = "Réveil de l’Arbre-Monde"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.950"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["leaf", "sun"]
+}
+source_commit = "08c7b12"

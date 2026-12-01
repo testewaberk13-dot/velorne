@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos7"
+family = "chaos"
+slot = "C7"
+display_name = "Bouclier instable"
+role = "Défense — propriété aléatoire (7 s)"
+description = "Un bouclier glitché prend une propriété au hasard : renvoi, absorption, vitesse ou explosion finale."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bouclier qui change de propriétés."
+catalog_mechanic = "Défense. Propriétés aléatoires (renvoi, absorption, explosion…)."
+catalog_function = "Bouclier aux couleurs et formes changeantes."
+catalog_visual = "Bouclier instable, glitchs."
+catalog_animation = "Formation → impacts → changement → dissipation."
+catalog_vfx = "Glitchs, changements."
+catalog_sound = "Sons glitchés + impacts."
+catalog_impact = "Propriétés aléatoires."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, types de propriétés."
+catalog_interactions = "Cristal (plus solide), Vide (plus absurde)."
+catalog_status = "conforme"
+catalog_name = "Bouclier instable"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2275"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["shield", "dice"]
+}
+source_commit = "08c7b12"

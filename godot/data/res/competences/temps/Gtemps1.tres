@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps1"
+family = "temps"
+slot = "C1"
+display_name = "Flèche du temps"
+role = "Projectile — ralentit / fragilise"
+description = "Une flèche d'ambre à rouage file vers la cible : elle ralentit son temps et la rend vulnérable."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Projectile qui ralentit ou accélère."
+catalog_mechanic = "Projectile. Dégâts + ralentissement ou accélération."
+catalog_function = "Flèche de sables temporels."
+catalog_visual = "Flèche or-bleu, sables, distorsion."
+catalog_animation = "Formation → lancement → impact temporel."
+catalog_vfx = "Distorsion, sables, ralentissement visuel."
+catalog_sound = "Tic-tac + impact."
+catalog_impact = "Ralentissement/accélération."
+catalog_environment = "Trace de sables."
+catalog_upgrades = "Force, durée, multi-flèches."
+catalog_interactions = "Glace (plus lent), Foudre (plus rapide)."
+catalog_status = "conforme"
+catalog_name = "Flèche du temps"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2609"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["arrow", "clock"]
+}
+source_commit = "08c7b12"

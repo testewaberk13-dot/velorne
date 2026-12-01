@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere9"
+family = "lumiere"
+slot = "C9"
+display_name = "Forme divine"
+role = "Transformation — puissance + ailes + rayons (10 s)"
+description = "Tu prends une forme divine : ailes, halo, puissance accrue, régénération et rayons autour de toi."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Transformation temporaire en être de lumière."
+catalog_mechanic = "Transformation. Puissance ↑ + pureté + ailes + rayons."
+catalog_function = "Transformation en être de lumière."
+catalog_visual = "Forme de lumière pure, ailes, aura."
+catalog_animation = "Transformation → puissance → retour."
+catalog_vfx = "Aura, ailes, rayons, pureté."
+catalog_sound = "Chœur divin."
+catalog_impact = "Puissance + pureté."
+catalog_environment = "Zone de lumière."
+catalog_upgrades = "Durée, puissance, aura."
+catalog_interactions = "Astrale (plus fort), Temps (durée)."
+catalog_status = "conforme"
+catalog_name = "Forme divine"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2577"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["angel", "crown"]
+}
+source_commit = "08c7b12"

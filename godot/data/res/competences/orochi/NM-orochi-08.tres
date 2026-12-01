@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-orochi-08"
+family = "orochi"
+slot = "C8"
+display_name = "Frappe convergente"
+role = "Convergence sur un point"
+description = "Les têtes frappent ensemble un point au sol : zone élargie par les angles, dégâts concentrés au centre."
+mana_cost = 26
+cooldown_s = 13.0
+color = Color(0.14902, 0.2, 0.113725, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 16
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Les têtes désignées frappent simultanément un point au sol. Plus les angles sont différents, plus la zone d'impact est large ; les dégâts restent concentrés au centre."
+catalog_visual = "Convergence visible des cous vers un seul point."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Frappe convergente"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.82"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "orochi",
+"ic": ["cross", "fang"],
+"no": 8.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F, 16); NK.delayed({ r: 66, delay: 0.55, mult: 0.55 * k, kb: 60, cross: 1, onHit: (P2, E2, m) => { nmAoe(P2, m.x, m.y, 26, E, 1.3 * k, { kb: 90 }); shake(5); } })(P, E); }"
+}
+}
+source_commit = "08c7b12"

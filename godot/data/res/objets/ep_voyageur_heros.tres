@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ep_voyageur_heros"
+display_name = "Lame du héros voyageur"
+kind = "weapon"
+slot = "weapon"
+style = "epee"
+rarity = 3
+rank = ""
+price = 0
+base_damage = 24.0
+attack_speed = 1.0
+attack_range = 40.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Forme finale de la lignée du voyageur."
+lore = "On dit que l'épée choisit son porteur une seconde fois, quand il a prouvé sa valeur."
+extra = {
+"acquisition": "Évolution chez le forgeron.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Épée bâtarde",
+"combatStyle": "epee",
+"durability": 200.0,
+"icon": "Sword05",
+"magicSynergies": [],
+"passiveEffects": ["keenEdge", "parryCounter"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_longsword",
+"weaponId": "ep_voyageur_heros",
+"weight": 3.0
+}

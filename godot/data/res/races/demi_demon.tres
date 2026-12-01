@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="RaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/race_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "demi_demon"
+display_name = "Demi-démon"
+origin = "Nés d'une lignée humaine marquée par un pacte infernal, les demi-démons sont craints et rejetés. Leur sang brûle d'une magie sombre qu'ils doivent apprendre à dompter."
+resistances = {
+"feu": 0.2,
+"lumiere": -0.25,
+"ombre": 0.2
+}
+traits = PackedStringArray("Puissance magique +5, mana +10", "Les dégâts de feu et d\'ombre infligés +10 %", "Vaincre un ennemi rend 2 de mana")
+weaknesses = PackedStringArray("Grande faiblesse à la lumière : −25 %.")
+extra = {
+"active": {
+"cd": 60.0,
+"desc": "Sacrifie 15 % des PV : puissance magique +35 % et dégâts +15 % pendant 10 s.",
+"id": "pacte",
+"n": "Pacte infernal"
+},
+"beard": true,
+"faces": {
+"f": ["hd_hf1", "hd_hf2"],
+"m": ["hd_hm1", "hd_hm2"]
+},
+"flags": {
+"darkBonus": 0.1,
+"killMana": 2.0
+},
+"growth": {
+"atk": 2.0,
+"hp": 11.0,
+"mag": 2.6,
+"mp": 7.0
+},
+"growthText": "Évolue vers la magie sombre : +2,6 puissance magique par niveau.",
+"hornNames": {
+"horns_back": "Cornes en arrière",
+"horns_curled": "Cornes enroulées"
+},
+"horns": ["horns_curled", "horns_back"],
+"mods": {
+"crit": 0.02,
+"mag": 5.0,
+"maxmp": 10.0
+},
+"nose": true,
+"physique": "Cornes, queue, peau aux teintes infernales (pourpre, cendre, braise).",
+"short": "Héritiers d'un pacte ancien",
+"skins": ["demon_crimson", "demon_ember", "demon_violet", "demon_ash", "demon_obsidian", "lavender"],
+"tail": "tail_lizard",
+"wings": true
+}

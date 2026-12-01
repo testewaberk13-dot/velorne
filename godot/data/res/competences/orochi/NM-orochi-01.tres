@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-orochi-01"
+family = "orochi"
+slot = "C1"
+display_name = "Morsure du premier chef"
+role = "Morsure en ligne courte"
+description = "Une tête jaillit et mord en ligne courte. Sur une cible marquée par une autre tête : impact de suivi."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.14902, 0.2, 0.113725, 1)
+skill_type = "offensive"
+gain = 6
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Une tête jaillit devant le joueur et mord une cible en ligne courte. Si la cible est marquée par une autre tête, la morsure inflige un impact de suivi."
+catalog_visual = "Tête écailleuse sombre, mâchoire cerclée de motifs anciens ; claquement sec."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Morsure du premier chef"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.40"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "orochi",
+"ic": ["fang"],
+"no": 1.0,
+"raw": {
+"__fn__": "(P, E) => { const t = nmTarget(P, E, 90); const a = t ? Math.atan2(t.y - P.y, t.x - P.x) : E.a; let hit = false;
+        for (const e of near(P.x + Math.cos(a) * 40, P.y + Math.sin(a) * 40, 34)) { hit = bite(P, e, E, 1.15, { kb: 70 }) || hit; if (nmMarked(e, F)) { later(() => bite(P, e, E, 0.6, { ox: 12 }), 160); e.nmMark = null; } else nmMark(P, e, F, 5); }
+        if (!hit) mfx({ life: 0.2, x: P.x, y: P.y, big: 1, passes: ['glow'], upd() { }, draw(m, ctx, cx, cy) { headLine(P, P.x + Math.cos(a) * 60, P.y + Math.sin(a) * 60, m.t)(ctx, cx, cy); } }); }"
+}
+}
+source_commit = "08c7b12"

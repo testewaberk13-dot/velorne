@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "sylphe_cristal"
+display_name = "Sylphe de cristal"
+hp = 460
+damage = 44
+speed = 78.0
+xp = 120
+gold_min = 30
+gold_max = 50
+element = ""
+ai = "flyer"
+resistances = {
+"vent": 0.6
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 0.0
+attack_cooldown_s = 0.0
+windup_s = 0.0
+radius = 10.0
+source_look = "bat"
+region = ""
+extra = {
+"bh": 8.0,
+"bw": 14.0,
+"fly": 1.0,
+"undead": 1.0
+}

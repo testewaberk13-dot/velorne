@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature2"
+family = "nature"
+slot = "C2"
+display_name = "Racines voraces"
+role = "Immobilisation — dégâts progressifs"
+description = "Des racines jaillissent du sol, entravent plusieurs ennemis et les rongent progressivement."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Racines qui entravent plusieurs ennemis."
+catalog_mechanic = "Immobilisation. Dégâts progressifs."
+catalog_function = "Vrilles épaisses sous le sol."
+catalog_visual = "Racines brunes et vertes, sève."
+catalog_animation = "Remontée → étreinte → relâchement."
+catalog_vfx = "Particules de terre, sève."
+catalog_sound = "Craquements de bois + serrage."
+catalog_impact = "Immobilisation + DoT."
+catalog_environment = "Racines au sol."
+catalog_upgrades = "Nombre, durée, dégâts."
+catalog_interactions = "Terre (plus solides), Sang (drain)."
+catalog_status = "conforme"
+catalog_name = "Racines voraces"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.846"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["chain", "leaf"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnecromancie1"
+family = "necromancie"
+slot = "C1"
+display_name = "Trait d'os"
+role = "Projectile — peut relever un squelette"
+description = "Un javelot d'os file vers la cible ; il a une chance de relever un petit squelette de ses restes."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.290196, 0.415686, 0.0705882, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Projectile d’os tranchant."
+catalog_mechanic = "Projectile. Dégâts + possible invocation mineure."
+catalog_function = "Formation d’un os → lancement."
+catalog_visual = "Os blanc-gris, vert putride, traînée."
+catalog_animation = "Formation → lancement → impact."
+catalog_vfx = "Fragments d’os, poussière."
+catalog_sound = "Grincement + impact."
+catalog_impact = "Dégâts + possible petit mort-vivant."
+catalog_environment = "Os au sol."
+catalog_upgrades = "Fragments, invocation, multi-traits."
+catalog_interactions = "Terre (plus solides), Poison (plus toxiques)."
+catalog_status = "conforme"
+catalog_name = "Trait d’os"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2061"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "necromancie",
+"ic": ["bone"]
+}
+source_commit = "08c7b12"

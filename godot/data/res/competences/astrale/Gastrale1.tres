@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gastrale1"
+family = "astrale"
+slot = "C1"
+display_name = "Projection astrale"
+role = "Projectile — écho de projection"
+description = "Une étoile filante file vers la cible ; sa projection astrale la frappe une seconde fois un instant plus tard."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.227451, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Projection de l’âme qui attaque."
+catalog_mechanic = "Projectile/invocation. Dégâts + projection."
+catalog_function = "Âme projetée qui frappe."
+catalog_visual = "Forme semi-transparente violette-bleue, étoiles."
+catalog_animation = "Projection → frappe → retour."
+catalog_vfx = "Particules d’étoiles, traînée, lumière."
+catalog_sound = "Chuchotements cosmiques + impact."
+catalog_impact = "Dégâts astraux."
+catalog_environment = "Trace astrale."
+catalog_upgrades = "Force, multi-projections, durée."
+catalog_interactions = "Âmes (très fort), Lumière (plus pure)."
+catalog_status = "conforme"
+catalog_name = "Projection astrale"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3017"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "astrale",
+"ic": ["star"]
+}
+source_commit = "08c7b12"

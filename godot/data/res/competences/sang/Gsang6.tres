@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gsang6"
+family = "sang"
+slot = "C6"
+display_name = "Marionnettes de sang"
+role = "Contrôle — dégâts partagés (4 s)"
+description = "Des fils de sang lient les ennemis entre eux : ils sont entravés et partagent les dégâts qu'ils subissent."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.478431, 0.0588235, 0.109804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ennemis liés par le sang et partiellement contrôlés."
+catalog_mechanic = "Contrôle. Limitation + dégâts partagés."
+catalog_function = "Liens de sang qui contrôlent partiellement."
+catalog_visual = "Liens, gouttes, pulsations."
+catalog_animation = "Connexion → contrôle → rupture."
+catalog_vfx = "Liens, pulsations."
+catalog_sound = "Battements synchronisés."
+catalog_impact = "Contrôle partiel."
+catalog_environment = "Traces."
+catalog_upgrades = "Nombre, durée, force."
+catalog_interactions = "Âmes (plus fort), Illusion (plus trompeur)."
+catalog_status = "conforme"
+catalog_name = "Marionnettes de sang"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1446"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "sang",
+"ic": ["chain", "user"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "da_crepuscule"
+display_name = "Dagues du crépuscule"
+kind = "weapon"
+slot = "weapon"
+style = "dagues"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 18.0
+attack_speed = 1.75
+attack_range = 28.0
+critical_chance = 0.22
+critical_damage = 2.0
+stackable = false
+unique = true
+description = "Combinaison de lumière et d'ombre, déplacements et attaques exclusifs."
+lore = "L'une fut forgée à midi, l'autre à minuit. Ensemble, elles tranchent ce qui est entre les deux."
+extra = {
+"acquisition": "Spin d'Exception.",
+"activeSkills": ["pas_crepuscule"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": {
+"form": "crepuscule",
+"req": {
+"mastery": 3.0,
+"mats": {
+"coeur_eveil": 1.0
+}
+}
+},
+"category": "Doubles dagues",
+"combatStyle": "dagues",
+"durability": 200.0,
+"icon": "Dagger08",
+"magicSynergies": ["lumiere", "ombre"],
+"passiveEffects": ["twilight"],
+"stack": 1.0,
+"tradeRules": "bound",
+"upgradePaths": {
+"type": "awaken"
+},
+"vis": "w_dagger_twilight",
+"weaponId": "da_crepuscule",
+"weight": 3.0
+}

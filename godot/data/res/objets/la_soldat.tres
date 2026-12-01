@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "la_soldat"
+display_name = "Lance du soldat"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 1
+rank = ""
+price = 0
+base_damage = 12.0
+attack_speed = 0.95
+attack_range = 52.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Estocs simples."
+lore = "L'arme de la milice de Brumeval."
+extra = {
+"acquisition": "Équipement de départ, marchands.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Lance courte",
+"combatStyle": "lance",
+"durability": 200.0,
+"icon": "Pike",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"next": "la_chasseur",
+"req": {
+"gold": 200.0,
+"mastery": 2.0,
+"mats": {
+"acier": 3.0,
+"bois_ancien": 2.0
+},
+"up": 5.0
+},
+"type": "evolve"
+},
+"vis": "w_spear",
+"weaponId": "la_soldat",
+"weight": 3.0
+}

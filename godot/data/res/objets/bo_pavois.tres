@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "bo_pavois"
+display_name = "Pavois"
+kind = "weapon"
+slot = "weapon"
+style = "bouclier"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 11.0
+attack_speed = 0.85
+attack_range = 30.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Très grand bouclier : blocage maximal, plus lent."
+lore = "Un mur qu'on porte avec soi."
+extra = {
+"acquisition": "Fabrication, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"block": 0.92,
+"category": "Pavois",
+"combatStyle": "bouclier",
+"durability": 200.0,
+"icon": "ShieldCrestedCrown",
+"magicSynergies": [],
+"passiveEffects": ["heavyGuard"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "shield_scutum",
+"weaponId": "bo_pavois",
+"weight": 7.0
+}

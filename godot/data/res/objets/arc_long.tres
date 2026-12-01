@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "arc_long"
+display_name = "Arc long"
+kind = "weapon"
+slot = "weapon"
+style = "arc"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 15.0
+attack_speed = 0.8
+attack_range = 260.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Portée et dégâts accrus, tir plus lent."
+lore = "Taillé dans un if centenaire."
+extra = {
+"acquisition": "Fabrication, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Arc long",
+"combatStyle": "arc",
+"durability": 200.0,
+"icon": "BowLong",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_bow_great",
+"weaponId": "arc_long",
+"weight": 3.0
+}

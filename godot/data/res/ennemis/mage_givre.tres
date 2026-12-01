@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "mage_givre"
+display_name = "Mage du givre"
+hp = 300
+damage = 36
+speed = 44.0
+xp = 96
+gold_min = 28
+gold_max = 46
+element = ""
+ai = "caster"
+resistances = {
+"feu": -0.4,
+"glace": 0.9
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 160.0
+attack_cooldown_s = 2.6
+windup_s = 0.6
+radius = 14.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "spellcast",
+"undead": 1.0
+}

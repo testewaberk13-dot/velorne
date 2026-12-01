@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glave10"
+family = "lave"
+slot = "ULT"
+display_name = "Cœur du cataclysme"
+role = "Ultime — cratères, colonne de magma"
+description = "Le terrain se fissure, plusieurs cratères éruptent puis une colonne de magma géante jaillit : dégâts massifs, terrain transformé."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.541176, 0.12549, 0.0313726, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Éruption massive avec plusieurs cratères."
+catalog_mechanic = "Ultime. Dégâts massifs + zones de lave + terrain transformé."
+catalog_function = "Terrain se fissure → cratères → colonne de magma."
+catalog_visual = "Fissures, cratères, colonne de magma géante, fumée massive."
+catalog_animation = "Fissuration → éruptions → colonne finale."
+catalog_vfx = "Fumée, lumière, éclaboussures massives, terrain transformé."
+catalog_sound = "Grondement apocalyptique + éruptions."
+catalog_impact = "Dégâts massifs + zones dangereuses."
+catalog_environment = "Terrain volcanique temporaire."
+catalog_upgrades = "Zone, durée, force."
+catalog_interactions = "Terre (plus de roches), Chaos (éruptions aléatoires)."
+catalog_status = "conforme"
+catalog_name = "Cœur du cataclysme"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1222"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lave",
+"ic": ["mountain", "meteor"]
+}
+source_commit = "08c7b12"

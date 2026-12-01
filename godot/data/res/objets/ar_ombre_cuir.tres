@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ar_ombre_cuir"
+display_name = "Cuir de l'ombre"
+kind = "armor"
+slot = "torso"
+style = ""
+rarity = 3
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = ""
+lore = "Teint d'une encre qui boit la lumière."
+extra = {
+"c": {
+"color_1": "black",
+"color_2": "iron"
+},
+"cat": "special",
+"crit": 0.03,
+"def": 7.0,
+"durability": 250.0,
+"icon": "ArmorLeatherHardStudded",
+"lpc": "leather",
+"mdef": 4.0,
+"res": {
+"ombre": 0.1
+},
+"set": "ombre",
+"stack": 1.0,
+"tradeRules": "tradable",
+"weight": 2.0
+}

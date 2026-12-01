@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps4"
+family = "temps"
+slot = "C4"
+display_name = "Rembobinage mineur"
+role = "Utilitaire — retour 2,5 s en arrière"
+description = "Tu remontes le temps de 2,5 secondes : tu retrouves ta position et la vie que tu avais alors."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Rembobinage court de la position ou d’une action."
+catalog_mechanic = "Mobilité/utilitaire. Retour en arrière court."
+catalog_function = "Rembobinage de 1-2 secondes."
+catalog_visual = "Distorsion, sables, images fantômes."
+catalog_animation = "Activation → rembobinage → stabilisation."
+catalog_vfx = "Images fantômes, sables, distorsion."
+catalog_sound = "Rembobinage sonore."
+catalog_impact = "Retour."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, distance, multi-usages."
+catalog_interactions = "Espace (plus loin), Ombre (plus furtif)."
+catalog_status = "conforme"
+catalog_name = "Rembobinage mineur"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2648"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["rewind", "clock"]
+}
+source_commit = "08c7b12"

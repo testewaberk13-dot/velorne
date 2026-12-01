@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos5"
+family = "chaos"
+slot = "C5"
+display_name = "Invocation chaotique"
+role = "Invocation — créature instable (10 s)"
+description = "Une créature aux formes et couleurs changeantes surgit : chacune de ses attaques a un effet imprévisible."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Invocation d’une créature dont la forme et les attaques changent."
+catalog_mechanic = "Invocation. Créature instable."
+catalog_function = "Apparition d’une créature mutante."
+catalog_visual = "Créature aux formes et couleurs changeantes."
+catalog_animation = "Apparition → mutations → dissipation."
+catalog_vfx = "Mutations constantes, glitchs."
+catalog_sound = "Sons de mutation + attaques."
+catalog_impact = "Attaques imprévisibles."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Durée, force, mutations."
+catalog_interactions = "Nature (plus organique), Démoniaque (plus démoniaque)."
+catalog_status = "conforme"
+catalog_name = "Invocation chaotique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2249"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["dice", "ghost"]
+}
+source_commit = "08c7b12"

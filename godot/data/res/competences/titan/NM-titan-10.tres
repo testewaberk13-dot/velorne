@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-titan-10"
+family = "titan"
+slot = "C11"
+display_name = "Rupture d'inertie"
+role = "Libère toute l'inertie"
+description = "Libère d'un coup l'inertie accumulée en une onde au sol : plus elle est haute, plus l'onde est large ; la jauge retombe à zéro."
+mana_cost = 34
+cooldown_s = 20.0
+color = Color(0.262745, 0.219608, 0.298039, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Libère d'un seul coup l'inertie accumulée en une frappe au sol ou une charge courte. Plus l'inertie est haute, plus l'onde physique est large ; la jauge retombe à zéro."
+catalog_visual = "Compression du corps puis relâchement brutal, anneau de pression."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Rupture d'inertie"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.242"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "titan",
+"ic": ["wave", "meteor"],
+"no": 10.0,
+"raw": {
+"__fn__": "(P, E) => { const v = inr(P); nmSet(P, F, 0); const R = 40 + v * 1.1; NK.nova({ r: R, hitM: 0.7 + v / 45, kb: 100 + v * 2, shk: 3 + v / 14, rings: 4 })(P, E); num(P.x, P.y - 44, 'Inertie ' + Math.round(v), p()[4]); }"
+}
+}
+source_commit = "08c7b12"

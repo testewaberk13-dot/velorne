@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_tombe"
+targets = PackedStringArray("p_tombe")
+count = 1
+text = "La couronne du médaillon s'emboîte exactement dans celle gravée sur la pierre. Un déclic : une petite niche s'ouvre, vide, couverte de poussière."
+hint = "Poser le médaillon sur la tombe sans nom"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "choice"
+target = "neria"
+targets = PackedStringArray("neria")
+count = 1
+text = "Néria écoute, les yeux brillants. « La famille de Bérick gardait la clé de cette tombe. Que faisons-nous du médaillon ? »"
+hint = "Raconter à Néria ce que tu as trouvé"
+choices = Array[Dictionary]([{
+"key": "tombe",
+"label": "Le laisser dans la niche, sur la tombe",
+"result": "Néria referme doucement la niche. « Les gardiens ont fini leur garde. » Bérick, quand il l'apprendra, pleurera un peu, puis rira beaucoup."
+}, {
+"key": "berick",
+"label": "Le rapporter à Bérick",
+"result": "Néria acquiesce. « C'est son histoire. » Bérick portera désormais le médaillon au cou, en racontant à ses clients qu'il descend d'une lignée de gardiens."
+}, {
+"key": "relique",
+"label": "Le confier à Séraphine, la spécialiste des reliques",
+"result": "Néria hésite, puis accepte. « Séraphine saura ce qu'il vaut. » Séraphine découvre que la couronne fendue est une clé d'Aether, et te remercie par un présent."
+}])
+extra = {
+"key": "medaillon",
+"opts": [["Le laisser dans la niche, sur la tombe", "tombe", "Néria referme doucement la niche. « Les gardiens ont fini leur garde. » Bérick, quand il l'apprendra, pleurera un peu, puis rira beaucoup."], ["Le rapporter à Bérick", "berick", "Néria acquiesce. « C'est son histoire. » Bérick portera désormais le médaillon au cou, en racontant à ses clients qu'il descend d'une lignée de gardiens."], ["Le confier à Séraphine, la spécialiste des reliques", "relique", "Néria hésite, puis accepte. « Séraphine saura ce qu'il vaut. » Séraphine découvre que la couronne fendue est une clé d'Aether, et te remercie par un présent."]]
+}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q058"
+kind = "mission"
+arc = "a8"
+number = 58
+quest_type = "Choix"
+display_name = "Le médaillon de Bérick"
+giver = "berick2"
+level = 10
+requirement = ""
+context = "Le médaillon de Bérick porte la couronne fendue de la tombe sans nom. Sa famille gardait une tombe à Brumeval."
+trigger = "Bérick a appris ce que tu as découvert au cimetière."
+intro = "On m'a raconté, pour la tombe sans nom. Ma mère gardait quelque chose, et je n'ai jamais su quoi. Je n'ose pas y retourner. Emporte le médaillon à <b>Néria</b>, à Brumeval : elle connaît chaque tombe. Décidez ensemble de ce qu'il faut en faire."
+goal = "Rapporter le médaillon de Bérick au cimetière de Brumeval."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "La couronne fendue est aussi une clé : la tombe sans nom avait des gardiens."
+events = "Retour au cimetière oublié."
+outro = "L'histoire de la famille de Bérick est connue."
+consequences = "Selon ton choix, le médaillon reste sur la tombe, revient à Bérick ou devient une relique étudiée."
+link = "Destinée personnelle de Bérick (arc 1)."
+reward = {
+"choice": {
+"berick": {
+"gold": 300.0,
+"rel": ["berick2", 80.0]
+},
+"relique": {
+"items": [["eclat_exception", 1.0]]
+},
+"tombe": {
+"rep": ["voile", 80.0]
+}
+},
+"gold": 500.0,
+"rel": ["berick2", 60.0],
+"rep": ["archives", 60.0],
+"xp": 1200.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q005') && narrDone('q006')"
+}
+}

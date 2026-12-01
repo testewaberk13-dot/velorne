@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/metal/Gmetal10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "metal"
+display_name = "Métal"
+tier = 2
+color = Color(0.752941, 0.784314, 0.831373, 1)
+is_new = false
+element = "terre"
+category = "elem"
+description = "L'acier vivant : lames multiples et armure."
+ultimate_name = "Tempête d'acier"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Matière forgée, armes, alliages, densité, précision, magnétisation, construction. Surfaces réfléchissantes, engrenages, fragments, lignes géométriques, étincelles."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.965"
+extra = {
+"aff": "terre",
+"rgb": "192,200,212",
+"spells": [{
+"cd": 3.0,
+"d": "Trois lames d'acier en éventail.",
+"k": "proj",
+"mp": 14.0,
+"multi": 3.0,
+"n": "Lames d'acier",
+"p": 0.7
+}, {
+"cd": 7.0,
+"d": "Des épées tombent du ciel sur la cible.",
+"fx": "flash",
+"k": "burst",
+"mp": 22.0,
+"n": "Pluie de lames",
+"p": 1.35,
+"r": 50.0
+}, {
+"buff": {
+"def": 0.5
+},
+"cd": 15.0,
+"d": "Défense +50 % et bouclier d'acier pendant 8 s.",
+"dur": 8.0,
+"k": "buff",
+"mp": 22.0,
+"n": "Armure de fer",
+"shield": 1.0
+}]
+}

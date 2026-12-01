@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gson7"
+family = "son"
+slot = "C7"
+display_name = "Bouclier sonore"
+role = "Défense — absorbe et renvoie (8 s)"
+description = "Des ondes concentriques t'entourent : elles dévient les projectiles et renvoient une partie des coups."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.776471, 0.588235, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bouclier d’ondes qui absorbe et renvoie."
+catalog_mechanic = "Défense. Absorption + renvoi sonore."
+catalog_function = "Bouclier d’ondes."
+catalog_visual = "Bouclier d’ondes, couleurs, vibration."
+catalog_animation = "Formation → impacts → renvoi."
+catalog_vfx = "Ondes, vibration, renvoi."
+catalog_sound = "Sons d’absorption + renvoi."
+catalog_impact = "Absorption + renvoi."
+catalog_environment = "Aucun."
+catalog_upgrades = "Absorption, renvoi, durée."
+catalog_interactions = "Cristal (plus solide), Métal (plus résonnant)."
+catalog_status = "conforme"
+catalog_name = "Bouclier sonore"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3367"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "son",
+"ic": ["shield", "wave"]
+}
+source_commit = "08c7b12"

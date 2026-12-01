@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque4"
+family = "demoniaque"
+slot = "C4"
+display_name = "Flammes de l'enfer"
+role = "Zone — brûlure d'âme + corruption (4 s)"
+description = "Des flammes noires et rouges jaillissent du sol et brûlent l'âme autant que la chair."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Flammes démoniaques qui brûlent l’âme."
+catalog_mechanic = "Zone ou projectile. Dégâts + corruption + brûlure d’âme."
+catalog_function = "Flammes noires-rouges."
+catalog_visual = "Flammes démoniaques, noir et rouge, corruption."
+catalog_animation = "Projection ou zone → combustion → corruption."
+catalog_vfx = "Flammes, corruption, âmes qui brûlent."
+catalog_sound = "Rugissement de flammes + rires."
+catalog_impact = "Brûlure d’âme + corruption."
+catalog_environment = "Zone corrompue."
+catalog_upgrades = "Dégâts, corruption, zone."
+catalog_interactions = "Feu (plus chaude), Âmes (plus forte)."
+catalog_status = "conforme"
+catalog_name = "Flammes de l’enfer"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2372"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["fire", "skull"]
+}
+source_commit = "08c7b12"

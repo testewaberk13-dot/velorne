@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Grunes6"
+family = "runes"
+slot = "C6"
+display_name = "Mur runique"
+role = "Défense — bloque et repousse (6 s)"
+description = "Un mur de pierre gravée surgit devant toi : il bloque le passage et repousse ceux qui le touchent."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.164706, 0.478431, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Mur de runes qui bloque et active des effets."
+catalog_mechanic = "Défense. Blocage + effets au contact."
+catalog_function = "Mur de runes."
+catalog_visual = "Mur de runes, lumière, glyphes."
+catalog_animation = "Inscription → érection → fin."
+catalog_vfx = "Lumière, runes, effets."
+catalog_sound = "Chant + activation."
+catalog_impact = "Blocage + effets."
+catalog_environment = "Mur temporaire."
+catalog_upgrades = "Solidité, effets, taille."
+catalog_interactions = "Terre (plus solide), Métal (plus dur)."
+catalog_status = "conforme"
+catalog_name = "Mur runique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3626"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "runes",
+"ic": ["wall", "rune"]
+}
+source_commit = "08c7b12"

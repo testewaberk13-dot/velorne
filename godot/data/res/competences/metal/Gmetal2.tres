@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmetal2"
+family = "metal"
+slot = "C2"
+display_name = "Arsenal flottant"
+role = "Invocation — 4 lames en orbite (9 s)"
+description = "Quatre lames d'acier tournent autour de toi, frappent les ennemis proches et te protègent."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.415686, 0.454902, 0.509804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Lames métalliques en orbite qui attaquent."
+catalog_mechanic = "Invocation offensive. Attaques successives + protection périphérique."
+catalog_function = "Armes suspendues en formation orbitale."
+catalog_visual = "Lames d’acier flottantes, reflets, étincelles."
+catalog_animation = "Apparition → orbite → attaques → dissipation."
+catalog_vfx = "Étincelles, reflets dynamiques."
+catalog_sound = "Cliquetis d’armes + sifflements."
+catalog_impact = "Coups successifs."
+catalog_environment = "Fragments."
+catalog_upgrades = "Nombre, vitesse, dégâts."
+catalog_interactions = "Foudre (électrifiées), Chaos (imprévisibles)."
+catalog_status = "conforme"
+catalog_name = "Arsenal flottant"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.982"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "metal",
+"ic": ["blade", "shield"]
+}
+source_commit = "08c7b12"

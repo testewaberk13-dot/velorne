@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_etang"
+targets = PackedStringArray("p_etang")
+count = 1
+text = "Coincée sous la pierre gravée, une page du registre : « An 187 — Naissance de Néria, fille du fossoyeur. La brume est montée du cimetière cette nuit-là. »"
+hint = "Une page près de l'étang, à l'ouest de la forêt"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["brume_187", "Le registre note une brume montée du cimetière à la naissance de Néria (an 187)."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_chene"
+targets = PackedStringArray("p_chene")
+count = 1
+text = "Prise dans les rubans, une page : « An 201 — Torven et Liora se promettent l'un à l'autre. Mariage reporté : la brume. »"
+hint = "Une page au Chêne des serments, au cœur de la forêt"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["brume_201", "La brume revient régulièrement dans le registre (an 201)."]
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_borne"
+targets = PackedStringArray("p_borne")
+count = 1
+text = "Au pied de la borne, une page piétinée : « An 214 — L'étranger au sceau noir a demandé la route du désert. Nous la lui avons indiquée. Que l'Aube nous pardonne. »"
+hint = "Une page près de la borne de la route de l'est"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["etranger", "Un « étranger au sceau noir » est passé par Brumeval en l'an 214, vers le désert."]
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "edran"
+targets = PackedStringArray("edran")
+count = 1
+text = "Trois pages… Et celle-ci — l'étranger au sceau noir. Je l'avais oubliée. Ou j'ai voulu l'oublier. Merci, voyageur. Si tu veux comprendre ce qui arrive à Brumeval, parle à ceux dont les noms sont sur ces pages : <b>Néria</b>, <b>Torven</b>, <b>Liora</b>. Et va voir <b>Maëlys</b> : elle se plaint de ses lanternes."
+hint = "Rapporter les pages à Édran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q001"
+kind = "mission"
+arc = "a1"
+number = 1
+quest_type = "Personnage"
+display_name = "Le registre d'Édran"
+giver = "edran"
+level = 2
+requirement = ""
+context = "Les gobelins du camp de l'est ont pillé la maison d'Édran, l'archiviste. Les pages du registre de Brumeval ont été dispersées dans la forêt."
+trigger = "Édran t'interpelle à ton retour au village, une page déchirée à la main."
+intro = "Voyageur ! Pardonne-moi. Les gobelins ont saccagé ma maison. Le <b>registre de Brumeval</b> — deux siècles d'histoire — a été arraché page par page. J'en ai retrouvé une près de la porte. Les autres doivent être dans la forêt : près de l'<b>étang</b>, peut-être au <b>Chêne des serments</b>, ou le long de la <b>route de l'est</b>."
+goal = "Retrouver trois pages du registre dans la forêt."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6")])
+discoveries = "La brume du cimetière revient depuis des décennies. Un étranger porteur d'un sceau noir est passé par le village en route vers le désert."
+events = "Aucun combat obligatoire ; la forêt reste dangereuse autour des pages."
+outro = "Édran recopie les pages retrouvées dans un nouveau registre."
+consequences = "Édran devient une source d'informations sur l'histoire de Brumeval. Les missions de Maëlys, Torven, Liora et Néria deviennent disponibles."
+link = "Pose le mystère de l'arc : la brume, et l'étranger au sceau noir (lien avec la trame de Malvorak)."
+reward = {
+"gold": 80.0,
+"items": [["potion", 2.0]],
+"rel": ["edran", 40.0],
+"rep": ["archives", 50.0],
+"xp": 120.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => hasStyleAny(G.player) && G.quests.main >= 1"
+}
+}

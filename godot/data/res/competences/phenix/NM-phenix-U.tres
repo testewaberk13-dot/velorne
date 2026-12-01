@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-phenix-U"
+family = "phenix"
+slot = "ULT"
+display_name = "Seconde Aube"
+role = "Dispersion puis explosion en anneaux"
+description = "Le joueur se consume, se disperse en une nuée de cendres sur une grande zone puis se reconstitue au centre d'une explosion en anneaux ; jauge partiellement restaurée."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.556863, 0.109804, 0.0313726, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Le joueur se consume volontairement, se disperse en une nuée de cendres couvrant une grande zone puis se reconstitue au centre d'une explosion en anneaux. Les ennemis marqués subissent plusieurs vagues ; le joueur revient avec une jauge partiellement restaurée."
+catalog_visual = "Séquence de désagrégation, cœur incandescent, renaissance en plusieurs couronnes de plumes."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Seconde Aube"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.174"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "dégâts en vagues, aucun contrôle",
+"fam": "phenix",
+"ic": ["sun", "wings"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { P.iframes = Math.max(P.iframes, 2.2); P.nmHidden = G.t + 1.4; flashScreen(p()[3], 0.4); sfx(F + '_u');
+      NK.zone({ where: 'self', r: 150, delay: 0.1, dur: 1.4, tick: 0.35, mult: 0.25, fn: (P2, e) => nmMark(P2, e, F, 4) })(P, E);
+      for (let w = 0; w < 3; w++) later(() => { const R = 60 + w * 50; shake(7); ring(P.x, P.y, R, p()[3], 0.5, 5); for (const e of near(P.x, P.y, R)) nmHit(P, e, E, nmMarked(e, F) ? 1.8 : 1.2, { kb: 140, st: 'burn' }); nmFx(P.x, P.y, F, 20, 60); }, 1500 + w * 260);
+      later(() => nmGain(P, F, 50), 2300); }"
+}
+}
+source_commit = "08c7b12"

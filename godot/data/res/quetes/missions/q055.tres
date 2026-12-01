@@ -1,0 +1,85 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_borne"
+targets = PackedStringArray("p_borne")
+count = 1
+text = "Sous le mot « Arkhan » gratté, un autre nom avait été gravé, plus ancien. Effacé lui aussi, de la même main."
+hint = "Examiner la borne de la route de l'est, près de Brumeval"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_voile"
+targets = PackedStringArray("p_voile")
+count = 1
+text = "La même longueur de nom, la même entaille en biais au début."
+hint = "Examiner la borne du Voile"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_crypte"
+targets = PackedStringArray("p_crypte")
+count = 1
+text = "Sept tombes, sept fois la même entaille. Le Sans-Nom efface son propre nom, partout où il l'a laissé."
+hint = "Examiner les tombes de la crypte du bastion"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["propre_nom", "Le Sans-Nom efface son propre nom partout où il l'a autrefois écrit."]
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "edran"
+targets = PackedStringArray("edran")
+count = 1
+text = "Son propre nom ? Alors il a vécu ici, un jour. J'ai cherché dans tous les registres : chaque page où ce nom aurait dû figurer a été découpée. Proprement. De l'intérieur de ma maison. Je n'ai jamais rien vu."
+hint = "Interroger Édran, à Brumeval"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q055"
+kind = "mission"
+arc = "a7"
+number = 55
+quest_type = "Mystère"
+display_name = "Les noms grattés"
+giver = "Morwen, veilleuse du Voile"
+level = 62
+requirement = ""
+context = "Partout où le Sans-Nom passe, un nom est gratté au couteau. Morwen pense que c'est toujours le même."
+trigger = "Morwen a appris ce qui s'est passé dans la crypte."
+intro = "Le Sans-Nom efface un nom. Toujours le même, j'en suis sûre. Compare les traces : la <b>borne de la route de l'est</b>, près de Brumeval, la <b>borne du Voile</b>, la <b>crypte du bastion</b>. Puis va voir l'archiviste de Brumeval, <b>Édran</b>."
+goal = "Comparer les noms grattés et interroger Édran."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6")])
+discoveries = "Le Sans-Nom a vécu à Brumeval et efface toute trace de lui."
+events = "Enquête entre trois régions."
+outro = "Le Sans-Nom n'est plus un étranger : c'est quelqu'un qui est revenu."
+consequences = "Ouvre « Le dernier sceau »."
+link = "Le fil rouge revient à Brumeval."
+reward = {
+"gold": 5000.0,
+"items": [["chronique", 1.0]],
+"rel": ["edran", 40.0],
+"rep": ["archives", 200.0],
+"xp": 12000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q054')"
+}
+}

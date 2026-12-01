@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/son/Gson10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "son"
+display_name = "Son"
+tier = 2
+color = Color(0.992157, 0.901961, 0.541176, 1)
+is_new = false
+element = "vent"
+category = "celeste"
+description = "Les vibrations : ondes, cris et résonances."
+ultimate_name = "Symphonie dévastatrice"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Vibration, onde, résonance qui traverse tout. Rythmée, vibrante. Ondes concentriques, couleurs vibrantes, orbes sonores, distorsions sonores."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3285"
+extra = {
+"aff": "vent",
+"rgb": "253,230,138",
+"spells": [{
+"cd": 3.0,
+"d": "Une onde traverse et repousse en ligne droite.",
+"k": "beam",
+"kb": 220.0,
+"mp": 13.0,
+"n": "Onde sonore",
+"p": 0.9
+}, {
+"cd": 7.0,
+"d": "Un cri assourdissant étourdit les ennemis proches.",
+"k": "nova",
+"mp": 18.0,
+"n": "Cri strident",
+"p": 0.8,
+"r": 75.0,
+"st": "stun"
+}, {
+"cd": 7.0,
+"d": "Une vibration rebondit d'ennemi en ennemi.",
+"k": "chain",
+"mp": 20.0,
+"n": "Résonance",
+"n2": 5.0,
+"p": 1.1,
+"st": "shock"
+}]
+}

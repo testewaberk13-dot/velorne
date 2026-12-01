@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Ggravite3"
+family = "gravite"
+slot = "C3"
+display_name = "Écrasement"
+role = "Contrôle — immobilise + dégâts d'écrasement"
+description = "Une masse invisible s'abat sur la cible : elle est clouée au sol et écrasée."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.290196, 0.333333, 0.407843, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Augmentation soudaine de la gravité sur une cible."
+catalog_mechanic = "Contrôle. Immobilisation + dégâts d’écrasement."
+catalog_function = "Aura de gravité sur la cible."
+catalog_visual = "Aura violet-noir, distorsion, écrasement."
+catalog_animation = "Application → écrasement → relâchement."
+catalog_vfx = "Distorsion, particules, écrasement."
+catalog_sound = "Grondement + écrasement."
+catalog_impact = "Immobilisation + dégâts."
+catalog_environment = "Aucun."
+catalog_upgrades = "Force, durée, multi-cibles."
+catalog_interactions = "Terre (plus fort), Lave (plus chaud)."
+catalog_status = "conforme"
+catalog_name = "Écrasement"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2771"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "gravite",
+"ic": ["arrowdown", "fist"]
+}
+source_commit = "08c7b12"

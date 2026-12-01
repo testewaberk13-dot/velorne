@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-arsenal-U"
+family = "arsenal"
+slot = "ULT"
+display_name = "Testament du Roi déchu"
+role = "Ouverture, condamnation, jugement"
+description = "Trois reliques exécutent une séquence : ouverture (chaînes), condamnation (lames), jugement (marteau). Le décret actif modifie réellement l'ultime : Assaut = dégâts, Garde = égide pour le joueur, Poursuite = zone élargie et marques."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.290196, 0.25098, 0.188235, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Le joueur invoque trois reliques choisies avant le combat. Elles exécutent une séquence commandée : ouverture, condamnation, jugement. Le choix préalable modifie réellement l'ultime et son type de dégâts."
+catalog_visual = "Trône spectral qui se fracture, trois reliques géantes activées à tour de rôle."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Testament du Roi déchu"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.470"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "chaîne : déséquilibre seulement ; jugement : dégâts complets",
+"fam": "arsenal",
+"ic": ["sword", "star"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const d = NM.decree, cx0 = E.tx, cy0 = E.ty; sfx(F + '_u'); flashScreen(p()[3], 0.3); toast('Testament — décret ' + DEC[d], p()[3]);
+      for (const e of near(P.x, P.y, 160)) { if (!nmIsBig(e)) pushE(e, cx0, cy0, -260); else nmCtl(P, e, 'weak', F); }
+      for (let i = 0; i < 6; i++) later(() => { const a = rnd(0, 6.28), x = cx0 + Math.cos(a) * rnd(0, 60), y = cy0 + Math.sin(a) * rnd(0, 36); nmAoe(P, x, y, 30, E, 0.7 * (d === 'assaut' ? 1.3 : 1), { kb: 40, st: d === 'poursuite' ? 'vuln' : null }); ring(x, y, 30, p()[3], 0.25, 2); }, 300 + i * 120);
+      if (d === 'garde') nmGuard(P, { n: 3, a: null, red: 1, dur: 6, col: p()[3] });
+      later(() => hammer(P, E, cx0, cy0, (d === 'assaut' ? 4.4 : 3.6), 0.6), 1100); later(() => { if (d === 'poursuite') nmAoe(P, cx0, cy0, 110, E, 0.9, { kb: 80 }); }, 1800); }"
+}
+}
+source_commit = "08c7b12"

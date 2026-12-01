@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gpoison6"
+family = "poison"
+slot = "C6"
+display_name = "Spores paralysantes"
+role = "Zone — ralentit puis paralyse (5 s)"
+description = "Des spores violettes ralentissent les ennemis et finissent par les paralyser brièvement."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.184314, 0.478431, 0.133333, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Spores qui ralentissent et paralysent progressivement."
+catalog_mechanic = "Zone. Ralentissement → paralysie possible."
+catalog_function = "Nuage de spores."
+catalog_visual = "Spores colorées, particules."
+catalog_animation = "Libération → expansion → effet."
+catalog_vfx = "Particules, ralentissement visuel."
+catalog_sound = "Souffle + particules."
+catalog_impact = "Ralentissement → paralysie."
+catalog_environment = "Zone de spores."
+catalog_upgrades = "Densité, chance de paralysie, durée."
+catalog_interactions = "Glace (plus lent), Temps (synergie)."
+catalog_status = "conforme"
+catalog_name = "Spores paralysantes"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1582"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "poison",
+"ic": ["cloud", "bolt"]
+}
+source_commit = "08c7b12"

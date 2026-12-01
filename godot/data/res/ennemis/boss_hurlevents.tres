@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_hurlevents"
+display_name = "Skald, géant des vents"
+hp = 27600
+damage = 118
+speed = 60.0
+xp = 10800
+gold_min = 600
+gold_max = 900
+element = ""
+ai = "boss"
+resistances = {
+"physique": 0.3,
+"vent": 0.7
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 72.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "orc_warrior"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["loup_vent", "geant_roc"],
+"short": "Skald"
+}

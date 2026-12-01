@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere4"
+family = "lumiere"
+slot = "C4"
+display_name = "Ailes de lumière"
+role = "Mobilité + attaque — vol court, rayons"
+description = "Des ailes de plumes lumineuses te portent en avant ; le passage blesse et éblouit."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ailes de lumière pour mobilité et attaques."
+catalog_mechanic = "Mobilité + attaque. Vol court + rayons."
+catalog_function = "Apparition d’ailes → déplacement + attaques."
+catalog_visual = "Ailes blanc-or, plumes de lumière."
+catalog_animation = "Apparition → vol → rayons → disparition."
+catalog_vfx = "Traînées de lumière, flashs."
+catalog_sound = "Battements + rayons."
+catalog_impact = "Rayons + pureté."
+catalog_environment = "Traces de lumière."
+catalog_upgrades = "Distance, dégâts, durée."
+catalog_interactions = "Vent (plus loin), Astrale (plus spirituel)."
+catalog_status = "conforme"
+catalog_name = "Ailes de lumière"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2512"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["wing", "sun"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "gf_cristal"
+display_name = "Grimoire de Cristal"
+kind = "grimoire"
+slot = ""
+style = ""
+rarity = 4
+rank = ""
+price = 8000
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = "Apprend la famille Cristal (Rare). Elle devient ta seconde magie et se maîtrise comme les autres."
+lore = ""
+extra = {
+"icon": "Scroll0003",
+"learnFam": "cristal",
+"stack": 1.0,
+"tradeRules": "tradable"
+}

@@ -8,6 +8,9 @@ extends Resource
 ## Obscurité ambiante 0..1 (champ dark).
 @export var darkness: float = 0.0
 @export var safe: bool = false
+## Identifiant d'origine dans le jeu web, si l'identifiant a été changé (D-023).
+@export var source_id: String = ""
+@export var extra: Dictionary = {}
 func validate() -> PackedStringArray:
 	var e := PackedStringArray()
 	if id == "": e.append("id vide")

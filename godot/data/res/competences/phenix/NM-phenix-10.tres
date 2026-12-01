@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-phenix-10"
+family = "phenix"
+slot = "C11"
+display_name = "Renaissance conditionnelle"
+role = "Reconstruction après un coup fatal"
+description = "Prépare la reconstruction pendant 60 s : si un coup fatal arrive avec la jauge pleine, le joueur revient à 30 % de vie. Longue recharge interne (180 s), pas dans les zones interdites, ne s'empile pas."
+mana_cost = 20
+cooldown_s = 30.0
+color = Color(0.556863, 0.109804, 0.0313726, 1)
+skill_type = "défensive"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Une fois par longue période de recharge, si la jauge est pleine et si la compétence est prête, un coup fatal peut déclencher une reconstruction avec une fraction de vie. Ne fonctionne pas dans les zones interdites, ne s'empile pas et ne garantit pas la victoire."
+catalog_visual = "Le corps se disperse, cœur de braise persiste, puis reconstruction visible avec fenêtre vulnérable."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Renaissance conditionnelle"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.168"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "aucune différence ; jamais en arène de duel",
+"fam": "phenix",
+"ic": ["heart", "wings"],
+"no": 10.0,
+"raw": {
+"__fn__": "(P, E) => { if (P.nmRebirthCd > G.t) { toast('Renaissance en recharge (' + Math.ceil(P.nmRebirthCd - G.t) + ' s)', p()[3]); return; } P.nmRebirth = G.t + 60; toast(nmRes(P, F) >= 100 ? 'Renaissance prête (60 s)' : 'Renaissance préparée — jauge pleine requise', p()[3]); ring(P.x, P.y, 40, p()[3], 0.5, 3); }"
+}
+}
+source_commit = "08c7b12"

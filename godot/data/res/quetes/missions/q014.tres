@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "echo_ombre"
+targets = PackedStringArray("echo_ombre")
+count = 1
+text = ""
+hint = "Vaincre l'Écho de l'Éclipse, à l'autel renversé"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "echo_ombre",
+"n": 1.0,
+"place": "p_autel_nyx"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Morwen, veilleuse du Voile"
+targets = PackedStringArray("Morwen, veilleuse du Voile")
+count = 1
+text = "La vallée respire. Pour la première fois depuis mille ans, la borne ne murmure plus. Il reste Iska, sous la terre, dans les Cavernes de Lave. Le dernier souffle est le plus profond."
+hint = "Revenir voir Morwen"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q014"
+kind = "mission"
+arc = "a2"
+number = 14
+quest_type = "Principale de l'arc"
+display_name = "Ce qui reste de l'Éclipse"
+giver = "Morwen, veilleuse du Voile"
+level = 48
+requirement = ""
+context = "L'autel renversé est le lieu où l'Éclipse des Cent Nuits a commencé. Un écho y attend."
+trigger = "Morwen te charge de faire taire l'écho de l'autel."
+intro = "Retourne à l'<b>autel renversé</b>. L'écho de l'Éclipse s'y lèvera. Il est plus fort que ceux que tu as vus : c'est ici que tout a commencé."
+goal = "Vaincre l'écho de l'Éclipse."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "L'Éclipse des Cent Nuits a laissé l'écho le plus puissant."
+events = "Combat contre l'Écho de l'Éclipse."
+outro = "La Vallée des Ombres s'apaise un peu."
+consequences = "Iska devient l'étape suivante (niveau 66 conseillé)."
+link = "Troisième Veilleuse."
+reward = {
+"gold": 4200.0,
+"items": [["mithril", 2.0]],
+"rel": ["Morwen, veilleuse du Voile", 80.0],
+"rep": ["voile", 150.0],
+"ws": "voile_apaise",
+"xp": 9000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q013')"
+}
+}

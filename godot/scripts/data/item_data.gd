@@ -10,8 +10,10 @@ const KINDS := ["weapon", "armor", "accessory", "material", "consumable", "grimo
 ## Emplacement d'équipement ou catégorie d'armure (slot du jeu web : weapon, light, medium, heavy, magic, special, acc…).
 @export var slot: String = ""
 @export var style: String = ""
-@export var rarity: String = ""
+## Rareté numérique du jeu web (1 = commune…) et rang (lettre ou vide), séparés comme l'exige la Partie 5.
+@export var rarity: int = 0
 @export var rank: String = ""
+@export var price: int = 0
 @export var base_damage: float = 0.0
 @export var attack_speed: float = 0.0
 @export var attack_range: float = 0.0

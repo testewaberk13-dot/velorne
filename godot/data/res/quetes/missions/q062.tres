@@ -1,0 +1,89 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "n_glacame"
+targets = PackedStringArray("n_glacame")
+count = 1
+text = "Sous la glace, une lueur dorée pulse lentement, comme un cœur endormi."
+hint = "Glaçâme, le lac gelé des Pics de Givrenuit"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "n_sable_rouge"
+targets = PackedStringArray("n_sable_rouge")
+count = 1
+text = "Une lueur rouge sort du sable à chaque coucher de soleil, toujours au même endroit."
+hint = "Le Sable Rouge, au sud du désert d'Arkhan"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "n_foret_astrale"
+targets = PackedStringArray("n_foret_astrale")
+count = 1
+text = "Une étoile du ciel étranger brille plus fort que les autres, et clignote quand tu la regardes."
+hint = "La Forêt Astrale, au nord-est de la Forêt de Cristal"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "selyne"
+targets = PackedStringArray("selyne")
+count = 1
+text = "Trois lumières… et deux autres que je n'avais pas vues : les âmes du marais et le volcan qui dort. Cinq. Ce sont les cinq épreuves du seuil des dragons. Quand le Sans-Nom sera vaincu… ou avant, si tu es pressé… un vieux maître viendra te chercher. Il s'appelle Odran."
+hint = "Revenir voir Selyne"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q062"
+kind = "mission"
+arc = "a8"
+number = 62
+quest_type = "Exploration"
+display_name = "Les trois lumières de Selyne"
+giver = "selyne"
+level = 30
+requirement = ""
+context = "Selyne a eu une vision : trois lumières, dans trois lieux lointains, qu'il faut aller voir avant qu'elles ne s'éteignent."
+trigger = "Selyne te retient par la manche."
+intro = "J'ai vu trois lumières. Une sous la glace, à <b>Glaçâme</b>. Une dans le sang du sable, au <b>Sable Rouge</b>. Une parmi des étoiles qui ne sont pas les nôtres, dans la <b>Forêt Astrale</b>. Va les voir. Ne me demande pas pourquoi : je ne sais pas encore."
+goal = "Voir les trois lumières de la vision de Selyne."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6")])
+discoveries = "Cinq lumières marquent les cinq épreuves du seuil du Monde des Dragons."
+events = "Voyage à travers trois régions lointaines."
+outro = "Selyne annonce Maître Odran."
+consequences = "Prépare les Épreuves légendaires (après la victoire sur Malvorak)."
+link = "Destinée personnelle de Selyne ; ouvre l'arc 9."
+reward = {
+"gold": 3000.0,
+"items": [["eclat_exception", 1.0]],
+"rel": ["selyne", 80.0],
+"rep": ["voile", 150.0],
+"xp": 8000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q016')"
+}
+}

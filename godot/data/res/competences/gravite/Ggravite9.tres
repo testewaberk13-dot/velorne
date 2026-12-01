@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Ggravite9"
+family = "gravite"
+slot = "C9"
+display_name = "Singularité gravitationnelle"
+role = "Zone — attraction extrême + explosion"
+description = "Un point de masse infinie aspire tout, comprime les ennemis puis explose en onde dévastatrice."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.290196, 0.333333, 0.407843, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Petite singularité qui attire tout avec force."
+catalog_mechanic = "Zone. Attraction extrême + compression + explosion."
+catalog_function = "Singularité qui se forme."
+catalog_visual = "Point violet-noir, distorsion extrême, attraction."
+catalog_animation = "Formation → attraction → explosion."
+catalog_vfx = "Attraction extrême, distorsion, explosion."
+catalog_sound = "Grondement → aspiration → explosion."
+catalog_impact = "Attraction + compression."
+catalog_environment = "Zone de distorsion."
+catalog_upgrades = "Force, durée, explosion."
+catalog_interactions = "Vide (très fort), Espace (plus large)."
+catalog_status = "conforme"
+catalog_name = "Singularité gravitationnelle"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2849"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "gravite",
+"ic": ["hole", "bolt"]
+}
+source_commit = "08c7b12"

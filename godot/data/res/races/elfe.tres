@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="RaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/race_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "elfe"
+display_name = "Elfe"
+origin = "Les elfes de Sylvemousse vivent depuis des siècles à l'ombre des grands chênes. Liés aux courants de mana qui parcourent la forêt, ils sont de redoutables archers et mages."
+resistances = {
+"arcane": 0.15,
+"poison": -0.1,
+"vent": 0.1
+}
+traits = PackedStringArray("Mana +20, puissance magique +3", "Chance critique +4 %, précision +5 %", "Vitesse de déplacement +6")
+weaknesses = PackedStringArray("Faiblesse au poison (−10 %). PV −8.")
+extra = {
+"active": {
+"cd": 45.0,
+"desc": "Pendant 6 s : vitesse +35 %, les esquives ne coûtent plus d'endurance.",
+"id": "pas_sylvestre",
+"n": "Pas sylvestre"
+},
+"beard": false,
+"earNames": {
+"ears_elven": "Pointues",
+"ears_long": "Très longues",
+"ears_medium": "Discrètes"
+},
+"ears": ["ears_elven", "ears_long", "ears_medium"],
+"faces": {
+"f": ["hd_hf1", "hd_hf2"],
+"m": ["hd_hm1", "hd_hm2"]
+},
+"flags": {
+"dodgeFree": 0.0
+},
+"growth": {
+"atk": 1.5,
+"hp": 10.0,
+"mag": 2.6,
+"mp": 9.0
+},
+"growthText": "Évolue vers la magie : +9 mana et +2,6 puissance magique par niveau, mais moins de PV.",
+"mods": {
+"acc": 0.05,
+"crit": 0.04,
+"mag": 3.0,
+"maxhp": -8.0,
+"maxmp": 20.0,
+"spd": 6.0
+},
+"nose": true,
+"physique": "Oreilles longues et pointues, silhouette élancée, traits fins.",
+"short": "Gardiens des forêts anciennes",
+"skins": ["light", "amber", "olive", "taupe", "bronze", "brown"]
+}

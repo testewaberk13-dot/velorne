@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gson1"
+family = "son"
+slot = "C1"
+display_name = "Note perçante"
+role = "Projectile — étourdit"
+description = "Une note aiguë fine comme une aiguille traverse la cible et l'étourdit."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.776471, 0.588235, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Note concentrée qui transperce."
+catalog_mechanic = "Projectile. Dégâts + interruption."
+catalog_function = "Note qui se forme et est projetée."
+catalog_visual = "Orbe/onde sonore, couleurs vibrantes, distorsion."
+catalog_animation = "Formation → projection → impact."
+catalog_vfx = "Ondes, distorsion, particules."
+catalog_sound = "Note perçante + impact."
+catalog_impact = "Interruption."
+catalog_environment = "Ondes résiduelles."
+catalog_upgrades = "Force, interruption, multi-notes."
+catalog_interactions = "Foudre (plus électrique), Vent (plus loin)."
+catalog_status = "conforme"
+catalog_name = "Note perçante"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3289"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "son",
+"ic": ["note"]
+}
+source_commit = "08c7b12"

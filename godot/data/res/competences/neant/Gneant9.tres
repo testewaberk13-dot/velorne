@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant9"
+family = "neant"
+slot = "C9"
+display_name = "Singularité"
+role = "Zone — aspiration forte + compression (3,5 s)"
+description = "Un point d'effondrement aspire tout avec force, comprime les ennemis puis s'effondre en explosion."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Petite singularité qui attire tout."
+catalog_mechanic = "Zone. Attraction forte + DoT + compression."
+catalog_function = "Singularité noire qui se forme."
+catalog_visual = "Point noir absolu, distorsion extrême, attraction."
+catalog_animation = "Formation → attraction → explosion de vide → disparition."
+catalog_vfx = "Attraction extrême, distorsion, particules qui disparaissent."
+catalog_sound = "Silence → aspiration → déchirure."
+catalog_impact = "Attraction + compression."
+catalog_environment = "Zone de vide."
+catalog_upgrades = "Force, durée, explosion."
+catalog_interactions = "Gravité (très fort), Espace (plus large)."
+catalog_status = "conforme"
+catalog_name = "Singularité"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1757"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["hole", "bolt"]
+}
+source_commit = "08c7b12"

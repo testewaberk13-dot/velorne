@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "da_serpent"
+display_name = "Doubles lames du serpent"
+kind = "weapon"
+slot = "weapon"
+style = "dagues"
+rarity = 3
+rank = ""
+price = 0
+base_damage = 11.0
+attack_speed = 1.65
+attack_range = 26.0
+critical_chance = 0.15
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Synergies avec le poison."
+lore = "Leur acier a été trempé dans le venin d'une vipère des marais."
+extra = {
+"acquisition": "Évolution des Dagues du voyageur, Spin des Lames.",
+"activeSkills": ["morsure_venimeuse"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Doubles dagues",
+"combatStyle": "dagues",
+"durability": 200.0,
+"icon": "Dagger05",
+"magicSynergies": ["poison"],
+"passiveEffects": ["venomFang"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_dagger_serpent",
+"weaponId": "da_serpent",
+"weight": 3.0
+}

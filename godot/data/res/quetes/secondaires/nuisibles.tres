@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "slime"
+targets = PackedStringArray("slime", "bee", "snake")
+count = 8
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "nuisibles"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Nuisibles de la forêt"
+giver = "bourg"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Les gelées, abeilles et serpents saccagent nos récoltes. Élimines-en <b>8</b>."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 90.0,
+"items": [["potion", 2.0]],
+"xp": 60.0
+}
+lore_status = "PROPOSITION"
+extra = {}

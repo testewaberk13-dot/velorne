@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-dixombres-03"
+family = "dixombres"
+slot = "C3"
+display_name = "Rapace d'ombre"
+role = "Plongée perforante"
+description = "Le Rapace plonge en ligne droite sur une longue distance et transperce tout sur son passage."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.0745098, 0.0431373, 0.117647, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Invoque un protecteur qui se place entre le joueur et une direction ciblée. Il intercepte un nombre limité d'attaques puis se dissipe."
+catalog_visual = "Créature trapue, posture de bouclier, fissures lumineuses à l'usure."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "ecart_nom"
+catalog_name = "Garde du troisième familier"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.348"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "dixombres",
+"ic": ["wings", "skull"],
+"inv": true,
+"no": 3.0,
+"raw": {
+"__fn__": "(P, E) => PJ(Object.assign({ spd: 560, life: 0.75, r: 13, mult: 1.6, pierce: 99, kb: 140, shake: 3 }, o))(P, aimAt(P, E, o.range || 420))"
+},
+"v2": true
+}
+source_commit = "08c7b12"

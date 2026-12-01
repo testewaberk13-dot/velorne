@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "thalwen_druide_de_la_canopee"
+display_name = "Thalwen, druide de la canopée"
+role = "cahier"
+tile = Vector2(47.5, 251.5)
+zone = ""
+source_look = "npc_runemaster"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Thalwen, druide de la canopée",
+"dir": 2.0,
+"x": 1520.0,
+"y": 8048.0
+}

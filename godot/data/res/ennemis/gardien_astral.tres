@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "gardien_astral"
+display_name = "Gardien des Astres"
+hp = 58000
+damage = 204
+speed = 44.0
+xp = 34000
+gold_min = 2400
+gold_max = 3000
+element = "lumiere"
+ai = "caster"
+resistances = {
+"espace": 0.8,
+"lumiere": 0.8,
+"ombre": -0.3
+}
+is_boss = false
+is_elite = true
+scale = 1.6
+attack_range = 160.0
+attack_cooldown_s = 2.6
+windup_s = 0.6
+radius = 14.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "spellcast",
+"undead": 1.0
+}

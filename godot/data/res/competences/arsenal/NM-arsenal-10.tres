@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-arsenal-10"
+family = "arsenal"
+slot = "C11"
+display_name = "Exécution royale"
+role = "Épée colossale tombée du ciel"
+description = "Une épée colossale tombe du ciel sur la cible lointaine : impact annoncé, onde de choc tout autour."
+mana_cost = 34
+cooldown_s = 20.0
+color = Color(0.290196, 0.25098, 0.188235, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 30
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Projette une architecture royale spectrale qui délimite une arène temporaire. À l'intérieur, le joueur peut rappeler ses reliques plus vite, mais ne gagne pas de contrôle absolu sur les ennemis."
+catalog_visual = "Colonnes et dais translucides, limites visibles et destructibles."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "ecart_nom"
+catalog_name = "Salle du trône éphémère"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.464"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "arsenal",
+"ic": ["sword", "star"],
+"no": 10.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F6, 30); strike({ range: 420, r: 70, delay: 0.85, mult: 3.0 * k * dk(), kb: 200, shk: 12, cross: 1 })(P, E); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

@@ -11,6 +11,7 @@ extends Resource
 @export var quest_type: String = ""
 @export var display_name: String = ""
 @export var giver: String = ""
+## Niveau conseillé ; 0 = non défini (les quêtes secondaires du jeu web n'en ont pas).
 @export var level: int = 1
 ## Condition de déclenchement : dans le jeu web, une fonction ; ici sa traduction (ex. « done:q001 »), à remplir en G-03.
 @export var requirement: String = ""
@@ -28,12 +29,14 @@ extends Resource
 @export var reward: Dictionary = {}
 ## Statut du contenu : les histoires restent PROPOSITION tant que le créateur ne les a pas validées.
 @export_enum("PROPOSITION", "CANON") var lore_status: String = "PROPOSITION"
+## Code d'origine de la condition (req) et autres champs sans équivalent typé.
+@export var extra: Dictionary = {}
 
 func validate() -> PackedStringArray:
 	var e := PackedStringArray()
 	if id == "": e.append("id vide")
 	if display_name == "": e.append("nom vide")
-	if level < 1: e.append("niveau < 1")
+	if level < 1 and not (kind == "secondaire" and level == 0): e.append("niveau < 1")
 	if kind == "mission" and steps.is_empty(): e.append("mission sans étape")
 	for i in steps.size():
 		if steps[i] == null: e.append("étape %d nulle" % i); continue

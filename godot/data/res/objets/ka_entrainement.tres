@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ka_entrainement"
+display_name = "Katana d'entraînement"
+kind = "weapon"
+slot = "weapon"
+style = "katana"
+rarity = 1
+rank = ""
+price = 0
+base_damage = 11.0
+attack_speed = 1.2
+attack_range = 38.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Arme équilibrée pour apprendre la discipline."
+lore = "Lame émoussée des dojos de l'Est, pour apprendre la discipline avant la puissance."
+extra = {
+"acquisition": "Équipement de départ, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Katana",
+"combatStyle": "katana",
+"durability": 200.0,
+"icon": "Saber",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"next": "ka_crepuscule",
+"req": {
+"gold": 220.0,
+"mastery": 2.0,
+"mats": {
+"cristal_magique": 2.0,
+"essence_spectrale": 2.0
+},
+"up": 5.0
+},
+"type": "evolve"
+},
+"vis": "w_katana",
+"weaponId": "ka_entrainement",
+"weight": 3.0
+}

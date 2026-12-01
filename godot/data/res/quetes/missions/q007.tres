@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "p_puits"
+targets = PackedStringArray("p_puits")
+count = 1
+text = "Le Puits d'Aube existe vraiment."
+hint = "« Là où le soleil se lève le premier », au bout du monde connu de la forêt"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "orlan"
+targets = PackedStringArray("orlan")
+count = 1
+text = "Au nord-est, tout au bout… Bien sûr. Le soleil se lève à l'est, et le nord-est est le premier coin de forêt qu'il touche. Je vais enfin pouvoir finir ma carte. Les Cartographes de l'Aube sauront ton nom."
+hint = "Raconter ta découverte à Orlan"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q007"
+kind = "mission"
+arc = "a1"
+number = 7
+quest_type = "Secret"
+display_name = "La page manquante d'Orlan"
+giver = "orlan"
+level = 5
+requirement = ""
+context = "Orlan, ancien cartographe, n'a jamais terminé sa carte de la forêt : un lieu dont il a entendu parler n'y figure pas."
+trigger = "Orlan remarque que tu explores beaucoup."
+intro = "Les Cartographes de l'Aube notaient tout. Sauf un endroit : le <b>Puits d'Aube</b>. Je n'ai jamais su où il était. Je sais seulement ce que disait mon maître : « Au bout du monde connu de la forêt, là où le soleil se lève le premier. » Trouve-le. Je ne peux pas te dire mieux."
+goal = "Trouver le Puits d'Aube, sans autre indication que l'énigme d'Orlan."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Les Cartographes de l'Aube avaient un lieu secret dans la forêt."
+events = "Aucun marqueur : seule l'énigme guide le joueur."
+outro = "Orlan complète sa carte."
+consequences = "Les Cartographes de l'Aube te remarquent (réputation)."
+link = "Mission secrète : récompense la curiosité et l'exploration libre."
+reward = {
+"gold": 140.0,
+"items": [["potion", 2.0]],
+"rel": ["orlan", 60.0],
+"rep": ["cartographes", 80.0],
+"xp": 260.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q001')"
+}
+}

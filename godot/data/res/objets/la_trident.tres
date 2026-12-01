@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "la_trident"
+display_name = "Trident"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 12.0
+attack_speed = 0.95
+attack_range = 50.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Chaque estoc frappe deux fois."
+lore = "Les pêcheurs de l'étang de Sylvemousse s'en servaient contre les créatures des eaux."
+extra = {
+"acquisition": "Marchands, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Arme d'hast",
+"combatStyle": "lance",
+"durability": 200.0,
+"icon": "Pike",
+"magicSynergies": [],
+"passiveEffects": ["multiProng"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_trident",
+"weaponId": "la_trident",
+"weight": 3.0
+}

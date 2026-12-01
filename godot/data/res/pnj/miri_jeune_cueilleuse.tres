@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "miri_jeune_cueilleuse"
+display_name = "Miri, jeune cueilleuse"
+role = "cahier"
+tile = Vector2(30.5, 36.5)
+zone = ""
+source_look = "npc_alchemist"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Miri, jeune cueilleuse",
+"dir": 2.0,
+"x": 976.0,
+"y": 1168.0
+}

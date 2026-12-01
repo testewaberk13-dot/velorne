@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "kaira_gardienne_de_la_forge"
+display_name = "Kaïra, gardienne de la forge"
+role = "saga"
+tile = Vector2(112, 105)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"saga": "volcan",
+"x": 3584.0,
+"y": 3360.0
+}

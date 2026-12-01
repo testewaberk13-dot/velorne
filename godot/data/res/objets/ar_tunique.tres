@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ar_tunique"
+display_name = "Tunique de voyage"
+kind = "armor"
+slot = "torso"
+style = ""
+rarity = 1
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = ""
+lore = "Un vêtement de route confortable."
+extra = {
+"c": {
+"color_1": "teal"
+},
+"cat": "light",
+"def": 2.0,
+"durability": 250.0,
+"icon": "RobeBlue",
+"lpc": "shirt",
+"mdef": 2.0,
+"res": {},
+"stack": 1.0,
+"tradeRules": "tradable",
+"weight": 2.0
+}

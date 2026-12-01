@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature3"
+family = "nature"
+slot = "C3"
+display_name = "Fleur carnivore"
+role = "Piège — mord le premier ennemi (10 s)"
+description = "Une plante carnivore attend : elle mord le premier ennemi qui approche (gros dégâts, immobilisation brève)."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Plante carnivore qui mord le premier à approcher."
+catalog_mechanic = "Piège. Dégâts importants + immobilisation brève."
+catalog_function = "Croissance accélérée → ouverture → morsure."
+catalog_visual = "Fleur colorée, pétales, mâchoire végétale."
+catalog_animation = "Croissance → attente → attaque → digestion visuelle."
+catalog_vfx = "Pollen, sève, pétales."
+catalog_sound = "Croissance + claquement de mâchoire."
+catalog_impact = "Morsure + immobilisation."
+catalog_environment = "Fleur résiduelle."
+catalog_upgrades = "Dégâts, portée, multi-fleurs."
+catalog_interactions = "Poison (toxique), Feu (brûle)."
+catalog_status = "conforme"
+catalog_name = "Fleur carnivore"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.859"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["fang", "leaf"]
+}
+source_commit = "08c7b12"

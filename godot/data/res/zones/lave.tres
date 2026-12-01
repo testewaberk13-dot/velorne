@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/zone_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "lave"
+display_name = "Cavernes de Lave"
+rect_tiles = Rect2i(96, 432, 96, 72)
+music = "forest"
+darkness = 0.42
+safe = false
+source_id = ""
+extra = {
+"ordre": 23
+}

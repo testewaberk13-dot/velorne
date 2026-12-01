@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "gf_nature"
+display_name = "Grimoire de Nature"
+kind = "grimoire"
+slot = ""
+style = ""
+rarity = 2
+rank = ""
+price = 1500
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = "Apprend la famille Nature (Commune). Elle devient ta seconde magie et se maîtrise comme les autres."
+lore = ""
+extra = {
+"icon": "Scroll0003",
+"learnFam": "nature",
+"stack": 1.0,
+"tradeRules": "tradable"
+}

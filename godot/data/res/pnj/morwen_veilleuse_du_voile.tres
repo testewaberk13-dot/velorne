@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "morwen_veilleuse_du_voile"
+display_name = "Morwen, veilleuse du Voile"
+role = "south"
+tile = Vector2(140, 313)
+zone = ""
+source_look = "npc_mage"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "ombres",
+"saga": "ombres",
+"x": 4480.0,
+"y": 10016.0
+}

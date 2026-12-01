@@ -6,7 +6,21 @@ extends Resource
 @export var tier: int = 1
 @export var color: Color = Color.WHITE
 @export var is_new: bool = false
+@export var element: String = ""
+## Catégorie du jeu web (MAGIC_DATA.cat) et affinité.
+@export var category: String = ""
+@export_multiline var description: String = ""
+@export var ultimate_name: String = ""
 @export var skills: Array[SkillData] = []
+## Textes de conception de la famille (mot pour mot) : identité (catalogue des 270) ;
+## rareté/catégorie, mécanique signature, ressource, apparence (dossier des 12 nouvelles magies).
+@export_multiline var catalog_identity: String = ""
+@export_multiline var catalog_rarity_category: String = ""
+@export_multiline var catalog_signature: String = ""
+@export_multiline var catalog_resource: String = ""
+@export_multiline var catalog_appearance: String = ""
+@export var catalog_source: String = ""
+@export var extra: Dictionary = {}
 
 func expected_skill_count() -> int:
 	return 11 if is_new else 10

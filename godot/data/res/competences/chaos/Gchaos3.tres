@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos3"
+family = "chaos"
+slot = "C3"
+display_name = "Zone d'instabilité"
+role = "Zone — effets aléatoires (5 s)"
+description = "Une zone aux couleurs et formes instables applique un effet différent à chaque ennemi qui la traverse."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Zone où les lois de la physique et de la magie flanchent."
+catalog_mechanic = "Zone. Effets aléatoires sur tous ceux qui y entrent."
+catalog_function = "Zone de glitchs et de mutations."
+catalog_visual = "Zone aux couleurs et formes instables."
+catalog_animation = "Formation → instabilité → dissipation."
+catalog_vfx = "Glitchs constants, mutations, distorsions."
+catalog_sound = "Sons glitchés constants."
+catalog_impact = "Effets aléatoires."
+catalog_environment = "Zone instable."
+catalog_upgrades = "Densité, durée, rayon."
+catalog_interactions = "Toutes."
+catalog_status = "conforme"
+catalog_name = "Zone d’instabilité"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2223"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["dice", "ring"]
+}
+source_commit = "08c7b12"

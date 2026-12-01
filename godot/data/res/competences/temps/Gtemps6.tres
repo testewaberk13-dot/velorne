@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps6"
+family = "temps"
+slot = "C6"
+display_name = "Ondes de ralentissement"
+role = "Zone — trois vagues de lenteur"
+description = "Trois ondes concentriques de sable temporel balayent le terrain et ralentissent tout sur leur passage."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ondes qui ralentissent tout sur leur passage."
+catalog_mechanic = "Zone. Ralentissement en vague."
+catalog_function = "Ondes de sables temporels."
+catalog_visual = "Ondes or-bleu, sables, distorsion."
+catalog_animation = "Émission → propagation → fin."
+catalog_vfx = "Distorsion, sables, ralentissement."
+catalog_sound = "Tic-tac en vague."
+catalog_impact = "Ralentissement."
+catalog_environment = "Traces de sables."
+catalog_upgrades = "Force, portée, multi-ondes."
+catalog_interactions = "Glace (synergie), Gravité (plus fort)."
+catalog_status = "conforme"
+catalog_name = "Ondes de ralentissement"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2674"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["wave", "clock"]
+}
+source_commit = "08c7b12"

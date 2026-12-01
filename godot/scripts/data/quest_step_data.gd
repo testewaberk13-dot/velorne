@@ -5,6 +5,8 @@ const TYPES := ["talk", "read", "visit", "kill", "item", "choice", "wait", "ridd
 @export var type: String = "talk"
 ## Cible selon le type : PNJ (talk), lieu (read, visit), ennemis (kill), objet (item).
 @export var target: String = ""
+## Toutes les cibles admises (ex. plusieurs espèces pour kill), après application des alias (D-023).
+@export var targets: PackedStringArray = []
 @export var count: int = 1
 @export_multiline var text: String = ""
 @export_multiline var hint: String = ""

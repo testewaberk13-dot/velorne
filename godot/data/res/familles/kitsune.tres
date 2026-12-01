@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/kitsune/NM-kitsune-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "kitsune"
+display_name = "Kitsune"
+tier = 4
+color = Color(0.94902, 0.917647, 0.847059, 1)
+is_new = true
+element = "arcane"
+category = "transfo"
+description = "Queues ancestrales et sceaux tactiques : gardes, frappes, permutations."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — transformation"
+catalog_signature = "Maîtrise des queues ancestrales et des sceaux tactiques. Les queues sont des membres énergétiques spécialisés qui exécutent des actions choisies. Les illusions sont secondaires et ne constituent pas le cœur de la magie."
+catalog_resource = "Sceaux-renards (0–9). Les techniques posent ou consomment des sceaux. Les queues supplémentaires se débloquent par maîtrise ; le nombre de queues visibles reflète la progression, sans donner neuf actions gratuites simultanées."
+catalog_appearance = "Forme humanoïde mystique de renard, élégante et agile, avec oreilles animales, traits faciaux subtils, yeux lumineux et plusieurs queues distinctes animées indépendamment. Les queues doivent être des éléments 3D articulés qui participent à la posture, aux déplacements et aux compétences ; elles ne sont pas de simples traînées lumineuses. Palette claire et contrastée — ivoire, blanc lunaire, rouge vermillon et accents dorés — avec motifs de sceaux visibles sur les queues et le corps. La silhouette doit rester raffinée et mobile, sans devenir une copie d'un personnage existant. Les sceaux apparaissent comme des symboles graphiques originaux, intégrés aux animations et aux objets invoqués."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.254 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1009"
+extra = {
+"aff": null,
+"rgb": "242,234,216",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

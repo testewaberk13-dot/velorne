@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-decoupe-08"
+family = "decoupe"
+slot = "C8"
+display_name = "Tranchant à distance"
+role = "Ligne de coupe instantanée"
+description = "Une ligne de rupture instantanée se trace sur une grande longueur et sectionne tout ce qu'elle traverse."
+mana_cost = 26
+cooldown_s = 13.0
+color = Color(0.227451, 0.0235294, 0.0627451, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 14
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Trace un cercle de rupture autour du joueur. Après un délai, le cercle se ferme et sectionne les objets fragiles qui le traversent ; les ennemis reçoivent un impact périphérique."
+catalog_visual = "Cercle parfait au sol, fermeture en anneau."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "ecart_nom"
+catalog_name = "Section circulaire"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.674"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "decoupe",
+"ic": ["blade", "cross"],
+"no": 8.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F9, 14); beam({ len: 360, w: 6, dur: 0.22, tick: 0.07, mult: 0.8 * k, st: 'bleed', delay: 0.15, track: 0 })(P, E); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

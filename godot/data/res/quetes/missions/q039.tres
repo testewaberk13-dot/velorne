@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "item"
+target = "herbe"
+targets = PackedStringArray("herbe")
+count = 5
+text = ""
+hint = "Réunir 5 herbes médicinales pour l'onguent"
+choices = Array[Dictionary]([])
+extra = {
+"take": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "n_ile_neant"
+targets = PackedStringArray("n_ile_neant")
+count = 1
+text = "Sur l'île, un nid de plumes grises, et une enclume minuscule couverte de cire noire. Quelqu'un forge des sceaux ici."
+hint = "Atteindre l'Île du Néant (au sud-est des îles d'Aether, à dos de griffon)"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["forge_sceaux", "Quelqu'un forge des sceaux noirs sur l'Île du Néant."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Luthen, dresseur de griffons"
+targets = PackedStringArray("Luthen, dresseur de griffons")
+count = 1
+text = "Une forge à sceaux ? Mon griffon a dû déranger le forgeron. L'onguent agit : ses plumes reprennent leur couleur. Il volera de nouveau. Et il se souviendra de toi."
+hint = "Revenir voir Luthen"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q039"
+kind = "mission"
+arc = "a5"
+number = 39
+quest_type = "Personnage"
+display_name = "Le griffon blessé"
+giver = "Luthen, dresseur de griffons"
+level = 58
+requirement = ""
+context = "Un jeune griffon est rentré blessé de l'Île du Néant. Luthen veut savoir ce qui l'a frappé, et le soigner."
+trigger = "Luthen veille un griffon couché dans la paille."
+intro = "Regarde ses ailes : elles sont grises, comme vidées. Il revient de l'<b>Île du Néant</b>. Rapporte-moi <b>5 herbes médicinales</b> pour l'onguent, puis va voir ce qu'il y a là-bas — mais seulement à dos de griffon."
+goal = "Soigner le griffon et découvrir ce qui l'a blessé."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Une forge de sceaux noirs se cache sur l'Île du Néant."
+events = "Voyage à dos de griffon."
+outro = "Le griffon guérit."
+consequences = "Indice pour l'arc « Ombres et corruption »."
+link = "Les créatures témoignent du fil rouge."
+reward = {
+"gold": 3600.0,
+"items": [["potion", 4.0]],
+"rel": ["Luthen, dresseur de griffons", 80.0],
+"rep": ["vivant", 150.0],
+"xp": 9000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q043')"
+}
+}

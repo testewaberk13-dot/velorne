@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps9"
+family = "temps"
+slot = "C9"
+display_name = "Dilatation massive"
+role = "Zone — ralentissement massif (5 s)"
+description = "Une vaste zone où le temps s'étire : tout y avance au ralenti, rouages et sable en suspension."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Dilatation du temps sur une large zone."
+catalog_mechanic = "Zone. Ralentissement massif."
+catalog_function = "Zone de dilatation temporelle."
+catalog_visual = "Zone or-bleu, sables, distorsion extrême."
+catalog_animation = "Expansion → maintien → fin."
+catalog_vfx = "Distorsion massive, sables, ralentissement."
+catalog_sound = "Tic-tac ralenti massif."
+catalog_impact = "Ralentissement massif."
+catalog_environment = "Zone temporelle."
+catalog_upgrades = "Force, durée, rayon."
+catalog_interactions = "Glace (synergie), Gravité (plus fort)."
+catalog_status = "conforme"
+catalog_name = "Dilatation massive"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2713"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["clock", "wave"]
+}
+source_commit = "08c7b12"

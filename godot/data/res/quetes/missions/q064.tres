@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "wolf_brute"
+targets = PackedStringArray("wolf_brute")
+count = 3
+text = ""
+hint = "Abattre 3 loups-garous dans la forêt de Sylvemousse"
+choices = Array[Dictionary]([])
+extra = {
+"alias_appliques": {
+"loup_garou": "wolf_brute",
+"werewolf": "wolf_brute"
+},
+"kinds_origine": ["werewolf", "loup_garou", "wolf_brute"]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "kael"
+targets = PackedStringArray("kael")
+count = 1
+text = "Pas mal du tout. Écoute : je n'ai plus de compagnon de route. Si tu veux de moi, appelle-moi depuis ton camp. Mon arc est à toi."
+hint = "Revenir voir Kaël"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q064"
+kind = "mission"
+arc = "a8"
+number = 64
+quest_type = "Personnage"
+display_name = "Kaël le chasseur"
+giver = "kael"
+level = 9
+requirement = ""
+context = "Kaël, un chasseur de la forêt, cherche quelqu'un avec qui chasser depuis que la brume a emporté son compagnon de route."
+trigger = "Kaël est arrivé à Brumeval après la fin de la brume."
+intro = "On raconte que c'est toi qui as chassé la brume. Moi, je chasse les loups-garous qui rôdent encore à l'ouest de la forêt. Abats-en <b>trois</b> avec moi, et on verra si on chasse bien ensemble."
+goal = "Chasser trois loups-garous avec Kaël."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Un compagnon de chasse."
+events = "Chasse dans la forêt."
+outro = "Kaël rejoint le héros."
+consequences = "Compagnon disponible au camp : Kaël, archer."
+link = "Destinée personnelle ; premier compagnon."
+reward = {
+"gold": 300.0,
+"rel": ["kael", 80.0],
+"rep": ["garde", 60.0],
+"ws": "compagnon_kael",
+"xp": 900.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q008')"
+}
+}

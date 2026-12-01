@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-energie-U"
+family = "energie"
+slot = "ULT"
+display_name = "Cataclysme originel"
+role = "Noyau suspendu : ligne ou zone"
+description = "Le joueur rassemble sa réserve en un noyau suspendu puis le libère : focalisée sur une ligne si une cible est verrouillée, radiale sinon (choix explicite : à prototyper). La charge peut être interrompue."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.227451, 0.227451, 0.541176, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Le joueur rassemble sa réserve et crée un noyau suspendu. Il choisit une libération focalisée (dégâts massifs sur une ligne) ou radiale (zone plus vaste, dégâts répartis). La charge est annoncée et peut être interrompue."
+catalog_visual = "Accumulation multi-couches, silence bref, libération lumineuse neutre."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Cataclysme originel"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.618"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "charge annoncée, interrompue si le joueur est mis à terre",
+"fam": "energie",
+"ic": ["sun", "orb"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const v = take(P, 100), boost = 1 + v / 100, focus = !!(E.t && !E.t.dead); const hp0 = P.hp; sfx(F + '_u'); toast(focus ? 'Libération focalisée' : 'Libération radiale', p()[3]);
+      mfx({ life: 1.2, x: P.x, y: P.y, big: 1, passes: ['glow'], upd(m) { if (P.state === 'dead' || P.hp < hp0 - P.st8.maxhp * 0.25) { m.dead = true; m.broken = 1; toast('Charge interrompue', p()[3]); } }, draw(m, ctx, cx, cy) { NMD.orb(ctx, P.x - cx, P.y - cy - 34, 4 + m.t * 8, p(), m.t); } });
+      later(() => { if (P.state === 'dead' || P.hp < hp0 - P.st8.maxhp * 0.25) return; if (focus) NK.beam({ len: 300, w: 18, dur: 1.0, mult: 0.75 * boost, tick: 0.1, track: 0.3, delay: 0.05 })(P, Object.assign({}, E, { a: Math.atan2(E.t.y - P.y, E.t.x - P.x) })); else NK.nova({ r: 170, hitM: 2.4 * boost, kb: 220, shk: 12, rings: 5 })(P, E); flashScreen(p()[4], 0.4); }, 1200); }"
+}
+}
+source_commit = "08c7b12"

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps3"
+family = "temps"
+slot = "C3"
+display_name = "Accélération personnelle"
+role = "Buff — vitesse ↑ (8 s)"
+description = "Ton temps s'accélère : tu bouges plus vite, tes coups sont plus précis et tu laisses des images rémanentes."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Accélération du joueur."
+catalog_mechanic = "Buff. Vitesse ↑ + attaques plus rapides."
+catalog_function = "Aura temporelle sur le joueur."
+catalog_visual = "Aura or-bleu, sables, distorsion."
+catalog_animation = "Activation → accélération → fin."
+catalog_vfx = "Distorsion, sables, traînées."
+catalog_sound = "Tic-tac accéléré."
+catalog_impact = "Vitesse."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, force, multi-alliés."
+catalog_interactions = "Vent (plus fort), Foudre (synergie)."
+catalog_status = "conforme"
+catalog_name = "Accélération personnelle"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2635"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["bolt", "clock"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_fournaise"
+targets = PackedStringArray("p_fournaise")
+count = 1
+text = "L'obsidienne se fissure. Un colosse de magma se dresse, une couronne brisée enfoncée dans le crâne."
+hint = "Trouver la fournaise endormie, à l'ouest des Cavernes de Lave"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "echo_magma"
+targets = PackedStringArray("echo_magma")
+count = 1
+text = ""
+hint = "Vaincre l'Écho de la fournaise"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "echo_magma",
+"n": 1.0,
+"place": "p_fournaise"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Ysold, gardienne du refuge"
+targets = PackedStringArray("Ysold, gardienne du refuge")
+count = 1
+text = "Les quatre souffles se taisent. Le vent, les cimes, le Voile, la montagne… Tu as fait ce que quatre Veilleuses n'ont pas pu faire en mille ans. Mais écoute-moi bien : celui qui les a réveillés porte encore ses sceaux. Il efface son nom partout où il passe. Un jour, tu le trouveras. Ce jour-là, souviens-toi de Brumeval."
+hint = "Retourner voir Ysold, au Refuge des Vents"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q016"
+kind = "mission"
+arc = "a2"
+number = 16
+quest_type = "Principale de l'arc"
+display_name = "Le dernier Veilleur"
+giver = "Iska, gardienne des cavernes"
+level = 74
+requirement = ""
+context = "Le dernier souffle de Nyx dort à la fournaise endormie, sous les îles d'Aether."
+trigger = "Iska sait où se trouve le dernier écho."
+intro = "Va à la <b>fournaise endormie</b>. L'écho qui s'y lèvera porte la couronne fendue, comme les autres. Quand il sera tombé, retourne voir Ysold : c'est elle qui a commencé, c'est à elle de finir."
+goal = "Vaincre l'écho de la fournaise, puis retourner voir Ysold."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les quatre souffles sont apaisés ; le porteur des sceaux reste libre."
+events = "Combat contre l'Écho de la fournaise."
+outro = "Les Quatre Veilleuses se réunissent pour la première fois depuis l'Éclipse."
+consequences = "Titre « l'Ami des Veilleurs » ; fin de l'arc 2 ; le porteur des sceaux devient le fil rouge (arc « Ombres et corruption », à écrire)."
+link = "Conclusion de l'arc 2."
+reward = {
+"gold": 8000.0,
+"items": [["eclat_exception", 2.0]],
+"rel": ["Iska, gardienne des cavernes", 80.0],
+"rep": ["voile", 200.0],
+"ws": "veilleurs",
+"xp": 20000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q015')"
+}
+}

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/ombre/Gombre10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ombre"
+display_name = "Ombre"
+tier = 3
+color = Color(0.545098, 0.360784, 0.964706, 1)
+is_new = false
+element = "ombre"
+category = "obscure"
+description = "Les ténèbres : déplacements furtifs et voiles."
+ultimate_name = "Nuit absolue"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Dissolution, dissimulation, absence, attaque depuis le non-vu. Contours flous, tentacules, nuages d’ombre, assombrissement."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1241"
+extra = {
+"aff": "ombre",
+"rgb": "139,92,246",
+"spells": [{
+"cd": 2.8,
+"d": "Un trait de ténèbres qui traverse les ennemis.",
+"k": "proj",
+"mp": 13.0,
+"n": "Trait d'ombre",
+"p": 1.0,
+"pierce": 1.0
+}, {
+"cd": 6.0,
+"d": "Tu traverses l'ombre jusqu'à la cible et frappes tout sur ton passage.",
+"k": "dash",
+"mp": 18.0,
+"n": "Pas de l'ombre",
+"p": 1.3
+}, {
+"cd": 10.0,
+"d": "Un voile d'ombre ralentit et ronge les ennemis.",
+"k": "zone",
+"life": 4.0,
+"mp": 22.0,
+"n": "Voile obscur",
+"p": 0.3,
+"r": 60.0,
+"st": "slow"
+}]
+}

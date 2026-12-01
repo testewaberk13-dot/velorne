@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal4"
+family = "cristal"
+slot = "C4"
+display_name = "Lame de cristal"
+role = "Attaque — tranche + réfracte"
+description = "Une lame prismatique fend l'air devant toi, saigne la cible et réfracte le coup sur un voisin."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Lame de cristal pure."
+catalog_mechanic = "Attaque. Dégâts + tranchant + possible réfraction."
+catalog_function = "Formation de lame → frappe."
+catalog_visual = "Lame de cristal, reflets, facettes."
+catalog_animation = "Formation → frappe → possible brisure."
+catalog_vfx = "Reflets, éclats, lumière."
+catalog_sound = "Tintement + tranchant."
+catalog_impact = "Tranchant."
+catalog_environment = "Fragments."
+catalog_upgrades = "Tranchant, multi-lames, réfraction."
+catalog_interactions = "Métal (plus tranchante), Lumière (plus brillante)."
+catalog_status = "conforme"
+catalog_name = "Lame de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3192"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["blade", "gem"]
+}
+source_commit = "08c7b12"

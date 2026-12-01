@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/orochi/NM-orochi-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "orochi"
+display_name = "Yamata no Orochi"
+tier = 4
+color = Color(0.372549, 0.454902, 0.219608, 1)
+is_new = true
+element = "physique"
+category = "transfo"
+description = "Un seul organisme ancestral à huit têtes coordonnées : morsures, souffles et gardes des cous."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — transformation"
+catalog_signature = "Un seul organisme ancestral à huit têtes, reliées à un même corps et à une réserve de coordination. Chaque tête possède une fonction et une fenêtre d'action ; le joueur choisit les ordres, les têtes ne sont pas huit familiers indépendants."
+catalog_resource = "Coordination des huit têtes (0–100). Les actions coordonnées consomment la jauge ; les attaques simples la remplissent. Une tête engagée ne peut pas être réutilisée avant son retour."
+catalog_appearance = "Une créature draconique-serpentine colossale à huit têtes reliées à un seul corps central. Son anatomie doit être clairement celle d'un organisme unique : huit cous articulés partant d'une même masse corporelle, une colonne et une queue communes, des mouvements coordonnés et une seule présence physique. Chaque tête a une forme, une expression et des détails distinctifs correspondant à son rôle. Palette sombre, écailles anciennes, motifs rituels incrustés, cornes et crêtes asymétriques ; l'apparence doit évoquer une créature antique et dangereuse, pas huit dragons indépendants. La transformation 3D doit permettre de voir les cous se déployer autour du joueur, puis se réorganiser selon les attaques. Prévoir une version de transformation adaptée aux espaces étroits afin que le modèle ne traverse pas les murs et ne bloque pas abusivement la caméra."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.32 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.997"
+extra = {
+"aff": null,
+"rgb": "95,116,56",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

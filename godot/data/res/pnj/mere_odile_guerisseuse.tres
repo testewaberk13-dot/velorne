@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "mere_odile_guerisseuse"
+display_name = "Mère Odile, guérisseuse"
+role = "saga"
+tile = Vector2(48, 85)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"saga": "marais",
+"x": 1536.0,
+"y": 2720.0
+}

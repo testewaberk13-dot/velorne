@@ -32,14 +32,29 @@ const TYPES := ["", "offensive", "défensive", "ultime", "transformation", "util
 ## Le comportement d'origine est du code (fonction cast) : vrai tant que les effets ne sont pas tous traduits.
 @export var has_code_effect: bool = true
 ## Textes de conception (catalogue) : spécification du rendu 3D, des animations et du son.
+## Catalogue des 270 : 11 rubriques. Dossier des 132 : Fonctionnement (catalog_function) et
+## Direction visuelle / animation (catalog_visual). Textes recopiés mot pour mot.
 @export_multiline var catalog_concept: String = ""
 @export_multiline var catalog_mechanic: String = ""
+@export_multiline var catalog_function: String = ""
 @export_multiline var catalog_visual: String = ""
 @export_multiline var catalog_animation: String = ""
+@export_multiline var catalog_vfx: String = ""
 @export_multiline var catalog_sound: String = ""
+@export_multiline var catalog_impact: String = ""
 @export_multiline var catalog_environment: String = ""
 @export_multiline var catalog_upgrades: String = ""
 @export_multiline var catalog_interactions: String = ""
+## « conforme » (même nom que le jeu) ; « ecart_nom » (compétence renommée ou refondue depuis le document :
+## le texte décrit la version du document, à arbitrer) ; « » (non rattachée).
+@export var catalog_status: String = ""
+## Nom de la compétence dans le document, et emplacement (fichier, ligne).
+@export var catalog_name: String = ""
+@export var catalog_source: String = ""
+## Code d'origine (fonction cast du jeu web), conservé pour la traduction des effets (G-04 et suivants).
+@export_multiline var source_code: String = ""
+## Champs d'origine sans équivalent typé (ic, fam, no, v2, boss, mob, inv, raw, icon…).
+@export var extra: Dictionary = {}
 ## Commit du jeu web d'où vient la fiche.
 @export var source_commit: String = ""
 
@@ -55,6 +70,7 @@ func validate() -> PackedStringArray:
 	if is_ultimate != (slot == "ULT"): e.append("is_ultimate incohérent avec l'emplacement")
 	if slot == "C11" and not is_new: e.append("C11 réservé aux nouvelles magies")
 	if not has_code_effect and effects.is_empty(): e.append("aucun effet alors que le code d'origine est déclaré traduit")
+	if catalog_status != "" and catalog_source == "": e.append("texte de catalogue sans source")
 	for i in effects.size():
 		var fx := effects[i]
 		if fx == null: e.append("effet %d nul" % i); continue

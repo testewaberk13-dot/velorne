@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gpoison2"
+family = "poison"
+slot = "C2"
+display_name = "Nuage putride"
+role = "Zone persistante — DoT + contagion (6 s)"
+description = "Un nuage verdâtre stagne et empoisonne, la toxine se transmettant d'un ennemi à l'autre."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.184314, 0.478431, 0.133333, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Nuage de poison qui se propage."
+catalog_mechanic = "Zone persistante. DoT + contagion."
+catalog_function = "Nuage qui s’étend et infecte."
+catalog_visual = "Nuage vert-pourpre, particules, vapeur."
+catalog_animation = "Libération → expansion → dissipation."
+catalog_vfx = "Particules, réduction de visibilité, contagion visuelle."
+catalog_sound = "Bulles + sifflements nauséeux."
+catalog_impact = "DoT + contagion."
+catalog_environment = "Zone toxique."
+catalog_upgrades = "Densité, durée, contagion."
+catalog_interactions = "Vent (propagation), Eau (plus large)."
+catalog_status = "conforme"
+catalog_name = "Nuage putride"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1530"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "poison",
+"ic": ["cloud", "flask"]
+}
+source_commit = "08c7b12"

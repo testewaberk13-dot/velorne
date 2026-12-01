@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace5"
+family = "espace"
+slot = "C5"
+display_name = "Pas dimensionnel"
+role = "Mobilité — téléportation + onde à l'arrivée"
+description = "Tu traverses l'espace d'un pas et émets une onde spatiale en arrivant."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Pas qui traverse l’espace."
+catalog_mechanic = "Mobilité. Téléportation rapide + possible zone."
+catalog_function = "Pas à travers un mini-portail."
+catalog_visual = "Mini-portail, étoiles, traînée."
+catalog_animation = "Pas → téléportation → arrivée."
+catalog_vfx = "Étoiles, distorsion, traînée."
+catalog_sound = "Sons cosmiques."
+catalog_impact = "Possible zone à l’arrivée."
+catalog_environment = "Trace."
+catalog_upgrades = "Distance, multi-pas, zone."
+catalog_interactions = "Temps (plus fluide), Ombre (plus furtif)."
+catalog_status = "conforme"
+catalog_name = "Pas dimensionnel"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2933"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["boot", "portal"]
+}
+source_commit = "08c7b12"

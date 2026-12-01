@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant1"
+family = "neant"
+slot = "C1"
+display_name = "Orbe du néant"
+role = "Projectile — aspiration légère"
+description = "Une sphère de vide absolu file vers la cible et aspire les ennemis voisins à l'impact."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Orbe de vide qui aspire et disparaît."
+catalog_mechanic = "Projectile. Dégâts + aspiration légère."
+catalog_function = "Formation d’un orbe noir → lancement."
+catalog_visual = "Orbe noir absolu, contours déchirés, étoiles absentes."
+catalog_animation = "Formation → vol → impact + aspiration."
+catalog_vfx = "Distorsion, particules qui disparaissent."
+catalog_sound = "Silence + aspiration sourde."
+catalog_impact = "Aspiration + dégâts."
+catalog_environment = "Petite zone de vide."
+catalog_upgrades = "Aspiration, taille, multi-orbes."
+catalog_interactions = "Ombre (plus sombre), Espace (plus spatial)."
+catalog_status = "conforme"
+catalog_name = "Orbe du néant"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1653"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["hole"]
+}
+source_commit = "08c7b12"

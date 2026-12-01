@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "arc_veilleur"
+display_name = "Arc du veilleur"
+kind = "weapon"
+slot = "weapon"
+style = "arc"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 14.0
+attack_speed = 1.0
+attack_range = 240.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Bonus de précision contre les cibles éloignées."
+lore = "Les veilleurs des remparts ne manquaient jamais une cible au loin."
+extra = {
+"acquisition": "Évolution de l'Arc de chasse, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Arc composite",
+"combatStyle": "arc",
+"durability": 200.0,
+"icon": "Bow02",
+"magicSynergies": [],
+"passiveEffects": ["farShot"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_bow_recurve",
+"weaponId": "arc_veilleur",
+"weight": 3.0
+}

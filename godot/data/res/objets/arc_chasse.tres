@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "arc_chasse"
+display_name = "Arc de chasse"
+kind = "weapon"
+slot = "weapon"
+style = "arc"
+rarity = 1
+rank = ""
+price = 0
+base_damage = 11.0
+attack_speed = 1.0
+attack_range = 220.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Tir équilibré."
+lore = "Le compagnon des chasseurs de Sylvemousse."
+extra = {
+"acquisition": "Équipement de départ, marchands.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Arc court",
+"combatStyle": "arc",
+"durability": 200.0,
+"icon": "Bow",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"next": "arc_veilleur",
+"req": {
+"gold": 180.0,
+"mastery": 2.0,
+"mats": {
+"bois_ancien": 3.0,
+"croc": 2.0
+},
+"up": 5.0
+},
+"type": "evolve"
+},
+"vis": "w_bow",
+"weaponId": "arc_chasse",
+"weight": 3.0
+}

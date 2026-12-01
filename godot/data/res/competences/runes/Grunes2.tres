@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Grunes2"
+family = "runes"
+slot = "C2"
+display_name = "Cercle de protection"
+role = "Défense — cercle runique protecteur (8 s)"
+description = "Un cercle runique gravé à tes pieds : tant que tu y restes, les dégâts sont réduits et tu récupères."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.164706, 0.478431, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Cercle runique qui protège."
+catalog_mechanic = "Défense. Absorption + résistance."
+catalog_function = "Cercle de runes au sol."
+catalog_visual = "Cercle de runes, lumière, glyphes."
+catalog_animation = "Inscription → activation → fin."
+catalog_vfx = "Lumière, runes, protection."
+catalog_sound = "Chant + activation."
+catalog_impact = "Protection."
+catalog_environment = "Cercle temporaire."
+catalog_upgrades = "Absorption, durée, taille."
+catalog_interactions = "Lumière (plus pur), Cristal (plus solide)."
+catalog_status = "conforme"
+catalog_name = "Cercle de protection"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3574"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "runes",
+"ic": ["rune", "shield"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "p_or"
+display_name = "Poisson d'or"
+kind = "material"
+slot = ""
+style = ""
+rarity = 5
+rank = ""
+price = 300
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = true
+unique = false
+description = "Poisson pêché. Se vend, ou se cuisine au camp (Grillade du pêcheur)."
+lore = ""
+extra = {
+"icon": "Fish",
+"stack": 30.0,
+"tradeRules": "tradable"
+}

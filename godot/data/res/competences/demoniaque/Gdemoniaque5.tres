@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque5"
+family = "demoniaque"
+slot = "C5"
+display_name = "Ailes de la corruption"
+role = "Mobilité + attaque — vol court, lacérations"
+description = "Des ailes membraneuses te propulsent en avant, lacérant tout ce que tu traverses."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ailes démoniaques pour mobilité et attaques."
+catalog_mechanic = "Mobilité + attaque. Vol court + lacérations."
+catalog_function = "Apparition d’ailes → déplacement + attaques."
+catalog_visual = "Ailes rouge-noires, membranes, flammes."
+catalog_animation = "Apparition → vol → lacérations → disparition."
+catalog_vfx = "Flammes, corruption, traînées."
+catalog_sound = "Battements d’ailes + lacérations."
+catalog_impact = "Lacérations + corruption."
+catalog_environment = "Traces."
+catalog_upgrades = "Distance, dégâts, durée."
+catalog_interactions = "Vent (plus loin), Ombre (plus sombre)."
+catalog_status = "conforme"
+catalog_name = "Ailes de la corruption"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2385"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["wing", "claw"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "ombre_errante"
+targets = PackedStringArray("ombre_errante")
+count = 8
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q049"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Q049 — Ce qui marche dans l'ombre"
+giver = "ombres"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Les ombres errantes gagnent du terrain. Dissipe-en <b>8</b>."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 1900.0,
+"items": [["cristal_magique", 4.0]],
+"xp": 2900.0
+}
+lore_status = "PROPOSITION"
+extra = {}

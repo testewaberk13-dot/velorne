@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ep_aube"
+display_name = "Aube écarlate"
+kind = "weapon"
+slot = "weapon"
+style = "epee"
+rarity = 5
+rank = ""
+price = 0
+base_damage = 28.0
+attack_speed = 1.05
+attack_range = 40.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Lame incandescente. Les critiques enflamment."
+lore = "Forgée au lever d'un soleil rouge, le jour où la première guerre de Vélorne prit fin."
+extra = {
+"acquisition": "Spin des Lames (légendaire).",
+"activeSkills": ["vague_ecarlate"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Épée longue",
+"combatStyle": "epee",
+"durability": 200.0,
+"icon": "BrokenSword",
+"magicSynergies": ["feu"],
+"passiveEffects": ["dawnFire"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_glow_red",
+"weaponId": "ep_aube",
+"weight": 3.0
+}

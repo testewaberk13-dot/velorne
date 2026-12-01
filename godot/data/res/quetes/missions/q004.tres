@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_source"
+targets = PackedStringArray("p_source")
+count = 1
+text = "L'eau a un reflet gris. Des gelées s'agitent dans les flaques autour."
+hint = "Examiner la source, au sud-ouest de l'étang"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["source", "La brume a gâté la source de la forêt."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gelee_brume"
+targets = PackedStringArray("gelee_brume")
+count = 4
+text = ""
+hint = "Éliminer les gelées corrompues autour de la source"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gelee_brume",
+"n": 4.0,
+"place": "p_source"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "item"
+target = "herbe"
+targets = PackedStringArray("herbe")
+count = 3
+text = ""
+hint = "Réunir 3 herbes médicinales (touffes brillantes de la forêt)"
+choices = Array[Dictionary]([])
+extra = {
+"take": true
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "liora"
+targets = PackedStringArray("liora")
+count = 1
+text = "Elles sont parfaites. Je vais préparer le remède et le verser moi-même dans la source. Torven m'accompagnera… s'il ose. Prends ces potions : elles sont faites avec l'eau d'avant."
+hint = "Apporter les herbes à Liora"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q004"
+kind = "mission"
+arc = "a1"
+number = 4
+quest_type = "Région"
+display_name = "La source amère"
+giver = "liora"
+level = 4
+requirement = ""
+context = "Les remèdes de Liora perdent leur effet : l'eau de la source de la forêt a pris un goût de cendre."
+trigger = "Liora te reconnaît : « C'est toi qui as retrouvé les pages d'Édran ? »"
+intro = "L'eau de la <b>source de la forêt</b>, près de l'étang, s'est gâtée. Mes remèdes ne valent plus rien. Va voir ce qui se passe là-bas, et rapporte-moi <b>3 herbes médicinales</b> saines : j'en ferai un remède pour l'eau."
+goal = "Examiner la source et rapporter trois herbes médicinales."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6")])
+discoveries = "La brume gâte l'eau et corrompt les créatures."
+events = "Des gelées corrompues sortent des flaques grises."
+outro = "Liora purifie la source."
+consequences = "La source redevient claire (texte du lieu modifié). Les remèdes de Liora retrouvent leur efficacité."
+link = "Montre que la brume abîme la forêt elle-même, pas seulement le village."
+reward = {
+"gold": 120.0,
+"items": [["potion", 4.0]],
+"rel": ["liora", 50.0],
+"rep": ["vivant", 60.0],
+"ws": "source",
+"xp": 220.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q001')"
+}
+}

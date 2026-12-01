@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace10"
+family = "espace"
+slot = "ULT"
+display_name = "Effondrement spatial"
+role = "Ultime — téléportations massives + terrain spatial"
+description = "L'espace s'effondre : tous les ennemis sont téléportés en tous sens et frappés ; le sol reste fracturé."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Effondrement de l’espace local."
+catalog_mechanic = "Ultime. Dégâts massifs + téléportations massives + terrain spatial."
+catalog_function = "Espace qui s’effondre."
+catalog_visual = "Effondrement, étoiles, déchirures massives, portails."
+catalog_animation = "Activation → effondrement → stabilisation."
+catalog_vfx = "Distorsion extrême, étoiles, portails, terrain."
+catalog_sound = "Effondrement cosmique."
+catalog_impact = "Dégâts massifs + téléportations."
+catalog_environment = "Terrain spatial long."
+catalog_upgrades = "Zone, force, durée."
+catalog_interactions = "Vide (très fort), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_name = "Effondrement spatial"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2998"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["rift", "sun"]
+}
+source_commit = "08c7b12"

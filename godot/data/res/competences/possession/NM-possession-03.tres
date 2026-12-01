@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-possession-03"
+family = "possession"
+slot = "C3"
+display_name = "Main du Possesseur"
+role = "Frappe ancestrale à courte portée"
+description = "La conscience renforce un coup de paume ou de poing : puissance élevée à courte portée, récupération marquée."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.415686, 0.0392157, 0.0784314, 1)
+skill_type = "offensive"
+gain = 6
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "La conscience renforce un coup de paume ou de poing avec une frappe ancestrale concentrée. Puissance élevée à courte portée, récupération marquée."
+catalog_visual = "Bras blanchi, marques qui remontent jusqu'à l'épaule, empreinte énergétique à l'impact."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Main du Possesseur"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.718"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "possession",
+"ic": ["hand", "fist"],
+"no": 3.0,
+"raw": {
+"__fn__": "(P, E) => { const t = nmTarget(P, E, 60); NK.cone({ r: 48, arc: 0.95, mult: 2.0 * (t ? sk(P, t) : 1), kb: 200, shk: 5 })(P, E); gbuff(P, 'nmmain', 0.6, { spd: -0.5 }); }"
+}
+}
+source_commit = "08c7b12"

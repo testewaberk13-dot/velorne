@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque3"
+family = "demoniaque"
+slot = "C3"
+display_name = "Pacte de puissance"
+role = "Renforcement — dégâts ↑ + drain (9 s)"
+description = "Tu scelles un pacte : tes coups frappent plus fort et te rendent de la vie."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Pacte temporaire qui augmente la puissance au prix de vie."
+catalog_mechanic = "Renforcement. Dégâts ↑ + drain de vie."
+catalog_function = "Aura démoniaque + sacrifice."
+catalog_visual = "Aura rouge-noire, cornes, flammes."
+catalog_animation = "Activation → puissance → fin (coût)."
+catalog_vfx = "Aura, flammes, corruption."
+catalog_sound = "Rire démoniaque + puissance."
+catalog_impact = "Puissance + coût."
+catalog_environment = "Aucun."
+catalog_upgrades = "Puissance, durée, réduction du coût."
+catalog_interactions = "Sang (plus fort), Âmes (plus spirituel)."
+catalog_status = "conforme"
+catalog_name = "Pacte de puissance"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2359"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["rune", "heart"]
+}
+source_commit = "08c7b12"

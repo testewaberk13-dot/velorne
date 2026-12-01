@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant10"
+family = "neant"
+slot = "ULT"
+display_name = "Annihilation"
+role = "Ultime — efface les ennemis, terrain de vide"
+description = "Le monde se vide : les ennemis disparaissent dans l'absence avant de revenir frappés de dégâts massifs."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Zone de vide total qui efface tout temporairement."
+catalog_mechanic = "Ultime. Dégâts massifs + disparition temporaire des ennemis + terrain de vide."
+catalog_function = "Expansion d’une zone de néant pur."
+catalog_visual = "Zone de noir absolu, contours déchirés, tout disparaît."
+catalog_animation = "Expansion → maintien → retour brutal."
+catalog_vfx = "Distorsion extrême, disparition massive, retour."
+catalog_sound = "Silence total → déchirure massive."
+catalog_impact = "Disparition + dégâts au retour."
+catalog_environment = "Terrain de vide temporaire."
+catalog_upgrades = "Zone, durée, force."
+catalog_interactions = "Chaos (imprévisible), Temps (durée)."
+catalog_status = "conforme"
+catalog_name = "Annihilation"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1770"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["hole", "sun"]
+}
+source_commit = "08c7b12"

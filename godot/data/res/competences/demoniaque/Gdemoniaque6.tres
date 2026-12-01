@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque6"
+family = "demoniaque"
+slot = "C6"
+display_name = "Chaînes de l'enfer"
+role = "Contrôle — immobilise + corrompt + drain (3 s)"
+description = "Des chaînes rougeoyantes à pointes entravent les ennemis, les corrompent et te soignent."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Chaînes démoniaques qui lient et corrompent."
+catalog_mechanic = "Contrôle. Immobilisation + corruption + drain."
+catalog_function = "Chaînes qui s’enroulent."
+catalog_visual = "Chaînes rouge-noires, flammes, runes."
+catalog_animation = "Apparition → enroulement → corruption → rupture."
+catalog_vfx = "Flammes, corruption, drain."
+catalog_sound = "Cliquetis + rires + corruption."
+catalog_impact = "Immobilisation + corruption."
+catalog_environment = "Traces de corruption."
+catalog_upgrades = "Nombre, durée, corruption."
+catalog_interactions = "Sang (plus fort), Malédiction (renforcé)."
+catalog_status = "conforme"
+catalog_name = "Chaînes de l’enfer"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2398"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["chain", "fire"]
+}
+source_commit = "08c7b12"

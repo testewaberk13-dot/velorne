@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gson3"
+family = "son"
+slot = "C3"
+display_name = "Résonance"
+role = "Marquage — vibration croissante (5 s)"
+description = "Une fourchette de cristal fait vibrer la cible : les dégâts sonores augmentent à chaque pulsation."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.776471, 0.588235, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Résonance qui amplifie les vibrations sur une cible."
+catalog_mechanic = "Marquage. Amplification des dégâts sonores + DoT."
+catalog_function = "Marque de résonance."
+catalog_visual = "Glyphe vibrant, ondes, couleurs."
+catalog_animation = "Pose → résonance → fin."
+catalog_vfx = "Ondes, vibration, couleurs."
+catalog_sound = "Résonance constante."
+catalog_impact = "Amplification + DoT."
+catalog_environment = "Aucun."
+catalog_upgrades = "Force, durée, multi-marques."
+catalog_interactions = "Chaos (imprévisible), Foudre (synergie)."
+catalog_status = "conforme"
+catalog_name = "Résonance"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3315"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "son",
+"ic": ["note", "wave"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpinRules" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/spin_rules.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+rates = {
+1: 5,
+2: 25,
+3: 35,
+4: 25,
+5: 10
+}
+pity_at = 5
+pity_min_tier = 4
+double_magic_rate = 0.005

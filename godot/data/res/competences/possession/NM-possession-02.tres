@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-possession-02"
+family = "possession"
+slot = "C2"
+display_name = "Regard foudroyant"
+role = "Éclair du regard sur la cible"
+description = "Les yeux rouges s'allument : un éclair blanc et rouge frappe instantanément la cible lointaine et l'expose."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.415686, 0.0392157, 0.0784314, 1)
+skill_type = "offensive"
+gain = 6
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "La conscience partage brièvement sa perception : révèle les ouvertures d'attaque, les trajectoires dangereuses et les points vulnérables visibles. Ne révèle pas les secrets narratifs automatiquement."
+catalog_visual = "Les yeux du joueur deviennent rouges ; contours d'ennemis brièvement soulignés."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "ecart_nom"
+catalog_name = "Regard de l'Ancien"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.712"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "possession",
+"ic": ["eye", "bolt"],
+"no": 2.0,
+"raw": {
+"__fn__": "(P, E) => { const q = far(P, E, 360); if (!q.t) { beam({ len: 300, w: 6, dur: 0.2, mult: 0.6 })(P, E); return; } const t = q.t; nmHit(P, t, E, 1.3 * (1 + lv(P) * 0.2), { kb: 60 }); nmCtl(P, t, 'vuln', F10); sfx(F10 + '_i');
+      mfx({ life: 0.3, x: t.x, y: t.y, big: 1, passes: ['glow'], upd() { }, draw(m, ctx, cx, cy) { ctx.globalAlpha = 1 - m.t / 0.3; let x0 = P.x - cx, y0 = P.y - cy - 24; const x1 = t.x - cx, y1 = t.y - cy - 12; for (let i = 1; i <= 6; i++) { const u = i / 6, x = x0 + (x1 - x0) / (7 - i) + rnd(-6, 6) * (i < 6), y = y0 + (y1 - y0) / (7 - i) + rnd(-6, 6) * (i < 6); pxLine(ctx, x0, y0, x, y, '#ff2a3a', 4); pxLine(ctx, x0, y0, x, y, '#ffffff', 2); x0 = x; y0 = y; void u; } ctx.globalAlpha = 1; } }); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_monts"
+display_name = "Gorvak, golem-roi des forges"
+hp = 24150
+damage = 110
+speed = 54.0
+xp = 9600
+gold_min = 400
+gold_max = 600
+element = ""
+ai = "boss"
+resistances = {
+"feu": 0.5,
+"foudre": -0.5,
+"physique": 0.5
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 70.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "demon_brute"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["golem_fer", "ogre_fer"],
+"short": "Gorvak"
+}

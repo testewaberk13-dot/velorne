@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere7"
+family = "lumiere"
+slot = "C7"
+display_name = "Gardien de lumière"
+role = "Invocation — protège et tire des rayons (12 s)"
+description = "Un gardien ailé de lumière te protège et frappe les ennemis de rayons dorés."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Esprit de lumière qui protège et attaque."
+catalog_mechanic = "Invocation. Protection + rayons."
+catalog_function = "Apparition d’un esprit de lumière."
+catalog_visual = "Esprit blanc-or, ailes, lumière."
+catalog_animation = "Apparition → protection/attaques → dissipation."
+catalog_vfx = "Lumière, particules, ailes."
+catalog_sound = "Chœur + attaques."
+catalog_impact = "Protection + dégâts."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Durée, force, multi-gardiens."
+catalog_interactions = "Âmes (plus fort), Cristal (plus solide)."
+catalog_status = "conforme"
+catalog_name = "Gardien de lumière"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2551"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["angel", "shield"]
+}
+source_commit = "08c7b12"

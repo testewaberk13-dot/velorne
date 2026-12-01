@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ogre_glace"
+display_name = "Ogre des glaces"
+hp = 520
+damage = 42
+speed = 54.0
+xp = 110
+gold_min = 30
+gold_max = 50
+element = ""
+ai = "melee"
+resistances = {
+"feu": -0.4,
+"glace": 0.8
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 38.0
+attack_cooldown_s = 1.5
+windup_s = 0.42
+radius = 16.0
+source_look = "orc_warrior"
+region = ""
+extra = {
+"atk": "slash",
+"heavy": 1.0
+}

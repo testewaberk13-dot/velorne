@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "eryndor_elfe_des_premiers_ages"
+display_name = "Eryndor, elfe des premiers âges"
+role = "cahier"
+tile = Vector2(24.5, 28.5)
+zone = ""
+source_look = "npc_elder"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Eryndor, elfe des premiers âges",
+"dir": 2.0,
+"x": 784.0,
+"y": 912.0
+}

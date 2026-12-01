@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos6"
+family = "chaos"
+slot = "C6"
+display_name = "Téléportation chaotique"
+role = "Mobilité — destination et effet aléatoires"
+description = "Tu disparais en glitchs et réapparais à une distance variable, avec un effet aléatoire à l'arrivée."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Téléportation avec effet aléatoire à l’arrivée."
+catalog_mechanic = "Mobilité. Téléportation + effet aléatoire."
+catalog_function = "Disparition glitchée → réapparition."
+catalog_visual = "Disparition en glitchs, réapparition."
+catalog_animation = "Glitch → déplacement → réapparition."
+catalog_vfx = "Glitchs, couleurs."
+catalog_sound = "Sons glitchés."
+catalog_impact = "Effet aléatoire à l’arrivée."
+catalog_environment = "Zone instable."
+catalog_upgrades = "Distance, effets, multi-pas."
+catalog_interactions = "Espace (plus loin), Ombre (plus furtif)."
+catalog_status = "conforme"
+catalog_name = "Téléportation chaotique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2262"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["boot", "dice"]
+}
+source_commit = "08c7b12"

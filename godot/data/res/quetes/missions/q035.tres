@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_nid"
+targets = PackedStringArray("p_nid")
+count = 1
+text = "Le collier à clochette porte une inscription : « Pour Sylva, qui reviendra »."
+hint = "Trouver le nid des panthères, au sud-est de la jungle"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["collier", "Les panthères avaient une gardienne nommée Sylva, qui a promis de revenir."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_idole"
+targets = PackedStringArray("p_idole")
+count = 1
+text = "Sous les écailles glissées dans les orbites, une clochette identique, bouchée à la cire noire."
+hint = "Examiner l'idole aux yeux de jade"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Vaëlys, éclaireuse de Sangvert"
+targets = PackedStringArray("Vaëlys, éclaireuse de Sangvert")
+count = 1
+text = "Sylva… une gardienne du Vivant, partie il y a des années. Les panthères l'attendent encore. Quelqu'un a bouché leur clochette : sans son tintement, elles ne reconnaissent plus personne. On peut peut-être les apaiser."
+hint = "Interroger Vaëlys, au camp de Sangvert"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q035"
+kind = "mission"
+arc = "a5"
+number = 35
+quest_type = "Mystère"
+display_name = "La clochette du nid"
+giver = "Rhogar l'herboriste"
+level = 30
+requirement = ""
+context = "Les panthères d'ombre de Sangvert attaquent sans raison. Rhogar pense qu'elles n'ont pas toujours été sauvages."
+trigger = "Rhogar soigne une panthère blessée attachée à sa cabane."
+intro = "Regarde cette bête : une marque de collier sur le cou. Quelqu'un les a apprivoisées, puis abandonnées. Cherche le <b>nid des panthères</b>, au sud-est de la jungle, et l'<b>idole aux yeux de jade</b>. Puis parle à <b>Vaëlys</b>."
+goal = "Découvrir qui a apprivoisé les panthères d'ombre."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les panthères ont perdu le signal qui les rattachait aux humains."
+events = "Exploration de la jungle."
+outro = "Vaëlys propose de tenter d'apaiser les panthères."
+consequences = "Ouvre « Celle qui attend »."
+link = "Thème de l'arc : le lien entre les gens et les bêtes."
+reward = {
+"gold": 1600.0,
+"items": [["potion", 3.0]],
+"rel": ["Rhogar l'herboriste", 60.0],
+"rep": ["vivant", 120.0],
+"xp": 4400.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q033')"
+}
+}

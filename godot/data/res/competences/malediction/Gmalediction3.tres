@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmalediction3"
+family = "malediction"
+slot = "C3"
+display_name = "Marque de la fin"
+role = "Marquage — explosion différée (3 s)"
+description = "Un glyphe à compte à rebours se grave sur la cible : au bout de 3 secondes, il explose en dégâts massifs."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.478431, 0.101961, 0.541176, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Marque qui condamne à une mort différée."
+catalog_mechanic = "Marquage. Dégâts différés massifs."
+catalog_function = "Marque qui compte à rebours."
+catalog_visual = "Glyphe sombre avec compteur."
+catalog_animation = "Pose → compte à rebours → explosion de malédiction."
+catalog_vfx = "Runes, lumière sombre, explosion."
+catalog_sound = "Chant + compte à rebours + explosion."
+catalog_impact = "Explosion différée."
+catalog_environment = "Aucun."
+catalog_upgrades = "Dégâts, durée, multi-marques."
+catalog_interactions = "Temps (durée), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_name = "Marque de la fin"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1951"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "malediction",
+"ic": ["rune", "clock"]
+}
+source_commit = "08c7b12"

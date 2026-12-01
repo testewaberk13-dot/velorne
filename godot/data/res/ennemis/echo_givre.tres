@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "echo_givre"
+display_name = "Écho du givre"
+hp = 2600
+damage = 42
+speed = 58.0
+xp = 1800
+gold_min = 160
+gold_max = 240
+element = "glace"
+ai = "melee"
+resistances = {
+"feu": -0.5,
+"glace": 0.8,
+"ombre": 0.4
+}
+is_boss = false
+is_elite = true
+scale = 1.0
+attack_range = 46.0
+attack_cooldown_s = 1.2
+windup_s = 0.42
+radius = 17.0
+source_look = "king_specter"
+region = ""
+extra = {
+"atk": "slash",
+"heavy": 1.0,
+"undead": 1.0
+}

@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_epave"
+targets = PackedStringArray("p_epave")
+count = 1
+text = "Dans la cale, une caisse vide marquée d'un cercle brisé, et un livre de bord trempé : « Cargaison pour l'étranger. Ne pas ouvrir. »"
+hint = "Trouver l'épave de la Fortune grise, au sud-est de la côte"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["cargaison", "La Fortune grise transportait une cargaison pour « l'étranger », marquée du cercle brisé."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_phare"
+targets = PackedStringArray("p_phare")
+count = 1
+text = "Une dernière ligne, d'une autre main : « Le capitaine a ouvert la caisse. Il ne dort plus. »"
+hint = "Lire le registre du phare éteint, à l'ouest de la côte"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Maelor, maître du port"
+targets = PackedStringArray("Maelor, maître du port")
+count = 1
+text = "Morne ? Il me vendait des épaves, pas des secrets. Mais la dernière fois, il voulait aller vers l'archipel des Sirènes, livrer « quelque chose qui chante ». Je lui ai dit qu'il était fou. Vess, là-bas, en saura plus."
+hint = "Interroger Maelor, au port du Fjord des Baleines"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q023"
+kind = "mission"
+arc = "a3"
+number = 23
+quest_type = "Mystère"
+display_name = "Le journal de la Fortune grise"
+giver = "Nyméa, capitaine du port"
+level = 20
+requirement = ""
+context = "Le Capitaine Morne est tombé, mais personne ne sait pourquoi il refusait de mourir. Son navire, la Fortune grise, gît quelque part sur la côte."
+trigger = "Nyméa veut comprendre ce qui a maudit son ancien rival."
+intro = "Morne et moi, on a commencé sur le même pont. Il n'était pas mauvais homme. Quelque chose l'a changé. Retrouve l'<b>épave de la Fortune grise</b>, au sud-est de la côte, et lis le registre du <b>phare éteint</b>. Puis va voir <b>Maelor</b>, au Fjord des Baleines : il achetait la cargaison de Morne."
+goal = "Comprendre ce qui a maudit le Capitaine Morne."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Morne a ouvert une cargaison destinée au porteur des sceaux ; elle devait aller vers l'archipel."
+events = "Exploration côtière."
+outro = "La piste mène à l'archipel des Sirènes."
+consequences = "Vess propose « Le chant de la conque » (niveau 54 conseillé, Nérissa vaincue)."
+link = "Relie la côte, le fjord et l'archipel ; recoupe le fil rouge du porteur des sceaux."
+reward = {
+"gold": 1200.0,
+"items": [["potion", 4.0]],
+"rel": ["Nyméa, capitaine du port", 60.0],
+"rep": ["navigateurs", 100.0],
+"xp": 3200.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q018')"
+}
+}

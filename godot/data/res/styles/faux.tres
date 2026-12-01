@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponStyleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_style_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "faux"
+display_name = "Faux"
+combos = PackedStringArray("slash", "slash")
+heavy = "slash"
+arc = 1.75
+ranged = false
+technique = "moisson"
+description = "Larges balayages qui touchent tout autour, contrôle de foule."
+extra = {
+"icon": "Pike"
+}

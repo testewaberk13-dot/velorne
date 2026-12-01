@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "sylwen_la_chasseuse"
+display_name = "Sylwen la chasseuse"
+role = "master"
+tile = Vector2(30, 40.5)
+zone = ""
+source_look = "npc_m_arc"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"style": "arc",
+"x": 960.0,
+"y": 1296.0
+}

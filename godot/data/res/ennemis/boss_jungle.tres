@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_jungle"
+display_name = "Ssyrath, reine-serpent"
+hp = 18975
+damage = 94
+speed = 80.0
+xp = 7400
+gold_min = 400
+gold_max = 600
+element = "poison"
+ai = "boss"
+resistances = {
+"glace": -0.4,
+"poison": 0.9
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 72.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "lizard_spearman"
+region = ""
+extra = {
+"atk": "thrust",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["serpent_jungle", "lezard_sauvage"],
+"short": "Ssyrath"
+}

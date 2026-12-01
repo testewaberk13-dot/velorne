@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre9"
+family = "terre"
+slot = "C9"
+display_name = "Golem ancestral"
+role = "Invocation — protège et frappe (12 s)"
+description = "Un golem massif au noyau lumineux frappe lourdement, te protège et obstrue le passage."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Golem de roche qui protège."
+catalog_mechanic = "Invocation. Coups lourds + protection + obstruction."
+catalog_function = "Assemblage de blocs avec noyau minéral."
+catalog_visual = "Golem massif, noyau lumineux, poussière."
+catalog_animation = "Assemblage → combats → effondrement."
+catalog_vfx = "Impacts lourds, débris."
+catalog_sound = "Pas lourds + impacts."
+catalog_impact = "Coups lourds."
+catalog_environment = "Débris à la fin."
+catalog_upgrades = "Durée, force, taille."
+catalog_interactions = "Métal (armé), Nature (végétalisé)."
+catalog_status = "conforme"
+catalog_name = "Golem ancestral"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.801"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["fist", "shield"]
+}
+source_commit = "08c7b12"

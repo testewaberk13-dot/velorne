@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gombre9"
+family = "ombre"
+slot = "C9"
+display_name = "Puits des ténèbres"
+role = "Zone — attire + assombrit + DoT (4 s)"
+description = "Un puits d'obscurité s'ouvre, aspire les ennemis vers son centre et les ronge."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.231373, 0.101961, 0.478431, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Puits d’ombre qui aspire la lumière et les ennemis."
+catalog_mechanic = "Zone. Attraction + assombrissement + DoT."
+catalog_function = "Puits noir qui se forme au sol."
+catalog_visual = "Puits d’ombre pure, contours flous."
+catalog_animation = "Formation → aspiration → fermeture."
+catalog_vfx = "Attraction, assombrissement fort."
+catalog_sound = "Aspiration sourde + chuchotements."
+catalog_impact = "Attraction + DoT."
+catalog_environment = "Zone d’ombre persistante."
+catalog_upgrades = "Force, durée, rayon."
+catalog_interactions = "Vide (très fort), Gravité (synergie)."
+catalog_status = "conforme"
+catalog_name = "Puits des ténèbres"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1349"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ombre",
+"ic": ["hole", "moon"]
+}
+source_commit = "08c7b12"

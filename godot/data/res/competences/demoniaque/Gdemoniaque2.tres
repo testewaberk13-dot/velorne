@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque2"
+family = "demoniaque"
+slot = "C2"
+display_name = "Portail mineur"
+role = "Invocation — un diablotin (10 s)"
+description = "Un portail s'ouvre dans le sol et un diablotin cornu en sort pour te défendre et cracher des braises."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Petit portail qui invoque un démon mineur."
+catalog_mechanic = "Invocation. Démon mineur qui attaque."
+catalog_function = "Portail → démon → combat → disparition."
+catalog_visual = "Portail rouge-noir, démon, flammes."
+catalog_animation = "Ouverture → invocation → combat → fermeture."
+catalog_vfx = "Flammes, corruption, portail."
+catalog_sound = "Ouverture de portail + rugissement."
+catalog_impact = "Attaques du démon."
+catalog_environment = "Zone de corruption."
+catalog_upgrades = "Durée, force, multi-portails."
+catalog_interactions = "Chaos (plus chaotique), Ombre (plus sombre)."
+catalog_status = "conforme"
+catalog_name = "Portail mineur"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2346"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["portal", "imp"]
+}
+source_commit = "08c7b12"

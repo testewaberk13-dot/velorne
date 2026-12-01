@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "iska_gardienne_des_cavernes"
+display_name = "Iska, gardienne des cavernes"
+role = "south"
+tile = Vector2(140, 457)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "lave",
+"saga": "lave",
+"x": 4480.0,
+"y": 14624.0
+}

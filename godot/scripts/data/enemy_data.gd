@@ -8,7 +8,11 @@ extends Resource
 ## Vitesse du jeu web (pixels/s ; 32 px = 1 m).
 @export var speed: float = 0.0
 @export var xp: int = 0
-@export var gold: int = 0
+## Or lâché : intervalle [min, max] du jeu web.
+@export var gold_min: int = 0
+@export var gold_max: int = 0
+## Élément de l'ennemi (champ el), s'il en a un.
+@export var element: String = ""
 ## Comportement (ai du jeu web : melee, ranged, boss…).
 @export var ai: String = ""
 ## Résistances par élément (-1..1).
@@ -31,7 +35,8 @@ func validate() -> PackedStringArray:
 	var e := PackedStringArray()
 	if id == "": e.append("id vide")
 	if hp <= 0: e.append("PV ≤ 0")
-	if damage < 0 or speed < 0.0 or xp < 0 or gold < 0: e.append("valeur négative")
+	if damage < 0 or speed < 0.0 or xp < 0 or gold_min < 0 or gold_max < gold_min: e.append("valeur négative ou intervalle d'or invalide")
+	if element != "" and not EffectData.ELEMENTS.has(element): e.append("élément inconnu : %s" % element)
 	for k in resistances:
 		if not EffectData.ELEMENTS.has(str(k)): e.append("résistance à un élément inconnu : %s" % k)
 	return e

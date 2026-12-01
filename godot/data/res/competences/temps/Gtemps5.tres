@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps5"
+family = "temps"
+slot = "C5"
+display_name = "Marque temporelle"
+role = "Utilitaire — ancre : retour dans 4 s"
+description = "Tu poses une ancre temporelle : 4 secondes plus tard tu y reviens et retrouves la vie que tu avais en la posant."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Marque qui permet un rappel temporel."
+catalog_mechanic = "Utilitaire. Pose une ancre temporelle."
+catalog_function = "Marque → rappel possible."
+catalog_visual = "Glyphe or-bleu, sables."
+catalog_animation = "Pose → maintien → rappel."
+catalog_vfx = "Sables, distorsion, rappel."
+catalog_sound = "Tic-tac + rappel."
+catalog_impact = "Rappel."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, distance, multi-marques."
+catalog_interactions = "Espace (très fort), Runique (plus stable)."
+catalog_status = "conforme"
+catalog_name = "Marque temporelle"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2661"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["anchor", "clock"]
+}
+source_commit = "08c7b12"

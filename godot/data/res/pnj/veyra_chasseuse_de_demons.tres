@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "veyra_chasseuse_de_demons"
+display_name = "Veyra, chasseuse de démons"
+role = "cahier"
+tile = Vector2(144.5, 324.5)
+zone = ""
+source_look = "npc_m_dagues"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Veyra, chasseuse de démons",
+"dir": 2.0,
+"x": 4624.0,
+"y": 10384.0
+}

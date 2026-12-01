@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_lant_n"
+targets = PackedStringArray("p_lant_n")
+count = 1
+text = "De la poussière grise, froide, au fond du verre."
+hint = "Examiner la lanterne de la porte nord"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["poussiere", "Une poussière grise et froide éteint les lanternes du village."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_lant_o"
+targets = PackedStringArray("p_lant_o")
+count = 1
+text = "La même poussière. Elle glisse entre tes doigts comme de la brume."
+hint = "Examiner la lanterne de la porte ouest"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_lant_e"
+targets = PackedStringArray("p_lant_e")
+count = 1
+text = "Une traînée de poussière part vers le nord-ouest. Soudain, une lueur pâle s'élève au-dessus du chemin…"
+hint = "Examiner la lanterne du chemin de l'est"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "feu_brume"
+targets = PackedStringArray("feu_brume")
+count = 3
+text = ""
+hint = "Dissiper les feux follets de brume près du chemin de l'est"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "feu_brume",
+"n": 3.0,
+"place": "p_lant_e"
+}
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Maëlys l'artisane"
+targets = PackedStringArray("Maëlys l\'artisane")
+count = 1
+text = "Des feux follets… faits de brume ? Alors ce n'est pas le vent. Ce qui monte du cimetière vient jusqu'ici. Je vais graver des runes sur le verre : Thalor m'a appris. Tiens, prends ceci pour ta peine."
+hint = "Prévenir Maëlys"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q002"
+kind = "mission"
+arc = "a1"
+number = 2
+quest_type = "Événement"
+display_name = "Les lanternes éteintes"
+giver = "Maëlys l'artisane"
+level = 3
+requirement = ""
+context = "Chaque nuit, les lanternes des portes de Brumeval s'éteignent toutes seules. Maëlys, qui les fabrique, est persuadée qu'il ne s'agit pas du vent."
+trigger = "Édran t'a conseillé d'aller voir Maëlys."
+intro = "Mes lanternes sont les meilleures de la région, et pourtant elles s'éteignent. Toutes. Chaque nuit. Va regarder celles des <b>portes du village</b> — nord, ouest et le chemin de l'est. Dis-moi ce que tu vois."
+goal = "Examiner les trois lanternes des portes de Brumeval."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7")])
+discoveries = "La brume du cimetière est assez forte pour éteindre le feu et prendre forme."
+events = "Trois feux follets de brume apparaissent sur le chemin de l'est."
+outro = "Maëlys grave des runes protectrices sur ses lanternes."
+consequences = "Les lanternes de Brumeval restent allumées (les habitants le remarquent). La brume est désormais une menace reconnue."
+link = "La brume n'est plus une rumeur : elle agit et se rapproche du village."
+reward = {
+"gold": 100.0,
+"items": [["potion", 2.0]],
+"rel": ["Maëlys l'artisane", 40.0],
+"rep": ["artisans", 50.0],
+"ws": "lanternes",
+"xp": 160.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q001')"
+}
+}

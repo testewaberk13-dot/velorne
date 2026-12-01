@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-kitsune-U"
+family = "kitsune"
+slot = "ULT"
+display_name = "Les Neuf Portes du Renard"
+role = "Neuf sceaux puis convergence"
+description = "Neuf queues tracent neuf sceaux autour de l'arène ; chaque porte déclenche une frappe ou une garde, la neuvième ferme le réseau par une attaque convergente. Ordre actuel : automatique (choix à prototyper)."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.768627, 0.164706, 0.164706, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Neuf queues tracent neuf sceaux autour de l'arène. Le joueur choisit leur ordre d'activation : chaque porte déclenche une frappe, une garde ou un déplacement. La neuvième ferme le réseau par une attaque convergente."
+catalog_visual = "Séquence chorégraphiée de neuf sceaux, spectaculaire mais entièrement lisible."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Les Neuf Portes du Renard"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.322"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "frappes et convergence, aucun contrôle",
+"fam": "kitsune",
+"ic": ["rune", "star"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const cx0 = P.x, cy0 = P.y, pts = []; sfx(F + '_u'); flashScreen(p()[3], 0.3);
+      for (let i = 0; i < 9; i++) { const a = i / 9 * 6.28; pts.push({ x: cx0 + Math.cos(a) * 110, y: cy0 + Math.sin(a) * 64 }); }
+      pts.forEach((g, i) => later(() => { ring(g.x, g.y, 20, p()[3], 0.4, 3); if (i === 8) return; if (i % 3 === 2) nmGuard(P, { n: 1, a: null, red: 1, dur: 4, col: p()[3] }); else nmAoe(P, g.x, g.y, 34, E, 0.9, { kb: 60 }); }, i * 220));
+      later(() => { for (const g of pts) mfx({ life: 0.4, x: g.x, y: g.y, big: 1, passes: ['glow'], upd() { }, draw(m, ctx, cx, cy) { ctx.globalAlpha = 1 - m.t / 0.4; NMD.line(ctx, g.x - cx, g.y - cy - 8, E.tx - cx, E.ty - cy - 8, p(), 2); ctx.globalAlpha = 1; } }); nmAoe(P, E.tx, E.ty, 70, E, 3.4, { kb: 200 }); shake(10); ring(E.tx, E.ty, 72, p()[4], 0.5, 5); }, 9 * 220 + 120); }"
+}
+}
+source_commit = "08c7b12"

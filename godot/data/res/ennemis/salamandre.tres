@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "salamandre"
+display_name = "Salamandre"
+hp = 520
+damage = 46
+speed = 58.0
+xp = 124
+gold_min = 34
+gold_max = 54
+element = "feu"
+ai = "melee"
+resistances = {
+"feu": 0.9,
+"glace": -0.5
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 48.0
+attack_cooldown_s = 1.25
+windup_s = 0.32
+radius = 15.0
+source_look = "lizard_spearman"
+region = ""
+extra = {
+"atk": "thrust"
+}

@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="ZoneData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/zone_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "village_brumeval"
+display_name = "Village de Brumeval"
+rect_tiles = Rect2i(21, 31, 44, 41)
+music = "village"
+darkness = 0.0
+safe = false
+source_id = "village"
+extra = {
+"bru": true,
+"ordre": 0
+}

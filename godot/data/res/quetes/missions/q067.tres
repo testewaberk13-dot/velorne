@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gardien_givre"
+targets = PackedStringArray("gardien_givre")
+count = 1
+text = ""
+hint = "Vaincre le Gardien de Glaçâme"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gardien_givre",
+"n": 1.0,
+"place": "n_glacame"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "odran"
+targets = PackedStringArray("odran")
+count = 1
+text = "Un sur cinq. Le plus facile. Ne te réjouis pas trop vite."
+hint = "Revenir voir Maître Odran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q067"
+kind = "mission"
+arc = "a9"
+number = 67
+quest_type = "Épreuve"
+display_name = "L'épreuve du givre"
+giver = "odran"
+level = 80
+requirement = ""
+context = "Maître Odran garde les cinq épreuves qui ouvrent le seuil du Monde des Dragons."
+trigger = "Maître Odran est arrivé à Brumeval."
+intro = "Selyne t'a parlé de moi. Bien. Cinq épreuves, cinq gardiens légendaires. Le premier dort sous la glace de <b>Glaçâme</b>. Réveille-le, et survis."
+goal = "Vaincre le gardien de Glaçâme."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Le premier gardien légendaire."
+events = "Combat légendaire."
+outro = "La lumière de Glaçâme s'éteint doucement."
+consequences = "Épreuve suivante."
+link = "Arc 9, épreuve 1/5."
+reward = {
+"gold": 10000.0,
+"items": [["larme_dragon", 1.0]],
+"rep": ["voile", 150.0],
+"xp": 30000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => typeof sagaDone === 'function' && sagaDone() && narrDone('q062')"
+}
+}

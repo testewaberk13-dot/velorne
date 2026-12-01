@@ -1,0 +1,72 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_stele"
+targets = PackedStringArray("p_stele")
+count = 1
+text = "Au pied de la stèle, une pelle de fossoyeur, posée bien droite, comme une sentinelle."
+hint = "Lire la stèle de l'Éclipse"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "p_cercle"
+targets = PackedStringArray("p_cercle")
+count = 1
+text = "Une silhouette pâle, une pelle à la main, se tourne vers toi. « Dis à ma fille que la garde est finie. Qu'elle vive. » Puis il s'efface dans le matin."
+hint = "Aller au cercle de la brume"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "neria"
+targets = PackedStringArray("neria")
+count = 1
+text = "« La garde est finie »… Il a dit ça ? Alors je peux partir. Voir le monde. Mon père n'est jamais sorti de ce cimetière. Moi, je verrai la mer."
+hint = "Revenir voir Néria"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q061"
+kind = "mission"
+arc = "a8"
+number = 61
+quest_type = "Personnage"
+display_name = "La dernière garde du fossoyeur"
+giver = "neria"
+level = 10
+requirement = ""
+context = "Le père de Néria est mort en gardant le cimetière. Depuis que la brume est partie, Néria rêve de lui chaque nuit, debout près du cercle de pierres."
+trigger = "Néria a les yeux cernés."
+intro = "Chaque nuit, je le vois près du <b>cercle de la brume</b>. Il me fait signe. Je n'ose pas y aller seule. Viens avec moi… enfin, vas-y d'abord. Lis la <b>stèle de l'Éclipse</b> en passant : c'est là qu'il priait."
+goal = "Retrouver la trace du père de Néria au cimetière."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le fossoyeur gardait le cimetière jusqu'à ce que la brume soit apaisée."
+events = "Apparition au cercle de la brume."
+outro = "Néria décide de voyager."
+consequences = "Néria part pour Port-Épave (elle y apparaît désormais)."
+link = "Destinée personnelle de Néria (arc 1)."
+reward = {
+"gold": 600.0,
+"items": [["potion", 3.0]],
+"rel": ["neria", 80.0],
+"ws": "neria_voyage",
+"xp": 1600.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q058')"
+}
+}

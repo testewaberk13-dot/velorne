@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnecromancie3"
+family = "necromancie"
+slot = "C3"
+display_name = "Invocation de squelette"
+role = "Invocation — 2 combattants (12 s)"
+description = "Deux squelettes aux armes rouillées sortent de terre et combattent pour toi."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.290196, 0.415686, 0.0705882, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Squelette qui combat aux côtés du joueur."
+catalog_mechanic = "Invocation. Combattant temporaire."
+catalog_function = "Apparition d’un squelette armé."
+catalog_visual = "Squelette, os, armes rouillées, vert putride."
+catalog_animation = "Apparition → combats → effondrement."
+catalog_vfx = "Fragments d’os, poussière."
+catalog_sound = "Grincements + pas d’os."
+catalog_impact = "Attaques."
+catalog_environment = "Os à la fin."
+catalog_upgrades = "Durée, force, multi-squelettes."
+catalog_interactions = "Métal (mieux armés), Feu (enflammés)."
+catalog_status = "conforme"
+catalog_name = "Invocation de squelette"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2087"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "necromancie",
+"ic": ["skull", "sword"]
+}
+source_commit = "08c7b12"

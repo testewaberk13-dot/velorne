@@ -43,8 +43,9 @@ func test_effets_invalides_detectes():
 	var sm := SummonEffect.new()
 	assert_eq(sm.validate().size(), 1, "invocation sans identifiant")
 
-func test_elements_identiques_au_jeu_web():
-	assert_eq(EffectData.ELEMENTS, ["physique", "feu", "glace", "foudre", "vent", "terre", "poison", "ombre", "lumiere", "eau", "arcane"])
+func test_elements_du_jeu_web_plus_son_et_espace_d023():
+	assert_eq(EffectData.ELEMENTS.slice(0, 11), ["physique", "feu", "glace", "foudre", "vent", "terre", "poison", "ombre", "lumiere", "eau", "arcane"])
+	assert_eq(EffectData.ELEMENTS.slice(11), ["son", "espace"])
 
 func test_transformation_ultime_dure_4_minutes_c08():
 	assert_eq(TransformEffect.new().duration_s, 240.0)

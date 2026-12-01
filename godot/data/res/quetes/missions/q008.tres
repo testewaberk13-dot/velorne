@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_cercle"
+targets = PackedStringArray("p_cercle")
+count = 1
+text = "Les pierres se mettent à vibrer. La brume se rassemble, prend la forme d'un chevalier sans visage, une couronne brisée sur la tête…"
+hint = "Entrer dans le cercle de la brume, au cœur du cimetière"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "echo_brume"
+targets = PackedStringArray("echo_brume")
+count = 1
+text = ""
+hint = "Vaincre l'Écho de la Brume"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "echo_brume",
+"n": 1.0,
+"place": "p_cercle"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "selyne"
+targets = PackedStringArray("selyne")
+count = 1
+text = "C'est fini. Pour Brumeval, du moins. Ce que tu as vaincu n'était qu'un écho : la peur qu'a laissée la mort d'Aldaran, nourrie par Nyx. Tant que les sceaux noirs existeront, d'autres échos s'éveilleront ailleurs. Aux Hurlevents, une femme nommée <b>Ysold</b> veille sur ce genre de choses. Le jour où tu iras là-bas, dis-lui que Selyne t'envoie."
+hint = "Revenir voir Selyne"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q008"
+kind = "mission"
+arc = "a1"
+number = 8
+quest_type = "Principale de l'arc"
+display_name = "Le souffle du roi"
+giver = "selyne"
+level = 7
+requirement = ""
+context = "La brume est un souffle de Nyx resté là où Aldaran est tombé. Les sceaux noirs l'ont réveillé."
+trigger = "Néria t'envoie voir Selyne, la vieille voyante."
+intro = "Je t'attendais. Ne fais pas cette tête : je vois des choses. Le souffle qui monte du cimetière s'est réveillé le jour où le premier sceau noir a traversé la forêt. Va au <b>cercle de la brume</b>, au cœur du cimetière. Ce qui s'y cache prendra forme. Bats-le, et le souffle s'apaisera — pour un temps."
+goal = "Affronter ce qui se cache dans le cercle de la brume."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les sceaux noirs réveillent les souffles de Nyx laissés dans le monde."
+events = "Combat scénarisé contre l'Écho de la Brume."
+outro = "La brume quitte Brumeval. Le village change."
+consequences = "Plus de brume au cimetière ; les habitants réagissent ; titre « le Veilleur de Brumeval » ; l'arc des Quatre Veilleurs est annoncé (Ysold)."
+link = "Conclusion de l'arc 1 et ouverture vers l'arc 2 (Les Quatre Veilleurs)."
+reward = {
+"gold": 300.0,
+"items": [["eclat_exception", 1.0], ["potion", 3.0]],
+"rel": ["selyne", 80.0],
+"rep": ["voile", 100.0],
+"ws": "brume_apaisee",
+"xp": 600.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q006') && narrDone('q002') && narrDone('q004')"
+}
+}

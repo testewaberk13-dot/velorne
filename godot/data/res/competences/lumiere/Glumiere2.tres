@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere2"
+family = "lumiere"
+slot = "C2"
+display_name = "Orbe de révélation"
+role = "Projectile — dévoile (+25 % dégâts subis)"
+description = "Un orbe lumineux révèle la cible : plus rien ne peut se cacher, elle subit davantage de dégâts."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Orbe qui révèle et brûle."
+catalog_mechanic = "Projectile. Dégâts + révélation (anti-furtivité)."
+catalog_function = "Orbe de lumière → lancement."
+catalog_visual = "Orbe blanc-or, traînée de lumière."
+catalog_animation = "Formation → vol → explosion de lumière."
+catalog_vfx = "Flash, particules, révélation."
+catalog_sound = "Tintement + explosion de lumière."
+catalog_impact = "Révélation + dégâts."
+catalog_environment = "Zone de lumière."
+catalog_upgrades = "Flash, dégâts, multi-orbes."
+catalog_interactions = "Illusion (très fort), Ombre (révélation)."
+catalog_status = "conforme"
+catalog_name = "Orbe de révélation"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2486"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["eye", "sun"]
+}
+source_commit = "08c7b12"

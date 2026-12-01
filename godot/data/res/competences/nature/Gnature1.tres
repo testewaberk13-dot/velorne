@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature1"
+family = "nature"
+slot = "C1"
+display_name = "Épine prédatrice"
+role = "Projectile perforant + racine"
+description = "Une épine végétale filée à grande vitesse perfore les ennemis et laisse une petite racine qui les entrave."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Épine végétale lancée à grande vitesse."
+catalog_mechanic = "Projectile perforant. Perforation + petite racine gênante."
+catalog_function = "Graine se développe en pointe instantanément."
+catalog_visual = "Épine verte et brune, petites feuilles."
+catalog_animation = "Croissance → lancement → impact + racine."
+catalog_vfx = "Particules de sève, feuilles."
+catalog_sound = "Sifflement + impact organique."
+catalog_impact = "Perforation + gêne."
+catalog_environment = "Petite plante résiduelle."
+catalog_upgrades = "Vitesse, racine plus forte, multi-épines."
+catalog_interactions = "Poison (empoisonnée), Métal (plus dure)."
+catalog_status = "conforme"
+catalog_name = "Épine prédatrice"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.833"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["thorn", "leaf"]
+}
+source_commit = "08c7b12"

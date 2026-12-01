@@ -1,0 +1,9 @@
+{
+ "decision": "D-023 (créateur, 01/12/2026) — appliquées à la conversion G-03 ; les fichiers bruts et jeu3d restent intacts.",
+ "elements_ajoutes": ["son", "espace"],
+ "alias_ennemis": {"werewolf": "wolf_brute", "loup_garou": "wolf_brute"},
+ "zones_renommees": [
+  {"index": 0, "source_id": "village", "id": "village_brumeval", "nature": "village officiel de Brumeval"},
+  {"index": 1, "source_id": "village", "id": "village_brumeval_est", "nature": "extension est du village de Brumeval (x 65–72, y 46–72, drapeau bru2)"}
+ ]
+}

@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gfoudre8"
+family = "foudre"
+slot = "C8"
+display_name = "Lance des mille volts"
+role = "Perforante chargée"
+description = "Une lance de pure électricité, ornée d'anneaux, perfore tous les ennemis alignés puis décharge à l'impact."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.541176, 0.360784, 0.964706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Lance électrique condensée et propulsée."
+catalog_mechanic = "Attaque chargée perforante. Perforation + décharge."
+catalog_function = "Anneaux se resserrent autour d’une pointe → propulsion."
+catalog_visual = "Lance de pure électricité, anneaux, pointe brillante."
+catalog_animation = "Condensation → propulsion ultra-rapide → impact + décharge."
+catalog_vfx = "Traînée d’arcs, explosion électrique."
+catalog_sound = "Accumulation → sifflement → impact tonnerre."
+catalog_impact = "Perforation + décharge."
+catalog_environment = "Scorchmark long."
+catalog_upgrades = "Charge, perforation, décharge."
+catalog_interactions = "Métal (plus perforante), Eau (zone à l’impact)."
+catalog_status = "conforme"
+catalog_name = "Lance des mille volts"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.516"
+source_code = "(P, E) => {
+  const o = Object.assign({ spd: 260, life: 1.1, r: 10, mult: 1, kb: 90, n: 1, spread: 0.2, z: 12, wob: 0, wf: 9, homing: 0, pierce: 0, boom: 0, boomM: 0.6, trailN: 8, light: 60, stagger: 0, bounce: 0 }, o0); const p = PALS[E.fam];
+  sfx(E.fam + '_c'); const mk = (i) => {
+    const aa = E.a + (o.n > 1 ? (i - (o.n - 1) / 2) * o.spread : 0) + (o.rand ? rnd(-o.rand, o.rand) : 0); const hit = new Set(); let bn = o.bounce;
+    const ox = P.x + Math.cos(aa) * 16, oy = P.y - 2 + Math.sin(aa) * 10;
+    const fin = (m) => { if (m.dead) return; m.dead = true; if (o.boom) { sfx(E.fam + '_i'); shake(o.shake || 3); ring(m.x, m.y, o.boom, PALS[E.fam][3], 0.3, 3); aoeE(P, m.x, m.y, o.boom, E.base(o.boomM), E, o.st, { kb: o.boomKb || 100 }); } if (o.onEnd) o.onEnd(P, E, m); };
+    mfx({ life: o.life, x: ox, y: oy, ang: aa, spd: o.spd, z: o.z, seed: rnd(0, 9), hist: [], passes: PS(E, o.passes || ['glow']), tgt: E.t,
+      upd(m, dt) {
+        if (o.accel) m.spd = Math.min(o.maxSpd || o.spd * 2.2, m.spd + o.accel * dt);
+        if (o.homing) { let tg = null, bd = 170; for (const e of G.enemies) if (!e.dead) { const d = dist(m.x, m.y, e.x, e.y); if (d < bd) { bd = d; tg = e; } } if (tg) m.ang += clamp(wrapA(Math.atan2(tg.y - 8 - m.y, tg.x - m.x) - m.ang), -o.homing * dt, o.homing * dt); }
+        if (o.wob) m.ang += Math.cos(m.t * o.wf + m.seed) * o.wob * dt;
+        if (o.ret && m.t > o.life * 0.5) { m.ang += clamp(wrapA(Math.atan2(P.y - m.y, P.x - m.x) - m.ang), -6 * dt, 6 * dt); m.spd = o.spd * 1.1; }
+        const nx = m.x + Math.cos(m.ang) * m.spd * dt, ny = m.y + Math.sin(m.ang) * m.spd * dt;
+        if (dirSolid(nx, ny)) { if (bn > 0) { bn--; m.ang += Math.PI + rnd(-0.6, 0.6); hit.clear(); return; } fin(m); return; } m.x = nx; m.y = ny;
+        m.hist.push([m.x, m.y]); if (m.hist.length > o.trailN) m.hist.shift(); addLight(m.x, m.y - m.z, o.light, rgbOf(p[2]), 0.9);
+        if (o.tr && Math.random() < 0.8) part(m.x, m.y - m.z, { col: choice([p[2], p[3], p[1]]), life: 0.35, size: 2, add: true, vx: rnd(-14, 14), vy: rnd(-14, 14) });
+        if (o.onTick) o.onTick(P, E, m, dt);
+        for (const e of G.enemies) if (!e.dead && !hit.has(e) && inCircle(e, m.x, m.y, o.r)) { hit.add(e); hitE(P, e, E.base(o.mult), E, o.st, { kb: o.kb, fx: o.fx }); sparks(e.x, e.y - 14, m.ang, 6, p[3]); if (o.pull) pushE(e, m.x, m.y, -o.pull); if (o.onHit) o.onHit(P, e, E, m); if (!o.pierce) { fin(m); return; } else if (o.pierce > 0 && hit.size > o.pierce) { fin(m); return; } }
+      },
+      draw(m, ctx, cx, cy) { const x = m.x - cx, y = m.y - cy - m.z; if (o.draw) o.draw(ctx, x, y, m, p, cx, cy); else { glow(ctx, x, y, o.r * 2.2, rgbOf(p[2]), 0.4); blobP(ctx, x, y, o.r * 0.8, p, m.t, m.seed); } },
+      onDead: fin });
+  };
+  for (let i = 0; i < o.n; i++) { if (o.stagger) later(() => mk(i), i * o.stagger * 1000); else mk(i); }
+}"
+extra = {
+"fam": "foudre",
+"ic": ["sword", "bolt"]
+}
+source_commit = "08c7b12"

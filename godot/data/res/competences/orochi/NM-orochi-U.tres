@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-orochi-U"
+family = "orochi"
+slot = "ULT"
+display_name = "Huit Couronnes, une seule gueule"
+role = "Huit frappes puis morsure colossale"
+description = "Les huit têtes encerclent une vaste zone et frappent en séquence (annoncées), puis convergent en une morsure colossale."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.14902, 0.2, 0.113725, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Les huit têtes encerclent une vaste zone, frappent selon une séquence choisie puis convergent en une morsure colossale. Les boss peuvent esquiver les phases annoncées ; le coup final inflige des dégâts majeurs s'il est préparé."
+catalog_visual = "Arène assombrie, huit trajectoires annoncées, convergence spectaculaire."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Huit Couronnes, une seule gueule"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.100"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "phases annoncées esquivables ; coup final majeur si préparé",
+"fam": "orochi",
+"ic": ["fang", "star"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const cx0 = E.tx, cy0 = E.ty; slowmo(0.5, 0.5); flashScreen('#000000', 0.45); sfx(F + '_u'); NM.dark = G.t + 4;
+      for (let i = 0; i < 8; i++) { const a = i / 8 * 6.28; later(() => NK.delayed({ at: () => ({ x: cx0 + Math.cos(a) * 80, y: cy0 + Math.sin(a) * 48 }), r: 34, delay: 0.45, mult: 0.9, kb: 30 })(P, E), i * 170); }
+      later(() => NK.delayed({ at: () => ({ x: cx0, y: cy0 }), r: 70, delay: 0.7, mult: 4.2, kb: 220, shk: 12, cross: 1, onHit: (P2, E2, m, n) => { flashScreen(p()[3], 0.5); nmFx(m.x, m.y, F, 40, 50); } })(P, E), 8 * 170 + 100); }"
+}
+}
+source_commit = "08c7b12"

@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre5"
+family = "terre"
+slot = "C5"
+display_name = "Pluie de météorites"
+role = "Zone — blocs qui tombent"
+description = "Des blocs rocheux anguleux s'abattent en pluie sur la zone avec des traînées de poussière."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Blocs rocheux qui tombent."
+catalog_mechanic = "Attaque de zone. Dégâts multiples + débris."
+catalog_function = "Fragments soulevés puis projetés depuis le ciel."
+catalog_visual = "Blocs anguleux, traînées de poussière."
+catalog_animation = "Soulèvement → chute → impacts."
+catalog_vfx = "Impacts multiples, poussière, débris."
+catalog_sound = "Sifflements → impacts sourds."
+catalog_impact = "Impacts multiples."
+catalog_environment = "Débris au sol."
+catalog_upgrades = "Nombre, taille, zone."
+catalog_interactions = "Gravité (plus durs), Feu (enflammés)."
+catalog_status = "conforme"
+catalog_name = "Pluie de météorites"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.749"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["meteor"]
+}
+source_commit = "08c7b12"

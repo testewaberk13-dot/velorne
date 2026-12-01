@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gillusion2"
+family = "illusion"
+slot = "C2"
+display_name = "Mirage"
+role = "Zone — désoriente (5 s)"
+description = "Un mirage scintillant trouble la vue : les ennemis dans la zone sont aveuglés et ralentis."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.658824, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Mirage qui trompe la vision."
+catalog_mechanic = "Zone. Réduction de précision + confusion."
+catalog_function = "Zone de mirages."
+catalog_visual = "Mirages, couleurs changeantes, distorsion."
+catalog_animation = "Formation → maintien → dissipation."
+catalog_vfx = "Mirages, distorsion, couleurs."
+catalog_sound = "Échos + sons trompeurs."
+catalog_impact = "Confusion + précision ↓."
+catalog_environment = "Zone de mirages."
+catalog_upgrades = "Densité, durée, rayon."
+catalog_interactions = "Ombre (plus opaque), Vent (plus chaotique)."
+catalog_status = "conforme"
+catalog_name = "Mirage"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3438"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "illusion",
+"ic": ["eye"]
+}
+source_commit = "08c7b12"

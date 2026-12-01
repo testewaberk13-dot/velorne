@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "oeuf_dragon"
+display_name = "Œuf de dragon"
+kind = "quest"
+slot = ""
+style = ""
+rarity = 4
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = "Une coquille rouge, brûlante, qui bat doucement. À couver dans la forge d'Ulrik Braisefer."
+lore = ""
+extra = {
+"icon": "KeySkull",
+"stack": 1.0,
+"tradeRules": "quest"
+}

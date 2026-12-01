@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/gravite/Ggravite10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "gravite"
+display_name = "Gravité"
+tier = 4
+color = Color(0.580392, 0.639216, 0.721569, 1)
+is_new = false
+element = "arcane"
+category = "celeste"
+description = "La pesanteur : attirer, écraser, immobiliser."
+ultimate_name = "Singularité"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Attraction, écrasement, force invisible qui plie tout. Lourde, oppressante. Violets, noirs, distorsions, puits, orbes, ondes."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2741"
+extra = {
+"aff": "gravite",
+"rgb": "148,163,184",
+"spells": [{
+"cd": 3.5,
+"d": "Une sphère pesante qui écrase et ralentit.",
+"k": "proj",
+"kb": 260.0,
+"mp": 15.0,
+"n": "Masse",
+"p": 1.2,
+"st": "slow"
+}, {
+"cd": 9.0,
+"d": "Attire violemment les ennemis puis les écrase.",
+"k": "vortex",
+"mp": 24.0,
+"n": "Puits gravitationnel",
+"p": 1.5
+}, {
+"cd": 7.0,
+"d": "La gravité centuple sur la cible et l'assomme.",
+"fx": "quake",
+"k": "burst",
+"mp": 22.0,
+"n": "Écrasement",
+"p": 1.5,
+"r": 52.0,
+"st": "stun"
+}]
+}

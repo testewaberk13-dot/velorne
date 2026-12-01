@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_conque"
+targets = PackedStringArray("p_conque")
+count = 1
+text = "Le chant se tord. Une forme d'écume se dresse, une couronne fendue sur le front…"
+hint = "Écouter la conque de Nérissa"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "echo_maree"
+targets = PackedStringArray("echo_maree")
+count = 1
+text = ""
+hint = "Vaincre l'Écho de la marée"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "echo_maree",
+"n": 1.0,
+"place": "p_conque"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Vess, cheffe de l'archipel"
+targets = PackedStringArray("Vess, cheffe de l\'archipel")
+count = 1
+text = "Le silence… Pour la première fois, la mer ne chante plus. Les peuples de la mer te doivent leurs marins. Je préviendrai Nyméa et Maelor : la Ligue des Navigateurs n'oubliera pas."
+hint = "Revenir voir Vess"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q024"
+kind = "mission"
+arc = "a3"
+number = 24
+quest_type = "Principale de l'arc"
+display_name = "Le chant de la conque"
+giver = "Vess, cheffe de l'archipel"
+level = 56
+requirement = ""
+context = "Nérissa chantait pour attirer les marins. Depuis sa chute, la grande conque continue de chanter seule."
+trigger = "Maelor t'a envoyé vers Vess."
+intro = "« Quelque chose qui chante »… La <b>conque de Nérissa</b>. Elle chante encore, alors que sa reine est morte. Ce n'était pas Nérissa qui chantait : c'était ce qu'on avait caché dedans. Va l'écouter. Et sois prêt."
+goal = "Faire taire ce qui chante dans la conque."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "La cargaison de Morne était un écho de Nyx caché dans la conque."
+events = "Combat contre l'Écho de la marée."
+outro = "La mer se tait."
+consequences = "Fin de l'arc « Peuples de la mer » ; répliques des ports."
+link = "Conclusion de l'arc 3."
+reward = {
+"gold": 5000.0,
+"items": [["eclat_exception", 1.0], ["mithril", 2.0]],
+"rel": ["Vess, cheffe de l'archipel", 80.0],
+"rep": ["navigateurs", 200.0],
+"ws": "mer_silencieuse",
+"xp": 11000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q023') && sideDoneId('q022')"
+}
+}

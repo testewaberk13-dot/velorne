@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre2"
+family = "terre"
+slot = "C2"
+display_name = "Rempart tellurique"
+role = "Mur de pierre — bloque (6 s)"
+description = "Un mur de blocs anguleux se dresse : il bloque les projectiles et empêche les ennemis de passer."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Mur de pierre qui se dresse."
+catalog_mechanic = "Défense. Blocage projectiles + obstruction."
+catalog_function = "Blocs rocheux qui s’emboîtent."
+catalog_visual = "Mur de blocs anguleux."
+catalog_animation = "Érection progressive → solidification."
+catalog_vfx = "Poussière, fissures."
+catalog_sound = "Grondements + assemblage."
+catalog_impact = "Blocage."
+catalog_environment = "Mur temporaire."
+catalog_upgrades = "Hauteur, largeur, solidité."
+catalog_interactions = "Métal (renforcé), Nature (racines)."
+catalog_status = "conforme"
+catalog_name = "Rempart tellurique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.710"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["shield", "fist"]
+}
+source_commit = "08c7b12"

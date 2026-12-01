@@ -3,8 +3,9 @@
 class_name EffectData
 extends Resource
 
-## Éléments de dégâts : exactement ceux du jeu web (ELEMENTS de js/registry.js).
-const ELEMENTS := ["physique", "feu", "glace", "foudre", "vent", "terre", "poison", "ombre", "lumiere", "eau", "arcane"]
+## Éléments de dégâts et de résistances : les 11 du jeu web (ELEMENTS de js/registry.js)
+## + « son » et « espace », ajoutés officiellement par le créateur le 01/12 (D-023 : résistances de deux boss).
+const ELEMENTS := ["physique", "feu", "glace", "foudre", "vent", "terre", "poison", "ombre", "lumiere", "eau", "arcane", "son", "espace"]
 
 ## Multiplicateur appliqué à la puissance (attaque ou magie) du lanceur ; 0 = aucun dégât.
 @export var damage_mult: float = 0.0

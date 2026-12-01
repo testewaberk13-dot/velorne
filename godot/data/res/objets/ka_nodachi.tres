@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ka_nodachi"
+display_name = "Nodachi"
+kind = "weapon"
+slot = "weapon"
+style = "katana"
+rarity = 3
+rank = ""
+price = 0
+base_damage = 20.0
+attack_speed = 0.95
+attack_range = 46.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Très grande allonge, cadence plus lente."
+lore = "Un sabre si long qu'on le porte dans le dos."
+extra = {
+"acquisition": "Fabrication (forgeron), Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Nodachi",
+"combatStyle": "katana",
+"durability": 200.0,
+"icon": "SabreSteel",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_longsword_alt",
+"weaponId": "ka_nodachi",
+"weight": 5.0
+}

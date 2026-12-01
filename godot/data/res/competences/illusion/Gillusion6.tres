@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gillusion6"
+family = "illusion"
+slot = "C6"
+display_name = "Marionnette illusoire"
+role = "Contrôle — l'ennemi attaque les siens (4 s)"
+description = "Un fil d'illusion tire sur l'ennemi : il est confus et frappe au hasard."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.658824, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Marionnette qui copie les actions d’un ennemi."
+catalog_mechanic = "Contrôle. Copie + confusion."
+catalog_function = "Marionnette qui imite."
+catalog_visual = "Marionnette, fils, couleurs."
+catalog_animation = "Apparition → imitation → dissipation."
+catalog_vfx = "Fils, couleurs, imitation."
+catalog_sound = "Échos + imitation."
+catalog_impact = "Confusion + copie."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, force, multi-marionnettes."
+catalog_interactions = "Âmes (plus fort), Malédiction (renforcé)."
+catalog_status = "conforme"
+catalog_name = "Marionnette illusoire"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3490"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "illusion",
+"ic": ["puppet"]
+}
+source_commit = "08c7b12"

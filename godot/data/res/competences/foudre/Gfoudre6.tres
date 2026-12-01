@@ -1,0 +1,49 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gfoudre6"
+family = "foudre"
+slot = "C6"
+display_name = "Pas de l'éclair"
+role = "Esquive instantanée + décharge"
+description = "Tu te téléportes en laissant un double électrique, avec une décharge au point d'arrivée."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.541176, 0.360784, 0.964706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Déplacement instantané avec double électrique."
+catalog_mechanic = "Mobilité. Esquive + décharge au point d’arrivée."
+catalog_function = "Disparition en flash → reconstitution par arcs."
+catalog_visual = "Double électrique, arcs, flash."
+catalog_animation = "Flash de départ → apparition + décharge."
+catalog_vfx = "Traînée d’arcs, flashs."
+catalog_sound = "Flash sonore + décharge."
+catalog_impact = "Décharge à l’arrivée."
+catalog_environment = "Scorchmarks."
+catalog_upgrades = "Distance, dégâts d’arrivée, multi-pas."
+catalog_interactions = "Espace (plus loin), Ombre (plus furtif)."
+catalog_status = "conforme"
+catalog_name = "Pas de l’éclair"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.490"
+source_code = "(P, E) => {
+  const o = Object.assign({ dist: 110, dur: 0.22, mult: 0.8, r: 16, inv: 1, mode: 'dash' }, o0); const p = PALS[E.fam]; sfx(E.fam + '_c'); const a = E.a, c = Math.cos(a), s = Math.sin(a), hit = new Set(), sx = P.x, sy = P.y; P.iframes = Math.max(P.iframes, o.inv ? o.dur + 0.12 : 0);
+  if (o.mode === 'blink') { let d = o.dist; while (d > 8 && !lineClear(P.x, P.y, P.x + c * d, P.y + s * d)) d -= 8; P.x += c * d; P.y += s * d; if (o.pass) for (const e of G.enemies) if (!e.dead) { const dx = e.x - sx, dy = e.y - sy, u = dx * c + dy * s, v = -dx * s + dy * c; if (u > 0 && u < d && Math.abs(v) < o.r + e.def.r * 0.5) hitE(P, e, E.base(o.mult), E, o.st, { kb: 40, fx: o.fx }); } mfx({ life: o.fxLife || 0.7, x: sx, y: sy, ex: P.x, ey: P.y, big: 1, passes: PS(E, ['glow']), upd() { }, draw(m, ctx, cx, cy) { o.draw(ctx, sx - cx, sy - cy, m.ex - cx, m.ey - cy, m, p, cap01(m.t / (o.fxLife || 0.7))); } }); if (o.onEnd) o.onEnd(P, E, sx, sy); return; }
+  const trail = []; mfx({ life: o.dur + (o.fxLife || 0.5), x: sx, y: sy, big: 1, passes: PS(E, ['glow']), tr: trail,
+    upd(m, dt) { if (m.t < o.dur) { const st = o.dist / o.dur * dt; const x0 = P.x, y0 = P.y; moveBody(P, c * st, s * st); trail.push([P.x, P.y, m.t]); for (const e of G.enemies) if (!e.dead && !hit.has(e) && inCircle(e, P.x, P.y, o.r)) { hit.add(e); hitE(P, e, E.base(o.mult), E, o.st, { kb: 80, fx: o.fx }); sparks(e.x, e.y - 14, a, 6, p[3]); } if (o.onTick) o.onTick(P, E, m, dt); } else if (!m.end) { m.end = 1; if (o.onEnd) o.onEnd(P, E, P.x, P.y); } },
+    draw(m, ctx, cx, cy) { o.draw(ctx, m, trail, cx, cy, p); } });
+}"
+extra = {
+"fam": "foudre",
+"ic": ["wings", "bolt"]
+}
+source_commit = "08c7b12"

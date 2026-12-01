@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "cultiste_nyx"
+targets = PackedStringArray("cultiste_nyx")
+count = 8
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q051"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Q051 — Purifier le sol"
+giver = "corrompues"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Les cultistes de Nyx entretiennent la corruption. Élimines-en <b>8</b>."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 2800.0,
+"items": [["potion", 5.0]],
+"xp": 4200.0
+}
+lore_status = "PROPOSITION"
+extra = {}

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-leviathan-U"
+family = "leviathan"
+slot = "ULT"
+display_name = "Fin des profondeurs : L'Éveil du Dévoreur"
+role = "Ombre colossale, mâchoires, explosion"
+description = "Le champ s'assombrit, une ombre colossale apparaît, plusieurs mâchoires frappent des zones annoncées puis convergent en une explosion de pression finale."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.0235294, 0.133333, 0.227451, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Le champ s'assombrit, une ombre colossale apparaît, puis plusieurs mâchoires frappent les zones annoncées. Les attaques convergent en une explosion de pression finale. Les boss subissent les dégâts mais ne sont ni avalés ni neutralisés."
+catalog_visual = "Silence, ombre immense, émergence graduelle et effondrement final."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Fin des profondeurs : L'Éveil du Dévoreur"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.914"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "dégâts complets, jamais avalé ni neutralisé",
+"fam": "leviathan",
+"ic": ["fang", "sun"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const x = E.tx, y = E.ty; NM.dark = G.t + 4; flashScreen('#000000', 0.5); sfx(F + '_u'); slowmo(0.4, 0.4);
+      mfx({ life: 3.4, x, y, big: 1, passes: ['ground'], upd() { }, draw(m, ctx, cx, cy) { ctx.globalAlpha = 0.35 * cap01(m.t) * cap01(3.4 - m.t); ctx.fillStyle = p()[0]; ctx.beginPath(); ctx.ellipse(x - cx, y - cy, 150, 70, 0.2, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } });
+      for (let i = 0; i < 5; i++) { const a = i / 5 * 6.28 + 0.3; later(() => jaw(P, E, x + Math.cos(a) * 75, y + Math.sin(a) * 44, 1.2, 0.5, { r: 40 }), 500 + i * 260); }
+      later(() => jaw(P, E, x, y, 3.6, 0.6, { r: 120, kb: 200, shk: 14 }), 2000); }"
+}
+}
+source_commit = "08c7b12"

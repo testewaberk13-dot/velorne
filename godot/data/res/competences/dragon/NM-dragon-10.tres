@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-dragon-10"
+family = "dragon"
+slot = "C11"
+display_name = "Incarnation du Dragon divin"
+role = "Forme draconique complète"
+description = "Forme draconique complète et temporaire, dans les espaces autorisés : déplacement plané, morsure aux coups d'arme, souffle et atterrissage dédiés."
+mana_cost = 34
+cooldown_s = 50.0
+color = Color(0.415686, 0.352941, 0.164706, 1)
+skill_type = "transformation"
+gain = -1
+energy_cost = 60
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Forme draconique complète temporaire, contrôlable dans les espaces autorisés. Déplacement aérien, morsure, souffle et atterrissage ont des commandes dédiées."
+catalog_visual = "Dragon complet avec hitboxes, animation de vol et caméra propres."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Incarnation du Dragon divin"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.834"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "dragon",
+"ic": ["wings", "fang"],
+"no": 10.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F, 60); if (k < 1) { toast('Souveraineté insuffisante (60 requis)', p()[3]); return; } if (nmTransform(P, F, 'dragon', 15)) NK.delayed({ where: 'self', at: () => ({ x: P.x, y: P.y }), r: 70, delay: 0.4, mult: 1.2, kb: 160, shk: 8 })(P, E); }"
+}
+}
+source_commit = "08c7b12"

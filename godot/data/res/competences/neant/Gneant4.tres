@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant4"
+family = "neant"
+slot = "C4"
+display_name = "Puits d'oubli"
+role = "Contrôle — efface puis fait réapparaître"
+description = "Les ennemis disparaissent un instant dans un puits d'absence puis réapparaissent en subissant des dégâts."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Puits qui fait disparaître temporairement une cible."
+catalog_mechanic = "Contrôle. Disparition temporaire + réapparition avec dégâts."
+catalog_function = "Puits s’ouvre sous la cible → disparition → réapparition."
+catalog_visual = "Puits noir, distorsion."
+catalog_animation = "Ouverture → absorption → réapparition."
+catalog_vfx = "Distorsion forte, disparition."
+catalog_sound = "Aspiration + silence + réapparition."
+catalog_impact = "Disparition + dégâts au retour."
+catalog_environment = "Puits temporaire."
+catalog_upgrades = "Durée, dégâts, multi-cibles."
+catalog_interactions = "Espace (plus loin), Temps (durée)."
+catalog_status = "conforme"
+catalog_name = "Puits d’oubli"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1692"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["hole", "clock"]
+}
+source_commit = "08c7b12"

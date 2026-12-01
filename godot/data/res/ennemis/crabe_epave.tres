@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "crabe_epave"
+display_name = "Crabe des épaves"
+hp = 260
+damage = 28
+speed = 40.0
+xp = 62
+gold_min = 14
+gold_max = 26
+element = ""
+ai = "hopper"
+resistances = {
+"eau": 0.6,
+"foudre": -0.4
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 0.0
+attack_cooldown_s = 0.0
+windup_s = 0.0
+radius = 12.0
+source_look = "slime"
+region = ""
+extra = {
+"bh": 8.0,
+"bw": 16.0
+}

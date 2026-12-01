@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gpoison5"
+family = "poison"
+slot = "C5"
+display_name = "Pluie acide"
+role = "Zone — corrode l'armure (4 s)"
+description = "Des gouttes d'acide verdâtre fument sur le sol et rendent les ennemis vulnérables."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.184314, 0.478431, 0.133333, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Pluie de gouttes acides et toxiques."
+catalog_mechanic = "Zone. DoT + affaiblissement d’armure."
+catalog_function = "Pluie de gouttes corrosives."
+catalog_visual = "Gouttes vertes-jaunes, vapeur, corrosion."
+catalog_animation = "Apparition → pluie → corrosion."
+catalog_vfx = "Gouttes, vapeur, corrosion visuelle."
+catalog_sound = "Pluie corrosive."
+catalog_impact = "DoT + affaiblissement."
+catalog_environment = "Zone corrodée."
+catalog_upgrades = "Densité, corrosion, durée."
+catalog_interactions = "Métal (très efficace), Eau (plus large)."
+catalog_status = "conforme"
+catalog_name = "Pluie acide"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1569"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "poison",
+"ic": ["drop", "cloud"]
+}
+source_commit = "08c7b12"

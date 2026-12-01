@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "arc_tempetes"
+display_name = "Arc des tempêtes"
+kind = "weapon"
+slot = "weapon"
+style = "arc"
+rarity = 4
+rank = ""
+price = 0
+base_damage = 19.0
+attack_speed = 1.05
+attack_range = 250.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Interaction avec le vent et projectiles rapides."
+lore = "Sa corde est tressée avec les cheveux d'une sylphide des vents."
+extra = {
+"acquisition": "Spin des Lames (épique).",
+"activeSkills": ["fleche_cyclone"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Arc composite",
+"combatStyle": "arc",
+"durability": 200.0,
+"icon": "Bow05",
+"magicSynergies": ["vent"],
+"passiveEffects": ["galeArrow"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_bow_recurve_bronze",
+"weaponId": "arc_tempetes",
+"weight": 3.0
+}

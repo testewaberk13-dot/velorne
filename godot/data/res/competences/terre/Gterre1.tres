@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre1"
+family = "terre"
+slot = "C1"
+display_name = "Poing de pierre"
+role = "Attaque directe — recul"
+description = "Un poing de roche anguleux jaillit du sol sous la cible et la frappe en projetant de la poussière."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Poing rocheux qui surgit et frappe."
+catalog_mechanic = "Attaque directe. Dégâts physiques + recul."
+catalog_function = "Terre s’assemble en forme de main."
+catalog_visual = "Poing de roche anguleux, poussière."
+catalog_animation = "Assemblage → frappe → dispersion."
+catalog_vfx = "Poussière, débris, onde de choc."
+catalog_sound = "Grondement + impact sourd."
+catalog_impact = "Recul fort."
+catalog_environment = "Débris au sol."
+catalog_upgrades = "Taille, force, multi-poings."
+catalog_interactions = "Métal (plus dur), Lave (plus chaud)."
+catalog_status = "conforme"
+catalog_name = "Poing de pierre"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.697"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["fist"]
+}
+source_commit = "08c7b12"

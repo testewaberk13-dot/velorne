@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gombre6"
+family = "ombre"
+slot = "C6"
+display_name = "Nuée d'ombres"
+role = "Zone — harcèlement + aveuglement (5 s)"
+description = "Une nuée d'ombres tournoie sur la zone, griffe continuellement et trouble la vue des ennemis."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.231373, 0.101961, 0.478431, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Nuée de petites ombres qui harcèlent."
+catalog_mechanic = "Zone. Dégâts continus + réduction de précision."
+catalog_function = "Nuée de silhouettes d’ombre."
+catalog_visual = "Nuée de formes noires floues."
+catalog_animation = "Apparition → harcèlement → dissipation."
+catalog_vfx = "Assombrissement, particules."
+catalog_sound = "Chuchotements multiples."
+catalog_impact = "Harcèlement + gêne."
+catalog_environment = "Zone d’ombre."
+catalog_upgrades = "Densité, durée, dégâts."
+catalog_interactions = "Poison (plus toxique), Chaos (plus chaotique)."
+catalog_status = "conforme"
+catalog_name = "Nuée d’ombres"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1310"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ombre",
+"ic": ["cloud", "moon"]
+}
+source_commit = "08c7b12"

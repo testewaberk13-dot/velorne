@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gardien_ames"
+targets = PackedStringArray("gardien_ames")
+count = 1
+text = ""
+hint = "Vaincre le Gardien des Âmes"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gardien_ames",
+"n": 1.0,
+"place": "n_marais_ames"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "odran"
+targets = PackedStringArray("odran")
+count = 1
+text = "Les feux du marais se sont envolés. Mère Odile pleure, paraît-il. De joie."
+hint = "Revenir voir Maître Odran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q069"
+kind = "mission"
+arc = "a9"
+number = 69
+quest_type = "Épreuve"
+display_name = "L'épreuve des âmes"
+giver = "odran"
+level = 84
+requirement = ""
+context = "La troisième épreuve se trouve au Marais des Âmes."
+trigger = "Odran baisse la voix."
+intro = "Les âmes du marais ont un gardien. Il les retient. Libère-les : va au <b>Marais des Âmes</b>."
+goal = "Vaincre le gardien du Marais des Âmes."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Le troisième gardien."
+events = "Combat légendaire."
+outro = "Les âmes du marais sont libres."
+consequences = "Épreuve suivante."
+link = "Arc 9, épreuve 3/5."
+reward = {
+"gold": 12000.0,
+"items": [["larme_dragon", 1.0]],
+"rep": ["vivant", 150.0],
+"ws": "ames_liberees",
+"xp": 36000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q068')"
+}
+}

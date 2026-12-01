@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace9"
+family = "espace"
+slot = "C9"
+display_name = "Fracture de l'espace"
+role = "Zone — téléportations aléatoires (4 s)"
+description = "L'espace se brise en fragments : les ennemis sont projetés au hasard et blessés par les éclats."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Fracture large qui désoriente et blesse."
+catalog_mechanic = "Zone. Dégâts + désorientation + téléportations aléatoires."
+catalog_function = "Fracture large de l’espace."
+catalog_visual = "Fracture large, étoiles, distorsion extrême."
+catalog_animation = "Ouverture → maintien → fermeture."
+catalog_vfx = "Distorsion massive, étoiles, téléportations."
+catalog_sound = "Déchirure massive + sons cosmiques."
+catalog_impact = "Dégâts + désorientation."
+catalog_environment = "Fracture temporaire."
+catalog_upgrades = "Taille, durée, force."
+catalog_interactions = "Chaos (très fort), Vide (plus absurde)."
+catalog_status = "conforme"
+catalog_name = "Fracture de l’espace"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2985"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["rift", "cube"]
+}
+source_commit = "08c7b12"

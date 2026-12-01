@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-leviathan-02"
+family = "leviathan"
+slot = "C2"
+display_name = "Fouet des abysses"
+role = "Appendice aller-retour"
+description = "Un appendice frappe en ligne puis revient ; toucher une cible marquée renforce le retour. (Orientation pendant la course : à prototyper.)"
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.0235294, 0.133333, 0.227451, 1)
+skill_type = "offensive"
+gain = 5
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Un appendice du Léviathan frappe en ligne et revient. La trajectoire peut être orientée pendant une courte fenêtre ; toucher une cible marquée renforce le retour."
+catalog_visual = "Tentacule/appendice sombre à plaques osseuses et liserés turquoise."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Fouet des abysses"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.860"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "leviathan",
+"ic": ["whip"],
+"no": 2.0,
+"raw": {
+"__fn__": "(P, E) => { let marked = false; NK.proj({ spd: 360, life: 0.7, r: 9, look: 'line', mult: 0.8 * tk(P), pierce: 3, ret: 1, onHit: (P2, e) => { if (consume(e)) { marked = true; } else if (marked) nmHit(P2, e, E, 0.5, { kb: 40 }); } })(P, E); }"
+}
+}
+source_commit = "08c7b12"

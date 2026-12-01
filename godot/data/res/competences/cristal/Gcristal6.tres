@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal6"
+family = "cristal"
+slot = "C6"
+display_name = "Miroir de cristal"
+role = "Défense + contre — renvoie (6 s)"
+description = "Un miroir prismatique renvoie les projectiles et une part des coups reçus en les réfractant."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Miroir qui renvoie et réfracte."
+catalog_mechanic = "Défense + contre. Renvoi + réfraction."
+catalog_function = "Miroir de cristal."
+catalog_visual = "Miroir cristallin, reflets prismatiques."
+catalog_animation = "Formation → impacts → renvoi."
+catalog_vfx = "Reflets, réfraction, lumière."
+catalog_sound = "Tintements + renvoi."
+catalog_impact = "Renvoi."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, force de renvoi, angle."
+catalog_interactions = "Lumière (très fort), Illusion (plus trompeur)."
+catalog_status = "conforme"
+catalog_name = "Miroir de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3218"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["mirror", "gem"]
+}
+source_commit = "08c7b12"

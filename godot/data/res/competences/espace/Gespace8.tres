@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace8"
+family = "espace"
+slot = "C8"
+display_name = "Invocation spatiale"
+role = "Invocation — entité qui téléporte (10 s)"
+description = "Une entité faite de cadres et d'arêtes t'aide : ses frappes projettent les ennemis ailleurs."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Invocation d’un être spatial."
+catalog_mechanic = "Invocation. Être qui téléporte et attaque."
+catalog_function = "Apparition d’un être des étoiles."
+catalog_visual = "Être bleu-noir, étoiles, formes spatiales."
+catalog_animation = "Apparition → combats → dissipation."
+catalog_vfx = "Étoiles, distorsion, téléportations."
+catalog_sound = "Sons cosmiques + attaques."
+catalog_impact = "Attaques + téléportations."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Durée, force, multi-êtres."
+catalog_interactions = "Astrale (plus fort), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_name = "Invocation spatiale"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2972"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["cube", "ghost"]
+}
+source_commit = "08c7b12"

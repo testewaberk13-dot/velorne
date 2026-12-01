@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ep_runique"
+display_name = "Lame runique"
+kind = "weapon"
+slot = "weapon"
+style = "epee"
+rarity = 4
+rank = ""
+price = 0
+base_damage = 22.0
+attack_speed = 0.95
+attack_range = 40.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Ses inscriptions s'activent lors des attaques lourdes. Transformable."
+lore = "Chaque rune gravée sur sa lame est un mot d'une langue que plus personne ne parle."
+extra = {
+"acquisition": "Spin des Lames (épique), fabrication rare.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": {
+"form": "grande_lame",
+"req": {
+"mastery": 4.0
+}
+},
+"category": "Grande épée",
+"combatStyle": "epee",
+"durability": 200.0,
+"icon": "SabreSteel",
+"magicSynergies": ["runes"],
+"passiveEffects": ["runeHeavy"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "transform"
+},
+"vis": "w_arming",
+"weaponId": "ep_runique",
+"weight": 5.0
+}

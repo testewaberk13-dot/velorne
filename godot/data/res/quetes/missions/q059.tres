@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "wait"
+target = ""
+targets = PackedStringArray()
+count = 1
+text = ""
+hint = "Découvrir 30 lieux à travers Vélorne"
+choices = Array[Dictionary]([])
+extra = {
+"when": {
+"__fn__": "() => Object.keys(NS().disc).length >= 30"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "orlan"
+targets = PackedStringArray("orlan")
+count = 1
+text = "Trente lieux ! Attends, attends, laisse-moi tout noter… Voilà. La première carte de Vélorne depuis l'Éclipse. Elle porte deux noms : le mien, et le tien."
+hint = "Raconter tes voyages à Orlan"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q059"
+kind = "mission"
+arc = "a8"
+number = 59
+quest_type = "Secret"
+display_name = "La carte d'Orlan"
+giver = "orlan"
+level = 12
+requirement = ""
+context = "Orlan a fini la carte de la forêt. Il rêve maintenant d'une carte de tout Vélorne, mais ses yeux ne le portent plus."
+trigger = "Orlan déroule un parchemin presque vide."
+intro = "Une carte de tout Vélorne. Le rêve de tous les Cartographes de l'Aube. Moi, je ne peux plus voyager. Toi, si. Découvre <b>30 lieux</b> à travers le monde et reviens me les raconter. Je les dessinerai."
+goal = "Découvrir 30 lieux de Vélorne."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "La grande carte de Vélorne."
+events = "Exploration libre du monde."
+outro = "Orlan dessine la carte de Vélorne."
+consequences = "Toute la carte des lieux découverts est révélée ; titre « le Cartographe »."
+link = "Destinée personnelle d'Orlan (arc 1)."
+reward = {
+"gold": 2000.0,
+"items": [["eclat_exception", 1.0]],
+"rel": ["orlan", 80.0],
+"rep": ["cartographes", 300.0],
+"ws": "grande_carte",
+"xp": 6000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q007')"
+}
+}

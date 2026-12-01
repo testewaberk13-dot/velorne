@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmetal7"
+family = "metal"
+slot = "C7"
+display_name = "Armure forgée"
+role = "Défense physique + poids (10 s)"
+description = "Des plaques d'acier s'assemblent autour de toi : forte réduction des dégâts et résistance au recul."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.415686, 0.454902, 0.509804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Plaques de métal autour du personnage."
+catalog_mechanic = "Défense. Réduction dégâts physiques + résistance au recul."
+catalog_function = "Assemblage mécanique des plaques."
+catalog_visual = "Plaques d’acier, rivets, reflets."
+catalog_animation = "Assemblage → maintien → chute."
+catalog_vfx = "Étincelles, reflets."
+catalog_sound = "Assemblage métallique."
+catalog_impact = "Réduction de dégâts."
+catalog_environment = "Plaques au sol."
+catalog_upgrades = "Défense, durée, moins de malus."
+catalog_interactions = "Terre (plus lourde), Foudre (conductrice)."
+catalog_status = "conforme"
+catalog_name = "Armure forgée"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1047"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "metal",
+"ic": ["shield"]
+}
+source_commit = "08c7b12"

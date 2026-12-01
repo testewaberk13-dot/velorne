@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_arbre_nyx"
+targets = PackedStringArray("p_arbre_nyx")
+count = 1
+text = "Des fioles pleines de sève noire, alignées, chacune scellée d'un cercle brisé. Des voix approchent."
+hint = "Examiner l'arbre qui saigne"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["seve", "Les cultistes recueillent la sève noire dans des fioles scellées du cercle brisé."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "cultiste_nyx"
+targets = PackedStringArray("cultiste_nyx")
+count = 3
+text = ""
+hint = "Chasser les cultistes de l'arbre"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "cultiste_nyx",
+"n": 3.0,
+"place": "p_arbre_nyx"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Drazek, chef du dernier bastion"
+targets = PackedStringArray("Drazek, chef du dernier bastion")
+count = 1
+text = "Ils parlaient du « Sans-Nom » ? C'est ainsi qu'ils appellent celui qui leur donne les sceaux. Il passe par notre crypte, la nuit. Nous ne savions pas pourquoi les noms des tombes disparaissaient."
+hint = "Rapporter les fioles à Drazek"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q053"
+kind = "mission"
+arc = "a7"
+number = 53
+quest_type = "Région"
+display_name = "La sève noire"
+giver = "Nyra la purificatrice"
+level = 58
+requirement = ""
+context = "L'arbre qui saigne s'étend chaque semaine. Des cultistes de Nyx viennent y recueillir la sève."
+trigger = "Nyra revient de sa mesure hebdomadaire, le visage fermé."
+intro = "Le cercle de l'<b>arbre qui saigne</b> a encore grandi. Les cultistes y récoltent la sève. Va voir, chasse-les, et rapporte à <b>Drazek</b> ce qu'ils disent."
+goal = "Chasser les cultistes de l'arbre qui saigne."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le porteur des sceaux est appelé « le Sans-Nom » par ses fidèles."
+events = "Combat contre les cultistes."
+outro = "Drazek ouvre la crypte du bastion."
+consequences = "Ouvre « Le Sans-Nom »."
+link = "Le fil rouge des arcs 1 à 3 se resserre."
+reward = {
+"gold": 4000.0,
+"items": [["potion", 5.0]],
+"rel": ["Nyra la purificatrice", 60.0],
+"rep": ["voile", 150.0],
+"xp": 9500.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q051')"
+}
+}

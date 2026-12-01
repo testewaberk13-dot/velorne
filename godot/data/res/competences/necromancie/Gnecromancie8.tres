@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnecromancie8"
+family = "necromancie"
+slot = "C8"
+display_name = "Légion des morts"
+role = "Invocation de groupe — charge (9 s)"
+description = "Cinq morts-vivants surgissent et chargent en vague, écrasant tout sur leur passage."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.290196, 0.415686, 0.0705882, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Vague de morts-vivants qui charge."
+catalog_mechanic = "Invocation de groupe. Charge + dégâts de zone."
+catalog_function = "Apparition d’une vague de squelettes/zombies."
+catalog_visual = "Vague de morts-vivants, os, putréfaction."
+catalog_animation = "Apparition → charge → combats → effondrement."
+catalog_vfx = "Poussière, fragments, putréfaction."
+catalog_sound = "Grincements massifs + charge."
+catalog_impact = "Charge + dégâts."
+catalog_environment = "Os nombreux."
+catalog_upgrades = "Nombre, force, durée."
+catalog_interactions = "Ombre (plus sombre), Chaos (plus chaotique)."
+catalog_status = "conforme"
+catalog_name = "Légion des morts"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2152"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "necromancie",
+"ic": ["skull", "sword"]
+}
+source_commit = "08c7b12"

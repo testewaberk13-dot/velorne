@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ilyane_gardienne_de_l_oasis"
+display_name = "Ilyane, gardienne de l'oasis"
+role = "south"
+tile = Vector2(140, 243)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "oasis",
+"saga": "oasis",
+"x": 4480.0,
+"y": 7776.0
+}

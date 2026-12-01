@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_crypte"
+targets = PackedStringArray("p_crypte")
+count = 1
+text = "Une silhouette sans visage se retourne. Elle ne porte pas de couronne : elle porte des sceaux, des dizaines, cousus sur son manteau. « Tu as fait taire mes échos. Je vais devoir en réveiller d'autres. »"
+hint = "Descendre dans la crypte du dernier bastion"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "ombre_sans_nom"
+targets = PackedStringArray("ombre_sans_nom")
+count = 1
+text = ""
+hint = "Vaincre l'Ombre du Sans-Nom"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "ombre_sans_nom",
+"n": 1.0,
+"place": "p_crypte"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Drazek, chef du dernier bastion"
+targets = PackedStringArray("Drazek, chef du dernier bastion")
+count = 1
+text = "Une ombre, seulement ? Alors il n'était pas là. Il t'a parlé à travers elle. Il sait qui tu es, maintenant. Les Veilleuses doivent l'apprendre."
+hint = "Revenir voir Drazek"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q054"
+kind = "mission"
+arc = "a7"
+number = 54
+quest_type = "Principale de l'arc"
+display_name = "Le Sans-Nom"
+giver = "Drazek, chef du dernier bastion"
+level = 62
+requirement = ""
+context = "Le Sans-Nom passe par la crypte du dernier bastion. Les Veilleuses ont vu ses échos ; personne ne l'a jamais vu, lui."
+trigger = "Drazek te confie la clé de la crypte."
+intro = "Descends dans la <b>crypte du bastion</b>. S'il y est, tu le sauras. S'il n'y est pas… il y aura laissé quelque chose. Il laisse toujours quelque chose."
+goal = "Affronter ce qui attend dans la crypte."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le Sans-Nom agit à distance, par des ombres. Il connaît désormais le héros."
+events = "Combat contre l'Ombre du Sans-Nom."
+outro = "Le Sans-Nom s'est retiré."
+consequences = "Fin de l'arc « Ombres et corruption » (première partie). Le Sans-Nom reste à trouver (suite à écrire)."
+link = "Conclusion de l'arc 7 et ouverture vers la suite."
+reward = {
+"gold": 6000.0,
+"items": [["eclat_exception", 2.0]],
+"rel": ["Drazek, chef du dernier bastion", 70.0],
+"rep": ["voile", 250.0],
+"ws": "sans_nom",
+"xp": 14000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q053') && narrDone('q016')"
+}
+}

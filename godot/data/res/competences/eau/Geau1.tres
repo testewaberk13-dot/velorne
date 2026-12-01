@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Geau1"
+family = "eau"
+slot = "C1"
+display_name = "Fouet des marées"
+role = "Fouet directionnel + recul"
+description = "Une colonne liquide s'étire en long fouet, claque et repousse. Laisse des flaques."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.0588235, 0.372549, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Long fouet d’eau qui frappe et repousse."
+catalog_mechanic = "Attaque directionnelle. Recul + traces humides."
+catalog_function = "Colonne liquide se forme et s’étire en fouet."
+catalog_visual = "Fouet translucide bleu profond avec écume et gouttelettes."
+catalog_animation = "Main qui tire → fouet s’étend et claque → retrait fluide."
+catalog_vfx = "Éclaboussures, déformations liquides, traces au sol."
+catalog_sound = "Clapotis + claquement humide + projection d’eau."
+catalog_impact = "Recul + animation trempée."
+catalog_environment = "Flaques temporaires."
+catalog_upgrades = "Longueur, force de recul, multi-coups."
+catalog_interactions = "Glace (peut geler le fouet), Vent (portée augmentée)."
+catalog_status = "conforme"
+catalog_name = "Fouet des marées"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.153"
+source_code = "(P, E) => {
+  const o = Object.assign({ r: 70, arc: 1.7, mult: 1, kb: 130, life: 0.35 }, o0); const p = PALS[E.fam]; sfx(E.fam + '_c'); const a = E.a, x = P.x, y = P.y; let n = 0;
+  mfx({ life: o.life, x, y, big: 1, passes: PS(E, o.passes || ['glow']), upd(m) { if (!m.on && m.t >= (o.delay || 0.06)) { m.on = 1; sfx(E.fam + '_i'); if (o.shk) shake(o.shk); for (const e of G.enemies) if (!e.dead) { const d = dist(P.x, P.y, e.x, e.y); if (d < o.r + e.def.r * 0.4 && Math.abs(wrapA(Math.atan2(e.y - P.y, e.x - P.x) - a)) < o.arc / 2) { hitE(P, e, E.base(o.mult), E, o.st, { kb: o.kb, fx: o.fx, stun: o.stun }); n++; } } if (o.onHit) o.onHit(P, E, n); } addLight(P.x + Math.cos(a) * 30, P.y + Math.sin(a) * 20, 70, rgbOf(p[2]), 0.7); },
+    draw(m, ctx, cx, cy) { o.draw(ctx, P.x - cx, P.y - cy - 10, m, p, { a, r: o.r, arc: o.arc, k: m.t / o.life }); } });
+}"
+extra = {
+"fam": "eau",
+"ic": ["whip", "drop"]
+}
+source_commit = "08c7b12"

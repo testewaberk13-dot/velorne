@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_aether"
+display_name = "Séraphel, gardien des îles d'Aether"
+hp = 41400
+damage = 146
+speed = 74.0
+xp = 16500
+gold_min = 800
+gold_max = 1200
+element = "lumiere"
+ai = "boss"
+resistances = {
+"lumiere": 0.85,
+"ombre": -0.4
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 72.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "king_specter"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["gardien_aether", "golem_celeste"],
+"short": "Séraphel"
+}

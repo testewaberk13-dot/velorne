@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gfoudre7"
+family = "foudre"
+slot = "C7"
+display_name = "Cage de foudre"
+role = "Contrôle de zone — piliers (5 s)"
+description = "Des piliers électriques forment une cage : ceux qui tentent d'en sortir sont foudroyés et repoussés."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.541176, 0.360784, 0.964706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Piliers électriques qui frappent ceux qui tentent de sortir."
+catalog_mechanic = "Contrôle de zone. Dégâts répétés + limitation de mouvement."
+catalog_function = "Arcs verticaux reliés par filaments."
+catalog_visual = "Piliers et filaments électriques."
+catalog_animation = "Érection des piliers → arcs actifs → dissipation."
+catalog_vfx = "Arcs constants, flashs."
+catalog_sound = "Bourdonnement + décharges répétées."
+catalog_impact = "Dégâts sur tentative de sortie."
+catalog_environment = "Scorchmarks en cercle."
+catalog_upgrades = "Taille, dégâts, durée."
+catalog_interactions = "Métal (plus solide), Gravité (plus difficile de sortir)."
+catalog_status = "conforme"
+catalog_name = "Cage de foudre"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.503"
+source_code = "(P, E) => {
+  const o = Object.assign({ where: 't', r: 50, delay: 0.35, dur: 3, tick: 0.5, mult: 0.5, hitM: 0, kb: 0, passes: ['ground', 'glow'], light: 80 }, o0); const p = PALS[E.fam]; const pos = posOf(P, E, o);
+  sfx(E.fam + '_c');
+  mfx({ life: o.delay + o.dur, x: pos.x, y: pos.y, big: 1, passes: PS(E, o.passes), R: o.grow ? o.r * 0.5 : o.r, tk: 0,
+    upd(z, dt) {
+      if (o.follow) { z.x = P.x; z.y = P.y; } z.R = o.grow ? o.r * (0.55 + 0.45 * cap01((z.t - o.delay) / o.grow)) : o.r;
+      if (z.t < o.delay) { if (o.light) addLight(z.x, z.y, o.light * 0.4, rgbOf(p[2]), 0.4); return; }
+      if (!z.on) { z.on = true; sfx(E.fam + '_i'); if (o.shk) shake(o.shk); if (o.hitM) for (const e of near(z.x, z.y, z.R)) { hitE(P, e, E.base(o.hitM), E, o.st, { kb: o.kb, stun: o.stun, fx: o.fx }); if (o.kb) pushE(e, z.x, z.y, o.kb * 2); } if (o.flash) flashScreen(p[3], o.flash); if (o.onStart) o.onStart(P, E, z); }
+      addLight(z.x, z.y, o.light + z.R * 0.4, rgbOf(p[2]), 0.8 * (z.t > o.delay + o.dur - 0.3 ? (o.delay + o.dur - z.t) / 0.3 : 1));
+      z.tk -= dt; const inn = near(z.x, z.y, z.R);
+      for (const e of inn) { if (o.pull) pushE(e, z.x, z.y, -o.pull * dt); if (o.repel) pushE(e, z.x, z.y, o.repel * dt); if (o.slow) e.slowT = Math.max(e.slowT || 0, 0.3); if (o.root) e.rootT = Math.max(e.rootT || 0, 0.25); if (o.fx && o.fxC) xstat(P, e, o.fx, E.fam, 0.4); if (o.fn) o.fn(P, e, dt, z); }
+      if (z.tk <= 0 && (o.mult || o.onTick)) { z.tk = o.tick; if (o.mult) for (const e of inn) hitE(P, e, E.base(o.mult), E, o.st, { kb: o.tkb || 0, fx: o.fx }); if (o.onTick) o.onTick(P, E, z); }
+      if (o.upd) o.upd(P, E, z, dt);
+      if (!z.end && z.t > o.delay + o.dur - 0.06) { z.end = true; if (o.onEnd) o.onEnd(P, E, z); }
+    },
+    draw(z, ctx, cx, cy, pass) {
+      const x = z.x - cx, y = z.y - cy, k = cap01((z.t - o.delay) / o.dur), pre = cap01(z.t / Math.max(0.01, o.delay)), fade = k > 0.85 ? (1 - k) / 0.15 : 1;
+      if (!z.on && pass === 'ground' && o.delay > 0.05) { ctx.globalAlpha = 0.5 + 0.3 * Math.sin(z.t * 18); ctx.strokeStyle = p[3]; ctx.lineWidth = 1; ctx.beginPath(); ctx.ellipse(x, y, z.R, z.R * 0.55, 0, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.ellipse(x, y, z.R * (1 - pre), z.R * 0.55 * (1 - pre), 0, 0, 7); ctx.stroke(); ctx.globalAlpha = 1; }
+      if (z.on || o.preDraw) o.draw(ctx, x, y, z, pass, p, { k, fade, on: z.on, R: z.R, age: z.t - o.delay });
+    } });
+}"
+extra = {
+"fam": "foudre",
+"ic": ["column", "ring"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "neria_fille_du_fossoyeur"
+display_name = "Néria, fille du fossoyeur"
+role = "narr"
+tile = Vector2(37.5, 67.5)
+zone = ""
+source_look = "npc_relic"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"narr": "neria",
+"x": 1200.0,
+"y": 2160.0
+}

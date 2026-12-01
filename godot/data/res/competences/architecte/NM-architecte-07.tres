@@ -1,0 +1,52 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-architecte-07"
+family = "architecte"
+slot = "C7"
+display_name = "Tourelle à impulsion"
+role = "Tirs cinétiques non létaux"
+description = "Tourelle qui tire des impulsions cinétiques sur la cible marquée (ou la plus proche) : tir lent, ligne de vue requise, 6 tirs. Elle repousse sans achever."
+mana_cost = 26
+cooldown_s = 12.0
+color = Color(0.352941, 0.266667, 0.188235, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 20
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Déploie une tourelle non létale qui tire des impulsions cinétiques sur la cible marquée. Tir lent, ligne de vue requise, nombre limité de tirs."
+catalog_visual = "Mécanisme articulé avec noyau lumineux, rotation limitée."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_name = "Tourelle à impulsion"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.520"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "architecte",
+"ic": ["gear", "bolt"],
+"no": 7.0,
+"raw": {
+"__fn__": "(P, E) => { nmSpend(P, F, 20); if (E.t) nmMark(P, E.t, F, 12); const q = ptAt(P, E, 40); build({ kind: 'tourelle', x: q.x, y: q.y, r: 8, solid: 1, hp: 4, dur: 14, shots: 6, cd: 0.4 }); }"
+}
+}
+source_commit = "08c7b12"

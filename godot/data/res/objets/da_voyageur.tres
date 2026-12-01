@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "da_voyageur"
+display_name = "Dagues du voyageur"
+kind = "weapon"
+slot = "weapon"
+style = "dagues"
+rarity = 1
+rank = ""
+price = 0
+base_damage = 7.0
+attack_speed = 1.6
+attack_range = 26.0
+critical_chance = 0.15
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Attaques rapides."
+lore = "Une paire de lames légères, faciles à cacher."
+extra = {
+"acquisition": "Équipement de départ, marchands.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Doubles dagues",
+"combatStyle": "dagues",
+"durability": 200.0,
+"icon": "Dagger",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"next": "da_serpent",
+"req": {
+"gold": 200.0,
+"mastery": 2.0,
+"mats": {
+"ecaille_drake": 2.0,
+"gelee": 4.0
+},
+"up": 5.0
+},
+"type": "evolve"
+},
+"vis": "w_dagger",
+"weaponId": "da_voyageur",
+"weight": 3.0
+}

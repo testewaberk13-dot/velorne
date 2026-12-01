@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ep_voyageur"
+display_name = "Épée du voyageur"
+kind = "weapon"
+slot = "weapon"
+style = "epee"
+rarity = 1
+rank = ""
+price = 0
+base_damage = 12.0
+attack_speed = 1.0
+attack_range = 36.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Arme polyvalente aux attaques équilibrées."
+lore = "Forgée par milliers dans les ateliers de Brumeval pour ceux qui prennent la route."
+extra = {
+"acquisition": "Équipement de départ, marchands, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Épée courte",
+"combatStyle": "epee",
+"durability": 200.0,
+"icon": "Sword01",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"next": "ep_voyageur_aguerri",
+"req": {
+"gold": 150.0,
+"mastery": 2.0,
+"mats": {
+"acier": 3.0
+},
+"up": 5.0
+},
+"type": "evolve"
+},
+"vis": "w_arming",
+"weaponId": "ep_voyageur",
+"weight": 3.0
+}

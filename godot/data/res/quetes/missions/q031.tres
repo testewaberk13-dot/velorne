@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_puitssel"
+targets = PackedStringArray("p_puitssel")
+count = 1
+text = "Des traces de roues récentes, et un jeton de bois gravé « Péage — 1 sac »."
+hint = "Examiner le puits de sel de l'oasis"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["peage", "Quelqu'un prélève un « péage » d'un sac par convoi sur la route du sel."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_moulin"
+targets = PackedStringArray("p_moulin")
+count = 1
+text = "Un autre jeton, identique, cloué sous la couronne de paille de Bralok."
+hint = "Examiner le moulin brûlé des Plaines d'Or"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Samir, intendant des Blés"
+targets = PackedStringArray("Samir, intendant des Blés")
+count = 1
+text = "Ces jetons ? Nos convoyeurs en reçoivent au <b>col des Monts de Fer</b>. Un certain « Collecteur » y a dressé une barrière. Il prétend agir au nom de Haldor. Je n'y crois pas une seconde."
+hint = "Interroger Samir, au Hameau des Blés"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q031"
+kind = "mission"
+arc = "a4"
+number = 31
+quest_type = "Région"
+display_name = "La route du sel"
+giver = "Kharim le caravanier"
+level = 34
+requirement = ""
+context = "Le sel de l'oasis, le blé des plaines et le fer des monts voyagent sur la même route. Depuis peu, les convois arrivent incomplets."
+trigger = "Kharim compte ses sacs de sel pour la troisième fois."
+intro = "Il manque un sac sur cinq à chaque convoi. Pas de pillards, pas de traces. Va au <b>puits de sel</b>, puis au <b>moulin brûlé</b> des Plaines d'Or, et demande à <b>Samir</b> ce qui arrive à ses convois. Moi, je ne quitte pas mes chameaux."
+goal = "Remonter la route du sel, de l'oasis aux Plaines d'Or."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Un faux péage, au nom de Haldor, ponctionne toute la route commerciale."
+events = "Voyage entre trois régions."
+outro = "La piste mène au col des Monts de Fer."
+consequences = "Haldor propose « Le péage de fer »."
+link = "Relie l'oasis, les plaines et les monts par la route commerciale."
+reward = {
+"gold": 2000.0,
+"items": [["potion", 4.0]],
+"rel": ["Kharim le caravanier", 60.0],
+"rep": ["garde", 100.0],
+"xp": 5200.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q027') && sideDoneId('q026')"
+}
+}

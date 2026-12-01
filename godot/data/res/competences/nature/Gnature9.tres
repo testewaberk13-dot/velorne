@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature9"
+family = "nature"
+slot = "C9"
+display_name = "Forêt mouvante"
+role = "Terrain — arbres, ralentit, piège (7 s)"
+description = "Des arbres et des racines surgissent : obstacles, ralentissement et pièges qui entravent périodiquement."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Arbres et racines qui modifient le terrain."
+catalog_mechanic = "Transformation du terrain. Obstacles + ralentissement + pièges."
+catalog_function = "Croissance accélérée et branches qui se déploient."
+catalog_visual = "Arbres, racines, feuillage dense."
+catalog_animation = "Croissance massive → maintien → retrait."
+catalog_vfx = "Feuilles, terre, croissance."
+catalog_sound = "Craquements massifs + froissements."
+catalog_impact = "Obstacles + ralentissement."
+catalog_environment = "Forêt temporaire."
+catalog_upgrades = "Densité, durée, pièges."
+catalog_interactions = "Terre (plus solide), Ombre (plus sombre)."
+catalog_status = "conforme"
+catalog_name = "Forêt mouvante"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.937"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["leaf", "column"]
+}
+source_commit = "08c7b12"

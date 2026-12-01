@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "faux_dernier_roi"
+display_name = "Faux du dernier roi"
+kind = "weapon"
+slot = "weapon"
+style = "faux"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 29.0
+attack_speed = 0.95
+attack_range = 50.0
+critical_chance = 0.1
+critical_damage = 1.6
+stackable = false
+unique = true
+description = "Liée aux âmes et aux marques funéraires. Obtenue par une quête."
+lore = "Le dernier roi de Vélorne refusa de mourir tant que son royaume n'était pas vengé. Sa faux garde les âmes de tous ceux qu'il a jugés."
+extra = {
+"acquisition": "Quête « Le dernier roi » (Spécialiste des reliques).",
+"activeSkills": ["marque_funeraire"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": {
+"form": "spectrale",
+"req": {
+"mastery": 3.0,
+"mats": {
+"coeur_eveil": 1.0
+}
+}
+},
+"category": "Faux cérémonielle",
+"combatStyle": "faux",
+"durability": 200.0,
+"icon": "Pike",
+"magicSynergies": ["ames"],
+"passiveEffects": ["funeralMark"],
+"stack": 1.0,
+"tradeRules": "bound",
+"upgradePaths": {
+"type": "awaken"
+},
+"vis": "w_scythe_king",
+"weaponId": "faux_dernier_roi",
+"weight": 3.0
+}

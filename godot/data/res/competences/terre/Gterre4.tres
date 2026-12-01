@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre4"
+family = "terre"
+slot = "C4"
+display_name = "Étreinte des racines minérales"
+role = "Immobilisation — bras de pierre"
+description = "Des bras de roche surgissent du sol et emprisonnent les jambes des ennemis dans la zone."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bras de roche qui emprisonnent les jambes."
+catalog_mechanic = "Immobilisation. Réduction de mobilité."
+catalog_function = "Morceaux de terre remontent et se referment."
+catalog_visual = "Bras de pierre, poussière."
+catalog_animation = "Remontée → étreinte → relâchement."
+catalog_vfx = "Poussière, fissures."
+catalog_sound = "Grondement + serrage."
+catalog_impact = "Immobilisation."
+catalog_environment = "Traces de pierre."
+catalog_upgrades = "Durée, force, multi-cibles."
+catalog_interactions = "Nature (vraies racines), Métal (plus dures)."
+catalog_status = "conforme"
+catalog_name = "Étreinte des racines minérales"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.736"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["hand", "chain"]
+}
+source_commit = "08c7b12"

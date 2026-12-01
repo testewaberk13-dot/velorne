@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "gobo_le_passeur"
+display_name = "Gobo le passeur"
+role = "shop"
+tile = Vector2(52, 88)
+zone = ""
+source_look = "npc_merchant"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"x": 1664.0,
+"y": 2816.0
+}

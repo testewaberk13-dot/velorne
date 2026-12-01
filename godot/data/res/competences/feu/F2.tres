@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "F2"
+family = "feu"
+slot = "C2"
+display_name = "Danse des flammes"
+role = "Zone autour de soi"
+description = "Des rubans de feu vivants tournent de façon irrégulière autour de toi et frappent 4 fois en 1,8 s en attirant légèrement les ennemis. Brûlure."
+mana_cost = 22
+cooldown_s = 8.0
+color = Color(0.541176, 0.180392, 0.054902, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Tourbillon de feu vivant autour du joueur qui frappe plusieurs fois."
+catalog_mechanic = "Zone circulaire. 3-4 hits en 1,8 s. Brûlure."
+catalog_function = "Rubans de feu tournent de façon irrégulière autour du personnage."
+catalog_visual = "Rubans épais organiques, cœur jaune-blanc, cercle de braises au sol."
+catalog_animation = "Bras qui s’ouvrent → rubans jaillissent et tournent asymétriquement → dispersion en pluie de braises."
+catalog_vfx = "Distorsion de chaleur, cendres tournoyantes, sol qui s’assombrit."
+catalog_sound = "Rugissement tournoyant + crépitements rythmés."
+catalog_impact = "Légère attraction + combustion multiple."
+catalog_environment = "Cercle calciné 3-4 s."
+catalog_upgrades = "Plus de rubans, durée/rayon augmentés, braises explosives."
+catalog_interactions = "Nature (braises végétales), Foudre (arcs dans les rubans)."
+catalog_status = "conforme"
+catalog_name = "Danse des flammes"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.30"
+source_code = "cast(P, E) {
+      sfx('fb_swirl'); flashScreen('#ff7a2a', 0.12); const hitsAt = [0.35, 0.75, 1.15, 1.55]; let hi = 0;
+      mfx({ life: 1.8, x: P.x, y: P.y, passes: ['glow'], seed: rnd(0, 9),
+        upd(o, dt) {
+          o.x = P.x; o.y = P.y; addLight(o.x, o.y - 10, 100, '255,140,60', 0.9);
+          if (hi < hitsAt.length && o.t >= hitsAt[hi]) { hi++; shake(2); ring(o.x, o.y, 58, '#ffb35a', 0.25, 2); for (const e of G.enemies) if (inCircle(e, o.x, o.y, 58)) { fireHit(P, e, E.base(0.8), { kb: 20 }); const a = Math.atan2(o.y - e.y, o.x - e.x); e.kbx += Math.cos(a) * 110; e.kby += Math.sin(a) * 110; } }
+          if (Math.random() < 0.7) part(o.x + rnd(-40, 40), o.y + rnd(-16, 16), { col: choice(['#555', '#777', '#ffb347']), life: 0.8, size: 1, rise: 30, vx: rnd(-20, 20) });
+          if (!o.end && o.t > 1.7) { o.end = true; embers(o.x, o.y, 22, 70, 130); scorch(o.x, o.y, 54, 28, 3.5, 1); }
+        },
+        draw(o, ctx, cx, cy) {
+          const gro = Math.min(1, o.t / 0.3), dis = o.t > 1.5 ? Math.max(0, 1 - (o.t - 1.5) / 0.3) : 1; const x0 = o.x - cx, y0 = o.y - cy;
+          glow(ctx, x0, y0 - 10, 70, '255,110,30', 0.25 * gro * dis);
+          const W_ = [3.1, -2.4, 4.0, -1.7, 2.6], B = [34, 46, 26, 54, 40];
+          for (let r = 0; r < 5; r++) {
+            const n = Math.floor(18 * gro * dis); let px_ = null, py_ = null;
+            for (let j = 0; j < n; j++) {
+              const ang = W_[r] * o.t + j * 0.24 * Math.sign(W_[r]) + o.seed + r, rad = B[r] * (0.65 + 0.35 * Math.sin(o.t * 3 + r * 1.7 + j * 0.3)) * (0.55 + 0.45 * j / 18);
+              const x = x0 + Math.cos(ang) * rad, y = y0 - 8 + Math.sin(ang) * rad * 0.55 - j * 0.9 - Math.sin(o.t * 5 + r + j * 0.4) * 3;
+              if (px_ !== null) { pxLine(ctx, px_, py_, x, y, j > 11 ? '#ffd24a' : '#ff6a1a', 4 - Math.floor(j / 7)); pxLine(ctx, px_, py_, x, y, j > 9 ? '#fff3b0' : '#ffb43a', 2); }
+              px_ = x; py_ = y;
+            }
+          }
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { c.lineWidth = 3; for (let r = 0; r < 2; r++) { c.strokeStyle = r ? '#ffd24a' : '#ff6a1a'; c.beginPath(); for (let i = 0; i < 26; i++) { const a = i * 0.34 + r * 3, rad = 4 + i * 0.5 + r; c.lineTo(16 + Math.cos(a) * rad, 16 + Math.sin(a) * rad * 0.9); } c.stroke(); } R_(c, '#fff3b0', 14, 14, 4, 4); }"
+}
+}
+source_commit = "08c7b12"

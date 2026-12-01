@@ -1,0 +1,68 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/demoniaque/Gdemoniaque10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "demoniaque"
+display_name = "Démoniaque"
+tier = 4
+color = Color(0.862745, 0.14902, 0.14902, 1)
+is_new = false
+element = "feu"
+category = "obscure"
+description = "Le feu des abysses : brûlures et frénésie."
+ultimate_name = "Avènement infernal"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Corruption, pacte, puissance au prix de l’âme. Infernale, agressive, tentatrice. Rouges-noirs, oranges, ailes, cornes, flammes démoniaques, griffes, portails."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2329"
+extra = {
+"aff": "feu",
+"rgb": "220,38,38",
+"spells": [{
+"cd": 3.0,
+"d": "Une boule de feu noir qui explose.",
+"explode": 34.0,
+"k": "proj",
+"mp": 15.0,
+"n": "Feu infernal",
+"p": 1.2,
+"st": "burn"
+}, {
+"cd": 6.0,
+"d": "Des griffes infernales lacèrent tout autour de toi.",
+"k": "nova",
+"kb": 200.0,
+"mp": 20.0,
+"n": "Griffes du démon",
+"p": 1.4,
+"r": 60.0,
+"st": "burn"
+}, {
+"buff": {
+"atk": 0.35,
+"spd": 0.15
+},
+"cd": 15.0,
+"d": "Attaque +35 % et vitesse +15 % pendant 8 s.",
+"dur": 8.0,
+"k": "buff",
+"mp": 22.0,
+"n": "Rage démoniaque"
+}]
+}

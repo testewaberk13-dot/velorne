@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gastrale9"
+family = "astrale"
+slot = "C9"
+display_name = "Rituel des étoiles"
+role = "Zone — buffs alliés + debuffs ennemis (5 s)"
+description = "Un rituel stellaire : les ennemis dans le cercle sont affaiblis, tu es renforcé et soigné si tu y restes."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.227451, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Rituel qui invoque le pouvoir des étoiles."
+catalog_mechanic = "Zone. Dégâts + buffs alliés + debuffs ennemis."
+catalog_function = "Rituel de constellations."
+catalog_visual = "Cercle de constellations, étoiles, lumière."
+catalog_animation = "Formation → rituel → effets."
+catalog_vfx = "Étoiles, lumière, effets."
+catalog_sound = "Chant cosmique."
+catalog_impact = "Dégâts + buffs/debuffs."
+catalog_environment = "Zone astrale."
+catalog_upgrades = "Force, durée, rayon."
+catalog_interactions = "Runique (plus stable), Lumière (plus pur)."
+catalog_status = "conforme"
+catalog_name = "Rituel des étoiles"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3121"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "astrale",
+"ic": ["star", "rune"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "varn_le_marchand_de_minerai"
+display_name = "Varn le marchand de minerai"
+role = "shop"
+tile = Vector2(37, 461.25)
+zone = ""
+source_look = "npc_merchant"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"x": 1184.0,
+"y": 14760.0
+}
