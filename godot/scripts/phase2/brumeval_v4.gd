@@ -159,11 +159,17 @@ func _collisions() -> void:
 		var sh := CylinderShape3D.new(); sh.radius = float(c.r); sh.height = 3.0
 		var cs := CollisionShape3D.new(); cs.shape = sh; cs.position = Vector3(c.x, walk_h(c.x, c.z) + 1.4, c.z)
 		cs.disabled = bool(c.off); col_root.add_child(cs)
-	var di := 0
 	for s in D.col.segs:
+		if s.kind == "porte": continue   # verrous de nuit : recréés par bâtiment ci-dessous (B-02)
 		var cs := _seg(Vector2(s.ax, s.az), Vector2(s.bx, s.bz), float(s.th), 3.2)
 		cs.disabled = bool(s.off)
-		if s.kind == "porte": cs.name = "Porte%d" % di; di += 1
+	# verrous de porte (js3d/brumeval3d.js : segment de L2W(b, -0,7, d/2) à L2W(b, 0,7, d/2)), ouverts de jour
+	for d in D.doors:
+		if d.fake: continue
+		var b: Dictionary = buildings[d.b]
+		var cs := _seg(l2w(b, -0.7, float(b.d) / 2.0), l2w(b, 0.7, float(b.d) / 2.0), 0.12, 3.0)
+		cs.name = "Verrou_" + str(d.b); cs.disabled = true; door_bodies[d.b] = cs
+		_door_ramp(b)
 	# rivière : deux rives à ± 3,1 m de l'axe, interrompues au pont
 	var B: Dictionary = D.water.BRIDGE
 	for side in [-1.0, 1.0]:
@@ -187,6 +193,26 @@ func _collisions() -> void:
 		var a0 := k * TAU / n; var a1 := (k + 1) * TAU / n
 		_seg(Vector2(cos(a0), sin(a0)) * float(D.bord), Vector2(cos(a1), sin(a1)) * float(D.bord), 0.5, 40.0)
 
+## Perron invisible (B-02) : là où le seuil de la porte domine le terrain de plus de 0,25 m (chapelle, sur sa butte),
+## une rampe de collision permet d'entrer, comme dans jeu3d où le héros suit la hauteur sans contrôle de pente.
+var ramps := []
+func _door_ramp(b: Dictionary) -> void:
+	# haut de la rampe : bord extérieur du seuil de village.js (d/2 + 0,95), bas : 1,8 m plus loin sur le terrain
+	var A := l2w(b, 0.0, float(b.d) / 2.0 + 0.85)
+	var n := (l2w(b, 0.0, float(b.d) / 2.0 + 1.85) - A).normalized()
+	var hA := walk_h(A.x, A.y)
+	var L := 1.8
+	var B := A + n * L
+	var hB := walk_h(B.x, B.y)
+	if hA - walk_h(A.x + n.x * 0.5, A.y + n.y * 0.5) < 0.25: return
+	var body := StaticBody3D.new(); body.collision_layer = 1; body.collision_mask = 0; body.name = "Perron_" + str(b.id)
+	var sh := BoxShape3D.new(); var len3 := sqrt(L * L + (hA - hB) * (hA - hB)); sh.size = Vector3(1.4, 0.12, len3)
+	var cs := CollisionShape3D.new(); cs.shape = sh; body.add_child(cs)
+	var mid := (A + B) * 0.5
+	body.position = Vector3(mid.x, (hA + hB) * 0.5 - 0.06, mid.y)
+	body.rotation = Vector3(atan2(hA - hB, L), atan2(n.x, n.y), 0)
+	add_child(body); ramps.append(body)
+
 func _seg(a: Vector2, b: Vector2, th: float, h: float) -> CollisionShape3D:
 	var mid := (a + b) * 0.5; var l := a.distance_to(b)
 	var sh := BoxShape3D.new(); sh.size = Vector3(maxf(l, 0.05), h, maxf(th * 2.0, 0.1))
@@ -195,6 +221,15 @@ func _seg(a: Vector2, b: Vector2, th: float, h: float) -> CollisionShape3D:
 	cs.rotation.y = -atan2(b.y - a.y, b.x - a.x)
 	col_root.add_child(cs)
 	return cs
+
+## L2W de village.js : point local au bâtiment → coordonnées locales du village.
+func l2w(b: Dictionary, lx: float, lz: float) -> Vector2:
+	var r := float(b.rot)
+	return Vector2(float(b.x) + lx * cos(r) + lz * sin(r), float(b.z) - lx * sin(r) + lz * cos(r))
+
+func in_cave(lx: float, lz: float) -> bool:
+	var C: Dictionary = D.water.CAVE
+	return lx > float(C.x0) and lx < float(C.x1) and lz > float(C.z0) and lz < float(C.z1)
 
 ## Intérieurs en coupe (B-02) : le toit et l'étage du bâtiment où se trouve le héros sont masqués.
 func building_at(lx: float, lz: float) -> String:

@@ -434,6 +434,8 @@ func _after_ready() -> void:
 	quest.changed.connect(_update_markers)
 	qhud = P2QuestHud.new(); add_child(qhud); qhud.setup(self)
 	save_sys.title = "Vélorne — Brumeval"
+	if not legacy_2d:
+		day = P2DayNight.new(); add_child(day); day.setup(self); day.hour_changed.connect(_on_hour); _on_hour(day.h)
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -452,7 +454,12 @@ func nearest_npc() -> P2Npc:
 func interact() -> bool:
 	if ui.is_open: return false
 	var n := nearest_npc()
-	if n == null: return false
+	if n == null:
+		var d := near_closed_door()
+		if d.is_empty(): return false
+		var t: Array = v4.D.text.porte_fermee if d.fake else v4.D.text.porte_nuit
+		ui.show_dialog(v4.D.village_name if v4.D.has("village_name") and v4.D.village_name != null else "Brumeval", str(t[0]), [["Fermer", null]])
+		return true
 	talk_to(n)
 	return true
 
@@ -551,7 +558,7 @@ func in_safe_zone(p: Vector3) -> bool:
 ## Point d'apparition dans Brumeval v4 : hors de la zone sûre Godot, sur une case libre (settleEnemies de jeu3d),
 ## à l'intérieur du bord du monde.
 func _wild_spot(x: float, z: float) -> Vector2:
-	var safe := village.grow(2.5)
+	var safe := village.grow(2.5)  # (zone sûre Godot, décision 4)
 	var lx := x - v4.OX; var lz := z - v4.OZ
 	if not safe.has_point(Vector2(x, z)) and _walkable(lx, lz): return Vector2(x, z)
 	# recherche en anneaux : point le plus proche, hors zone sûre, libre, en pente douce, à l'intérieur du bord
@@ -611,6 +618,7 @@ func save_extra() -> Dictionary:
 		"stylesKnown": {"epee": 1} if quest.has_style() else {},
 		"quests": {"intro": intro_stage_web(), "main": 1 if main_quest_accepted else 0},
 		"intro_quest": quest.to_dict(),
+		"day_h": day.h if day else 9.5,
 	}
 
 func load_extra(d: Dictionary) -> void:
@@ -624,6 +632,7 @@ func load_extra(d: Dictionary) -> void:
 		var st := int(q.get("intro", 0))
 		quest.from_dict({"accepted": st >= 1, "step": [0, 1, 3, 3, 3, P2IntroQuest.DONE][clampi(st, 0, 5)]})
 	if d.has("style") and hero.weapons: hero.weapons.equip(str(d.style))
+	if day and d.has("day_h"): day.set_hour(float(d.day_h))
 	_update_markers()
 
 # ------------------------------------------------------------------ Brumeval v4 (B-01)
@@ -670,17 +679,58 @@ func _build_v4() -> void:
 		kept.append(q)
 	v4_kept = kept.size()
 	_props(kept)
-	# lumières des lanternes (allumées la nuit en B-02) : sources posées, éteintes par défaut
+	# lumières (lanternes et feu de forge) : allumées selon l'heure (brumevalLights de jeu3d)
 	for L in v4.lights_data:
 		var ol := OmniLight3D.new(); ol.light_color = Color(str(L.color)); ol.omni_range = float(L.distance) if float(L.distance) > 0 else 8.0
-		ol.light_energy = 0.0; ol.position = Vector3(float(L.x), float(L.y), float(L.z)); ol.name = "Lanterne"; v4.add_child(ol)
+		ol.light_energy = 0.0; ol.position = Vector3(float(L.x), float(L.y), float(L.z)); ol.name = "Feu" if float(L.intensity) > 0.0 else "Lanterne"; v4.add_child(ol)
+		lanterns.append(ol)
 
-## Toit masqué quand le héros est dans un bâtiment (intérieurs en coupe, js3d/brumeval3d.js updateBrumeval).
+## Toit masqué quand le héros est dans un bâtiment (intérieurs en coupe, js3d/brumeval3d.js updateBrumeval) ;
+## voûte de la grotte masquée quand il y est.
 var inside_building := ""
+var in_cave := false
+var lanterns: Array = []
+var day: P2DayNight
 func _process(_dt: float) -> void:
 	if legacy_2d or v4 == null or hero == null: return
-	var id := v4.building_at(hero.global_position.x - v4.OX, hero.global_position.z - v4.OZ)
+	var lx := hero.global_position.x - v4.OX; var lz := hero.global_position.z - v4.OZ
+	var id := v4.building_at(lx, lz)
 	if id != inside_building:
 		if v4.roofs.has(inside_building): v4.roofs[inside_building].visible = true
 		inside_building = id
 		if v4.roofs.has(id): v4.roofs[id].visible = false
+		update_doors()
+	var c := v4.in_cave(lx, lz)
+	if c != in_cave:
+		in_cave = c
+		if v4.roofs.has("grotte"): v4.roofs["grotte"].visible = not c
+
+## Portes fermées la nuit (22 h 30 à 6 h), sauf l'auberge et la chapelle, et sauf celle du bâtiment où l'on se trouve.
+func update_doors() -> void:
+	if v4 == null or day == null: return
+	var open_night: Array = v4.D.day.open_at_night
+	for id in v4.door_bodies:
+		var lock: bool = (not open_night.has(id)) and day.is_locked_hour() and inside_building != id
+		door_lock[id] = lock
+		(v4.door_bodies[id] as CollisionShape3D).set_deferred("disabled", not lock)
+
+var door_lock := {}
+func door_locked(id: String) -> bool:
+	return bool(door_lock.get(id, false))
+
+func _on_hour(h: float) -> void:
+	update_doors()
+	var lamp := clampf((day.night - 0.25) / 0.5, 0.0, 1.0)
+	for L in lanterns:
+		var k := (0.5 + lamp * 0.5) if L.name.begins_with("Feu") else lamp
+		L.light_energy = 2.2 * k
+		L.visible = k > 0.05
+
+## Porte proche (point « out » de village.js, < 1,3 m) qui est factice ou verrouillée : texte de story.js.
+func near_closed_door() -> Dictionary:
+	if v4 == null: return {}
+	var lx := hero.global_position.x - v4.OX; var lz := hero.global_position.z - v4.OZ
+	for d in v4.D.doors:
+		if d.out == null: continue
+		if Vector2(float(d.out.x) - lx, float(d.out.z) - lz).length() < 1.3 and (d.fake or door_locked(str(d.b))): return d
+	return {}

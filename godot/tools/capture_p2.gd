@@ -139,3 +139,20 @@ func mode_v4() -> void:
 	await view(Vector3(48, 0.5, 80), 0.0, -0.15, 6.0); await shot("b01_route_sud_vers_village")
 	await view(W.pois["Grotte (crevasse derrière la cascade)"] + Vector3(0, 0.3, 1), 0.0, -0.2, 4.0); await shot("b01_grotte")
 	await view(Vector3(14, 0.5, 60), -PI / 2, -0.3, 10.0); await shot("b01_ferme_grange_ouest")
+func mode_b02() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false
+	for hh in [[9.5, "matin"], [13.0, "midi"], [18.5, "soir"], [23.0, "nuit"]]:
+		W.day.set_hour(hh[0]); await view(Vector3(48, 0.5, 68), 0.0, -0.35, 12.0); await shot("b02_place_%s" % hh[1])
+	W.day.set_hour(12.0)
+	for id in ["auberge", "chapelle", "edran"]:
+		var d: Dictionary
+		for x in W.v4.D.doors: if x.b == id: d = x
+		var i := W.v4.to_world(float(d["in"].x), float(d["in"].z), 0.3)
+		await view(i, 0.0, -0.9, 7.0); await frames(5)
+		print(id, " : dedans = ", W.inside_building, " ; toit visible = ", W.v4.roofs[id].visible)
+		await shot("b02_interieur_%s" % id)
+	W.day.set_hour(23.0)
+	var e: Dictionary
+	for x in W.v4.D.doors: if x.b == "edran": e = x
+	await view(W.v4.to_world(float(e.out.x), float(e.out.z), 0.3), 0.0, -0.3, 5.0)
+	await key(KEY_G); await frames(3); print("porte d'Édran la nuit : ", W.ui.last_text); await shot("b02_porte_nuit_edran"); W.ui.close()

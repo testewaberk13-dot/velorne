@@ -27,7 +27,7 @@ func test_village_pilote_charge():
 		assert_false(W.pois.has(old), "élément inventé retiré : " + old)
 	for k in ["Pont", "Bassin de la cascade", "Cascade", "Grotte (crevasse derrière la cascade)", "Fontaine (place du village)", "Cercle des Arcanes"]:
 		assert_true(W.pois.has(k), "lieu : " + k)
-	assert_eq(W.v4.roofs.size(), 12, "toits séparés par bâtiment (intérieurs en coupe)")
+	assert_eq(W.v4.roofs.size(), 13, "toits séparés par bâtiment (12) + voûte de la grotte (B-02)")
 	assert_eq(W.v4.instance_total, 26493, "végétation et décors répétés (InstancedMesh de jeu3d)")
 	assert_eq(W.v4.D.col.circles.size() + W.v4.D.col.segs.size(), 534 + 81, "collisions du village pilote")
 

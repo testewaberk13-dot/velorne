@@ -29,6 +29,7 @@ const res = await p.evaluate(async () => {
   // toits et étages des bâtiments (masqués quand le héros est dedans : intérieurs en coupe) → exportés à part, par bâtiment
   const roofOwner = new Map(), roofGroups = {};
   for (const bd of V.buildings) for (const g of [bd.roofG, bd.upG]) if (g) g.traverse(o => { if (o.isMesh) roofOwner.set(o, bd.id); });
+  if (V.cave && V.cave.roof) V.cave.roof.traverse(o => { if (o.isMesh) roofOwner.set(o, 'grotte'); });   // voûte de la grotte (masquée dedans)
   const skip = k => skipped[k] = (skipped[k] || 0) + 1;
   C.scene.traverse(o => {
     if (!o.isMesh || o.isPoints) return;
@@ -117,7 +118,9 @@ const res = await p.evaluate(async () => {
     roads: C.ROADS, fields: C.FIELDS, village_r: C.VILLAGE_R, bord: 70, slope_max: C.SLOPE_MAX,
     col: { circles: C.COL.circles.map(c => ({ x: r3(c.x), z: r3(c.z), r: r3(c.r), kind: c.kind, off: !!c.off })), segs: C.COL.segs.map(s => ({ ax: r3(s.ax), az: r3(s.az), bx: r3(s.bx), bz: r3(s.bz), th: r3(s.th), kind: s.kind, off: !!s.off })) },
     buildings: V.buildings.map(x => ({ id: x.id, name: x.name, x: x.x, z: x.z, rot: x.rot, w: x.w, d: x.d, h: x.h, roof: x.roof, style: x.style || 'wood', enter: !!x.enter, fakeDoor: !!x.fakeDoor, open: !!x.open })),
-    doors: V.doors.map(d => ({ b: d.b && d.b.id, fake: !!d.fake })),
+    doors: V.doors.map(d => ({ b: d.b && d.b.id, fake: !!d.fake, out: d.out ? { x: r3(d.out.x), z: r3(d.out.z) } : null, in: d.in ? { x: r3(d.in.x), z: r3(d.in.z) } : null })),
+    text: ST.TEXT, levels: ST.LEVELS, chat: ST.CHAT,
+    day: { h0: C.DAY.h, speed: C.DAY.speed, lock_from: 22.5, lock_to: 6, open_at_night: ['auberge', 'chapelle'] },
     pois: V.pois, interact: V.interact.map(it => { const o = {}; for (const k in it) if (typeof it[k] !== 'function' && typeof it[k] !== 'object') o[k] = it[k]; return o; }),
     lights, secrets: ST.SECRETS,
     // points de contrôle : walkH et blocked de jeu3d en des points hors grille (vérifiés par les tests Godot)

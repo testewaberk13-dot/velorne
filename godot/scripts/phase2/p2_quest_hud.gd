@@ -54,9 +54,11 @@ func _process(_dt: float) -> void:
 	var tgt := w.quest_target_pos()
 	if tgt != Vector3.INF:
 		t += "  (%d m)" % int(w.hero.global_position.distance_to(tgt))
+	if w.day: t = "Heure : %s\n" % w.day.clock() + t
 	tracker.text = t
 	var n: P2Npc = w.nearest_npc()
 	var free := n != null and not w.ui.is_open
 	prompt.text = ("[G] Parler à %s" % n.short_name) if free else ""
+	if n == null and not w.ui.is_open and w.v4 and not w.near_closed_door().is_empty(): prompt.text = "[G] Porte"
 	talk_btn.visible = free and w.touch != null and w.touch.visible
 	if journal.visible: journal_text.text = journal_bbcode()
