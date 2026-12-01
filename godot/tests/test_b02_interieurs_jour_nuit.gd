@@ -67,6 +67,7 @@ func test_les_six_interieurs_accessibles():
 		assert_eq(W.inside_building, id, "entrée dans " + id)
 		assert_false(W.v4.roofs[id].visible, "toit de %s masqué" % id)
 	W.hero.global_position = Vector3(48, 0.3, 66); await wait_physics_frames(4)
+	await wait_process_frames(3)   # P6 : un chargement de région peut regrouper plusieurs pas physiques dans une image
 	for id in W.v4.roofs: if id != "grotte": assert_true(W.v4.roofs[id].visible, "toit de %s visible dehors" % id)
 
 func test_textes_des_portes():

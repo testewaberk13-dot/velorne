@@ -284,3 +284,31 @@ func mode_p5() -> void:
 	c.target.hp = 0.0; c.target.dead = true; await frames(5)
 	W.bounty.claim("Q-CRIM-01"); W.bounty.open_board(); await frames(5); await shot("p5_prime_touchee")
 	print("après : ", W.hud._lines.slice(-2), " écus ", W.bounty.black_coins)
+func mode_p6() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(10.0)
+	W.hero.global_position = Vector3(48, W.ground_y(48, 71) + 0.3, 71); await frames(40)
+	W.hero.global_position = Vector3(48, W.ground_y(48, 86) + 0.3, 86); await frames(30)
+	await free_cam(Vector3(48, 14, 104), Vector3(48, 0, 86)); await shot("p6_vasebourg_marais")
+	await free_cam(Vector3(30, 30, 140), Vector3(48, 0, 100)); await shot("p6_marais_vue")
+	var S: SwampSystem = W.swamp
+	S.t = SwampSystem.CYCLE_S * 0.75; W.day.set_hour(23.0); S.step(0.0); await frames(10)
+	await free_cam(Vector3(S.island.x + 8, 7, S.island.y + 8), Vector3(S.island.x, 0, S.island.y)); await shot("p11m_ile_maree_basse_nuit")
+	W.day.set_hour(10.0)
+	for id in ["desert", "plaines", "neige", "volcan"]:
+		var r := W.streamer.load_region(id); var c: Vector2 = r.rect.get_center()
+		var tr = r.R.travel
+		var f := Vector2(tr.x, tr.y) if tr else c
+		W.hero.global_position = Vector3(f.x, r.height(f.x, f.y) + 0.3, f.y); await frames(15)
+		await free_cam(Vector3(f.x, 18, f.y + 22), Vector3(f.x, 0, f.y)); await shot("p6_region_" + id)
+	print("régions chargées : ", W.streamer.loaded.keys())
+func mode_p7() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(12.0)
+	W.hero.global_position = Vector3(20, W.ground_y(20, 30) + 0.3, 30); await frames(10)
+	var e: P1Enemy = W.wild[0]; e.global_position = W.hero.global_position + Vector3(0, 0, -3.0); e.target.hp = 1e6; e.target.max_hp = 1e6
+	for pair in [["glace", 0], ["foudre", 3], ["nature", 5], ["ombre", 1], ["dragon", 2], ["lumiere", 4]]:
+		W.bridge.set_family(pair[0]); W.bridge.caster.mp = 999; W.bridge.caster.cooldowns.clear()
+		var err := W.bridge.cast_fire(int(pair[1]), -PI / 2, e)
+		print(pair[0], " ", W.bridge.fire_skills[int(pair[1])].display_name, " (", FamilySpells.archetype(W.bridge.fire_skills[int(pair[1])]), ") ", err)
+		await free_cam(W.hero.global_position + Vector3(4.5, 3.5, 3.0), W.hero.global_position + Vector3(0, 0.8, -1.5))
+		await frames(4); await shot("p7_%s" % pair[0])
+		for k in 30: await physics_frame

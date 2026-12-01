@@ -146,7 +146,11 @@ func _terrain_mesh() -> void:
 
 ## Hauteur du sol à une position quelconque (interpolation : utile pour poser décors et PNJ).
 func ground_y(x: float, y: float) -> float:
-	if not legacy_2d and v4: return v4.ground_world(x, y)
+	if not legacy_2d and v4:
+		if streamer and not v4.in_region(x - v4.OX, y - v4.OZ) and not v4.in_v4(x - v4.OX, y - v4.OZ):
+			var h: float = streamer.height(x, y)
+			if not is_nan(h): return h
+		return v4.ground_world(x, y)
 	var x0 := floorf(x); var y0 := floorf(y); var fx := x - x0; var fy := y - y0
 	var a := height_at(x0, y0); var b := height_at(x0 + 1, y0); var c := height_at(x0, y0 + 1); var e := height_at(x0 + 1, y0 + 1)
 	return lerpf(lerpf(a, b, fx), lerpf(c, e, fx), fy)
@@ -475,6 +479,9 @@ func _after_ready() -> void:
 		for k in [KEY_G, KEY_ENTER]:
 			var e := InputEventKey.new(); e.physical_keycode = k; InputMap.action_add_event("p1_interact", e)
 		var j := InputEventJoypadButton.new(); j.button_index = JOY_BUTTON_BACK; InputMap.action_add_event("p1_interact", j)
+	if not InputMap.has_action("p1_retour"):
+		InputMap.add_action("p1_retour", 0.2)
+		var eb := InputEventKey.new(); eb.physical_keycode = KEY_BACKSPACE; InputMap.action_add_event("p1_retour", eb)
 	if not InputMap.has_action("p1_carte"):
 		InputMap.add_action("p1_carte", 0.2)
 		var em := InputEventKey.new(); em.physical_keycode = KEY_M; InputMap.action_add_event("p1_carte", em)
@@ -494,6 +501,8 @@ func _after_ready() -> void:
 		_setup_regions()
 		_setup_roads()
 		_setup_hazards()
+		streamer = RegionStreamer.new(); add_child(streamer); streamer.setup(self)
+		rquests = RegionQuests.new(); add_child(rquests); rquests.setup(self)
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -501,6 +510,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("p1_interact") and not ui.is_open: interact()
 	elif ev.is_action_pressed("p1_journal"): qhud.toggle_journal()
 	elif ev.is_action_pressed("p1_carte") and world_map: world_map.toggle()
+	elif ev.is_action_pressed("p1_retour") and swamp: swamp.return_to_safe()
 
 func nearest_npc() -> P2Npc:
 	var best: P2Npc = null; var bd := TALK_RANGE
@@ -524,6 +534,7 @@ func interact() -> bool:
 			narr.do_action(a); return true
 		if not a.is_empty() and (n == null or float(a.d) < n.global_position.distance_to(hero.global_position)):
 			bru_life.do_action(a); return true
+	if swamp and swamp.action(): return true
 	if near_board() and (n == null or bounty.board.global_position.distance_to(hero.global_position) < n.global_position.distance_to(hero.global_position)):
 		bounty.open_board(); return true
 	if n == null:
@@ -635,7 +646,10 @@ var wild: Array[P1Enemy] = []
 ## La zone sûre Godot couvre donc la zone surveillée par le garde ([21, 31, 72, 72]), qui contient la zone sûre de
 ## jeu3d ([26, 48, 72, 72]). jeu3d reste inchangé.
 func in_safe_zone(p: Vector3) -> bool:
-	if not legacy_2d: return village.grow(0.5).has_point(Vector2(p.x, p.z))
+	if not legacy_2d:
+		if village.grow(0.5).has_point(Vector2(p.x, p.z)): return true
+		# P6 : zones sûres des autres régions (safeZoneAt de jeu3d : villages, camps, refuges)
+		return regions != null and not regions.safe_zone_at(Vector2(p.x, p.z)).is_empty()
 	return SAFE_RECT.has_point(Vector2(p.x, p.z))
 
 ## Point d'apparition dans Brumeval v4 : hors de la zone sûre Godot, sur une case libre (settleEnemies de jeu3d),
@@ -693,7 +707,7 @@ func save_extra() -> Dictionary:
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
 		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
-		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}},
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
 		"inv": inventory.duplicate(),
 		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
@@ -722,6 +736,10 @@ func load_extra(d: Dictionary) -> void:
 	if d.has("inv"): inventory = (d.inv as Dictionary).duplicate()
 	if F.has("rep") and F.rep is Dictionary: factions.rep = (F.rep as Dictionary).duplicate()   # P4 : G.flags.rep
 	if bounty and F.has("crim") and F.crim is Dictionary: bounty.from_dict(F.crim)          # P5 : primes et Écus Noirs
+	if rquests and F.has("rquests") and F.rquests is Dictionary: rquests.from_dict(F.rquests)
+	if F.has("swamp") and F.swamp is Dictionary and not (F.swamp as Dictionary).is_empty():   # P11-M : marée, passerelle
+		set_meta("swamp_save", F.swamp)
+		if swamp: swamp.from_dict(F.swamp)
 	if bru_life:
 		if bru.found.has("bibliotheque"): bru_life.bookcase_target = 1.0; bru_life.bookcase_open = 1.0
 		bru_life.apply_evolution()
@@ -864,6 +882,7 @@ func _on_safe(is_safe: bool, n: String) -> void:
 
 ## Passage vers une région voisine : les autres régions seront construites une à une (phase P6).
 func _on_transition(ps: Dictionary, target: String) -> void:
+	if target in regions.built: return   # P6 : la région voisine est chargée, le passage est ouvert
 	var r: Dictionary = regions.regions_database.get(target, {})
 	var gate_txt := " (porte fermée)" if ps.gate else ""
 	hero.message.emit("Passage vers %s%s : cette région n'est pas encore construite dans Godot." % [r.get("name", target), gate_txt])
@@ -888,6 +907,11 @@ func _on_weather(st: String) -> void:
 
 # ------------------------------------------------------------------ dangers de la route et factions (P4)
 var hazards: TravelHazardManager
+var streamer: RegionStreamer
+var swamp: SwampSystem
+var rquests: RegionQuests
+
+func region_quest_talk(npc_name: String) -> bool: return rquests != null and rquests.talk(npc_name)
 var factions := Factions.new()
 var bounty: BountyHuntSystem
 const BOARD_RANGE := 2.2
@@ -1005,6 +1029,8 @@ func _process_roads(dt: float) -> void:
 
 func _process_regions(dt: float) -> void:
 	_process_roads(dt)
+	if swamp: swamp.step(dt)
+	if rquests: rquests.step(dt)
 	if zone_banner and _banner_t > 0.0:
 		_banner_t -= dt
 		if _banner_t <= 0.0: zone_banner.visible = false

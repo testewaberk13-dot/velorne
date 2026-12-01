@@ -126,12 +126,18 @@ func on_bridge(lx: float, lz: float) -> bool:
 ## blocked() de jeu3d (core.js), en coordonnées locales : bord, eau, cercles, segments. Renvoie le type ou "".
 ## P2 : la scène couvre la région « Forêt de Sylvemousse » de jeu3d (cases 0-96 × 0-72) et les seuils de ses passages.
 const REGION_RECT := Rect2(0, 0, 97.5, 73.5)
+## P6 : hors de la forêt, la région voisine chargée répond ("" libre, "monde" bloqué, "bord" pas chargée).
+var outside_query := Callable()
+var region_walls := {"desert": [], "marais": []}
+func set_region_open(id: String, open: bool) -> void:
+	for cs in region_walls.get(id, []): (cs as CollisionShape3D).set_deferred("disabled", open)
 func in_region(lx: float, lz: float) -> bool: return REGION_RECT.has_point(Vector2(lx + OX, lz + OZ))
 
 func blocked(lx: float, lz: float, r := 0.32) -> String:
 	if M.is_empty():
 		if Vector2(lx, lz).length() > float(D.bord): return "bord"
-	elif not in_region(lx, lz) and not in_v4(lx, lz): return "bord"   # la maison abandonnée déborde au sud (CHOIX 48)
+	elif not in_region(lx, lz) and not in_v4(lx, lz):   # la maison abandonnée déborde au sud (CHOIX 48)
+		return outside_query.call(lx + OX, lz + OZ) if outside_query.is_valid() else "bord"   # P6 : région voisine chargée
 	if not M.is_empty() and not in_v4(lx, lz):   # monde du jeu autour du village pilote : rectBlocked de jeu3d
 		var i := clampi(int(round((lx + OX - _mx0) / _mstep)), 0, _mnx - 1); var j := clampi(int(round((lz + OZ - _mz0) / _mstep)), 0, _mnz - 1)
 		return "monde" if _mblk[j * _mnx + i] == 1 else ""
@@ -334,14 +340,14 @@ func _collisions() -> void:
 			var a0 := k * TAU / n; var a1 := (k + 1) * TAU / n
 			_seg(Vector2(cos(a0), sin(a0)) * float(D.bord), Vector2(cos(a1), sin(a1)) * float(D.bord), 0.5, 40.0)
 	else:
-		_seg(Vector2(REGION_RECT.end.x - OX, 0 - OZ), Vector2(REGION_RECT.end.x - OX, REGION_RECT.end.y - OZ), 0.3, 8.0)
+		region_walls.desert.append(_seg(Vector2(REGION_RECT.end.x - OX, 0 - OZ), Vector2(REGION_RECT.end.x - OX, REGION_RECT.end.y - OZ), 0.3, 8.0))
 		# limite sud : interrompue là où un bâtiment du village pilote la chevauche (maison abandonnée) ; ses murs ferment
 		var zl: float = REGION_RECT.end.y - OZ; var x0 := -1e9; var xx := 0.0
 		while xx <= REGION_RECT.end.x + 0.01:
 			var lx := xx - OX; var inside := building_body(lx, zl)
 			if not inside and x0 < -1e8: x0 = lx
 			if (inside or xx + 0.5 > REGION_RECT.end.x + 0.01) and x0 > -1e8:
-				_seg(Vector2(x0, zl), Vector2(lx, zl), 0.3, 8.0); x0 = -1e9
+				region_walls.marais.append(_seg(Vector2(x0, zl), Vector2(lx, zl), 0.3, 8.0)); x0 = -1e9
 			xx += 0.5
 
 ## Perron invisible (B-02) : là où le seuil de la porte domine le terrain de plus de 0,25 m (chapelle, sur sa butte),

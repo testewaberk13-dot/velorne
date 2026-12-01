@@ -39,6 +39,11 @@ func register_enemy(e: P1Enemy) -> void:
 	e.target = world.add_target(t); _by_id[t.id] = e; enemies.append(e)
 	e.died.connect(func(en): if hero and hero.has_method("reward"): hero.reward(en))
 
+## P6 : retire un ennemi (région déchargée) ; sa cible est marquée morte sans récompense.
+func unregister_enemy(e: P1Enemy) -> void:
+	enemies.erase(e)
+	if e.target: e.target.dead = true
+
 static func _v2(p: Vector3) -> Vector2:
 	return Vector2(p.x, p.z)
 
