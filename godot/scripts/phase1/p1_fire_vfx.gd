@@ -8,6 +8,10 @@ var bridge: P1CombatBridge
 var _vis := {}          # SpellInstance → Node3D
 var _state := {}        # SpellInstance → Dictionary (drapeaux d'événements déjà montrés)
 var _fx: Array = []     # [Node3D, durée restante, fonction de mise à jour]
+## Réglés par P1Quality (P1-13) : nombre maximal de lumières dynamiques des effets, facteur de particules.
+var max_lights := 6
+var particles_k := 1.0
+var _lights := 0
 var _aura_fourreau: Node3D
 var _aura_volcan: Node3D
 
@@ -40,12 +44,15 @@ func explosion(at: Vector3, r: float, col := ORANGE) -> void:
 	_add_fx(s, 0.4, func(n, u): n.scale = Vector3.ONE * r * (1.0 - u * 0.7 + 0.0) * (0.4 + (1.0 - u)); n.transparency = 1.0 - u)
 	ring(at, r, GOLD, 0.45)
 	embers(at, int(clamp(r * 8.0, 8, 60)), r)
-	var light := OmniLight3D.new(); light.light_color = col; light.omni_range = r * 3.0; light.light_energy = 4.0; light.position = at + Vector3(0, 1, 0)
-	_add_fx(light, 0.35, func(n, u): n.light_energy = 4.0 * u)
+	if _count_lights() < max_lights:
+		var light := OmniLight3D.new(); light.add_to_group("p1_fx_light"); light.light_color = col; light.omni_range = r * 3.0; light.light_energy = 4.0; light.position = at + Vector3(0, 1, 0)
+		_add_fx(light, 0.35, func(n, u): n.light_energy = 4.0 * u)
 	scorch(at, r * 0.8)
 
 func embers(at: Vector3, n: int, r: float) -> void:
 	if P1Mats.headless(): return  # CPUParticles3D : erreurs internes du rendu factice de Godot 4.3
+	n = int(n * particles_k)
+	if n < 1: return
 	var p := CPUParticles3D.new(); p.one_shot = true; p.amount = n; p.lifetime = 0.9; p.explosiveness = 0.95
 	p.position = at + Vector3(0, 0.3, 0); p.direction = Vector3.UP; p.spread = 70.0
 	p.initial_velocity_min = 2.0 * max(0.6, r); p.initial_velocity_max = 4.0 * max(0.6, r); p.gravity = Vector3(0, -6, 0)
@@ -127,8 +134,12 @@ func _make(s: SpellInstance) -> Node3D:
 		n.add_child(_light(GOLD, 6.0, 8.0))
 	return n
 
-func _light(col: Color, energy: float, rng: float) -> OmniLight3D:
-	var l := OmniLight3D.new(); l.light_color = col; l.light_energy = energy; l.omni_range = rng; l.position.y = 0.6
+func _count_lights() -> int:
+	return get_tree().get_nodes_in_group("p1_fx_light").size() if is_inside_tree() else 0
+
+func _light(col: Color, energy: float, rng: float) -> Node3D:
+	if _count_lights() >= max_lights: return Node3D.new()
+	var l := OmniLight3D.new(); l.add_to_group("p1_fx_light"); l.light_color = col; l.light_energy = energy; l.omni_range = rng; l.position.y = 0.6
 	return l
 
 func _update(s, n: Node3D, st: Dictionary) -> void:

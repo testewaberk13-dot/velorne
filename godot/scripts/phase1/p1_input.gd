@@ -38,6 +38,7 @@ static func setup() -> void:
 		"p1_weapon_next": [_key(KEY_T), _pad(JOY_BUTTON_RIGHT_SHOULDER)],
 		"p1_ult_fill": [_key(KEY_U)],
 		"p1_pause": [_key(KEY_ESCAPE), _pad(JOY_BUTTON_START)],
+		"p1_quality": [_key(KEY_F3)],
 	}
 	for i in 10:
 		map["p1_spell_%d" % (i + 1)] = [_key([KEY_1, KEY_2, KEY_3, KEY_4, KEY_5, KEY_6, KEY_7, KEY_8, KEY_9, KEY_0][i])]

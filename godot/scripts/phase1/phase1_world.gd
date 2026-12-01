@@ -43,6 +43,12 @@ func _ready() -> void:
 	if not P1Mats.headless() and save_sys.has_save():
 		add_child(SaveSystem.StartMenu.new(save_sys))
 	if P1Mats.headless(): save_sys.autosave_s = 0.0   # tests : pas d'écriture automatique
+	P1Quality.apply(self, "performance" if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios") else "standard")
+
+func _unhandled_input(ev: InputEvent) -> void:
+	if ev.is_action_pressed("p1_quality"):
+		var i := (P1Quality.LEVELS.find(quality) + 1) % P1Quality.LEVELS.size()
+		P1Quality.apply(self, P1Quality.LEVELS[i]); hud.log_line("Qualité graphique : " + quality)
 
 func _environment() -> void:
 	var env := WorldEnvironment.new(); var e := Environment.new()
