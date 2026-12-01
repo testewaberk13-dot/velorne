@@ -87,7 +87,8 @@ class StatusEffectComponent extends Node:
 		return float(effects.get(name, 0.0)) > 0.0
 	func speed_mult() -> float:
 		if has("stun") or has("root"): return 0.0
-		return 0.5 if has("slow") else 1.0
+		var m := 0.5 if has("slow") else 1.0
+		return m * (0.6 if has("eau") else 1.0)
 	func _physics_process(dt: float) -> void:
 		for k in effects.keys():
 			effects[k] = float(effects[k]) - dt

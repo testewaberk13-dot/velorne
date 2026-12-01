@@ -120,7 +120,7 @@ func _input(ev: InputEvent) -> void:
 		if ev.is_action_pressed("p1_spell_%d" % (i + 1)): selected_spell = i; cast(i)
 	if ev.is_action_pressed("p1_attack"): attack()
 	if ev.is_action_pressed("p1_dodge"): dodge()
-	if ev.is_action_pressed("p1_jump"): jump()
+	if ev.is_action_pressed("p1_jump") and not (levitation and levitation.active()): jump()
 	if ev.is_action_pressed("p1_guard"): guard_pressed_at = Time.get_ticks_msec() / 1000.0
 	if ev.is_action_pressed("p1_levitate"): request_levitate()
 	if ev.is_action_pressed("p1_ult_fill"): bridge.caster.ult = 100.0; message.emit("Jauge d'ultime remplie (touche de test)")
@@ -200,7 +200,11 @@ func _physics_process(dt: float) -> void:
 	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding and dir != Vector3.ZERO and is_on_floor()
 	if sprint: sprint = stamina_c.drain(Gauges.StaminaComponent.COST_SPRINT, dt)
 	var spd := (sprint_speed if sprint else walk_speed) * (0.45 if guarding or cam.aiming else 1.0) * status.speed_mult()
-	state_name = "esquive" if dodge_t > 0.0 else ("en l'air" if not is_on_floor() else ("sprint" if sprint else ("garde" if guarding else "au sol")))
+	if levitation and levitation.active():
+		var m := status.speed_mult()
+		if status.has("eau"): m /= 0.6   # on survole l'eau sans être ralenti
+		spd = levitation.air_speed * m
+	state_name = levitation.NAMES[levitation.state] if levitation and levitation.active() else "esquive" if dodge_t > 0.0 else ("en l'air" if not is_on_floor() else ("sprint" if sprint else ("garde" if guarding else "au sol")))
 	var hv := Vector3(velocity.x, 0, velocity.z)
 	if dodge_t > 0.0:
 		dodge_t -= dt; hv = dodge_dir * dodge_speed
@@ -209,8 +213,13 @@ func _physics_process(dt: float) -> void:
 	else:
 		hv = hv.move_toward(Vector3.ZERO, decel * dt)
 	velocity.x = hv.x; velocity.z = hv.z
-	if not is_on_floor(): velocity.y -= gravity * dt
+	if levitation and levitation.active():
+		var up := input_enabled and Input.is_action_pressed("p1_jump")
+		var down := input_enabled and Input.is_action_pressed("p1_descend")
+		velocity.y = levitation.vertical_velocity(dt, up, down)
+	elif not is_on_floor(): velocity.y -= gravity * dt
 	move_and_slide()
+	if levitation: levitation.physics_update()
 	# orientation : vers la cible verrouillée ou la visée, sinon vers le déplacement
 	if lock.current or cam.aiming:
 		facing = -aim_angle() - PI / 2.0

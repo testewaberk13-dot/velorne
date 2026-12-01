@@ -37,6 +37,14 @@ func _initialize() -> void:
 			W.hero.jump(); await frames(4)
 			print("jauges : PV %.0f, mana %.0f, endurance %.0f" % [W.hero.hp, W.bridge.caster.mp, W.hero.stamina])
 			await shot("p1_05_jauges_en_usage")
+		"levitation":
+			W.hero.global_position = Vector3(22, 0.05, 27); W.cam.yaw = 0.0; W.cam.pitch = -0.25; await frames(20)
+			W.hero.stamina_c.max_value = 200; W.hero.stamina = 200
+			W.hero.levitation.try_takeoff(); await frames(30); await shot("p1_06_decollage")
+			Input.action_press("p1_jump"); await frames(120); Input.action_release("p1_jump")
+			Input.action_press("p1_forward"); await frames(70); await shot("p1_06_au_dessus_de_la_tour"); await frames(80); Input.action_release("p1_forward")
+			print("lévitation : y = %.2f, z = %.2f, état %s" % [W.hero.global_position.y, W.hero.global_position.z, W.hero.state_name])
+			W.hero.levitation.toggle(); await frames(60); await shot("p1_06_descente_planee")
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)

@@ -24,6 +24,9 @@ func _ready() -> void:
 	bridge = P1CombatBridge.new(); bridge.name = "Combat"; add_child(bridge)
 	hero.bridge = bridge; add_child(hero); bridge.hero = hero
 	hero.mana.caster = bridge.caster
+	var lev := LevitationComponent.new(); lev.name = "Levitation"; lev.hero = hero; hero.add_child(lev); hero.levitation = lev
+	_no_fly_zone(Vector3(-24, 0, 14), Vector3(10, 12, 10))
+	_water(Vector3(20, 0.02, 2), Vector2(8, 6))
 	cam.exclude(hero); cam.yaw = 0.0; cam.follow(hero.global_position, 0.0)
 	lock.candidates = func(): return bridge.enemies
 	_spawn_enemies()
@@ -73,6 +76,24 @@ func _terrain() -> void:
 	_box(Vector3(4, 1.0, 4), Vector3(-20, 0.5, -20), Color(0.6, 0.5, 0.36), 1)
 	_box(Vector3(4, 2.0, 4), Vector3(-25, 1.0, -20), Color(0.6, 0.5, 0.36), 1)
 	_box(Vector3(4, 6.0, 4), Vector3(22, 3.0, 20), Color(0.5, 0.45, 0.42), 2)   # tour (obstacle vertical pour la lévitation)
+
+## Zone d'interdiction de vol (rouge translucide) : décollage refusé, vol en cours → descente planée.
+func _no_fly_zone(center: Vector3, size: Vector3) -> void:
+	var a := Area3D.new(); a.name = "ZoneSansVol"; a.position = center + Vector3(0, size.y * 0.5, 0); a.collision_layer = 0; a.collision_mask = 1
+	var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = size; cs.shape = b; a.add_child(cs)
+	a.add_child(P1Mats.box(size, P1Mats.glow(Color(1, 0.2, 0.2), 0.6, 0.12)))
+	a.body_entered.connect(func(body): if body == hero: hero.levitation.forbidden = true)
+	a.body_exited.connect(func(body): if body == hero: hero.levitation.forbidden = false)
+	add_child(a)
+
+## Eau peu profonde : on la survole en lévitation ; à pied elle ralentit (× 0,6).
+func _water(center: Vector3, size: Vector2) -> void:
+	var m := P1Mats.box(Vector3(size.x, 0.04, size.y), P1Mats.glow(Color(0.2, 0.45, 0.8), 0.4, 0.55), center); m.name = "Eau"; add_child(m)
+	var a := Area3D.new(); a.position = center + Vector3(0, 0.5, 0); a.collision_layer = 0; a.collision_mask = 1
+	var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(size.x, 1.0, size.y); cs.shape = b; a.add_child(cs)
+	a.body_entered.connect(func(body): if body == hero: hero.status.apply("eau", 9999.0))
+	a.body_exited.connect(func(body): if body == hero: hero.status.effects.erase("eau"))
+	add_child(a)
 
 func _spawn_enemies() -> void:
 	var dummy_data: EnemyData = (load("res://data/res/ennemis/dummy.tres") as EnemyData).duplicate()
