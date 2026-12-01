@@ -31,3 +31,15 @@ func mode_terrain() -> void:
 	Input.action_press("p1_forward"); await frames(150); Input.action_release("p1_forward")
 	print("limite est : x = %.2f (limite 82)" % W.hero.global_position.x)
 	await shot("p2_02_limite_est")
+func mode_village() -> void:
+	await view(Vector3(48, 0.3, 66), 0.0, -0.45, 12.0); await shot("p2_03_place_et_batiments")
+	var f: Dictionary = W.buildings["Forge de Borin"]
+	await view(f.door + Vector3(0, 0.3, 4), 0.0, -0.3, 6.0); await shot("p2_03_forge_de_borin")
+	var a: Dictionary = W.buildings["Auberge du Brouillard (PROPOSITION)"]
+	await view(a.door + Vector3(0, 0.3, 4), 0.0, -0.3, 6.0); await shot("p2_03_auberge")
+	W.cam.yaw = 0.0; Input.action_press("p1_forward"); await frames(60); Input.action_release("p1_forward")
+	print("porte atteinte : ", W.last_door, " ; PV ", W.hero.hp)
+	await view(Vector3(47.5, 0.3, 40.0), PI, -0.35, 6.0)
+	Input.action_press("p1_forward"); await frames(240); Input.action_release("p1_forward")
+	print("traversée du pont vers le village : z = %.2f" % W.hero.global_position.z)
+	await shot("p2_03_entree_par_le_pont")

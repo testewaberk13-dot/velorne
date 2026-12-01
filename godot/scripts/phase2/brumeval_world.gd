@@ -11,6 +11,7 @@ const DATA := "res://data/brumeval/brumeval.json"
 const STREAM_Z := 44.0
 const STREAM_X0 := 23.0
 const BRIDGE_X := 47.5
+const BRIDGE_TOP := -0.12
 const PASSAGES := [
 	{"nom": "Forêt de Sylvemousse (nord)", "at": Vector3(48, 0, 23.2), "size": Vector3(5, 3, 1.2)},
 	{"nom": "Camp gobelin (est)", "at": Vector3(80.8, 0, 34), "size": Vector3(1.2, 3, 5)},
@@ -71,6 +72,8 @@ func _is_stream(x: float, y: float) -> bool:
 ## Hauteur du sol (m) au sommet (x, y) : collines douces hors du village, sol plat sur les chemins et la place,
 ## lit de l'eau creusé.
 func height_at(x: float, y: float) -> float:
+	# abords du pont au niveau du tablier (pas de marche à franchir)
+	if absf(x - BRIDGE_X) <= 2.5 and absf(y - (STREAM_Z + 0.5)) <= 3.5: return BRIDGE_TOP
 	var c := ground_code(int(round(x)), int(round(y)))
 	if c == 2: return -0.7
 	var h := 0.0
@@ -139,7 +142,7 @@ func _stream_and_bridge() -> void:
 		var cs := CollisionShape3D.new(); var sh := BoxShape3D.new(); sh.size = Vector3(len, 1.0, 1.6); cs.shape = sh; b.add_child(cs); add_child(b)
 	# pont de bois sur le chemin du nord
 	var wood := P1Mats.flat(Color(0.5, 0.34, 0.2)); var dark := P1Mats.flat(Color(0.35, 0.23, 0.14))
-	var br := StaticBody3D.new(); br.name = "Pont"; br.collision_layer = 1; br.position = Vector3(BRIDGE_X, -0.1, STREAM_Z + 0.5)  # tablier au niveau du sol : pas de marche à franchir
+	var br := StaticBody3D.new(); br.name = "Pont"; br.collision_layer = 1; br.position = Vector3(BRIDGE_X, BRIDGE_TOP - 0.12, STREAM_Z + 0.5)  # tablier au niveau du sol : pas de marche à franchir
 	var cs2 := CollisionShape3D.new(); var sh2 := BoxShape3D.new(); sh2.size = Vector3(3.6, 0.24, 4.2); cs2.shape = sh2; br.add_child(cs2)
 	br.add_child(P1Mats.box(Vector3(3.6, 0.24, 4.2), wood))
 	for s in [-1, 1]:
@@ -245,8 +248,74 @@ func _props() -> void:
 	print("Brumeval : %d décors posés" % n) if not P1Mats.headless() else null
 
 # ------------------------------------------------------------------ bâtiments du village (P2-03)
+## Rôles des 4 maisons de jeu3d (house_a/b/c) : la forge est la maison voisine de Borin et de l'enclume ;
+## l'auberge n'existe pas dans jeu3d → PROPOSITION (directive de la Phase 2) ; les deux autres sont des habitations.
+const BUILDING_ROLES := {
+	"36,56": {"nom": "Auberge du Brouillard (PROPOSITION)", "role": "auberge", "toit": Color(0.55, 0.22, 0.18)},
+	"60,55": {"nom": "Forge de Borin", "role": "forge", "toit": Color(0.3, 0.3, 0.34)},
+	"37,68": {"nom": "Maison de Brumeval (sud-ouest)", "role": "maison", "toit": Color(0.45, 0.32, 0.2)},
+	"61,68": {"nom": "Maison de Brumeval (sud-est)", "role": "maison", "toit": Color(0.45, 0.32, 0.2)},
+}
+signal door_entered(building: String, role: String)
+var last_door := ""
+
 func _buildings() -> void:
-	pass
+	for p in D.props:
+		var t: String = p.type
+		if not t.begins_with("house_"): continue
+		var key := "%d,%d" % [int(p.x / 32), int(p.y / 32)]
+		var info: Dictionary = BUILDING_ROLES.get(key, {"nom": "Maison de Brumeval", "role": "maison", "toit": Color(0.45, 0.32, 0.2)})
+		var bx: Dictionary = p.box
+		var w: float = bx.w / 32.0 + 1.0
+		var depth := 5.0
+		var front: float = (bx.y + bx.h) / 32.0
+		var cx: float = (bx.x + bx.w / 2.0) / 32.0
+		var cz := front - depth / 2.0
+		var gy := ground_y(cx, front)
+		var hgt := 3.0
+		var b := StaticBody3D.new(); b.name = info.nom; b.collision_layer = 2; b.collision_mask = 0
+		b.position = Vector3(cx, gy, cz)
+		var cs := CollisionShape3D.new(); var sh := BoxShape3D.new(); sh.size = Vector3(w, hgt + 1.6, depth); cs.shape = sh; cs.position.y = (hgt + 1.6) / 2.0; b.add_child(cs)
+		b.add_child(P1Mats.box(Vector3(w, hgt, depth), P1Mats.flat(Color(0.86, 0.8, 0.68)), Vector3(0, hgt / 2.0, 0)))
+		for sx in [-1, 1]:
+			b.add_child(P1Mats.box(Vector3(0.25, hgt, depth + 0.05), P1Mats.flat(Color(0.42, 0.28, 0.17)), Vector3(sx * (w / 2.0 - 0.1), hgt / 2.0, 0)))
+		var roof := CylinderMesh.new(); roof.radial_segments = 3; roof.top_radius = depth * 0.62; roof.bottom_radius = depth * 0.62; roof.height = w + 0.6
+		var rm := P1Mats.mesh(roof, P1Mats.flat(info.toit), Vector3(0, hgt + 0.95, 0))
+		rm.rotation_degrees = Vector3(0, 0, 90); rm.rotation.x = PI / 2.0; rm.scale = Vector3(1, 1, 0.55)
+		b.add_child(rm)
+		# porte et fenêtres sur la façade sud (côté rue)
+		b.add_child(P1Mats.box(Vector3(1.1, 2.0, 0.1), P1Mats.flat(Color(0.32, 0.2, 0.12)), Vector3(0, 1.0, depth / 2.0 + 0.03)))
+		for sx in [-1, 1]:
+			b.add_child(P1Mats.box(Vector3(0.8, 0.7, 0.08), P1Mats.glow(Color(1, 0.85, 0.5), 0.8), Vector3(sx * w * 0.28, 1.8, depth / 2.0 + 0.03)))
+		if not P1Mats.headless():
+			var l := Label3D.new(); l.text = info.nom; l.position = Vector3(0, hgt + 2.4, depth / 2.0); l.billboard = BaseMaterial3D.BILLBOARD_ENABLED
+			l.fixed_size = true; l.pixel_size = 0.0011; l.font_size = 36; l.outline_size = 8; b.add_child(l)
+		add_child(b)
+		var door := Vector3(cx, gy, front + 0.9)
+		buildings[info.nom] = {"body": b, "door": door, "role": info.role}
+		pois[info.nom] = door
+		_door_zone(info.nom, info.role, door)
+
+func _on_door(body: Node, nom: String, role: String) -> void:
+	if body != hero: return
+	last_door = nom; door_entered.emit(nom, role)
+	match role:
+		"auberge":
+			hero.health.value = hero.health.max_value; bridge.caster.mp = bridge.caster.max_mp
+			hero.message.emit("%s : tu te reposes — PV et Mana restaurés" % nom)
+		"forge":
+			hero.message.emit("%s : la forge est chaude (améliorations : phase suivante)" % nom)
+		_:
+			hero.message.emit("%s : porte fermée" % nom)
+
+## Zone d'accès devant chaque porte : message, et repos à l'auberge (PV et Mana restaurés).
+func _door_zone(nom: String, role: String, at: Vector3) -> void:
+	var a := Area3D.new(); a.name = "Porte"; a.collision_layer = 0; a.collision_mask = 1; a.position = at
+	var cs := CollisionShape3D.new(); var sh := BoxShape3D.new(); sh.size = Vector3(1.8, 2.5, 1.4); cs.shape = sh; cs.position.y = 1.2; a.add_child(cs)
+	a.body_entered.connect(_on_door.bind(nom, role))
+	add_child(a)
+	if not P1Mats.headless():
+		add_child(P1Mats.box(Vector3(1.6, 0.03, 1.2), P1Mats.glow(Color(1, 0.85, 0.4), 1.0, 0.35), at + Vector3(0, 0.03, 0)))
 
 # ------------------------------------------------------------------ limites et passages
 func _boundaries() -> void:
