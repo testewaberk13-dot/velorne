@@ -27,7 +27,19 @@ var buildings := {}                # nom → { body, door: Vector3 }
 var npcs: Array = []
 var _noise := FastNoiseLite.new()
 
-func hero_spawn() -> Vector3: return Vector3(48.5, 0.15, 62.0)
+## B-01 : Brumeval v4 (village pilote de jeu3d). legacy_2d = true reconstruit l'ancienne version (couche 2D, Phase 2)
+## pour comparaison ; elle n'est plus utilisée par défaut.
+var legacy_2d := false
+var v4: P2BrumevalV4
+## Départ du héros comme dans jeu3d (js/player.js : x = 48 × 32 + 16, y = 66 × 32), décalé vers une case libre.
+func hero_spawn() -> Vector3:
+	if legacy_2d: return Vector3(48.5, 0.15, 62.0)
+	_ensure_v4()
+	var f := v4.nearest_free(48.5 - v4.OX, 66.0 - v4.OZ, 0.4)
+	return v4.to_world(f.x, f.y, 0.15)
+
+func _ensure_v4() -> void:
+	if v4 == null: v4 = P2BrumevalV4.new(); v4.load_data()
 func save_path() -> String: return "user://velorne_brumeval_save.json"
 
 func _load_data() -> void:
@@ -41,6 +53,8 @@ func _load_data() -> void:
 
 func _build_level() -> void:
 	_load_data()
+	if not legacy_2d:
+		_build_v4(); return
 	_terrain_mesh()
 	_stream_and_bridge()
 	_props()
@@ -48,6 +62,7 @@ func _build_level() -> void:
 	_boundaries()
 
 func _build_extras() -> void:
+	if not legacy_2d: return
 	# l'étang ralentit à pied (comme l'eau peu profonde de la Phase 1)
 	var a := Area3D.new(); a.collision_layer = 0; a.collision_mask = 1; a.position = Vector3(18, 0, 41)
 	var cs := CollisionShape3D.new(); var b := BoxShape3D.new(); b.size = Vector3(10, 2, 9); cs.shape = b; a.add_child(cs); add_child(a)
@@ -74,6 +89,7 @@ func _is_stream(x: float, y: float) -> bool:
 ## Hauteur du sol (m) au sommet (x, y) : collines douces hors du village, sol plat sur les chemins et la place,
 ## lit de l'eau creusé.
 func height_at(x: float, y: float) -> float:
+	if not legacy_2d and v4: return v4.ground_world(x, y)
 	# abords du pont au niveau du tablier (pas de marche à franchir)
 	if absf(x - BRIDGE_X) <= 2.5 and absf(y - (STREAM_Z + 0.5)) <= 3.5: return BRIDGE_TOP
 	var c := ground_code(int(round(x)), int(round(y)))
@@ -130,6 +146,7 @@ func _terrain_mesh() -> void:
 
 ## Hauteur du sol à une position quelconque (interpolation : utile pour poser décors et PNJ).
 func ground_y(x: float, y: float) -> float:
+	if not legacy_2d and v4: return v4.ground_world(x, y)
 	var x0 := floorf(x); var y0 := floorf(y); var fx := x - x0; var fy := y - y0
 	var a := height_at(x0, y0); var b := height_at(x0 + 1, y0); var c := height_at(x0, y0 + 1); var e := height_at(x0 + 1, y0 + 1)
 	return lerpf(lerpf(a, b, fx), lerpf(c, e, fx), fy)
@@ -185,9 +202,9 @@ func _tree(p: Dictionary, kind: String) -> void:
 	var b := _solid(sh, at, 2, node)
 	b.get_child(0).position.y = 1.5
 
-func _props() -> void:
+func _props(list: Array = []) -> void:
 	var n := 0
-	for p in D.props:
+	for p in (list if not list.is_empty() else D.props):
 		var t: String = p.type
 		if t.begins_with("oak") or t == "conifer" or t == "mangrove": _tree(p, "oak")
 		elif t.begins_with("pine"): _tree(p, "pine")
@@ -368,11 +385,28 @@ func _load_families() -> void:
 		if not families_by_tier.has(fd.tier): families_by_tier[fd.tier] = []
 		families_by_tier[fd.tier].append(fd.id)
 
+## Postes des PNJ dans le village pilote (js3d/brumeval3d.js POSTS, coordonnées locales). Sans poste : position du
+## jeu décalée vers une case libre (placeEntity / nearestFree), comme dans jeu3d.
+const V4_POSTS := {"Ancien Théobald": [-2.5, 2.2], "Borin le forgeron": [11, -3.4], "Maëlle la marchande": [7.6, 3.6],
+	"Isolde la mage": [3.2, -12.5], "Garde Aldric": [0, -25], "Maëlys l'artisane": [14.2, 2.4], "Eldrin l'alchimiste": [-16.5, 1.5],
+	"Thalor, maître runique": [-5, 4.8], "Séraphine, spécialiste des reliques": [-6.5, 7.6]}
+
+## Position d'une entité du jeu (pixels du jeu web) dans Brumeval v4, en mètres du monde (placeEntity de jeu3d).
+func v4_place(px: float, py: float, post = null) -> Vector2:
+	var lx := px / 32.0 - v4.OX; var lz := py / 32.0 - v4.OZ
+	if post != null:
+		var f := v4.nearest_free(float(post[0]), float(post[1])); return Vector2(f.x + v4.OX, f.y + v4.OZ)
+	if not v4.in_local(lx, lz): return Vector2(px / 32.0, py / 32.0)
+	var g := v4.nearest_free(lx, lz); return Vector2(g.x + v4.OX, g.y + v4.OZ)
+
 func _spawn_npcs() -> void:
 	for key in INTRO_NPCS:
 		for n in D.npcs:
 			if str(n.name).begins_with(INTRO_NPCS[key]):
 				var x: float = float(n.x) / 32.0; var z: float = float(n.y) / 32.0
+				if not legacy_2d:
+					var q := v4_place(float(n.x), float(n.y), V4_POSTS.get(str(n.name)))
+					x = q.x; z = q.y
 				var npc := P2Npc.new(); npc.setup(n, Vector3(x, ground_y(x, z), z), key); add_child(npc); npcs.append(npc)
 				break
 
@@ -480,7 +514,8 @@ func _physics_process(_dt: float) -> void:
 		var back := Vector2(clampf(p.x, village.position.x + 1.0, village.end.x - 1.0), clampf(p.y, village.position.y + 1.0, village.end.y - 1.0))
 		hero.global_position = Vector3(back.x, maxf(hero.global_position.y, ground_y(back.x, back.y) + 0.1), back.y); hero.velocity = Vector3.ZERO
 		if _inside_village:
-			hero.message.emit("Garde Aldric : « Halte ! Personne ne quitte Brumeval sans formation. »")
+			# texte de jeu3d (js/story.js storyGate)
+			hero.message.emit("Garde Aldric : « Sans formation au combat, la forêt te dévorerait. " + ("Va voir Kaelen au terrain d'entraînement." if magic != "" else "Va d'abord voir le Maître Mage Orvael.") + " »")
 		_inside_village = false
 	else:
 		_inside_village = true
@@ -506,8 +541,39 @@ const WILD_COLORS := {"slime": Color(0.45, 0.75, 0.35), "bee": Color(0.95, 0.8, 
 const WILD_RESPAWN_S := 20.0         # paramètre de test (réapparition)
 var wild: Array[P1Enemy] = []
 
+## Décision 4 du créateur : dans Godot, aucun monstre n'apparaît ni ne poursuit entre le village et le poste du garde.
+## La zone sûre Godot couvre donc la zone surveillée par le garde ([21, 31, 72, 72]), qui contient la zone sûre de
+## jeu3d ([26, 48, 72, 72]). jeu3d reste inchangé.
 func in_safe_zone(p: Vector3) -> bool:
+	if not legacy_2d: return village.grow(0.5).has_point(Vector2(p.x, p.z))
 	return SAFE_RECT.has_point(Vector2(p.x, p.z))
+
+## Point d'apparition dans Brumeval v4 : hors de la zone sûre Godot, sur une case libre (settleEnemies de jeu3d),
+## à l'intérieur du bord du monde.
+func _wild_spot(x: float, z: float) -> Vector2:
+	var safe := village.grow(2.5)
+	var lx := x - v4.OX; var lz := z - v4.OZ
+	if not safe.has_point(Vector2(x, z)) and _walkable(lx, lz): return Vector2(x, z)
+	# recherche en anneaux : point le plus proche, hors zone sûre, libre, en pente douce, à l'intérieur du bord
+	var rad := 0.5
+	while rad < 40.0:
+		for k in 24:
+			var a := k / 24.0 * TAU; var tx := lx + cos(a) * rad; var tz := lz + sin(a) * rad
+			if not safe.has_point(Vector2(tx + v4.OX, tz + v4.OZ)) and _walkable(tx, tz): return Vector2(tx + v4.OX, tz + v4.OZ)
+		rad += 0.5
+	return Vector2(x, z)
+
+## Case où un monstre peut se tenir : libre (blocked de jeu3d), pente douce (pas de falaise), loin du bord, et au
+## niveau du village (pas sur le plateau au-dessus de la falaise nord, que le héros ne peut pas encore atteindre).
+func _walkable(lx: float, lz: float) -> bool:
+	if Vector2(lx, lz).length() > 60.0 or v4.blocked(lx, lz, 0.4) != "": return false
+	var h := v4.walk_h(lx, lz)
+	if h > 2.5: return false
+	var C: Dictionary = v4.D.water.CAVE   # pas dans la crevasse secrète derrière la cascade (secret de story.js)
+	if lx > float(C.x0) - 3.0 and lx < float(C.x1) + 3.0 and lz > float(C.z0) - 3.0 and lz < float(C.z1) + 3.0: return false
+	for d in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
+		if absf(v4.walk_h(lx + d.x, lz + d.y) - h) > 0.6: return false
+	return true
 
 func _spawn_wild() -> void:
 	var rng := RandomNumberGenerator.new(); rng.seed = 2208
@@ -519,6 +585,8 @@ func _spawn_wild() -> void:
 		for i in int(sp.n):
 			var a := rng.randf() * TAU; var r := rng.randf() * float(sp.r) / 32.0
 			var x := float(sp.x) / 32.0 + cos(a) * r; var z := float(sp.y) / 32.0 + sin(a) * r
+			if not legacy_2d:
+				var q := _wild_spot(x, z); x = q.x; z = q.y
 			var e := P1Enemy.new(); e.name = "%s_%d" % [kind, wild.size()]; add_child(e)
 			e.setup(ed, Vector3(x, ground_y(x, z) + 0.05, z), WILD_COLORS.get(kind, Color(0.5, 0.5, 0.5)), false)
 			e.hero = hero; e.respawn_s = WILD_RESPAWN_S
@@ -557,3 +625,62 @@ func load_extra(d: Dictionary) -> void:
 		quest.from_dict({"accepted": st >= 1, "step": [0, 1, 3, 3, 3, P2IntroQuest.DONE][clampi(st, 0, 5)]})
 	if d.has("style") and hero.weapons: hero.weapons.equip(str(d.style))
 	_update_markers()
+
+# ------------------------------------------------------------------ Brumeval v4 (B-01)
+## Décors du jeu gardés dans la zone du village pilote (js3d/brumeval3d.js HOOK.keep) : ceux qui ont un rôle.
+const V4_KEEP := "chest|ore|herb|stash|sanctuary|altar|arcane|circle|cache|lore|node|res_|mine|crystal_n"
+var v4_kept := 0
+
+func _build_v4() -> void:
+	_ensure_v4()
+	v4.build(quality); add_child(v4)
+	var R := float(v4.D.bord)
+	zone = Rect2(v4.OX - R, v4.OZ - R, R * 2.0, R * 2.0)
+	terrain_body = v4.get_node("Sol")
+	# bâtiments : portes (points d'intérêt de jeu3d « <id>_porte », sinon milieu de la façade)
+	var roles := {"auberge": "auberge", "forge": "forge", "echoppe": "boutique", "chapelle": "chapelle", "abandon": "maison abandonnée"}
+	for id in v4.buildings:
+		var b: Dictionary = v4.buildings[id]
+		var pd = v4.D.pois.get(id + "_porte")
+		var door: Vector3
+		if pd != null: door = v4.to_world(float(pd.x), float(pd.z))
+		else:
+			var c := cos(float(b.rot)); var s := sin(float(b.rot)); var lz := float(b.d) / 2.0 + 0.8
+			door = v4.to_world(float(b.x) + lz * s, float(b.z) + lz * c)
+		var role: String = roles.get(id, "maison")
+		buildings[b.name] = {"body": v4.col_root, "door": door, "role": role, "id": id, "enter": b.enter}
+		pois[b.name] = door
+		if role == "auberge" or role == "forge": _door_zone(b.name, role, door)
+	# lieux du village pilote
+	var Pd: Dictionary = v4.D.water.POND; var Bd: Dictionary = v4.D.water.BRIDGE; var Cd: Dictionary = v4.D.water.CAVE
+	pois["Fontaine (place du village)"] = v4.to_world(float(v4.D.pois.place_c.x), float(v4.D.pois.place_c.z))
+	pois["Pont"] = v4.to_world((float(Bd.x0) + float(Bd.x1)) / 2.0, float(Bd.z))
+	pois["Bassin de la cascade"] = v4.to_world(float(Pd.x), float(Pd.z))
+	pois["Cascade"] = v4.to_world(float(v4.D.pois.cascade.x), float(v4.D.pois.cascade.z))
+	pois["Grotte (crevasse derrière la cascade)"] = v4.to_world((float(Cd.x0) + float(Cd.x1)) / 2.0, (float(Cd.z0) + float(Cd.z1)) / 2.0)
+	# décors du jeu qui ont un rôle (cercle des Arcanes, sanctuaire, autel, coffres, minerais…) : placés comme dans jeu3d
+	var rx := RegEx.create_from_string(V4_KEEP)
+	var kept: Array = []
+	for p in D.props:
+		if rx.search(str(p.type)) == null: continue
+		var q: Dictionary = p.duplicate()
+		var w := v4_place(float(p.x), float(p.y))
+		q.x = w.x * 32.0; q.y = w.y * 32.0
+		if Vector2(w.x - v4.OX, w.y - v4.OZ).length() > R - 4.0: continue   # au-delà du bord : non reconstruit
+		kept.append(q)
+	v4_kept = kept.size()
+	_props(kept)
+	# lumières des lanternes (allumées la nuit en B-02) : sources posées, éteintes par défaut
+	for L in v4.lights_data:
+		var ol := OmniLight3D.new(); ol.light_color = Color(str(L.color)); ol.omni_range = float(L.distance) if float(L.distance) > 0 else 8.0
+		ol.light_energy = 0.0; ol.position = Vector3(float(L.x), float(L.y), float(L.z)); ol.name = "Lanterne"; v4.add_child(ol)
+
+## Toit masqué quand le héros est dans un bâtiment (intérieurs en coupe, js3d/brumeval3d.js updateBrumeval).
+var inside_building := ""
+func _process(_dt: float) -> void:
+	if legacy_2d or v4 == null or hero == null: return
+	var id := v4.building_at(hero.global_position.x - v4.OX, hero.global_position.z - v4.OZ)
+	if id != inside_building:
+		if v4.roofs.has(inside_building): v4.roofs[inside_building].visible = true
+		inside_building = id
+		if v4.roofs.has(id): v4.roofs[id].visible = false

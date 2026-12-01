@@ -126,3 +126,16 @@ func mode_reprise() -> void:
 	print("reprise : magie ", W.magic, " étape ", W.quest.step, " PV ", W.hero.health.value, " écart position ", W.hero.global_position.distance_to(pos))
 	await shot("p2_07_partie_reprise")
 	W.save_sys.delete_save()
+func mode_v4() -> void:
+	await shot("b01_depart")
+	W.quest.step = P2IntroQuest.DONE   # captures hors du village sans être renvoyé par le garde
+	await view(Vector3(48, 0.5, 52), 0.0, -0.75, 26.0); await shot("b01_village_vue_haute")
+	await view(Vector3(48, 0.5, 66), 0.0, -0.3, 9.0); await shot("b01_place_vers_le_nord")
+	await view(W.pois["Pont"] + Vector3(-4, 0.3, 0), -PI / 2, -0.3, 8.0); await shot("b01_pont_riviere")
+	await view(W.pois["Bassin de la cascade"] + Vector3(0, 0.3, 9), 0.0, -0.2, 7.0); await shot("b01_cascade_bassin")
+	var a: Vector3 = W.pois["Auberge « Le Chêne Tranquille »"]
+	await view(a + Vector3(0, 0.3, 0), PI, -0.3, 7.0); await shot("b01_auberge")
+	await view(W.pois["Chapelle de l'Aube"] + Vector3(0, 0.3, 2), PI, -0.3, 8.0); await shot("b01_chapelle")
+	await view(Vector3(48, 0.5, 80), 0.0, -0.15, 6.0); await shot("b01_route_sud_vers_village")
+	await view(W.pois["Grotte (crevasse derrière la cascade)"] + Vector3(0, 0.3, 1), 0.0, -0.2, 4.0); await shot("b01_grotte")
+	await view(Vector3(14, 0.5, 60), -PI / 2, -0.3, 10.0); await shot("b01_ferme_grange_ouest")

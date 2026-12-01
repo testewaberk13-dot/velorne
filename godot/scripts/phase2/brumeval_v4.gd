@@ -1,0 +1,208 @@
+## Brumeval v4 (B-01) : le village pilote de jeu3d (assets/demo/v4, exporté par tools/export_jeu3d/export_brumeval_v4.mjs)
+## reconstruit dans Godot : terrain sculpté, rivière, étang, cascade, grotte, 12 bâtiments, décors et végétation,
+## collisions du village pilote (cercles, segments, rivière, étang, bord du monde), hauteurs walkH (pont en arc compris).
+## Repère : ce nœud est placé en (OX, 0, OZ) = (48, 0, 58) ; ses enfants sont en coordonnées LOCALES du village pilote.
+class_name P2BrumevalV4
+extends Node3D
+
+const DIR := "res://data/brumeval_v4/"
+var D: Dictionary                 # brumeval_v4.json
+var OX := 48.0
+var OZ := 58.0
+var _h: PackedFloat32Array        # hauteurs walkH, grille n × n
+var _hx0 := -75.0
+var _hz0 := -75.0
+var _hstep := 0.5
+var _hn := 301
+var roofs := {}                   # id du bâtiment → Node3D (toit + étage, masqués quand on est dedans)
+var buildings := {}               # id → données du bâtiment (json)
+var col_root: StaticBody3D        # collisions de décor (calque 2)
+var door_bodies := {}             # id du bâtiment → CollisionShape3D de la porte (fermée la nuit, B-02)
+var water_mat: StandardMaterial3D
+var lights_data: Array = []
+
+func load_data() -> void:
+	if not D.is_empty(): return
+	D = JSON.parse_string(FileAccess.get_file_as_string(DIR + "brumeval_v4.json"))
+	OX = float(D.OX); OZ = float(D.OZ)
+	var H: Dictionary = D.heights
+	_hx0 = float(H.x0); _hz0 = float(H.z0); _hstep = float(H.step); _hn = int(H.n)
+	_h = PackedFloat32Array(); _h.resize(_hn * _hn)
+	var j := 0
+	for row in H.rows:
+		var i := 0
+		for v in row: _h[j * _hn + i] = float(v); i += 1
+		j += 1
+	for b in D.buildings: buildings[b.id] = b
+
+## Hauteur de marche (walkH de jeu3d) en coordonnées LOCALES, interpolée.
+func walk_h(lx: float, lz: float) -> float:
+	var fx := clampf((lx - _hx0) / _hstep, 0.0, _hn - 1.001); var fz := clampf((lz - _hz0) / _hstep, 0.0, _hn - 1.001)
+	var i := int(fx); var j := int(fz); var tx := fx - i; var tz := fz - j
+	var a := _h[j * _hn + i]; var b := _h[j * _hn + i + 1]; var c := _h[(j + 1) * _hn + i]; var d := _h[(j + 1) * _hn + i + 1]
+	return lerpf(lerpf(a, b, tx), lerpf(c, d, tx), tz)
+
+## Idem en coordonnées du MONDE (mètres du jeu).
+func ground_world(x: float, z: float) -> float: return walk_h(x - OX, z - OZ)
+func to_world(lx: float, lz: float, dy := 0.0) -> Vector3: return Vector3(lx + OX, walk_h(lx, lz) + dy, lz + OZ)
+
+## Rectangle « dedans » du village pilote (js3d/brumeval3d.js inLocal), coordonnées locales.
+func in_local(lx: float, lz: float) -> bool:
+	return lx > -44 and lx < 37 and lz > -44 and lz < 14 and not (lx > 16 and lz < -12) and not (lx < -17 and lz < -33)
+
+func river_x(z: float) -> float: return 31.0 + sin(z * 0.055) * 5.0 + sin(z * 0.13) * 1.2
+func on_bridge(lx: float, lz: float) -> bool:
+	var B: Dictionary = D.water.BRIDGE
+	return absf(lz - float(B.z)) < float(B.w) and lx > float(B.x0) and lx < float(B.x1)
+
+## blocked() de jeu3d (core.js), en coordonnées locales : bord, eau, cercles, segments. Renvoie le type ou "".
+func blocked(lx: float, lz: float, r := 0.32) -> String:
+	if Vector2(lx, lz).length() > float(D.bord): return "bord"
+	if not on_bridge(lx, lz) and absf(lx - river_x(lz)) < float(D.water.river_block): return "eau"
+	var P: Dictionary = D.water.POND
+	if Vector2(lx - float(P.x), lz - float(P.z)).length() < float(P.r) - 0.4: return "eau"
+	for c in D.col.circles:
+		if c.off: continue
+		if Vector2(float(c.x) - lx, float(c.z) - lz).length() < float(c.r) + r: return c.kind
+	for s in D.col.segs:
+		if s.off: continue
+		if Geometry2D.get_closest_point_to_segment(Vector2(lx, lz), Vector2(s.ax, s.az), Vector2(s.bx, s.bz)).distance_to(Vector2(lx, lz)) < r + float(s.th): return s.kind
+	return ""
+
+## nearestFree de js3d/brumeval3d.js (coordonnées locales).
+func nearest_free(lx: float, lz: float, r := 0.32) -> Vector2:
+	if blocked(lx, lz, r) == "": return Vector2(lx, lz)
+	var rad := 0.5
+	while rad < 9.0:
+		for k in 16:
+			var a := k / 16.0 * TAU; var x := lx + cos(a) * rad; var z := lz + sin(a) * rad
+			if in_local(x, z) and blocked(x, z, r) == "": return Vector2(x, z)
+		rad += 0.5
+	return Vector2(lx, lz)
+
+func build(quality := "standard") -> void:
+	load_data()
+	position = Vector3(OX, 0, OZ); name = "BrumevalV4"
+	_add_glb("terrain", "Terrain")
+	_add_glb("village", "Village")
+	var t := _add_glb("toits", "Toits")
+	for c in t.get_children():
+		roofs[str(c.name).trim_prefix("toit_")] = c
+	_water()
+	_instances(quality)
+	_terrain_collision()
+	_collisions()
+	lights_data = D.lights
+
+func _add_glb(f: String, nom: String) -> Node3D:
+	var n: Node3D = (load(DIR + "brumeval_v4_%s.glb" % f) as PackedScene).instantiate()
+	n.name = nom; add_child(n)
+	for mi in n.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON if f != "terrain" else GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	return n
+
+## Eau (rivière, bassin, cascade) : géométrie de jeu3d, matériau Godot simple (le shader de jeu3d n'est pas porté).
+func _water() -> void:
+	var w := _add_glb("eau", "Eau")
+	water_mat = StandardMaterial3D.new(); water_mat.albedo_color = Color(0.22, 0.48, 0.62, 0.78)
+	water_mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; water_mat.roughness = 0.08; water_mat.metallic = 0.2
+	water_mat.cull_mode = BaseMaterial3D.CULL_DISABLED
+	for mi in w.find_children("*", "MeshInstance3D", true, false):
+		(mi as MeshInstance3D).material_override = water_mat; (mi as MeshInstance3D).cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+
+## Végétation et décors répétés : MultiMesh (mêmes transformations et couleurs que les InstancedMesh de jeu3d).
+## Qualité « performance » : herbe et détails de proximité (LOD) retirés.
+var multimesh_count := 0
+var instance_total := 0
+func _instances(quality: String) -> void:
+	var lib: Node = (load(DIR + "brumeval_v4_instances.glb") as PackedScene).instantiate()
+	var meshes := {}
+	for mi in lib.find_children("*", "MeshInstance3D", true, false): meshes[str(mi.name)] = (mi as MeshInstance3D).mesh
+	var data = JSON.parse_string(FileAccess.get_file_as_string(DIR + "brumeval_v4_instances.json"))
+	# regroupement par maillage partagé (et par catégorie)
+	var groups := {}
+	for it in data.instances:
+		if quality == "performance" and (it.grass or it.lod): continue
+		var k := "%s|%s|%s|%s" % [it.mesh, it.grass, it.lod, it.colors != null]
+		if not groups.has(k): groups[k] = {"mesh": it.mesh, "xf": [], "cols": [], "grass": it.grass, "colors": it.colors != null}
+		groups[k].xf.append_array(it.xf)
+		if it.colors != null: groups[k].cols.append_array(it.colors)
+	var root := Node3D.new(); root.name = "Instances"; add_child(root)
+	for k in groups:
+		var g: Dictionary = groups[k]
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = g.colors
+		mm.mesh = meshes[g.mesh]; mm.instance_count = g.xf.size()
+		for i in g.xf.size():
+			var e: Array = g.xf[i]
+			mm.set_instance_transform(i, Transform3D(Basis(Vector3(e[0], e[1], e[2]), Vector3(e[3], e[4], e[5]), Vector3(e[6], e[7], e[8])), Vector3(e[9], e[10], e[11])))
+			if g.colors: var c: Array = g.cols[i]; mm.set_instance_color(i, Color(c[0], c[1], c[2]))
+		var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.name = g.mesh
+		mmi.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF if g.grass else GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+		if g.grass: mmi.visibility_range_end = 45.0
+		root.add_child(mmi); multimesh_count += 1; instance_total += g.xf.size()
+	lib.free()
+
+## Sol : HeightMapShape3D tiré de walkH (pont en arc compris), calque 1.
+func _terrain_collision() -> void:
+	var body := StaticBody3D.new(); body.name = "Sol"; body.collision_layer = 1; body.collision_mask = 0
+	var hs := HeightMapShape3D.new(); hs.map_width = _hn; hs.map_depth = _hn; hs.map_data = _h
+	var cs := CollisionShape3D.new(); cs.shape = hs
+	cs.scale = Vector3(_hstep, 1, _hstep)
+	cs.position = Vector3(_hx0 + (_hn - 1) * _hstep * 0.5, 0, _hz0 + (_hn - 1) * _hstep * 0.5)
+	body.add_child(cs); add_child(body)
+
+## Collisions du village pilote : cercles (arbres, rochers, bancs…), segments (murs, clôtures, portes),
+## rive de la rivière (sauf le pont), étang, bord du monde (rayon 70 m, au pied des montagnes). Calque 2.
+func _collisions() -> void:
+	col_root = StaticBody3D.new(); col_root.name = "Collisions"; col_root.collision_layer = 2; col_root.collision_mask = 0; add_child(col_root)
+	for c in D.col.circles:
+		var sh := CylinderShape3D.new(); sh.radius = float(c.r); sh.height = 3.0
+		var cs := CollisionShape3D.new(); cs.shape = sh; cs.position = Vector3(c.x, walk_h(c.x, c.z) + 1.4, c.z)
+		cs.disabled = bool(c.off); col_root.add_child(cs)
+	var di := 0
+	for s in D.col.segs:
+		var cs := _seg(Vector2(s.ax, s.az), Vector2(s.bx, s.bz), float(s.th), 3.2)
+		cs.disabled = bool(s.off)
+		if s.kind == "porte": cs.name = "Porte%d" % di; di += 1
+	# rivière : deux rives à ± 3,1 m de l'axe, interrompues au pont
+	var B: Dictionary = D.water.BRIDGE
+	for side in [-1.0, 1.0]:
+		var z := -75.0
+		while z < 75.0:
+			var z2 := z + 2.0
+			if not (z2 > float(B.z) - float(B.w) and z < float(B.z) + float(B.w)):
+				var rb := float(D.water.river_block)
+				_seg(Vector2(river_x(z) + side * rb, z), Vector2(river_x(z2) + side * rb, z2), 0.12, 4.0)
+			z = z2
+	# garde-fous du pont (la rivière n'est franchissable que par le tablier)
+	for zz in [float(B.z) - float(B.w), float(B.z) + float(B.w)]:
+		_seg(Vector2(float(B.x0), zz), Vector2(float(B.x1), zz), 0.08, 2.0)
+	# étang
+	var P: Dictionary = D.water.POND
+	var sp := CylinderShape3D.new(); sp.radius = float(P.r) - 0.4; sp.height = 4.0
+	var cp := CollisionShape3D.new(); cp.shape = sp; cp.position = Vector3(P.x, -0.5, P.z); col_root.add_child(cp)
+	# bord du monde : cercle de rayon 70 m, déjà au pied des montagnes (relief > 62 m)
+	var n := 48
+	for k in n:
+		var a0 := k * TAU / n; var a1 := (k + 1) * TAU / n
+		_seg(Vector2(cos(a0), sin(a0)) * float(D.bord), Vector2(cos(a1), sin(a1)) * float(D.bord), 0.5, 40.0)
+
+func _seg(a: Vector2, b: Vector2, th: float, h: float) -> CollisionShape3D:
+	var mid := (a + b) * 0.5; var l := a.distance_to(b)
+	var sh := BoxShape3D.new(); sh.size = Vector3(maxf(l, 0.05), h, maxf(th * 2.0, 0.1))
+	var cs := CollisionShape3D.new(); cs.shape = sh
+	cs.position = Vector3(mid.x, walk_h(mid.x, mid.y) + h * 0.5 - 0.3, mid.y)
+	cs.rotation.y = -atan2(b.y - a.y, b.x - a.x)
+	col_root.add_child(cs)
+	return cs
+
+## Intérieurs en coupe (B-02) : le toit et l'étage du bâtiment où se trouve le héros sont masqués.
+func building_at(lx: float, lz: float) -> String:
+	for id in buildings:
+		var b: Dictionary = buildings[id]
+		if not b.enter: continue
+		var c := cos(float(b.rot)); var s := sin(float(b.rot))
+		var dx := lx - float(b.x); var dz := lz - float(b.z)
+		var bx := dx * c - dz * s; var bz := dx * s + dz * c
+		if absf(bx) < float(b.w) / 2.0 - 0.05 and absf(bz) < float(b.d) / 2.0 - 0.05: return id
+	return ""

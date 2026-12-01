@@ -1,0 +1,19 @@
+# CHOIX À VALIDER — décisions prises par Claude sans consigne explicite
+
+Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant que le créateur ne l'a pas dit.
+
+## Phase 1B — Brumeval fidèle au v4 (branche `godot/p1b-brumeval-v4`)
+
+| # | Tâche | Choix | Raison | Où |
+|---|---|---|---|---|
+| 1 | B-01 | La zone sûre Godot couvre toute la zone surveillée par le garde [21, 31, 72, 72] (elle contient la zone sûre de jeu3d [26, 48, 72, 72]) | Décision 4 : aucun monstre entre le village et le poste du garde | `BrumevalWorld.in_safe_zone` |
+| 2 | B-01 | Les points d'apparition qui tombaient dans cette zone, dans la grotte secrète, sur le plateau au-dessus de la falaise nord ou contre un obstacle sont déplacés vers la case libre la plus proche, en pente douce, au niveau du village. Résultat : un groupe à l'ouest (x ≈ 17-19) et un à l'est, au-delà de la rivière (x ≈ 75-80) | Monstres atteignables par le héros, jamais en zone sûre, jamais dans un lieu secret | `_wild_spot`, `_walkable` ; liste : `PHASE_1B/B-01/positions_ennemis_v4.txt` |
+| 3 | B-01 | Hors du rectangle du village pilote (camp gobelin, cimetière, au-delà), Godot montre le terrain et la végétation du village pilote jusqu'au bord (70 m), alors que jeu3d y montre le monde du jeu | Le monde du jeu autour de Brumeval n'existe pas encore dans Godot (Phase P2 et suivantes) | `P2BrumevalV4.build` |
+| 4 | B-01 | Plateau au-dessus de la falaise nord : pas accessible pour l'instant | Dans jeu3d, on y accède par le monde du jeu (coins exclus) ; à raccorder avec la phase P2 | — |
+| 5 | B-01 | Bord du monde : cercle de 70 m (`blocked` « bord » de jeu3d), placé au pied des montagnes qui montent dès 62 m | Même règle que jeu3d, avec une raison visible (les montagnes) | `P2BrumevalV4._collisions` |
+| 6 | B-01 | Eau : géométrie de jeu3d, matériau Godot simple (bleu, transparent). Le shader d'eau de jeu3d (écume, reflets) n'est pas porté | Portage du shader à faire en P8 (finitions) | `P2BrumevalV4._water` |
+| 7 | B-01 | Le repos de l'auberge (PV et Mana restaurés, ajouté en P2-03) est conservé, sur l'auberge « Le Chêne Tranquille » | Fonction validée avec la Phase 2 | `_door_zone` |
+| 8 | B-01 | Les décors fonctionnels de la couche 2D (cercle des Arcanes, sanctuaire, autel, coffre, minerais, cachettes, pierres d'histoire) gardent leur ancienne apparence provisoire ; seuls ceux à moins de 66 m du centre sont posés | Même liste que `HOOK.keep` de jeu3d ; modèles 3D à faire | `_build_v4` |
+| 9 | B-01 | Hauteurs du sol : grille de 0,5 m tirée de `walkH`. Écart ≤ 0,3 m avec jeu3d (falaise, grotte), sauf au ras du tablier du pont, où les garde-corps bloquent | Compromis entre précision et mémoire | `brumeval_v4.json` |
+| 10 | B-01 | Le toit de la grotte reste visible quand on y entre (dans jeu3d, il se masque) | Il fait partie du maillage du village ; à séparer en B-02 | — |
+| 11 | B-01 | Le terrain, la cascade et la grotte ne sont accessibles qu'après la formation, car ils sont hors de la zone du garde. Même comportement que jeu3d | Fidélité à jeu3d | — |

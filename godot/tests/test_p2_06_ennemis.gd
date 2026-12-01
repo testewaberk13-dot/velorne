@@ -10,6 +10,17 @@ func before_each():
 	await wait_physics_frames(20)
 	W.quest.step = P2IntroQuest.DONE   # hors du village sans être renvoyé par le garde
 
+## Case libre à ~3,5 m d'un ennemi, du même côté de la rivière (B-01 : relief et collisions du village pilote).
+func _near(e: P1Enemy, d := 3.5) -> Vector3:
+	var v := W.v4
+	var lx := e.global_position.x - v.OX; var lz := e.global_position.z - v.OZ
+	var side := signf(lx - v.river_x(lz))
+	for k in 16:
+		var a := k / 16.0 * TAU; var x := lx + cos(a) * d; var z := lz + sin(a) * d
+		if v.blocked(x, z, 0.4) == "" and signf(x - v.river_x(z)) == side and absf(v.walk_h(x, z) - v.walk_h(lx, lz)) < 0.6 and not W.in_safe_zone(Vector3(x + v.OX, 0, z + v.OZ)):
+			return v.to_world(x, z, 0.3)
+	return e.global_position + Vector3(d, 0.3, 0)
+
 func _first(kind: String) -> P1Enemy:
 	for e in W.wild:
 		if e.name.begins_with(kind): return e
@@ -36,7 +47,7 @@ func test_patrouille():
 func test_detection_poursuite_attaque():
 	var e := _first("goblin_rogue")
 	var hp0: float = W.hero.health.value
-	W.hero.global_position = e.global_position + Vector3(-3.5, 0.3, 0); W.hero.velocity = Vector3.ZERO
+	W.hero.global_position = _near(e); W.hero.velocity = Vector3.ZERO
 	var seen := {}
 	var hp_min := hp0
 	for i in 150:
@@ -68,7 +79,7 @@ func test_mort_barre_de_vie_degats_et_reapparition():
 func test_zone_sure_les_monstres_abandonnent():
 	var e := _first("slime")
 	e.ai.aggro.hurt_aggro = false
-	W.hero.global_position = e.global_position + Vector3(3, 0.3, 0)
+	W.hero.global_position = _near(e, 3.0)
 	await wait_physics_frames(60)
 	assert_true(e.ai.state in [EnemyAI.S.CHASE, EnemyAI.S.ATTACK, EnemyAI.S.ALERT])
 	W.hero.global_position = Vector3(48, 0.3, 60)   # place du village (zone sûre)

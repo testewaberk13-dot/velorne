@@ -1,11 +1,13 @@
 # P2-03 : village de Brumeval — place, auberge, forge, maisons, pont, chemins, points d'intérêt ; collisions des
 # bâtiments ; portes et zones d'accès.
+# Depuis B-01 (Brumeval v4), le jeu utilise le village pilote ; ces tests vérifient la version legacy_2d conservée.
 extends GutTest
 
 var W: BrumevalWorld
 
 func before_each():
 	W = load("res://scenes/phase2/brumeval.tscn").instantiate()
+	W.legacy_2d = true   # B-01 : ces tests portent sur l'ancienne version (couche 2D), conservée en mode legacy_2d
 	add_child_autofree(W)
 	await wait_physics_frames(20)
 

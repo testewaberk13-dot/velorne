@@ -69,13 +69,14 @@ func test_les_taux_du_spin_restent_canon():
 	assert_eq(tot, W.families.size()); assert_gt(tot, 26, "toutes les familles converties sont dans le tirage")
 
 func test_garde_bloque_la_sortie_sans_formation():
-	W.hero.global_position = Vector3(48, 0.3, 32.5); W.cam.yaw = 0.0
+	# B-01 : au nord, la falaise du village pilote ferme le village ; la sortie se fait par la route du sud
+	W.hero.global_position = Vector3(48, W.ground_y(48, 70.5) + 0.3, 70.5); W.cam.yaw = PI
 	await wait_physics_frames(6)
 	Input.action_press("p1_forward"); await wait_physics_frames(120); Input.action_release("p1_forward")
-	assert_gt(W.hero.global_position.z, W.village.position.y - 0.6, "renvoyé dans le village (z = %.2f)" % W.hero.global_position.z)
+	assert_lt(W.hero.global_position.z, W.village.end.y + 0.6, "renvoyé dans le village (z = %.2f)" % W.hero.global_position.z)
 	W.quest.step = P2IntroQuest.DONE
 	Input.action_press("p1_forward"); await wait_physics_frames(120); Input.action_release("p1_forward")
-	assert_lt(W.hero.global_position.z, W.village.position.y - 1.0, "sortie libre après la formation (z = %.2f)" % W.hero.global_position.z)
+	assert_gt(W.hero.global_position.z, W.village.end.y + 1.0, "sortie libre après la formation (z = %.2f)" % W.hero.global_position.z)
 
 func test_mannequin_hors_style_ne_compte_pas():
 	W.quest.accept(); W.set_magic("feu", 1); W.quest.step = 3
