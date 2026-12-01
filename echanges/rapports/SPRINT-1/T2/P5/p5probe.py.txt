@@ -1,0 +1,14 @@
+import asyncio,os,json
+import common; common.ROOT=os.environ.get("ROOT","/home/claude/probe_p5")
+from common import *
+import measure_js
+serve(9191)
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,9191,vp={'width':960,'height':540})
+        await pg.evaluate("()=>{SET.gfx='moyenne';}"); await pg.evaluate(measure_js.JS_SETUP)
+        await pg.evaluate("()=>{ const P=G.player; P.x=70*32; P.y=50*32; }"); await pg.wait_for_timeout(5000)
+        r=await pg.evaluate("()=>new Promise(res=>{ window.__steps=[]; window.__fw=window.__fw||[]; window.__rd=[]; const dts=[]; let l=performance.now(), k=0; const P=G.player; const f=()=>{ const n=performance.now(); dts.push(+(n-l).toFixed(1)); l=n; P.x+=3*32; if(++k<90) requestAnimationFrame(f); else res({dts, steps:__steps, fw:__fw, rd:__rd}); }; requestAnimationFrame(f); })")
+        s=sorted(r['steps']); print('étapes', len(s), 'max', s[-5:], 'médiane', s[len(s)//2]); print('monde/image max', sorted(r['fw'])[-5:]); print('rendu max', sorted(r['rd'])[-8:], 'médiane', sorted(r['rd'])[len(r['rd'])//2]); print('images max', sorted(r['dts'])[-6:])
+        json.dump(r,open(os.environ.get('OUT','bench/p5probe.json'),'w')); await b.close()
+asyncio.run(main())

@@ -114,13 +114,19 @@ const CHUNKS = new Map(), DYN = new Set(), BOARDS = new Map();
 const dummy = new THREE.Object3D(), tint = new THREE.Color();
 function propsByChunk() { if (WORLD._pc) return WORLD._pc; const m = new Map(); for (const p of WORLD.props) { const k = Math.floor(p.x / T / CH) + ',' + Math.floor(p.y / T / CH); if (!m.has(k)) m.set(k, []); m.get(k).push(p); } WORLD._pc = m; return m; }
 const SUB = 16; // quart de bloc : unité de tri hors champ
-function buildChunk(i, j) {
+// P5 (Sprint 1 · T2, 01/12) : la construction d'un bloc est découpée en étapes (sol, eau, herbe, décors par paquets, décor de
+// région). Pendant la marche, updateWorld avance la construction par tranches d'environ 3 ms par image au lieu de tout
+// construire d'un coup (saccade). Le résultat final est identique ; buildChunk() reste disponible pour une construction immédiate.
+function buildChunk(i, j) { const g = buildChunkGen(i, j); while (!g.next().done); }
+function* buildChunkGen(i, j) {
   setKitLod(STATE.qual);
-  const key = i + ',' + j; if (CHUNKS.has(key)) return; heightCache(i, j); const x0 = i * CH, z0 = j * CH, group = new THREE.Group(); scene.add(group); const ch = { i, j, group, dyn: [], q: STATE.qual };
+  const key = i + ',' + j; if (CHUNKS.has(key)) return; heightCache(i, j); const x0 = i * CH, z0 = j * CH, group = new THREE.Group(); scene.add(group); const ch = { i, j, group, dyn: [], q: STATE.qual, building: true };
+  CHUNKS.set(key, ch);
   // sol : 64 × 64 segments, couleurs par sommet (biome, terre, herbe, rives), relief doux, eau creusée
   const N = MOBILE ? 48 : 64, g = new THREE.PlaneGeometry(CH, CH, N, N); g.rotateX(-Math.PI / 2); g.translate(x0 + CH / 2, 0, z0 + CH / 2);
   const p = g.attributes.position, cols = new Float32Array(p.count * 3), wets = new Float32Array(p.count); let hasWater = false; const bis = [];
   for (let k = 0; k < p.count; k++) {
+    if ((k & 1023) === 1023) { yield; if (ch.dead) return; } // sol calculé par paquets de 1 024 sommets
     const x = p.getX(k), z = p.getZ(k), [gm, wm] = masks(x, z), bi = biomeAt(x, z), hid = HOOK.mask && HOOK.mask(x, z); p.setY(k, hid ? -4 : groundH(x, z)); if (wm > 0.3 && !hid) hasWater = true;
     const n1 = fbm(x * 0.09, z * 0.09), n2 = vn(x * 0.6, z * 0.6);
     _ca.copy(col(bi.grass)).lerp(col(bi.grass2), sstep(0.35, 0.7, n1)); _ca.multiplyScalar(0.9 + n2 * 0.2);
@@ -134,13 +140,16 @@ function buildChunk(i, j) {
   { const nr = g.attributes.normal; for (let k = 0; k < p.count; k++) { const sl = sstep(0.04, 0.16, 1 - nr.getY(k)); if (sl <= 0 || !bis[k]) continue; const n = vn(p.getX(k) * 0.6, p.getZ(k) * 0.9); _cb.copy(col(bis[k].rock)).multiplyScalar(0.85 + n * 0.3); cols[k * 3] += (_cb.r - cols[k * 3]) * sl * 0.8; cols[k * 3 + 1] += (_cb.g - cols[k * 3 + 1]) * sl * 0.8; cols[k * 3 + 2] += (_cb.b - cols[k * 3 + 2]) * sl * 0.8; } }
   g.setAttribute('color', new THREE.BufferAttribute(cols, 3)); g.setAttribute('wet', new THREE.BufferAttribute(wets, 1)); g.userData.own = true;
   const mesh = new THREE.Mesh(g, groundMat); mesh.receiveShadow = true; group.add(mesh);
+  yield; if (ch.dead) return; setKitLod(STATE.qual);
   if (hasWater) { const WN = MOBILE ? 24 : 32, wg = new THREE.PlaneGeometry(CH, CH, WN, WN); wg.rotateX(-Math.PI / 2); { const wp = wg.attributes.position, ed = new Float32Array(wp.count); for (let k = 0; k < wp.count; k++) { const x = wp.getX(k) + x0 + CH / 2, z = wp.getZ(k) + z0 + CH / 2; ed[k] = sstep(0.35, 0.95, masks(x, z)[1]); } wg.setAttribute('edge', new THREE.BufferAttribute(ed, 1)); } const zid = zoneId(x0 + 16, z0 + 16); const wmsh = new THREE.Mesh(wg, WATER[WATER_OF[zid] || 'def']); wmsh.position.set(x0 + CH / 2, -0.32, z0 + CH / 2); wmsh.renderOrder = 2; group.add(wmsh); }
+  yield; if (ch.dead) return; setKitLod(STATE.qual);
   // herbe : touffes sur les cases d'herbe, densité et teinte du biome
   const grass = [];
   // herbe dense (caméra oblique : vue de côté, les touffes forment un tapis en volume) ; densité selon la qualité
-  const tries = (MOBILE ? [1400, 2600, 3400] : [2200, 4200, 6400])[STATE.qual] || 2600; for (let k = 0; k < tries; k++) { const x = x0 + h2(k, i * 13 + j) * CH, z = z0 + h2(k + 0.5, j * 17 + i) * CH; const bi = biomeAt(x, z); if (h2(x, z) > bi.gAmt * 0.9) continue; const [gm, wm] = masks(x, z); if (gm < 0.75 || wm > 0.02) continue; if (HOOK.mask && HOOK.mask(x, z)) continue; grass.push([x, z, bi]); }
+  const tries = (MOBILE ? [1400, 2600, 3400] : [2200, 4200, 6400])[STATE.qual] || 2600; for (let k = 0; k < tries; k++) { if ((k & 1023) === 1023) { yield; if (ch.dead) return; } const x = x0 + h2(k, i * 13 + j) * CH, z = z0 + h2(k + 0.5, j * 17 + i) * CH; const bi = biomeAt(x, z); if (h2(x, z) > bi.gAmt * 0.9) continue; const [gm, wm] = masks(x, z); if (gm < 0.75 || wm > 0.02) continue; if (HOOK.mask && HOOK.mask(x, z)) continue; grass.push([x, z, bi]); }
   const gq = 1; const gsub = new Map(); for (const g of grass) { if (h2(g[0] * 7, g[1]) > gq) continue; const q = Math.floor((g[0] - x0) / SUB) + ',' + Math.floor((g[1] - z0) / SUB); if (!gsub.has(q)) gsub.set(q, []); gsub.get(q).push(g); }
   for (const grass of gsub.values()) if (grass.length) { const parts = kitParts('grasstuft', 0); const im = new THREE.InstancedMesh(parts[0].geo, KIT_MAT.grass, grass.length); grass.forEach(([x, z, bi], k) => { const s = 0.75 + h2(x, z * 3) * 1.05; dummy.position.set(x, groundH(x, z) - 0.02, z); dummy.rotation.set(0, h2(z, x) * 6.28, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); tint.set(bi.tint).multiplyScalar(0.85 + h2(x * 2, z) * 0.3); im.setColorAt(k, tint); }); im.computeBoundingSphere(); group.add(im); }
+  yield; if (ch.dead) return; setKitLod(STATE.qual);
   // décors : instanciés par modèle et variante ; les décors qui changent d'état sont suivis à part
   const groups = new Map(), list = propsByChunk().get(key) || [];
   for (const pr of list) {
@@ -150,12 +159,14 @@ function buildChunk(i, j) {
     if (m[2] || pr.hidden || pr.type === 'house_a' || pr.type === 'house_b' || pr.type === 'house_c') { dynamic(pr, m, ch); continue; }
     const v = Math.floor(h2(pr.x, pr.y) * VARIANTS), gk = m[0] + ':' + v + ':' + Math.floor((pr.x / T - x0) / SUB) + ',' + Math.floor((pr.y / T - z0) / SUB); if (!groups.has(gk)) groups.set(gk, []); groups.get(gk).push(pr);
   }
-  for (const [gk, L] of groups) { const [kit, v] = gk.split(':'); const parts = kitParts(kit, +v);
+  let ng = 0; yield; if (ch.dead) return; setKitLod(STATE.qual);
+  for (const [gk, L] of groups) { if (++ng % 12 === 0) { yield; if (ch.dead) return; setKitLod(STATE.qual); } const [kit, v] = gk.split(':'); const parts = kitParts(kit, +v);
     for (const part of parts) { const im = new THREE.InstancedMesh(part.geo, part.mat, L.length); im.castShadow = part.cast !== false; im.receiveShadow = !part.shadowOnly; if (part.shadowOnly) { im.layers.set(1); im.castShadow = true; }
       L.forEach((pr, k) => { const s = kitScale(pr.type) * (0.88 + h2(pr.y, pr.x) * 0.24), x = pr.x / T, z = pr.y / T; dummy.position.set(x, groundH(x, z) - 0.05, z); dummy.rotation.set(0, h2(pr.x * 3, pr.y) * 6.28, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); });
       im.computeBoundingSphere(); group.add(im); } }
+  yield; if (ch.dead) return; setKitLod(STATE.qual);
   if (HOOK.decor) try { HOOK.decor(ch, x0, z0, CH, (x, z) => zoneId(Math.floor(x), Math.floor(z))); } catch (e) { console.warn('décor', e); }
-  CHUNKS.set(key, ch);
+  ch.building = false;
 }
 // décor sans modèle 3D : image du jeu, debout (ou au sol si le décor est plat)
 const FB_MAT = new Map();
@@ -184,10 +195,13 @@ function refreshDyn(d, t, P) {
   if (pr.respawnAt != null && d.root) { const gone = pr.respawnAt > G.t; d.root.visible = !gone || !!pr.hidden; d.root.scale.setScalar(kitScale(pr.type) * (gone ? 0.5 : 1)); }
   if (d.kind === 'fb' && d.mesh.userData.board) d.mesh.rotation.y = 0;
 }
+export const WPEND = { gen: null, key: null, budget: 3, n: 0 };
 export function updateWorld(px, pz, t) {
   const ci = Math.floor(px / CH), cj = Math.floor(pz / CH), R = 1;
-  let built = 0; for (let j = cj - R; j <= cj + R; j++) for (let i = ci - R; i <= ci + R; i++) if (i >= 0 && j >= 0 && i * CH < MW && j * CH < MH && !CHUNKS.has(i + ',' + j) && built < 1) { buildChunk(i, j); built++; }
-  const free = (k, ch) => { scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && o.isMesh && !o.isInstancedMesh && o.geometry.userData.own) o.geometry.dispose(); }); CHUNKS.delete(k); };
+  let built = 0;
+  if (!WPEND.gen) for (let j = cj - R; j <= cj + R && !WPEND.gen; j++) for (let i = ci - R; i <= ci + R; i++) if (i >= 0 && j >= 0 && i * CH < MW && j * CH < MH && !CHUNKS.has(i + ',' + j)) { WPEND.gen = buildChunkGen(i, j); WPEND.key = i + ',' + j; break; }
+  if (WPEND.gen) { built = 1; const t0 = performance.now(); let r; do { r = WPEND.gen.next(); } while (!r.done && performance.now() - t0 < WPEND.budget); if (r.done) { WPEND.gen = null; WPEND.key = null; WPEND.n++; } }
+  const free = (k, ch) => { ch.dead = true; if (WPEND.key === k) { WPEND.gen = null; WPEND.key = null; } scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && o.isMesh && !o.isInstancedMesh && o.geometry.userData.own) o.geometry.dispose(); }); CHUNKS.delete(k); };
   for (const [k, ch] of CHUNKS) if (Math.abs(ch.i - ci) > R + 1 || Math.abs(ch.j - cj) > R + 1) free(k, ch);
   // qualité graphique changée : les blocs sont reconstruits un par un avec la nouvelle finesse
   if (!built) for (const [k, ch] of CHUNKS) if (ch.q !== STATE.qual) { free(k, ch); buildChunk(ch.i, ch.j); break; }

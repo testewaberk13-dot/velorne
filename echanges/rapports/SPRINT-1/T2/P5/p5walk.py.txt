@@ -1,0 +1,25 @@
+# P5 : marche en ligne droite sur plusieurs blocs (Forêt → Désert), relevé des pires images ; puis contenu de la scène
+# après stabilisation (mêmes objets qu'avant P5 attendus).
+import asyncio,json,os,statistics as stt
+import common; common.ROOT=os.environ["ROOT"]
+from common import *
+import measure_js
+PORT=int(os.environ.get("PORT","9181")); serve(PORT)
+async def main():
+    out={}
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT,vp={'width':960,'height':540})
+        await pg.evaluate("()=>{SET.gfx='moyenne'; V3D.setHour(12);}"); await pg.evaluate(measure_js.JS_SETUP)
+        if os.environ.get('CAD'): await pg.evaluate("()=>{ let l=performance.now(); const f=()=>{ const n=performance.now(), d=(n-l)/1000; l=n; if(d>0) window.__speed=Math.min(1,(1/60)/d); requestAnimationFrame(f); }; requestAnimationFrame(f); }")
+        await pg.evaluate("()=>{ const P=G.player; P.x=70*32; P.y=50*32; P.mounts=['cheval']; P.mountSel='cheval'; try{ mountToggle(); }catch(e){} }"); await pg.wait_for_timeout(5000)
+        N=int(os.environ.get("FRAMES","90")); STEP=float(os.environ.get("STEPM","3"))
+        r=await pg.evaluate("([N,S])=>new Promise(res=>{ const dts=[]; let l=performance.now(), k=0; const P=G.player; const f=()=>{ const n=performance.now(); dts.push(n-l); l=n; P.x+=S*32; if(++k<N) requestAnimationFrame(f); else res({dts, x:Math.round(P.x/32), zone:G.zone.id}); }; requestAnimationFrame(f); })",[N,STEP])
+        d=r["dts"][5:]; med=stt.median(d); s=sorted(d)
+        out["marche"]={"images":len(d),"case_arrivee":r["x"],"zone":r["zone"],"mediane_ms":round(med,1),"p95_ms":round(s[int(len(s)*.95)],1),"p99_ms":round(s[int(len(s)*.99)],1),"pire_ms":round(s[-1],1),"images_sup_2x_mediane":sum(1 for x in d if x>2*med),"images_sup_1_5x":sum(1 for x in d if x>1.5*med)}
+        print(out["marche"],flush=True)
+        # contenu après stabilisation à un point fixe
+        await pg.evaluate("()=>{ const P=G.player; P.x=150*32+16; P.y=40*32+16; }"); await pg.wait_for_timeout(15000)
+        out["scene_stable"]=await pg.evaluate("""()=>{ let im=0, inst=0, mesh=0, tri=0; V3D.scene.traverse(o=>{ if(!o.isMesh) return; const m=o.material; if(m&&m.customProgramCacheKey&&/actor/.test(m.customProgramCacheKey())) return; if(m&&m.map&&m.map.isCanvasTexture&&o.geometry.type==='PlaneGeometry'&&o.parent===V3D.scene) return; if(o.isInstancedMesh){ im++; inst+=o.count; } else mesh++; const g=o.geometry; tri+=(g.index?g.index.count:g.attributes.position.count)/3*(o.isInstancedMesh?o.count:1); }); return {maillages_instancies:im, instances:inst, maillages:mesh, triangles:Math.round(tri)}; }""")
+        print(out["scene_stable"]); out["errs"]=errs[:10]
+        json.dump(out,open(os.environ["OUT"],"w"),ensure_ascii=False,indent=1); await b.close()
+asyncio.run(main())
