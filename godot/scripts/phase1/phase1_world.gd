@@ -34,7 +34,7 @@ func _ready() -> void:
 	_spawn_enemies()
 	_spawn_fighters()
 	_spawn_boss()
-	hud = P1Hud.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
+	hud = HUDPhase1.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
 	hero.message.connect(hud.log_line)
 	touch = P1Touch.new(); touch.name = "Touch"; add_child(touch); touch.setup(im, hero)
 

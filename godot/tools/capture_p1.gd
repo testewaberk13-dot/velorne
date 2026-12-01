@@ -93,6 +93,14 @@ func _initialize() -> void:
 						shots[ai._attack] = true; await shot("p1_10_phase%d_%s" % [ai.phase, ai._attack])
 			print("boss : attaques vues ", (B.ai as BossAI).attacks_log, " phase finale ", (B.ai as BossAI).phase)
 			W.bridge.world.damage(B.target, 99999, false, Vector2.ZERO, 0, 0, "feu"); await frames(10); await shot("p1_10_vaincu")
+		"hud":
+			W.hero.global_position = Vector3(0, 0.05, 2); await frames(15)
+			W.hero.toggle_lock(); W.hero.cast(0); W.hero.cast(2); W.hero.cast(4)
+			await frames(30); W.hero.weapons.equip("lance"); W.hero.global_position = Vector3(0, 0.05, -0.6)
+			await frames(10); W.hero.weapons._busy = 0.0; W.hero.weapons.attack(false); await frames(20)
+			await shot("p1_11_hud_combat")
+		"touch":
+			W.touch.visible = true; await frames(10); await shot("p1_11_tactile")
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)
