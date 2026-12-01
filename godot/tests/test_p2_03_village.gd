@@ -41,7 +41,7 @@ func test_porte_de_l_auberge_restaure():
 	assert_eq(W.hero.hp, W.hero.max_hp, "repos : PV restaurés"); assert_eq(W.bridge.caster.mp, W.bridge.caster.max_mp)
 
 func test_on_entre_au_village_par_le_pont_et_on_rejoint_la_place():
-	W.hero.global_position = Vector3(47.5, 0.3, 40.0); W.cam.yaw = PI   # au nord du ruisseau, face au sud
+	W.hero.global_position = Vector3(47.5, 0.3, 37.0); W.cam.yaw = PI   # au nord du ruisseau, face au sud
 	await wait_physics_frames(10)
 	Input.action_press("p1_forward"); await wait_physics_frames(300); Input.action_release("p1_forward")
 	assert_gt(W.hero.global_position.z, 52.0, "entré dans le village par le pont (z = %.2f)" % W.hero.global_position.z)

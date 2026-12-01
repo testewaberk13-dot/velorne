@@ -39,17 +39,18 @@ func test_collines_et_sol_plat_au_village():
 
 func test_le_ruisseau_bloque_sauf_au_pont():
 	# à l'ouest du pont : on ne traverse pas
-	W.hero.global_position = Vector3(40, 0.3, 47.5); W.cam.yaw = 0.0
+	W.hero.global_position = Vector3(40, 0.3, 44.5); W.cam.yaw = 0.0
 	await wait_physics_frames(10)
 	await _walk("p1_forward", 150)
-	assert_gt(W.hero.global_position.z, 45.2, "bloqué par le ruisseau (z = %.2f)" % W.hero.global_position.z)
+	assert_gt(W.hero.global_position.z, 42.2, "bloqué par le ruisseau (z = %.2f)" % W.hero.global_position.z)
 	# sur l'axe du pont : on passe
-	W.hero.global_position = Vector3(47.5, 0.3, 48.0)
+	W.hero.global_position = Vector3(47.5, 0.3, 45.0)
 	await wait_physics_frames(10)
 	await _walk("p1_forward", 150)
-	assert_lt(W.hero.global_position.z, 43.0, "le pont permet de traverser (z = %.2f)" % W.hero.global_position.z)
+	assert_lt(W.hero.global_position.z, 40.0, "le pont permet de traverser (z = %.2f)" % W.hero.global_position.z)
 
 func test_limites_de_zone():
+	W.quest.step = P2IntroQuest.DONE   # hors du village : le garde laisse passer après la formation (P2-04)
 	W.hero.global_position = Vector3(78, 0.5, 50); W.cam.yaw = -PI / 2
 	await wait_physics_frames(10)
 	await _walk("p1_forward", 200)

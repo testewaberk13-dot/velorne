@@ -8,7 +8,7 @@ extends Phase1World
 const DATA := "res://data/brumeval/brumeval.json"
 ## Ruisseau et pont : demandés par la directive de la Phase 2, absents de jeu3d → PROPOSITION (de la source de la
 ## forêt, tuile 23 ; 44, vers l'est), avec un pont sur le chemin du nord.
-const STREAM_Z := 44.0
+const STREAM_Z := 41.0
 const STREAM_X0 := 23.0
 const BRIDGE_X := 47.5
 const BRIDGE_TOP := -0.12
@@ -55,7 +55,8 @@ func _build_extras() -> void:
 	a.body_exited.connect(func(body): if body == hero: hero.status.effects.erase("eau"))
 
 func _spawn_actors() -> void:
-	pass
+	_load_families()
+	_spawn_npcs()
 
 # ------------------------------------------------------------------ terrain
 ## Code du sol au sommet (x, y) en tuiles : 0 terre, 1 herbe, 2 eau (données de jeu3d + ruisseau PROPOSITION).
@@ -337,3 +338,147 @@ func _boundaries() -> void:
 		a.body_entered.connect(func(body): if body == hero: hero.message.emit("Passage vers %s : disponible dans une prochaine phase" % nom))
 		arch.add_child(a); add_child(arch)
 		pois["Passage — " + nom] = at
+
+# ------------------------------------------------------------------ PNJ, dialogues, quête (P2-04 / P2-05)
+## PNJ d'introduction retenus (clé courte → début du nom dans brumeval.json). Positions et rôles : jeu3d.
+const INTRO_NPCS := {"theobald": "Ancien Théobald", "orvael": "Orvael", "kaelen": "Kaelen", "borin": "Borin",
+	"maelle": "Maëlle", "isolde": "Isolde", "aldric": "Garde Aldric"}
+const TALK_RANGE := 2.6
+var hero_name := "Voyageur"          # PROPOSITION : la création de personnage n'existe pas encore en 3D
+var magic := ""                      # magie innée révélée par le Magic Spin (vide avant le rituel)
+var magic_tier := 0
+var main_quest_accepted := false
+var spin_rules := SpinRules.new()
+var families := {}                   # id → FamilyData
+var families_by_tier := {}           # rareté → [id]
+var ui: P2DialogueUI
+var dialogues: P2Dialogues
+var quest: P2IntroQuest
+var qhud: P2QuestHud
+var _inside_village := true
+
+func _load_families() -> void:
+	var dir := DirAccess.open("res://data/res/familles")
+	for f in dir.get_files():
+		var fn := f.trim_suffix(".remap")
+		if not fn.ends_with(".tres"): continue
+		var fd: FamilyData = load("res://data/res/familles/" + fn)
+		families[fd.id] = fd
+		if not families_by_tier.has(fd.tier): families_by_tier[fd.tier] = []
+		families_by_tier[fd.tier].append(fd.id)
+
+func _spawn_npcs() -> void:
+	for key in INTRO_NPCS:
+		for n in D.npcs:
+			if str(n.name).begins_with(INTRO_NPCS[key]):
+				var x: float = float(n.x) / 32.0; var z: float = float(n.y) / 32.0
+				var npc := P2Npc.new(); npc.setup(n, Vector3(x, ground_y(x, z), z), key); add_child(npc); npcs.append(npc)
+				break
+
+func npc(key: String) -> P2Npc:
+	for n in npcs:
+		if n.key == key: return n
+	return null
+
+func npc_pos(key: String) -> Vector3:
+	var n := npc(key)
+	return n.global_position if n else Vector3.INF
+
+func _after_ready() -> void:
+	if not InputMap.has_action("p1_interact"):
+		InputMap.add_action("p1_interact", 0.2)
+		for k in [KEY_G, KEY_ENTER]:
+			var e := InputEventKey.new(); e.physical_keycode = k; InputMap.action_add_event("p1_interact", e)
+		var j := InputEventJoypadButton.new(); j.button_index = JOY_BUTTON_BACK; InputMap.action_add_event("p1_interact", j)
+	if not InputMap.has_action("p1_journal"):
+		InputMap.add_action("p1_journal", 0.2)
+		var e2 := InputEventKey.new(); e2.physical_keycode = KEY_J; InputMap.action_add_event("p1_journal", e2)
+	ui = P2DialogueUI.new(); ui.name = "Dialogue"; ui.hero = hero; add_child(ui)
+	dialogues = P2Dialogues.new(self)
+	quest = P2IntroQuest.new(self); add_child(quest)
+	quest.changed.connect(_update_markers)
+	qhud = P2QuestHud.new(); add_child(qhud); qhud.setup(self)
+	_update_markers()
+
+func _unhandled_input(ev: InputEvent) -> void:
+	super(ev)
+	if ev.is_action_pressed("p1_interact") and not ui.is_open: interact()
+	elif ev.is_action_pressed("p1_journal"): qhud.toggle_journal()
+
+func nearest_npc() -> P2Npc:
+	var best: P2Npc = null; var bd := TALK_RANGE
+	for n in npcs:
+		var d: float = n.global_position.distance_to(hero.global_position)
+		if d < bd: bd = d; best = n
+	return best
+
+## Parler au PNJ le plus proche (touche G / Entrée, bouton Sélection, bouton tactile « Parler »).
+func interact() -> bool:
+	if ui.is_open: return false
+	var n := nearest_npc()
+	if n == null: return false
+	talk_to(n)
+	return true
+
+func talk_to(n: P2Npc) -> void:
+	dialogues.talk(n)
+
+func _update_markers() -> void:
+	var k := quest.target_key() if quest else ""
+	for n in npcs: n.set_marker(n.key == k)
+
+func quest_target_pos() -> Vector3:
+	var k := quest.target_key()
+	if k == "": return Vector3.INF
+	if k == "mannequins":
+		for d in quest.dummies:
+			if is_instance_valid(d) and d.is_alive(): return d.global_position
+		return npc_pos("kaelen")
+	if k == "orvael" and quest.step == 1: return pois.get("Cercle des Arcanes", npc_pos("orvael"))
+	return npc_pos(k)
+
+# ---- magie innée (Magic Spin)
+func set_magic(id: String, tier: int) -> void:
+	magic = id; magic_tier = tier
+func magic_name() -> String: return families[magic].display_name if families.has(magic) else magic
+func magic_tier_name() -> String: return SpinRules.TIER_NAMES.get(magic_tier, "?")
+func magic_desc() -> String: return families[magic].description if families.has(magic) else ""
+func style_desc(id: String) -> String:
+	var sd: WeaponStyleData = load("res://data/res/styles/%s.tres" % id)
+	return sd.description
+
+func ritual_fx() -> void:
+	var at: Vector3 = pois.get("Cercle des Arcanes", hero.global_position)
+	var col: Color = families[magic].color if families.has(magic) else Color(0.7, 0.5, 1)
+	var ring := P1Mats.cyl(3.2, 0.05, P1Mats.glow(col, 3.0, 0.6), at + Vector3(0, 0.08, 0))
+	ring.name = "RitualRing"; add_child(ring)
+	var tw := create_tween(); tw.tween_property(ring, "scale", Vector3(1.6, 1, 1.6), 1.2); tw.tween_callback(ring.queue_free)
+
+## Mannequins d'initiation (données dummy.tres de jeu3d), près de Kaelen.
+func spawn_trial_dummies(q: P2IntroQuest) -> Array:
+	var dd: EnemyData = (load("res://data/res/ennemis/dummy.tres") as EnemyData).duplicate()
+	dd.display_name = "Mannequin d'initiation"
+	var base := npc_pos("kaelen")
+	var out := []
+	for i in 3:
+		var at := base + Vector3(-2.5 + i * 2.5, 0, 3.0)
+		at.y = ground_y(at.x, at.z) + 0.05
+		var d := P1Enemy.new(); d.name = "MannequinInit%d" % i; add_child(d)
+		d.setup(dd, at, Color(0.8, 0.68, 0.45), false); d.respawn_s = 2.0; d.immovable = true
+		bridge.register_enemy(d); out.append(d)
+		d.died.connect(q.on_dummy_destroyed)
+	return out
+
+## Le garde Aldric : personne ne quitte le village sans formation (js/menus.js).
+func _physics_process(_dt: float) -> void:
+	if quest == null: return
+	var p := Vector2(hero.global_position.x, hero.global_position.z)
+	var inside := village.grow(0.5).has_point(p)
+	if not inside and not quest.has_style():
+		var back := Vector2(clampf(p.x, village.position.x + 1.0, village.end.x - 1.0), clampf(p.y, village.position.y + 1.0, village.end.y - 1.0))
+		hero.global_position = Vector3(back.x, maxf(hero.global_position.y, ground_y(back.x, back.y) + 0.1), back.y); hero.velocity = Vector3.ZERO
+		if _inside_village:
+			hero.message.emit("Garde Aldric : « Halte ! Personne ne quitte Brumeval sans formation. »")
+		_inside_village = false
+	else:
+		_inside_village = true
