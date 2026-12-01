@@ -193,6 +193,7 @@ const BASE_H = { oak: 7.4, dark: 7.8, pine: 7.6, snowpine: 7.6, dead: 4.6, stump
 const CACHE = new Map();
 // finesse des modèles selon la qualité graphique (feuillages moins denses en qualité basse)
 let LODK = 1; export function setKitLod(q) { LODK = [0.45, 0.75, 1][q] ?? 1; }
+export function setKitLodK(k) { LODK = k; } // P3 : finesse donnée directement (version lointaine)
 export function kitParts(kit, variant = 0) {
   const k = kit + ':' + variant + ':' + LODK; if (CACHE.has(k)) return CACHE.get(k); seed = 7 + variant * 131;
   let parts;

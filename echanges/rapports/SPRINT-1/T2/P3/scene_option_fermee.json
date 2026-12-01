@@ -1,0 +1,20 @@
+{
+ "marche": {
+  "images": 85,
+  "case_arrivee": 340,
+  "zone": "desert",
+  "mediane_ms": 202.3,
+  "p95_ms": 870.9,
+  "p99_ms": 1560.8,
+  "pire_ms": 1560.8,
+  "images_sup_2x_mediane": 16,
+  "images_sup_1_5x": 21
+ },
+ "scene_stable": {
+  "maillages_instancies": 983,
+  "instances": 6836,
+  "maillages": 409,
+  "triangles": 471768
+ },
+ "errs": []
+}

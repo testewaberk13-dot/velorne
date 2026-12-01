@@ -4,7 +4,7 @@
 //  chaque décor a un modèle 3D, ou à défaut son image du jeu (panneau debout ou décalque au sol).
 // =====================================================================
 import { THREE, scene, patch, canvasTex, MOBILE, U, STATE } from '../assets/demo/v4/core.js';
-import { kitParts, kitScale, MAP, VARIANTS, KIT_MAT, setKitLod } from './kit3d.js';
+import { kitParts, kitScale, MAP, VARIANTS, KIT_MAT, setKitLod, setKitLodK } from './kit3d.js';
 import { mergeGeos } from '../assets/demo/v4/nature.js';
 
 const T = 32, CH = 32, B = B2D;
@@ -194,10 +194,17 @@ function* buildChunkGen(i, j) {
     const gk = m[0] + ':' + v + ':' + (!WMERGE.props || kitTransp(m[0], v) ? sub : '*'); if (!groups.has(gk)) groups.set(gk, []); groups.get(gk).push(pr);
   }
   let ng = 0; yield; if (ch.dead) return; setKitLod(STATE.qual);
-  for (const [gk, L] of groups) { if (++ng % 12 === 0) { yield; if (ch.dead) return; setKitLod(STATE.qual); } const [kit, v] = gk.split(':'); const parts = kitParts(kit, +v);
-    for (const part of parts) { const im = new THREE.InstancedMesh(part.geo, part.mat, L.length); im.castShadow = part.cast !== false; im.receiveShadow = !part.shadowOnly; if (part.shadowOnly) { im.layers.set(1); im.castShadow = true; }
+  const lodK = lodFar(); ch.lods = []; ch.lk = lodK;
+  for (const [gk, L] of groups) { if (++ng % 12 === 0) { yield; if (ch.dead) return; setKitLod(STATE.qual); } const [kit, v, sub] = gk.split(':'); const parts = kitParts(kit, +v);
+    // P3 (option « lod », désactivée par défaut) : version allégée du même modèle pour le quart de bloc vu de loin
+    let far = null; if (lodK != null && sub !== '*') { setKitLodK(lodK); far = kitParts(kit, +v); setKitLod(STATE.qual); if (far === parts || far.length !== parts.length || far.every((fp, n) => fp.geo === parts[n].geo)) far = null; }
+    const lod = far ? { near: [], far: [], on: false } : null;
+    if (lod) { const [si, sj] = sub.split(',').map(Number); lod.x = x0 + (si + 0.5) * SUB; lod.z = z0 + (sj + 0.5) * SUB; ch.lods.push(lod); }
+    for (let pi = 0; pi < parts.length; pi++) { const part = parts[pi]; const im = new THREE.InstancedMesh(part.geo, part.mat, L.length); im.castShadow = part.cast !== false; im.receiveShadow = !part.shadowOnly; if (part.shadowOnly) { im.layers.set(1); im.castShadow = true; }
       L.forEach((pr, k) => { const s = kitScale(pr.type) * (0.88 + h2(pr.y, pr.x) * 0.24), x = pr.x / T, z = pr.y / T; dummy.position.set(x, groundH(x, z) - 0.05, z); dummy.rotation.set(0, h2(pr.x * 3, pr.y) * 6.28, 0); dummy.scale.set(s, s, s); dummy.updateMatrix(); im.setMatrixAt(k, dummy.matrix); });
-      if (GINST.on && gk.endsWith(':*')) { giAdd(part, im, key, ch); im.dispose(); } else { im.computeBoundingSphere(); group.add(im); } } }
+      if (GINST.on && gk.endsWith(':*')) { giAdd(part, im, key, ch); im.dispose(); continue; }
+      im.computeBoundingSphere(); group.add(im);
+      if (lod) { const fp = far[pi], fim = new THREE.InstancedMesh(fp.geo, fp.mat, L.length); fim.instanceMatrix = im.instanceMatrix; fim.castShadow = im.castShadow; fim.receiveShadow = im.receiveShadow; fim.layers.mask = im.layers.mask; fim.boundingSphere = im.boundingSphere; fim.visible = false; group.add(fim); lod.near.push(im); lod.far.push(fim); } } }
   yield; if (ch.dead) return; setKitLod(STATE.qual);
   if (HOOK.decor) try { HOOK.decor(ch, x0, z0, CH, (x, z) => zoneId(Math.floor(x), Math.floor(z))); } catch (e) { console.warn('décor', e); }
   ch.building = false;
@@ -230,6 +237,12 @@ function refreshDyn(d, t, P) {
   if (d.kind === 'fb' && d.mesh.userData.board) d.mesh.rotation.y = 0;
 }
 export const WPEND = { gen: null, key: null, budget: 3, n: 0 };
+// P3 : niveau de détail selon la distance. Option « lod » des réglages 3D, DÉSACTIVÉE par défaut tant que le créateur ne l'a
+// pas validée (elle change l'aspect des décors lointains) : au-delà de LOD.d mètres du point regardé, un quart de bloc affiche
+// la version allégée de ses décors (même modèle, même matériau, moins de feuilles et de facettes).
+export const LOD = { d: 22, hy: 2, k: [null, 0.45, 0.45] };
+function lodFar() { if (!(typeof SET !== 'undefined' && SET.c3d && SET.c3d.lod)) return null; const k = LOD.k[STATE.qual]; return k == null ? null : k; }
+function updateLods(px, pz) { for (const ch of CHUNKS.values()) if (ch.lods) for (const l of ch.lods) { const d = Math.hypot(l.x - px, l.z - pz), want = l.on ? d > LOD.d - LOD.hy : d > LOD.d + LOD.hy; if (want === l.on) continue; l.on = want; for (const o of l.near) o.visible = !want; for (const o of l.far) o.visible = want; } }
 export function updateWorld(px, pz, t) {
   const ci = Math.floor(px / CH), cj = Math.floor(pz / CH), R = 1;
   let built = 0;
@@ -240,7 +253,8 @@ export function updateWorld(px, pz, t) {
   const free = (k, ch) => { ch.dead = true; if (WPEND.key === k) { WPEND.gen = null; WPEND.key = null; } giFree(k, ch); scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && o.isMesh && !o.isInstancedMesh && o.geometry.userData.own) o.geometry.dispose(); }); CHUNKS.delete(k); };
   for (const [k, ch] of CHUNKS) if (Math.abs(ch.i - ci) > R + 1 || Math.abs(ch.j - cj) > R + 1) free(k, ch);
   // qualité graphique changée : les blocs sont reconstruits un par un avec la nouvelle finesse
-  if (!built) for (const [k, ch] of CHUNKS) if (ch.q !== STATE.qual) { free(k, ch); buildChunk(ch.i, ch.j); break; }
+  if (!built) for (const [k, ch] of CHUNKS) if (!ch.building && (ch.q !== STATE.qual || (ch.lk ?? null) !== lodFar())) { free(k, ch); buildChunk(ch.i, ch.j); break; }
+  updateLods(px, pz);
   const P = G.player || { x: -1e9, y: -1e9 }; // écran titre : pas encore de héros for (const ch of CHUNKS.values()) if (Math.abs(ch.i - ci) <= 1 && Math.abs(ch.j - cj) <= 1) for (const d of ch.dyn) refreshDyn(d, t, P);
 }
 export function forceBuildAround(px, pz) { const ci = Math.floor(px / CH), cj = Math.floor(pz / CH); for (let j = cj - 1; j <= cj + 1; j++) for (let i = ci - 1; i <= ci + 1; i++) if (i >= 0 && j >= 0 && i * CH < MW && j * CH < MH) buildChunk(i, j); }

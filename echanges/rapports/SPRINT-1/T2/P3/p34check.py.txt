@@ -1,0 +1,35 @@
+# P3 (LOD) et P4 (ombres éco) : même vue avec l'option fermée puis ouverte ; triangles, appels, temps d'image, captures.
+import asyncio,os,json
+import common; common.ROOT=os.environ.get("ROOT","/home/claude/perf_main")
+from common import *
+import measure_js
+PORT=int(os.environ.get("PORT","9281")); serve(PORT)
+OPT=os.environ.get("OPT","lod")   # lod | ombres
+async def main():
+    out={}
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT,vp={'width':1280,'height':720})
+        await pg.evaluate("()=>{SET.gfx='haute'; V3D.setHour(15);}"); await pg.evaluate(measure_js.JS_SETUP)
+        await pg.evaluate("()=>{ setInterval(()=>{ if(G.dlg)G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; V3D.setHour(15); },100); }")
+        for R in os.environ.get("REGS","forest,marais,village").split(","):
+            if R=='village': await pg.evaluate("()=>{G.player.x=48*32+16; G.player.y=60*32+16;}")
+            else: await pg.evaluate(f"__tp('{R}')")
+            out[R]={}
+            for st in ["ferme","ouvert"]:
+                val = ("true" if st=="ouvert" else "false") if OPT=="lod" else ("'eco'" if st=="ouvert" else "null")
+                await pg.evaluate(f"()=>{{ SET.c3d.{OPT}={val}; }}"); await pg.wait_for_timeout(3000)
+                if OPT=="lod":
+                    exp = "0.45" if st=="ouvert" else "null"
+                    for _ in range(150):
+                        ok=await pg.evaluate(f"()=>[...V3D.CHUNKS.values()].every(c=>!c.building && (c.lk ?? null)==={exp}) && !V3D.WPEND.gen")
+                        if ok: break
+                        await pg.wait_for_timeout(1000)
+                    out[R].setdefault("pret",{})[st]=ok
+                await pg.wait_for_timeout(3000)
+                m=await pg.evaluate("__meas(5)")
+                d=sorted(m['dts'][2:]); out[R][st]={"fps":round(1000*len(d)/sum(d),2),"img_ms":round(sum(d)/len(d),1),"appels":round(sum(i[0] for i in m['info'])/max(1,len(m['info']))),"triangles":round(sum(i[1] for i in m['info'])/max(1,len(m['info']))),"envoi_webgl_ms":m['prof']['render']}
+                await pg.screenshot(path=f"/home/claude/perf/bench/p34_{OPT}_{R}_{st}.png")
+                print(OPT,R,st,out[R][st],flush=True)
+            await pg.evaluate(f"()=>{{ SET.c3d.{OPT}={'false' if OPT=='lod' else 'null'}; }}")
+        out["erreurs"]=errs[:5]; json.dump(out,open(f"/home/claude/perf/bench/p34_{OPT}.json","w"),ensure_ascii=False,indent=1); await b.close()
+asyncio.run(main())
