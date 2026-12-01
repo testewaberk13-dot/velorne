@@ -492,6 +492,7 @@ func _after_ready() -> void:
 		bru_life = P2BruLife.new(); add_child(bru_life); bru_life.setup(self)
 		narr = P2Narr.new(); add_child(narr); narr.setup(self)
 		_setup_regions()
+		_setup_roads()
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -880,7 +881,61 @@ func _on_weather(st: String) -> void:
 		weather_rain.emitting = st in ["pluie", "orage", "tempete"]
 	hero.message.emit("Météo : " + {"clair": "temps clair", "brume": "la brume se lève", "pluie": "il pleut", "orage": "l'orage gronde", "tempete": "tempête"}.get(st, st))
 
+# ------------------------------------------------------------------ routes (P3)
+var roads: RoadNetwork
+var signposts: Array = []
+var road_guide := false          # option d'assistance : indique la route la plus proche quand on s'en éloigne
+var _guide_t := 0.0
+
+func _setup_roads() -> void:
+	roads = RoadNetwork.new().load_data(regions)
+	world_map.roads = roads
+	var area := Rect2(0, 0, 96, 72)
+	for j in roads.junctions(area):
+		var c: Vector2 = roads.pts[j]
+		if Rect2(26, 48, 46, 24).has_point(c): continue   # place et rues du village (zone sûre canon de jeu3d)
+		var signs := roads.signs_at(j)
+		if signs.size() < 2: continue
+		signposts.append(_signpost(c, signs))
+
+## Poteau indicateur au bord du croisement : une planche par direction, nom du lieu et distance par la route.
+func _signpost(c: Vector2, signs: Array) -> Node3D:
+	# au bord du chemin : décalé de 2 m vers l'angle le plus libre entre les directions
+	var acc := Vector2.ZERO
+	for s in signs: acc += s.dir
+	var off := (-acc).normalized() if acc.length() > 0.2 else Vector2(1, 0)
+	var p := c + off * 2.0
+	var n := Node3D.new(); n.name = "Poteau_%d_%d" % [int(c.x), int(c.y)]; add_child(n)
+	n.global_position = Vector3(p.x, ground_y(p.x, p.y), p.y)
+	var wood := P1Mats.flat(Color(0.42, 0.3, 0.19))
+	n.add_child(P1Mats.box(Vector3(0.14, 2.2, 0.14), wood, Vector3(0, 1.1, 0)))
+	var h := 1.9
+	for s in signs:
+		var board := Node3D.new(); n.add_child(board); board.position = Vector3(0, h, 0)
+		board.rotation.y = atan2(-s.dir.y, s.dir.x)
+		board.add_child(P1Mats.box(Vector3(1.25, 0.24, 0.05), P1Mats.flat(Color(0.55, 0.41, 0.26)), Vector3(0.62, 0, 0)))
+		var l := Label3D.new(); l.text = "%s · %d m" % [s.name, int(round(s.dist))]; l.font_size = 30; l.pixel_size = 0.0045
+		l.position = Vector3(0.62, 0, 0.04); l.modulate = Color(1, 0.95, 0.85); l.outline_size = 6; l.width = 260; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+		board.add_child(l)
+		var l2: Label3D = l.duplicate(); l2.position.z = -0.04; l2.rotation.y = PI; board.add_child(l2)
+		h -= 0.3
+	n.set_meta("signs", signs)
+	return n
+
+func _process_roads(dt: float) -> void:
+	if not road_guide or roads == null: return
+	_guide_t -= dt
+	if _guide_t > 0.0: return
+	_guide_t = 10.0
+	var hp := Vector2(hero.global_position.x, hero.global_position.z)
+	var q: Vector2 = roads.pts[roads.nearest_id(hp)]; var d := hp.distance_to(q)
+	if d < 25.0: return
+	var dirs := ["à l'est", "au sud-est", "au sud", "au sud-ouest", "à l'ouest", "au nord-ouest", "au nord", "au nord-est"]
+	var a := fposmod((q - hp).angle(), TAU); var k := int(round(a / (TAU / 8.0))) % 8
+	hero.message.emit("Route la plus proche : %d m %s" % [int(d), dirs[k]])
+
 func _process_regions(dt: float) -> void:
+	_process_roads(dt)
 	if zone_banner and _banner_t > 0.0:
 		_banner_t -= dt
 		if _banner_t <= 0.0: zone_banner.visible = false

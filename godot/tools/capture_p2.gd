@@ -230,3 +230,16 @@ func mode_p2() -> void:
 	print("bannière : ", W.zone_banner.visible, " ", W.zone_banner.text); await shot("p2a_banniere_cimetiere")
 	# carte du monde
 	W.world_map.toggle(); await frames(3); await shot("p2a_carte_du_monde")
+func mode_p3() -> void:
+	W.quest.step = P2IntroQuest.DONE
+	print("poteaux : ", W.signposts.size())
+	for sp in W.signposts:
+		print(" ", sp.name, " ", (sp.get_meta("signs") as Array).map(func(s): return "%s %d m" % [s.name, int(s.dist)]))
+	var i := 0
+	for sp in W.signposts.slice(0, 3):
+		var p: Vector3 = sp.global_position
+		var sg: Array = sp.get_meta("signs"); var d0: Vector2 = sg[0].dir; var side := Vector3(-d0.y, 0, d0.x)
+		await free_cam(p + side * 3.2 + Vector3(0, 2.0, 0), p + Vector3(0, 1.7, 0)); await shot("p3_poteau_%d" % i); i += 1
+	W.road_guide = true; W.hero.global_position = Vector3(92, W.ground_y(92, 8) + 0.3, 8); await frames(10)
+	print("guide : ", W.hud._lines.slice(-1))
+	W.world_map.toggle(); await frames(3); await shot("p3_carte_routes")

@@ -34,3 +34,8 @@ Aucun canal direct entre ChatGPT et Claude. Tout passe par ce dépôt et par le 
 
 ## Style
 Français, concis, honnête. Mode autonome : décider, enchaîner, vérifier, signaler les limites.
+
+## Règle de collaboration (créateur, 01/12/2026)
+- Claude décide seul, sans demander : choix évidents ou couverts par les règles, corrections de bugs, détails techniques (placements, réglages, performances). Chaque choix est noté dans `CHOIX_A_VALIDER.md`.
+- Claude demande au créateur seulement pour : le lore et l'histoire (noms, événements, personnages), les changements de système ou de façon de jouer, les actions difficiles à annuler (fusion dans `main`, suppression, refonte).
+- Pas de questions sur ce qui est évident.

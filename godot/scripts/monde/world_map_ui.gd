@@ -9,6 +9,7 @@ var panel: Control
 var view: Control
 var title: Label
 var is_open := false
+var roads: RoadNetwork
 
 func setup(region_manager: RegionManager, h: Node3D) -> void:
 	rm = region_manager; hero = h; layer = 12; name = "CarteDuMonde"
@@ -34,6 +35,11 @@ func _draw_map() -> void:
 		view.draw_rect(Rect2(rect.position * k, rect.size * k), col, true)
 		view.draw_rect(Rect2(rect.position * k, rect.size * k), Color(0.1, 0.1, 0.1), false, 1.0)
 		view.draw_string(font, rect.position * k + Vector2(4, 14), str(r.name), HORIZONTAL_ALIGNMENT_LEFT, rect.size.x * k - 6, 11, Color(1, 1, 0.9))
+	if roads:
+		for r in roads.roads:
+			var line := PackedVector2Array()
+			for q in r.pts: line.append(Vector2(q[0], q[1]) * k)
+			view.draw_polyline(line, Color(0.78, 0.66, 0.45), maxf(1.5, float(r.w) * k))
 	for w in rm.D.walls: view.draw_rect(Rect2(Vector2(w[0], w[1]) * k, Vector2(w[2] - w[0], w[3] - w[1]) * k), Color(0.08, 0.06, 0.05), true)
 	for p in rm.D.passages:
 		var a := Vector2(p.at, p.from) if p.axis == "x" else Vector2(p.from, p.at); var b := Vector2(p.at, p.to) if p.axis == "x" else Vector2(p.to, p.at)
@@ -44,7 +50,7 @@ func _draw_map() -> void:
 	for t in rm.D.travel: view.draw_circle(Vector2(t.x, t.y) * k, 2.5, Color(0.55, 0.8, 1.0))
 	for bo in rm.D.bosses: view.draw_circle(Vector2(bo.x, bo.y) * k, 2.5, Color(0.9, 0.2, 0.25))
 	if hero: view.draw_circle(Vector2(hero.global_position.x, hero.global_position.z) * k, 4.0, Color(1, 1, 1))
-	view.draw_string(font, Vector2(0, float(rm.D.map.h) * k + 18), "● vert : zone sûre   ● bleu : destination de voyage   ● rouge : boss   — jaune : passage   — rouge : porte", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.9, 0.9, 0.9))
+	view.draw_string(font, Vector2(0, float(rm.D.map.h) * k + 18), "● vert : zone sûre   ● bleu : destination de voyage   ● rouge : boss   — jaune : passage   — rouge : porte   — beige : route", HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color(0.9, 0.9, 0.9))
 
 func _process(_dt: float) -> void:
 	if is_open: view.queue_redraw()

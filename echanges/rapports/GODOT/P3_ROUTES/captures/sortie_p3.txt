@@ -1,0 +1,4 @@
+poteaux : 1
+ Poteau_42_45 ["Village de Brumeval 21 m", "Cimetière oublié 41 m"]
+capture p3_poteau_0
+guide : ["Tu quittes la zone sûre"]
