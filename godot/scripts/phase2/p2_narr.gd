@@ -191,7 +191,9 @@ func grant(R) -> Array:
 	if R.has("xp"): w.hero.xp += int(R.xp); out.append("%d XP" % int(R.xp))
 	for it in R.get("items", []): w.inventory[str(it[0])] = int(w.inventory.get(str(it[0]), 0)) + int(it[1]); out.append("%d × %s" % [int(it[1]), it[0]])
 	if R.has("rel"): N.rel[str(R.rel[0])] = int(N.rel.get(str(R.rel[0]), 0)) + int(R.rel[1])
-	if R.has("rep"): N.rep[str(R.rep[0])] = int(N.rep.get(str(R.rep[0]), 0)) + int(R.rep[1])
+	if R.has("rep"):   # P4 : réputation de faction (repGain de jeu3d, G.flags.rep)
+		if w.get("factions") != null and Factions.FACTIONS.has(str(R.rep[0])): w.factions.gain(str(R.rep[0]), int(R.rep[1]))
+		else: N.rep[str(R.rep[0])] = int(N.rep.get(str(R.rep[0]), 0)) + int(R.rep[1])
 	if R.has("ws"): N.ws[str(R.ws)] = 1
 	return out
 

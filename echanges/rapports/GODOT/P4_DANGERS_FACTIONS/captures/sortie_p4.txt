@@ -1,0 +1,10 @@
+voyageur : Un pèlerin à (24, 3.071807, 24.67)
+rumeur : Si tu cherches des histoires, va vers l'est. Les anciens de la région en parlent à voix basse.
+capture p4_voyageur_rumeur
+événement caravane en (40, 25) : false
+événement caravane en (60, 20) : true
+PNJ (55.29667, 0.984726, 28.34496) visible true shown true figure true ennemis [(55.0631, 0.055142, 29.2995), (56.93225, 0.171714, 28.94882), (58.08551, 0.173257, 28.8251)]
+caravane : goblin_rogue 3 — ["Des cris ! Un caravanier est attaqué tout près."]
+capture p4_caravane_attaquee
+après : ["Gobelin vaincu : +14 XP", "Gobelin vaincu : +14 XP", "Gobelin vaincu : +14 XP"]
+capture p4_caravane_sauvee

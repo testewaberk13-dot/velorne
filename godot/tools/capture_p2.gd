@@ -243,3 +243,29 @@ func mode_p3() -> void:
 	W.road_guide = true; W.hero.global_position = Vector3(92, W.ground_y(92, 8) + 0.3, 8); await frames(10)
 	print("guide : ", W.hud._lines.slice(-1))
 	W.world_map.toggle(); await frames(3); await shot("p3_carte_routes")
+func mode_p4() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(11.0)
+	await view(Vector3(20, W.ground_y(20, 30) + 0.3, 30), 0.0, -0.35, 7.0)
+	W.hazards.dynamic_event("voyageur"); await frames(20)
+	var n: P2Npc = W.hazards.temps[-1].npc
+	print("voyageur : ", n.npc_name, " à ", n.global_position)
+	await free_cam(n.global_position + Vector3(2.5, 2.2, 3.5), n.global_position + Vector3(0, 1.0, 0))
+	W.dialogues.talk(n); await frames(5); print("rumeur : ", W.ui.last_text); await shot("p4_voyageur_rumeur"); W.ui.close()
+	W.hazards.rng.seed = 11
+	for spot in [Vector2(40, 25), Vector2(60, 20), Vector2(10, 50), Vector2(15, 45)]:
+		await view(Vector3(spot.x, W.ground_y(spot.x, spot.y) + 0.3, spot.y), 0.0, -0.35, 8.0)
+		var ok := W.hazards.dynamic_event("caravane"); print("événement caravane en ", spot, " : ", ok)
+		if ok: break
+	await frames(40)
+	var d: Dictionary = W.hazards.temps[-1]
+	var cp: Vector3 = d.npc.global_position
+	var sp := W.get_world_3d().direct_space_state
+	for q in [cp] + d.wave.map(func(e): return e.global_position):
+		var rq := PhysicsRayQueryParameters3D.create(Vector3(q.x, 40, q.z), Vector3(q.x, -20, q.z)); rq.collision_mask = 1 | 2
+		var hit := sp.intersect_ray(rq); print("sol physique en ", Vector2(q.x, q.z), " : ", hit.get("position", "rien"), " ", hit.get("collider"), " ground_y ", W.ground_y(q.x, q.z))
+	print("PNJ ", cp, " visible ", d.npc.visible, " shown ", d.npc.shown, " figure ", d.npc.figure != null, " ennemis ", d.wave.map(func(e): return e.global_position))
+	await free_cam(cp + Vector3(5.0, 4.5, -6.0), cp + Vector3(0, 0.5, -1.0))
+	print("caravane : ", d.kind, " ", d.wave.size(), " — ", W.hud._lines.slice(-1)); await shot("p4_caravane_attaquee")
+	for e in d.wave: e.target.hp = 0.0; e.target.dead = true
+	await frames(10); W.hazards._check(); await frames(5)
+	print("après : ", W.hud._lines.slice(-3)); await shot("p4_caravane_sauvee")

@@ -11,6 +11,7 @@ func _init(world: BrumevalWorld) -> void:
 
 func talk(n: P2Npc) -> void:
 	n.face(w.hero.global_position)
+	if n.has_meta("talk"): (n.get_meta("talk") as Callable).call(); return   # P4 : voyageurs et caravaniers des routes
 	var q: P2IntroQuest = w.quest
 	if not n.vdef.is_empty():
 		n.talking = true

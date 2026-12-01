@@ -493,6 +493,7 @@ func _after_ready() -> void:
 		narr = P2Narr.new(); add_child(narr); narr.setup(self)
 		_setup_regions()
 		_setup_roads()
+		_setup_hazards()
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -690,7 +691,7 @@ func save_extra() -> Dictionary:
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
 		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
-		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}},
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate()},
 		"inv": inventory.duplicate(),
 		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
@@ -717,6 +718,7 @@ func load_extra(d: Dictionary) -> void:
 		for k in narr.N.keys(): if F.narr.has(k): narr.N[k] = F.narr[k]
 		narr.sync_places(); narr.sync_npcs()
 	if d.has("inv"): inventory = (d.inv as Dictionary).duplicate()
+	if F.has("rep") and F.rep is Dictionary: factions.rep = (F.rep as Dictionary).duplicate()   # P4 : G.flags.rep
 	if bru_life:
 		if bru.found.has("bibliotheque"): bru_life.bookcase_target = 1.0; bru_life.bookcase_open = 1.0
 		bru_life.apply_evolution()
@@ -880,6 +882,14 @@ func _on_weather(st: String) -> void:
 			weather_rain.draw_pass_1 = qm; add_child(weather_rain)
 		weather_rain.emitting = st in ["pluie", "orage", "tempete"]
 	hero.message.emit("Météo : " + {"clair": "temps clair", "brume": "la brume se lève", "pluie": "il pleut", "orage": "l'orage gronde", "tempete": "tempête"}.get(st, st))
+
+# ------------------------------------------------------------------ dangers de la route et factions (P4)
+var hazards: TravelHazardManager
+var factions := Factions.new()
+
+func _setup_hazards() -> void:
+	factions.toast.connect(func(t: String, _c: Color): hero.message.emit(t))
+	hazards = TravelHazardManager.new(); add_child(hazards); hazards.setup(self)
 
 # ------------------------------------------------------------------ routes (P3)
 var roads: RoadNetwork
