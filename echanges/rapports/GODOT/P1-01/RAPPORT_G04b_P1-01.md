@@ -1,6 +1,6 @@
 # Rapport G-04b / P1-01 — Feu branché en 3D jouable
 
-Branche `godot/v2-donnees`. Statut : **programmé et testé** : tests GUT, plus pilote dans la vraie scène avec rendu OpenGL sous Xvfb (écran virtuel). **Pas encore joué par le créateur** (F6 à faire). Durée : ~35 min.
+Branche `godot/v2-donnees`. Statut : **programmé et testé** : tests GUT, plus pilote dans la vraie scène avec rendu OpenGL sous Xvfb (écran virtuel). **Pas encore joué par le créateur** (F6 à faire). Durée réelle : ~20 min (13 h 23 → 13 h 41).
 
 ## Livré
 - **Scène** `godot/scenes/phase1/phase1_core.tscn`, construite par `scripts/phase1/phase1_world.gd` :
