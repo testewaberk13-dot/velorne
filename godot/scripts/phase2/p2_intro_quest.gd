@@ -74,7 +74,7 @@ func start_ritual() -> void:
 	w.ritual_fx()
 	w.hero.message.emit("Magic Spin : %s (%s)%s" % [w.magic_name(), w.magic_tier_name(), " — garantie Épique" if r.forced else ""])
 	if fam != "feu":
-		w.hero.message.emit("Note de test : seuls les sorts de Feu sont traduits en 3D ; les sorts de Feu restent équipés.")
+		w.hero.message.emit("Compétences de %s équipées (touches 1 à 0)." % w.magic_name())
 	_set_step(3)
 	w.ui.show_dialog("Orvael, Maître Mage", "Ta magie innée : <b>%s</b> (%s).<br><br>%s Ta magie grandira avec toi ; un jour, d'autres affinités pourront s'y ajouter, mais celle-ci restera ton essence." % [w.magic_name(), w.magic_tier_name(), w.magic_desc()], [["Continuer", null]])
 

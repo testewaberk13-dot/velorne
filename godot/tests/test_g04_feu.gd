@@ -125,8 +125,9 @@ func test_recharge_mana_et_ultime_bloquent_le_lancement():
 	assert_eq(SkillCaster.try_cast(w, skills[1], {"t": null, "tx": Vector2(3, 0), "a": 0.0}), "", "recharge de 3 s écoulée")
 	c.ult = 50
 	assert_eq(SkillCaster.try_cast(w, skills[10], {"t": null, "tx": Vector2(3, 0), "a": 0.0}), "ultime pas encore chargé")
+	# P7 : les autres familles sont désormais lançables (archétypes FamilySpells) ; avant P7 : « famille non traduite »
 	var other: SkillData = load("res://data/res/competences/eau/Geau1.tres")
-	assert_true(SkillCaster.try_cast(w, other, {}).begins_with("famille non traduite"))
+	assert_eq(SkillCaster.try_cast(w, other, {"t": null, "tx": Vector2(3, 0), "a": 0.0}), "")
 
 func test_resistances_et_boss():
 	var w := CombatWorld.new(); var c := CombatCaster.new(); c.base_mag = 40; w.caster = c; w.fixed_random = 0.5

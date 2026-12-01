@@ -8,7 +8,7 @@ const TRANSLATED := {"feu": true}
 ## Renvoie "" si le sort est lancé, sinon la raison du refus.
 static func try_cast(w: CombatWorld, skill: SkillData, ctx: Dictionary, slot_key: String = "") -> String:
 	var c := w.caster
-	if not TRANSLATED.has(skill.family): return "famille non traduite : " + skill.family
+	if not TRANSLATED.has(skill.family) and not ResourceLoader.exists("res://data/res/familles/%s.tres" % skill.family): return "famille inconnue : " + skill.family
 	if skill.is_ultimate:
 		if c.ult < 100.0: return "ultime pas encore chargé"
 		c.ult = 0.0
@@ -21,4 +21,5 @@ static func try_cast(w: CombatWorld, skill: SkillData, ctx: Dictionary, slot_key
 		c.cooldowns[key] = skill.cooldown_s * (0.5 if c.has_buff("cdr", w.time) else 1.0)
 	match skill.family:
 		"feu": FireSkills.cast(w, skill, ctx)
+		_: FamilySpells.cast(w, skill, ctx)   # P7 : archétypes par rôle pour les autres familles
 	return ""

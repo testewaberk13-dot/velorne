@@ -18,6 +18,7 @@ var world := CombatWorld.new()
 var caster := CombatCaster.new()
 var hero: Node3D
 var enemies: Array[P1Enemy] = []
+var fam_vfx: FamilyVfx
 var fire_skills: Array[SkillData] = []
 var vfx: P1FireVfx
 var _log_i := 0
@@ -33,6 +34,15 @@ func _ready() -> void:
 	FireSkills.set_state_skills(fire_skills[7], fire_skills[8])
 	world.is_solid = _is_solid
 	vfx = P1FireVfx.new(); vfx.name = "FireVfx"; add_child(vfx); vfx.bridge = self
+	fam_vfx = FamilyVfx.new(); fam_vfx.name = "FamilleVfx"; add_child(fam_vfx); fam_vfx.bridge = self
+
+## P7 : équipe les 10 compétences d'une famille (Feu : traduction exacte G-04 ; autres : archétypes FamilySpells).
+var family := "feu"
+func set_family(id: String) -> void:
+	var sk := FamilySpells.loadout(id)
+	if sk.size() < 10: return
+	family = id; fire_skills.assign(sk.slice(0, 10))
+	if id == "feu": FireSkills.set_state_skills(fire_skills[7], fire_skills[8])
 
 func register_enemy(e: P1Enemy) -> void:
 	var t := CombatTarget.from_enemy(e.data, _v2(e.global_position))
@@ -65,6 +75,7 @@ func physics_step(dt: float) -> void:
 	for e in enemies:
 		if not e.target.dead: e.target.pos = _v2(e.global_position)
 	world.step(dt)
+	if caster.has_buff("regen", world.time) and hero.get("health"): hero.health.heal(hero.health.max_value * 0.02 * dt)
 	for e in enemies:
 		if e.target.kb != Vector2.ZERO: e.add_knockback(e.target.kb); e.target.kb = Vector2.ZERO
 		e.step(dt)
@@ -102,7 +113,9 @@ func cast_fire(index: int, aim_angle: float, locked: P1Enemy = null) -> String:
 	var sk := fire_skills[index]
 	caster.pos = _v2(hero.global_position)
 	var err := SkillCaster.try_cast(world, sk, make_ctx(aim_angle, locked), "feu_%d" % index)
-	if err == "": vfx.on_cast(sk.id)
+	if err == "":
+		if sk.family == "feu": vfx.on_cast(sk.id)
+		elif fam_vfx: fam_vfx.on_cast(sk)
 	cast_result.emit(sk.id, err)
 	return err
 

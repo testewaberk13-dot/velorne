@@ -566,6 +566,7 @@ func quest_target_pos() -> Vector3:
 # ---- magie innée (Magic Spin)
 func set_magic(id: String, tier: int) -> void:
 	magic = id; magic_tier = tier
+	if bridge and id != "": bridge.set_family(id)   # P7 : les compétences de la magie innée sont équipées
 func magic_name() -> String: return families[magic].display_name if families.has(magic) else magic
 func magic_tier_name() -> String: return SpinRules.TIER_NAMES.get(magic_tier, "?")
 func magic_desc() -> String: return families[magic].description if families.has(magic) else ""
