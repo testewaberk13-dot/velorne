@@ -23,6 +23,11 @@ const res = await p.evaluate(async () => {
   const { GLTFExporter } = await import('/tools/GLTFExporter.js');
   const BGU = await import('/tools/BufferGeometryUtils.js');
   C.scene.updateMatrixWorld(true);
+  // découpe de jeu3d (js3d/brumeval3d.js) : hors du rectangle du village pilote (moins le camp gobelin et le cimetière),
+  // terrain, eau, végétation et décors du village pilote ne sont pas affichés — c'est le monde du jeu qui l'est.
+  const inLocal = (lx, lz) => lx > -44 && lx < 37 && lz > -44 && lz < 14 && !(lx > 16 && lz < -12) && !(lx < -17 && lz < -33);
+  const clipGeo = g => { const P = g.attributes.position, keep = []; for (let t = 0; t < P.count; t += 3) { const cx = (P.getX(t) + P.getX(t + 1) + P.getX(t + 2)) / 3, cz = (P.getZ(t) + P.getZ(t + 1) + P.getZ(t + 2)) / 3; if (inLocal(cx, cz)) keep.push(t); }
+    const out = new T.BufferGeometry(); for (const a of Object.keys(g.attributes)) { const src = g.attributes[a]; const arr = new Float32Array(keep.length * 3 * src.itemSize); keep.forEach((t, n) => { for (let k = 0; k < 3; k++) for (let c = 0; c < src.itemSize; c++) arr[(n * 3 + k) * src.itemSize + c] = src.array[(t + k) * src.itemSize + c]; }); out.setAttribute(a, new T.BufferAttribute(arr, src.itemSize)); } return out; };
   const isTerrain = o => o.isMesh && o.geometry && o.geometry.parameters && o.geometry.parameters.width === 150;
   const water = [], groups = new Map(), ggroups = new Map(), instList = []; let terrain = null, nInst = 0, nMesh = 0, skipped = {};
   const grassSet = new Set(N.grassMeshes);
@@ -58,11 +63,13 @@ const res = await p.evaluate(async () => {
     const base = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone();
     for (const a of Object.keys(base.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(a)) base.deleteAttribute(a);
     if (!base.attributes.normal) base.computeVertexNormals();
+    if (!o.isInstancedMesh && o.parent === C.scene) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; if (bb) { const c3 = new T.Vector3(); bb.getCenter(c3); c3.applyMatrix4(o.matrixWorld); if (!inLocal(c3.x, c3.z)) { skip('hors du village pilote'); return; } } }
     if (o.isInstancedMesh) {
       // instances : géométrie de base une seule fois (MultiMesh dans Godot), transformations et couleurs dans le JSON
       const im = new T.Matrix4(), w = new T.Matrix4(), c = new T.Color(), xf = [], cols = [];
       for (let i = 0; i < o.count; i++) {
         o.getMatrixAt(i, im); w.multiplyMatrices(o.matrixWorld, im); const e = w.elements;
+        if (!inLocal(e[12], e[14])) continue;   // instances hors du village pilote retirées (comme jeu3d)
         xf.push([e[0], e[1], e[2], e[4], e[5], e[6], e[8], e[9], e[10], e[12], e[13], e[14]].map(v => Math.round(v * 1000) / 1000));
         if (o.instanceColor) { o.getColorAt(i, c); cols.push([c.r, c.g, c.b].map(v => Math.round(v * 1000) / 1000)); }
         nInst++;
@@ -79,6 +86,7 @@ const res = await p.evaluate(async () => {
     if (src.emissive) mat.emissive = src.emissive.clone(); return mat; };
   const buildMerged = (GR, prefix) => { const root = new T.Scene(); let gi = 0;
   for (const [, g] of GR) {
+    if (!g.geos.length) continue;
     const hasC = g.geos.some(x => x.attributes.color), hasU = g.geos.some(x => x.attributes.uv);
     for (const x of g.geos) {
       const n = x.attributes.position.count;
@@ -107,11 +115,12 @@ const res = await p.evaluate(async () => {
   const toB64 = async obj => { const ab = await exp.parseAsync(obj, { binary: true, maxTextureSize: 512 }); let s = ''; const u = new Uint8Array(ab); for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); return btoa(s); };
   const village = await toB64(root); const grassB64 = await toB64(grassRoot); const roofB64 = await toB64(roofRoot); const specB64 = await toB64(specRoot); const instB64 = await toB64(instRoot);
   // terrain : géométrie et couleurs de sommets telles quelles
-  const tg = terrain.geometry.clone(); for (const a of Object.keys(tg.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(a)) tg.deleteAttribute(a);
+  const tg0 = terrain.geometry.toNonIndexed(); for (const a of Object.keys(tg0.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(a)) tg0.deleteAttribute(a);
+  const tg = BGU.mergeVertices(clipGeo(tg0), 1e-4);
   const tScene = new T.Scene(); const tm = new T.Mesh(tg, new T.MeshStandardMaterial({ vertexColors: true, roughness: 1, map: terrain.material.map || null })); tm.name = 'terrain_v4'; tScene.add(tm);
   const terrainB64 = await toB64(tScene);
   // eau : géométrie seule (Godot applique son propre matériau)
-  const wScene = new T.Scene(); water.forEach((o, i) => { const g2 = o.geometry.clone(); g2.applyMatrix4(o.matrixWorld); for (const a of Object.keys(g2.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g2.deleteAttribute(a);
+  const wScene = new T.Scene(); water.forEach((o, i) => { const g1 = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone(); g1.applyMatrix4(o.matrixWorld); for (const a of Object.keys(g1.attributes)) if (!['position', 'normal', 'uv'].includes(a)) g1.deleteAttribute(a); const g2 = clipGeo(g1); if (!g2.attributes.position.count) return;
     const m2 = new T.Mesh(g2, new T.MeshStandardMaterial({ color: 0x3a7fa0, transparent: true, opacity: 0.8 })); m2.name = 'eau_' + i; wScene.add(m2); });
   const waterB64 = await toB64(wScene);
   // données

@@ -187,3 +187,28 @@ func mode_b04() -> void:
 	W.day.set_hour(22.5); await frames(10)
 	var f := L.critter("renard"); await view(W.v4.to_world(f.lx - 4.0, f.lz, 0.3), -PI / 2, -0.25, 4.0); await frames(10); await shot("b04_renard_blanc_nuit")
 	print("journal : ", L.journal_bbcode().replace("\n", " | "))
+var _fc: Camera3D
+func free_cam(pos: Vector3, target: Vector3) -> void:
+	if _fc == null: _fc = Camera3D.new(); _fc.far = 400.0; W.add_child(_fc)
+	_fc.global_position = pos; _fc.look_at(target, Vector3.UP); _fc.make_current(); await frames(15)
+func mode_monde() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(11.0)
+	W.hero.global_position = Vector3(48, 1, 66)
+	await free_cam(Vector3(48, 70, 125), Vector3(48, 0, 50)); await shot("monde_vue_d_ensemble_sud")
+	await free_cam(Vector3(48, 95, 58.1), Vector3(48, 0, 58)); await shot("monde_vue_du_dessus")
+	await free_cam(Vector3(62, 14, 46), Vector3(76, 0, 32)); await shot("monde_camp_gobelin")
+	await free_cam(Vector3(36, 14, 34), Vector3(25, 0, 22)); await shot("monde_cimetiere")
+	await free_cam(Vector3(48, 10, 100), Vector3(48, 0, 70)); await shot("monde_route_sud_vers_village")
+func mode_b05() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.main_quest_accepted = true; W.day.auto = false; W.day.set_hour(12.0)
+	for e in W.wild: e.target.dead = true
+	await view(Vector3(48, 0.5, 64), 0.0, -0.3, 6.0); await frames(40)
+	print("appel d'Édran : ", W.ui.is_open, " — ", W.ui.title.text); await shot("b05_appel_d_edran"); W.ui.choose(0)
+	var N: P2Narr = W.narr
+	var p: Vector2 = N.PLACE["p_etang"].pos
+	await view(W.v4.to_world(p.x, p.y + 2.5, 0.3), 0.0, -0.3, 5.0); await shot("b05_lieu_etang_de_sylwen")
+	N.read_place("p_etang"); await frames(3); await shot("b05_page_du_registre"); W.ui.choose(0)
+	var c: Vector2 = N.PLACE["p_tombe"].pos
+	await free_cam(W.v4.to_world(c.x + 8, c.y + 8, 7.0), W.v4.to_world(c.x, c.y)); await shot("b05_cimetiere_tombe_sans_nom")
+	W.cam.make_current() if W.cam.has_method("make_current") else null
+	await key(KEY_J); await frames(3); await shot("b05_journal_missions")

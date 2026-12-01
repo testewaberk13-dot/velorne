@@ -15,7 +15,7 @@ const patrolSrc = grab('const PATROL = [', '];'), defsSrc = grab('const NPC_DEFS
 const life = new Function(`${patrolSrc}\n${defsSrc}\n${mergeSrc}\nreturn { PATROL, NPC_DEFS, MERGE };`)();
 const sheetsList = JSON.parse(src.match(/loadSheets\((\[[^\]]+\])\)/)[1].replace(/'/g, '"'));
 // apparences des PNJ du jeu présents dans l'introduction (champ look des PNJ de jeu3d : npc_elder, npc_archmage, npc_m_epee…)
-for (const n of ['npc_archmage_walk', 'npc_mage_walk', 'npc_m_epee_walk', 'npc_m_epee_slash']) if (!sheetsList.includes(n)) sheetsList.push(n);
+for (const n of ['npc_archmage_walk', 'npc_mage_walk', 'npc_m_epee_walk', 'npc_m_epee_slash', 'npc_m_arc_walk']) if (!sheetsList.includes(n)) sheetsList.push(n);
 const b = await puppeteer.launch({ executablePath: '/usr/bin/google-chrome', headless: 'new', protocolTimeout: 600000, args: ['--no-sandbox', '--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
 const p = await b.newPage();
 await p.goto(base + '/demo3d-v4.html', { waitUntil: 'load', timeout: 120000 }); await new Promise(r => setTimeout(r, 8000));

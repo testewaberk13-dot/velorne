@@ -38,11 +38,16 @@ func test_apparitions_de_jeu3d():
 	var s := _first("slime"); assert_eq(s.target.max_hp, float((load("res://data/res/ennemis/slime.tres") as EnemyData).hp), "PV de jeu3d")
 
 func test_patrouille():
-	var e := _first("slime"); var p0 := e.global_position
+	# B-05 : les monstres sont désormais au cimetière et au camp gobelin ; on vérifie qu'ils patrouillent
+	var p0 := {}
+	for e in W.wild: p0[e] = e.global_position
 	W.hero.global_position = Vector3(48, 0.3, 66)   # loin, dans la zone sûre
 	await wait_physics_frames(300)
-	assert_eq(e.ai.state, EnemyAI.S.PATROL)
-	assert_gt(e.global_position.distance_to(p0), 0.2, "le monstre patrouille")
+	var moved := 0
+	for e in W.wild:
+		assert_eq(e.ai.state, EnemyAI.S.PATROL)
+		if e.global_position.distance_to(p0[e]) > 0.2: moved += 1
+	assert_gt(moved, W.wild.size() / 2, "les monstres patrouillent (%d sur %d ont bougé)" % [moved, W.wild.size()])
 
 func test_detection_poursuite_attaque():
 	var e := _first("goblin_rogue")

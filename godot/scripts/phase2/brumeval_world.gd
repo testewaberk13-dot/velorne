@@ -422,6 +422,8 @@ func _spawn_npcs() -> void:
 var bru := {"found": {}, "items": {}, "flags": {}, "story": {}, "repair": 0, "repairAt": 0, "fete": 0, "day": 1}
 var villagers: P2Villagers
 var bru_life: P2BruLife
+var narr: P2Narr
+var inventory := {}         # objets du héros (herbes, potions, récompenses de mission)
 ## Habitants du jeu qui SONT des habitants du village pilote (js3d/brumevalLife.js MERGE) : ils suivent la routine.
 const INTRO_MERGE := {"borin": "borin", "maelle": "maelys"}
 
@@ -485,6 +487,7 @@ func _after_ready() -> void:
 	if not legacy_2d:
 		day = P2DayNight.new(); add_child(day); day.setup(self); day.hour_changed.connect(_on_hour); _on_hour(day.h)
 		bru_life = P2BruLife.new(); add_child(bru_life); bru_life.setup(self)
+		narr = P2Narr.new(); add_child(narr); narr.setup(self)
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -504,9 +507,14 @@ func nearest_npc() -> P2Npc:
 func interact() -> bool:
 	if ui.is_open: return false
 	var n := nearest_npc()
-	# B-04 : chat et objets à examiner (le plus proche l'emporte, comme nearestAction de jeu3d)
+	# B-04 / B-05 : chat, objets à examiner, lieux de mission, herbes (le plus proche l'emporte, comme nearestAction de jeu3d)
 	if bru_life:
 		var a := bru_life.nearest_action()
+		if narr:
+			var b := narr.nearest_action(Vector2(hero.global_position.x - v4.OX, hero.global_position.z - v4.OZ))
+			if not b.is_empty() and (a.is_empty() or float(b.d) < float(a.d)): a = b; a["narr"] = true
+		if not a.is_empty() and a.get("narr", false) and (n == null or float(a.d) < n.global_position.distance_to(hero.global_position)):
+			narr.do_action(a); return true
 		if not a.is_empty() and (n == null or float(a.d) < n.global_position.distance_to(hero.global_position)):
 			bru_life.do_action(a); return true
 	if n == null:
@@ -568,8 +576,14 @@ func spawn_trial_dummies(q: P2IntroQuest) -> Array:
 	return out
 
 ## Le garde Aldric : personne ne quitte le village sans formation (js/menus.js).
+var _bord_t := 0.0
 func _physics_process(_dt: float) -> void:
 	if quest == null: return
+	# limite provisoire de la zone (70 m autour de la place), en attendant le reste du monde (phase P2)
+	if not legacy_2d and v4 != null:
+		_bord_t -= _dt
+		if Vector2(hero.global_position.x - v4.OX, hero.global_position.z - v4.OZ).length() > 68.0 and _bord_t <= 0.0:
+			_bord_t = 6.0; hero.message.emit("Au-delà s'étend le reste de Vélorne : ce passage s'ouvrira avec la suite du monde.")
 	var p := Vector2(hero.global_position.x, hero.global_position.z)
 	var inside := village.grow(0.5).has_point(p)
 	if not inside and not quest.has_style():
@@ -613,28 +627,18 @@ func in_safe_zone(p: Vector3) -> bool:
 ## Point d'apparition dans Brumeval v4 : hors de la zone sûre Godot, sur une case libre (settleEnemies de jeu3d),
 ## à l'intérieur du bord du monde.
 func _wild_spot(x: float, z: float) -> Vector2:
-	var safe := village.grow(2.5)  # (zone sûre Godot, décision 4)
-	var lx := x - v4.OX; var lz := z - v4.OZ
-	if not safe.has_point(Vector2(x, z)) and _walkable(lx, lz): return Vector2(x, z)
-	# recherche en anneaux : point le plus proche, hors zone sûre, libre, en pente douce, à l'intérieur du bord
-	var rad := 0.5
-	while rad < 40.0:
-		for k in 24:
-			var a := k / 24.0 * TAU; var tx := lx + cos(a) * rad; var tz := lz + sin(a) * rad
-			if not safe.has_point(Vector2(tx + v4.OX, tz + v4.OZ)) and _walkable(tx, tz): return Vector2(tx + v4.OX, tz + v4.OZ)
-		rad += 0.5
-	return Vector2(x, z)
+	var q := v4.nearest_reachable(x - v4.OX, z - v4.OZ, 45.0, _walkable)
+	if q == Vector2.INF: return Vector2(x, z)
+	return Vector2(q.x + v4.OX, q.y + v4.OZ)
 
-## Case où un monstre peut se tenir : libre (blocked de jeu3d), pente douce (pas de falaise), loin du bord, et au
-## niveau du village (pas sur le plateau au-dessus de la falaise nord, que le héros ne peut pas encore atteindre).
+## Case où un monstre peut apparaître : atteignable par le héros, hors de la zone sûre Godot (décision 4), hors du
+## village pilote habité, hors de la grotte secrète, loin du bord.
 func _walkable(lx: float, lz: float) -> bool:
-	if Vector2(lx, lz).length() > 60.0 or v4.blocked(lx, lz, 0.4) != "": return false
-	var h := v4.walk_h(lx, lz)
-	if h > 2.5: return false
-	var C: Dictionary = v4.D.water.CAVE   # pas dans la crevasse secrète derrière la cascade (secret de story.js)
+	if Vector2(lx, lz).length() > 64.0: return false
+	if v4.in_v4(lx, lz): return false
+	if village.grow(2.5).has_point(Vector2(lx + v4.OX, lz + v4.OZ)): return false
+	var C: Dictionary = v4.D.water.CAVE
 	if lx > float(C.x0) - 3.0 and lx < float(C.x1) + 3.0 and lz > float(C.z0) - 3.0 and lz < float(C.z1) + 3.0: return false
-	for d in [Vector2(1, 0), Vector2(-1, 0), Vector2(0, 1), Vector2(0, -1)]:
-		if absf(v4.walk_h(lx + d.x, lz + d.y) - h) > 0.6: return false
 	return true
 
 func _spawn_wild() -> void:

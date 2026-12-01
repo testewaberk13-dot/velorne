@@ -1,0 +1,1114 @@
+{
+ "count": 74,
+ "arcs": {
+  "main": "Le Sceau noir",
+  "a1": "Débuts à Brumeval",
+  "a2": "Les Quatre Veilleurs",
+  "a3": "Peuples de la mer",
+  "a4": "Routes commerciales et peuples",
+  "a5": "Créatures et liens",
+  "a6": "Archéologues d'Aether",
+  "a7": "Ombres et corruption",
+  "a8": "Destinées personnelles",
+  "a9": "Épreuves légendaires"
+ },
+ "list": [
+  {
+   "id": "d01",
+   "n": "Les Abysses du Silence",
+   "arc": "a6",
+   "type": "Donjon",
+   "giver": "Orvann, archéologue du temple",
+   "lvl": 76,
+   "kind": "mission narrative",
+   "steps": [
+    "visit",
+    "read",
+    "read",
+    "riddle",
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "d02",
+   "n": "Les Ruines d'Aether",
+   "arc": "a6",
+   "type": "Donjon",
+   "giver": "Eshara, archéologue d'Aether",
+   "lvl": 60,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "riddle",
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q001",
+   "n": "Le registre d'Édran",
+   "arc": "a1",
+   "type": "Personnage",
+   "giver": "edran",
+   "lvl": 2,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q002",
+   "n": "Les lanternes éteintes",
+   "arc": "a1",
+   "type": "Événement",
+   "giver": "Maëlys l'artisane",
+   "lvl": 3,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q003",
+   "n": "Ce que Torven a vu",
+   "arc": "a1",
+   "type": "Mystère",
+   "giver": "torven",
+   "lvl": 4,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q004",
+   "n": "La source amère",
+   "arc": "a1",
+   "type": "Région",
+   "giver": "liora",
+   "lvl": 4,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "item",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q005",
+   "n": "Le coffre de Bérick",
+   "arc": "a1",
+   "type": "Choix",
+   "giver": "berick",
+   "lvl": 5,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "choice"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q006",
+   "n": "Les noms du cimetière",
+   "arc": "a1",
+   "type": "Lieu",
+   "giver": "neria",
+   "lvl": 6,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q007",
+   "n": "La page manquante d'Orlan",
+   "arc": "a1",
+   "type": "Secret",
+   "giver": "orlan",
+   "lvl": 5,
+   "kind": "mission narrative",
+   "steps": [
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q008",
+   "n": "Le souffle du roi",
+   "arc": "a1",
+   "type": "Principale de l'arc",
+   "giver": "selyne",
+   "lvl": 7,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": true
+  },
+  {
+   "id": "q009",
+   "n": "Les cols hurlants",
+   "arc": "a2",
+   "type": null,
+   "giver": "hurlevents",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row3.js",
+   "principale": false
+  },
+  {
+   "id": "q010",
+   "n": "Le géant qui commande au vent",
+   "arc": "a2",
+   "type": null,
+   "giver": "hurlevents",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row3.js",
+   "principale": false
+  },
+  {
+   "id": "q011",
+   "n": "Le message de Selyne",
+   "arc": "a2",
+   "type": "Personnage",
+   "giver": "Ysold, gardienne du refuge",
+   "lvl": 14,
+   "kind": "mission narrative",
+   "steps": [
+    "talk",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q012",
+   "n": "L'écho des cimes",
+   "arc": "a2",
+   "type": "Lieu",
+   "giver": "Orélia, veilleuse des cimes",
+   "lvl": 16,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q013",
+   "n": "Les noms sur la borne",
+   "arc": "a2",
+   "type": "Mystère",
+   "giver": "Morwen, veilleuse du Voile",
+   "lvl": 46,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q014",
+   "n": "Ce qui reste de l'Éclipse",
+   "arc": "a2",
+   "type": "Principale de l'arc",
+   "giver": "Morwen, veilleuse du Voile",
+   "lvl": 48,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": true
+  },
+  {
+   "id": "q015",
+   "n": "Le cœur qui bat trop vite",
+   "arc": "a2",
+   "type": "Région",
+   "giver": "Iska, gardienne des cavernes",
+   "lvl": 70,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q016",
+   "n": "Le dernier Veilleur",
+   "arc": "a2",
+   "type": "Principale de l'arc",
+   "giver": "Iska, gardienne des cavernes",
+   "lvl": 74,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": true
+  },
+  {
+   "id": "q017",
+   "n": "Les noyés de la baie",
+   "arc": "a3",
+   "type": null,
+   "giver": "cote",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q018",
+   "n": "Le capitaine qui ne meurt pas",
+   "arc": "a3",
+   "type": null,
+   "giver": "cote",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q019",
+   "n": "Le chant des baleines",
+   "arc": "a3",
+   "type": null,
+   "giver": "fjord",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row3.js",
+   "principale": false
+  },
+  {
+   "id": "q020",
+   "n": "Le roi des pillards",
+   "arc": "a3",
+   "type": null,
+   "giver": "fjord",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row3.js",
+   "principale": false
+  },
+  {
+   "id": "q021",
+   "n": "Les corsaires des sirènes",
+   "arc": "a3",
+   "type": null,
+   "giver": "archipel",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row4.js",
+   "principale": false
+  },
+  {
+   "id": "q022",
+   "n": "Le chant de Nérissa",
+   "arc": "a3",
+   "type": null,
+   "giver": "archipel",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row4.js",
+   "principale": false
+  },
+  {
+   "id": "q023",
+   "n": "Le journal de la Fortune grise",
+   "arc": "a3",
+   "type": "Mystère",
+   "giver": "Nyméa, capitaine du port",
+   "lvl": 20,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q024",
+   "n": "Le chant de la conque",
+   "arc": "a3",
+   "type": "Principale de l'arc",
+   "giver": "Vess, cheffe de l'archipel",
+   "lvl": 56,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": true
+  },
+  {
+   "id": "q025",
+   "n": "Routes sûres",
+   "arc": "a4",
+   "type": null,
+   "giver": "plaines",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q026",
+   "n": "La couronne de paille",
+   "arc": "a4",
+   "type": null,
+   "giver": "plaines",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q027",
+   "n": "Le sel et le sable",
+   "arc": "a4",
+   "type": null,
+   "giver": "oasis",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q028",
+   "n": "Le djinn qui ment",
+   "arc": "a4",
+   "type": null,
+   "giver": "oasis",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q029",
+   "n": "Les cols gardés",
+   "arc": "a4",
+   "type": null,
+   "giver": "monts",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q030",
+   "n": "Le roi de fer",
+   "arc": "a4",
+   "type": null,
+   "giver": "monts",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q031",
+   "n": "La route du sel",
+   "arc": "a4",
+   "type": "Région",
+   "giver": "Kharim le caravanier",
+   "lvl": 34,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q032",
+   "n": "Le péage de fer",
+   "arc": "a4",
+   "type": "Choix",
+   "giver": "Haldor, seigneur de la forteresse",
+   "lvl": 38,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "choice"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q033",
+   "n": "Le chant des panthères",
+   "arc": "a5",
+   "type": null,
+   "giver": "jungle",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q034",
+   "n": "La reine-serpent",
+   "arc": "a5",
+   "type": null,
+   "giver": "jungle",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q035",
+   "n": "La clochette du nid",
+   "arc": "a5",
+   "type": "Mystère",
+   "giver": "Rhogar l'herboriste",
+   "lvl": 30,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q036",
+   "n": "Celle qui attend",
+   "arc": "a5",
+   "type": "Événement",
+   "giver": "Vaëlys, éclaireuse de Sangvert",
+   "lvl": 32,
+   "kind": "mission narrative",
+   "steps": [
+    "item",
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q037",
+   "n": "Les baleines égarées",
+   "arc": "a5",
+   "type": "Mystère",
+   "giver": "Olyss la baleinière",
+   "lvl": 50,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q038",
+   "n": "Le col des loups",
+   "arc": "a5",
+   "type": "Choix",
+   "giver": "Eirik le colporteur",
+   "lvl": 44,
+   "kind": "mission narrative",
+   "steps": [
+    "visit",
+    "read",
+    "choice"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q039",
+   "n": "Le griffon blessé",
+   "arc": "a5",
+   "type": "Personnage",
+   "giver": "Luthen, dresseur de griffons",
+   "lvl": 58,
+   "kind": "mission narrative",
+   "steps": [
+    "item",
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q040",
+   "n": "Le lien",
+   "arc": "a5",
+   "type": "Principale de l'arc",
+   "giver": "Vaëlys, éclaireuse de Sangvert",
+   "lvl": 58,
+   "kind": "mission narrative",
+   "steps": [
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": true
+  },
+  {
+   "id": "q041",
+   "n": "Éclats chantants",
+   "arc": "a6",
+   "type": null,
+   "giver": "cristal",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q042",
+   "n": "Le cœur de la forêt",
+   "arc": "a6",
+   "type": null,
+   "giver": "cristal",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/bosses.js",
+   "principale": false
+  },
+  {
+   "id": "q043",
+   "n": "Les gardiens endormis",
+   "arc": "a6",
+   "type": null,
+   "giver": "aether",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row4.js",
+   "principale": false
+  },
+  {
+   "id": "q044",
+   "n": "Le dernier gardien",
+   "arc": "a6",
+   "type": null,
+   "giver": "aether",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row4.js",
+   "principale": false
+  },
+  {
+   "id": "q045",
+   "n": "Les mineurs maudits",
+   "arc": "a6",
+   "type": null,
+   "giver": "mines",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row5.js",
+   "principale": false
+  },
+  {
+   "id": "q046",
+   "n": "Le roi sous la montagne",
+   "arc": "a6",
+   "type": null,
+   "giver": "mines",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row5.js",
+   "principale": false
+  },
+  {
+   "id": "q047",
+   "n": "Les gardiens du seuil",
+   "arc": "a6",
+   "type": null,
+   "giver": "temple",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row5.js",
+   "principale": false
+  },
+  {
+   "id": "q048",
+   "n": "L'Oracle enfoui",
+   "arc": "a6",
+   "type": null,
+   "giver": "temple",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row5.js",
+   "principale": false
+  },
+  {
+   "id": "q049",
+   "n": "Ce qui marche dans l'ombre",
+   "arc": "a7",
+   "type": null,
+   "giver": "ombres",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row3.js",
+   "principale": false
+  },
+  {
+   "id": "q050",
+   "n": "Le chevalier qui a trahi l'Aube",
+   "arc": "a7",
+   "type": null,
+   "giver": "ombres",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row3.js",
+   "principale": false
+  },
+  {
+   "id": "q051",
+   "n": "Purifier le sol",
+   "arc": "a7",
+   "type": null,
+   "giver": "corrompues",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row4.js",
+   "principale": false
+  },
+  {
+   "id": "q052",
+   "n": "Le rejeton de Nyx",
+   "arc": "a7",
+   "type": null,
+   "giver": "corrompues",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row4.js",
+   "principale": false
+  },
+  {
+   "id": "q053",
+   "n": "La sève noire",
+   "arc": "a7",
+   "type": "Région",
+   "giver": "Nyra la purificatrice",
+   "lvl": 58,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q054",
+   "n": "Le Sans-Nom",
+   "arc": "a7",
+   "type": "Principale de l'arc",
+   "giver": "Drazek, chef du dernier bastion",
+   "lvl": 62,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": true
+  },
+  {
+   "id": "q055",
+   "n": "Les noms grattés",
+   "arc": "a7",
+   "type": "Mystère",
+   "giver": "Morwen, veilleuse du Voile",
+   "lvl": 62,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "read",
+    "read",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q056",
+   "n": "Le dernier sceau",
+   "arc": "a7",
+   "type": "Principale de l'arc",
+   "giver": "Drazek, chef du dernier bastion",
+   "lvl": 66,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": true
+  },
+  {
+   "id": "q057",
+   "n": "Les rubans du chêne",
+   "arc": "a8",
+   "type": "Personnage",
+   "giver": "liora",
+   "lvl": 8,
+   "kind": "mission narrative",
+   "steps": [
+    "talk",
+    "talk",
+    "visit"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q058",
+   "n": "Le médaillon de Bérick",
+   "arc": "a8",
+   "type": "Choix",
+   "giver": "berick2",
+   "lvl": 10,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "choice"
+   ],
+   "file": "js/aventure_data.js",
+   "principale": false
+  },
+  {
+   "id": "q059",
+   "n": "La carte d'Orlan",
+   "arc": "a8",
+   "type": "Secret",
+   "giver": "orlan",
+   "lvl": 12,
+   "kind": "mission narrative",
+   "steps": [
+    "wait",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q060",
+   "n": "Les voix de Vélorne",
+   "arc": "a8",
+   "type": "Personnage",
+   "giver": "edran",
+   "lvl": 22,
+   "kind": "mission narrative",
+   "steps": [
+    "talk",
+    "talk",
+    "talk",
+    "talk",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q061",
+   "n": "La dernière garde du fossoyeur",
+   "arc": "a8",
+   "type": "Personnage",
+   "giver": "neria",
+   "lvl": 10,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q062",
+   "n": "Les trois lumières de Selyne",
+   "arc": "a8",
+   "type": "Exploration",
+   "giver": "selyne",
+   "lvl": 30,
+   "kind": "mission narrative",
+   "steps": [
+    "visit",
+    "visit",
+    "visit",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q063",
+   "n": "Les dettes de Bérick",
+   "arc": "a8",
+   "type": "Choix",
+   "giver": "berick2",
+   "lvl": 12,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "choice"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q064",
+   "n": "Kaël le chasseur",
+   "arc": "a8",
+   "type": "Personnage",
+   "giver": "kael",
+   "lvl": 9,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q065",
+   "n": "Épreuve du magma",
+   "arc": "a9",
+   "type": null,
+   "giver": "lave",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row5.js",
+   "principale": false
+  },
+  {
+   "id": "q066",
+   "n": "Le cœur de la montagne",
+   "arc": "a9",
+   "type": null,
+   "giver": "lave",
+   "kind": "quête secondaire (SIDEQ)",
+   "steps": [
+    "kill"
+   ],
+   "file": "js/row5.js",
+   "principale": false
+  },
+  {
+   "id": "q067",
+   "n": "L'épreuve du givre",
+   "arc": "a9",
+   "type": "Épreuve",
+   "giver": "odran",
+   "lvl": 80,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q068",
+   "n": "L'épreuve des sables",
+   "arc": "a9",
+   "type": "Épreuve",
+   "giver": "odran",
+   "lvl": 82,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q069",
+   "n": "L'épreuve des âmes",
+   "arc": "a9",
+   "type": "Épreuve",
+   "giver": "odran",
+   "lvl": 84,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q070",
+   "n": "L'épreuve du volcan",
+   "arc": "a9",
+   "type": "Épreuve",
+   "giver": "odran",
+   "lvl": 86,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q071",
+   "n": "L'épreuve des astres",
+   "arc": "a9",
+   "type": "Épreuve",
+   "giver": "odran",
+   "lvl": 88,
+   "kind": "mission narrative",
+   "steps": [
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": false
+  },
+  {
+   "id": "q072",
+   "n": "Le seuil des dragons",
+   "arc": "a9",
+   "type": "Principale de l'arc",
+   "giver": "odran",
+   "lvl": 90,
+   "kind": "mission narrative",
+   "steps": [
+    "read",
+    "kill",
+    "talk"
+   ],
+   "file": "js/aventure_data2.js",
+   "principale": true
+  }
+ ]
+}

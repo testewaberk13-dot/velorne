@@ -28,7 +28,7 @@ func test_les_habitants_du_village_pilote():
 	assert_eq(W.npc("maelle").vdef.id, "maelys", "Maëlle la marchande du jeu = Maëlys du village pilote")
 	for k in ["edran", "torven", "liora"]: assert_true(W.npc(k).npc_name.contains(","), "nom du jeu : " + W.npc(k).npc_name)
 	assert_eq(W.npc("hugues").npc_name, "Hugues, le garde")
-	assert_eq(W.npcs.size(), 13)
+	assert_gte(W.npcs.size(), 13, "13 PNJ (et, depuis B-05, les personnages de l'arc)")
 	for n in W.npcs: assert_not_null(n.figure, n.npc_name + " : panneau 8 directions de jeu3d")
 
 func test_routine_horaire_et_chemin():

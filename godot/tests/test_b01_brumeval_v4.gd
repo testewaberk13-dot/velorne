@@ -28,17 +28,19 @@ func test_village_pilote_charge():
 	for k in ["Pont", "Bassin de la cascade", "Cascade", "Grotte (crevasse derrière la cascade)", "Fontaine (place du village)", "Cercle des Arcanes"]:
 		assert_true(W.pois.has(k), "lieu : " + k)
 	assert_eq(W.v4.roofs.size(), 13, "toits séparés par bâtiment (12) + voûte de la grotte (B-02)")
-	assert_eq(W.v4.instance_total, 26493, "végétation et décors répétés (InstancedMesh de jeu3d)")
+	assert_eq(W.v4.instance_total, 5153, "végétation du village pilote dans son rectangle (InstancedMesh de jeu3d, découpés comme dans jeu3d)")
 	assert_eq(W.v4.D.col.circles.size() + W.v4.D.col.segs.size(), 534 + 81, "collisions du village pilote")
+	assert_gt(W.v4.monde_instances, 30000, "décors du monde du jeu autour du village (kit3d)")
 
 func test_hauteurs_et_collisions_identiques_a_jeu3d():
 	var maxe := 0.0; var bad := 0
 	var B: Dictionary = W.v4.D.water.BRIDGE
 	for c in W.v4.D.checks:
+		if not W.v4.in_local(float(c.x), float(c.z)): continue   # hors du village pilote : monde du jeu (comme jeu3d)
 		# bords du tablier du pont : la grille de 0,5 m lisse la marche entre tablier et lit (les garde-corps y bloquent le passage)
 		var near_bridge := absf(absf(float(c.z) - float(B.z)) - float(B.w)) < 0.5 and float(c.x) > float(B.x0) - 0.5 and float(c.x) < float(B.x1) + 0.5
 		if not near_bridge: maxe = maxf(maxe, absf(W.v4.walk_h(float(c.x), float(c.z)) - float(c.h)))
-		if (W.v4.blocked(float(c.x), float(c.z), 0.32) != "") != (str(c.blocked) != ""): bad += 1
+		if W.v4.in_local(float(c.x), float(c.z)) and (W.v4.blocked(float(c.x), float(c.z), 0.32) != "") != (str(c.blocked) != ""): bad += 1
 	assert_lt(maxe, 0.3, "walkH : écart max %.3f m (grille de 0,5 m ; falaise et grotte comprises)" % maxe)
 	assert_eq(bad, 0, "blocked() : mêmes cases bloquées que jeu3d sur 60 points de contrôle")
 

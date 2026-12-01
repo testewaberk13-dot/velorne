@@ -19,6 +19,17 @@ var buildings := {}               # id → données du bâtiment (json)
 var col_root: StaticBody3D        # collisions de décor (calque 2)
 var door_bodies := {}             # id du bâtiment → CollisionShape3D de la porte (fermée la nuit, B-02)
 var water_mat: StandardMaterial3D
+## Monde du jeu autour du village pilote (export_brumeval_monde.mjs) : hauteurs groundH de jeu3d (Brumeval compris)
+## et masque de blocage hors du village pilote, grille de 0,5 m en coordonnées MONDE.
+var M: Dictionary
+var _mh: PackedFloat32Array
+var _mblk: PackedByteArray
+var _mx0 := -22.0
+var _mz0 := -12.0
+var _mstep := 0.5
+var _mnx := 281
+var _mnz := 281
+var _reach: PackedByteArray
 var lights_data: Array = []
 
 func load_data() -> void:
@@ -34,9 +45,28 @@ func load_data() -> void:
 		for v in row: _h[j * _hn + i] = float(v); i += 1
 		j += 1
 	for b in D.buildings: buildings[b.id] = b
+	if FileAccess.file_exists(DIR + "monde/monde.json"):
+		M = JSON.parse_string(FileAccess.get_file_as_string(DIR + "monde/monde.json"))
+		_mx0 = float(M.x0); _mz0 = float(M.z0); _mstep = float(M.step); _mnx = int(M.nx); _mnz = int(M.nz)
+		_mh = PackedFloat32Array(); _mh.resize(_mnx * _mnz)
+		var jj := 0
+		for row in M.heights:
+			var ii := 0
+			for v in row: _mh[jj * _mnx + ii] = float(v); ii += 1
+			jj += 1
+		_mblk = Marshalls.base64_to_raw(M.blocked_b64)
+		if M.has("reach_b64"): _reach = Marshalls.base64_to_raw(M.reach_b64)
 
-## Hauteur de marche (walkH de jeu3d) en coordonnées LOCALES, interpolée.
+## Hauteur du sol (groundH de jeu3d : walkH du village pilote dedans, monde du jeu autour), coordonnées LOCALES.
 func walk_h(lx: float, lz: float) -> float:
+	if not M.is_empty():
+		var fx := clampf((lx + OX - _mx0) / _mstep, 0.0, _mnx - 1.001); var fz := clampf((lz + OZ - _mz0) / _mstep, 0.0, _mnz - 1.001)
+		var i := int(fx); var j := int(fz); var tx := fx - i; var tz := fz - j
+		return lerpf(lerpf(_mh[j * _mnx + i], _mh[j * _mnx + i + 1], tx), lerpf(_mh[(j + 1) * _mnx + i], _mh[(j + 1) * _mnx + i + 1], tx), tz)
+	return v4_walk_h(lx, lz)
+
+## walkH du village pilote seul (grille exportée de assets/demo/v4).
+func v4_walk_h(lx: float, lz: float) -> float:
 	var fx := clampf((lx - _hx0) / _hstep, 0.0, _hn - 1.001); var fz := clampf((lz - _hz0) / _hstep, 0.0, _hn - 1.001)
 	var i := int(fx); var j := int(fz); var tx := fx - i; var tz := fz - j
 	var a := _h[j * _hn + i]; var b := _h[j * _hn + i + 1]; var c := _h[(j + 1) * _hn + i]; var d := _h[(j + 1) * _hn + i + 1]
@@ -50,6 +80,36 @@ func to_world(lx: float, lz: float, dy := 0.0) -> Vector3: return Vector3(lx + O
 func in_local(lx: float, lz: float) -> bool:
 	return lx > -44 and lx < 37 and lz > -44 and lz < 14 and not (lx > 16 and lz < -12) and not (lx < -17 and lz < -33)
 
+## Zone où valent les règles du village pilote : son rectangle, plus l'emprise des bâtiments qui en débordent (la maison
+## abandonnée, z > 14). Dans jeu3d, la collision du monde du jeu y bloque l'entrée de la maison abandonnée : on la rend
+## accessible ici (voir CHOIX_A_VALIDER.md n° 23).
+func in_v4(lx: float, lz: float) -> bool:
+	if in_local(lx, lz): return true
+	for id in buildings:
+		var b: Dictionary = buildings[id]
+		var c := cos(float(b.rot)); var s := sin(float(b.rot)); var dx := lx - float(b.x); var dz := lz - float(b.z)
+		if absf(dx * c - dz * s) < float(b.w) / 2.0 + 1.0 and absf(dx * s + dz * c) < float(b.d) / 2.0 + 1.6: return true
+	return false
+
+## Case atteignable à pied depuis le départ du héros (masque calculé à l'export sur les collisions et les pentes de jeu3d).
+func reachable(lx: float, lz: float) -> bool:
+	if _reach.is_empty(): return blocked(lx, lz) == ""
+	var i := int(round((lx + OX - _mx0) / _mstep)); var j := int(round((lz + OZ - _mz0) / _mstep))
+	if i < 0 or j < 0 or i >= _mnx or j >= _mnz: return false
+	return _reach[j * _mnx + i] == 1
+
+## Case atteignable la plus proche (anneaux de 0,5 m), avec un filtre facultatif ; Vector2.INF si aucune.
+func nearest_reachable(lx: float, lz: float, max_r := 30.0, ok := Callable()) -> Vector2:
+	if reachable(lx, lz) and (not ok.is_valid() or ok.call(lx, lz)): return Vector2(lx, lz)
+	var rad := 0.5
+	while rad <= max_r:
+		var n := maxi(8, int(rad * 6.0))
+		for k in n:
+			var a := k * TAU / n; var x := lx + cos(a) * rad; var z := lz + sin(a) * rad
+			if reachable(x, z) and (not ok.is_valid() or ok.call(x, z)): return Vector2(x, z)
+		rad += 0.5
+	return Vector2.INF
+
 func river_x(z: float) -> float: return 31.0 + sin(z * 0.055) * 5.0 + sin(z * 0.13) * 1.2
 func on_bridge(lx: float, lz: float) -> bool:
 	var B: Dictionary = D.water.BRIDGE
@@ -58,6 +118,9 @@ func on_bridge(lx: float, lz: float) -> bool:
 ## blocked() de jeu3d (core.js), en coordonnées locales : bord, eau, cercles, segments. Renvoie le type ou "".
 func blocked(lx: float, lz: float, r := 0.32) -> String:
 	if Vector2(lx, lz).length() > float(D.bord): return "bord"
+	if not M.is_empty() and not in_v4(lx, lz):   # monde du jeu autour du village pilote : rectBlocked de jeu3d
+		var i := clampi(int(round((lx + OX - _mx0) / _mstep)), 0, _mnx - 1); var j := clampi(int(round((lz + OZ - _mz0) / _mstep)), 0, _mnz - 1)
+		return "monde" if _mblk[j * _mnx + i] == 1 else ""
 	if not on_bridge(lx, lz) and absf(lx - river_x(lz)) < float(D.water.river_block): return "eau"
 	var P: Dictionary = D.water.POND
 	if Vector2(lx - float(P.x), lz - float(P.z)).length() < float(P.r) - 0.4: return "eau"
@@ -90,6 +153,7 @@ func build(quality := "standard") -> void:
 		roofs[str(c.name).trim_prefix("toit_")] = c
 	_water()
 	_instances(quality)
+	_monde(quality)
 	_terrain_collision()
 	_collisions()
 	lights_data = D.lights
@@ -142,25 +206,72 @@ func _instances(quality: String) -> void:
 		root.add_child(mmi); multimesh_count += 1; instance_total += g.xf.size()
 	lib.free()
 
-## Sol : HeightMapShape3D tiré de walkH (pont en arc compris), calque 1.
+## Sol : HeightMapShape3D tiré de groundH de jeu3d (walkH du village pilote, pont en arc compris ; monde autour), calque 1.
 func _terrain_collision() -> void:
 	var body := StaticBody3D.new(); body.name = "Sol"; body.collision_layer = 1; body.collision_mask = 0
-	var hs := HeightMapShape3D.new(); hs.map_width = _hn; hs.map_depth = _hn; hs.map_data = _h
-	var cs := CollisionShape3D.new(); cs.shape = hs
-	cs.scale = Vector3(_hstep, 1, _hstep)
-	cs.position = Vector3(_hx0 + (_hn - 1) * _hstep * 0.5, 0, _hz0 + (_hn - 1) * _hstep * 0.5)
+	var hs := HeightMapShape3D.new(); var cs := CollisionShape3D.new()
+	if not M.is_empty():
+		hs.map_width = _mnx; hs.map_depth = _mnz; hs.map_data = _mh; cs.shape = hs; cs.scale = Vector3(_mstep, 1, _mstep)
+		cs.position = Vector3(_mx0 - OX + (_mnx - 1) * _mstep * 0.5, 0, _mz0 - OZ + (_mnz - 1) * _mstep * 0.5)
+	else:
+		hs.map_width = _hn; hs.map_depth = _hn; hs.map_data = _h; cs.shape = hs; cs.scale = Vector3(_hstep, 1, _hstep)
+		cs.position = Vector3(_hx0 + (_hn - 1) * _hstep * 0.5, 0, _hz0 + (_hn - 1) * _hstep * 0.5)
 	body.add_child(cs); add_child(body)
+
+## Monde du jeu autour du village pilote (comme jeu3d) : sol et décors kit3d de world3d.js, eau, collisions rectBlocked.
+var monde_instances := 0
+func _monde(quality: String) -> void:
+	if M.is_empty(): return
+	var root := Node3D.new(); root.name = "Monde"; root.position = Vector3(-OX, 0, -OZ); add_child(root)   # coordonnées monde
+	for f in ["monde_sol", "monde_objets"]:
+		var n: Node3D = (load(DIR + "monde/%s.glb" % f) as PackedScene).instantiate(); n.name = f; root.add_child(n)
+	var lib: Node = (load(DIR + "monde/monde_decors.glb") as PackedScene).instantiate()
+	var meshes := {}
+	for mi in lib.find_children("*", "MeshInstance3D", true, false): meshes[str(mi.name)] = (mi as MeshInstance3D).mesh
+	var data = JSON.parse_string(FileAccess.get_file_as_string(DIR + "monde/monde_instances.json"))
+	var groups := {}
+	for it in data.instances:
+		var k := "%s|%s" % [it.mesh, it.colors != null]
+		if not groups.has(k): groups[k] = {"mesh": it.mesh, "xf": [], "cols": [], "colors": it.colors != null}
+		groups[k].xf.append_array(it.xf)
+		if it.colors != null: groups[k].cols.append_array(it.colors)
+	for k in groups:
+		var g: Dictionary = groups[k]
+		var mm := MultiMesh.new(); mm.transform_format = MultiMesh.TRANSFORM_3D; mm.use_colors = g.colors; mm.mesh = meshes[g.mesh]; mm.instance_count = g.xf.size()
+		for i in g.xf.size():
+			var e: Array = g.xf[i]
+			mm.set_instance_transform(i, Transform3D(Basis(Vector3(e[0], e[1], e[2]), Vector3(e[3], e[4], e[5]), Vector3(e[6], e[7], e[8])), Vector3(e[9], e[10], e[11])))
+			if g.colors: var c: Array = g.cols[i]; mm.set_instance_color(i, Color(c[0], c[1], c[2]))
+		var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; root.add_child(mmi); monde_instances += g.xf.size()
+	lib.free()
+	# eau du monde (le shader d'eau de world3d.js n'est pas porté) : carreaux de 2 m là où le sol est creusé, hors du village pilote
+	var wm := StandardMaterial3D.new(); wm.albedo_color = Color(0.16, 0.36, 0.46, 0.85); wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; wm.roughness = 0.45
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES); var nq := 0
+	var x := -70.0
+	while x < 70.0:
+		var z := -70.0
+		while z < 70.0:
+			if not in_local(x + 1.0, z + 1.0) and Vector2(x + 1, z + 1).length() < 70.0 and walk_h(x + 1.0, z + 1.0) < -0.45:
+				for v in [Vector3(x, 0, z), Vector3(x + 2, 0, z), Vector3(x + 2, 0, z + 2), Vector3(x, 0, z), Vector3(x + 2, 0, z + 2), Vector3(x, 0, z + 2)]:
+					st.add_vertex(v + Vector3(0, -0.35, 0))
+				nq += 1
+			z += 2.0
+		x += 2.0
+	if nq > 0:
+		var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = wm; mi.name = "EauMonde"; add_child(mi)
 
 ## Collisions du village pilote : cercles (arbres, rochers, bancs…), segments (murs, clôtures, portes),
 ## rive de la rivière (sauf le pont), étang, bord du monde (rayon 70 m, au pied des montagnes). Calque 2.
 func _collisions() -> void:
 	col_root = StaticBody3D.new(); col_root.name = "Collisions"; col_root.collision_layer = 2; col_root.collision_mask = 0; add_child(col_root)
 	for c in D.col.circles:
+		if not in_v4(float(c.x), float(c.z)): continue   # hors du village pilote : collisions du monde du jeu
 		var sh := CylinderShape3D.new(); sh.radius = float(c.r); sh.height = 3.0
 		var cs := CollisionShape3D.new(); cs.shape = sh; cs.position = Vector3(c.x, walk_h(c.x, c.z) + 1.4, c.z)
 		cs.disabled = bool(c.off); col_root.add_child(cs)
 	for s in D.col.segs:
-		if s.kind == "porte": continue   # verrous de nuit : recréés par bâtiment ci-dessous (B-02)
+		if s.kind == "porte": continue
+		if not in_v4((float(s.ax) + float(s.bx)) / 2.0, (float(s.az) + float(s.bz)) / 2.0): continue   # verrous de nuit : recréés par bâtiment ci-dessous (B-02)
 		var cs := _seg(Vector2(s.ax, s.az), Vector2(s.bx, s.bz), float(s.th), 3.2)
 		cs.disabled = bool(s.off); cs.set_meta("kind", str(s.kind))
 	# verrous de porte (js3d/brumeval3d.js : segment de L2W(b, -0,7, d/2) à L2W(b, 0,7, d/2)), ouverts de jour
@@ -176,8 +287,8 @@ func _collisions() -> void:
 		var z := -75.0
 		while z < 75.0:
 			var z2 := z + 2.0
-			if not (z2 > float(B.z) - float(B.w) and z < float(B.z) + float(B.w)):
-				var rb := float(D.water.river_block)
+			var rb := float(D.water.river_block)
+			if not (z2 > float(B.z) - float(B.w) and z < float(B.z) + float(B.w)) and in_local(river_x(z) + side * rb, z + 1.0):
 				_seg(Vector2(river_x(z) + side * rb, z), Vector2(river_x(z2) + side * rb, z2), 0.12, 4.0)
 			z = z2
 	# garde-fous du pont (la rivière n'est franchissable que par le tablier)
@@ -187,7 +298,20 @@ func _collisions() -> void:
 	var P: Dictionary = D.water.POND
 	var sp := CylinderShape3D.new(); sp.radius = float(P.r) - 0.4; sp.height = 4.0
 	var cp := CollisionShape3D.new(); cp.shape = sp; cp.position = Vector3(P.x, -0.5, P.z); col_root.add_child(cp)
-	# bord du monde : cercle de rayon 70 m, déjà au pied des montagnes (relief > 62 m)
+	# monde du jeu hors du village pilote : cases bloquées de rectBlocked (arbres, rochers, eau), boîtes fusionnées par ligne
+	if not M.is_empty():
+		for j in _mnz:
+			var i := 0
+			while i < _mnx:
+				if _mblk[j * _mnx + i] == 1 and not in_v4(_mx0 + i * _mstep - OX, _mz0 + j * _mstep - OZ):
+					var i0 := i
+					while i < _mnx and _mblk[j * _mnx + i] == 1 and not in_v4(_mx0 + i * _mstep - OX, _mz0 + j * _mstep - OZ): i += 1
+					var xa := _mx0 + i0 * _mstep - OX - _mstep * 0.5; var xb := _mx0 + (i - 1) * _mstep - OX + _mstep * 0.5; var zz := _mz0 + j * _mstep - OZ
+					if Vector2((xa + xb) * 0.5, zz).length() < float(D.bord) + 2.0:
+						var bs := BoxShape3D.new(); bs.size = Vector3(xb - xa, 3.0, _mstep)
+						var bc := CollisionShape3D.new(); bc.shape = bs; bc.position = Vector3((xa + xb) * 0.5, walk_h((xa + xb) * 0.5, zz) + 1.2, zz); col_root.add_child(bc)
+				else: i += 1
+	# bord du monde : cercle de rayon 70 m (limite provisoire de la zone, en attendant le monde complet)
 	var n := 48
 	for k in n:
 		var a0 := k * TAU / n; var a1 := (k + 1) * TAU / n

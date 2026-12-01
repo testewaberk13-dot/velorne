@@ -27,7 +27,8 @@ func test_pnj_noms_roles_positions():
 	assert_almost_eq(t.global_position.x, 1472.0 / 32.0, 0.01); assert_almost_eq(t.global_position.z, 1926.4 / 32.0, 0.01)
 	assert_eq(W.npc("orvael").role, "archmage"); assert_eq(W.npc("kaelen").role, "master")
 	assert_eq(W.npc("aldric").role, "guard"); assert_eq(W.npc("isolde").role, "mage")
-	for n in W.npcs: assert_true(W.village.has_point(Vector2(n.global_position.x, n.global_position.z)), n.npc_name + " dans le village")
+	for k in ["theobald", "orvael", "kaelen", "borin", "maelle", "isolde", "aldric"]:
+		var n: P2Npc = W.npc(k); assert_true(W.village.has_point(Vector2(n.global_position.x, n.global_position.z)), n.npc_name + " dans le village")
 
 func test_parler_avec_la_touche_g_et_accepter_la_quete():
 	await _go_near("theobald")

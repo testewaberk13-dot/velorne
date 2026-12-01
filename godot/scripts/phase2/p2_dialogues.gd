@@ -15,8 +15,18 @@ func talk(n: P2Npc) -> void:
 	if not n.vdef.is_empty():
 		n.talking = true
 		if not w.ui.closed.is_connected(_end_talk.bind(n)): w.ui.closed.connect(_end_talk.bind(n), CONNECT_ONE_SHOT)
+	# B-05 : étape de mission, mission à proposer, personnage de l'arc (narrNpcTalk / interact de jeu3d)
+	if w.narr:
+		var fb := Callable()
+		if n.role == "bru" or not n.vdef.is_empty(): fb = func(): bru_say(n)
+		elif n.key in ["theobald", "orvael", "kaelen", "aldric", "isolde", "borin", "maelle"]: fb = func(): _usual(n, q)
+		if n.role == "narr" or n.narr != "" or w.narr.has_offer_or_step(n):
+			if w.narr.npc_talk(n, fb): return
 	if n.role == "bru":
 		bru_say(n); return
+	_usual(n, q)
+
+func _usual(n: P2Npc, q: P2IntroQuest) -> void:
 	match n.key:
 		"theobald": _theobald(n, q)
 		"orvael": _orvael(n, q)

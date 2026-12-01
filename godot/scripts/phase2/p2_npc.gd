@@ -12,6 +12,8 @@ var figure: P2Figure        # B-03 : panneau 8 directions de jeu3d (sinon silhou
 var label: Label3D
 var bubble: Label3D
 # ---- habitant du village pilote (B-03) : routine horaire de js3d/brumevalLife.js
+var narr := ""               # B-05 : personnage de l'arc (NARR_NPCS de jeu3d)
+var narr_def := {}
 var vdef := {}              # définition (id, name, title, sheet, home, start, speed, sched)
 var entry = null
 var act := "idle"
