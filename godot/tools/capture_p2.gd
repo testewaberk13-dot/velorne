@@ -87,3 +87,23 @@ func mode_quete() -> void:
 	await talk("kaelen"); print("quête terminée : ", W.quest.is_done(), " xp ", W.hero.xp, " or ", W.hero.gold)
 	await shot("p2_05_fin_kaelen"); W.ui.close()
 	await key(KEY_J); await frames(3); await shot("p2_05_journal_termine")
+func mode_ennemis() -> void:
+	W.quest.step = P2IntroQuest.DONE
+	var g: P1Enemy = null; var s: P1Enemy = null
+	for e in W.wild:
+		if g == null and e.name.begins_with("goblin"): g = e
+		if s == null and e.name.begins_with("slime"): s = e
+	await view(Vector3(48, 0.5, 40), PI, -0.5, 14.0); await shot("p2_06_ennemis_au_nord_du_village")
+	await view(s.global_position + Vector3(0, 0.3, 6), 0.0, -0.35, 6.0); await shot("p2_06_slimes_patrouille")
+	W.hero.global_position = g.global_position + Vector3(-3.5, 0.3, 0); W.cam.yaw = -PI / 2
+	await frames(70); print("gobelin : ", g.ai.NAMES[g.ai.state], " PV héros ", W.hero.health.value)
+	await shot("p2_06_gobelin_poursuite_attaque")
+	for i in 6:
+		W.hero.weapons.attack(false); await frames(10)
+	print("gobelin PV ", g.target.hp, " / ", g.target.max_hp)
+	await shot("p2_06_barre_de_vie_degats")
+	for i in 80:
+		if not g.is_alive(): break
+		W.hero.weapons.attack(false); await frames(10)
+	print("gobelin vivant : ", g.is_alive())
+	await shot("p2_06_gobelin_vaincu")

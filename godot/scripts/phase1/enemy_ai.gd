@@ -25,10 +25,15 @@ class AggroComponent extends RefCounted:
 	var detect := 9.0
 	var leash := 20.0
 	var hurt_aggro := false
+	var safe_zone: Callable          # P2-06 : zone sûre (Vector3 → bool) ; vide = aucune zone (Phase 1 inchangée)
+	func _in_safe(hero: Node3D) -> bool:
+		return safe_zone.is_valid() and safe_zone.call(hero.global_position)
 	func detects(me: Node3D, hero: Node3D) -> bool:
+		if _in_safe(hero): return false
 		var d := me.global_position.distance_to(hero.global_position)
 		return hurt_aggro or d <= detect
 	func lost(me: Node3D, hero: Node3D, home: Vector3) -> bool:
+		if _in_safe(hero): return true
 		return hero.global_position.distance_to(home) > leash and not hurt_aggro
 
 ## Profil d'attaque : couleur du télégraphe, forme (mêlée, charge, tir, zone), portée, armé, recharge, dégâts.

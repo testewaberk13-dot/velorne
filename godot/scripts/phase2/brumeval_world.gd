@@ -57,6 +57,7 @@ func _build_extras() -> void:
 func _spawn_actors() -> void:
 	_load_families()
 	_spawn_npcs()
+	_spawn_wild()
 
 # ------------------------------------------------------------------ terrain
 ## Code du sol au sommet (x, y) en tuiles : 0 terre, 1 herbe, 2 eau (données de jeu3d + ruisseau PROPOSITION).
@@ -482,3 +483,45 @@ func _physics_process(_dt: float) -> void:
 		_inside_village = false
 	else:
 		_inside_village = true
+
+# ------------------------------------------------------------------ ennemis autour du village (P2-06)
+## Zone sûre canon de jeu3d (js/phaseA.js SAFE_ZONES « brumeval », tuiles [26, 48, 72, 72]) : les monstres
+## ordinaires n'y entrent pas et n'y attaquent pas.
+const SAFE_RECT := Rect2(26, 48, 46, 24)
+## Profils d'IA par type (comportements de test ; dégâts, PV, vitesses = données de jeu3d).
+const WILD_PROFILES := {
+	"slime": {"kind": "melee", "color": "jaune", "detect": 7.0},
+	"bee": {"kind": "charge", "color": "bleu", "detect": 8.0},
+	"snake": {"kind": "melee", "color": "jaune", "detect": 7.0},
+	"goblin_rogue": {"kind": "melee", "color": "jaune", "flee": 0.25, "detect": 9.0},
+	"orc_warrior": {"kind": "slam", "color": "rouge", "windup_k": 2.0, "detect": 9.0},
+	"lizard_spearman": {"kind": "melee", "color": "rouge", "windup_k": 1.8, "detect": 9.0},
+	"dark_mage": {"kind": "shoot", "color": "bleu", "keep": 4.0, "detect": 11.0},
+	"eyeball": {"kind": "melee", "color": "jaune", "detect": 8.0},
+}
+const WILD_COLORS := {"slime": Color(0.45, 0.75, 0.35), "bee": Color(0.95, 0.8, 0.2), "snake": Color(0.35, 0.55, 0.25),
+	"goblin_rogue": Color(0.4, 0.6, 0.3), "orc_warrior": Color(0.35, 0.5, 0.3), "lizard_spearman": Color(0.3, 0.55, 0.5),
+	"dark_mage": Color(0.35, 0.2, 0.5), "eyeball": Color(0.85, 0.75, 0.8)}
+const WILD_RESPAWN_S := 20.0         # paramètre de test (réapparition)
+var wild: Array[P1Enemy] = []
+
+func in_safe_zone(p: Vector3) -> bool:
+	return SAFE_RECT.has_point(Vector2(p.x, p.z))
+
+func _spawn_wild() -> void:
+	var rng := RandomNumberGenerator.new(); rng.seed = 2208
+	for sp in D.spawns:
+		var kind: String = sp.kind
+		var path := "res://data/res/ennemis/%s.tres" % kind
+		if not ResourceLoader.exists(path): continue
+		var ed: EnemyData = load(path)
+		for i in int(sp.n):
+			var a := rng.randf() * TAU; var r := rng.randf() * float(sp.r) / 32.0
+			var x := float(sp.x) / 32.0 + cos(a) * r; var z := float(sp.y) / 32.0 + sin(a) * r
+			var e := P1Enemy.new(); e.name = "%s_%d" % [kind, wild.size()]; add_child(e)
+			e.setup(ed, Vector3(x, ground_y(x, z) + 0.05, z), WILD_COLORS.get(kind, Color(0.5, 0.5, 0.5)), false)
+			e.hero = hero; e.respawn_s = WILD_RESPAWN_S
+			bridge.register_enemy(e)
+			var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, hero, WILD_PROFILES.get(kind, {"kind": "melee"}))
+			ai.aggro.safe_zone = in_safe_zone
+			wild.append(e)
