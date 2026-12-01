@@ -33,6 +33,7 @@ catalog_environment = "Ligne de glace + fragments."
 catalog_upgrades = "Longueur, force explosion."
 catalog_interactions = "Terre (plus profonde), Feu (vapeur)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Fracture hivernale"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.367"
 source_code = "(P, E) => { const p = PALS.glace, a = E.a, c = Math.cos(a), s = Math.sin(a), x0 = P.x + c * 12, y0 = P.y + s * 8, LEN = 240, pts = [[0, 0]]; sfx('glace_c'); let d = 0, off = 0; while (d < LEN) { d += rnd(14, 24); off = clamp(off + rnd(-9, 9), -14, 14); pts.push([d, off]); } let boom = false; const wp = (q) => [x0 + c * q[0] - s * q[1], y0 + s * q[0] * 1 + c * q[1] * 0.6 + s * 0];

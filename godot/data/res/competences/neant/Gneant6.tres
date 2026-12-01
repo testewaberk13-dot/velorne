@@ -33,6 +33,7 @@ catalog_environment = "Zone de vide."
 catalog_upgrades = "Distance, zone, multi-pas."
 catalog_interactions = "Espace (très fort), Ombre (plus furtif)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Marche du vide"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1718"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

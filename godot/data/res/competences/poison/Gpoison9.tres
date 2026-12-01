@@ -33,6 +33,7 @@ catalog_environment = "Zone toxique."
 catalog_upgrades = "Nombre de têtes, durée, poison."
 catalog_interactions = "Nature (plus organique), Chaos (plus chaotique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Hydre toxique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1621"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

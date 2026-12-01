@@ -33,6 +33,7 @@ catalog_environment = "Zone toxique."
 catalog_upgrades = "Densité, durée, contagion."
 catalog_interactions = "Vent (propagation), Eau (plus large)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Nuage putride"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1530"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

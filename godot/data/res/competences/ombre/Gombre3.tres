@@ -33,6 +33,7 @@ catalog_environment = "Aucun majeur."
 catalog_upgrades = "Durée, opacité, mobilité."
 catalog_interactions = "Illusion (plus trompeur), Vide (quasi invisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Voile de la nuit"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1271"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

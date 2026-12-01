@@ -33,6 +33,7 @@ catalog_environment = "Flaque à la fin."
 catalog_upgrades = "Absorption, renvoi, durée."
 catalog_interactions = "Métal (plus solide), Ombre (plus sombre)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Bouclier de sang"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1459"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

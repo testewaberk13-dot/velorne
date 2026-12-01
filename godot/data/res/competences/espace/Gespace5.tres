@@ -33,6 +33,7 @@ catalog_environment = "Trace."
 catalog_upgrades = "Distance, multi-pas, zone."
 catalog_interactions = "Temps (plus fluide), Ombre (plus furtif)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pas dimensionnel"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2933"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

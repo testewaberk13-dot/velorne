@@ -33,6 +33,7 @@ catalog_environment = "Cristaux au sol après brisure."
 catalog_upgrades = "Durée, solidité, multi-cibles."
 catalog_interactions = "Feu (fonte rapide), Vide (plus fragile)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Prison des mille cristaux"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.315"
 source_code = "(P, E) => {

@@ -33,6 +33,7 @@ catalog_environment = "Ombre résiduelle."
 catalog_upgrades = "Dégâts, portée d’apparition."
 catalog_interactions = "Sang (plus sanglant), Démoniaque (plus cruel)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Poignard des ténèbres"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1284"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

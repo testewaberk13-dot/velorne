@@ -33,6 +33,7 @@ catalog_environment = "Zone de ronces."
 catalog_upgrades = "Densité, dégâts, durée."
 catalog_interactions = "Poison (toxiques), Feu (brûlent)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Ronces du jugement"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.911"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

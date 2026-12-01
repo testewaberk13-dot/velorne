@@ -33,6 +33,7 @@ catalog_environment = "Traces de magma."
 catalog_upgrades = "Nombre, durée, solidité."
 catalog_interactions = "Feu (plus chaudes), Métal (plus dures)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Chaînes de magma"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1170"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

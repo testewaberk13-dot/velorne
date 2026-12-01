@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Dégâts, durée de marque, multi-marques."
 catalog_interactions = "Chaos (effets aléatoires), Runique (marque renforcée)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Marque du tonnerre"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.464"
 source_code = "(P, E) => { const t = E.t; if (!t || t.dead) { toast('Aucune cible à marquer', '#ffe066'); P.mp += 0; return; } sfx('foudre_c'); xstat(P, t, 'vuln', 'foudre', 2.2); mfx({ life: 2.2, x: t.x, y: t.y, big: 1, passes: ['glow'], boom: 0,

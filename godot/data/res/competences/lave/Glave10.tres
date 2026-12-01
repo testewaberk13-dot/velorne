@@ -33,6 +33,7 @@ catalog_environment = "Terrain volcanique temporaire."
 catalog_upgrades = "Zone, durée, force."
 catalog_interactions = "Terre (plus de roches), Chaos (éruptions aléatoires)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Cœur du cataclysme"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1222"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

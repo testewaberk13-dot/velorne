@@ -1,10 +1,70 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/summon_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_4"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_5"]
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+summon_id = "phenix_flamme"
+count = 1
+lifetime_s = 2.2
+uses_slot = false
+damage_mult = 1.25
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"before_s": 0.45,
+"distance_m": 7.1875,
+"fly_s": 0.95,
+"hit_radius_m": 0.625,
+"kb": 150.0,
+"min_distance_m": 1.25,
+"role": "phenix",
+"step_m": 0.625
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_3")
+radius_m = 1.875
+duration_s = 0.0
+tick_s = 0.0
+offset_m = 0.0
+damage_mult = 1.9
+element = "feu"
+delay_s = 1.4
+max_targets = 0
+magic = true
+extra = {
+"kb": 230.0,
+"role": "explosion"
+}
+
+[sub_resource type="Resource" id="sub_8"]
+script = ExtResource("ext_4")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_5")
 id = "F7"
 family = "feu"
 slot = "C7"
@@ -19,8 +79,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = false
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_6"), SubResource("sub_7"), SubResource("sub_8")])
+has_code_effect = false
 catalog_concept = "Phénix de pure flamme qui traverse et explose."
 catalog_mechanic = "Invocation offensive en ligne + explosion finale."
 catalog_function = "Invocation → survol d’une trajectoire → explosion à l’arrivée."
@@ -33,6 +93,7 @@ catalog_environment = "Ligne brûlée + pluie de braises."
 catalog_upgrades = "Taille, second passage, braises explosives."
 catalog_interactions = "Lumière (purifiant), Âmes (âmes de feu)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Phénix incandescent"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.95"
 source_code = "cast(P, E) {

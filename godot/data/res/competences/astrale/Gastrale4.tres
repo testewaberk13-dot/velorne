@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Nombre, durée, force."
 catalog_interactions = "Âmes (très fort), Sang (plus viscéral)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Lien astral"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3056"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

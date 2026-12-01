@@ -33,6 +33,7 @@ catalog_environment = "Forêt massive temporaire."
 catalog_upgrades = "Taille, durée, force."
 catalog_interactions = "Temps (durée), Lumière (plus sacré)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Réveil de l’Arbre-Monde"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.950"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

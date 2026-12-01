@@ -1,10 +1,49 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+radius_m = 1.8125
+duration_s = 1.8
+tick_s = 0.4
+offset_m = 0.0
+damage_mult = 0.8
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"hits_at": [0.35, 0.75, 1.15, 1.55],
+"kb": 20.0,
+"pull": 110.0,
+"role": "danse"
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_4")
 id = "F2"
 family = "feu"
 slot = "C2"
@@ -19,8 +58,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = false
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6")])
+has_code_effect = false
 catalog_concept = "Tourbillon de feu vivant autour du joueur qui frappe plusieurs fois."
 catalog_mechanic = "Zone circulaire. 3-4 hits en 1,8 s. Brûlure."
 catalog_function = "Rubans de feu tournent de façon irrégulière autour du personnage."
@@ -33,6 +72,7 @@ catalog_environment = "Cercle calciné 3-4 s."
 catalog_upgrades = "Plus de rubans, durée/rayon augmentés, braises explosives."
 catalog_interactions = "Nature (braises végétales), Foudre (arcs dans les rubans)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Danse des flammes"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.30"
 source_code = "cast(P, E) {

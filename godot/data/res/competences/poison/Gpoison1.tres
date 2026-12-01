@@ -33,6 +33,7 @@ catalog_environment = "Petite zone toxique."
 catalog_upgrades = "Poison, diffusion, multi-dards."
 catalog_interactions = "Nature (plus organique), Sang (plus virulent)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Dard toxique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1517"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -1,10 +1,66 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+radius_m = 1.375
+duration_s = 5.8
+tick_s = 0.5
+offset_m = 0.0
+damage_mult = 0.4
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"grow_s": 3.0,
+"kb": 0.0,
+"radius_grow_m": 0.5,
+"role": "fournaise",
+"start_s": 0.15,
+"stop_k": 0.97
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "slow"
+duration_s = 1.2
+power = 0.4
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "ralentissement"
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_4")
 id = "F4"
 family = "feu"
 slot = "C4"
@@ -19,8 +75,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = false
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7")])
+has_code_effect = false
 catalog_concept = "Le sol devient une plaie brûlante persistante."
 catalog_mechanic = "Zone au sol 5-6 s. Dégâts continus + légère propagation."
 catalog_function = "Frappe le sol → fissure brûlante → stabilisation."
@@ -33,6 +89,7 @@ catalog_environment = "Zone calcinée + propagation visuelle."
 catalog_upgrades = "Durée, propagation, braises explosives."
 catalog_interactions = "Terre (fissures plus profondes), Lave (devient coulée)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Fournaise terrestre"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.56"
 source_code = "cast(P, E) {

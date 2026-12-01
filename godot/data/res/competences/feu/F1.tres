@@ -1,10 +1,77 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/projectile_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_4"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_5"]
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+speed_mps = 3.75
+range_m = 12.5813
+count = 1
+spread_deg = 0.0
+pierce = 0
+homing = true
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"accel_mps2": 10.3125,
+"aim_dy_m": -0.3125,
+"hit_radius_m": 0.28125,
+"life_s": 1.4,
+"max_speed_mps": 10.625,
+"note_portee": "range_m = distance d'un vol en ligne droite de 1,4 s (120 → 340 px/s) ; la boule s'arrête au temps, pas à la distance",
+"role": "boule",
+"spawn_dy_m": -0.0625,
+"spawn_fwd_x_m": 0.5625,
+"spawn_fwd_y_m": 0.375,
+"turn_rad_s": 1.5,
+"wobble": 0.8,
+"wobble_freq": 9.0
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_3")
+radius_m = 1.0625
+duration_s = 0.0
+tick_s = 0.0
+offset_m = 0.0
+damage_mult = 1.2
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"kb": 100.0,
+"role": "explosion"
+}
+
+[sub_resource type="Resource" id="sub_8"]
+script = ExtResource("ext_4")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_5")
 id = "F1"
 family = "feu"
 slot = "C1"
@@ -19,8 +86,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = false
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_6"), SubResource("sub_7"), SubResource("sub_8")])
+has_code_effect = false
 catalog_concept = "Premier souffle de destruction. Boule de feu concentrée, rapide et agressive."
 catalog_mechanic = "Projectile direct à légère courbe. Explosion courte + brûlure légère."
 catalog_function = "Accumulation rapide dans la main → projection. Accélère en vol. Explosion + 6-8 braises."
@@ -33,6 +100,7 @@ catalog_environment = "Traces scorched + braises 1,5 s."
 catalog_upgrades = "Plus de braises, explosion plus large, brûlure renforcée, traînée de feu."
 catalog_interactions = "Lave (braises persistantes), Vent (trajectoire chaotique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Brasier initial"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.17"
 source_code = "cast(P, E) {

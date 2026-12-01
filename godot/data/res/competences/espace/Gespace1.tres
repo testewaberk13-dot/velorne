@@ -33,6 +33,7 @@ catalog_environment = "Portail résiduel."
 catalog_upgrades = "Distance, multi-portails, durée."
 catalog_interactions = "Temps (plus stable), Ombre (plus furtif)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Portail mineur"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2881"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

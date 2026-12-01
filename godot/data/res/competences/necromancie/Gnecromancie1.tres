@@ -33,6 +33,7 @@ catalog_environment = "Os au sol."
 catalog_upgrades = "Fragments, invocation, multi-traits."
 catalog_interactions = "Terre (plus solides), Poison (plus toxiques)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Trait d’os"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2061"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

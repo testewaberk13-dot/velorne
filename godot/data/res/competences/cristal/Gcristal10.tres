@@ -33,6 +33,7 @@ catalog_environment = "Terrain de cristal long."
 catalog_upgrades = "Zone, durée, force."
 catalog_interactions = "Glace (plus froid), Lumière (plus brillant)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Royaume de cristal"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3270"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

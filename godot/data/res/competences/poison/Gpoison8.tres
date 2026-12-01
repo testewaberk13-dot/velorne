@@ -33,6 +33,7 @@ catalog_environment = "Zone de miasme."
 catalog_upgrades = "Force, durée, rayon."
 catalog_interactions = "Malédiction (très fort), Vide (plus absurde)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Miasme ancestral"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1608"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

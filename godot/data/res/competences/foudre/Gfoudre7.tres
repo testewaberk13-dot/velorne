@@ -33,6 +33,7 @@ catalog_environment = "Scorchmarks en cercle."
 catalog_upgrades = "Taille, dégâts, durée."
 catalog_interactions = "Métal (plus solide), Gravité (plus difficile de sortir)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Cage de foudre"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.503"
 source_code = "(P, E) => {

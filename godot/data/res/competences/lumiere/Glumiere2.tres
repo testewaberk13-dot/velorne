@@ -33,6 +33,7 @@ catalog_environment = "Zone de lumière."
 catalog_upgrades = "Flash, dégâts, multi-orbes."
 catalog_interactions = "Illusion (très fort), Ombre (révélation)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Orbe de révélation"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2486"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

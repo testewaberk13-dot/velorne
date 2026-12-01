@@ -33,6 +33,7 @@ catalog_environment = "Terrain vibrant long."
 catalog_upgrades = "Zone, force, durée."
 catalog_interactions = "Vide (plus absurde), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Silence final"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3406"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Plumes de braise"
 catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.114"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;

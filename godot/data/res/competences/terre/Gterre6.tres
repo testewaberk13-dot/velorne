@@ -33,6 +33,7 @@ catalog_environment = "Plaques au sol à la fin."
 catalog_upgrades = "Défense, durée, moins de malus."
 catalog_interactions = "Métal (plus résistante), Lave (plus chaude)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Carapace du titan"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.762"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

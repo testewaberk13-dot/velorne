@@ -33,6 +33,7 @@ catalog_environment = "Flaque de sang."
 catalog_upgrades = "Drain, tranchant, multi-lames."
 catalog_interactions = "Ombre (plus sombre), Nature (plus organique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Lame de sang"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1381"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Mur temporaire."
 catalog_upgrades = "Solidité, effets, taille."
 catalog_interactions = "Terre (plus solide), Métal (plus dur)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Mur runique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3626"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

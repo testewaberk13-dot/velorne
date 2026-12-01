@@ -33,6 +33,7 @@ catalog_environment = "Trace de feuilles."
 catalog_upgrades = "Vitesse, force, durée."
 catalog_interactions = "Gravité (plus attractif), Chaos (trajectoire folle)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Cyclone chasseur"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.613"
 source_code = "(P, E) => {

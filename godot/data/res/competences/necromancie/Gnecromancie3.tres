@@ -33,6 +33,7 @@ catalog_environment = "Os à la fin."
 catalog_upgrades = "Durée, force, multi-squelettes."
 catalog_interactions = "Métal (mieux armés), Feu (enflammés)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Invocation de squelette"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2087"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

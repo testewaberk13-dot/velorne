@@ -33,6 +33,7 @@ catalog_environment = "Traces de magma."
 catalog_upgrades = "Durée, résistance, dégâts."
 catalog_interactions = "Terre (plus massif), Feu (plus chaud)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Titan magmatique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1209"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

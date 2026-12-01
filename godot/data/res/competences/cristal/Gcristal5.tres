@@ -33,6 +33,7 @@ catalog_environment = "Cristaux au sol."
 catalog_upgrades = "Densité, éclats, zone."
 catalog_interactions = "Glace (plus froid), Foudre (plus électrique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pluie de cristaux"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3205"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

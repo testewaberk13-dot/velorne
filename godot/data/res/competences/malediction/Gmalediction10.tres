@@ -33,6 +33,7 @@ catalog_environment = "Terrain maudit temporaire."
 catalog_upgrades = "Zone, force, durée."
 catalog_interactions = "Chaos (imprévisible), Vide (plus absurde)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Apocalypse maudite"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2042"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

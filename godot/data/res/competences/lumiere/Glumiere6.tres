@@ -33,6 +33,7 @@ catalog_environment = "Zone de lumière."
 catalog_upgrades = "Largeur, dégâts, purification."
 catalog_interactions = "Foudre (plus électrique), Astrale (plus spirituel)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Colonne de lumière"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2538"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

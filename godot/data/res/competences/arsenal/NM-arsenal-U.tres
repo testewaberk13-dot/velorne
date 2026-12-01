@@ -33,6 +33,7 @@ catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Testament du Roi déchu"
 catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.470"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;

@@ -33,6 +33,7 @@ catalog_environment = "Rune au sol."
 catalog_upgrades = "Durée, force, multi-runes."
 catalog_interactions = "Malédiction (renforcé), Métal (plus solide)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Rune d’entrave"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3587"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Sol trempé + objets déplacés."
 catalog_upgrades = "Hauteur, force, longueur."
 catalog_interactions = "Terre (emporte plus de débris), Lave (vapeur explosive)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Marée déferlante"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.205"
 source_code = "(P, E) => {

@@ -33,6 +33,7 @@ catalog_environment = "Plaques au sol."
 catalog_upgrades = "Défense, durée, moins de malus."
 catalog_interactions = "Terre (plus lourde), Foudre (conductrice)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Armure forgée"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1047"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

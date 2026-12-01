@@ -33,6 +33,7 @@ catalog_environment = "Zone temporelle longue."
 catalog_upgrades = "Zone, durée, force."
 catalog_interactions = "Espace (très fort), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Arrêt du temps"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2726"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

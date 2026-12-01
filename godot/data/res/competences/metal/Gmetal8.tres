@@ -33,6 +33,7 @@ catalog_environment = "Chaînes au sol."
 catalog_upgrades = "Nombre, solidité, durée."
 catalog_interactions = "Foudre (électriques), Sang (liens de sang)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Prison des chaînes"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1060"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

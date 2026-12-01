@@ -33,6 +33,7 @@ catalog_environment = "Traces de runes."
 catalog_upgrades = "Nombre, durée, force."
 catalog_interactions = "Sang (plus viscéral), Âmes (plus fort)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Marionnettes maudites"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2003"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

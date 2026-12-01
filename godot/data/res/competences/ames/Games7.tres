@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Distance, durée, furtivité."
 catalog_interactions = "Ombre (plus furtif), Espace (plus loin)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Marche des esprits"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1867"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

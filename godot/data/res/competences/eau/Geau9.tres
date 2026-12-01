@@ -33,6 +33,7 @@ catalog_environment = "Flaque large + débris."
 catalog_upgrades = "Hauteur, largeur, dégâts."
 catalog_interactions = "Gravité (retombée plus dure), Nature (débris végétaux)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Colonne du Léviathan"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.257"
 source_code = "(P, E) => {

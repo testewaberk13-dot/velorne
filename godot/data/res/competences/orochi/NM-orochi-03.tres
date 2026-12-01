@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "Les huit têtes fixent brièvement une cible. Le joueur voit ses ouvertures d'attaque et la prochaine compétence Orochi gagne un bonus si elle touche une zone exposée."
-catalog_visual = "Huit iris différents s'allument successivement ; aucune paralysie gratuite."
+catalog_function = "[PROPOSITION] Trois têtes s'allongent à grande vitesse et cherchent chacune un ennemi. Elles traversent leur première cible, puis la marquent : la prochaine Morsure du premier chef sur une cible marquée inflige son impact de suivi."
+catalog_visual = "[PROPOSITION] Trois cous qui s'étirent comme des ressorts, trajectoires courbes lisibles, mâchoires qui claquent en traversant ; marque rituelle dorée qui reste sur la cible."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Les huit têtes fixent brièvement une cible. Le joueur voit ses ouvertures d'attaque et la prochaine compétence Orochi gagne un bonus si elle touche une zone exposée.",
+"visual": "Huit iris différents s'allument successivement ; aucune paralysie gratuite."
+},
+"nom_document": "Regard des huit",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.52"
+}
 catalog_name = "Regard des huit"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.52"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.52"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

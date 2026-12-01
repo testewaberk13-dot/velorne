@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "La conscience partage brièvement sa perception : révèle les ouvertures d'attaque, les trajectoires dangereuses et les points vulnérables visibles. Ne révèle pas les secrets narratifs automatiquement."
-catalog_visual = "Les yeux du joueur deviennent rouges ; contours d'ennemis brièvement soulignés."
+catalog_function = "[PROPOSITION] Les yeux du joueur s'allument en rouge : un éclair blanc et rouge frappe instantanément la cible lointaine et l'expose."
+catalog_visual = "[PROPOSITION] Yeux rouges lumineux, éclair instantané blanc et rouge, cible auréolée d'un halo d'exposition ; aucun temps de vol."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "La conscience partage brièvement sa perception : révèle les ouvertures d'attaque, les trajectoires dangereuses et les points vulnérables visibles. Ne révèle pas les secrets narratifs automatiquement.",
+"visual": "Les yeux du joueur deviennent rouges ; contours d'ennemis brièvement soulignés."
+},
+"nom_document": "Regard de l'Ancien",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.712"
+}
 catalog_name = "Regard de l'Ancien"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.712"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.712"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

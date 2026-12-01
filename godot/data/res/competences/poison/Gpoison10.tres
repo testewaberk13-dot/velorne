@@ -33,6 +33,7 @@ catalog_environment = "Terrain entièrement toxique temporairement."
 catalog_upgrades = "Zone, durée, force."
 catalog_interactions = "Chaos (imprévisible), Malédiction (renforcé)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Apocalypse putride"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1634"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

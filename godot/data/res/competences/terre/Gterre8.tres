@@ -33,6 +33,7 @@ catalog_environment = "Pilier temporaire."
 catalog_upgrades = "Hauteur, largeur, solidité."
 catalog_interactions = "Nature (végétalisé), Métal (renforcé)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pilier ascendant"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.788"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

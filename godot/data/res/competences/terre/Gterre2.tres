@@ -33,6 +33,7 @@ catalog_environment = "Mur temporaire."
 catalog_upgrades = "Hauteur, largeur, solidité."
 catalog_interactions = "Métal (renforcé), Nature (racines)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Rempart tellurique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.710"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Trace astrale."
 catalog_upgrades = "Force, multi-projections, durée."
 catalog_interactions = "Âmes (très fort), Lumière (plus pure)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Projection astrale"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3017"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

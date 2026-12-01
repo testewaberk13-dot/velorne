@@ -33,6 +33,7 @@ catalog_environment = "Runes au sol."
 catalog_upgrades = "Distance, multi-runes, durée."
 catalog_interactions = "Espace (très fort), Temps (plus stable)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Rune de téléportation"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3652"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

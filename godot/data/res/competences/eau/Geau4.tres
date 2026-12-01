@@ -33,6 +33,7 @@ catalog_environment = "Zone humide + courant résiduel."
 catalog_upgrades = "Force d’attraction, durée, rayon."
 catalog_interactions = "Gravité (attraction renforcée), Vent (plus chaotique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Vortex des profondeurs"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.192"
 source_code = "(P, E) => {

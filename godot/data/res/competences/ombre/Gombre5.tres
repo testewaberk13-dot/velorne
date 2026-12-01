@@ -33,6 +33,7 @@ catalog_environment = "Nécessite de l’ombre."
 catalog_upgrades = "Distance, vitesse, multi-pas."
 catalog_interactions = "Espace (plus loin), Illusion (plus trompeur)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Marche des ombres"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1297"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

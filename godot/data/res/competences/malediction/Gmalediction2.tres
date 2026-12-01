@@ -33,6 +33,7 @@ catalog_environment = "Traces de runes."
 catalog_upgrades = "Nombre, durée, force."
 catalog_interactions = "Âmes (plus spirituel), Ombre (plus sombre)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Chaînes du destin"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1938"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Zone d’ombre résiduelle."
 catalog_upgrades = "Furtivité, dégâts, durée d’ombre."
 catalog_interactions = "Vide (plus absente), Illusion (plus trompeuse)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Lame de l’éclipse"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1245"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

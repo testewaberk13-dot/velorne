@@ -33,6 +33,7 @@ catalog_environment = "Dagues plantées."
 catalog_upgrades = "Nombre, précision, dégâts."
 catalog_interactions = "Foudre (électriques), Poison (empoisonnées)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pluie de dagues"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1034"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

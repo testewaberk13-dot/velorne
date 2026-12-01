@@ -33,6 +33,7 @@ catalog_environment = "Zone scorched + électricité résiduelle."
 catalog_upgrades = "Nombre d’éclairs, zone, durée."
 catalog_interactions = "Temps (éclairs ralentis/accélérés), Chaos (cibles aléatoires)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Tempête du souverain électrique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.542"
 source_code = "(P, E) => {

@@ -33,6 +33,7 @@ catalog_environment = "Os nombreux."
 catalog_upgrades = "Nombre, force, durée."
 catalog_interactions = "Ombre (plus sombre), Chaos (plus chaotique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Légion des morts"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2152"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

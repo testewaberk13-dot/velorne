@@ -33,6 +33,7 @@ catalog_environment = "Zone d’ombre longue."
 catalog_upgrades = "Zone, durée, dégâts."
 catalog_interactions = "Vide (néant), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Éclipse totale"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1362"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Traces humides en ligne."
 catalog_upgrades = "Plus de traversées, tranchant renforcé."
 catalog_interactions = "Métal (plus tranchante), Foudre (conduction)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Lame de courant"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.166"
 source_code = "(P, E) => {

@@ -33,6 +33,7 @@ catalog_environment = "Zone d’ombre persistante."
 catalog_upgrades = "Force, durée, rayon."
 catalog_interactions = "Vide (très fort), Gravité (synergie)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Puits des ténèbres"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1349"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Fragments au sol."
 catalog_upgrades = "Durée, solidité, dégâts."
 catalog_interactions = "Terre (plus massif), Lumière (plus brillant)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Colosse de cristal"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.393"
 source_code = "(P, E) => { gbuff(P, 'colosse', 10, { dr: 0.15 }); K.summon({ n: 1, dur: 10, spd: 75, every: 1.2, mult: 1.7, range: 170, hitR: 30, kb: 190, hover: 0, orb: 34, st: 'slow',

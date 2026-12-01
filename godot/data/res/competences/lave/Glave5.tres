@@ -33,6 +33,7 @@ catalog_environment = "Cratère temporaire."
 catalog_upgrades = "Fréquence, dégâts, taille."
 catalog_interactions = "Terre (plus profond), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Gueule du volcan"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1157"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

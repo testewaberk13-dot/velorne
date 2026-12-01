@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "Pose une bannière qui renforce temporairement les attaques du joueur dans son rayon. Elle peut être détruite et ne crée aucun soldat."
-catalog_visual = "Étendard déchiré, tissu animé par un vent surnaturel."
+catalog_function = "[PROPOSITION] Cinq lances royales partent en salve vers l'avant et traversent les rangs ennemis."
+catalog_visual = "[PROPOSITION] Cinq lances qui apparaissent derrière le joueur en formation, départ successif, pointes dorées ; impacts qui traversent en ligne."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Pose une bannière qui renforce temporairement les attaques du joueur dans son rayon. Elle peut être détruite et ne crée aucun soldat.",
+"visual": "Étendard déchiré, tissu animé par un vent surnaturel."
+},
+"nom_document": "Bannière des légions perdues",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.434"
+}
 catalog_name = "Bannière des légions perdues"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.434"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.434"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

@@ -33,6 +33,7 @@ catalog_environment = "Liane résiduelle."
 catalog_upgrades = "Portée, force, multi-lianes."
 catalog_interactions = "Vent (plus longue), Métal (plus résistante)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Liane funambule"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.885"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

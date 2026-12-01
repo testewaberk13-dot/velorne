@@ -1,10 +1,49 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/buff_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+stat = "atk"
+amount = 0.0
+duration_s = 9.0
+on_self = true
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"on_hit_kb": 80.0,
+"on_hit_mult_raw": 0.3,
+"on_hit_status": "burn",
+"role": "fourreau"
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_4")
 id = "F8"
 family = "feu"
 slot = "C8"
@@ -19,8 +58,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = false
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6")])
+has_code_effect = false
 catalog_concept = "L’arme devient une extension du soleil."
 catalog_mechanic = "Renforcement offensif 8-10 s. Attaques physiques + brûlure + dégâts de feu."
 catalog_function = "Flammes épousent l’arme → coups laissent des traces de feu."
@@ -33,6 +72,7 @@ catalog_environment = "Traces de feu sur coups puissants."
 catalog_upgrades = "Durée, brûlure, explosions sur critiques."
 catalog_interactions = "Métal (plus tranchante), Lave (flaques de magma)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Fourreau solaire"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.108"
 source_code = "cast(P, E) {

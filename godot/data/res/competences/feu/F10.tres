@@ -1,10 +1,54 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+radius_m = 4.6875
+duration_s = 3.65
+tick_s = 0.45
+offset_m = 0.0
+damage_mult = 5.2
+element = "feu"
+delay_s = 2.45
+max_targets = 0
+magic = true
+extra = {
+"charge_s": 0.7,
+"kb": 340.0,
+"pull_accel": 1500.0,
+"pull_radius_m": 5.3125,
+"pull_s": 1.75,
+"role": "soleil",
+"stun_s": 0.9,
+"tick_mult": 0.3,
+"tick_radius_m": 3.75
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_4")
 id = "F10"
 family = "feu"
 slot = "ULT"
@@ -19,8 +63,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = true
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6")])
+has_code_effect = false
 catalog_concept = "Sphère solaire qui attire puis dévore tout."
 catalog_mechanic = "Ultime. Attraction 1,5-2 s puis explosion massive. Terrain calciné."
 catalog_function = "Sphère se forme au-dessus → attire → explose."
@@ -33,6 +77,7 @@ catalog_environment = "Large zone calcinée + braises persistantes."
 catalog_upgrades = "Attraction, taille explosion, durée terrain."
 catalog_interactions = "Temps (ralentie/accélérée), Chaos (imprévisible), Lumière (plus pure)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Soleil dévorant"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.134"
 source_code = "cast(P, E) {

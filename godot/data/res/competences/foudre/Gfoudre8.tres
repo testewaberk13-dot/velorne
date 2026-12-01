@@ -33,6 +33,7 @@ catalog_environment = "Scorchmark long."
 catalog_upgrades = "Charge, perforation, décharge."
 catalog_interactions = "Métal (plus perforante), Eau (zone à l’impact)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Lance des mille volts"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.516"
 source_code = "(P, E) => {

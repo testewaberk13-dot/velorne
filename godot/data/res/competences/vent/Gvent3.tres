@@ -33,6 +33,7 @@ catalog_environment = "Feuilles au sol."
 catalog_upgrades = "Distance, vitesse, multi-pas."
 catalog_interactions = "Temps (plus fluide), Espace (plus loin)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pas du zéphyr"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.587"
 source_code = "(P, E) => {

@@ -33,6 +33,7 @@ catalog_environment = "Fragments."
 catalog_upgrades = "Nombre, vitesse, dégâts."
 catalog_interactions = "Foudre (électrifiées), Chaos (imprévisibles)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Arsenal flottant"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.982"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

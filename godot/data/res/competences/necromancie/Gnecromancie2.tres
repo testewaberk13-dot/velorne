@@ -33,6 +33,7 @@ catalog_environment = "Trous de mains."
 catalog_upgrades = "Nombre, durée, dégâts."
 catalog_interactions = "Terre (plus nombreuses), Ombre (plus sombres)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Mains de la tombe"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2074"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

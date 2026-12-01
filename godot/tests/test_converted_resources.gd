@@ -69,7 +69,7 @@ func test_familles_referencent_leurs_competences():
 		if fam.is_new: assert_true(fam.catalog_appearance.length() > 100, "%s : apparence rattachée" % fam.id)
 
 func test_textes_du_catalogue_rattaches():
-	var st := {"conforme": 0, "ecart_nom": 0}
+	var st := {"conforme": 0, "proposition_maj": 0}
 	for k in _load_dir("competences"):
 		var s: SkillData = k
 		assert_true(st.has(s.catalog_status), "%s : statut %s" % [s.id, s.catalog_status])
@@ -80,7 +80,11 @@ func test_textes_du_catalogue_rattaches():
 			for fld in ["concept", "mechanic", "animation", "vfx", "sound", "impact", "environment", "upgrades", "interactions"]:
 				assert_ne(s.get("catalog_" + fld), "", "%s : rubrique %s" % [s.id, fld])
 		if s.catalog_status == "conforme": assert_eq(s.catalog_name.to_lower().replace("’", "'"), s.display_name.to_lower().replace("’", "'"))
-	assert_eq(st, {"conforme": 353, "ecart_nom": 49})
+		if s.catalog_status == "proposition_maj":
+			assert_true(s.catalog_function.begins_with("[PROPOSITION] ") and s.catalog_visual.begins_with("[PROPOSITION] "), "%s : marquée PROPOSITION" % s.id)
+			assert_ne(s.catalog_name.to_lower(), s.display_name.to_lower(), "%s : ancien nom du document conservé" % s.id)
+			assert_true(s.catalog_archive.has("champs") and s.catalog_archive.champs.function != "", "%s : ancien texte archivé" % s.id)
+	assert_eq(st, {"conforme": 353, "proposition_maj": 49})
 
 func test_ennemis_fideles():
 	var E: Dictionary = _json("ennemis").ENEMIES

@@ -33,6 +33,7 @@ catalog_environment = "Débris à la fin."
 catalog_upgrades = "Durée, force, taille."
 catalog_interactions = "Métal (armé), Nature (végétalisé)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Golem ancestral"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.801"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

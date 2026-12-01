@@ -154,11 +154,16 @@ func _skills_and_families(C: Dictionary, cat: Dictionary) -> void:
 			if s.has("cost"): k.energy_cost = int(s.cost); used.append("cost")
 			if s.has("ult") and bool(s.ult) != k.is_ultimate: used.erase("ult")
 			k.source_code = _fn(s.cast); k.has_code_effect = true; k.source_commit = SOURCE_COMMIT
+			# G-04 : familles traduites en GDScript → effets typés lus par le code de la famille.
+			if fam == "feu":
+				k.effects = FireSkills.build_effects(k.id); k.has_code_effect = k.effects.is_empty()
+				if k.effects.is_empty(): problemes.append("%s : aucune traduction Feu" % k.id)
 			k.extra = _rest(s, used)
 			var c: Dictionary = cat.competences.get(k.id, {})
 			if c.is_empty(): problemes.append("%s : aucun texte de catalogue" % k.id)
 			else:
 				k.catalog_status = c.statut; k.catalog_name = c.nom_document; k.catalog_source = c.source
+				k.catalog_archive = c.get("archive", {})
 				for fld in c.champs:
 					if not CATALOG_FIELDS.has(fld): problemes.append("%s : rubrique de catalogue inconnue %s" % [k.id, fld]); continue
 					k.set("catalog_" + fld, c.champs[fld])

@@ -33,6 +33,7 @@ catalog_environment = "Étoiles résiduelles."
 catalog_upgrades = "Densité, dégâts, effets."
 catalog_interactions = "Foudre (plus électrique), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Tempête d’étoiles"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3082"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

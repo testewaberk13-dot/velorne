@@ -33,6 +33,7 @@ catalog_environment = "Zone corrompue."
 catalog_upgrades = "Densité, dégâts, corruption."
 catalog_interactions = "Feu (plus chaude), Poison (plus toxique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pluie de l’enfer"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2437"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

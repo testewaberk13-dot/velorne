@@ -33,6 +33,7 @@ catalog_environment = "Âmes flottantes."
 catalog_upgrades = "Rayon, extraction, interruption."
 catalog_interactions = "Son (très fort), Ombre (plus sombre)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Cri des âmes"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1815"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

@@ -33,6 +33,7 @@ catalog_environment = "Zone de sang."
 catalog_upgrades = "DoT, durée, rayon."
 catalog_interactions = "Poison (cumul), Malédiction (renforcé)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Rituel de l’hémorragie"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1485"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

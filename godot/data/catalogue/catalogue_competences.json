@@ -5664,22 +5664,38 @@
    "famille": "orochi",
    "nom_document": "Balayage des cous sinueux",
    "nom_jeu": "Crachat des huit gueules",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.46",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.46",
    "champs": {
-    "function": "Deux cous balaient des arcs opposés autour du personnage. Le premier déplace les ennemis légers, le second frappe ceux qui ont perdu l'équilibre.",
-    "visual": "Deux trajectoires courbes qui se croisent sans se confondre."
+    "function": "[PROPOSITION] Les huit têtes se déploient en arc devant le joueur et crachent ensemble huit jets corrosifs en éventail, à longue portée. Chaque jet qui touche empoisonne sa cible ; plusieurs jets peuvent toucher une grosse cible.",
+    "visual": "[PROPOSITION] Huit gueules ouvertes en demi-cercle, jets verdâtres épais aux reflets dorés, gouttes corrosives qui fument au sol ; recul synchrone des huit cous au moment du crachat."
+   },
+   "archive": {
+    "nom_document": "Balayage des cous sinueux",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.46",
+    "champs": {
+     "function": "Deux cous balaient des arcs opposés autour du personnage. Le premier déplace les ennemis légers, le second frappe ceux qui ont perdu l'équilibre.",
+     "visual": "Deux trajectoires courbes qui se croisent sans se confondre."
+    }
    }
   },
   "NM-orochi-03": {
    "famille": "orochi",
    "nom_document": "Regard des huit",
    "nom_jeu": "Têtes lancées",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.52",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.52",
    "champs": {
-    "function": "Les huit têtes fixent brièvement une cible. Le joueur voit ses ouvertures d'attaque et la prochaine compétence Orochi gagne un bonus si elle touche une zone exposée.",
-    "visual": "Huit iris différents s'allument successivement ; aucune paralysie gratuite."
+    "function": "[PROPOSITION] Trois têtes s'allongent à grande vitesse et cherchent chacune un ennemi. Elles traversent leur première cible, puis la marquent : la prochaine Morsure du premier chef sur une cible marquée inflige son impact de suivi.",
+    "visual": "[PROPOSITION] Trois cous qui s'étirent comme des ressorts, trajectoires courbes lisibles, mâchoires qui claquent en traversant ; marque rituelle dorée qui reste sur la cible."
+   },
+   "archive": {
+    "nom_document": "Regard des huit",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.52",
+    "champs": {
+     "function": "Les huit têtes fixent brièvement une cible. Le joueur voit ses ouvertures d'attaque et la prochaine compétence Orochi gagne un bonus si elle touche une zone exposée.",
+     "visual": "Huit iris différents s'allument successivement ; aucune paralysie gratuite."
+    }
    }
   },
   "NM-orochi-04": {
@@ -5719,11 +5735,19 @@
    "famille": "orochi",
    "nom_document": "Anneau des huit cous",
    "nom_jeu": "Déluge de crocs",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.76",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.76",
    "champs": {
-    "function": "Les cous forment un cercle protecteur qui tourne autour du joueur et frappe les ennemis qui tentent de traverser. Les impacts consomment progressivement la coordination.",
-    "visual": "Silhouette circulaire mouvante ; points de contact lisibles."
+    "function": "[PROPOSITION] Les têtes s'élèvent au-dessus du joueur puis abattent une pluie de crocs sur la zone visée, loin devant. Les crocs tombent en plusieurs vagues et frappent tout ce qui se trouve dans la zone.",
+    "visual": "[PROPOSITION] Cous dressés vers le ciel, ombre de la zone annoncée au sol, crocs d'ivoire sombre qui se plantent puis éclatent en fragments ; poussière soulevée à chaque vague."
+   },
+   "archive": {
+    "nom_document": "Anneau des huit cous",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.76",
+    "champs": {
+     "function": "Les cous forment un cercle protecteur qui tourne autour du joueur et frappe les ennemis qui tentent de traverser. Les impacts consomment progressivement la coordination.",
+     "visual": "Silhouette circulaire mouvante ; points de contact lisibles."
+    }
    }
   },
   "NM-orochi-08": {
@@ -5741,11 +5765,19 @@
    "famille": "orochi",
    "nom_document": "Rugissement polyphonique",
    "nom_jeu": "Rugissement-canon",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.88",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.88",
    "champs": {
-    "function": "Les huit têtes rugissent en décalé. Les ennemis ordinaires sont désorientés et leurs actions interrompables sont perturbées ; les boss subissent seulement une pression offensive sans étourdissement forcé.",
-    "visual": "Ondes sonores superposées, huit timbres distincts."
+    "function": "[PROPOSITION] Les huit gueules rugissent dans la même direction : une onde parcourt le sol droit devant. Elle désoriente les ennemis ordinaires et frappe fort les boss, sans étourdissement forcé.",
+    "visual": "[PROPOSITION] Huit têtes alignées, ondes sonores superposées en cônes concentriques, sol qui se soulève sur la trajectoire ; huit timbres distincts qui se fondent en un grondement."
+   },
+   "archive": {
+    "nom_document": "Rugissement polyphonique",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.88",
+    "champs": {
+     "function": "Les huit têtes rugissent en décalé. Les ennemis ordinaires sont désorientés et leurs actions interrompables sont perturbées ; les boss subissent seulement une pression offensive sans étourdissement forcé.",
+     "visual": "Ondes sonores superposées, huit timbres distincts."
+    }
    }
   },
   "NM-orochi-10": {
@@ -5785,33 +5817,57 @@
    "famille": "phenix",
    "nom_document": "Ailes de remontée",
    "nom_jeu": "Javelot solaire",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.120",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.120",
    "champs": {
-    "function": "Un battement d'ailes soulève le joueur et lui permet de franchir un obstacle bas ou une attaque au sol. Ne donne pas de vol libre.",
-    "visual": "Battement vertical, poussière de cendre et retombée contrôlée."
+    "function": "[PROPOSITION] Le joueur lance une lance de flammes qui traverse tous les ennemis sur sa trajectoire, puis explose en bout de course en laissant des plumes de braise au sol.",
+    "visual": "[PROPOSITION] Lance fine rouge-cuivre au cœur blanc brûlant, traînée de plumes incandescentes, explosion en éventail de plumes ; bras projeté vers l'avant, ailes entrouvertes."
+   },
+   "archive": {
+    "nom_document": "Ailes de remontée",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.120",
+    "champs": {
+     "function": "Un battement d'ailes soulève le joueur et lui permet de franchir un obstacle bas ou une attaque au sol. Ne donne pas de vol libre.",
+     "visual": "Battement vertical, poussière de cendre et retombée contrôlée."
+    }
    }
   },
   "NM-phenix-03": {
    "famille": "phenix",
    "nom_document": "Cercle de cendres",
    "nom_jeu": "Tempête de plumes",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.126",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.126",
    "champs": {
-    "function": "Le joueur disperse un anneau de cendres autour de lui. Les ennemis qui le traversent sont marqués ; la prochaine attaque Phénix sur eux déclenche une combustion secondaire.",
-    "visual": "Anneau gris incandescent, marques qui s'allument au contact."
+    "function": "[PROPOSITION] Douze plumes incandescentes jaillissent l'une après l'autre et filent vers les ennemis. Chaque plume qui touche marque sa cible pour la combustion du Phénix.",
+    "visual": "[PROPOSITION] Plumes 3D lumineuses détachées des ailes une à une, trajectoires chercheuses gracieuses, marque de flamme sur la cible ; battement d'ailes rythmé à chaque tir."
+   },
+   "archive": {
+    "nom_document": "Cercle de cendres",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.126",
+    "champs": {
+     "function": "Le joueur disperse un anneau de cendres autour de lui. Les ennemis qui le traversent sont marqués ; la prochaine attaque Phénix sur eux déclenche une combustion secondaire.",
+     "visual": "Anneau gris incandescent, marques qui s'allument au contact."
+    }
    }
   },
   "NM-phenix-04": {
    "famille": "phenix",
    "nom_document": "Mue ardente",
    "nom_jeu": "Oiseau de feu",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.132",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.132",
    "champs": {
-    "function": "Le joueur laisse derrière lui une enveloppe de cendres et effectue une esquive directionnelle. L'enveloppe éclate si elle est touchée, sans attirer ni contrôler les ennemis.",
-    "visual": "Silhouette qui se défait en cendres puis se recompose plus loin."
+    "function": "[PROPOSITION] Un grand oiseau de flammes s'envole droit devant le joueur, traverse les ennemis en les brûlant et explose au bout de sa course.",
+    "visual": "[PROPOSITION] Oiseau de feu aux ailes déployées, plumage orange-or qui ondule, sillage de cendres ; explosion finale en deux ailes de flammes qui retombent en braises."
+   },
+   "archive": {
+    "nom_document": "Mue ardente",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.132",
+    "champs": {
+     "function": "Le joueur laisse derrière lui une enveloppe de cendres et effectue une esquive directionnelle. L'enveloppe éclate si elle est touchée, sans attirer ni contrôler les ennemis.",
+     "visual": "Silhouette qui se défait en cendres puis se recompose plus loin."
+    }
    }
   },
   "NM-phenix-05": {
@@ -5829,11 +5885,19 @@
    "famille": "phenix",
    "nom_document": "Cocon de braises",
    "nom_jeu": "Pluie de braises",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.144",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.144",
    "champs": {
-    "function": "Forme un cocon défensif immobile pendant un court instant. Il réduit fortement les dégâts frontaux mais peut être brisé par plusieurs impacts ou attaques de rupture.",
-    "visual": "Cocon ovoïde de plumes superposées, fissures lumineuses à l'usure."
+    "function": "[PROPOSITION] Une pluie de braises s'abat sur la zone visée pendant un court instant. Les cibles déjà marquées par le Phénix s'embrasent sous la pluie.",
+    "visual": "[PROPOSITION] Ciel de la zone qui rougeoie, braises en gouttes lumineuses, petites gerbes au contact ; les cibles marquées s'enflamment d'un coup avec un éclat doré."
+   },
+   "archive": {
+    "nom_document": "Cocon de braises",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.144",
+    "champs": {
+     "function": "Forme un cocon défensif immobile pendant un court instant. Il réduit fortement les dégâts frontaux mais peut être brisé par plusieurs impacts ou attaques de rupture.",
+     "visual": "Cocon ovoïde de plumes superposées, fissures lumineuses à l'usure."
+    }
    }
   },
   "NM-phenix-07": {
@@ -5906,22 +5970,38 @@
    "famille": "titan",
    "nom_document": "Pas sismique",
    "nom_jeu": "Onde de choc frontale",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.194",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.194",
    "champs": {
-    "function": "Un pas lourd frappe le sol et crée une onde courte autour du pied. L'effet vient du poids du corps, pas d'une fissure de terre persistante.",
-    "visual": "Empreinte profonde et poussière comprimée, sans rochers projetés."
+    "function": "[PROPOSITION] Le Titan frappe le sol : une onde de pression file droit devant sur une longue distance et renverse les ennemis légers sur son passage.",
+    "visual": "[PROPOSITION] Poing ou pied qui s'abat avec anticipation lisible, sol qui se fend en ligne, poussière et éclats soulevés par l'onde ; grondement sourd et prolongé."
+   },
+   "archive": {
+    "nom_document": "Pas sismique",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.194",
+    "champs": {
+     "function": "Un pas lourd frappe le sol et crée une onde courte autour du pied. L'effet vient du poids du corps, pas d'une fissure de terre persistante.",
+     "visual": "Empreinte profonde et poussière comprimée, sans rochers projetés."
+    }
    }
   },
   "NM-titan-03": {
    "famille": "titan",
    "nom_document": "Ancrage colossal",
    "nom_jeu": "Poing projeté",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.200",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.200",
    "champs": {
-    "function": "Le joueur plante ses pieds et devient très difficile à déplacer pendant un court instant. Les dégâts reçus alimentent une partie de l'inertie, mais l'ancrage réduit la mobilité.",
-    "visual": "Jambes élargies, muscles contractés, lignes de pression au sol."
+    "function": "[PROPOSITION] Un coup de poing si violent que l'air comprimé part en un poing de pression : il frappe loin et repousse fortement la cible.",
+    "visual": "[PROPOSITION] Armé lent puis détente brutale, poing d'air translucide aux contours déformants, onde de choc à l'impact ; lignes d'énergie internes qui s'allument dans le bras."
+   },
+   "archive": {
+    "nom_document": "Ancrage colossal",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.200",
+    "champs": {
+     "function": "Le joueur plante ses pieds et devient très difficile à déplacer pendant un court instant. Les dégâts reçus alimentent une partie de l'inertie, mais l'ancrage réduit la mobilité.",
+     "visual": "Jambes élargies, muscles contractés, lignes de pression au sol."
+    }
    }
   },
   "NM-titan-04": {
@@ -5950,22 +6030,38 @@
    "famille": "titan",
    "nom_document": "Épaules indomptables",
    "nom_jeu": "Salve de pression",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.218",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.218",
    "champs": {
-    "function": "Le joueur avance en gardant une garde corporelle. Les petits projectiles frontaux sont déviés et les ennemis légers repoussés ; les attaques lourdes interrompent la marche.",
-    "visual": "Épaules et avant-bras se densifient, impacts sourds et visibles."
+    "function": "[PROPOSITION] Trois coups de poing successifs projettent trois poings de pression vers les ennemis, l'un après l'autre.",
+    "visual": "[PROPOSITION] Enchaînement gauche-droite-gauche, trois poings d'air distincts, impacts successifs lisibles ; épaules massives qui roulent à chaque coup."
+   },
+   "archive": {
+    "nom_document": "Épaules indomptables",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.218",
+    "champs": {
+     "function": "Le joueur avance en gardant une garde corporelle. Les petits projectiles frontaux sont déviés et les ennemis légers repoussés ; les attaques lourdes interrompent la marche.",
+     "visual": "Épaules et avant-bras se densifient, impacts sourds et visibles."
+    }
    }
   },
   "NM-titan-07": {
    "famille": "titan",
    "nom_document": "Compression musculaire",
    "nom_jeu": "Frappe sonique",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.224",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.224",
    "champs": {
-    "function": "Concentre la masse dans un membre pendant un bref instant. Le prochain coup de ce membre gagne portée d'impact et puissance, au prix d'une récupération plus longue.",
-    "visual": "Muscles contractés, distorsion d'air autour du membre."
+    "function": "[PROPOSITION] Un coup porté à une vitesse colossale crée instantanément une ligne de choc qui traverse tout sur une grande distance.",
+    "visual": "[PROPOSITION] Mouvement à peine visible, ligne de choc blanche instantanée, air déchiré et poussière qui suit avec un temps de retard ; détonation sèche."
+   },
+   "archive": {
+    "nom_document": "Compression musculaire",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.224",
+    "champs": {
+     "function": "Concentre la masse dans un membre pendant un bref instant. Le prochain coup de ce membre gagne portée d'impact et puissance, au prix d'une récupération plus longue.",
+     "visual": "Muscles contractés, distorsion d'air autour du membre."
+    }
    }
   },
   "NM-titan-08": {
@@ -6016,11 +6112,19 @@
    "famille": "kitsune",
    "nom_document": "Queue gardienne",
    "nom_jeu": "Feux follets",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.262",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.262",
    "champs": {
-    "function": "Une queue s'interpose sur un côté choisi et absorbe un impact. Elle se rétracte ensuite pendant un temps de récupération.",
-    "visual": "Queue blanche à extrémité rouge, posture défensive lisible."
+    "function": "[PROPOSITION] Cinq feux follets jaillissent des queues et poursuivent les ennemis à distance ; chacun se dirige vers une cible.",
+    "visual": "[PROPOSITION] Flammes-renards ivoire et vermillon, petites et vives, trajectoires sinueuses ; les queues s'ouvrent en éventail au lancement."
+   },
+   "archive": {
+    "nom_document": "Queue gardienne",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.262",
+    "champs": {
+     "function": "Une queue s'interpose sur un côté choisi et absorbe un impact. Elle se rétracte ensuite pendant un temps de récupération.",
+     "visual": "Queue blanche à extrémité rouge, posture défensive lisible."
+    }
    }
   },
   "NM-kitsune-02": {
@@ -6038,22 +6142,38 @@
    "famille": "kitsune",
    "nom_document": "Sceau du seuil",
    "nom_jeu": "Sceau explosif",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.274",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.274",
    "champs": {
-    "function": "Pose au sol un sceau discret. Le joueur peut s'y élancer une fois pour une esquive directionnelle ; le sceau disparaît après usage.",
-    "visual": "Motif calligraphique rouge-or, activation brève sous les pieds."
+    "function": "[PROPOSITION] Le joueur lance un sceau sur la cible lointaine : il explose après un court instant, puis reste au sol où il peut servir à la permutation.",
+    "visual": "[PROPOSITION] Sceau graphique original vermillon et or qui tournoie en vol, se colle au sol, s'illumine puis explose ; le sceau reste visible, légèrement pulsant."
+   },
+   "archive": {
+    "nom_document": "Sceau du seuil",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.274",
+    "champs": {
+     "function": "Pose au sol un sceau discret. Le joueur peut s'y élancer une fois pour une esquive directionnelle ; le sceau disparaît après usage.",
+     "visual": "Motif calligraphique rouge-or, activation brève sous les pieds."
+    }
    }
   },
   "NM-kitsune-04": {
    "famille": "kitsune",
    "nom_document": "Pas des neuf chemins",
    "nom_jeu": "Neuf flammes-renards",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.280",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.280",
    "champs": {
-    "function": "La queue désigne une direction et le joueur effectue une succession de pas courts en zigzag. Ce n'est pas une téléportation et les obstacles bloquent la trajectoire.",
-    "visual": "Après-images de déplacement très courtes, trajectoire lisible."
+    "function": "[PROPOSITION] Neuf flammes en forme de renard partent en éventail devant le joueur et portent loin.",
+    "visual": "[PROPOSITION] Neuf silhouettes de renard en flamme claire, chacune issue d'une queue, éventail large et lisible ; traînées dorées."
+   },
+   "archive": {
+    "nom_document": "Pas des neuf chemins",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.280",
+    "champs": {
+     "function": "La queue désigne une direction et le joueur effectue une succession de pas courts en zigzag. Ce n'est pas une téléportation et les obstacles bloquent la trajectoire.",
+     "visual": "Après-images de déplacement très courtes, trajectoire lisible."
+    }
    }
   },
   "NM-kitsune-05": {
@@ -6071,11 +6191,19 @@
    "famille": "kitsune",
    "nom_document": "Feu follet-guide",
    "nom_jeu": "Rayon du renard céleste",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.292",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.292",
    "champs": {
-    "function": "Un feu follet est lancé vers un point ciblé et y reste brièvement. La prochaine compétence Kitsune peut être déclenchée depuis ce point, une seule fois.",
-    "visual": "Petite flamme spirituelle flottante, pas une boule de feu offensive."
+    "function": "[PROPOSITION] Les queues se rejoignent derrière le joueur et projettent un long rayon doré qui traverse tout.",
+    "visual": "[PROPOSITION] Queues qui convergent en couronne, rayon doré continu aux bords ivoire, motifs de sceaux le long du faisceau ; posture ancrée, regard lumineux."
+   },
+   "archive": {
+    "nom_document": "Feu follet-guide",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.292",
+    "champs": {
+     "function": "Un feu follet est lancé vers un point ciblé et y reste brièvement. La prochaine compétence Kitsune peut être déclenchée depuis ce point, une seule fois.",
+     "visual": "Petite flamme spirituelle flottante, pas une boule de feu offensive."
+    }
    }
   },
   "NM-kitsune-07": {
@@ -6137,11 +6265,19 @@
    "famille": "dixombres",
    "nom_document": "Appel du premier familier",
    "nom_jeu": "Meute lancée",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.336",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.336",
    "champs": {
-    "function": "Invoque une créature d'éclaireur qui révèle les ennemis proches et marque une cible sans lui infliger de dégâts importants.",
-    "visual": "Petit quadrupède d'ombre à silhouette basse, yeux ponctuels."
+    "function": "[PROPOSITION] Quatre loups d'ombre bondissent vers les ennemis, chacun sur une cible différente si possible, et marquent les cibles touchées.",
+    "visual": "[PROPOSITION] Loups émergeant de l'ombre du joueur, matière noire en volume aux contours animés, bonds puissants ; marque d'ombre violacée sur la cible."
+   },
+   "archive": {
+    "nom_document": "Appel du premier familier",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.336",
+    "champs": {
+     "function": "Invoque une créature d'éclaireur qui révèle les ennemis proches et marque une cible sans lui infliger de dégâts importants.",
+     "visual": "Petit quadrupède d'ombre à silhouette basse, yeux ponctuels."
+    }
    }
   },
   "NM-dixombres-02": {
@@ -6159,11 +6295,19 @@
    "famille": "dixombres",
    "nom_document": "Garde du troisième familier",
    "nom_jeu": "Rapace d'ombre",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.348",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.348",
    "champs": {
-    "function": "Invoque un protecteur qui se place entre le joueur et une direction ciblée. Il intercepte un nombre limité d'attaques puis se dissipe.",
-    "visual": "Créature trapue, posture de bouclier, fissures lumineuses à l'usure."
+    "function": "[PROPOSITION] Le Rapace d'ombre plonge en ligne droite sur une longue distance et transperce tout sur son passage.",
+    "visual": "[PROPOSITION] Grand rapace d'ombre aux ailes repliées en piqué, sillage de matière sombre, reflets discrets ; sifflement aigu puis impact."
+   },
+   "archive": {
+    "nom_document": "Garde du troisième familier",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.348",
+    "champs": {
+     "function": "Invoque un protecteur qui se place entre le joueur et une direction ciblée. Il intercepte un nombre limité d'attaques puis se dissipe.",
+     "visual": "Créature trapue, posture de bouclier, fissures lumineuses à l'usure."
+    }
    }
   },
   "NM-dixombres-04": {
@@ -6203,11 +6347,19 @@
    "famille": "dixombres",
    "nom_document": "Rappel au creux",
    "nom_jeu": "Serpent d'ombre",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.372",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.372",
    "champs": {
-    "function": "Rappelle tous les familiers actifs vers le joueur. Leur retour interrompt leurs actions et réduit le coût de la prochaine invocation.",
-    "visual": "Les créatures se replient en rubans d'ombre vers les pieds."
+    "function": "[PROPOSITION] Le Serpent d'ombre glisse au ras du sol sur une longue distance ; il mord et ralentit tout ce qu'il traverse.",
+    "visual": "[PROPOSITION] Serpent de matière noire ondulant au sol, ombre qui se déforme sur son passage ; morsures rapides, ennemis ralentis entourés de filaments sombres."
+   },
+   "archive": {
+    "nom_document": "Rappel au creux",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.372",
+    "champs": {
+     "function": "Rappelle tous les familiers actifs vers le joueur. Leur retour interrompt leurs actions et réduit le coût de la prochaine invocation.",
+     "visual": "Les créatures se replient en rubans d'ombre vers les pieds."
+    }
    }
   },
   "NM-dixombres-08": {
@@ -6225,11 +6377,19 @@
    "famille": "dixombres",
    "nom_document": "Manifestation des dix",
    "nom_jeu": "Essaim des ombres",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.384",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.384",
    "champs": {
-    "function": "La silhouette du joueur se couvre de motifs d'ombre et les dix présences apparaissent brièvement autour de lui ; le joueur peut choisir deux commandes rapides sans invoquer les dix simultanément.",
-    "visual": "Dix silhouettes distinctes en arrière-plan, pas une armée permanente."
+    "function": "[PROPOSITION] L'Essaim des ombres s'abat en nuée sur la zone visée, loin devant, et frappe tout ce qui s'y trouve.",
+    "visual": "[PROPOSITION] Nuée de petites créatures d'ombre qui tourbillonne puis plonge, zone assombrie, bruissement d'ailes ; dispersion en fumée noire."
+   },
+   "archive": {
+    "nom_document": "Manifestation des dix",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.384",
+    "champs": {
+     "function": "La silhouette du joueur se couvre de motifs d'ombre et les dix présences apparaissent brièvement autour de lui ; le joueur peut choisir deux commandes rapides sans invoquer les dix simultanément.",
+     "visual": "Dix silhouettes distinctes en arrière-plan, pas une armée permanente."
+    }
    }
   },
   "NM-dixombres-10": {
@@ -6258,22 +6418,38 @@
    "famille": "arsenal",
    "nom_document": "Décret de la Lame jurée",
    "nom_jeu": "Lame jurée projetée",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.410",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.410",
    "champs": {
-    "function": "Fait apparaître une grande lame-relique pour une frappe unique en arc frontal. La lame disparaît après l'impact ; elle n'orbite pas autour du joueur.",
-    "visual": "Lame ancienne gravée d'un sceau royal, apparition depuis un blason spectral."
+    "function": "[PROPOSITION] Une grande lame-relique est lancée en tournoyant : elle traverse les ennemis à l'aller, puis revient vers le joueur en frappant de nouveau.",
+    "visual": "[PROPOSITION] Lame royale ancienne aux reflets bronze et or, rotation rapide, sillage métallique ; retour dans la main avec un éclat de commandement."
+   },
+   "archive": {
+    "nom_document": "Décret de la Lame jurée",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.410",
+    "champs": {
+     "function": "Fait apparaître une grande lame-relique pour une frappe unique en arc frontal. La lame disparaît après l'impact ; elle n'orbite pas autour du joueur.",
+     "visual": "Lame ancienne gravée d'un sceau royal, apparition depuis un blason spectral."
+    }
    }
   },
   "NM-arsenal-02": {
    "famille": "arsenal",
    "nom_document": "Sceptre de commandement",
    "nom_jeu": "Pluie d'épées royales",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.416",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.416",
    "champs": {
-    "function": "Plante un sceptre au sol qui crée une zone de commandement. Les attaques du joueur dans cette zone gagnent une meilleure stabilité et une portée légèrement accrue.",
-    "visual": "Sceptre vertical, lignes héraldiques au sol."
+    "function": "[PROPOSITION] Des dizaines d'épées-reliques tombent du ciel sur la zone visée et frappent tout ce qui s'y trouve.",
+    "visual": "[PROPOSITION] Épées d'époques différentes qui se matérialisent en hauteur puis s'abattent, se plantent et disparaissent en poussière dorée ; zone annoncée au sol."
+   },
+   "archive": {
+    "nom_document": "Sceptre de commandement",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.416",
+    "champs": {
+     "function": "Plante un sceptre au sol qui crée une zone de commandement. Les attaques du joueur dans cette zone gagnent une meilleure stabilité et une portée légèrement accrue.",
+     "visual": "Sceptre vertical, lignes héraldiques au sol."
+    }
    }
   },
   "NM-arsenal-03": {
@@ -6302,11 +6478,19 @@
    "famille": "arsenal",
    "nom_document": "Bannière des légions perdues",
    "nom_jeu": "Salve de lances",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.434",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.434",
    "champs": {
-    "function": "Pose une bannière qui renforce temporairement les attaques du joueur dans son rayon. Elle peut être détruite et ne crée aucun soldat.",
-    "visual": "Étendard déchiré, tissu animé par un vent surnaturel."
+    "function": "[PROPOSITION] Cinq lances royales partent en salve vers l'avant et traversent les rangs ennemis.",
+    "visual": "[PROPOSITION] Cinq lances qui apparaissent derrière le joueur en formation, départ successif, pointes dorées ; impacts qui traversent en ligne."
+   },
+   "archive": {
+    "nom_document": "Bannière des légions perdues",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.434",
+    "champs": {
+     "function": "Pose une bannière qui renforce temporairement les attaques du joueur dans son rayon. Elle peut être détruite et ne crée aucun soldat.",
+     "visual": "Étendard déchiré, tissu animé par un vent surnaturel."
+    }
    }
   },
   "NM-arsenal-06": {
@@ -6357,11 +6541,19 @@
    "famille": "arsenal",
    "nom_document": "Salle du trône éphémère",
    "nom_jeu": "Exécution royale",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.464",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.464",
    "champs": {
-    "function": "Projette une architecture royale spectrale qui délimite une arène temporaire. À l'intérieur, le joueur peut rappeler ses reliques plus vite, mais ne gagne pas de contrôle absolu sur les ennemis.",
-    "visual": "Colonnes et dais translucides, limites visibles et destructibles."
+    "function": "[PROPOSITION] Une épée colossale tombe du ciel sur la cible lointaine : l'impact est annoncé, puis une onde de choc frappe tout autour.",
+    "visual": "[PROPOSITION] Épée gigantesque qui descend lentement puis accélère, ombre au sol qui grandit, impact en cratère avec onde dorée ; le joueur lève la main pour l'appeler."
+   },
+   "archive": {
+    "nom_document": "Salle du trône éphémère",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.464",
+    "champs": {
+     "function": "Projette une architecture royale spectrale qui délimite une arène temporaire. À l'intérieur, le joueur peut rappeler ses reliques plus vite, mais ne gagne pas de contrôle absolu sur les ennemis.",
+     "visual": "Colonnes et dais translucides, limites visibles et destructibles."
+    }
    }
   },
   "NM-arsenal-U": {
@@ -6390,11 +6582,19 @@
    "famille": "architecte",
    "nom_document": "Pilier d'appui",
    "nom_jeu": "Pieu projeté",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.490",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.490",
    "champs": {
-    "function": "Construit un support vertical sous une plateforme ou un mécanisme prévu à cet effet. En combat, il sert de couvert étroit mais ne soulève pas le terrain.",
-    "visual": "Poutres qui s'emboîtent, ancrages visibles."
+    "function": "[PROPOSITION] Le joueur assemble une poutre de charpente et la projette comme un pieu : elle traverse les ennemis sur une longue distance.",
+    "visual": "[PROPOSITION] Planches qui s'assemblent en un instant avec chevilles et ferrures, poutre lancée en tension, éclats de bois à l'impact."
+   },
+   "archive": {
+    "nom_document": "Pilier d'appui",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.490",
+    "champs": {
+     "function": "Construit un support vertical sous une plateforme ou un mécanisme prévu à cet effet. En combat, il sert de couvert étroit mais ne soulève pas le terrain.",
+     "visual": "Poutres qui s'emboîtent, ancrages visibles."
+    }
    }
   },
   "NM-architecte-03": {
@@ -6423,22 +6623,38 @@
    "famille": "architecte",
    "nom_document": "Treuil de rappel",
    "nom_jeu": "Baliste instantanée",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.508",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.508",
    "champs": {
-    "function": "Installe un treuil entre deux points d'ancrage valides. Le joueur peut se hisser ou tirer un objet léger ; ne permet pas de traverser des zones interdites.",
-    "visual": "Câble tendu, manivelle, crochet et animation de traction."
+    "function": "[PROPOSITION] Une baliste s'assemble en un instant devant le joueur et tire trois carreaux lourds vers la cible.",
+    "visual": "[PROPOSITION] Baliste de bois et de fer construite pièce par pièce en accéléré, corde tendue, trois tirs successifs ; la baliste se démonte ensuite."
+   },
+   "archive": {
+    "nom_document": "Treuil de rappel",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.508",
+    "champs": {
+     "function": "Installe un treuil entre deux points d'ancrage valides. Le joueur peut se hisser ou tirer un objet léger ; ne permet pas de traverser des zones interdites.",
+     "visual": "Câble tendu, manivelle, crochet et animation de traction."
+    }
    }
   },
   "NM-architecte-06": {
    "famille": "architecte",
    "nom_document": "Plateforme à bascule",
    "nom_jeu": "Catapulte",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.514",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.514",
    "champs": {
-    "function": "Construit une plateforme pivotante qui peut lancer le joueur vers une plateforme proche ou déplacer un objet compatible.",
-    "visual": "Axe central, balancier, trajectoire anticipée au sol."
+    "function": "[PROPOSITION] Une catapulte expédie un bloc massif en cloche sur la cible lointaine : l'impact est annoncé et inflige de gros dégâts de zone.",
+    "visual": "[PROPOSITION] Catapulte assemblée en accéléré, bras qui bascule, bloc taillé en vol haut, ombre au sol ; impact lourd et éclats de pierre."
+   },
+   "archive": {
+    "nom_document": "Plateforme à bascule",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.514",
+    "champs": {
+     "function": "Construit une plateforme pivotante qui peut lancer le joueur vers une plateforme proche ou déplacer un objet compatible.",
+     "visual": "Axe central, balancier, trajectoire anticipée au sol."
+    }
    }
   },
   "NM-architecte-07": {
@@ -6456,33 +6672,57 @@
    "famille": "architecte",
    "nom_document": "Pont de liaison",
    "nom_jeu": "Rail de poutres",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.526",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.526",
    "champs": {
-    "function": "Relie deux ancrages éloignés dans une portée supérieure à la passerelle, avec une durée et une charge maximale. Les ennemis lourds peuvent le faire céder.",
-    "visual": "Pont segmenté, tension des câbles, indicateur de charge."
+    "function": "[PROPOSITION] Une ligne de poutres jaillit du sol l'une après l'autre vers l'avant et projette les ennemis qu'elle rencontre.",
+    "visual": "[PROPOSITION] Poutres qui surgissent en séquence comme une palissade, terre soulevée, ennemis éjectés ; rythme de chantier."
+   },
+   "archive": {
+    "nom_document": "Pont de liaison",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.526",
+    "champs": {
+     "function": "Relie deux ancrages éloignés dans une portée supérieure à la passerelle, avec une durée et une charge maximale. Les ennemis lourds peuvent le faire céder.",
+     "visual": "Pont segmenté, tension des câbles, indicateur de charge."
+    }
    }
   },
   "NM-architecte-09": {
    "famille": "architecte",
    "nom_document": "Atelier instantané",
    "nom_jeu": "Effondrement de charpente",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.532",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.532",
    "champs": {
-    "function": "Déploie une station de réparation temporaire qui restaure une portion de durabilité d'équipement hors d'un échange intense. En combat, elle ne soigne pas le joueur.",
-    "visual": "Établi pliant, outils automatiques, animation de réparation."
+    "function": "[PROPOSITION] Une charpente entière s'assemble au-dessus de la zone visée, puis s'effondre poutre par poutre sur les ennemis.",
+    "visual": "[PROPOSITION] Structure de charpente qui apparaît en hauteur, craquements, chute poutre par poutre lisible, nuage de poussière final."
+   },
+   "archive": {
+    "nom_document": "Atelier instantané",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.532",
+    "champs": {
+     "function": "Déploie une station de réparation temporaire qui restaure une portion de durabilité d'équipement hors d'un échange intense. En combat, elle ne soigne pas le joueur.",
+     "visual": "Établi pliant, outils automatiques, animation de réparation."
+    }
    }
   },
   "NM-architecte-10": {
    "famille": "architecte",
    "nom_document": "Maître bâtisseur",
    "nom_jeu": "Batterie de tourelles",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.538",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.538",
    "champs": {
-    "function": "Débloque un plan avancé au choix : piège en chaîne, double passerelle ou rempart à angle. Le joueur sélectionne le plan avant l'activation ; pas de construction gratuite illimitée.",
-    "visual": "Interface de plan holographique, pièces qui s'assemblent en temps réel."
+    "function": "[PROPOSITION] Le joueur construit trois tourelles autour de lui ; elles tirent sur les ennemis visibles jusqu'à épuisement de leurs munitions.",
+    "visual": "[PROPOSITION] Trois petites tourelles de bois et de fer montées en accéléré, carreaux tirés à cadence régulière, tourelles qui se démontent une fois vides."
+   },
+   "archive": {
+    "nom_document": "Maître bâtisseur",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.538",
+    "champs": {
+     "function": "Débloque un plan avancé au choix : piège en chaîne, double passerelle ou rempart à angle. Le joueur sélectionne le plan avant l'activation ; pas de construction gratuite illimitée.",
+     "visual": "Interface de plan holographique, pièces qui s'assemblent en temps réel."
+    }
    }
   },
   "NM-architecte-U": {
@@ -6500,11 +6740,19 @@
    "famille": "energie",
    "nom_document": "Impulsion énergétique",
    "nom_jeu": "Trait d'énergie",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.558",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.558",
    "champs": {
-    "function": "Libère une impulsion neutre courte qui repousse légèrement et ouvre un espace. Sa force dépend de la réserve dépensée.",
-    "visual": "Onde sphérique transparente aux bords irisés."
+    "function": "[PROPOSITION] Trois traits d'énergie pure partent coup sur coup, très vite et très loin.",
+    "visual": "[PROPOSITION] Traits fins et lumineux, couleur d'énergie pure aux reflets prismatiques, départ en rafale depuis la paume ; éclats nets à l'impact."
+   },
+   "archive": {
+    "nom_document": "Impulsion énergétique",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.558",
+    "champs": {
+     "function": "Libère une impulsion neutre courte qui repousse légèrement et ouvre un espace. Sa force dépend de la réserve dépensée.",
+     "visual": "Onde sphérique transparente aux bords irisés."
+    }
    }
   },
   "NM-energie-02": {
@@ -6544,22 +6792,38 @@
    "famille": "energie",
    "nom_document": "Pas énergétique",
    "nom_jeu": "Lance d'énergie",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.582",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.582",
    "champs": {
-    "function": "Convertit une portion de réserve en propulsion instantanée dans une direction choisie. Ce n'est pas une téléportation ; les obstacles bloquent le mouvement.",
-    "visual": "Traînée de compression et éclat au point de départ."
+    "function": "[PROPOSITION] Le joueur condense sa réserve en une lance géante qui traverse tout. Plus la réserve dépensée est haute (jusqu'à 30), plus la lance frappe fort.",
+    "visual": "[PROPOSITION] Énergie qui converge dans les mains et se densifie en lance géante, taille et éclat proportionnels à la réserve dépensée ; ligne de lumière qui traverse l'écran."
+   },
+   "archive": {
+    "nom_document": "Pas énergétique",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.582",
+    "champs": {
+     "function": "Convertit une portion de réserve en propulsion instantanée dans une direction choisie. Ce n'est pas une téléportation ; les obstacles bloquent le mouvement.",
+     "visual": "Traînée de compression et éclat au point de départ."
+    }
    }
   },
   "NM-energie-06": {
    "famille": "energie",
    "nom_document": "Renforcement du noyau",
    "nom_jeu": "Pluie d'énergie",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.588",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.588",
    "champs": {
-    "function": "Distribue l'énergie dans les muscles et le système nerveux du joueur. Augmente temporairement vitesse d'action et stabilité, mais pas les dégâts de toutes les magies équipées.",
-    "visual": "Lignes d'énergie neutre circulant sous la peau."
+    "function": "[PROPOSITION] Des dizaines de projectiles d'énergie tombent sur la zone visée.",
+    "visual": "[PROPOSITION] Projectiles lumineux qui pleuvent en traits obliques, zone annoncée par un halo, petites détonations en cascade."
+   },
+   "archive": {
+    "nom_document": "Renforcement du noyau",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.588",
+    "champs": {
+     "function": "Distribue l'énergie dans les muscles et le système nerveux du joueur. Augmente temporairement vitesse d'action et stabilité, mais pas les dégâts de toutes les magies équipées.",
+     "visual": "Lignes d'énergie neutre circulant sous la peau."
+    }
    }
   },
   "NM-energie-07": {
@@ -6588,11 +6852,19 @@
    "famille": "energie",
    "nom_document": "Champ de maîtrise",
    "nom_jeu": "Faisceau prismatique",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.606",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.606",
    "champs": {
-    "function": "Crée un champ stable où le joueur peut moduler la forme de ses attaques énergétiques : impulsion, nappe ou faisceau. Le champ ne ralentit pas le temps et ne bloque pas les projectiles.",
-    "visual": "Dôme discret avec lignes de calibration au sol."
+    "function": "[PROPOSITION] Un faisceau d'énergie se divise en trois longs rayons en éventail.",
+    "visual": "[PROPOSITION] Faisceau unique qui se fend en trois au sortir de la main, rayons prismatiques continus, bords nets ; légère vibration de l'air."
+   },
+   "archive": {
+    "nom_document": "Champ de maîtrise",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.606",
+    "champs": {
+     "function": "Crée un champ stable où le joueur peut moduler la forme de ses attaques énergétiques : impulsion, nappe ou faisceau. Le champ ne ralentit pas le temps et ne bloque pas les projectiles.",
+     "visual": "Dôme discret avec lignes de calibration au sol."
+    }
    }
   },
   "NM-energie-10": {
@@ -6654,11 +6926,19 @@
    "famille": "decoupe",
    "nom_document": "Arc de section",
    "nom_jeu": "Croissants de rupture",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.650",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.650",
    "champs": {
-    "function": "Dessine un arc de rupture sur une zone devant le joueur. Tous les objets fragiles traversés sont sectionnés ; les ennemis reçoivent une coupure de surface.",
-    "visual": "Arc immatériel qui se révèle au déclenchement, aucun projectile-lame."
+    "function": "[PROPOSITION] Trois croissants de rupture partent en éventail et tranchent tout sur leur passage.",
+    "visual": "[PROPOSITION] Croissants fins et tranchants, lignes de coupe nettes qui restent un instant dans l'air ; geste de taille large."
+   },
+   "archive": {
+    "nom_document": "Arc de section",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.650",
+    "champs": {
+     "function": "Dessine un arc de rupture sur une zone devant le joueur. Tous les objets fragiles traversés sont sectionnés ; les ennemis reçoivent une coupure de surface.",
+     "visual": "Arc immatériel qui se révèle au déclenchement, aucun projectile-lame."
+    }
    }
   },
   "NM-decoupe-05": {
@@ -6676,11 +6956,19 @@
    "famille": "decoupe",
    "nom_document": "Incision rapprochée",
    "nom_jeu": "Lame volante",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.662",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.662",
    "champs": {
-    "function": "Marque une ligne à bout portant avec un geste rapide. Très faible coût, utile pour interrompre une attaque ordinaire si le timing est exact.",
-    "visual": "Geste de deux doigts ou paume, entaille sans arme visible."
+    "function": "[PROPOSITION] Un grand croissant de coupe file très loin et traverse les ennemis.",
+    "visual": "[PROPOSITION] Croissant géant et fin, sillage de coupe qui fend l'air et le sol, sections nettes sur les obstacles ; geste ample et précis."
+   },
+   "archive": {
+    "nom_document": "Incision rapprochée",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.662",
+    "champs": {
+     "function": "Marque une ligne à bout portant avec un geste rapide. Très faible coût, utile pour interrompre une attaque ordinaire si le timing est exact.",
+     "visual": "Geste de deux doigts ou paume, entaille sans arme visible."
+    }
    }
   },
   "NM-decoupe-07": {
@@ -6698,11 +6986,19 @@
    "famille": "decoupe",
    "nom_document": "Section circulaire",
    "nom_jeu": "Tranchant à distance",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.674",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.674",
    "champs": {
-    "function": "Trace un cercle de rupture autour du joueur. Après un délai, le cercle se ferme et sectionne les objets fragiles qui le traversent ; les ennemis reçoivent un impact périphérique.",
-    "visual": "Cercle parfait au sol, fermeture en anneau."
+    "function": "[PROPOSITION] Une ligne de rupture instantanée se trace sur une grande longueur et sectionne tout ce qu'elle traverse.",
+    "visual": "[PROPOSITION] Trait instantané, puis séparation visuelle le long de la ligne avec un temps de retard, poussière fine ; son de lame qui glisse."
+   },
+   "archive": {
+    "nom_document": "Section circulaire",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.674",
+    "champs": {
+     "function": "Trace un cercle de rupture autour du joueur. Après un délai, le cercle se ferme et sectionne les objets fragiles qui le traversent ; les ennemis reçoivent un impact périphérique.",
+     "visual": "Cercle parfait au sol, fermeture en anneau."
+    }
    }
   },
   "NM-decoupe-09": {
@@ -6742,22 +7038,38 @@
    "famille": "possession",
    "nom_document": "Marque du réceptacle",
    "nom_jeu": "Poing spectral projeté",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.706",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.706",
    "champs": {
-    "function": "Active le sceau sur le corps du joueur et marque une cible. La marque permet à la conscience de lire ses mouvements et prépare les attaques ancestrales.",
-    "visual": "Sceau rouge sombre qui s'ouvre sous la peau, pulsation synchronisée."
+    "function": "[PROPOSITION] La conscience ancestrale projette un poing spectral blanc et rouge qui frappe loin et marque la cible.",
+    "visual": "[PROPOSITION] Poing spectral translucide blanc veiné de rouge, silhouette ancestrale fugace derrière le joueur ; marque rouge sur la cible."
+   },
+   "archive": {
+    "nom_document": "Marque du réceptacle",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.706",
+    "champs": {
+     "function": "Active le sceau sur le corps du joueur et marque une cible. La marque permet à la conscience de lire ses mouvements et prépare les attaques ancestrales.",
+     "visual": "Sceau rouge sombre qui s'ouvre sous la peau, pulsation synchronisée."
+    }
    }
   },
   "NM-possession-02": {
    "famille": "possession",
    "nom_document": "Regard de l'Ancien",
    "nom_jeu": "Regard foudroyant",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.712",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.712",
    "champs": {
-    "function": "La conscience partage brièvement sa perception : révèle les ouvertures d'attaque, les trajectoires dangereuses et les points vulnérables visibles. Ne révèle pas les secrets narratifs automatiquement.",
-    "visual": "Les yeux du joueur deviennent rouges ; contours d'ennemis brièvement soulignés."
+    "function": "[PROPOSITION] Les yeux du joueur s'allument en rouge : un éclair blanc et rouge frappe instantanément la cible lointaine et l'expose.",
+    "visual": "[PROPOSITION] Yeux rouges lumineux, éclair instantané blanc et rouge, cible auréolée d'un halo d'exposition ; aucun temps de vol."
+   },
+   "archive": {
+    "nom_document": "Regard de l'Ancien",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.712",
+    "champs": {
+     "function": "La conscience partage brièvement sa perception : révèle les ouvertures d'attaque, les trajectoires dangereuses et les points vulnérables visibles. Ne révèle pas les secrets narratifs automatiquement.",
+     "visual": "Les yeux du joueur deviennent rouges ; contours d'ennemis brièvement soulignés."
+    }
    }
   },
   "NM-possession-03": {
@@ -6786,44 +7098,76 @@
    "famille": "possession",
    "nom_document": "Pas du Réceptacle",
    "nom_jeu": "Salve ancestrale",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.730",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.730",
    "champs": {
-    "function": "L'être ancestral tire le corps du joueur sur une courte trajectoire, esquivant et laissant une empreinte spectrale. Ce n'est pas une téléportation à travers les murs.",
-    "visual": "Traînée blanche et rouge, silhouette qui se dédouble une fraction de seconde."
+    "function": "[PROPOSITION] Six lames spectrales apparaissent autour du joueur et filent vers les ennemis.",
+    "visual": "[PROPOSITION] Six lames blanches veinées de rouge en couronne autour du joueur, départ successif vers les cibles ; traînées spectrales."
+   },
+   "archive": {
+    "nom_document": "Pas du Réceptacle",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.730",
+    "champs": {
+     "function": "L'être ancestral tire le corps du joueur sur une courte trajectoire, esquivant et laissant une empreinte spectrale. Ce n'est pas une téléportation à travers les murs.",
+     "visual": "Traînée blanche et rouge, silhouette qui se dédouble une fraction de seconde."
+    }
    }
   },
   "NM-possession-06": {
    "famille": "possession",
    "nom_document": "Résistance du Réceptacle",
    "nom_jeu": "Piliers ancestraux",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.736",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.736",
    "champs": {
-    "function": "La conscience prend momentanément en charge une partie des réflexes et de la posture, réduisant les dégâts d'une attaque frontale ou d'un coup annoncé.",
-    "visual": "Marques qui se verrouillent comme une seconde peau, impact absorbé en silence."
+    "function": "[PROPOSITION] Des piliers de lumière rouge et blanche jaillissent du sol l'un après l'autre, droit vers la cible.",
+    "visual": "[PROPOSITION] Piliers verticaux qui surgissent en séquence, sol fissuré lumineux, progression lisible vers la cible ; grondement ancestral."
+   },
+   "archive": {
+    "nom_document": "Résistance du Réceptacle",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.736",
+    "champs": {
+     "function": "La conscience prend momentanément en charge une partie des réflexes et de la posture, réduisant les dégâts d'une attaque frontale ou d'un coup annoncé.",
+     "visual": "Marques qui se verrouillent comme une seconde peau, impact absorbé en silence."
+    }
    }
   },
   "NM-possession-07": {
    "famille": "possession",
    "nom_document": "Héritage de la Conscience",
    "nom_jeu": "Griffes spectrales",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.742",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.742",
    "champs": {
-    "function": "Imprègne l'arme équipée de la signature ancestrale pendant une fenêtre limitée. Chaque style d'arme conserve sa gestuelle mais reçoit une variante d'impact, de portée ou d'enchaînement.",
-    "visual": "Arme traversée par des lignes blanches et rouges, sans changer son identité."
+    "function": "[PROPOSITION] Trois griffes spectrales en croissant sont projetées en éventail et lacèrent à distance.",
+    "visual": "[PROPOSITION] Trois griffes rouges et blanches en croissant, geste de griffure ample, lacérations lumineuses sur les cibles."
+   },
+   "archive": {
+    "nom_document": "Héritage de la Conscience",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.742",
+    "champs": {
+     "function": "Imprègne l'arme équipée de la signature ancestrale pendant une fenêtre limitée. Chaque style d'arme conserve sa gestuelle mais reçoit une variante d'impact, de portée ou d'enchaînement.",
+     "visual": "Arme traversée par des lignes blanches et rouges, sans changer son identité."
+    }
    }
   },
   "NM-possession-08": {
    "famille": "possession",
    "nom_document": "Résonance des Deux Esprits",
    "nom_jeu": "Déchaînement",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.748",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.748",
    "champs": {
-    "function": "Synchronise le joueur et la conscience : la prochaine compétence du Sceau ou attaque d'arme déclenche une seconde frappe spectrale retardée. Une seule répétition, pas un clone autonome.",
-    "visual": "Deux impacts superposés avec un léger décalage, silhouette ancestrale derrière le joueur."
+    "function": "[PROPOSITION] La conscience se déchaîne : dix frappes spectrales s'abattent sur la zone visée.",
+    "visual": "[PROPOSITION] Silhouette ancestrale qui se dresse derrière le joueur, dix frappes blanches et rouges en rafale sur la zone, impacts lumineux successifs."
+   },
+   "archive": {
+    "nom_document": "Résonance des Deux Esprits",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.748",
+    "champs": {
+     "function": "Synchronise le joueur et la conscience : la prochaine compétence du Sceau ou attaque d'arme déclenche une seconde frappe spectrale retardée. Une seule répétition, pas un clone autonome.",
+     "visual": "Deux impacts superposés avec un léger décalage, silhouette ancestrale derrière le joueur."
+    }
    }
   },
   "NM-possession-09": {
@@ -6863,11 +7207,19 @@
    "famille": "dragon",
    "nom_document": "Écailles de l'Empereur",
    "nom_jeu": "Écailles-lames",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.780",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.780",
    "champs": {
-    "function": "Fait apparaître des écailles sur une partie du corps, réduisant les dégâts d'un angle choisi. Les écailles se fissurent selon les impacts reçus.",
-    "visual": "Plaques nacrées avec lignes d'or ancien, zones de couverture ciblées."
+    "function": "[PROPOSITION] Six écailles dorées se détachent du joueur et filent comme des lames vers les ennemis.",
+    "visual": "[PROPOSITION] Écailles dorées de souverain qui se détachent du corps, rotation en vol, trajectoires chercheuses, éclats d'or à l'impact."
+   },
+   "archive": {
+    "nom_document": "Écailles de l'Empereur",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.780",
+    "champs": {
+     "function": "Fait apparaître des écailles sur une partie du corps, réduisant les dégâts d'un angle choisi. Les écailles se fissurent selon les impacts reçus.",
+     "visual": "Plaques nacrées avec lignes d'or ancien, zones de couverture ciblées."
+    }
    }
   },
   "NM-dragon-02": {
@@ -6896,11 +7248,19 @@
    "famille": "dragon",
    "nom_document": "Queue du souverain",
    "nom_jeu": "Comète draconique",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.798",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.798",
    "champs": {
-    "function": "Une queue spectrale balaie une zone arrière ou latérale choisie, utile pour punir les ennemis qui contournent le joueur.",
-    "visual": "Queue écailleuse, balayage horizontal lourd."
+    "function": "[PROPOSITION] Un projectile de souveraineté en forme de comète traverse les ennemis puis explose en bout de course.",
+    "visual": "[PROPOSITION] Comète dorée à longue traîne, aura de souveraineté, explosion finale en couronne de lumière ; geste impérieux."
+   },
+   "archive": {
+    "nom_document": "Queue du souverain",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.798",
+    "champs": {
+     "function": "Une queue spectrale balaie une zone arrière ou latérale choisie, utile pour punir les ennemis qui contournent le joueur.",
+     "visual": "Queue écailleuse, balayage horizontal lourd."
+    }
    }
   },
   "NM-dragon-05": {
@@ -6929,11 +7289,19 @@
    "famille": "dragon",
    "nom_document": "Couronne des dragons ancestraux",
    "nom_jeu": "Trois têtes ancestrales",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.816",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.816",
    "champs": {
-    "function": "Trois têtes spectrales apparaissent derrière le joueur et réagissent uniquement aux compétences draconiques activées par le joueur. Elles ne combattent pas de façon autonome.",
-    "visual": "Trois profils draconiques distincts, réaction en écho à chaque action."
+    "function": "[PROPOSITION] Trois têtes de dragons ancestraux apparaissent derrière le joueur et soufflent ensemble trois longs faisceaux.",
+    "visual": "[PROPOSITION] Trois têtes draconiques majestueuses, translucides et dorées, qui se matérialisent derrière le joueur ; trois souffles continus et parallèles."
+   },
+   "archive": {
+    "nom_document": "Couronne des dragons ancestraux",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.816",
+    "champs": {
+     "function": "Trois têtes spectrales apparaissent derrière le joueur et réagissent uniquement aux compétences draconiques activées par le joueur. Elles ne combattent pas de façon autonome.",
+     "visual": "Trois profils draconiques distincts, réaction en écho à chaque action."
+    }
    }
   },
   "NM-dragon-08": {
@@ -6984,11 +7352,19 @@
    "famille": "leviathan",
    "nom_document": "Marque des profondeurs",
    "nom_jeu": "Lance des abysses",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.854",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.854",
    "champs": {
-    "function": "Marque une cible pendant une courte durée. Les techniques du Léviathan peuvent consommer la marque pour augmenter leur précision ou déclencher une attaque de suivi ; elle ne paralyse pas.",
-    "visual": "Sigil bleu-noir comme une pression concentrique, bioluminescence turquoise."
+    "function": "[PROPOSITION] Une lance d'os et d'eau noire traverse les ennemis sur une longue distance et marque chacun d'eux.",
+    "visual": "[PROPOSITION] Lance d'os pâle gainée d'eau noire, gouttelettes en sillage, marque abyssale sur chaque cible traversée."
+   },
+   "archive": {
+    "nom_document": "Marque des profondeurs",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.854",
+    "champs": {
+     "function": "Marque une cible pendant une courte durée. Les techniques du Léviathan peuvent consommer la marque pour augmenter leur précision ou déclencher une attaque de suivi ; elle ne paralyse pas.",
+     "visual": "Sigil bleu-noir comme une pression concentrique, bioluminescence turquoise."
+    }
    }
   },
   "NM-leviathan-02": {
@@ -7017,11 +7393,19 @@
    "famille": "leviathan",
    "nom_document": "Courant de dérive",
    "nom_jeu": "Torrent abyssal",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.872",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.872",
    "champs": {
-    "function": "Crée un courant latéral qui déplace légèrement les ennemis légers et modifie la trajectoire de projectiles simples. Ne contrôle pas la masse ni la gravité générale.",
-    "visual": "Ruban d'eau sombre et particules flottantes, mouvement latéral."
+    "function": "[PROPOSITION] Un jet d'eau abyssale sous une pression écrasante part en long faisceau et repousse les ennemis légers.",
+    "visual": "[PROPOSITION] Jet d'eau sombre et dense, écume aux bords, pression visible qui déforme l'air ; recul du joueur au lancement."
+   },
+   "archive": {
+    "nom_document": "Courant de dérive",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.872",
+    "champs": {
+     "function": "Crée un courant latéral qui déplace légèrement les ennemis légers et modifie la trajectoire de projectiles simples. Ne contrôle pas la masse ni la gravité générale.",
+     "visual": "Ruban d'eau sombre et particules flottantes, mouvement latéral."
+    }
    }
   },
   "NM-leviathan-05": {
@@ -7039,11 +7423,19 @@
    "famille": "leviathan",
    "nom_document": "Noyade silencieuse",
    "nom_jeu": "Geysers des profondeurs",
-   "statut": "ecart_nom",
-   "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.884",
+   "statut": "proposition_maj",
+   "source": "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.884",
    "champs": {
-    "function": "Déploie un champ de pression basse qui réduit progressivement la vitesse des ennemis ordinaires restant dedans. Aucun effet de suffocation ni blocage complet.",
-    "visual": "Dôme sombre, bulles lentes, sons étouffés et distorsion."
+    "function": "[PROPOSITION] Cinq geysers abyssaux jaillissent l'un après l'autre en ligne vers la cible.",
+    "visual": "[PROPOSITION] Geysers d'eau noire qui percent le sol en séquence, colonnes d'écume, retombée en pluie ; grondement des profondeurs."
+   },
+   "archive": {
+    "nom_document": "Noyade silencieuse",
+    "source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.884",
+    "champs": {
+     "function": "Déploie un champ de pression basse qui réduit progressivement la vitesse des ennemis ordinaires restant dedans. Aucun effet de suffocation ni blocage complet.",
+     "visual": "Dôme sombre, bulles lentes, sons étouffés et distorsion."
+    }
    }
   },
   "NM-leviathan-07": {

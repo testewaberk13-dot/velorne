@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Absorption, mirages, durée."
 catalog_interactions = "Cristal (plus solide), Ombre (plus sombre)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Bouclier de mirages"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3503"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

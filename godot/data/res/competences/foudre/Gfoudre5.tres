@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Durée, force, chance d’interrupt."
 catalog_interactions = "Temps (synergie forte), Poison (affaiblissement cumulé)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Surcharge nerveuse"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.477"
 source_code = "(P, E) => {

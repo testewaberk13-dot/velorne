@@ -33,6 +33,7 @@ catalog_environment = "Zone instable."
 catalog_upgrades = "Taille, force, durée."
 catalog_interactions = "Vent (plus mobile), Chaos (plus fort)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Tempête de mutations"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2288"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

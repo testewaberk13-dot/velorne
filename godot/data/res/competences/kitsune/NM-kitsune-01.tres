@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "Une queue s'interpose sur un côté choisi et absorbe un impact. Elle se rétracte ensuite pendant un temps de récupération."
-catalog_visual = "Queue blanche à extrémité rouge, posture défensive lisible."
+catalog_function = "[PROPOSITION] Cinq feux follets jaillissent des queues et poursuivent les ennemis à distance ; chacun se dirige vers une cible."
+catalog_visual = "[PROPOSITION] Flammes-renards ivoire et vermillon, petites et vives, trajectoires sinueuses ; les queues s'ouvrent en éventail au lancement."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Une queue s'interpose sur un côté choisi et absorbe un impact. Elle se rétracte ensuite pendant un temps de récupération.",
+"visual": "Queue blanche à extrémité rouge, posture défensive lisible."
+},
+"nom_document": "Queue gardienne",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.262"
+}
 catalog_name = "Queue gardienne"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.262"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.262"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

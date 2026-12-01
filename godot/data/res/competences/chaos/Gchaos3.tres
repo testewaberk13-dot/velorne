@@ -33,6 +33,7 @@ catalog_environment = "Zone instable."
 catalog_upgrades = "Densité, durée, rayon."
 catalog_interactions = "Toutes."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Zone d’instabilité"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2223"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

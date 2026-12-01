@@ -33,6 +33,7 @@ catalog_environment = "Flaques temporaires."
 catalog_upgrades = "Longueur, force de recul, multi-coups."
 catalog_interactions = "Glace (peut geler le fouet), Vent (portée augmentée)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Fouet des marées"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.153"
 source_code = "(P, E) => {

@@ -33,6 +33,7 @@ catalog_environment = "Fragments brûlants."
 catalog_upgrades = "Taille, onde, fragments."
 catalog_interactions = "Gravité (plus lourd), Feu (plus chaud)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Rocher météorique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1183"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

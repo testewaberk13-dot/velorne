@@ -33,6 +33,7 @@ catalog_environment = "Zone entièrement transformée temporairement."
 catalog_upgrades = "Taille, durée, force explosion."
 catalog_interactions = "Temps (durée prolongée), Chaos (cristaux instables)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Royaume du zéro absolu"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.406"
 source_code = "(P, E) => {

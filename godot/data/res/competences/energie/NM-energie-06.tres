@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "Distribue l'énergie dans les muscles et le système nerveux du joueur. Augmente temporairement vitesse d'action et stabilité, mais pas les dégâts de toutes les magies équipées."
-catalog_visual = "Lignes d'énergie neutre circulant sous la peau."
+catalog_function = "[PROPOSITION] Des dizaines de projectiles d'énergie tombent sur la zone visée."
+catalog_visual = "[PROPOSITION] Projectiles lumineux qui pleuvent en traits obliques, zone annoncée par un halo, petites détonations en cascade."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Distribue l'énergie dans les muscles et le système nerveux du joueur. Augmente temporairement vitesse d'action et stabilité, mais pas les dégâts de toutes les magies équipées.",
+"visual": "Lignes d'énergie neutre circulant sous la peau."
+},
+"nom_document": "Renforcement du noyau",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.588"
+}
 catalog_name = "Renforcement du noyau"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.588"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.588"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

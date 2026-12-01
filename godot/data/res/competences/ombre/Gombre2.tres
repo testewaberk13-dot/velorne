@@ -33,6 +33,7 @@ catalog_environment = "Zones d’ombre."
 catalog_upgrades = "Nombre, durée, drain."
 catalog_interactions = "Sang (drain renforcé), Âmes (plus spirituelles)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Tentacules du néant"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1258"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

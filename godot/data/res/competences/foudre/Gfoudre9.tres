@@ -33,6 +33,7 @@ catalog_environment = "Scorchmarks."
 catalog_upgrades = "Fréquence, dégâts, rayon."
 catalog_interactions = "Vent (plus mobile), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Orage vivant"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.529"
 source_code = "(P, E) => {

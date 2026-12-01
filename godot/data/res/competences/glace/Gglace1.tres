@@ -33,6 +33,7 @@ catalog_environment = "Petits cristaux au sol."
 catalog_upgrades = "Taille, éclats, gel plus rapide."
 catalog_interactions = "Eau (plus de gel), Vent (portée)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Éclat givré"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.289"
 source_code = "(P, E) => {

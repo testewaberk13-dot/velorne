@@ -33,6 +33,7 @@ catalog_environment = "Zone de feuilles et débris."
 catalog_upgrades = "Taille, force, durée."
 catalog_interactions = "Chaos (plus chaotique), Gravité (contre-force)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Ciel déchaîné"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.678"
 source_code = "(P, E) => {

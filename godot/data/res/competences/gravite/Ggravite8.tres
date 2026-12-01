@@ -33,6 +33,7 @@ catalog_environment = "Zone de distorsion."
 catalog_upgrades = "Force, durée, rayon."
 catalog_interactions = "Vent (contre), Espace (plus large)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Champ de gravité"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2836"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

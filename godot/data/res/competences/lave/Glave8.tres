@@ -33,6 +33,7 @@ catalog_environment = "Fissures + flaques."
 catalog_upgrades = "Distance, dégâts, multi-pas."
 catalog_interactions = "Terre (plus loin), Ombre (plus furtif)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pas du noyau"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1196"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

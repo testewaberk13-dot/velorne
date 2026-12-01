@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Durée, multi-doubles, solidité."
 catalog_interactions = "Ombre (plus sombre), Âmes (plus spirituel)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Double illusoire"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3425"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

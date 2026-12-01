@@ -33,6 +33,7 @@ catalog_environment = "Zone gelée temporaire."
 catalog_upgrades = "Densité, durée, rayon."
 catalog_interactions = "Ombre (plus opaque), Vent (dispersion contrôlée)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Brouillard du givre"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.380"
 source_code = "(P, E) => {

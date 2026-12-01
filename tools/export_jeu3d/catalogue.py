@@ -7,7 +7,8 @@ Sources (copies exactes, dans docs/catalogue/) :
 Rattachement par famille et position, puis contrôle du nom :
 - « conforme » : même nom que dans jeu3d ;
 - « ecart_nom » : la compétence du jeu a été renommée/refondue depuis (refonte « attaques à distance » du 25/11) ;
-  le texte de conception est rattaché tel quel, avec le nom du document, pour arbitrage.
+  sur décision du créateur (01/12), ces fiches deviennent « proposition_maj » : texte mis à jour d'après le jeu
+  (fiches_maj_proposition.json, PROPOSITION), ancien nom et ancien texte gardés dans « archive ».
 Les textes sont recopiés mot pour mot, sans réécriture.
 Sortie : godot/data/catalogue/catalogue_competences.json
 """
@@ -87,6 +88,15 @@ def main():
                                        "source": f"{F132} l.{ligne(t, a + c.start())}",
                                        "champs": {"function": f1.group(1).strip(), "visual": f2.group(1).strip()}}
     assert len(out["competences"]) == 402 and set(out["competences"]) == {s["id"] for v in G.values() for s in v}
+    # Arbitrage du créateur (01/12, 13 h 03) : fiches « ecart_nom » mises à jour d'après le jeu, en PROPOSITION,
+    # ancien nom et anciens textes du document conservés dans « archive ».
+    maj = json.load(open(os.path.join(DEPOT, "godot/data/catalogue/fiches_maj_proposition.json"), encoding="utf-8"))["fiches"]
+    for sid, v in out["competences"].items():
+        if v["statut"] == "ecart_nom" and sid in maj:
+            v["archive"] = {"nom_document": v["nom_document"], "source": v["source"], "champs": v["champs"]}
+            v["champs"] = maj[sid]; v["statut"] = "proposition_maj"
+            v["source"] = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : " + v["archive"]["source"]
+    assert all(v["statut"] != "ecart_nom" for v in out["competences"].values()), "fiche en écart sans mise à jour"
     dest = os.path.join(DEPOT, "godot/data/catalogue"); os.makedirs(dest, exist_ok=True)
     json.dump(out, open(os.path.join(dest, "catalogue_competences.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     st = {}

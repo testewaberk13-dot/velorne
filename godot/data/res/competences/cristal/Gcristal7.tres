@@ -33,6 +33,7 @@ catalog_environment = "Fragments."
 catalog_upgrades = "Durée, force, solidité."
 catalog_interactions = "Terre (plus massif), Lumière (plus brillant)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Colosse de cristal"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3231"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

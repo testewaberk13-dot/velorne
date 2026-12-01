@@ -33,6 +33,7 @@ catalog_environment = "Aucun."
 catalog_upgrades = "Force, durée, multi-marques."
 catalog_interactions = "Chaos (imprévisible), Foudre (synergie)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Résonance"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3315"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

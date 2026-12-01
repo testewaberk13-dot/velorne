@@ -33,6 +33,7 @@ catalog_environment = "Petite plante résiduelle."
 catalog_upgrades = "Vitesse, racine plus forte, multi-épines."
 catalog_interactions = "Poison (empoisonnée), Métal (plus dure)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Épine prédatrice"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.833"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

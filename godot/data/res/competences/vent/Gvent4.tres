@@ -33,6 +33,7 @@ catalog_environment = "Feuilles dispersées."
 catalog_upgrades = "Largeur, force, durée."
 catalog_interactions = "Terre (plus solide), Foudre (électrique)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Mur des bourrasques"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.600"
 source_code = "(P, E) => {

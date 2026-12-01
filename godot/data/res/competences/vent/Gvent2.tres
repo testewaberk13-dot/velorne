@@ -33,6 +33,7 @@ catalog_environment = "Feuilles en l’air."
 catalog_upgrades = "Hauteur, force, rayon."
 catalog_interactions = "Gravité (contre), Eau (emporte plus)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Spirale ascendante"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.574"
 source_code = "(P, E) => {

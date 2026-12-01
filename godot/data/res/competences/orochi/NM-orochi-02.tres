@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "Deux cous balaient des arcs opposés autour du personnage. Le premier déplace les ennemis légers, le second frappe ceux qui ont perdu l'équilibre."
-catalog_visual = "Deux trajectoires courbes qui se croisent sans se confondre."
+catalog_function = "[PROPOSITION] Les huit têtes se déploient en arc devant le joueur et crachent ensemble huit jets corrosifs en éventail, à longue portée. Chaque jet qui touche empoisonne sa cible ; plusieurs jets peuvent toucher une grosse cible."
+catalog_visual = "[PROPOSITION] Huit gueules ouvertes en demi-cercle, jets verdâtres épais aux reflets dorés, gouttes corrosives qui fument au sol ; recul synchrone des huit cous au moment du crachat."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Deux cous balaient des arcs opposés autour du personnage. Le premier déplace les ennemis légers, le second frappe ceux qui ont perdu l'équilibre.",
+"visual": "Deux trajectoires courbes qui se croisent sans se confondre."
+},
+"nom_document": "Balayage des cous sinueux",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.46"
+}
 catalog_name = "Balayage des cous sinueux"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.46"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.46"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

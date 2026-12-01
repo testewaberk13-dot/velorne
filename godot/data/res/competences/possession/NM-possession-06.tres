@@ -23,8 +23,8 @@ effects = Array[ExtResource("ext_1")]([])
 has_code_effect = true
 catalog_concept = ""
 catalog_mechanic = ""
-catalog_function = "La conscience prend momentanément en charge une partie des réflexes et de la posture, réduisant les dégâts d'une attaque frontale ou d'un coup annoncé."
-catalog_visual = "Marques qui se verrouillent comme une seconde peau, impact absorbé en silence."
+catalog_function = "[PROPOSITION] Des piliers de lumière rouge et blanche jaillissent du sol l'un après l'autre, droit vers la cible."
+catalog_visual = "[PROPOSITION] Piliers verticaux qui surgissent en séquence, sol fissuré lumineux, progression lisible vers la cible ; grondement ancestral."
 catalog_animation = ""
 catalog_vfx = ""
 catalog_sound = ""
@@ -32,9 +32,17 @@ catalog_impact = ""
 catalog_environment = ""
 catalog_upgrades = ""
 catalog_interactions = ""
-catalog_status = "ecart_nom"
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "La conscience prend momentanément en charge une partie des réflexes et de la posture, réduisant les dégâts d'une attaque frontale ou d'un coup annoncé.",
+"visual": "Marques qui se verrouillent comme une seconde peau, impact absorbé en silence."
+},
+"nom_document": "Résistance du Réceptacle",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.736"
+}
 catalog_name = "Résistance du Réceptacle"
-catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.736"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.736"
 source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
       let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
       if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }

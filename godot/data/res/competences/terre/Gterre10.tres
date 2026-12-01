@@ -33,6 +33,7 @@ catalog_environment = "Terrain entièrement transformé temporairement."
 catalog_upgrades = "Zone, durée, force."
 catalog_interactions = "Lave (éruption), Chaos (imprévisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Colère du monde"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.814"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

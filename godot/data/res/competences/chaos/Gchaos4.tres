@@ -33,6 +33,7 @@ catalog_environment = "Scorchmarks colorés."
 catalog_upgrades = "Rebonds, force, effets."
 catalog_interactions = "Foudre (plus électrique), Espace (plus spatial)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Éclair chaotique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2236"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"

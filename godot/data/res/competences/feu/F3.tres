@@ -1,10 +1,56 @@
-[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+[gd_resource type="Resource" script_class="SkillData" load_steps=7 format=3]
 
 [ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
-[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/projectile_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+speed_mps = 17.5
+range_m = 9.0625
+count = 1
+spread_deg = 0.0
+pierce = -1
+homing = false
+damage_mult = 1.15
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"charge_s": 0.22,
+"hit_dy_m": 0.375,
+"hit_radius_m": 0.375,
+"kb": 140.0,
+"life_s": 1.2,
+"role": "lance",
+"spawn_dy_m": -0.375,
+"spawn_fwd_x_m": 0.4375,
+"spawn_fwd_y_m": 0.28125
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
 
 [resource]
-script = ExtResource("ext_2")
+script = ExtResource("ext_4")
 id = "F3"
 family = "feu"
 slot = "C3"
@@ -19,8 +65,8 @@ gain = -1
 energy_cost = -1
 is_ultimate = false
 is_new = false
-effects = Array[ExtResource("ext_1")]([])
-has_code_effect = true
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6")])
+has_code_effect = false
 catalog_concept = "Lance de feu purement perforante qui traverse les ennemis alignés."
 catalog_mechanic = "Attaque perforante en ligne. Traverse plusieurs cibles. Brûlure à chaque passage."
 catalog_function = "Compression → formation de la lance → projection ultra-rapide."
@@ -33,6 +79,7 @@ catalog_environment = "Ligne scorched + braises."
 catalog_upgrades = "Longueur, rebond sur murs, brûlure renforcée."
 catalog_interactions = "Métal (plus fine et perforante), Glace (vapeur à l’impact)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Lance ardente"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.43"
 source_code = "cast(P, E) {

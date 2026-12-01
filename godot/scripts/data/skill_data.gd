@@ -45,9 +45,11 @@ const TYPES := ["", "offensive", "défensive", "ultime", "transformation", "util
 @export_multiline var catalog_environment: String = ""
 @export_multiline var catalog_upgrades: String = ""
 @export_multiline var catalog_interactions: String = ""
-## « conforme » (même nom que le jeu) ; « ecart_nom » (compétence renommée ou refondue depuis le document :
-## le texte décrit la version du document, à arbitrer) ; « » (non rattachée).
+## « conforme » (même nom que le jeu) ; « proposition_maj » (compétence renommée ou refondue depuis le document :
+## texte mis à jour d'après le jeu, marqué [PROPOSITION], décision du créateur du 01/12) ; « » (non rattachée).
 @export var catalog_status: String = ""
+## Ancien texte du document pour les fiches mises à jour : { nom_document, source, champs }.
+@export var catalog_archive: Dictionary = {}
 ## Nom de la compétence dans le document, et emplacement (fichier, ligne).
 @export var catalog_name: String = ""
 @export var catalog_source: String = ""

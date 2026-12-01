@@ -33,6 +33,7 @@ catalog_environment = "Traînée humide."
 catalog_upgrades = "Distance, vitesse, dégâts de passage."
 catalog_interactions = "Glace (peut glisser plus loin), Ombre (quasi invisible)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Pas de l’onde"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.244"
 source_code = "(P, E) => {

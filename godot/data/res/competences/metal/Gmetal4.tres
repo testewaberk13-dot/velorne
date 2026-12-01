@@ -33,6 +33,7 @@ catalog_environment = "Objets attirés."
 catalog_upgrades = "Force, rayon, durée."
 catalog_interactions = "Foudre (très fort), Gravité (synergie)."
 catalog_status = "conforme"
+catalog_archive = {}
 catalog_name = "Main magnétique"
 catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1008"
 source_code = "(P, E) => { E.solid = true; c0(P, E); }"
