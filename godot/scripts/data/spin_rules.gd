@@ -29,7 +29,9 @@ func roll_tier(rng: RandomNumberGenerator, min_tier: int = 1) -> int:
 	return tiers[tiers.size() - 1]
 
 ## Un tirage complet. since = tirages consécutifs sans Épique ou mieux (conservé au niveau du compte).
-## Renvoie { tier, forced, double, since } (since = nouvelle valeur du compteur).
+## Comme performMagicSpin : la seconde magie (double, 0,5 %) a sa propre rareté, tirée sans garantie ;
+## le compteur revient à 0 si l'une des deux magies est Épique ou mieux.
+## Renvoie { tier, forced, double, tier2 (0 si pas de double), since (nouvelle valeur du compteur) }.
 func spin(rng: RandomNumberGenerator, since: int) -> Dictionary:
 	var t := roll_tier(rng)
 	var forced := false
@@ -37,8 +39,9 @@ func spin(rng: RandomNumberGenerator, since: int) -> Dictionary:
 		t = roll_tier(rng, pity_min_tier)
 		forced = true
 	var double := rng.randf() < double_magic_rate
-	var new_since := 0 if t >= pity_min_tier else since + 1
-	return {"tier": t, "forced": forced, "double": double, "since": new_since}
+	var t2 := roll_tier(rng) if double else 0
+	var good := t >= pity_min_tier or t2 >= pity_min_tier
+	return {"tier": t, "forced": forced, "double": double, "tier2": t2, "since": 0 if good else since + 1}
 
 func validate() -> PackedStringArray:
 	var e := PackedStringArray()

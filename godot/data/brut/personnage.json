@@ -1,0 +1,1130 @@
+{
+ "RACES": {
+  "humain": {
+   "n": "Humain",
+   "short": "Polyvalents et ambitieux",
+   "origin": "Descendants des royaumes de la plaine de Brumeval, les humains ont bâti les villages, les routes et les premières académies de magie. Leur force tient à leur capacité d'adaptation.",
+   "physique": "Silhouettes variées, aucun trait particulier. Peau claire à très foncée.",
+   "skins": [
+    "light",
+    "amber",
+    "olive",
+    "taupe",
+    "bronze",
+    "brown",
+    "black"
+   ],
+   "faces": {
+    "m": [
+     "hd_hm1",
+     "hd_hm2",
+     "hd_hm3",
+     "hd_hm4"
+    ],
+    "f": [
+     "hd_hf1",
+     "hd_hf2",
+     "hd_hf3"
+    ]
+   },
+   "nose": true,
+   "beard": true,
+   "mods": {
+    "maxhp": 6,
+    "maxmp": 6,
+    "atk": 1,
+    "mag": 1
+   },
+   "res": {},
+   "traits": [
+    "Expérience gagnée +10 %",
+    "Maîtrise des armes et des styles +15 % plus rapide",
+    "Récupération d'endurance +10 %"
+   ],
+   "weak": "Aucune faiblesse élémentaire, aucune résistance non plus.",
+   "active": {
+    "id": "determination",
+    "n": "Détermination",
+    "cd": 60,
+    "desc": "Pendant 8 s : dégâts +20 %, endurance illimitée."
+   },
+   "growth": {
+    "hp": 12,
+    "mp": 6,
+    "atk": 2,
+    "mag": 2
+   },
+   "growthText": "Progression équilibrée : chaque niveau apporte autant de force que de magie.",
+   "flags": {
+    "xpMul": 1.1,
+    "masteryMul": 1.15,
+    "staRegen": 1.1
+   }
+  },
+  "elfe": {
+   "n": "Elfe",
+   "short": "Gardiens des forêts anciennes",
+   "origin": "Les elfes de Sylvemousse vivent depuis des siècles à l'ombre des grands chênes. Liés aux courants de mana qui parcourent la forêt, ils sont de redoutables archers et mages.",
+   "physique": "Oreilles longues et pointues, silhouette élancée, traits fins.",
+   "skins": [
+    "light",
+    "amber",
+    "olive",
+    "taupe",
+    "bronze",
+    "brown"
+   ],
+   "faces": {
+    "m": [
+     "hd_hm1",
+     "hd_hm2"
+    ],
+    "f": [
+     "hd_hf1",
+     "hd_hf2"
+    ]
+   },
+   "nose": true,
+   "beard": false,
+   "ears": [
+    "ears_elven",
+    "ears_long",
+    "ears_medium"
+   ],
+   "earNames": {
+    "ears_elven": "Pointues",
+    "ears_long": "Très longues",
+    "ears_medium": "Discrètes"
+   },
+   "mods": {
+    "maxhp": -8,
+    "maxmp": 20,
+    "mag": 3,
+    "crit": 0.04,
+    "spd": 6,
+    "acc": 0.05
+   },
+   "res": {
+    "arcane": 0.15,
+    "vent": 0.1,
+    "poison": -0.1
+   },
+   "traits": [
+    "Mana +20, puissance magique +3",
+    "Chance critique +4 %, précision +5 %",
+    "Vitesse de déplacement +6"
+   ],
+   "weak": "Faiblesse au poison (−10 %). PV −8.",
+   "active": {
+    "id": "pas_sylvestre",
+    "n": "Pas sylvestre",
+    "cd": 45,
+    "desc": "Pendant 6 s : vitesse +35 %, les esquives ne coûtent plus d'endurance."
+   },
+   "growth": {
+    "hp": 10,
+    "mp": 9,
+    "atk": 1.5,
+    "mag": 2.6
+   },
+   "growthText": "Évolue vers la magie : +9 mana et +2,6 puissance magique par niveau, mais moins de PV.",
+   "flags": {
+    "dodgeFree": 0
+   }
+  },
+  "orc": {
+   "n": "Orc",
+   "short": "Guerriers des steppes rouges",
+   "origin": "Venus des steppes au-delà des montagnes, les clans orcs vénèrent la force et l'honneur au combat. Tous ne suivent pas Grakhul : certains ont rejoint Brumeval pour le combattre.",
+   "physique": "Peau verte, mâchoire puissante et défenses, carrure massive.",
+   "skins": [
+    "green",
+    "pale_green",
+    "dark_green",
+    "bright_green",
+    "zombie_green",
+    "olive"
+   ],
+   "faces": {
+    "m": [
+     "hd_orc_m"
+    ],
+    "f": [
+     "hd_orc_f"
+    ]
+   },
+   "nose": false,
+   "beard": true,
+   "mods": {
+    "maxhp": 24,
+    "maxmp": -12,
+    "atk": 4,
+    "defP": 2
+   },
+   "res": {
+    "poison": 0.15,
+    "terre": 0.1,
+    "arcane": -0.1
+   },
+   "traits": [
+    "PV +24, attaque physique +4, défense physique +2",
+    "Insensible aux reculs lors des attaques lourdes",
+    "Les coups critiques soignent 2 % des PV"
+   ],
+   "weak": "Faiblesse à l'arcane (−10 %). Mana −12.",
+   "active": {
+    "id": "rage",
+    "n": "Rage sanguinaire",
+    "cd": 60,
+    "desc": "Pendant 8 s : attaque +30 %, insensible aux reculs et aux étourdissements."
+   },
+   "growth": {
+    "hp": 15,
+    "mp": 4,
+    "atk": 2.6,
+    "mag": 1.4
+   },
+   "growthText": "Évolue vers la force : +15 PV et +2,6 attaque par niveau, peu de mana.",
+   "flags": {
+    "critHeal": 0.02,
+    "poiseHeavy": 1
+   }
+  },
+  "lezard": {
+   "n": "Homme-lézard",
+   "short": "Peuple des marais de Vasebrume",
+   "origin": "Les hommes-lézards habitent les marais du sud. Leur sang froid et leurs écailles les rendent endurants ; leur régénération est légendaire. Certains clans servent de mercenaires.",
+   "physique": "Tête reptilienne, écailles, queue, yeux jaunes.",
+   "skins": [
+    "green",
+    "dark_green",
+    "bright_green",
+    "pale_green",
+    "blue",
+    "bronze",
+    "taupe"
+   ],
+   "faces": {
+    "m": [
+     "hd_liz_m"
+    ],
+    "f": [
+     "hd_liz_f"
+    ]
+   },
+   "nose": false,
+   "beard": false,
+   "tail": "tail_lizard",
+   "mods": {
+    "maxhp": 12,
+    "regenHp": 0.6,
+    "defP": 3,
+    "statusRes": 0.1
+   },
+   "res": {
+    "poison": 0.25,
+    "eau": 0.15,
+    "glace": -0.2
+   },
+   "traits": [
+    "Régénération +0,6 PV/s",
+    "Écailles : défense physique +3",
+    "Résistance aux altérations +10 %"
+   ],
+   "weak": "Faiblesse au froid : glace −20 %.",
+   "active": {
+    "id": "mue",
+    "n": "Mue régénératrice",
+    "cd": 70,
+    "desc": "Soigne 30 % des PV en 5 s et purge le poison."
+   },
+   "growth": {
+    "hp": 13,
+    "mp": 5,
+    "atk": 2.1,
+    "mag": 1.8
+   },
+   "growthText": "Évolue vers l'endurance : régénération +0,05 PV/s par niveau.",
+   "flags": {
+    "regenPerLvl": 0.05
+   }
+  },
+  "demi_demon": {
+   "n": "Demi-démon",
+   "short": "Héritiers d'un pacte ancien",
+   "origin": "Nés d'une lignée humaine marquée par un pacte infernal, les demi-démons sont craints et rejetés. Leur sang brûle d'une magie sombre qu'ils doivent apprendre à dompter.",
+   "physique": "Cornes, queue, peau aux teintes infernales (pourpre, cendre, braise).",
+   "skins": [
+    "demon_crimson",
+    "demon_ember",
+    "demon_violet",
+    "demon_ash",
+    "demon_obsidian",
+    "lavender"
+   ],
+   "faces": {
+    "m": [
+     "hd_hm1",
+     "hd_hm2"
+    ],
+    "f": [
+     "hd_hf1",
+     "hd_hf2"
+    ]
+   },
+   "nose": true,
+   "beard": true,
+   "horns": [
+    "horns_curled",
+    "horns_back"
+   ],
+   "hornNames": {
+    "horns_curled": "Cornes enroulées",
+    "horns_back": "Cornes en arrière"
+   },
+   "tail": "tail_lizard",
+   "wings": true,
+   "mods": {
+    "mag": 5,
+    "maxmp": 10,
+    "crit": 0.02
+   },
+   "res": {
+    "feu": 0.2,
+    "ombre": 0.2,
+    "lumiere": -0.25
+   },
+   "traits": [
+    "Puissance magique +5, mana +10",
+    "Les dégâts de feu et d'ombre infligés +10 %",
+    "Vaincre un ennemi rend 2 de mana"
+   ],
+   "weak": "Grande faiblesse à la lumière : −25 %.",
+   "active": {
+    "id": "pacte",
+    "n": "Pacte infernal",
+    "cd": 60,
+    "desc": "Sacrifie 15 % des PV : puissance magique +35 % et dégâts +15 % pendant 10 s."
+   },
+   "growth": {
+    "hp": 11,
+    "mp": 7,
+    "atk": 2,
+    "mag": 2.6
+   },
+   "growthText": "Évolue vers la magie sombre : +2,6 puissance magique par niveau.",
+   "flags": {
+    "darkBonus": 0.1,
+    "killMana": 2
+   }
+  }
+ },
+ "RACE_ORDER": [
+  "humain",
+  "elfe",
+  "orc",
+  "lezard",
+  "demi_demon"
+ ],
+ "RACE_STAT_PROFILE": {
+  "humain": {
+   "for": 1,
+   "agi": 1,
+   "vit": 1,
+   "int": 1,
+   "vol": 1
+  },
+  "elfe": {
+   "agi": 2,
+   "int": 2,
+   "vol": 1
+  },
+  "orc": {
+   "for": 2,
+   "vit": 2,
+   "agi": 1
+  },
+  "lezard": {
+   "vit": 2,
+   "for": 2,
+   "vol": 1
+  },
+  "demi_demon": {
+   "int": 2,
+   "vol": 2,
+   "for": 1
+  }
+ },
+ "STYLES": {
+  "epee": {
+   "n": "Épée",
+   "icon": "SabreSteel",
+   "combos": [
+    "slash",
+    "backslash",
+    "halfslash"
+   ],
+   "heavy": "slash",
+   "arc": 1.15,
+   "offhand": "shield",
+   "tech": "taille_tournoyante",
+   "desc": "Polyvalente : combos en trois coups, peut porter un bouclier en main secondaire."
+  },
+  "katana": {
+   "n": "Sabre / Katana",
+   "icon": "Saber",
+   "combos": [
+    "slash",
+    "slash",
+    "slash"
+   ],
+   "heavy": "slash",
+   "arc": 1,
+   "tech": "iai",
+   "desc": "Rapide et précis, techniques de dégainé et déplacements fulgurants."
+  },
+  "arc": {
+   "n": "Arc",
+   "icon": "Bow",
+   "combos": [
+    "shoot"
+   ],
+   "heavy": "shoot",
+   "ranged": true,
+   "tech": "pluie_fleches",
+   "desc": "Combat à distance, tir chargé perforant."
+  },
+  "faux": {
+   "n": "Faux",
+   "icon": "Pike",
+   "combos": [
+    "slash",
+    "slash"
+   ],
+   "heavy": "slash",
+   "arc": 1.75,
+   "tech": "moisson",
+   "desc": "Larges balayages qui touchent tout autour, contrôle de foule."
+  },
+  "bouclier": {
+   "n": "Bouclier",
+   "icon": "ShieldColored1",
+   "combos": [
+    "thrust",
+    "slash"
+   ],
+   "heavy": "thrust",
+   "arc": 1.1,
+   "guard": 0.15,
+   "tech": "charge_rempart",
+   "desc": "Coups de bouclier, parades renforcées et étourdissements."
+  },
+  "dagues": {
+   "n": "Dagues",
+   "icon": "Dagger",
+   "combos": [
+    "slash",
+    "thrust",
+    "slash",
+    "thrust"
+   ],
+   "heavy": "thrust",
+   "arc": 1.05,
+   "tech": "danse_lames",
+   "desc": "Frappes très rapides, critiques fréquents, esquives économes."
+  },
+  "lance": {
+   "n": "Lance",
+   "icon": "Pike",
+   "combos": [
+    "thrust",
+    "thrust",
+    "thrust"
+   ],
+   "heavy": "thrust",
+   "arc": 0.55,
+   "tech": "percee",
+   "desc": "Grande allonge, estocs perforants en ligne."
+  }
+ },
+ "TECHS": {
+  "taille_tournoyante": {
+   "n": "Taille tournoyante",
+   "cd": 7,
+   "sta": 25,
+   "desc": "Tournoie sur toi-même et frappe tout autour (160 % de l'attaque)."
+  },
+  "iai": {
+   "n": "Iaï éclair",
+   "cd": 6,
+   "sta": 25,
+   "desc": "Dégainé fulgurant : traverse la ligne d'ennemis (200 %), invulnérable pendant la ruée."
+  },
+  "pluie_fleches": {
+   "n": "Pluie de flèches",
+   "cd": 9,
+   "sta": 30,
+   "desc": "Huit flèches s'abattent sur la zone visée (70 % chacune)."
+  },
+  "moisson": {
+   "n": "Moisson",
+   "cd": 7,
+   "sta": 25,
+   "desc": "Grand balayage qui attire les ennemis vers toi (150 %)."
+  },
+  "charge_rempart": {
+   "n": "Charge du rempart",
+   "cd": 7,
+   "sta": 25,
+   "desc": "Charge bouclier en avant, garde levée : étourdit 1,2 s et repousse."
+  },
+  "danse_lames": {
+   "n": "Danse des lames",
+   "cd": 8,
+   "sta": 28,
+   "desc": "Bondit sur 4 ennemis proches (100 %, critique +30 %)."
+  },
+  "percee": {
+   "n": "Percée",
+   "cd": 7,
+   "sta": 25,
+   "desc": "Estoc en ligne de 3,5 cases qui perce tout (200 %)."
+  },
+  "jugement_celeste": {
+   "n": "Jugement céleste",
+   "cd": 12,
+   "sta": 30,
+   "desc": "Un pilier de lumière frappe la zone (300 %, lumière) et te soigne de 5 %."
+  },
+  "faille_abyssale": {
+   "n": "Faille abyssale",
+   "cd": 10,
+   "sta": 30,
+   "desc": "Ouvre une faille d'ombre devant toi qui ronge les ennemis pendant 2 s."
+  },
+  "pluie_astrale": {
+   "n": "Pluie astrale",
+   "cd": 12,
+   "sta": 30,
+   "desc": "Douze étoiles tombent autour de la cible (90 % chacune, arcane)."
+  },
+  "marque_funeraire": {
+   "n": "Marque funéraire",
+   "cd": 11,
+   "sta": 30,
+   "desc": "Balayage spectral qui pose 3 marques d'un coup sur chaque ennemi touché."
+  },
+  "barriere_sacree": {
+   "n": "Barrière sacrée",
+   "cd": 16,
+   "sta": 35,
+   "desc": "Zone sacrée de 6 s : dégâts subis −50 %, projectiles ennemis détruits."
+  },
+  "pas_crepuscule": {
+   "n": "Pas du crépuscule",
+   "cd": 10,
+   "sta": 30,
+   "desc": "Cinq bonds alternant lumière et ombre sur les ennemis proches."
+  },
+  "charge_draconique": {
+   "n": "Charge draconique",
+   "cd": 11,
+   "sta": 30,
+   "desc": "Ruée de 5 cases qui laisse une traînée de feu et projette les ennemis."
+  },
+  "eclair_tranchant": {
+   "n": "Éclair tranchant",
+   "cd": 8,
+   "sta": 28,
+   "desc": "Iaï électrique : la ruée libère une chaîne d'éclairs."
+  },
+  "fleche_cyclone": {
+   "n": "Flèche-cyclone",
+   "cd": 10,
+   "sta": 30,
+   "desc": "Tire une tornade qui avance, aspire et blesse les ennemis."
+  },
+  "lance_tempete": {
+   "n": "Lance-tempête",
+   "cd": 9,
+   "sta": 28,
+   "desc": "Estoc qui libère une rafale de vent en cône et repousse fortement."
+  },
+  "voile_brume": {
+   "n": "Voile de brume",
+   "cd": 10,
+   "sta": 25,
+   "desc": "Balayage qui laisse une brume : ennemis ralentis de 60 % pendant 4 s."
+  },
+  "morsure_venimeuse": {
+   "n": "Morsure venimeuse",
+   "cd": 9,
+   "sta": 25,
+   "desc": "Explosion de venin : 5 charges de poison sur les ennemis proches."
+  },
+  "vague_ecarlate": {
+   "n": "Vague écarlate",
+   "cd": 10,
+   "sta": 30,
+   "desc": "Une vague de feu en éventail (220 %, feu)."
+  },
+  "fauche_du_chef": {
+   "n": "Fauche du chef",
+   "cd": 9,
+   "sta": 30,
+   "desc": "Fauche à 360° qui renverse (220 %)."
+  }
+ },
+ "PASSIVES": {
+  "burnHeavy": "Les attaques lourdes brûlent la cible (3 s).",
+  "parryCounter": "Une parade parfaite double les dégâts de l'attaque suivante (2 s). Blocage +10 %.",
+  "runeHeavy": "Les attaques lourdes déclenchent une explosion runique.",
+  "lightBlade": "Dégâts de lumière +40 % contre les morts-vivants et les démons.",
+  "swiftStep": "Esquive : coût d'endurance −40 %. Vitesse +10 % pendant 2 s après une élimination.",
+  "thunderCharge": "Les attaques chargées libèrent une chaîne d'éclairs.",
+  "keenEdge": "Chance critique +10 %.",
+  "abyssRift": "Forme éveillée : chaque coup ouvre une petite faille d'ombre.",
+  "farShot": "Précision : +15 % de critique contre les cibles éloignées (plus de 4 cases).",
+  "galeArrow": "Les flèches volent 30 % plus vite et repoussent davantage.",
+  "astralSplit": "Les flèches chargées se divisent en 3 étoiles.",
+  "mistReap": "Zone des attaques +20 % ; les attaques lourdes laissent une brume qui ralentit.",
+  "funeralMark": "Chaque coup pose une marque ; à 3 marques, la cible subit une explosion d'âmes.",
+  "bulwark": "Blocage +15 % et coût d'endurance du blocage −30 %.",
+  "heavyGuard": "Défense +20 %, vitesse −8 %.",
+  "ancientAegis": "Les parades parfaites créent une barrière de 3 s.",
+  "venomFang": "Les coups ont 25 % de chances d'empoisonner.",
+  "twilight": "Alterne dégâts de lumière et d'ombre ; critiques +20 %.",
+  "pierce": "Les estocs traversent tous les ennemis alignés.",
+  "stormLance": "Les estocs chargés déclenchent une rafale de vent et une étincelle.",
+  "dragonBlood": "Les attaques lourdes laissent une traînée de feu.",
+  "multiProng": "Chaque estoc frappe deux fois (60 % du second coup).",
+  "cleave": "Les coups lourds frappent à 360°.",
+  "dawnFire": "Les critiques enflamment la cible."
+ },
+ "SKILLS": {
+  "s5": {
+   "name": "Emplacement 5 (verrouillé)",
+   "icon": "spell_shield",
+   "mp": 0,
+   "cd": 1,
+   "desc": "Se débloque avec la 4e compétence de ton grimoire ; choisis ensuite le sort dans Compétences."
+  },
+  "s1": {
+   "name": "Lion de feu",
+   "icon": "spell_firelion",
+   "mp": 16,
+   "cd": 3.5,
+   "desc": "Un lion de flammes charge droit devant, traverse les ennemis et les enflamme."
+  },
+  "s2": {
+   "name": "Étreinte de glace",
+   "icon": "spell_icetacle",
+   "mp": 20,
+   "cd": 6,
+   "desc": "Des tentacules de glace jaillissent sous la cible et la gèlent."
+  },
+  "s3": {
+   "name": "Griffe de foudre",
+   "icon": "spell_lightning",
+   "mp": 24,
+   "cd": 7,
+   "desc": "La foudre frappe la cible puis rebondit sur 3 ennemis proches et les paralyse."
+  },
+  "s4": {
+   "name": "Égide de givre",
+   "icon": "spell_shield",
+   "mp": 22,
+   "cd": 12,
+   "desc": "Un dôme de givre absorbe les dégâts pendant 6 s et repousse les ennemis."
+  },
+  "ult": {
+   "name": "Cataclysme",
+   "icon": "spell_watertacle",
+   "mp": 0,
+   "cd": 2,
+   "desc": "Ultime : la terre se fend, des pics de roche et des explosions ravagent tout autour de toi. Se charge en combattant."
+  }
+ },
+ "SKILL_LVL": {
+  "1": 1,
+  "2": 1,
+  "3": 1,
+  "4": 2,
+  "5": 3,
+  "6": 5,
+  "7": 6,
+  "8": 8,
+  "9": 9,
+  "10": 10,
+  "11": 9
+ },
+ "MASTERY_UNLOCKS": {
+  "1": "+5 % de dégâts avec cette arme",
+  "2": "+5 % de chance critique",
+  "3": "Compétence propre de l'arme (si elle en a une), sinon +5 % de dégâts",
+  "4": "+10 % de dégâts ; éveil et transformation possibles",
+  "5": "Traînée lumineuse et titre de Maître de l'arme"
+ },
+ "MASTERY_XP": [
+  0,
+  0,
+  60,
+  180,
+  380,
+  650,
+  1000,
+  1500,
+  2200,
+  3200,
+  4600
+ ],
+ "STAT_INFO": {
+  "for": {
+   "n": "Force",
+   "d": "Dégâts physiques (+0,3 attaque par point). À 20 points : résistance aux interruptions avec les attaques lourdes."
+  },
+  "agi": {
+   "n": "Agilité",
+   "d": "Vitesse d'attaque (+0,5 %), critique (+0,2 %) et endurance max (+1) par point : plus d'esquives, arc plus précis."
+  },
+  "vit": {
+   "n": "Vitalité",
+   "d": "PV max (+2), défense physique (+0,3), régénération des PV et résistance aux altérations (+0,3 %) par point."
+  },
+  "int": {
+   "n": "Intelligence",
+   "d": "Puissance magique (+0,3) et mana max (+2,5) par point."
+  },
+  "vol": {
+   "n": "Volonté",
+   "d": "Défense magique (+0,35), régénération du mana (+0,05/s), endurance max (+0,5) et remplissage de l'ultime (+1 %) par point."
+  }
+ },
+ "STAT_KEYS": [
+  "for",
+  "agi",
+  "vit",
+  "int",
+  "vol"
+ ],
+ "RES_KEYS": [
+  "feu",
+  "glace",
+  "foudre",
+  "vent",
+  "terre",
+  "poison",
+  "ombre",
+  "lumiere",
+  "eau",
+  "arcane"
+ ],
+ "PROF": {
+  "joaillier": {
+   "n": "Joaillier",
+   "d": "Fabrique les bijoux et accessoires chez l'artisan. +2 % de chances par niveau d'en fabriquer un second."
+  },
+  "enchanteur": {
+   "n": "Enchanteur",
+   "d": "Progresse à chaque enchantement. Rembourse 3 % de l'or des enchantements par niveau."
+  },
+  "pecheur": {
+   "n": "Pêcheur",
+   "d": "Pêche au bord de l'eau (touche d'action). Poissons plus rares et plus nombreux avec le niveau ; pêche dans la lave au niveau 6."
+  },
+  "cartographe": {
+   "n": "Cartographe",
+   "d": "Progresse en découvrant régions et lieux. Voyage rapide moins cher (−1 or par niveau)."
+  }
+ },
+ "PROF_PERK": {
+  "forge": "Amélioration des armes −3 % d'or par niveau.",
+  "alchimie": "+5 % de chances par niveau de préparer une potion de plus."
+ },
+ "FINISHERS": {
+  "epee": {
+   "n": "Estocade tournoyante",
+   "col": "#ffd9a0",
+   "run": {
+    "__fn__": "run(P, hit) { aoe(P, 66, 0.9, { kb: 210 }); ring(P.x, P.y, 66, '#ffd9a0', 0.35, 4); }"
+   }
+  },
+  "katana": {
+   "n": "Triple entaille",
+   "col": "#e8f0ff",
+   "run": {
+    "__fn__": "run(P, hit) { for (const e of hit) { later(() => !e.dead && strikeEnemy(P, e, 0.5, { noProc: true }), 110); later(() => !e.dead && strikeEnemy(P, e, 0.5, { noProc: true }), 220); } }"
+   }
+  },
+  "faux": {
+   "n": "Onde de fauchage",
+   "col": "#c9b7ff",
+   "run": {
+    "__fn__": "run(P, hit) { aoe(P, 92, 0.8, { kb: 280 }, e => { e.slowT = Math.max(e.slowT || 0, 1.5); }); ring(P.x, P.y, 92, '#c9b7ff', 0.4, 4); }"
+   }
+  },
+  "bouclier": {
+   "n": "Fracas du bouclier",
+   "col": "#cfe6ff",
+   "run": {
+    "__fn__": "run(P, hit) { for (const e of hit) { strikeEnemy(P, e, 0.6, { kb: 320, stun: 0.5 }); if (!e.def.boss) e.stun = Math.max(e.stun || 0, 1.0); } ring(P.x + Math.cos(P.aim) * 22, P.y + Math.sin(P.aim) * 14, 40, '#cfe6ff', 0.3, 4); }"
+   }
+  },
+  "dagues": {
+   "n": "Fente éclair",
+   "col": "#ffb3b3",
+   "run": {
+    "__fn__": "run(P, hit) { for (const e of hit) for (let i = 1; i <= 3; i++) later(() => !e.dead && strikeEnemy(P, e, 0.32, { noProc: true, critBonus: 0.5 }), i * 70); }"
+   }
+  },
+  "lance": {
+   "n": "Estoc perçant",
+   "col": "#bfeaff",
+   "run": {
+    "__fn__": "run(P, hit) { const ca = Math.cos(P.aim), sa = Math.sin(P.aim); for (const e of G.enemies) { if (e.dead) continue; const dx = e.x - P.x, dy = (e.y - 12) - (P.y - 14), along = dx * ca + dy * sa, perp = Math.abs(-dx * sa + dy * ca); if (along > 0 && along < 150 && perp < 22) strikeEnemy(P, e, 1.0, { kb: 180 }); } ring(P.x + ca * 60, P.y + sa * 40, 30, '#bfeaff', 0.3, 3); }"
+   }
+  },
+  "arc": {
+   "n": "Salve triple",
+   "col": "#ffe26b"
+  }
+ },
+ "RANKS": {
+  "S": {
+   "n": "Rang S",
+   "c": "#ff3860",
+   "desc": "Arme exceptionnelle à l'identité unique, avec éveil et forme propre."
+  }
+ },
+ "CAMP_UP": {
+  "tente": {
+   "n": "Tente renforcée",
+   "d": "Délai entre deux repos : 2 min → 1 min.",
+   "cost": [
+    [
+     "cuir",
+     4
+    ],
+    [
+     "bois_ancien",
+     3
+    ]
+   ],
+   "gold": 300
+  },
+  "marmite": {
+   "n": "Marmite de fonte",
+   "d": "Les repas durent 25 % plus longtemps.",
+   "cost": [
+    [
+     "fer",
+     4
+    ],
+    [
+     "acier",
+     1
+    ]
+   ],
+   "gold": 400
+  },
+  "feu": {
+   "n": "Feu de camp runique",
+   "d": "Le repos donne aussi 2 min de régénération de mana renforcée (+3 mana/s).",
+   "cost": [
+    [
+     "fragment_runique",
+     2
+    ],
+    [
+     "cristal_magique",
+     2
+    ]
+   ],
+   "gold": 800
+  },
+  "coffre": {
+   "n": "Coffre de voyage",
+   "d": "Accès à la réserve depuis le camp.",
+   "cost": [
+    [
+     "bois_ancien",
+     4
+    ],
+    [
+     "fer",
+     3
+    ]
+   ],
+   "gold": 600
+  }
+ },
+ "HOME_UP": [
+  {
+   "n": "Coffre agrandi",
+   "d": "Réserve +20 places.",
+   "gold": 1500
+  },
+  {
+   "n": "Établi",
+   "d": "Forge, artisanat et alchimie depuis ta chambre.",
+   "gold": 3000
+  },
+  {
+   "n": "Râtelier d'honneur",
+   "d": "Tes trophées de boss exposés : +3 % d'expérience.",
+   "gold": 5000
+  }
+ ],
+ "FACES": {
+  "hd_hm1": "Masculin franc",
+  "hd_hm2": "Masculin émacié",
+  "hd_hm3": "Masculin rond",
+  "hd_hm4": "Masculin mûr",
+  "hd_hf1": "Féminin",
+  "hd_hf2": "Féminin délicat",
+  "hd_hf3": "Féminin mûr",
+  "hd_orc_m": "Orc (mâchoire massive)",
+  "hd_orc_f": "Orc (traits fins)",
+  "hd_liz_m": "Lézard (crête large)",
+  "hd_liz_f": "Lézard (museau fin)"
+ },
+ "HAIRS": [
+  "hair_plain",
+  "hair_messy",
+  "hair_long",
+  "hair_spiked",
+  "hair_ponytail",
+  "hair_bangs"
+ ],
+ "HAIR_LIST": [
+  "hair_plain",
+  "hair_messy",
+  "hair_spiked",
+  "hair_buzzcut",
+  "hair_curtains",
+  "hair_pixie",
+  "hair_bob",
+  "hair_bangs",
+  "hair_long",
+  "hair_loose",
+  "hair_wavy",
+  "hair_ponytail",
+  "hair_braid",
+  "hair_bunches",
+  "hair_curly_long",
+  "hair_afro",
+  "hair_princess",
+  "none"
+ ],
+ "HAIR_LABEL": {
+  "hair_plain": "Court",
+  "hair_messy": "Ébouriffé",
+  "hair_spiked": "Hérissé",
+  "hair_buzzcut": "Rasé",
+  "hair_curtains": "Mi-long",
+  "hair_pixie": "Pixie",
+  "hair_bob": "Carré",
+  "hair_bangs": "Frange",
+  "hair_long": "Long",
+  "hair_loose": "Libre",
+  "hair_wavy": "Ondulé",
+  "hair_ponytail": "Queue",
+  "hair_braid": "Tresse",
+  "hair_bunches": "Couettes",
+  "hair_curly_long": "Bouclé",
+  "hair_afro": "Afro",
+  "hair_princess": "Très long",
+  "none": "Aucun"
+ },
+ "HAIR_COLORS": [
+  "black",
+  "dark_brown",
+  "chestnut",
+  "ginger",
+  "blonde",
+  "platinum",
+  "white",
+  "red",
+  "blue",
+  "purple",
+  "green"
+ ],
+ "HAIR_COLOR_LIST": [
+  "black",
+  "raven",
+  "dark_brown",
+  "chestnut",
+  "light_brown",
+  "ginger",
+  "redhead",
+  "strawberry",
+  "blonde",
+  "gold",
+  "platinum",
+  "white",
+  "gray",
+  "red",
+  "rose",
+  "purple",
+  "blue",
+  "navy",
+  "green"
+ ],
+ "HAIR_HEX": {
+  "black": "#2b2b33",
+  "dark_brown": "#4a2f22",
+  "chestnut": "#7a3f20",
+  "ginger": "#c1561b",
+  "blonde": "#e5c65a",
+  "platinum": "#e8e2cf",
+  "white": "#f2f2f2",
+  "red": "#b21e1e",
+  "blue": "#2f5fd0",
+  "purple": "#7b3fc6",
+  "green": "#2f9e44"
+ },
+ "HAIR_NAMES": {
+  "hair_plain": "Court",
+  "hair_messy": "Ébouriffé",
+  "hair_long": "Long",
+  "hair_spiked": "Hérissé",
+  "hair_ponytail": "Queue",
+  "hair_bangs": "Frange"
+ },
+ "BEARD_LIST": [
+  "none",
+  "beard_stubble",
+  "beard_trim",
+  "beard",
+  "beard_winter",
+  "mustache"
+ ],
+ "BEARD_LABEL": {
+  "none": "Aucune",
+  "beard_stubble": "Ombre",
+  "beard_trim": "Taillée",
+  "beard": "Fournie",
+  "beard_winter": "Longue",
+  "mustache": "Moustache"
+ },
+ "EYES": [
+  "blue",
+  "brown",
+  "green",
+  "gray",
+  "purple",
+  "red"
+ ],
+ "EYE_LIST": [
+  "brown",
+  "blue",
+  "green",
+  "gray",
+  "purple",
+  "red",
+  "orange",
+  "yellow"
+ ],
+ "EYE_LABEL": {
+  "brown": "Bruns",
+  "blue": "Bleus",
+  "green": "Verts",
+  "gray": "Gris",
+  "purple": "Violets",
+  "red": "Rouges",
+  "orange": "Ambre",
+  "yellow": "Or"
+ },
+ "SKINS": [
+  "light",
+  "amber",
+  "olive",
+  "taupe",
+  "bronze",
+  "brown",
+  "black"
+ ],
+ "SKIN_HEX": {
+  "light": "#E4A47C",
+  "amber": "#EA9F54",
+  "olive": "#c48a5a",
+  "taupe": "#a9765a",
+  "bronze": "#9b6a45",
+  "brown": "#6e4a34",
+  "black": "#4a3328"
+ },
+ "SKIN_NAMES": {
+  "light": "Claire",
+  "amber": "Ambrée",
+  "olive": "Olive",
+  "taupe": "Taupe",
+  "bronze": "Bronze",
+  "brown": "Brune",
+  "black": "Ébène",
+  "green": "Verte",
+  "pale_green": "Vert pâle",
+  "dark_green": "Vert sombre",
+  "bright_green": "Vert vif",
+  "zombie_green": "Vert cendré",
+  "blue": "Bleue",
+  "lavender": "Lavande",
+  "demon_crimson": "Pourpre",
+  "demon_ember": "Braise",
+  "demon_violet": "Violette",
+  "demon_ash": "Cendre",
+  "demon_obsidian": "Obsidienne"
+ },
+ "HUMAN_SKINS": [
+  "light",
+  "amber",
+  "olive",
+  "taupe",
+  "bronze",
+  "brown",
+  "black"
+ ],
+ "HORN_COLORS": {
+  "demon_obsidian": "Obsidienne",
+  "demon_ash": "Cendre",
+  "bronze": "Bronze",
+  "light": "Os",
+  "demon_crimson": "Sang"
+ },
+ "CLOTH_LIST": [
+  "white",
+  "tan",
+  "brown",
+  "walnut",
+  "leather",
+  "maroon",
+  "red",
+  "orange",
+  "yellow",
+  "forest",
+  "green",
+  "teal",
+  "sky",
+  "blue",
+  "navy",
+  "purple",
+  "lavender",
+  "rose",
+  "gray",
+  "charcoal",
+  "black"
+ ],
+ "TORSO_LIST": {
+  "shirt": "Tunique à manches longues",
+  "shortsleeve": "Chemise à manches courtes",
+  "robe": "Manteau long"
+ },
+ "LEGS_LIST": {
+  "pants": "Pantalon",
+  "shorts": "Short",
+  "skirt": "Jupe"
+ },
+ "FEET_LIST": {
+  "boots": "Bottes",
+  "shoes": "Chaussures"
+ }
+}

@@ -2,10 +2,12 @@
 ## La Partie 5 du cahier des charges impose rareté et rang séparés.
 class_name ItemData
 extends Resource
-const KINDS := ["weapon", "light", "medium", "heavy", "magic", "special", "acc", "material", "consumable", "grimoire", "relicraw", "quest", "lore", "upgrade"]
+## Valeurs réelles du champ kind de REG (vérifiées sur l'export G-02).
+const KINDS := ["weapon", "armor", "accessory", "material", "consumable", "grimoire", "relic", "relicraw", "quest", "lore", "upgrade"]
 @export var id: String = ""
 @export var display_name: String = ""
 @export var kind: String = "material"
+## Emplacement d'équipement ou catégorie d'armure (slot du jeu web : weapon, light, medium, heavy, magic, special, acc…).
 @export var slot: String = ""
 @export var style: String = ""
 @export var rarity: String = ""

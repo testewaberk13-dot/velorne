@@ -1,0 +1,820 @@
+{
+ "SND": {
+  "eau": [
+   "bp",
+   320,
+   560,
+   "sine"
+  ],
+  "glace": [
+   "cr",
+   1400,
+   2400,
+   "triangle"
+  ],
+  "foudre": [
+   "zp",
+   900,
+   200,
+   "sawtooth"
+  ],
+  "vent": [
+   "ws",
+   400,
+   900,
+   "sine"
+  ],
+  "terre": [
+   "rm",
+   120,
+   50,
+   "sawtooth"
+  ],
+  "nature": [
+   "rs",
+   500,
+   800,
+   "triangle"
+  ],
+  "metal": [
+   "cl",
+   900,
+   1500,
+   "square"
+  ],
+  "lave": [
+   "rm",
+   140,
+   60,
+   "sawtooth"
+  ],
+  "ombre": [
+   "dk",
+   200,
+   90,
+   "sine"
+  ],
+  "sang": [
+   "wt",
+   180,
+   90,
+   "sawtooth"
+  ],
+  "poison": [
+   "bp",
+   260,
+   420,
+   "triangle"
+  ],
+  "neant": [
+   "dk",
+   110,
+   40,
+   "sine"
+  ],
+  "ames": [
+   "gh",
+   700,
+   1100,
+   "sine"
+  ],
+  "malediction": [
+   "dk",
+   260,
+   140,
+   "sawtooth"
+  ],
+  "necromancie": [
+   "dk",
+   150,
+   70,
+   "sawtooth"
+  ],
+  "chaos": [
+   "zp",
+   700,
+   120,
+   "square"
+  ],
+  "demoniaque": [
+   "rm",
+   160,
+   70,
+   "sawtooth"
+  ],
+  "lumiere": [
+   "ch",
+   900,
+   1800,
+   "sine"
+  ],
+  "temps": [
+   "ch",
+   500,
+   250,
+   "sine"
+  ],
+  "gravite": [
+   "dk",
+   90,
+   40,
+   "sine"
+  ],
+  "espace": [
+   "ws",
+   300,
+   1200,
+   "sine"
+  ],
+  "astrale": [
+   "ch",
+   1200,
+   2200,
+   "sine"
+  ],
+  "cristal": [
+   "cr",
+   1800,
+   2800,
+   "triangle"
+  ],
+  "son": [
+   "ch",
+   440,
+   880,
+   "square"
+  ],
+  "illusion": [
+   "gh",
+   600,
+   300,
+   "sine"
+  ],
+  "runes": [
+   "ch",
+   600,
+   1000,
+   "triangle"
+  ]
+ },
+ "SFX": {
+  "swing": {
+   "__fn__": "swing() { noise(.09, .18, 3500, 0, 'highpass'); tone(500, 260, .06, 'triangle', .03); }"
+  },
+  "heavy": {
+   "__fn__": "heavy() { noise(.16, .3, 2200, 0, 'bandpass'); tone(180, 60, .18, 'sawtooth', .07); }"
+  },
+  "hit": {
+   "__fn__": "hit() { noise(.07, .45, 2200); tone(240, 90, .07, 'square', .07); }"
+  },
+  "crit": {
+   "__fn__": "crit() { noise(.1, .6, 3200); tone(620, 140, .12, 'square', .1); }"
+  },
+  "hurt": {
+   "__fn__": "hurt() { tone(320, 90, .18, 'sawtooth', .12); noise(.1, .25, 900); }"
+  },
+  "dodge": {
+   "__fn__": "dodge() { noise(.14, .18, 5200, 0, 'highpass'); }"
+  },
+  "block": {
+   "__fn__": "block() { tone(1100, 800, .07, 'square', .07); noise(.05, .2, 4000, 0, 'highpass'); }"
+  },
+  "parry": {
+   "__fn__": "parry() { tone(1600, 1300, .2, 'triangle', .12); tone(2400, 2000, .25, 'sine', .08, .03); noise(.06, .3, 6000, 0, 'highpass'); }"
+  },
+  "kill": {
+   "__fn__": "kill() { tone(200, 60, .2, 'triangle', .12); noise(.18, .22, 1200); }"
+  },
+  "pick": {
+   "__fn__": "pick() { tone(660, 990, .08, 'square', .06); }"
+  },
+  "gold": {
+   "__fn__": "gold() { tone(1250, 1560, .05, 'square', .035); tone(1560, 1900, .06, 'square', .03, .05); }"
+  },
+  "fire": {
+   "__fn__": "fire() { noise(.5, .45, 900); tone(160, 70, .4, 'sawtooth', .07); }"
+  },
+  "ice": {
+   "__fn__": "ice() { tone(2200, 900, .25, 'sine', .08); noise(.3, .25, 6000, 0, 'highpass'); }"
+  },
+  "zap": {
+   "__fn__": "zap() { noise(.15, .45, 6500, 0, 'highpass'); tone(1600, 180, .12, 'square', .07); tone(900, 120, .1, 'sawtooth', .05, .06); }"
+  },
+  "wind": {
+   "__fn__": "wind() { noise(.9, .3, 1200, 0, 'bandpass'); }"
+  },
+  "boom": {
+   "__fn__": "boom() { noise(.6, .85, 420); tone(90, 28, .5, 'sawtooth', .18); }"
+  },
+  "shield": {
+   "__fn__": "shield() { tone(520, 1040, .3, 'sine', .1); tone(780, 1560, .3, 'sine', .06, .05); }"
+  },
+  "arrow": {
+   "__fn__": "arrow() { noise(.08, .2, 3000, 0, 'highpass'); tone(900, 500, .05, 'triangle', .03); }"
+  },
+  "cast": {
+   "__fn__": "cast() { tone(400, 900, .25, 'triangle', .07); }"
+  },
+  "level": {
+   "__fn__": "level() { [523, 659, 784, 1047].forEach((f, i) => tone(f, f, .22, 'triangle', .1, i * .09)); }"
+  },
+  "ui": {
+   "__fn__": "ui() { tone(700, 900, .045, 'square', .04); }"
+  },
+  "open": {
+   "__fn__": "open() { [392, 523, 659, 784].forEach((f, i) => tone(f, f, .25, 'triangle', .08, i * .07)); }"
+  },
+  "roar": {
+   "__fn__": "roar() { tone(110, 45, 1, 'sawtooth', .2); noise(1, .32, 380); }"
+  },
+  "step": {
+   "__fn__": "step() { noise(.03, .05, 700); }"
+  },
+  "charge": {
+   "__fn__": "charge() { tone(200, 600, .35, 'sawtooth', .04); }"
+  },
+  "fb_charge": {
+   "__fn__": "fb_charge() { noise(.22, .25, 1400, 0, 'bandpass'); tone(140, 420, .2, 'sawtooth', .05); }"
+  },
+  "fb_fly": {
+   "__fn__": "fb_fly() { noise(.4, .3, 2600, 0, 'bandpass'); tone(420, 700, .35, 'triangle', .04); }"
+  },
+  "fb_boom": {
+   "__fn__": "fb_boom() { noise(.35, .7, 700); tone(130, 40, .3, 'sawtooth', .16); noise(.5, .25, 3200, .04, 'highpass'); }"
+  },
+  "fb_swirl": {
+   "__fn__": "fb_swirl() { noise(1.1, .35, 700, 0, 'bandpass'); tone(90, 150, 1, 'sawtooth', .07); noise(.9, .2, 3000, .1, 'highpass'); }"
+  },
+  "fb_lance": {
+   "__fn__": "fb_lance() { tone(900, 320, .12, 'sawtooth', .1); noise(.25, .45, 3600, .02, 'highpass'); tone(200, 90, .25, 'sawtooth', .06, .05); }"
+  },
+  "fb_rumble": {
+   "__fn__": "fb_rumble() { noise(.9, .5, 220); tone(60, 38, .9, 'sawtooth', .14); noise(.6, .2, 1800, .2, 'bandpass'); }"
+  },
+  "fb_fall": {
+   "__fn__": "fb_fall() { tone(900, 90, .8, 'sawtooth', .09); noise(.8, .35, 1800, 0, 'bandpass'); }"
+  },
+  "fb_impact": {
+   "__fn__": "fb_impact() { noise(.9, .95, 320); tone(70, 24, .8, 'sawtooth', .24); noise(.7, .4, 2000, .1, 'bandpass'); }"
+  },
+  "fb_chain": {
+   "__fn__": "fb_chain() { for (let i = 0; i < 5; i++) { tone(1400 - i * 90, 700, .07, 'square', .04, i * .05); } noise(.35, .3, 2400, 0, 'highpass'); }"
+  },
+  "fb_snap": {
+   "__fn__": "fb_snap() { tone(260, 60, .18, 'sawtooth', .14); noise(.2, .6, 1500); }"
+  },
+  "fb_phenix": {
+   "__fn__": "fb_phenix() { tone(1100, 1700, .5, 'triangle', .1); tone(1700, 900, .45, 'sine', .07, .2); noise(.6, .3, 2400, 0, 'bandpass'); }"
+  },
+  "fb_wing": {
+   "__fn__": "fb_wing() { noise(.18, .35, 1100, 0, 'bandpass'); }"
+  },
+  "fb_sheath": {
+   "__fn__": "fb_sheath() { noise(.5, .35, 1600, 0, 'bandpass'); tone(300, 600, .35, 'sawtooth', .05); }"
+  },
+  "fb_volcan": {
+   "__fn__": "fb_volcan() { tone(70, 28, 1.2, 'sawtooth', .22); noise(1.1, .5, 260); noise(.8, .25, 2600, .3, 'highpass'); }"
+  },
+  "fb_sun": {
+   "__fn__": "fb_sun() { tone(110, 900, 1.6, 'sawtooth', .1); noise(1.6, .4, 600, 0, 'bandpass'); }"
+  },
+  "fb_sunboom": {
+   "__fn__": "fb_sunboom() { noise(1.4, 1, 260); tone(60, 18, 1.2, 'sawtooth', .3); noise(1.0, .5, 2400, .05, 'bandpass'); }"
+  },
+  "eau_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "eau_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "eau_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "glace_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "glace_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "glace_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "foudre_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "foudre_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "foudre_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "vent_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "vent_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "vent_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "terre_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "terre_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "terre_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "nature_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "nature_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "nature_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "metal_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "metal_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "metal_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "lave_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "lave_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "lave_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "ombre_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "ombre_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "ombre_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "sang_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "sang_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "sang_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "poison_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "poison_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "poison_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "neant_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "neant_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "neant_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "ames_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "ames_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "ames_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "malediction_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "malediction_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "malediction_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "necromancie_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "necromancie_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "necromancie_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "chaos_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "chaos_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "chaos_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "demoniaque_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "demoniaque_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "demoniaque_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "lumiere_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "lumiere_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "lumiere_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "temps_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "temps_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "temps_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "gravite_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "gravite_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "gravite_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "espace_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "espace_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "espace_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "astrale_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "astrale_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "astrale_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "cristal_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "cristal_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "cristal_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "son_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "son_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "son_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "illusion_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "illusion_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "illusion_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "runes_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "runes_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "runes_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "orochi_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "orochi_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "orochi_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "phenix_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "phenix_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "phenix_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "titan_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "titan_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "titan_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "kitsune_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "kitsune_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "kitsune_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "dixombres_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "dixombres_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "dixombres_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "arsenal_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "arsenal_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "arsenal_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "architecte_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "architecte_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "architecte_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "energie_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "energie_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "energie_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "decoupe_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "decoupe_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "decoupe_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "possession_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "possession_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "possession_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "dragon_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "dragon_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "dragon_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  },
+  "leviathan_c": {
+   "__fn__": "() => { noise(.22, air ? .3 : .18, air ? 1100 : 2600, 0, 'bandpass'); tone(f0, f1, .26, wv, .07); if (!air) tone(f1, f1 * 1.5, .14, 'sine', .035, .08); }"
+  },
+  "leviathan_i": {
+   "__fn__": "() => { noise(.32, hard ? .5 : .32, hard ? 500 : 1400); tone(f1, Math.max(30, f0 * 0.4), .3, wv, .1); if (ty === 'ch' || ty === 'gh') tone(f1 * 1.5, f1 * 2, .5, 'sine', .05, .05); }"
+  },
+  "leviathan_u": {
+   "__fn__": "() => { noise(1.2, .5, 400); tone(f0 * 0.6, f1 * 1.5, 1.1, wv, .12); tone(f1 * 0.3, 30, .9, 'sawtooth', .2, .5); noise(.9, .6, 1800, .5, 'bandpass'); }"
+  }
+ },
+ "MUSIC": {
+  "track": null,
+  "next": 0,
+  "step": 0,
+  "timer": null
+ },
+ "TRACKS": {
+  "village": {
+   "bpm": 84,
+   "chords": [
+    [
+     220,
+     277,
+     330
+    ],
+    [
+     196,
+     247,
+     294
+    ],
+    [
+     175,
+     220,
+     262
+    ],
+    [
+     196,
+     247,
+     294
+    ]
+   ],
+   "mel": [
+    659,
+    587,
+    523,
+    587,
+    659,
+    784,
+    659,
+    587
+   ],
+   "lead": "triangle",
+   "drums": false
+  },
+  "forest": {
+   "bpm": 76,
+   "chords": [
+    [
+     147,
+     175,
+     220
+    ],
+    [
+     131,
+     165,
+     196
+    ],
+    [
+     117,
+     147,
+     175
+    ],
+    [
+     131,
+     165,
+     196
+    ]
+   ],
+   "mel": [
+    440,
+    0,
+    392,
+    349,
+    0,
+    330,
+    349,
+    0
+   ],
+   "lead": "sine",
+   "drums": false
+  },
+  "combat": {
+   "bpm": 132,
+   "chords": [
+    [
+     147,
+     175,
+     220
+    ],
+    [
+     117,
+     147,
+     175
+    ],
+    [
+     131,
+     165,
+     196
+    ],
+    [
+     110,
+     139,
+     165
+    ]
+   ],
+   "mel": [
+    587,
+    523,
+    466,
+    523,
+    587,
+    698,
+    659,
+    587
+   ],
+   "lead": "square",
+   "drums": true
+  },
+  "title": {
+   "bpm": 64,
+   "chords": [
+    [
+     147,
+     220,
+     294
+    ],
+    [
+     117,
+     175,
+     233
+    ],
+    [
+     175,
+     220,
+     262
+    ],
+    [
+     131,
+     196,
+     262
+    ]
+   ],
+   "mel": [
+    587,
+    0,
+    659,
+    698,
+    0,
+    659,
+    587,
+    523
+   ],
+   "lead": "sine",
+   "drums": false
+  },
+  "boss": {
+   "bpm": 150,
+   "chords": [
+    [
+     110,
+     131,
+     165
+    ],
+    [
+     104,
+     123,
+     156
+    ],
+    [
+     98,
+     117,
+     147
+    ],
+    [
+     104,
+     123,
+     156
+    ]
+   ],
+   "mel": [
+    440,
+    415,
+    440,
+    523,
+    494,
+    440,
+    392,
+    415
+   ],
+   "lead": "sawtooth",
+   "drums": true
+  }
+ }
+}

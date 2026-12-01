@@ -159,3 +159,22 @@ func test_objet_synergie_zone_pnj():
 	assert_eq(z.validate().size(), 0)
 	var n := NpcData.new(); n.id = "edran"; n.display_name = "Édran"
 	assert_eq(n.validate().size(), 0); assert_eq(n.lore_status, "PROPOSITION")
+
+func test_magic_spin_double_epique_remet_le_compteur_a_zero():
+	# performMagicSpin : « good » si m1 OU m2 est Épique ou mieux.
+	var r := SpinRules.new(); r.double_magic_rate = 1.0
+	var rng := RandomNumberGenerator.new(); rng.seed = 3
+	var vus := 0
+	for i in 5000:
+		var res := r.spin(rng, 1)
+		assert_true(res.double and res.tier2 >= 1)
+		if res.tier < 4 and res.tier2 >= 4:
+			vus += 1; assert_eq(res.since, 0)
+		elif res.tier < 4 and res.tier2 < 4:
+			assert_eq(res.since, 2)
+	assert_true(vus > 100, "cas « seconde magie Épique » rencontré %d fois" % vus)
+	var r2 := SpinRules.new(); var res2 := r2.spin(rng, 0)
+	if not res2.double: assert_eq(res2.tier2, 0)
+
+func test_objet_categories_reelles():
+	assert_eq(ItemData.KINDS, ["weapon", "armor", "accessory", "material", "consumable", "grimoire", "relic", "relicraw", "quest", "lore", "upgrade"])

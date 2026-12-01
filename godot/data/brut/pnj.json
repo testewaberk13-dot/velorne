@@ -1,0 +1,2150 @@
+{
+ "WORLD.npcs": [
+  {
+   "look": "npc_elder",
+   "x": 1472,
+   "y": 1926.4,
+   "name": "Ancien Théobald",
+   "role": "quest",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 1904,
+   "y": 1747.2,
+   "name": "Borin le forgeron",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1763.2,
+   "y": 1971.2,
+   "name": "Maëlle la marchande",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_mage",
+   "x": 1638.4,
+   "y": 1456,
+   "name": "Isolde la mage",
+   "role": "mage",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 1536,
+   "y": 1056,
+   "name": "Garde Aldric",
+   "role": "guard",
+   "dir": 2
+  },
+  {
+   "look": "npc_artisan",
+   "x": 1990.4,
+   "y": 1932.8,
+   "name": "Maëlys l'artisane",
+   "role": "artisan",
+   "dir": 2
+  },
+  {
+   "look": "npc_alchemist",
+   "x": 1040,
+   "y": 1904,
+   "name": "Eldrin l'alchimiste",
+   "role": "alchimie",
+   "dir": 2
+  },
+  {
+   "look": "npc_runemaster",
+   "x": 1376,
+   "y": 2009.6,
+   "name": "Thalor, maître runique",
+   "role": "runique",
+   "dir": 1
+  },
+  {
+   "look": "npc_relic",
+   "x": 1328,
+   "y": 2099.2,
+   "name": "Séraphine, spécialiste des reliques",
+   "role": "reliques",
+   "dir": 3
+  },
+  {
+   "look": "npc_archmage",
+   "x": 2128,
+   "y": 1872,
+   "name": "Orvael, Maître Mage",
+   "role": "archmage",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_epee",
+   "x": 1072,
+   "y": 1744,
+   "name": "Kaelen, maîtresse d'armes",
+   "role": "master",
+   "style": "epee",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_katana",
+   "x": 2038.1229349178416,
+   "y": 1278.7820725201805,
+   "name": "Maître Ren",
+   "role": "master",
+   "style": "katana",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_arc",
+   "x": 960,
+   "y": 1296,
+   "name": "Sylwen la chasseuse",
+   "role": "master",
+   "style": "arc",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_faux",
+   "x": 944,
+   "y": 784,
+   "name": "Morvane le faucheur",
+   "role": "master",
+   "style": "faux",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_bouclier",
+   "x": 1636.6862915010151,
+   "y": 1508.6862915010151,
+   "name": "Gardien Bram",
+   "role": "master",
+   "style": "bouclier",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_dagues",
+   "x": 2192,
+   "y": 1712,
+   "name": "Vesh l'Ombre",
+   "role": "master",
+   "style": "dagues",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_lance",
+   "x": 1840,
+   "y": 2224,
+   "name": "Tarik des marais",
+   "role": "master",
+   "style": "lance",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 1408,
+   "y": 1664,
+   "name": "Rowan, chasseur de primes",
+   "role": "saga",
+   "saga": "bourg",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 3616,
+   "y": 1056,
+   "name": "Nadir, chef caravanier",
+   "role": "saga",
+   "saga": "desert",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 3520,
+   "y": 1160,
+   "name": "Zaïra la marchande",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 3712,
+   "y": 1128,
+   "name": "Hakim le forgeron",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_guard",
+   "x": 6720,
+   "y": 1120,
+   "name": "Orélia, veilleuse des cimes",
+   "role": "saga",
+   "saga": "neige",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 6624,
+   "y": 1224,
+   "name": "Tavik le colporteur",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_mage",
+   "x": 6848,
+   "y": 1184,
+   "name": "Sœur Brume",
+   "role": "mage",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 1536,
+   "y": 2720,
+   "name": "Mère Odile, guérisseuse",
+   "role": "saga",
+   "saga": "marais",
+   "dir": 2
+  },
+  {
+   "look": "npc_alchemist",
+   "x": 1440,
+   "y": 2824,
+   "name": "Brin l'alchimiste",
+   "role": "alchimie",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1664,
+   "y": 2816,
+   "name": "Gobo le passeur",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 3584,
+   "y": 3360,
+   "name": "Kaïra, gardienne de la forge",
+   "role": "saga",
+   "saga": "volcan",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 3680,
+   "y": 3464,
+   "name": "Dorn, maître de forge",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_merchant",
+   "x": 3488,
+   "y": 3464,
+   "name": "Pyra la marchande",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_runemaster",
+   "x": 3776,
+   "y": 3360,
+   "name": "Ember, maître runique",
+   "role": "runique",
+   "dir": 1
+  },
+  {
+   "look": "npc_elder",
+   "x": 6592,
+   "y": 3392,
+   "name": "Esprit d'Aldaran",
+   "role": "saga",
+   "saga": "final",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 1280,
+   "y": 5408,
+   "name": "Nyméa, capitaine du port",
+   "role": "south",
+   "key": "cote",
+   "dir": 2,
+   "saga": "cote"
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1184,
+   "y": 5512,
+   "name": "Corven le marin",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 1408,
+   "y": 5512,
+   "name": "Sira la charpentière",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_guard",
+   "x": 4480,
+   "y": 5280,
+   "name": "Samir, intendant des Blés",
+   "role": "south",
+   "key": "plaines",
+   "dir": 2,
+   "saga": "plaines"
+  },
+  {
+   "look": "npc_merchant",
+   "x": 4384,
+   "y": 5384,
+   "name": "Nahlia la marchande",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_mage",
+   "x": 6848,
+   "y": 5664,
+   "name": "Aelion, archéologue",
+   "role": "south",
+   "key": "cristal",
+   "dir": 2,
+   "saga": "cristal"
+  },
+  {
+   "look": "npc_merchant",
+   "x": 6752,
+   "y": 5792,
+   "name": "Miriel, gardienne des éclats",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 1280,
+   "y": 7712,
+   "name": "Vaëlys, éclaireuse de Sangvert",
+   "role": "south",
+   "key": "jungle",
+   "dir": 2,
+   "saga": "jungle"
+  },
+  {
+   "look": "npc_alchemist",
+   "x": 1184,
+   "y": 7840,
+   "name": "Rhogar l'herboriste",
+   "role": "alchimie",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 4480,
+   "y": 7776,
+   "name": "Ilyane, gardienne de l'oasis",
+   "role": "south",
+   "key": "oasis",
+   "dir": 2,
+   "saga": "oasis"
+  },
+  {
+   "look": "npc_merchant",
+   "x": 4352,
+   "y": 7872,
+   "name": "Kharim le caravanier",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 7552,
+   "y": 7776,
+   "name": "Haldor, seigneur de la forteresse",
+   "role": "south",
+   "key": "monts",
+   "dir": 2,
+   "saga": "monts"
+  },
+  {
+   "look": "npc_smith",
+   "x": 7648,
+   "y": 7880,
+   "name": "Dorgan le forgeron",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_merchant",
+   "x": 7456,
+   "y": 7880,
+   "name": "Freya la marchande",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 1280,
+   "y": 10016,
+   "name": "Ysold, gardienne du refuge",
+   "role": "south",
+   "key": "hurlevents",
+   "saga": "hurlevents",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1184,
+   "y": 10144,
+   "name": "Eirik le colporteur",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_mage",
+   "x": 4480,
+   "y": 10016,
+   "name": "Morwen, veilleuse du Voile",
+   "role": "south",
+   "key": "ombres",
+   "saga": "ombres",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 4352,
+   "y": 10144,
+   "name": "Selka la receleuse",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 7552,
+   "y": 10080,
+   "name": "Maelor, maître du port",
+   "role": "south",
+   "key": "fjord",
+   "saga": "fjord",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 7456,
+   "y": 10208,
+   "name": "Olyss la baleinière",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 7680,
+   "y": 10208,
+   "name": "Délian le charpentier",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_guard",
+   "x": 1280,
+   "y": 12320,
+   "name": "Vess, cheffe de l'archipel",
+   "role": "south",
+   "key": "archipel",
+   "saga": "archipel",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1184,
+   "y": 12448,
+   "name": "Neroth le pêcheur de perles",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_mage",
+   "x": 4480,
+   "y": 12320,
+   "name": "Eshara, archéologue d'Aether",
+   "role": "south",
+   "key": "aether",
+   "saga": "aether",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 4608,
+   "y": 12448,
+   "name": "Luthen, dresseur de griffons",
+   "role": "stable",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 4352,
+   "y": 12448,
+   "name": "Caldris le marchand d'éclats",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 7552,
+   "y": 12384,
+   "name": "Drazek, chef du dernier bastion",
+   "role": "south",
+   "key": "corrompues",
+   "saga": "corrompues",
+   "dir": 2
+  },
+  {
+   "look": "npc_alchemist",
+   "x": 7456,
+   "y": 12512,
+   "name": "Nyra la purificatrice",
+   "role": "alchimie",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 1280,
+   "y": 14624,
+   "name": "Brann, contremaître des mines",
+   "role": "south",
+   "key": "mines",
+   "saga": "mines",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1184,
+   "y": 14760,
+   "name": "Varn le marchand de minerai",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 4480,
+   "y": 14624,
+   "name": "Iska, gardienne des cavernes",
+   "role": "south",
+   "key": "lave",
+   "saga": "lave",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 4576,
+   "y": 14760,
+   "name": "Ulrik Braisefer, forgeron du magma",
+   "role": "smith",
+   "dir": 1
+  },
+  {
+   "look": "npc_mage",
+   "x": 7552,
+   "y": 14688,
+   "name": "Orvann, archéologue du temple",
+   "role": "south",
+   "key": "temple",
+   "saga": "temple",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 7456,
+   "y": 14816,
+   "name": "Nymor le copiste",
+   "role": "shop",
+   "dir": 2
+  },
+  {
+   "look": "npc_runemaster",
+   "x": 1232,
+   "y": 1872,
+   "name": "Édran, archiviste",
+   "role": "narr",
+   "narr": "edran",
+   "dir": 2
+  },
+  {
+   "look": "npc_smith",
+   "x": 1008,
+   "y": 2064,
+   "name": "Torven, bûcheron",
+   "role": "narr",
+   "narr": "torven",
+   "dir": 2
+  },
+  {
+   "look": "npc_alchemist",
+   "x": 2000,
+   "y": 2160,
+   "name": "Liora, herboriste",
+   "role": "narr",
+   "narr": "liora",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1616,
+   "y": 2224,
+   "name": "Bérick, marchand ambulant",
+   "role": "narr",
+   "narr": "berick",
+   "dir": 2
+  },
+  {
+   "look": "npc_merchant",
+   "x": 3696,
+   "y": 1200,
+   "name": "Bérick, marchand ambulant",
+   "role": "narr",
+   "narr": "berick2",
+   "dir": 2
+  },
+  {
+   "look": "npc_relic",
+   "x": 1200,
+   "y": 2160,
+   "name": "Néria, fille du fossoyeur",
+   "role": "narr",
+   "narr": "neria",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_arc",
+   "x": 1904,
+   "y": 1648,
+   "name": "Orlan, cartographe",
+   "role": "narr",
+   "narr": "orlan",
+   "dir": 2
+  },
+  {
+   "look": "npc_mage",
+   "x": 2064,
+   "y": 2032,
+   "name": "Selyne, la vieille voyante",
+   "role": "narr",
+   "narr": "selyne",
+   "dir": 2
+  },
+  {
+   "look": "npc_m_arc",
+   "x": 1840,
+   "y": 2096,
+   "name": "Kaël, chasseur",
+   "role": "narr",
+   "narr": "kael",
+   "dir": 2
+  },
+  {
+   "look": "npc_archmage",
+   "x": 1424,
+   "y": 1968,
+   "name": "Maître Odran",
+   "role": "narr",
+   "narr": "odran",
+   "dir": 2
+  },
+  {
+   "look": "npc_relic",
+   "x": 1296,
+   "y": 5616,
+   "name": "Néria, voyageuse",
+   "role": "narr",
+   "narr": "neria2",
+   "dir": 2
+  },
+  {
+   "look": "npc_guard",
+   "x": 4624,
+   "y": 4944,
+   "name": "Odo, éleveur des Plaines",
+   "role": "stable2",
+   "mounts": [
+    "destrier"
+   ],
+   "dir": 2
+  },
+  {
+   "look": "npc_relic",
+   "x": 6608,
+   "y": 1936,
+   "name": "Yrsa, dresseuse de lynx",
+   "role": "stable2",
+   "mounts": [
+    "lynx"
+   ],
+   "dir": 2
+  },
+  {
+   "look": "npc_alchemist",
+   "x": 976,
+   "y": 1168,
+   "name": "Miri, jeune cueilleuse",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Miri, jeune cueilleuse"
+  },
+  {
+   "look": "npc_runemaster",
+   "x": 1520,
+   "y": 8048,
+   "name": "Thalwen, druide de la canopée",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Thalwen, druide de la canopée"
+  },
+  {
+   "look": "npc_artisan",
+   "x": 2000,
+   "y": 976,
+   "name": "Griv, gobelin repenti",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Griv, gobelin repenti"
+  },
+  {
+   "look": "npc_elder",
+   "x": 784,
+   "y": 912,
+   "name": "Eryndor, elfe des premiers âges",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Eryndor, elfe des premiers âges"
+  },
+  {
+   "look": "npc_guard",
+   "x": 4624,
+   "y": 1168,
+   "name": "Oraz, dresseur de bêtes",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Oraz, dresseur de bêtes"
+  },
+  {
+   "look": "npc_guard",
+   "x": 4624,
+   "y": 1168,
+   "name": "Tarek, garde caravanier",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Tarek, garde caravanier"
+  },
+  {
+   "look": "npc_relic",
+   "x": 4560,
+   "y": 12624,
+   "name": "Sareth, archéologue d'Aether",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Sareth, archéologue d'Aether"
+  },
+  {
+   "look": "npc_runemaster",
+   "x": 7696,
+   "y": 12688,
+   "name": "Amon, prêtre déchu",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Amon, prêtre déchu"
+  },
+  {
+   "look": "npc_m_dagues",
+   "x": 4624,
+   "y": 10384,
+   "name": "Veyra, chasseuse de démons",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Veyra, chasseuse de démons"
+  },
+  {
+   "look": "npc_guard",
+   "x": 7696,
+   "y": 3472,
+   "name": "Kaelor, chevalier repenti",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Kaelor, chevalier repenti"
+  },
+  {
+   "look": "npc_merchant",
+   "x": 1584,
+   "y": 1936,
+   "name": "Eolan, barde itinérant",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Eolan, barde itinérant"
+  },
+  {
+   "look": "npc_merchant",
+   "x": 4624,
+   "y": 5776,
+   "name": "Rhovan, marchand des routes",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Rhovan, marchand des routes"
+  },
+  {
+   "look": "npc_mage",
+   "x": 4624,
+   "y": 5776,
+   "name": "Iséria, oracle des défis",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Iséria, oracle des défis"
+  },
+  {
+   "look": "npc_m_epee",
+   "x": 4624,
+   "y": 5776,
+   "name": "Theryn, maître de l'Arène",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Theryn, maître de l'Arène"
+  },
+  {
+   "look": "npc_relic",
+   "x": 1584,
+   "y": 1936,
+   "name": "Althéa, collectionneuse",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Althéa, collectionneuse"
+  },
+  {
+   "look": "npc_smith",
+   "x": 4624,
+   "y": 14992,
+   "name": "Varkos, forge des légendes",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Varkos, forge des légendes"
+  },
+  {
+   "look": "npc_mage",
+   "x": 7696,
+   "y": 5776,
+   "name": "Elyndra, gardienne des maîtrises",
+   "role": "cahier",
+   "dir": 2,
+   "cahier": "Elyndra, gardienne des maîtrises"
+  }
+ ],
+ "NARR_NPCS": [
+  {
+   "key": "edran",
+   "name": "Édran, archiviste",
+   "look": "npc_runemaster",
+   "tx": 38,
+   "ty": 58,
+   "bio": "Archiviste de Brumeval. Il tient le registre du village depuis quarante ans et se souvient de tout ce que les autres préfèrent oublier.",
+   "idle": [
+    "Un village sans mémoire répète ses erreurs. C'est pour ça que j'écris.",
+    "Le registre a deux cents ans. Chaque page a coûté une vie, ou une naissance."
+   ]
+  },
+  {
+   "key": "torven",
+   "name": "Torven, bûcheron",
+   "look": "npc_smith",
+   "tx": 31,
+   "ty": 64,
+   "bio": "Bûcheron. Il coupait le bois du nord-ouest jusqu'au jour où il a vu quelque chose près de la souche noire. Depuis, il ne quitte plus le village.",
+   "idle": [
+    "Je ne retournerai pas là-bas. Pas tant que la brume monte.",
+    "Le bois du nord-ouest était le meilleur de la forêt…"
+   ]
+  },
+  {
+   "key": "liora",
+   "name": "Liora, herboriste",
+   "look": "npc_alchemist",
+   "tx": 62,
+   "ty": 67,
+   "bio": "Herboriste. Elle soigne le village avec ce que la forêt veut bien lui donner, et sent la forêt changer avant tout le monde.",
+   "idle": [
+    "La forêt parle par ses plantes. En ce moment, elle tousse.",
+    "Les herbes de l'étang ont un goût de cendre. Ce n'est pas normal."
+   ]
+  },
+  {
+   "key": "berick",
+   "name": "Bérick, marchand ambulant",
+   "look": "npc_merchant",
+   "tx": 50,
+   "ty": 69,
+   "when": {
+    "__fn__": "() => !narrDone('q005')"
+   },
+   "bio": "Marchand ambulant ruiné par les gobelins du camp de l'est. Il n'a plus que sa langue et ses dettes.",
+   "idle": [
+    "Tout ce que je possédais est dans ce camp maudit.",
+    "Un marchand sans marchandise, c'est un conteur qui a faim."
+   ]
+  },
+  {
+   "key": "berick2",
+   "name": "Bérick, marchand ambulant",
+   "look": "npc_merchant",
+   "tx": 117,
+   "ty": 39,
+   "when": {
+    "__fn__": "() => narrDone('q005')"
+   },
+   "bio": "Bérick a repris la route après que tu lui as rendu son coffre. On le retrouve désormais au camp d'Arkhan.",
+   "idle": [
+    "Les caravanes d'Arkhan paient bien, quand elles arrivent.",
+    "Je raconte ton histoire à chaque client. Je l'embellis un peu."
+   ]
+  },
+  {
+   "key": "neria",
+   "name": "Néria, fille du fossoyeur",
+   "look": "npc_relic",
+   "tx": 36,
+   "ty": 67,
+   "bio": "Son père entretenait le cimetière oublié avant l'arrivée des squelettes. Elle connaît chaque tombe par son nom.",
+   "idle": [
+    "Mon père disait que les morts du cimetière ne dorment pas : ils attendent.",
+    "Il y a une tombe sans nom au fond du cimetière. Mon père n'a jamais voulu dire à qui elle était."
+   ],
+   "when": {
+    "__fn__": "() => !narrWs('neria_voyage')"
+   }
+  },
+  {
+   "key": "orlan",
+   "name": "Orlan, cartographe",
+   "look": "npc_m_arc",
+   "tx": 60,
+   "ty": 52,
+   "bio": "Ancien membre des Cartographes de l'Aube. Il a dressé la carte de la forêt avant que ses yeux ne faiblissent. Une page manque à sa carte.",
+   "idle": [
+    "Une carte n'est jamais finie. Il reste toujours un endroit que personne n'a osé noter.",
+    "Les Cartographes de l'Aube notaient ce qu'ils voyaient, pas ce qu'on leur racontait."
+   ]
+  },
+  {
+   "key": "selyne",
+   "name": "Selyne, la vieille voyante",
+   "look": "npc_mage",
+   "tx": 64,
+   "ty": 63,
+   "bio": "Voyante, plus âgée que le village lui-même selon les enfants. Elle parle peu, et toujours trop tard.",
+   "idle": [
+    "Je vois des choses, petit. Je ne choisis pas lesquelles.",
+    "La brume n'est pas un temps. C'est un souffle."
+   ]
+  },
+  {
+   "key": "kael",
+   "name": "Kaël, chasseur",
+   "look": "npc_m_arc",
+   "tx": 58,
+   "ty": 66,
+   "when": {
+    "__fn__": "() => narrDone('q008')"
+   },
+   "bio": "Chasseur de la forêt de Sylvemousse. Il a perdu son compagnon de route dans la brume et chasse seul depuis.",
+   "idle": [
+    "Une flèche, une proie. Jamais deux.",
+    "Les loups-garous de l'ouest deviennent plus malins chaque saison."
+   ]
+  },
+  {
+   "key": "odran",
+   "name": "Maître Odran",
+   "look": "npc_archmage",
+   "tx": 44,
+   "ty": 61,
+   "when": {
+    "__fn__": "() => typeof sagaDone === 'function' && sagaDone()"
+   },
+   "bio": "Un vieux maître itinérant que personne n'a vu arriver. Il garde les cinq épreuves du seuil du Monde des Dragons.",
+   "idle": [
+    "Patience. Les dragons ne sont pas pressés : ils ont des millénaires.",
+    "Selyne voit l'avenir. Moi, je le prépare."
+   ]
+  },
+  {
+   "key": "neria2",
+   "name": "Néria, voyageuse",
+   "look": "npc_relic",
+   "tx": 40,
+   "ty": 175,
+   "when": {
+    "__fn__": "() => narrWs('neria_voyage')"
+   },
+   "bio": "Néria a quitté le cimetière de Brumeval pour voir la mer, comme son père l'aurait voulu.",
+   "idle": [
+    "La mer ! Elle est encore plus grande que dans les livres d'Édran.",
+    "J'ai écrit à Édran. Il m'a répondu par trois pages de corrections."
+   ]
+  }
+ ],
+ "NEW_NPC": [
+  {
+   "name": "Miri, jeune cueilleuse",
+   "look": "npc_alchemist",
+   "zone": "forest",
+   "at": [
+    30,
+    36
+   ],
+   "bio": "Petite-fille de Liora, vive et bavarde. Elle connaît chaque talus de Sylvemousse et rêve de devenir herboriste.",
+   "act": {
+    "type": "deliver",
+    "items": [
+     [
+      "herbe",
+      5
+     ]
+    ],
+    "reward": {
+     "gold": 60,
+     "items": [
+      [
+       "potion",
+       2
+      ]
+     ],
+     "rel": 6,
+     "rep": [
+      "vivant",
+      6
+     ]
+    },
+    "label": "Herbes du jour"
+   }
+  },
+  {
+   "name": "Thalwen, druide de la canopée",
+   "look": "npc_runemaster",
+   "zone": "jungle",
+   "bio": "Vieux druide qui parle aux arbres de la jungle. Il ne quitte jamais la canopée, dont il surveille les esprits troublés.",
+   "act": {
+    "type": "hunt",
+    "zones": {},
+    "n": 10,
+    "reward": {
+     "gold": 240,
+     "items": [
+      [
+       "bois_ancien",
+       4
+      ]
+     ],
+     "rel": 8,
+     "rep": [
+      "vivant",
+      20
+     ]
+    },
+    "label": "Esprits de la canopée"
+   }
+  },
+  {
+   "name": "Griv, gobelin repenti",
+   "look": "npc_artisan",
+   "zone": "forest",
+   "at": [
+    62,
+    30
+   ],
+   "bio": "Ancien pillard du camp gobelin. Il a déserté après la chute de Grakhul et vit de troc à la lisière.",
+   "act": {
+    "type": "trade",
+    "offers": [
+     [
+      [
+       "croc",
+       3
+      ],
+      [
+       "cuir",
+       1
+      ]
+     ],
+     [
+      [
+       "essence_spectrale",
+       2
+      ],
+      [
+       "cristal_magique",
+       1
+      ]
+     ],
+     [
+      [
+       "fer",
+       4
+      ],
+      [
+       "acier",
+       1
+      ]
+     ],
+     [
+      [
+       "gelee",
+       3
+      ],
+      [
+       "herbe",
+       2
+      ]
+     ]
+    ],
+    "label": "Troc"
+   }
+  },
+  {
+   "name": "Eryndor, elfe des premiers âges",
+   "look": "npc_elder",
+   "zone": "forest",
+   "at": [
+    24,
+    28
+   ],
+   "bio": "Il a vu la Couronne d'Aube briller. Il récompense ceux qui apprennent le monde, région après région.",
+   "act": {
+    "type": "collect",
+    "count": {
+     "__fn__": "() => Object.keys(codex().r).length"
+    },
+    "steps": [
+     4,
+     8,
+     12,
+     16,
+     20
+    ],
+    "unit": "régions découvertes",
+    "reward": {
+     "__fn__": "k => ({ gold: 150 * k, items: [['chronique', 1]], rep: ['archives', 30] })"
+    },
+    "label": "Mémoire du monde"
+   }
+  },
+  {
+   "name": "Oraz, dresseur de bêtes",
+   "look": "npc_guard",
+   "zone": "desert",
+   "bio": "Il tient la ménagerie des caravanes. Il note chaque espèce affrontée et paie bien les chasseurs qui nourrissent son bestiaire.",
+   "act": {
+    "type": "collect",
+    "count": {
+     "__fn__": "() => Object.keys(codex().c || {}).length"
+    },
+    "steps": [
+     10,
+     20,
+     35,
+     50,
+     70
+    ],
+    "unit": "créatures au codex",
+    "reward": {
+     "__fn__": "k => ({ gold: 200 * k, items: [['ecaille_drake', 2 * k]], rep: ['garde', 25] })"
+    },
+    "label": "Bestiaire des caravanes"
+   }
+  },
+  {
+   "name": "Tarek, garde caravanier",
+   "look": "npc_guard",
+   "zone": "desert",
+   "bio": "Il escorte les caravanes d'Arkhan. Taciturne, il ne fait confiance qu'à ceux qui ont tenu une route avec lui.",
+   "act": {
+    "type": "hunt",
+    "zones": {},
+    "n": 12,
+    "reward": {
+     "gold": 300,
+     "rel": 8,
+     "rep": [
+      "garde",
+      25
+     ]
+    },
+    "label": "Route sûre"
+   }
+  },
+  {
+   "name": "Sareth, archéologue d'Aether",
+   "look": "npc_relic",
+   "zone": "aether",
+   "bio": "Elle dresse l'inventaire des ruines flottantes et achète les fragments runiques qu'elle relie en chroniques.",
+   "act": {
+    "type": "deliver",
+    "items": [
+     [
+      "fragment_runique",
+      3
+     ]
+    ],
+    "reward": {
+     "gold": 500,
+     "items": [
+      [
+       "chronique",
+       1
+      ]
+     ],
+     "rel": 8,
+     "rep": [
+      "archives",
+      30
+     ]
+    },
+    "label": "Fragments d'Aether"
+   }
+  },
+  {
+   "name": "Amon, prêtre déchu",
+   "look": "npc_runemaster",
+   "zone": "corrompues",
+   "bio": "Ancien prêtre du Voile, rongé par une marque de Nyx. Il purifie ce qu'il peut pour racheter ce qu'il a laissé faire.",
+   "act": {
+    "type": "deliver",
+    "items": [
+     [
+      "essence_spectrale",
+      4
+     ]
+    ],
+    "reward": {
+     "gold": 350,
+     "buff": true,
+     "rel": 8,
+     "rep": [
+      "voile",
+      25
+     ]
+    },
+    "label": "Purification"
+   }
+  },
+  {
+   "name": "Veyra, chasseuse de démons",
+   "look": "npc_m_dagues",
+   "zone": "ombres",
+   "bio": "Elle traque les créatures nées de la corruption. Ses contrats font surgir les élites tapies dans l'ombre.",
+   "act": {
+    "type": "elite",
+    "zones": {},
+    "n": 3,
+    "reward": {
+     "gold": 900,
+     "items": [
+      [
+       "mithril",
+       2
+      ]
+     ],
+     "rep": [
+      "voile",
+      40
+     ]
+    },
+    "label": "Élites corrompues"
+   }
+  },
+  {
+   "name": "Kaelor, chevalier repenti",
+   "look": "npc_guard",
+   "zone": "citadelle",
+   "bio": "Ancien chevalier de Malvorak, libéré à sa chute. Il veut affronter les échos de ses anciens maîtres pour se racheter.",
+   "post": true,
+   "act": {
+    "type": "arena",
+    "label": "Échos du Sceau Noir",
+    "kinds": [
+     "boss_sultan",
+     "boss_marais",
+     "boss_neige",
+     "boss_volcan"
+    ],
+    "mult": 1.6,
+    "reward": {
+     "gold": 2500,
+     "items": [
+      [
+       "mithril",
+       4
+      ],
+      [
+       "cendres",
+       4
+      ]
+     ],
+     "rep": [
+      "voile",
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Eolan, barde itinérant",
+   "look": "npc_merchant",
+   "zone": "village",
+   "roam": [
+    "village",
+    "plaines",
+    "oasis",
+    "cote",
+    "fjord"
+   ],
+   "bio": "Il chante ce qu'il a vu et vend ses rumeurs. Il change de village chaque jour.",
+   "act": {
+    "type": "rumor",
+    "label": "Rumeurs"
+   }
+  },
+  {
+   "name": "Rhovan, marchand des routes",
+   "look": "npc_merchant",
+   "zone": "plaines",
+   "roam": [
+    "plaines",
+    "desert",
+    "monts",
+    "cote",
+    "village"
+   ],
+   "bio": "Il apporte des marchandises qu'on ne trouve nulle part ailleurs. Son étal change chaque jour, comme son village.",
+   "act": {
+    "type": "rotshop",
+    "label": "Étal du jour"
+   }
+  },
+  {
+   "name": "Iséria, oracle des défis",
+   "look": "npc_mage",
+   "zone": "plaines",
+   "bio": "Elle lit dans les étoiles trois épreuves par jour pour qui veut se dépasser.",
+   "act": {
+    "type": "challenges",
+    "label": "Défis du jour"
+   }
+  },
+  {
+   "name": "Theryn, maître de l'Arène",
+   "look": "npc_m_epee",
+   "zone": "plaines",
+   "post": true,
+   "bio": "Il a bâti l'Arène des Échos après la chute de Malvorak : on y affronte le souvenir des grands boss.",
+   "act": {
+    "type": "arena",
+    "label": "Arène des Échos",
+    "kinds": [
+     "boss_orc_chief",
+     "boss_mines",
+     "boss_lave",
+     "boss_temple",
+     "boss_sultan",
+     "boss_marais",
+     "boss_neige",
+     "boss_volcan"
+    ],
+    "mult": 2.2,
+    "reward": {
+     "gold": 4000,
+     "items": [
+      [
+       "mithril",
+       6
+      ]
+     ],
+     "rep": [
+      "garde",
+      60
+     ]
+    }
+   }
+  },
+  {
+   "name": "Althéa, collectionneuse",
+   "look": "npc_relic",
+   "zone": "village",
+   "bio": "Elle tient un cabinet de curiosités et récompense les collections complètes.",
+   "act": {
+    "type": "collect",
+    "count": {
+     "__fn__": "P => (P.history ? new Set(P.history.map(h => h.id || h)).size : 0) + Object.keys(P.recipes || {}).length"
+    },
+    "steps": [
+     20,
+     40,
+     70,
+     100,
+     150
+    ],
+    "unit": "objets et recettes collectionnés",
+    "reward": {
+     "__fn__": "k => ({ gold: 300 * k, items: [['cristal_magique', 2 * k]], rep: ['artisans', 30] })"
+    },
+    "label": "Cabinet de curiosités"
+   }
+  },
+  {
+   "name": "Varkos, forge des légendes",
+   "look": "npc_smith",
+   "zone": "lave",
+   "post": true,
+   "bio": "Forgeron millénaire réveillé par la chute de Malvorak. Il pousse une arme au-delà de ses limites, une seule fois.",
+   "act": {
+    "type": "legend",
+    "label": "Forge des légendes"
+   }
+  },
+  {
+   "name": "Elyndra, gardienne des maîtrises",
+   "look": "npc_mage",
+   "zone": "cristal",
+   "bio": "Elle consacre ceux qui ont poussé une magie ou une arme jusqu'au bout.",
+   "act": {
+    "type": "collect",
+    "count": {
+     "__fn__": "P => Object.keys(P.mastery || {}).filter(f => magLevel(P, f) >= 10).length + Object.keys(P.styleXp || {}).filter(s => (P.styleXp[s] || 0) >= 4000).length"
+    },
+    "steps": [
+     1,
+     2,
+     3,
+     5,
+     8
+    ],
+    "unit": "maîtrises complètes (magie niveau 10 ou style accompli)",
+    "reward": {
+     "__fn__": "k => ({ gold: 600 * k, items: [['fragment_runique', 3 * k]], rep: ['archives', 40] })"
+    },
+    "label": "Consécrations"
+   }
+  }
+ ],
+ "NNPC": {
+  "edran": {
+   "key": "edran",
+   "name": "Édran, archiviste",
+   "look": "npc_runemaster",
+   "tx": 38,
+   "ty": 58,
+   "bio": "Archiviste de Brumeval. Il tient le registre du village depuis quarante ans et se souvient de tout ce que les autres préfèrent oublier.",
+   "idle": [
+    "Un village sans mémoire répète ses erreurs. C'est pour ça que j'écris.",
+    "Le registre a deux cents ans. Chaque page a coûté une vie, ou une naissance."
+   ]
+  },
+  "torven": {
+   "key": "torven",
+   "name": "Torven, bûcheron",
+   "look": "npc_smith",
+   "tx": 31,
+   "ty": 64,
+   "bio": "Bûcheron. Il coupait le bois du nord-ouest jusqu'au jour où il a vu quelque chose près de la souche noire. Depuis, il ne quitte plus le village.",
+   "idle": [
+    "Je ne retournerai pas là-bas. Pas tant que la brume monte.",
+    "Le bois du nord-ouest était le meilleur de la forêt…"
+   ]
+  },
+  "liora": {
+   "key": "liora",
+   "name": "Liora, herboriste",
+   "look": "npc_alchemist",
+   "tx": 62,
+   "ty": 67,
+   "bio": "Herboriste. Elle soigne le village avec ce que la forêt veut bien lui donner, et sent la forêt changer avant tout le monde.",
+   "idle": [
+    "La forêt parle par ses plantes. En ce moment, elle tousse.",
+    "Les herbes de l'étang ont un goût de cendre. Ce n'est pas normal."
+   ]
+  },
+  "berick": {
+   "key": "berick",
+   "name": "Bérick, marchand ambulant",
+   "look": "npc_merchant",
+   "tx": 50,
+   "ty": 69,
+   "when": {
+    "__fn__": "() => !narrDone('q005')"
+   },
+   "bio": "Marchand ambulant ruiné par les gobelins du camp de l'est. Il n'a plus que sa langue et ses dettes.",
+   "idle": [
+    "Tout ce que je possédais est dans ce camp maudit.",
+    "Un marchand sans marchandise, c'est un conteur qui a faim."
+   ]
+  },
+  "berick2": {
+   "key": "berick2",
+   "name": "Bérick, marchand ambulant",
+   "look": "npc_merchant",
+   "tx": 117,
+   "ty": 39,
+   "when": {
+    "__fn__": "() => narrDone('q005')"
+   },
+   "bio": "Bérick a repris la route après que tu lui as rendu son coffre. On le retrouve désormais au camp d'Arkhan.",
+   "idle": [
+    "Les caravanes d'Arkhan paient bien, quand elles arrivent.",
+    "Je raconte ton histoire à chaque client. Je l'embellis un peu."
+   ]
+  },
+  "neria": {
+   "key": "neria",
+   "name": "Néria, fille du fossoyeur",
+   "look": "npc_relic",
+   "tx": 36,
+   "ty": 67,
+   "bio": "Son père entretenait le cimetière oublié avant l'arrivée des squelettes. Elle connaît chaque tombe par son nom.",
+   "idle": [
+    "Mon père disait que les morts du cimetière ne dorment pas : ils attendent.",
+    "Il y a une tombe sans nom au fond du cimetière. Mon père n'a jamais voulu dire à qui elle était."
+   ],
+   "when": {
+    "__fn__": "() => !narrWs('neria_voyage')"
+   }
+  },
+  "orlan": {
+   "key": "orlan",
+   "name": "Orlan, cartographe",
+   "look": "npc_m_arc",
+   "tx": 60,
+   "ty": 52,
+   "bio": "Ancien membre des Cartographes de l'Aube. Il a dressé la carte de la forêt avant que ses yeux ne faiblissent. Une page manque à sa carte.",
+   "idle": [
+    "Une carte n'est jamais finie. Il reste toujours un endroit que personne n'a osé noter.",
+    "Les Cartographes de l'Aube notaient ce qu'ils voyaient, pas ce qu'on leur racontait."
+   ]
+  },
+  "selyne": {
+   "key": "selyne",
+   "name": "Selyne, la vieille voyante",
+   "look": "npc_mage",
+   "tx": 64,
+   "ty": 63,
+   "bio": "Voyante, plus âgée que le village lui-même selon les enfants. Elle parle peu, et toujours trop tard.",
+   "idle": [
+    "Je vois des choses, petit. Je ne choisis pas lesquelles.",
+    "La brume n'est pas un temps. C'est un souffle."
+   ]
+  },
+  "kael": {
+   "key": "kael",
+   "name": "Kaël, chasseur",
+   "look": "npc_m_arc",
+   "tx": 58,
+   "ty": 66,
+   "when": {
+    "__fn__": "() => narrDone('q008')"
+   },
+   "bio": "Chasseur de la forêt de Sylvemousse. Il a perdu son compagnon de route dans la brume et chasse seul depuis.",
+   "idle": [
+    "Une flèche, une proie. Jamais deux.",
+    "Les loups-garous de l'ouest deviennent plus malins chaque saison."
+   ]
+  },
+  "odran": {
+   "key": "odran",
+   "name": "Maître Odran",
+   "look": "npc_archmage",
+   "tx": 44,
+   "ty": 61,
+   "when": {
+    "__fn__": "() => typeof sagaDone === 'function' && sagaDone()"
+   },
+   "bio": "Un vieux maître itinérant que personne n'a vu arriver. Il garde les cinq épreuves du seuil du Monde des Dragons.",
+   "idle": [
+    "Patience. Les dragons ne sont pas pressés : ils ont des millénaires.",
+    "Selyne voit l'avenir. Moi, je le prépare."
+   ]
+  },
+  "neria2": {
+   "key": "neria2",
+   "name": "Néria, voyageuse",
+   "look": "npc_relic",
+   "tx": 40,
+   "ty": 175,
+   "when": {
+    "__fn__": "() => narrWs('neria_voyage')"
+   },
+   "bio": "Néria a quitté le cimetière de Brumeval pour voir la mer, comme son père l'aurait voulu.",
+   "idle": [
+    "La mer ! Elle est encore plus grande que dans les livres d'Édran.",
+    "J'ai écrit à Édran. Il m'a répondu par trois pages de corrections."
+   ]
+  }
+ },
+ "MASTERS": {
+  "epee": {
+   "name": "Kaelen, maîtresse d'armes",
+   "look": "npc_m_epee",
+   "tx": 33,
+   "ty": 54,
+   "lvl": 1,
+   "place": "au terrain d'entraînement, à l'ouest du village",
+   "hello": "L'épée est le premier langage du combattant : garde, frappe, déplacement. Tout le reste en découle."
+  },
+  "katana": {
+   "name": "Maître Ren",
+   "look": "npc_m_katana",
+   "tx": 63,
+   "ty": 39,
+   "lvl": 3,
+   "place": "à l'orée du camp gobelin, à l'est de la forêt",
+   "hello": "Le sabre ne pardonne aucune hésitation. Un seul geste, parfait, vaut mieux que dix coups maladroits."
+  },
+  "arc": {
+   "name": "Sylwen la chasseuse",
+   "look": "npc_m_arc",
+   "tx": 29,
+   "ty": 40,
+   "lvl": 2,
+   "place": "près de l'étang, à l'ouest de la forêt",
+   "hello": "Respire, vise, relâche. La flèche part avant que l'ennemi ne sache qu'il est vu."
+  },
+  "faux": {
+   "name": "Morvane le faucheur",
+   "look": "npc_m_faux",
+   "tx": 29,
+   "ty": 24,
+   "lvl": 4,
+   "place": "à l'entrée du cimetière oublié, au nord-ouest",
+   "hello": "La faux moissonne large. Celui qui la maîtrise ne se bat jamais contre un seul ennemi."
+  },
+  "bouclier": {
+   "name": "Gardien Bram",
+   "look": "npc_m_bouclier",
+   "tx": 51,
+   "ty": 47,
+   "lvl": 2,
+   "place": "à la porte nord du village",
+   "hello": "Un bouclier n'est pas une protection : c'est une arme qui refuse de céder."
+  },
+  "dagues": {
+   "name": "Vesh l'Ombre",
+   "look": "npc_m_dagues",
+   "tx": 68,
+   "ty": 53,
+   "lvl": 3,
+   "place": "dans les ruelles à l'est du village",
+   "hello": "Vite, bas, invisible. Les dagues frappent là où l'ennemi ne regarde pas."
+  },
+  "lance": {
+   "name": "Tarik des marais",
+   "look": "npc_m_lance",
+   "tx": 57,
+   "ty": 69,
+   "lvl": 3,
+   "place": "au sud-est du village",
+   "hello": "La lance garde la distance. Celui qui l'approche s'empale sur sa propre impatience."
+  }
+ },
+ "COMPANIONS": {
+  "kael": {
+   "n": "Kaël, chasseur",
+   "look": "npc_m_arc",
+   "unlock": {
+    "__fn__": "() => narrWs('compagnon_kael')"
+   },
+   "how": "Mission « Kaël le chasseur » (Destinées personnelles).",
+   "range": 210,
+   "cd": 1.2,
+   "k": 0.45,
+   "desc": "Archer : tire de loin sur les ennemis que tu combats."
+  },
+  "panthere": {
+   "n": "Panthère d'ombre",
+   "look": "wolf_brute",
+   "unlock": {
+    "__fn__": "() => narrWs('compagnon_panthere')"
+   },
+   "how": "Mission « Le lien » (Créatures et liens).",
+   "range": 36,
+   "cd": 0.9,
+   "k": 0.55,
+   "desc": "Mêlée : bondit sur les ennemis proches et les fait reculer."
+  }
+ },
+ "MOUNTS": {
+  "cheval": {
+   "n": "Cheval de Brumeval",
+   "kind": "terrestre",
+   "spd": 0.75,
+   "price": 400,
+   "d": "Monture terrestre : +75 % de vitesse sur la terre ferme.",
+   "req": {
+    "__fn__": "P => hasStyleAny(P) ? null : 'Apprends d\\'abord un style de combat.'"
+   }
+  },
+  "raie": {
+   "n": "Raie des brumes",
+   "kind": "aquatique",
+   "spd": 0.4,
+   "price": 1500,
+   "d": "Monture aquatique : glisse sur l'eau des lacs, rivières et marais (pas sur la lave ni l'abîme).",
+   "req": {
+    "__fn__": "() => (typeof SAGA !== 'undefined' && G.flags[SAGA.marais.flag]) ? null : 'Brise d\\'abord le sceau des marais (Mère Odile, Vasebourg).'"
+   }
+  },
+  "griffon": {
+   "n": "Griffon d'Aether",
+   "kind": "volante",
+   "spd": 0.9,
+   "price": 15000,
+   "d": "Monture volante : survole le vide entre les Îles flottantes d'Aether.",
+   "req": {
+    "__fn__": "() => null"
+   }
+  },
+  "destrier": {
+   "n": "Destrier des Plaines",
+   "kind": "terrestre",
+   "spd": 1,
+   "price": 3000,
+   "steady": true,
+   "d": "Monture terrestre : +100 % de vitesse. Bien dressé, il ne te désarçonne pas au premier coup (il faut deux coups).",
+   "req": {
+    "__fn__": "P => hasStyleAny(P) ? (P.lvl >= 10 ? null : 'Niveau 10 requis.') : 'Apprends d\\'abord un style de combat.'"
+   }
+  },
+  "lynx": {
+   "n": "Lynx des neiges de Givrenuit",
+   "kind": "terrestre",
+   "spd": 0.95,
+   "price": 8000,
+   "steady": "always",
+   "rare": true,
+   "d": "Monture rare des Pics de Givrenuit : +95 % de vitesse, ne se laisse jamais désarçonner. Monture rare régionale (nom : PROPOSITION).",
+   "req": {
+    "__fn__": "() => G.flags.dead_boss_neige ? null : 'Le lynx ne suit que celui qui a vaincu Kragh, gardien des Pics.'"
+   }
+  },
+  "dragon": {
+   "n": "Dragon de Cendrefeu",
+   "kind": "volante",
+   "spd": 1.25,
+   "price": 0,
+   "quest": true,
+   "steady": "always",
+   "d": "Monture volante, récompense de quête : +125 % de vitesse, survole l'eau, la lave et le vide d'Aether.",
+   "req": {
+    "__fn__": "() => 'Ne s\\'achète pas : il naît d\\'un œuf (quête « L\\'œuf de Cendrefeu »).'"
+   }
+  }
+ },
+ "FACTIONS": {
+  "garde": {
+   "n": "Garde des Routes",
+   "d": "Protège les routes et les voyageurs. Réputation : chasser les monstres, aider les villages."
+  },
+  "artisans": {
+   "n": "Cercle des Artisans",
+   "d": "Forgerons, alchimistes et fabricants. Réputation : fabriquer et améliorer. Effet : réduction chez les marchands."
+  },
+  "cartographes": {
+   "n": "Cartographes de l'Aube",
+   "d": "Explorateurs qui dressent la carte de Vélorne. Réputation : explorer. Effet : voyage rapide moins cher."
+  },
+  "vivant": {
+   "n": "Gardiens du Vivant",
+   "d": "Veillent sur les marais et les créatures. Réputation : libérer les marais."
+  },
+  "navigateurs": {
+   "n": "Ligue des Navigateurs",
+   "d": "Maîtres des mers et des côtes (régions maritimes à venir)."
+  },
+  "archives": {
+   "n": "Veilleurs des Archives",
+   "d": "Gardiens du savoir ancien. Réputation : remplir le codex."
+  },
+  "cendre": {
+   "n": "Ordre de la Cendre",
+   "d": "Ordre forgé au cœur du volcan. Réputation : briser le sceau du cratère."
+  },
+  "pacte": {
+   "n": "Pacte des Peuples Libres",
+   "d": "Alliance des peuples du désert et des cimes. Réputation : briser les sceaux du désert et des Pics."
+  },
+  "voile": {
+   "n": "Veilleurs du Voile",
+   "d": "Surveillent la frontière entre le monde et Nyx. Réputation : affronter Malvorak."
+  }
+ },
+ "REP_AT": [
+  0,
+  100,
+  300,
+  700,
+  1500,
+  3000,
+  6000
+ ],
+ "REP_BONUS": {
+  "garde": {
+   "d": "Or ramassé +3 % par rang",
+   "k": 0.03
+  },
+  "vivant": {
+   "d": "Soins des potions +4 % par rang",
+   "k": 0.04
+  },
+  "archives": {
+   "d": "Expérience +2 % par rang",
+   "k": 0.02
+  },
+  "cendre": {
+   "d": "Dégâts de feu subis −4 % par rang",
+   "k": 0.04
+  },
+  "pacte": {
+   "d": "Dégâts de glace et de vent subis −4 % par rang",
+   "k": 0.04
+  },
+  "voile": {
+   "d": "Dégâts contre les boss +2 % par rang",
+   "k": 0.02
+  },
+  "navigateurs": {
+   "d": "Vitesse sur une monture aquatique +4 % par rang",
+   "k": 0.04
+  },
+  "artisans": {
+   "d": "Réduction chez les marchands (déjà active)"
+  },
+  "cartographes": {
+   "d": "Voyage rapide moins cher (déjà actif)"
+  }
+ },
+ "REP_LINE": [
+  "",
+  "On m'a parlé de toi.",
+  "Ton nom revient souvent chez nous.",
+  "Toujours un plaisir de te voir.",
+  "Tu as notre respect.",
+  "Nos portes te sont grandes ouvertes, ami.",
+  "Une légende parmi nous !"
+ ],
+ "REP_NPC": [
+  [
+   {},
+   "cartographes"
+  ],
+  [
+   {},
+   "artisans"
+  ],
+  [
+   {},
+   "garde"
+  ],
+  [
+   {},
+   "archives"
+  ],
+  [
+   {},
+   "vivant"
+  ],
+  [
+   {},
+   "voile"
+  ]
+ ],
+ "REP_RANKS": [
+  "Inconnu",
+  "Connu",
+  "Reconnu",
+  "Apprécié",
+  "Respecté",
+  "Éminent",
+  "Légendaire"
+ ],
+ "REP_REWARD": [
+  null,
+  {
+   "gold": 50
+  },
+  {
+   "gold": 120,
+   "items": [
+    [
+     "potion",
+     2
+    ]
+   ]
+  },
+  {
+   "gold": 250,
+   "items": [
+    [
+     "cristal_magique",
+     2
+    ]
+   ]
+  },
+  {
+   "gold": 500,
+   "contract": true
+  },
+  {
+   "gold": 1000,
+   "items": [
+    [
+     "mithril",
+     3
+    ],
+    [
+     "fragment_runique",
+     2
+    ]
+   ]
+  },
+  {
+   "gold": 2500,
+   "title": true
+  }
+ ],
+ "REL_AT": [
+  -1000000000,
+  0,
+  20,
+  60,
+  120,
+  220
+ ],
+ "REL_LV": [
+  "Méfiance",
+  "Indifférence",
+  "Connaissance",
+  "Confiance",
+  "Amitié",
+  "Lien profond"
+ ],
+ "SOUTH_TALK": {
+  "hurlevents": "Ici, le vent ne s'arrête jamais. Les anciens disent qu'il porte encore le dernier souffle d'Aether. Tiens bon sur tes jambes, voyageur.",
+  "ombres": "La Vallée des Ombres est la cicatrice laissée par Nyx. Les Veilleurs du Voile y montent la garde depuis mille ans. Si l'Aube faiblit ici, elle faiblira partout.",
+  "fjord": "Les baleines du fjord chantent quand la mer est en paix. Elles se taisent depuis l'arrivée de Hrafn. La Ligue des Navigateurs paiera qui leur rendra leur chant.",
+  "archipel": "Les sirènes chantaient pour guider les marins. Depuis que Nérissa règne, elles les noient. Pour aller d'île en île, il te faudra une monture qui nage.",
+  "aether": "Ces îles flottaient au-dessus de la Mer Intérieure bien avant la Couronne d'Aube. Leurs ruines parlent d'Aether lui-même. Sans griffon, tu ne verras que cette île.",
+  "corrompues": "Ici, Nyx a laissé plus qu'une cicatrice : la terre vit et elle a faim. Nous tenons ce bastion pour que la corruption ne descende pas vers les villages.",
+  "mines": "Le mithral de ces galeries a servi à forger la Couronne d'Aube. Depuis que Durgrim s'est réveillé, les galeries profondes sont maudites. Le Cercle des Artisans paie le moindre éclat.",
+  "lave": "Sous les îles d'Aether coule un fleuve de feu. Les anciens forgeaient ici les armes de rang S. Pyrrhos, le cœur de magma, s'agite : la montagne pourrait céder.",
+  "temple": "Ce temple a été englouti quand Nyx a touché la terre. Les fresques racontent le Premier Souffle, et ce qu'Aether a perdu ce jour-là. Aide-moi à atteindre l'Oracle."
+ },
+ "TRAVELER_LINES": [
+  "J'ai vu quelque chose d'étrange en passant, vers le {dir}. Je ne me suis pas arrêté : ce genre d'endroit, on le laisse aux héros.",
+  "Si tu cherches des histoires, va vers le {dir}. Les anciens de la région en parlent à voix basse.",
+  "On raconte qu'il y a un lieu oublié vers le {dir}. Moi, je n'y suis jamais allé. Personne n'y va.",
+  "Vers le {dir}, j'ai senti un drôle de froid, comme si l'endroit se souvenait de quelque chose."
+ ],
+ "TRAVELER_LOOKS": [
+  "npc_merchant",
+  "npc_guard",
+  "npc_alchemist",
+  "npc_m_arc",
+  "npc_artisan",
+  "npc_mage"
+ ],
+ "TRAVELER_NAMES": [
+  "Une colporteuse",
+  "Un pèlerin",
+  "Une éclaireuse",
+  "Un vieux berger",
+  "Un messager",
+  "Une chasseuse",
+  "Un ménestrel",
+  "Une marchande de sel"
+ ],
+ "TITLES": [
+  {
+   "id": "eveille",
+   "n": "l'Éveillé",
+   "r": 1,
+   "d": "Faire révéler sa magie innée.",
+   "ok": {
+    "__fn__": "P => !!P.magic"
+   }
+  },
+  {
+   "id": "initie",
+   "n": "l'Initié",
+   "r": 1,
+   "d": "Apprendre un premier style de combat.",
+   "ok": {
+    "__fn__": "P => Object.keys(P.stylesKnown || {}).length >= 1"
+   }
+  },
+  {
+   "id": "voyageur",
+   "n": "le Voyageur",
+   "r": 1,
+   "d": "Découvrir 4 régions.",
+   "ok": {
+    "__fn__": "() => Object.keys(codex().r).length >= 4"
+   }
+  },
+  {
+   "id": "chasseur",
+   "n": "le Chasseur",
+   "r": 1,
+   "d": "Vaincre 100 monstres.",
+   "ok": {
+    "__fn__": "P => (P.kills || 0) >= 100"
+   }
+  },
+  {
+   "id": "ami",
+   "n": "l'Ami des villages",
+   "r": 1,
+   "d": "Atteindre « Amitié » avec un habitant.",
+   "ok": {
+    "__fn__": "() => Object.values(relData()).some(v => v >= REL_AT[4])"
+   }
+  },
+  {
+   "id": "fleau_orcs",
+   "n": "le Fléau des orcs",
+   "r": 2,
+   "d": "Vaincre Grakhul, le Chef orc.",
+   "ok": {
+    "__fn__": "() => !!G.flags.bossDead"
+   }
+  },
+  {
+   "id": "cartographe",
+   "n": "le Cartographe",
+   "r": 2,
+   "d": "Révéler la moitié de la carte.",
+   "ok": {
+    "__fn__": "() => fogRatio() >= 0.5"
+   }
+  },
+  {
+   "id": "savant",
+   "n": "le Savant",
+   "r": 2,
+   "d": "Réunir 40 entrées dans le codex.",
+   "ok": {
+    "__fn__": "() => codexCount() >= 40"
+   }
+  },
+  {
+   "id": "trois_armes",
+   "n": "aux Trois Armes",
+   "r": 2,
+   "d": "Apprendre 3 styles de combat.",
+   "ok": {
+    "__fn__": "P => Object.keys(P.stylesKnown || {}).length >= 3"
+   }
+  },
+  {
+   "id": "briseur",
+   "n": "le Briseur de sceaux",
+   "r": 3,
+   "d": "Briser les quatre sceaux noirs.",
+   "ok": {
+    "__fn__": "() => typeof SEAL_KEYS !== 'undefined' && SEAL_KEYS.every(k => G.flags[SAGA[k].flag])"
+   }
+  },
+  {
+   "id": "sept_armes",
+   "n": "Maître des sept armes",
+   "r": 3,
+   "d": "Apprendre les sept styles de combat.",
+   "ok": {
+    "__fn__": "P => Object.keys(P.stylesKnown || {}).length >= 7"
+   }
+  },
+  {
+   "id": "legende",
+   "n": "la Légende de Vélorne",
+   "r": 3,
+   "d": "Vaincre Malvorak.",
+   "ok": {
+    "__fn__": "() => typeof sagaDone === 'function' && sagaDone()"
+   }
+  },
+  {
+   "id": "cartographe",
+   "n": "le Cartographe",
+   "r": 2,
+   "d": "Offrir à Orlan la grande carte de Vélorne.",
+   "ok": {
+    "__fn__": "() => narrDone('q059')"
+   }
+  },
+  {
+   "id": "legendaire",
+   "n": "le Légendaire",
+   "r": 4,
+   "d": "Ouvrir le seuil du Monde des Dragons.",
+   "ok": {
+    "__fn__": "() => narrDone('q072')"
+   }
+  },
+  {
+   "id": "ami_betes",
+   "n": "l'Ami des bêtes",
+   "r": 3,
+   "d": "Accomplir le rite du lien des Gardiens du Vivant.",
+   "ok": {
+    "__fn__": "() => narrDone('q040')"
+   }
+  },
+  {
+   "id": "ami_veilleurs",
+   "n": "l'Ami des Veilleurs",
+   "r": 3,
+   "d": "Apaiser les quatre souffles de Nyx (arc « Les Quatre Veilleurs »).",
+   "ok": {
+    "__fn__": "() => narrDone('q016')"
+   }
+  },
+  {
+   "id": "veilleur_brume",
+   "n": "le Veilleur de Brumeval",
+   "r": 2,
+   "d": "Apaiser la brume de Brumeval (arc « Débuts à Brumeval »).",
+   "ok": {
+    "__fn__": "() => narrDone('q008')"
+   }
+  }
+ ],
+ "TITLE_RAR": {
+  "1": [
+   "Ordinaire",
+   "#d7dce4"
+  ],
+  "2": [
+   "Rare",
+   "#4aa3ff"
+  ],
+  "3": [
+   "Prestigieux",
+   "#ffb43a"
+  ],
+  "4": [
+   "Légendaire",
+   "#ff7ad9"
+  ]
+ }
+}

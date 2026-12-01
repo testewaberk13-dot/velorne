@@ -1,0 +1,1559 @@
+{
+ "source": "jeu3d.html",
+ "source_commit": "08c7b12",
+ "date_export": "2026-12-01T11:20:24Z",
+ "navigateur": "153.0.8010.12",
+ "format": "JSON UTF-8 ; balises : __fn__ (code source d'une fonction), __typed__ + b64 (tableau typé), __num__ (Infinity/NaN), __undef__, __hole__, __cycle__",
+ "fichiers": {
+  "competences.json": {
+   "sha256": "52377010137e80798898baf45e16fd42d2bf6343b47f5773e47801a3353e7b36",
+   "octets": 517728,
+   "tables": {
+    "GRIMOIRE": {
+     "nombre": 39,
+     "fn": 544,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MAGIC_DATA": {
+     "nombre": 39,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MAGIC_TIERS": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MAGIC_PITY_AT": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MAGIC_PITY_MIN_TIER": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "DOUBLE_MAGIC_RATE": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MAGIC_KEYS": {
+     "nombre": 39,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MAGIC_CATS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ELEMENTS": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SYNERGIES": {
+     "nombre": 14,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SECRET_SPELLS": {
+     "nombre": 15,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TRANSFORMS": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "FUSIONS": {
+     "nombre": 13,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SPINS": {
+     "nombre": 2,
+     "fn": 1,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "NM_CATS": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "NM_MP": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "NMD": {
+     "nombre": 9,
+     "fn": 9,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "GRIM_PRICE": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ARCHMAGE": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RESO": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "ennemis.json": {
+   "sha256": "cebdb19ecfca92947960bc19aa203ee2c28d49ffa79abcc43be403cb8b155cf5",
+   "octets": 91732,
+   "tables": {
+    "ENEMIES": {
+     "nombre": 122,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "BOSS_LINKS": {
+     "nombre": 21,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RBOSS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RBOSS3": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RBOSS4": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RBOSS5": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "LOOT": {
+     "nombre": 101,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "LOOT_RARITY": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "AMBUSH": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "DUNGEON_ROOMS": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.spawns": {
+     "nombre": 181,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "quetes.json": {
+   "sha256": "63725c8e01ea7f22a66289e0e3af5fbad771c274676d606868ebf60683fa8226",
+   "octets": 201118,
+   "tables": {
+    "MISSIONS": {
+     "nombre": 44,
+     "fn": 46,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SIDEQ": {
+     "nombre": 42,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ARCS": {
+     "nombre": 10,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "PLACES": {
+     "nombre": 72,
+     "fn": 28,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SAGA": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SAGA_LOOT": {
+     "nombre": 22,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SAGA_TIER": {
+     "nombre": 22,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "CONTRACTS": {
+     "nombre": 9,
+     "fn": 7,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SCRIPTED": {
+     "nombre": 4,
+     "fn": 8,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "DRAGON_Q": {
+     "nombre": 1,
+     "fn": 1,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "CHAL_POOL": {
+     "nombre": 7,
+     "fn": 1,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "CTX_LINES": {
+     "nombre": 43,
+     "fn": 44,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "LORE": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "LORE_BASE": {
+     "nombre": 10,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TIPS": {
+     "nombre": 27,
+     "fn": 27,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "CYCLES": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "PLACE": {
+     "nombre": 72,
+     "fn": 28,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SEAL_KEYS": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "objets.json": {
+   "sha256": "85b3ec67716a46b200c5d603a2d23777e641ca0617636b6b0c5b52adfa797831",
+   "octets": 193918,
+   "tables": {
+    "REG": {
+     "nombre": 156,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WEAPON_LIST": {
+     "nombre": 38,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ARMOR_LIST": {
+     "nombre": 24,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ARMOR_CATS": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ACCESSORY_LIST": {
+     "nombre": 15,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MATERIAL_LIST": {
+     "nombre": 19,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MISC_LIST": {
+     "nombre": 12,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "INV_CATS": {
+     "nombre": 10,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RECIPES": {
+     "nombre": 30,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SHOP": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SHOP_RECIPES": {
+     "nombre": 1,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "STATIONS": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SETS": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SET": {
+     "nombre": 14,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ENCHANTS": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MEALS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "FISH": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RARITY": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "STARTER_GEAR": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "START_WEAPON": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "EQUIP_SLOTS": {
+     "nombre": 10,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "EQUIP_SLOT_NAME": {
+     "nombre": 10,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW2_LOOT": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW3_LOOT": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW4_LOOT": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW5_LOOT": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SOUTH_LOOT": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MARKET_CFG": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.chests": {
+     "nombre": 64,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "pnj.json": {
+   "sha256": "d3b54fa978b4a63a0db79870d7b26aedccd5f8fdcefd87ab1e5f4219103407f4",
+   "octets": 47294,
+   "tables": {
+    "WORLD.npcs": {
+     "nombre": 96,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "NARR_NPCS": {
+     "nombre": 11,
+     "fn": 6,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "NEW_NPC": {
+     "nombre": 17,
+     "fn": 8,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "NNPC": {
+     "nombre": 11,
+     "fn": 6,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MASTERS": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "COMPANIONS": {
+     "nombre": 2,
+     "fn": 2,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MOUNTS": {
+     "nombre": 6,
+     "fn": 6,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "FACTIONS": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REP_AT": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REP_BONUS": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REP_LINE": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REP_NPC": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REP_RANKS": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REP_REWARD": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REL_AT": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REL_LV": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SOUTH_TALK": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TRAVELER_LINES": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TRAVELER_LOOKS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TRAVELER_NAMES": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TITLES": {
+     "nombre": 17,
+     "fn": 17,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TITLE_RAR": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "zones.json": {
+   "sha256": "a5594ad5d254e30b8033f7a05a547731787591827fd1a49f52f766284f6faf73",
+   "octets": 41470,
+   "tables": {
+    "WORLD.zones": {
+     "nombre": 26,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REGION_NAMES": {
+     "nombre": 21,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REGION_ECO": {
+     "nombre": 22,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REGION_TILES": {
+     "nombre": 21,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "REGION_WALLS": {
+     "nombre": 50,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SAFE_ZONES": {
+     "nombre": 20,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "R25_ZONE": {
+     "nombre": 25,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TRAVEL": {
+     "nombre": 21,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "VILLAGE_BOUNDS": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "BIOME_TILES": {
+     "nombre": 33,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "PROPS": {
+     "nombre": 106,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SOUTH_TIER": {
+     "nombre": 9,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SOUTH_WALLS": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW2_WALLS": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW3_WALLS": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW4_WALLS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ROW5_WALLS": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ISLES_A": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "ISLES_B": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "GATE": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RITUAL_SITE": {
+     "nombre": 2,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.gateProp": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.dragonNest": {
+     "nombre": 2,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "personnage.json": {
+   "sha256": "cb4ff569a75205a9be75055505762a3f11568368cd591724dec562fffcb541b2",
+   "octets": 25779,
+   "tables": {
+    "RACES": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RACE_ORDER": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RACE_STAT_PROFILE": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "STYLES": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TECHS": {
+     "nombre": 21,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "PASSIVES": {
+     "nombre": 24,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SKILLS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SKILL_LVL": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MASTERY_UNLOCKS": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MASTERY_XP": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "STAT_INFO": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "STAT_KEYS": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RES_KEYS": {
+     "nombre": 10,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "PROF": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "PROF_PERK": {
+     "nombre": 2,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "FINISHERS": {
+     "nombre": 7,
+     "fn": 6,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "RANKS": {
+     "nombre": 1,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "CAMP_UP": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HOME_UP": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "FACES": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIRS": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIR_LIST": {
+     "nombre": 18,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIR_LABEL": {
+     "nombre": 18,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIR_COLORS": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIR_COLOR_LIST": {
+     "nombre": 19,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIR_HEX": {
+     "nombre": 11,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HAIR_NAMES": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "BEARD_LIST": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "BEARD_LABEL": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "EYES": {
+     "nombre": 6,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "EYE_LIST": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "EYE_LABEL": {
+     "nombre": 8,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SKINS": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SKIN_HEX": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SKIN_NAMES": {
+     "nombre": 19,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HUMAN_SKINS": {
+     "nombre": 7,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "HORN_COLORS": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "CLOTH_LIST": {
+     "nombre": 21,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TORSO_LIST": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "LEGS_LIST": {
+     "nombre": 3,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "FEET_LIST": {
+     "nombre": 2,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "audio.json": {
+   "sha256": "d81856c200709ccd486c1e4e468bf5e3f52807faa54d93a239ab92931f7dfa56",
+   "octets": 30875,
+   "tables": {
+    "SND": {
+     "nombre": 26,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "SFX": {
+     "nombre": 155,
+     "fn": 155,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MUSIC": {
+     "nombre": 4,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "TRACKS": {
+     "nombre": 5,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  },
+  "monde.json": {
+   "sha256": "4b0be8b740e458bc946b0aa70ecb7de09757fd0ed39b94c8a41f4b077bdde2f0",
+   "octets": 3468864,
+   "tables": {
+    "MW": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "MH": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "W0": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "H0": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.cells": {
+     "nombre": 145152,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.solid": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 1,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.region": {
+     "nombre": null,
+     "fn": 0,
+     "typed": 1,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    },
+    "WORLD.props": {
+     "nombre": 7839,
+     "fn": 0,
+     "typed": 0,
+     "cycles": 0,
+     "dom": 0,
+     "special": 0
+    }
+   }
+  }
+ },
+ "non_exportees": {
+  "rendu": [
+   "B2D",
+   "B2D_AIMST",
+   "B2D_DIRA",
+   "B2D_FACE",
+   "B2D_MC",
+   "B2D_MSEC",
+   "B2D_NOOP",
+   "B2D_SEC",
+   "B2D_TC",
+   "AMC",
+   "ASC",
+   "CRC",
+   "ILC",
+   "LUC",
+   "MDC",
+   "NCC",
+   "RNC",
+   "SNC",
+   "SPC",
+   "TMC",
+   "CHST",
+   "CLOUD",
+   "DIRV",
+   "FIRE_PAL",
+   "FLASH",
+   "FLC",
+   "FOG",
+   "GFXQ",
+   "GLOW",
+   "GRASS_PAL",
+   "GRIM_ICONS",
+   "IMG",
+   "LIGHT",
+   "MINIMAP",
+   "MOUNT_PAL",
+   "PALS",
+   "R25",
+   "R25B",
+   "R25T",
+   "RECOLOR_CACHE",
+   "SPELL_ICONS",
+   "TUFT",
+   "ANIM_T",
+   "TITLE_SHOTS",
+   "DYN",
+   "CHARS",
+   "ENV"
+  ],
+  "interface et entrées": [
+   "ACTION_LABEL",
+   "AIM_CONE",
+   "CONFIG",
+   "DEFAULT_KEYS",
+   "INVUI",
+   "J_TABS",
+   "LOG_ICON",
+   "MENU_TABS",
+   "PAD",
+   "PAD_LABEL",
+   "PAD_MAP",
+   "PS_LABEL",
+   "SUI",
+   "TITLE",
+   "TOUCH",
+   "TOUCH_BTNS",
+   "CR_STEPS",
+   "CREDITS"
+  ],
+  "état d'exécution": [
+   "REACH",
+   "TM_HIST",
+   "FISHING",
+   "MARKET_BACKEND",
+   "WORLD.V",
+   "WORLD.grid",
+   "WORLD._pc"
+  ],
+  "doublon (même objet qu'une table exportée)": [
+   "MAGIC_FAMILIES"
+  ],
+  "fonction (pas une table)": [
+   "CRAFT_XP",
+   "RB_ITEM"
+  ]
+ },
+ "erreurs_page": []
+}

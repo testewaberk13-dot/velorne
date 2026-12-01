@@ -1,0 +1,6670 @@
+{
+ "ENEMIES": {
+  "slime": {
+   "name": "Gelée verte",
+   "res": {
+    "poison": 0.5,
+    "feu": -0.3
+   },
+   "mon": "slime",
+   "hp": 26,
+   "dmg": 7,
+   "spd": 40,
+   "xp": 8,
+   "ai": "hopper",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    1,
+    4
+   ],
+   "r": 12
+  },
+  "bat": {
+   "name": "Chauve-souris",
+   "undead": 1,
+   "res": {
+    "ombre": 0.3,
+    "lumiere": -0.3
+   },
+   "mon": "bat",
+   "hp": 16,
+   "dmg": 6,
+   "spd": 78,
+   "xp": 7,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    1,
+    3
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "bee": {
+   "name": "Frelon géant",
+   "el": "poison",
+   "mon": "bee",
+   "hp": 18,
+   "dmg": 6,
+   "spd": 92,
+   "xp": 8,
+   "ai": "swooper",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    1,
+    3
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "snake": {
+   "name": "Vipère",
+   "el": "poison",
+   "res": {
+    "poison": 0.6
+   },
+   "mon": "snake",
+   "hp": 22,
+   "dmg": 8,
+   "spd": 46,
+   "xp": 8,
+   "ai": "lunger",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    1,
+    4
+   ],
+   "r": 11
+  },
+  "eyeball": {
+   "name": "Œil errant",
+   "res": {
+    "arcane": 0.4
+   },
+   "mon": "eyeball",
+   "hp": 28,
+   "dmg": 8,
+   "spd": 34,
+   "xp": 11,
+   "ai": "eye",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    2,
+    5
+   ],
+   "fly": 1,
+   "r": 11
+  },
+  "goblin_rogue": {
+   "name": "Gobelin",
+   "look": "goblin_rogue",
+   "hp": 42,
+   "dmg": 9,
+   "spd": 74,
+   "xp": 14,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 30,
+   "cd": 0.9,
+   "wind": 0.22,
+   "gold": [
+    3,
+    8
+   ],
+   "r": 14,
+   "dodgy": 1
+  },
+  "orc_warrior": {
+   "name": "Guerrier orc",
+   "look": "orc_warrior",
+   "hp": 80,
+   "dmg": 15,
+   "spd": 54,
+   "xp": 24,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    6,
+    14
+   ],
+   "r": 16,
+   "heavy": 1
+  },
+  "wolf_brute": {
+   "name": "Loup-garou",
+   "look": "wolf_brute",
+   "hp": 66,
+   "dmg": 12,
+   "spd": 70,
+   "xp": 20,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    4,
+    10
+   ],
+   "r": 15
+  },
+  "lizard_spearman": {
+   "name": "Homme-lézard",
+   "res": {
+    "feu": 0.3,
+    "glace": -0.3
+   },
+   "look": "lizard_spearman",
+   "hp": 54,
+   "dmg": 12,
+   "spd": 58,
+   "xp": 18,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    4,
+    9
+   ],
+   "r": 15
+  },
+  "skeleton_archer": {
+   "name": "Squelette archer",
+   "undead": 1,
+   "res": {
+    "ombre": 0.5,
+    "poison": 0.8,
+    "lumiere": -0.5
+   },
+   "look": "skeleton_archer",
+   "hp": 36,
+   "dmg": 10,
+   "spd": 48,
+   "xp": 16,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    3,
+    8
+   ],
+   "r": 14
+  },
+  "dark_mage": {
+   "name": "Nécromancien",
+   "undead": 1,
+   "res": {
+    "ombre": 0.4,
+    "lumiere": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 48,
+   "dmg": 13,
+   "spd": 44,
+   "xp": 22,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    6,
+    12
+   ],
+   "r": 14
+  },
+  "demon_brute": {
+   "name": "Démon des ronces",
+   "demon": 1,
+   "res": {
+    "feu": 0.5,
+    "glace": -0.3,
+    "lumiere": -0.3
+   },
+   "look": "demon_brute",
+   "hp": 170,
+   "dmg": 20,
+   "spd": 52,
+   "xp": 60,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    20,
+    40
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1
+  },
+  "king_specter": {
+   "name": "Spectre du dernier roi",
+   "look": "king_specter",
+   "undead": 1,
+   "res": {
+    "ombre": 0.6,
+    "poison": 0.9,
+    "lumiere": -0.5
+   },
+   "el": "ombre",
+   "hp": 760,
+   "dmg": 19,
+   "spd": 58,
+   "xp": 260,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 46,
+   "cd": 1.2,
+   "wind": 0.42,
+   "gold": [
+    90,
+    140
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1
+  },
+  "dummy": {
+   "name": "Mannequin d'entraînement",
+   "dummy": 1,
+   "hp": 45,
+   "dmg": 0,
+   "spd": 0,
+   "xp": 0,
+   "ai": "static",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    0,
+    0
+   ],
+   "r": 13
+  },
+  "boss_orc_chief": {
+   "name": "Grakhul, Chef de guerre orc",
+   "look": "orc_chief",
+   "hp": 1100,
+   "dmg": 22,
+   "spd": 60,
+   "xp": 400,
+   "ai": "boss",
+   "atk": "slash",
+   "range": 64,
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    150,
+    200
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12
+  },
+  "chacal": {
+   "name": "Chacal des dunes",
+   "look": "wolf_brute",
+   "hp": 150,
+   "dmg": 19,
+   "spd": 70,
+   "xp": 34,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    8,
+    16
+   ],
+   "r": 15
+  },
+  "serpent_sable": {
+   "name": "Serpent des sables",
+   "el": "poison",
+   "res": {
+    "poison": 0.7
+   },
+   "mon": "snake",
+   "hp": 90,
+   "dmg": 16,
+   "spd": 46,
+   "xp": 26,
+   "ai": "lunger",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    6,
+    12
+   ],
+   "r": 11
+  },
+  "pillard": {
+   "name": "Pillard du désert",
+   "look": "goblin_rogue",
+   "hp": 130,
+   "dmg": 17,
+   "spd": 74,
+   "xp": 32,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 30,
+   "cd": 0.9,
+   "wind": 0.22,
+   "gold": [
+    10,
+    18
+   ],
+   "r": 14,
+   "dodgy": 1
+  },
+  "guerrier_sable": {
+   "name": "Guerrier des sables",
+   "res": {
+    "feu": 0.5,
+    "glace": -0.4
+   },
+   "look": "lizard_spearman",
+   "hp": 190,
+   "dmg": 22,
+   "spd": 58,
+   "xp": 42,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    12,
+    22
+   ],
+   "r": 15
+  },
+  "momie_archere": {
+   "name": "Momie archère",
+   "undead": 1,
+   "res": {
+    "ombre": 0.5,
+    "poison": 0.8,
+    "lumiere": -0.5
+   },
+   "look": "skeleton_archer",
+   "hp": 120,
+   "dmg": 18,
+   "spd": 48,
+   "xp": 36,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    10,
+    18
+   ],
+   "r": 14
+  },
+  "gelee_toxique": {
+   "name": "Gelée toxique",
+   "res": {
+    "poison": 0.9,
+    "feu": -0.3
+   },
+   "mon": "slime",
+   "hp": 160,
+   "dmg": 22,
+   "spd": 40,
+   "xp": 44,
+   "ai": "hopper",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    12,
+    22
+   ],
+   "r": 12,
+   "el": "poison"
+  },
+  "moustique": {
+   "name": "Moustique géant",
+   "el": "poison",
+   "mon": "bee",
+   "hp": 110,
+   "dmg": 20,
+   "spd": 92,
+   "xp": 40,
+   "ai": "swooper",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    10,
+    18
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "ombre_marais": {
+   "name": "Ombre du marais",
+   "undead": 1,
+   "res": {
+    "ombre": 0.4,
+    "lumiere": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 210,
+   "dmg": 26,
+   "spd": 44,
+   "xp": 58,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    16,
+    28
+   ],
+   "r": 14
+  },
+  "lezard_marais": {
+   "name": "Chasseur des marais",
+   "res": {
+    "poison": 0.6
+   },
+   "look": "lizard_spearman",
+   "hp": 300,
+   "dmg": 28,
+   "spd": 58,
+   "xp": 66,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    18,
+    30
+   ],
+   "r": 15,
+   "el": "poison"
+  },
+  "revenant": {
+   "name": "Revenant noyé",
+   "undead": 1,
+   "res": {
+    "ombre": 0.5,
+    "poison": 0.8,
+    "lumiere": -0.5
+   },
+   "look": "skeleton_archer",
+   "hp": 180,
+   "dmg": 24,
+   "spd": 48,
+   "xp": 54,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    14,
+    24
+   ],
+   "r": 14
+  },
+  "loup_neiges": {
+   "name": "Loup des neiges",
+   "look": "wolf_brute",
+   "hp": 340,
+   "dmg": 34,
+   "spd": 70,
+   "xp": 84,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    22,
+    36
+   ],
+   "r": 15,
+   "res": {
+    "glace": 0.8,
+    "feu": -0.4
+   }
+  },
+  "squelette_gele": {
+   "name": "Archer gelé",
+   "undead": 1,
+   "res": {
+    "glace": 0.9,
+    "feu": -0.4,
+    "ombre": 0.5
+   },
+   "look": "skeleton_archer",
+   "hp": 250,
+   "dmg": 30,
+   "spd": 48,
+   "xp": 78,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    20,
+    34
+   ],
+   "r": 14
+  },
+  "ogre_glace": {
+   "name": "Ogre des glaces",
+   "look": "orc_warrior",
+   "hp": 520,
+   "dmg": 42,
+   "spd": 54,
+   "xp": 110,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    30,
+    50
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "glace": 0.8,
+    "feu": -0.4
+   }
+  },
+  "mage_givre": {
+   "name": "Mage du givre",
+   "undead": 1,
+   "res": {
+    "glace": 0.9,
+    "feu": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 300,
+   "dmg": 36,
+   "spd": 44,
+   "xp": 96,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    28,
+    46
+   ],
+   "r": 14
+  },
+  "chauve_ardente": {
+   "name": "Chauve-souris ardente",
+   "undead": 1,
+   "res": {
+    "feu": 0.9,
+    "glace": -0.4
+   },
+   "mon": "bat",
+   "hp": 200,
+   "dmg": 32,
+   "spd": 78,
+   "xp": 80,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    20,
+    34
+   ],
+   "fly": 1,
+   "r": 10,
+   "el": "feu"
+  },
+  "salamandre": {
+   "name": "Salamandre",
+   "res": {
+    "feu": 0.9,
+    "glace": -0.5
+   },
+   "look": "lizard_spearman",
+   "hp": 520,
+   "dmg": 46,
+   "spd": 58,
+   "xp": 124,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    34,
+    54
+   ],
+   "r": 15,
+   "el": "feu"
+  },
+  "orc_forge": {
+   "name": "Orc de la forge",
+   "look": "orc_warrior",
+   "hp": 640,
+   "dmg": 54,
+   "spd": 54,
+   "xp": 140,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    38,
+    60
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "feu": 0.5
+   }
+  },
+  "elementaire": {
+   "name": "Élémentaire de braise",
+   "demon": 1,
+   "res": {
+    "feu": 0.9,
+    "glace": -0.5
+   },
+   "look": "demon_brute",
+   "hp": 760,
+   "dmg": 58,
+   "spd": 52,
+   "xp": 190,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    50,
+    80
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1,
+   "el": "feu"
+  },
+  "mage_cendre": {
+   "name": "Mage de cendre",
+   "undead": 1,
+   "res": {
+    "feu": 0.7
+   },
+   "look": "dark_mage",
+   "hp": 400,
+   "dmg": 46,
+   "spd": 44,
+   "xp": 120,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    36,
+    56
+   ],
+   "r": 14
+  },
+  "chevalier_demon": {
+   "name": "Chevalier démon",
+   "demon": 1,
+   "res": {
+    "feu": 0.5,
+    "glace": -0.3,
+    "lumiere": -0.3
+   },
+   "look": "demon_brute",
+   "hp": 1000,
+   "dmg": 66,
+   "spd": 52,
+   "xp": 260,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    70,
+    110
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1
+  },
+  "cultiste": {
+   "name": "Cultiste de Malvorak",
+   "undead": 1,
+   "res": {
+    "ombre": 0.4,
+    "lumiere": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 520,
+   "dmg": 54,
+   "spd": 44,
+   "xp": 170,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    50,
+    80
+   ],
+   "r": 14
+  },
+  "garde_ossements": {
+   "name": "Garde d'ossements",
+   "undead": 1,
+   "res": {
+    "ombre": 0.5,
+    "poison": 0.8,
+    "lumiere": -0.5
+   },
+   "look": "skeleton_archer",
+   "hp": 460,
+   "dmg": 50,
+   "spd": 48,
+   "xp": 150,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    44,
+    70
+   ],
+   "r": 14
+  },
+  "boss_sultan": {
+   "name": "Sultan Zahrak, roi des sables",
+   "short": "Zahrak",
+   "look": "lizard_spearman",
+   "el": "feu",
+   "res": {
+    "feu": 0.6,
+    "glace": -0.4
+   },
+   "hp": 3200,
+   "dmg": 40,
+   "spd": 66,
+   "xp": 1200,
+   "ai": "boss",
+   "atk": "thrust",
+   "range": 70,
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    250,
+    320
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "minion": [
+    "pillard",
+    "guerrier_sable"
+   ],
+   "seal": "desert"
+  },
+  "boss_marais": {
+   "name": "Mère Grisebrume, reine du marais",
+   "short": "Grisebrume",
+   "look": "dark_mage",
+   "undead": 1,
+   "el": "poison",
+   "res": {
+    "poison": 0.9,
+    "feu": -0.3,
+    "lumiere": -0.4
+   },
+   "hp": 5200,
+   "dmg": 52,
+   "spd": 58,
+   "xp": 2200,
+   "ai": "boss",
+   "atk": "slash",
+   "range": 66,
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    350,
+    450
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "minion": [
+    "gelee_toxique",
+    "ombre_marais"
+   ],
+   "seal": "marais"
+  },
+  "boss_neige": {
+   "name": "Kragh l'Alpha blanc",
+   "short": "Kragh",
+   "look": "wolf_brute",
+   "res": {
+    "glace": 0.9,
+    "feu": -0.5
+   },
+   "el": "glace",
+   "hp": 7600,
+   "dmg": 66,
+   "spd": 82,
+   "xp": 3400,
+   "ai": "boss",
+   "atk": "slash",
+   "range": 70,
+   "cd": 1,
+   "wind": 0.45,
+   "gold": [
+    450,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2.2,
+   "bw": 28,
+   "bh": 12,
+   "minion": [
+    "loup_neiges",
+    "ogre_glace"
+   ],
+   "seal": "neige"
+  },
+  "boss_volcan": {
+   "name": "Ignaroth, gardien de braise",
+   "short": "Ignaroth",
+   "look": "demon_brute",
+   "demon": 1,
+   "el": "feu",
+   "res": {
+    "feu": 0.95,
+    "glace": -0.5
+   },
+   "hp": 10500,
+   "dmg": 82,
+   "spd": 64,
+   "xp": 5200,
+   "ai": "boss",
+   "atk": "slash",
+   "range": 74,
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    600,
+    800
+   ],
+   "r": 32,
+   "boss": 1,
+   "scale": 2.3,
+   "bw": 30,
+   "bh": 12,
+   "minion": [
+    "salamandre",
+    "elementaire"
+   ],
+   "seal": "volcan"
+  },
+  "boss_malvorak": {
+   "name": "Malvorak, Seigneur démon",
+   "short": "Malvorak",
+   "look": "king_specter",
+   "demon": 1,
+   "el": "ombre",
+   "res": {
+    "ombre": 0.7,
+    "lumiere": -0.4
+   },
+   "hp": 16000,
+   "dmg": 100,
+   "spd": 70,
+   "xp": 9000,
+   "ai": "boss",
+   "atk": "slash",
+   "range": 80,
+   "cd": 1,
+   "wind": 0.45,
+   "gold": [
+    1200,
+    1600
+   ],
+   "r": 34,
+   "boss": 1,
+   "scale": 2.6,
+   "bw": 32,
+   "bh": 14,
+   "minion": [
+    "chevalier_demon",
+    "cultiste"
+   ],
+   "seal": "final"
+  },
+  "crabe_epave": {
+   "name": "Crabe des épaves",
+   "res": {
+    "eau": 0.6,
+    "foudre": -0.4
+   },
+   "mon": "slime",
+   "hp": 260,
+   "dmg": 28,
+   "spd": 40,
+   "xp": 62,
+   "ai": "hopper",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    14,
+    26
+   ],
+   "r": 12
+  },
+  "pirate_noye": {
+   "name": "Pirate noyé",
+   "undead": 1,
+   "res": {
+    "eau": 0.5
+   },
+   "look": "skeleton_archer",
+   "hp": 300,
+   "dmg": 30,
+   "spd": 48,
+   "xp": 70,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    18,
+    30
+   ],
+   "r": 14
+  },
+  "sirene_brume": {
+   "name": "Sirène des brumes",
+   "undead": 1,
+   "res": {
+    "eau": 0.8,
+    "foudre": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 280,
+   "dmg": 32,
+   "spd": 44,
+   "xp": 76,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    18,
+    32
+   ],
+   "r": 14,
+   "el": "eau"
+  },
+  "loup_dore": {
+   "name": "Loup des plaines",
+   "look": "wolf_brute",
+   "hp": 420,
+   "dmg": 38,
+   "spd": 70,
+   "xp": 96,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    24,
+    40
+   ],
+   "r": 15
+  },
+  "brigand": {
+   "name": "Brigand des routes",
+   "look": "goblin_rogue",
+   "hp": 380,
+   "dmg": 36,
+   "spd": 74,
+   "xp": 92,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 30,
+   "cd": 0.9,
+   "wind": 0.22,
+   "gold": [
+    30,
+    50
+   ],
+   "r": 14,
+   "dodgy": 1
+  },
+  "frelon_dore": {
+   "name": "Frelon doré",
+   "el": "poison",
+   "mon": "bee",
+   "hp": 300,
+   "dmg": 34,
+   "spd": 92,
+   "xp": 84,
+   "ai": "swooper",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    20,
+    34
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "golem_cristal": {
+   "name": "Golem de cristal",
+   "look": "orc_warrior",
+   "hp": 820,
+   "dmg": 52,
+   "spd": 54,
+   "xp": 150,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    40,
+    64
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "physique": 0.3,
+    "foudre": 0.5,
+    "terre": -0.4
+   }
+  },
+  "oeil_prisme": {
+   "name": "Œil prismatique",
+   "res": {
+    "lumiere": 0.6,
+    "ombre": -0.3
+   },
+   "mon": "eyeball",
+   "hp": 520,
+   "dmg": 46,
+   "spd": 34,
+   "xp": 130,
+   "ai": "eye",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    34,
+    56
+   ],
+   "fly": 1,
+   "r": 11
+  },
+  "sylphe_cristal": {
+   "name": "Sylphe de cristal",
+   "undead": 1,
+   "res": {
+    "vent": 0.6
+   },
+   "mon": "bat",
+   "hp": 460,
+   "dmg": 44,
+   "spd": 78,
+   "xp": 120,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    30,
+    50
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "serpent_jungle": {
+   "name": "Serpent de Sangvert",
+   "el": "poison",
+   "res": {
+    "poison": 0.8
+   },
+   "mon": "snake",
+   "hp": 520,
+   "dmg": 50,
+   "spd": 46,
+   "xp": 150,
+   "ai": "lunger",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    36,
+    56
+   ],
+   "r": 11
+  },
+  "panthere": {
+   "name": "Panthère d'ombre",
+   "look": "wolf_brute",
+   "hp": 640,
+   "dmg": 56,
+   "spd": 70,
+   "xp": 170,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    40,
+    62
+   ],
+   "r": 15,
+   "res": {
+    "ombre": 0.4
+   }
+  },
+  "lezard_sauvage": {
+   "name": "Chasseur lézard sauvage",
+   "res": {
+    "feu": 0.3,
+    "glace": -0.3
+   },
+   "look": "lizard_spearman",
+   "hp": 700,
+   "dmg": 58,
+   "spd": 58,
+   "xp": 180,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    44,
+    66
+   ],
+   "r": 15
+  },
+  "scorpion_mirage": {
+   "name": "Scorpion des mirages",
+   "el": "poison",
+   "res": {
+    "feu": 0.5
+   },
+   "mon": "snake",
+   "hp": 640,
+   "dmg": 60,
+   "spd": 46,
+   "xp": 190,
+   "ai": "lunger",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    46,
+    70
+   ],
+   "r": 11
+  },
+  "djinn": {
+   "name": "Djinn des sables",
+   "undead": 1,
+   "res": {
+    "feu": 0.7,
+    "eau": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 620,
+   "dmg": 64,
+   "spd": 44,
+   "xp": 210,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    50,
+    76
+   ],
+   "r": 14,
+   "el": "feu"
+  },
+  "momie_ancienne": {
+   "name": "Momie ancienne",
+   "undead": 1,
+   "res": {
+    "feu": -0.4
+   },
+   "look": "skeleton_archer",
+   "hp": 700,
+   "dmg": 60,
+   "spd": 48,
+   "xp": 200,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    48,
+    72
+   ],
+   "r": 14
+  },
+  "ogre_fer": {
+   "name": "Ogre des forges",
+   "look": "orc_warrior",
+   "hp": 1100,
+   "dmg": 72,
+   "spd": 54,
+   "xp": 240,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    60,
+    90
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "physique": 0.3
+   }
+  },
+  "harpie": {
+   "name": "Harpie des cols",
+   "el": "poison",
+   "mon": "bee",
+   "hp": 760,
+   "dmg": 66,
+   "spd": 92,
+   "xp": 220,
+   "ai": "swooper",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    54,
+    80
+   ],
+   "fly": 1,
+   "r": 10,
+   "res": {
+    "vent": 0.6
+   }
+  },
+  "golem_fer": {
+   "name": "Golem de fer",
+   "demon": 1,
+   "res": {
+    "physique": 0.5,
+    "foudre": -0.5
+   },
+   "look": "demon_brute",
+   "hp": 1400,
+   "dmg": 78,
+   "spd": 52,
+   "xp": 280,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    70,
+    100
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1
+  },
+  "boss_cote": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    400,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Capitaine Morne, le noyé",
+   "short": "Morne",
+   "look": "skeleton_archer",
+   "el": "eau",
+   "res": {
+    "eau": 0.7,
+    "foudre": -0.4
+   },
+   "hp": 10350,
+   "dmg": 70,
+   "spd": 70,
+   "xp": 4200,
+   "atk": "slash",
+   "range": 60,
+   "minion": [
+    "pirate_noye",
+    "crabe_epave"
+   ]
+  },
+  "boss_plaines": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    400,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Bralok, roi des brigands",
+   "short": "Bralok",
+   "look": "orc_warrior",
+   "res": {
+    "physique": 0.2
+   },
+   "hp": 13225,
+   "dmg": 78,
+   "spd": 74,
+   "xp": 5200,
+   "atk": "slash",
+   "range": 62,
+   "minion": [
+    "brigand",
+    "loup_dore"
+   ]
+  },
+  "boss_cristal": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    400,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Lumenor, colosse de cristal",
+   "short": "Lumenor",
+   "look": "demon_brute",
+   "el": "lumiere",
+   "res": {
+    "lumiere": 0.7,
+    "foudre": 0.4,
+    "terre": -0.5
+   },
+   "hp": 16675,
+   "dmg": 88,
+   "spd": 58,
+   "xp": 6400,
+   "atk": "slash",
+   "range": 66,
+   "minion": [
+    "golem_cristal",
+    "oeil_prisme"
+   ]
+  },
+  "boss_jungle": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    400,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Ssyrath, reine-serpent",
+   "short": "Ssyrath",
+   "look": "lizard_spearman",
+   "el": "poison",
+   "res": {
+    "poison": 0.9,
+    "glace": -0.4
+   },
+   "hp": 18975,
+   "dmg": 94,
+   "spd": 80,
+   "xp": 7400,
+   "atk": "thrust",
+   "range": 72,
+   "minion": [
+    "serpent_jungle",
+    "lezard_sauvage"
+   ]
+  },
+  "boss_oasis": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    400,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Azhar, djinn des mirages",
+   "short": "Azhar",
+   "look": "dark_mage",
+   "el": "feu",
+   "res": {
+    "feu": 0.8,
+    "eau": -0.5
+   },
+   "hp": 20125,
+   "dmg": 100,
+   "spd": 70,
+   "xp": 8200,
+   "atk": "slash",
+   "range": 64,
+   "minion": [
+    "djinn",
+    "scorpion_mirage"
+   ]
+  },
+  "boss_monts": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    400,
+    600
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Gorvak, golem-roi des forges",
+   "short": "Gorvak",
+   "look": "demon_brute",
+   "res": {
+    "physique": 0.5,
+    "feu": 0.5,
+    "foudre": -0.5
+   },
+   "hp": 24150,
+   "dmg": 110,
+   "spd": 54,
+   "xp": 9600,
+   "atk": "slash",
+   "range": 70,
+   "minion": [
+    "golem_fer",
+    "ogre_fer"
+   ]
+  },
+  "loup_vent": {
+   "name": "Loup des hurlevents",
+   "look": "wolf_brute",
+   "hp": 1300,
+   "dmg": 82,
+   "spd": 70,
+   "xp": 300,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    70,
+    100
+   ],
+   "r": 15,
+   "res": {
+    "vent": 0.6
+   }
+  },
+  "harpie_tempete": {
+   "name": "Harpie des tempêtes",
+   "el": "poison",
+   "mon": "bee",
+   "hp": 1100,
+   "dmg": 78,
+   "spd": 92,
+   "xp": 290,
+   "ai": "swooper",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    64,
+    96
+   ],
+   "fly": 1,
+   "r": 10,
+   "res": {
+    "vent": 0.8,
+    "foudre": -0.3
+   }
+  },
+  "geant_roc": {
+   "name": "Géant des rocs",
+   "look": "orc_warrior",
+   "hp": 1800,
+   "dmg": 92,
+   "spd": 54,
+   "xp": 340,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    80,
+    120
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "physique": 0.3
+   }
+  },
+  "ombre_errante": {
+   "name": "Ombre errante",
+   "undead": 1,
+   "res": {
+    "ombre": 0.8,
+    "lumiere": -0.5
+   },
+   "look": "dark_mage",
+   "hp": 1400,
+   "dmg": 90,
+   "spd": 44,
+   "xp": 330,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    76,
+    110
+   ],
+   "r": 14,
+   "el": "ombre"
+  },
+  "chevalier_dechu": {
+   "name": "Chevalier déchu",
+   "undead": 1,
+   "res": {
+    "ombre": 0.5,
+    "lumiere": -0.4
+   },
+   "look": "skeleton_archer",
+   "hp": 1700,
+   "dmg": 96,
+   "spd": 48,
+   "xp": 360,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    84,
+    124
+   ],
+   "r": 14
+  },
+  "oeil_vide": {
+   "name": "Œil du Vide",
+   "res": {
+    "ombre": 0.6
+   },
+   "mon": "eyeball",
+   "hp": 1200,
+   "dmg": 88,
+   "spd": 34,
+   "xp": 320,
+   "ai": "eye",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    72,
+    108
+   ],
+   "fly": 1,
+   "r": 11
+  },
+  "pillard_fjord": {
+   "name": "Pillard du fjord",
+   "look": "goblin_rogue",
+   "hp": 1600,
+   "dmg": 96,
+   "spd": 74,
+   "xp": 360,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 30,
+   "cd": 0.9,
+   "wind": 0.22,
+   "gold": [
+    90,
+    130
+   ],
+   "r": 14,
+   "dodgy": 1,
+   "res": {
+    "glace": 0.5
+   }
+  },
+  "ours_glace": {
+   "name": "Ours des glaces",
+   "look": "wolf_brute",
+   "hp": 2200,
+   "dmg": 104,
+   "spd": 70,
+   "xp": 400,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    96,
+    140
+   ],
+   "r": 15,
+   "res": {
+    "glace": 0.8,
+    "feu": -0.4
+   }
+  },
+  "serpent_mer": {
+   "name": "Serpent des mers",
+   "el": "eau",
+   "res": {
+    "eau": 0.8,
+    "foudre": -0.5
+   },
+   "mon": "snake",
+   "hp": 1500,
+   "dmg": 98,
+   "spd": 46,
+   "xp": 370,
+   "ai": "lunger",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    88,
+    128
+   ],
+   "r": 11
+  },
+  "boss_hurlevents": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    600,
+    900
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Skald, géant des vents",
+   "short": "Skald",
+   "look": "orc_warrior",
+   "res": {
+    "vent": 0.7,
+    "physique": 0.3
+   },
+   "hp": 27600,
+   "dmg": 118,
+   "spd": 60,
+   "xp": 10800,
+   "atk": "slash",
+   "range": 72,
+   "minion": [
+    "loup_vent",
+    "geant_roc"
+   ]
+  },
+  "boss_ombres": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    600,
+    900
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Vaelor le Déchu",
+   "short": "Vaelor",
+   "look": "king_specter",
+   "el": "ombre",
+   "res": {
+    "ombre": 0.8,
+    "lumiere": -0.5
+   },
+   "hp": 31050,
+   "dmg": 126,
+   "spd": 70,
+   "xp": 12000,
+   "atk": "slash",
+   "range": 70,
+   "minion": [
+    "ombre_errante",
+    "chevalier_dechu"
+   ]
+  },
+  "boss_fjord": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    600,
+    900
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Hrafn, roi des pillards du fjord",
+   "short": "Hrafn",
+   "look": "wolf_brute",
+   "el": "glace",
+   "res": {
+    "glace": 0.8,
+    "feu": -0.4
+   },
+   "hp": 34500,
+   "dmg": 134,
+   "spd": 76,
+   "xp": 13500,
+   "atk": "slash",
+   "range": 70,
+   "minion": [
+    "pillard_fjord",
+    "ours_glace"
+   ]
+  },
+  "sirene": {
+   "name": "Sirène de l'archipel",
+   "undead": 1,
+   "res": {
+    "eau": 0.8,
+    "foudre": -0.5
+   },
+   "look": "dark_mage",
+   "hp": 2000,
+   "dmg": 108,
+   "spd": 44,
+   "xp": 420,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    100,
+    150
+   ],
+   "r": 14,
+   "el": "eau"
+  },
+  "crabe_geant": {
+   "name": "Crabe géant",
+   "res": {
+    "eau": 0.6,
+    "physique": 0.3
+   },
+   "mon": "slime",
+   "hp": 2400,
+   "dmg": 112,
+   "spd": 40,
+   "xp": 440,
+   "ai": "hopper",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    104,
+    156
+   ],
+   "r": 12
+  },
+  "corsaire": {
+   "name": "Corsaire des sirènes",
+   "look": "goblin_rogue",
+   "hp": 2100,
+   "dmg": 114,
+   "spd": 74,
+   "xp": 430,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 30,
+   "cd": 0.9,
+   "wind": 0.22,
+   "gold": [
+    110,
+    160
+   ],
+   "r": 14,
+   "dodgy": 1
+  },
+  "sylphe_celeste": {
+   "name": "Sylphe céleste",
+   "undead": 1,
+   "res": {
+    "vent": 0.7,
+    "lumiere": 0.4
+   },
+   "mon": "bat",
+   "hp": 2000,
+   "dmg": 112,
+   "spd": 78,
+   "xp": 440,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    104,
+    156
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "golem_celeste": {
+   "name": "Golem céleste",
+   "look": "orc_warrior",
+   "hp": 3000,
+   "dmg": 124,
+   "spd": 54,
+   "xp": 500,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    120,
+    176
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "physique": 0.4,
+    "lumiere": 0.5
+   }
+  },
+  "gardien_aether": {
+   "name": "Gardien d'Aether",
+   "undead": 1,
+   "res": {
+    "lumiere": 0.7,
+    "ombre": -0.4
+   },
+   "look": "skeleton_archer",
+   "hp": 2600,
+   "dmg": 120,
+   "spd": 48,
+   "xp": 480,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    116,
+    170
+   ],
+   "r": 14
+  },
+  "horreur": {
+   "name": "Horreur corrompue",
+   "demon": 1,
+   "res": {
+    "ombre": 0.6,
+    "lumiere": -0.5
+   },
+   "look": "demon_brute",
+   "hp": 3400,
+   "dmg": 132,
+   "spd": 52,
+   "xp": 540,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    128,
+    186
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1
+  },
+  "cultiste_nyx": {
+   "name": "Cultiste de Nyx",
+   "undead": 1,
+   "res": {
+    "ombre": 0.8,
+    "lumiere": -0.5
+   },
+   "look": "dark_mage",
+   "hp": 2400,
+   "dmg": 126,
+   "spd": 44,
+   "xp": 500,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    120,
+    176
+   ],
+   "r": 14,
+   "el": "ombre"
+  },
+  "loup_corrompu": {
+   "name": "Loup corrompu",
+   "look": "wolf_brute",
+   "hp": 2800,
+   "dmg": 128,
+   "spd": 70,
+   "xp": 520,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    124,
+    180
+   ],
+   "r": 15,
+   "res": {
+    "ombre": 0.5
+   }
+  },
+  "boss_archipel": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    800,
+    1200
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Nérissa, reine des sirènes",
+   "short": "Nérissa",
+   "look": "dark_mage",
+   "el": "eau",
+   "res": {
+    "eau": 0.85,
+    "foudre": -0.5
+   },
+   "hp": 37950,
+   "dmg": 140,
+   "spd": 72,
+   "xp": 15000,
+   "atk": "slash",
+   "range": 68,
+   "minion": [
+    "sirene",
+    "corsaire"
+   ]
+  },
+  "boss_aether": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    800,
+    1200
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Séraphel, gardien des îles d'Aether",
+   "short": "Séraphel",
+   "look": "king_specter",
+   "el": "lumiere",
+   "res": {
+    "lumiere": 0.85,
+    "ombre": -0.4
+   },
+   "hp": 41400,
+   "dmg": 146,
+   "spd": 74,
+   "xp": 16500,
+   "atk": "slash",
+   "range": 72,
+   "minion": [
+    "gardien_aether",
+    "golem_celeste"
+   ]
+  },
+  "boss_corrompues": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    800,
+    1200
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Nyrathos, rejeton de Nyx",
+   "short": "Nyrathos",
+   "look": "demon_brute",
+   "demon": 1,
+   "el": "ombre",
+   "res": {
+    "ombre": 0.85,
+    "lumiere": -0.5
+   },
+   "hp": 46000,
+   "dmg": 154,
+   "spd": 66,
+   "xp": 18000,
+   "atk": "slash",
+   "range": 74,
+   "minion": [
+    "horreur",
+    "cultiste_nyx"
+   ]
+  },
+  "mineur_maudit": {
+   "name": "Mineur maudit",
+   "look": "orc_warrior",
+   "hp": 3200,
+   "dmg": 134,
+   "spd": 54,
+   "xp": 560,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    130,
+    190
+   ],
+   "r": 16,
+   "heavy": 1,
+   "res": {
+    "terre": 0.5
+   }
+  },
+  "chauve_mithral": {
+   "name": "Chauve-souris de mithral",
+   "undead": 1,
+   "res": {
+    "physique": 0.3
+   },
+   "mon": "bat",
+   "hp": 2600,
+   "dmg": 128,
+   "spd": 78,
+   "xp": 530,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    124,
+    182
+   ],
+   "fly": 1,
+   "r": 10
+  },
+  "golem_mithral": {
+   "name": "Golem de mithral",
+   "demon": 1,
+   "res": {
+    "physique": 0.6,
+    "foudre": -0.5
+   },
+   "look": "demon_brute",
+   "hp": 4200,
+   "dmg": 146,
+   "spd": 52,
+   "xp": 620,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    150,
+    210
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1
+  },
+  "salamandre_geante": {
+   "name": "Salamandre géante",
+   "res": {
+    "feu": 0.9,
+    "glace": -0.5
+   },
+   "look": "lizard_spearman",
+   "hp": 3600,
+   "dmg": 142,
+   "spd": 58,
+   "xp": 600,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    140,
+    200
+   ],
+   "r": 15,
+   "el": "feu"
+  },
+  "elementaire_magma": {
+   "name": "Élémentaire de magma",
+   "demon": 1,
+   "res": {
+    "feu": 0.9,
+    "eau": -0.6
+   },
+   "look": "demon_brute",
+   "hp": 4000,
+   "dmg": 150,
+   "spd": 52,
+   "xp": 640,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    150,
+    214
+   ],
+   "r": 17,
+   "elite": 1,
+   "heavy": 1,
+   "el": "feu"
+  },
+  "chauve_lave": {
+   "name": "Chauve-souris de lave",
+   "undead": 1,
+   "res": {
+    "feu": 0.8
+   },
+   "mon": "bat",
+   "hp": 2800,
+   "dmg": 136,
+   "spd": 78,
+   "xp": 560,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    130,
+    190
+   ],
+   "fly": 1,
+   "r": 10,
+   "el": "feu"
+  },
+  "gardien_temple": {
+   "name": "Gardien du temple",
+   "undead": 1,
+   "res": {
+    "ombre": 0.4
+   },
+   "look": "skeleton_archer",
+   "hp": 3800,
+   "dmg": 148,
+   "spd": 48,
+   "xp": 630,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    146,
+    206
+   ],
+   "r": 14
+  },
+  "pretre_enfoui": {
+   "name": "Prêtre enfoui",
+   "undead": 1,
+   "res": {
+    "ombre": 0.7,
+    "lumiere": -0.4
+   },
+   "look": "dark_mage",
+   "hp": 3400,
+   "dmg": 150,
+   "spd": 44,
+   "xp": 640,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    150,
+    210
+   ],
+   "r": 14,
+   "el": "ombre"
+  },
+  "serpent_temple": {
+   "name": "Serpent du temple",
+   "el": "poison",
+   "res": {
+    "poison": 0.9
+   },
+   "mon": "snake",
+   "hp": 3000,
+   "dmg": 140,
+   "spd": 46,
+   "xp": 600,
+   "ai": "lunger",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    140,
+    200
+   ],
+   "r": 11
+  },
+  "boss_mines": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    1000,
+    1500
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Durgrim, roi des mines",
+   "short": "Durgrim",
+   "look": "orc_warrior",
+   "res": {
+    "physique": 0.4,
+    "terre": 0.6
+   },
+   "hp": 50600,
+   "dmg": 160,
+   "spd": 64,
+   "xp": 19500,
+   "atk": "slash",
+   "range": 72,
+   "minion": [
+    "mineur_maudit",
+    "golem_mithral"
+   ]
+  },
+  "boss_lave": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    1000,
+    1500
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "Pyrrhos, cœur de magma",
+   "short": "Pyrrhos",
+   "look": "demon_brute",
+   "demon": 1,
+   "el": "feu",
+   "res": {
+    "feu": 0.95,
+    "eau": -0.6
+   },
+   "hp": 55200,
+   "dmg": 168,
+   "spd": 62,
+   "xp": 21000,
+   "atk": "slash",
+   "range": 74,
+   "minion": [
+    "elementaire_magma",
+    "salamandre_geante"
+   ]
+  },
+  "boss_temple": {
+   "ai": "boss",
+   "cd": 1.1,
+   "wind": 0.5,
+   "gold": [
+    1000,
+    1500
+   ],
+   "r": 30,
+   "boss": 1,
+   "scale": 2,
+   "bw": 28,
+   "bh": 12,
+   "name": "L'Oracle enfoui",
+   "short": "Oracle",
+   "look": "king_specter",
+   "el": "ombre",
+   "res": {
+    "ombre": 0.8,
+    "lumiere": -0.4
+   },
+   "hp": 59800,
+   "dmg": 176,
+   "spd": 70,
+   "xp": 23000,
+   "atk": "slash",
+   "range": 72,
+   "minion": [
+    "gardien_temple",
+    "pretre_enfoui"
+   ]
+  },
+  "feu_brume": {
+   "name": "Feu follet de brume",
+   "res": {
+    "ombre": 0.5,
+    "lumiere": -0.5
+   },
+   "mon": "eyeball",
+   "hp": 70,
+   "dmg": 9,
+   "spd": 34,
+   "xp": 30,
+   "ai": "eye",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    3,
+    8
+   ],
+   "fly": 1,
+   "r": 11
+  },
+  "sans_visage": {
+   "name": "L'homme sans visage",
+   "undead": 1,
+   "res": {
+    "ombre": 0.6,
+    "lumiere": -0.5
+   },
+   "look": "dark_mage",
+   "hp": 320,
+   "dmg": 16,
+   "spd": 44,
+   "xp": 140,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    20,
+    35
+   ],
+   "r": 14,
+   "elite": true
+  },
+  "gelee_brume": {
+   "name": "Gelée corrompue",
+   "res": {
+    "poison": 0.5,
+    "feu": -0.3
+   },
+   "mon": "slime",
+   "hp": 90,
+   "dmg": 11,
+   "spd": 40,
+   "xp": 32,
+   "ai": "hopper",
+   "bw": 16,
+   "bh": 8,
+   "gold": [
+    4,
+    9
+   ],
+   "r": 12
+  },
+  "echo_brume": {
+   "name": "Écho de la Brume",
+   "look": "king_specter",
+   "undead": 1,
+   "res": {
+    "ombre": 0.6,
+    "lumiere": -0.5
+   },
+   "el": "ombre",
+   "hp": 1400,
+   "dmg": 24,
+   "spd": 58,
+   "xp": 520,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 46,
+   "cd": 1.2,
+   "wind": 0.42,
+   "gold": [
+    80,
+    120
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1
+  },
+  "echo_maree": {
+   "name": "Écho de la marée",
+   "undead": 1,
+   "res": {
+    "eau": 0.85,
+    "foudre": -0.5,
+    "ombre": 0.4
+   },
+   "look": "dark_mage",
+   "hp": 11000,
+   "dmg": 116,
+   "spd": 44,
+   "xp": 6400,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    500,
+    700
+   ],
+   "r": 14,
+   "elite": true,
+   "el": "eau",
+   "scale": 1.3
+  },
+  "collecteur": {
+   "name": "Le Collecteur",
+   "look": "orc_warrior",
+   "hp": 6200,
+   "dmg": 74,
+   "spd": 54,
+   "xp": 2600,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 38,
+   "cd": 1.5,
+   "wind": 0.42,
+   "gold": [
+    300,
+    420
+   ],
+   "r": 16,
+   "heavy": 1,
+   "elite": true,
+   "scale": 1.25
+  },
+  "ombre_sans_nom": {
+   "name": "Ombre du Sans-Nom",
+   "undead": 1,
+   "res": {
+    "ombre": 0.9,
+    "lumiere": -0.5
+   },
+   "look": "dark_mage",
+   "hp": 13500,
+   "dmg": 128,
+   "spd": 44,
+   "xp": 8200,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    600,
+    900
+   ],
+   "r": 14,
+   "elite": true,
+   "el": "ombre",
+   "scale": 1.3
+  },
+  "forgeron_sceaux": {
+   "name": "Forgeron des sceaux",
+   "demon": 1,
+   "res": {
+    "ombre": 0.85,
+    "feu": 0.6,
+    "lumiere": -0.5
+   },
+   "look": "demon_brute",
+   "hp": 17000,
+   "dmg": 150,
+   "spd": 52,
+   "xp": 9500,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    800,
+    1100
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1,
+   "el": "ombre",
+   "scale": 1.3
+  },
+  "gardien_silence": {
+   "name": "Gardien du Silence",
+   "look": "king_specter",
+   "undead": 1,
+   "res": {
+    "ombre": 0.7,
+    "son": 0.95,
+    "lumiere": -0.3
+   },
+   "el": "ombre",
+   "hp": 26000,
+   "dmg": 165,
+   "spd": 58,
+   "xp": 14000,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 46,
+   "cd": 1.2,
+   "wind": 0.42,
+   "gold": [
+    1200,
+    1600
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1,
+   "scale": 1.45
+  },
+  "gardien_trone": {
+   "name": "Gardien du trône d'Aether",
+   "undead": 1,
+   "res": {
+    "lumiere": 0.85,
+    "ombre": -0.4
+   },
+   "look": "skeleton_archer",
+   "hp": 15000,
+   "dmg": 132,
+   "spd": 48,
+   "xp": 8800,
+   "ai": "archer",
+   "atk": "shoot",
+   "range": 180,
+   "cd": 2,
+   "wind": 0.5,
+   "gold": [
+    800,
+    1100
+   ],
+   "r": 14,
+   "elite": true,
+   "scale": 1.4
+  },
+  "gardien_givre": {
+   "name": "Gardien de Glaçâme",
+   "look": "wolf_brute",
+   "hp": 42000,
+   "dmg": 175,
+   "spd": 70,
+   "xp": 26000,
+   "ai": "charger",
+   "atk": "slash",
+   "range": 32,
+   "cd": 1.3,
+   "wind": 0.3,
+   "gold": [
+    2000,
+    2600
+   ],
+   "r": 15,
+   "elite": true,
+   "el": "glace",
+   "scale": 1.6,
+   "res": {
+    "glace": 0.95,
+    "feu": -0.4
+   }
+  },
+  "gardien_sable": {
+   "name": "Gardien du Sable Rouge",
+   "res": {
+    "terre": 0.9,
+    "eau": -0.4
+   },
+   "look": "lizard_spearman",
+   "hp": 46000,
+   "dmg": 182,
+   "spd": 58,
+   "xp": 28000,
+   "ai": "melee",
+   "atk": "thrust",
+   "range": 48,
+   "cd": 1.25,
+   "wind": 0.32,
+   "gold": [
+    2100,
+    2700
+   ],
+   "r": 15,
+   "elite": true,
+   "el": "terre",
+   "scale": 1.6
+  },
+  "gardien_ames": {
+   "name": "Gardien des Âmes",
+   "look": "king_specter",
+   "undead": 1,
+   "res": {
+    "ombre": 0.9,
+    "lumiere": -0.5
+   },
+   "el": "ombre",
+   "hp": 50000,
+   "dmg": 188,
+   "spd": 58,
+   "xp": 30000,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 46,
+   "cd": 1.2,
+   "wind": 0.42,
+   "gold": [
+    2200,
+    2800
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1,
+   "scale": 1.6
+  },
+  "gardien_volcan": {
+   "name": "Gardien du Volcan",
+   "demon": 1,
+   "res": {
+    "feu": 0.95,
+    "eau": -0.5
+   },
+   "look": "demon_brute",
+   "hp": 54000,
+   "dmg": 196,
+   "spd": 52,
+   "xp": 32000,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    2300,
+    2900
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1,
+   "el": "feu",
+   "scale": 1.65
+  },
+  "gardien_astral": {
+   "name": "Gardien des Astres",
+   "undead": 1,
+   "res": {
+    "lumiere": 0.8,
+    "espace": 0.8,
+    "ombre": -0.3
+   },
+   "look": "dark_mage",
+   "hp": 58000,
+   "dmg": 204,
+   "spd": 44,
+   "xp": 34000,
+   "ai": "caster",
+   "atk": "spellcast",
+   "range": 160,
+   "cd": 2.6,
+   "wind": 0.6,
+   "gold": [
+    2400,
+    3000
+   ],
+   "r": 14,
+   "elite": true,
+   "el": "lumiere",
+   "scale": 1.6
+  },
+  "dragon_seuil": {
+   "name": "Dragon du seuil",
+   "demon": 1,
+   "res": {
+    "feu": 0.9,
+    "glace": -0.3,
+    "foudre": 0.4
+   },
+   "look": "demon_brute",
+   "hp": 90000,
+   "dmg": 230,
+   "spd": 52,
+   "xp": 60000,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    5000,
+    7000
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1,
+   "el": "feu",
+   "scale": 2
+  },
+  "echo_givre": {
+   "name": "Écho du givre",
+   "look": "king_specter",
+   "undead": 1,
+   "res": {
+    "glace": 0.8,
+    "feu": -0.5,
+    "ombre": 0.4
+   },
+   "el": "glace",
+   "hp": 2600,
+   "dmg": 42,
+   "spd": 58,
+   "xp": 1800,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 46,
+   "cd": 1.2,
+   "wind": 0.42,
+   "gold": [
+    160,
+    240
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1
+  },
+  "echo_ombre": {
+   "name": "Écho de l'Éclipse",
+   "look": "king_specter",
+   "undead": 1,
+   "res": {
+    "ombre": 0.85,
+    "lumiere": -0.5
+   },
+   "el": "ombre",
+   "hp": 9500,
+   "dmg": 108,
+   "spd": 58,
+   "xp": 5200,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 46,
+   "cd": 1.2,
+   "wind": 0.42,
+   "gold": [
+    420,
+    600
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1
+  },
+  "braise_vive": {
+   "name": "Braise vivante",
+   "undead": 1,
+   "res": {
+    "feu": 0.9,
+    "eau": -0.5
+   },
+   "mon": "bat",
+   "hp": 2700,
+   "dmg": 128,
+   "spd": 78,
+   "xp": 560,
+   "ai": "flyer",
+   "bw": 14,
+   "bh": 8,
+   "gold": [
+    120,
+    180
+   ],
+   "fly": 1,
+   "r": 10,
+   "el": "feu"
+  },
+  "echo_magma": {
+   "name": "Écho de la fournaise",
+   "demon": 1,
+   "res": {
+    "feu": 0.9,
+    "eau": -0.6,
+    "ombre": 0.4
+   },
+   "look": "demon_brute",
+   "hp": 15000,
+   "dmg": 150,
+   "spd": 52,
+   "xp": 9000,
+   "ai": "melee",
+   "atk": "slash",
+   "range": 40,
+   "cd": 1.6,
+   "wind": 0.5,
+   "gold": [
+    700,
+    1000
+   ],
+   "r": 17,
+   "elite": true,
+   "heavy": 1,
+   "el": "feu"
+  }
+ },
+ "BOSS_LINKS": {
+  "boss_orc_chief": "Sur le bouclier de Grakhul, un cercle brisé gravé, et une fiole vide : quelqu'un lui avait donné du courage en bouteille.",
+  "boss_sultan": "Dans le turban de Zahrak, un sceau noir fendu. Une phrase brodée à l'intérieur : « Contre la peur. »",
+  "boss_marais": "Grisebrume serrait dans sa main un sceau noir et un remède inachevé.",
+  "boss_neige": "Au cou de Kragh, un collier de cuir portant un sceau noir, comme une médaille offerte.",
+  "boss_volcan": "Le cœur d'Ignaroth s'éteint autour d'un sceau noir fondu dans la lave.",
+  "boss_malvorak": "Malvorak, en tombant, murmure : « Je n'étais… que le premier… à dire oui… »",
+  "boss_cote": "Dans la cabine de Morne, une caisse vide marquée d'un cercle brisé.",
+  "boss_plaines": "La couronne de paille de Bralok cache une couronne de métal fendue, minuscule.",
+  "boss_cristal": "Lumenor gardait un éclat de cristal en forme de couronne fendue.",
+  "boss_jungle": "Ssyrath portait une clochette bouchée à la cire noire, comme celle de l'idole.",
+  "boss_oasis": "La lampe d'Azhar était scellée de cire noire, frappée d'un cercle brisé.",
+  "boss_monts": "Dans le cœur de fer de Gorvak, un sceau noir sert de rivet.",
+  "boss_hurlevents": "Le géant des vents portait un sceau noir cousu dans sa ceinture.",
+  "boss_ombres": "Vaelor le Déchu, en mourant : « Il m'a promis de me rendre mon nom… »",
+  "boss_fjord": "Le roi des pillards gardait un coffret vide frappé d'un cercle brisé.",
+  "boss_archipel": "Nérissa chantait dans une conque scellée de cire noire.",
+  "boss_aether": "Le dernier gardien d'Aether désigne, avant de s'éteindre, l'île noire au sud-est.",
+  "boss_corrompues": "Le rejeton de Nyx naît d'un sceau noir planté dans la terre comme une graine.",
+  "boss_mines": "Le roi sous la montagne tenait un sceau noir dans son poing de pierre.",
+  "boss_lave": "Pyrrhos portait un sceau noir incrusté dans son cœur de magma.",
+  "boss_temple": "L'Oracle enfoui murmure : « Le Sans-Nom m'a demandé l'avenir. Je le lui ai donné. »"
+ },
+ "RBOSS": {
+  "boss_cote": {
+   "key": "cote",
+   "x": 74,
+   "y": 184,
+   "def": {
+    "name": "Capitaine Morne, le noyé",
+    "short": "Morne",
+    "look": "skeleton_archer",
+    "el": "eau",
+    "res": {
+     "eau": 0.7,
+     "foudre": -0.4
+    },
+    "hp": 9000,
+    "dmg": 70,
+    "spd": 70,
+    "xp": 4200,
+    "atk": "slash",
+    "range": 60,
+    "minion": [
+     "pirate_noye",
+     "crabe_epave"
+    ]
+   }
+  },
+  "boss_plaines": {
+   "key": "plaines",
+   "x": 176,
+   "y": 200,
+   "def": {
+    "name": "Bralok, roi des brigands",
+    "short": "Bralok",
+    "look": "orc_warrior",
+    "res": {
+     "physique": 0.2
+    },
+    "hp": 11500,
+    "dmg": 78,
+    "spd": 74,
+    "xp": 5200,
+    "atk": "slash",
+    "range": 62,
+    "minion": [
+     "brigand",
+     "loup_dore"
+    ]
+   }
+  },
+  "boss_cristal": {
+   "key": "cristal",
+   "x": 270,
+   "y": 190,
+   "def": {
+    "name": "Lumenor, colosse de cristal",
+    "short": "Lumenor",
+    "look": "demon_brute",
+    "el": "lumiere",
+    "res": {
+     "lumiere": 0.7,
+     "foudre": 0.4,
+     "terre": -0.5
+    },
+    "hp": 14500,
+    "dmg": 88,
+    "spd": 58,
+    "xp": 6400,
+    "atk": "slash",
+    "range": 66,
+    "minion": [
+     "golem_cristal",
+     "oeil_prisme"
+    ]
+   }
+  },
+  "boss_jungle": {
+   "key": "jungle",
+   "x": 24,
+   "y": 268,
+   "def": {
+    "name": "Ssyrath, reine-serpent",
+    "short": "Ssyrath",
+    "look": "lizard_spearman",
+    "el": "poison",
+    "res": {
+     "poison": 0.9,
+     "glace": -0.4
+    },
+    "hp": 16500,
+    "dmg": 94,
+    "spd": 80,
+    "xp": 7400,
+    "atk": "thrust",
+    "range": 72,
+    "minion": [
+     "serpent_jungle",
+     "lezard_sauvage"
+    ]
+   }
+  },
+  "boss_oasis": {
+   "key": "oasis",
+   "x": 176,
+   "y": 276,
+   "def": {
+    "name": "Azhar, djinn des mirages",
+    "short": "Azhar",
+    "look": "dark_mage",
+    "el": "feu",
+    "res": {
+     "feu": 0.8,
+     "eau": -0.5
+    },
+    "hp": 17500,
+    "dmg": 100,
+    "spd": 70,
+    "xp": 8200,
+    "atk": "slash",
+    "range": 64,
+    "minion": [
+     "djinn",
+     "scorpion_mirage"
+    ]
+   }
+  },
+  "boss_monts": {
+   "key": "monts",
+   "x": 272,
+   "y": 272,
+   "def": {
+    "name": "Gorvak, golem-roi des forges",
+    "short": "Gorvak",
+    "look": "demon_brute",
+    "res": {
+     "physique": 0.5,
+     "feu": 0.5,
+     "foudre": -0.5
+    },
+    "hp": 21000,
+    "dmg": 110,
+    "spd": 54,
+    "xp": 9600,
+    "atk": "slash",
+    "range": 70,
+    "minion": [
+     "golem_fer",
+     "ogre_fer"
+    ]
+   }
+  }
+ },
+ "RBOSS3": {
+  "boss_hurlevents": {
+   "key": "hurlevents",
+   "x": 24,
+   "y": 340,
+   "def": {
+    "name": "Skald, géant des vents",
+    "short": "Skald",
+    "look": "orc_warrior",
+    "res": {
+     "vent": 0.7,
+     "physique": 0.3
+    },
+    "hp": 24000,
+    "dmg": 118,
+    "spd": 60,
+    "xp": 10800,
+    "atk": "slash",
+    "range": 72,
+    "minion": [
+     "loup_vent",
+     "geant_roc"
+    ]
+   }
+  },
+  "boss_ombres": {
+   "key": "ombres",
+   "x": 176,
+   "y": 344,
+   "def": {
+    "name": "Vaelor le Déchu",
+    "short": "Vaelor",
+    "look": "king_specter",
+    "el": "ombre",
+    "res": {
+     "ombre": 0.8,
+     "lumiere": -0.5
+    },
+    "hp": 27000,
+    "dmg": 126,
+    "spd": 70,
+    "xp": 12000,
+    "atk": "slash",
+    "range": 70,
+    "minion": [
+     "ombre_errante",
+     "chevalier_dechu"
+    ]
+   }
+  },
+  "boss_fjord": {
+   "key": "fjord",
+   "x": 272,
+   "y": 340,
+   "def": {
+    "name": "Hrafn, roi des pillards du fjord",
+    "short": "Hrafn",
+    "look": "wolf_brute",
+    "el": "glace",
+    "res": {
+     "glace": 0.8,
+     "feu": -0.4
+    },
+    "hp": 30000,
+    "dmg": 134,
+    "spd": 76,
+    "xp": 13500,
+    "atk": "slash",
+    "range": 70,
+    "minion": [
+     "pillard_fjord",
+     "ours_glace"
+    ]
+   }
+  }
+ },
+ "RBOSS4": {
+  "boss_archipel": {
+   "key": "archipel",
+   "x": 70,
+   "y": 412,
+   "def": {
+    "name": "Nérissa, reine des sirènes",
+    "short": "Nérissa",
+    "look": "dark_mage",
+    "el": "eau",
+    "res": {
+     "eau": 0.85,
+     "foudre": -0.5
+    },
+    "hp": 33000,
+    "dmg": 140,
+    "spd": 72,
+    "xp": 15000,
+    "atk": "slash",
+    "range": 68,
+    "minion": [
+     "sirene",
+     "corsaire"
+    ]
+   }
+  },
+  "boss_aether": {
+   "key": "aether",
+   "x": 172,
+   "y": 414,
+   "def": {
+    "name": "Séraphel, gardien des îles d'Aether",
+    "short": "Séraphel",
+    "look": "king_specter",
+    "el": "lumiere",
+    "res": {
+     "lumiere": 0.85,
+     "ombre": -0.4
+    },
+    "hp": 36000,
+    "dmg": 146,
+    "spd": 74,
+    "xp": 16500,
+    "atk": "slash",
+    "range": 72,
+    "minion": [
+     "gardien_aether",
+     "golem_celeste"
+    ]
+   }
+  },
+  "boss_corrompues": {
+   "key": "corrompues",
+   "x": 272,
+   "y": 412,
+   "def": {
+    "name": "Nyrathos, rejeton de Nyx",
+    "short": "Nyrathos",
+    "look": "demon_brute",
+    "demon": 1,
+    "el": "ombre",
+    "res": {
+     "ombre": 0.85,
+     "lumiere": -0.5
+    },
+    "hp": 40000,
+    "dmg": 154,
+    "spd": 66,
+    "xp": 18000,
+    "atk": "slash",
+    "range": 74,
+    "minion": [
+     "horreur",
+     "cultiste_nyx"
+    ]
+   }
+  }
+ },
+ "RBOSS5": {
+  "boss_mines": {
+   "key": "mines",
+   "x": 24,
+   "y": 484,
+   "def": {
+    "name": "Durgrim, roi des mines",
+    "short": "Durgrim",
+    "look": "orc_warrior",
+    "res": {
+     "physique": 0.4,
+     "terre": 0.6
+    },
+    "hp": 44000,
+    "dmg": 160,
+    "spd": 64,
+    "xp": 19500,
+    "atk": "slash",
+    "range": 72,
+    "minion": [
+     "mineur_maudit",
+     "golem_mithral"
+    ]
+   }
+  },
+  "boss_lave": {
+   "key": "lave",
+   "x": 176,
+   "y": 488,
+   "def": {
+    "name": "Pyrrhos, cœur de magma",
+    "short": "Pyrrhos",
+    "look": "demon_brute",
+    "demon": 1,
+    "el": "feu",
+    "res": {
+     "feu": 0.95,
+     "eau": -0.6
+    },
+    "hp": 48000,
+    "dmg": 168,
+    "spd": 62,
+    "xp": 21000,
+    "atk": "slash",
+    "range": 74,
+    "minion": [
+     "elementaire_magma",
+     "salamandre_geante"
+    ]
+   }
+  },
+  "boss_temple": {
+   "key": "temple",
+   "x": 272,
+   "y": 484,
+   "def": {
+    "name": "L'Oracle enfoui",
+    "short": "Oracle",
+    "look": "king_specter",
+    "el": "ombre",
+    "res": {
+     "ombre": 0.8,
+     "lumiere": -0.4
+    },
+    "hp": 52000,
+    "dmg": 176,
+    "spd": 70,
+    "xp": 23000,
+    "atk": "slash",
+    "range": 72,
+    "minion": [
+     "gardien_temple",
+     "pretre_enfoui"
+    ]
+   }
+  }
+ },
+ "LOOT": {
+  "slime": {
+   "mats": [
+    [
+     "gelee",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.02,
+   "tier": 1
+  },
+  "bat": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.25,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.02,
+   "tier": 1,
+   "quest": [
+    "sceau_funeraire",
+    0.25,
+    "roi"
+   ]
+  },
+  "bee": {
+   "mats": [
+    [
+     "herbe",
+     0.3,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.02,
+   "tier": 1
+  },
+  "snake": {
+   "mats": [
+    [
+     "croc",
+     0.35,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.02,
+   "tier": 1
+  },
+  "eyeball": {
+   "mats": [
+    [
+     "noyau_arcane",
+     0.3,
+     1,
+     1
+    ],
+    [
+     "cristal_magique",
+     0.2,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.03,
+   "tier": 1
+  },
+  "goblin_rogue": {
+   "mats": [
+    [
+     "fer",
+     0.4,
+     1,
+     2
+    ],
+    [
+     "cuir",
+     0.3,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.05,
+   "tier": 1
+  },
+  "orc_warrior": {
+   "mats": [
+    [
+     "acier",
+     0.35,
+     1,
+     1
+    ],
+    [
+     "fer",
+     0.5,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.06
+  },
+  "wolf_brute": {
+   "mats": [
+    [
+     "croc",
+     0.6,
+     1,
+     2
+    ],
+    [
+     "cuir",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.06,
+   "tier": 2
+  },
+  "lizard_spearman": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.45,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.06,
+   "tier": 2
+  },
+  "skeleton_archer": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.05,
+   "tier": 2,
+   "relic": 0.06,
+   "quest": [
+    "sceau_funeraire",
+    0.35,
+    "roi"
+   ]
+  },
+  "dark_mage": {
+   "mats": [
+    [
+     "fragment_runique",
+     0.5,
+     1,
+     1
+    ],
+    [
+     "cristal_magique",
+     0.4,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 2,
+   "recipe": "r_runique",
+   "relic": 0.1
+  },
+  "demon_brute": {
+   "mats": [
+    [
+     "cendres",
+     0.9,
+     2,
+     3
+    ],
+    [
+     "acier",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 3,
+   "seal": 0.5
+  },
+  "king_specter": {
+   "mats": [
+    [
+     "essence_spectrale",
+     1,
+     4,
+     6
+    ]
+   ],
+   "tier": 4,
+   "fixed": [
+    "faux_dernier_roi",
+    "ac_cape_roi",
+    "eclat_exception",
+    "chronique"
+   ]
+  },
+  "boss_orc_chief": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     3
+    ]
+   ],
+   "tier": 4,
+   "fixed": [
+    "la_grakhul",
+    "coeur_eveil",
+    "eclat_exception",
+    "eclat_exception",
+    "sceau_lame",
+    "chronique"
+   ],
+   "recipes": [
+    "r_dragon_casque",
+    "r_dragon_torse",
+    "r_dragon_jambes",
+    "r_dragon_bottes"
+   ]
+  },
+  "chacal": {
+   "mats": [
+    [
+     "croc",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "serpent_sable": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.3,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "pillard": {
+   "mats": [
+    [
+     "fer",
+     0.5,
+     1,
+     3
+    ],
+    [
+     "cuir",
+     0.4,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "guerrier_sable": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "momie_archere": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "gelee_toxique": {
+   "mats": [
+    [
+     "fragment_runique",
+     0.3,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "moustique": {
+   "mats": [
+    [
+     "cuir",
+     0.3,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.07,
+   "tier": 2,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "ombre_marais": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.5,
+     1,
+     2
+    ],
+    [
+     "fragment_runique",
+     0.4,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "lezard_marais": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "revenant": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "loup_neiges": {
+   "mats": [
+    [
+     "croc",
+     0.6,
+     1,
+     3
+    ],
+    [
+     "cuir",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "squelette_gele": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "ogre_glace": {
+   "mats": [
+    [
+     "acier",
+     0.5,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "mage_givre": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "chauve_ardente": {
+   "mats": [
+    [
+     "cendres",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.09,
+   "tier": 3,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "salamandre": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.6,
+     2,
+     3
+    ],
+    [
+     "cendres",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "orc_forge": {
+   "mats": [
+    [
+     "acier",
+     0.6,
+     2,
+     3
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "elementaire": {
+   "mats": [
+    [
+     "cendres",
+     0.9,
+     2,
+     4
+    ],
+    [
+     "mithril",
+     0.3,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "mage_cendre": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "chevalier_demon": {
+   "mats": [
+    [
+     "cendres",
+     0.9,
+     2,
+     4
+    ],
+    [
+     "mithril",
+     0.4,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "cultiste": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.7,
+     2,
+     3
+    ],
+    [
+     "fragment_runique",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "garde_ossements": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.7,
+     2,
+     3
+    ]
+   ],
+   "weapon": 0.11,
+   "tier": 4,
+   "seal": 0.03,
+   "relic": 0.04
+  },
+  "boss_sultan": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cendres",
+     1,
+     3,
+     5
+    ]
+   ],
+   "tier": 4,
+   "weapon": 1,
+   "fixed": [
+    "eclat_exception",
+    "eclat_exception",
+    "sceau_lame",
+    "chronique"
+   ]
+  },
+  "boss_marais": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cendres",
+     1,
+     3,
+     5
+    ]
+   ],
+   "tier": 4,
+   "weapon": 1,
+   "fixed": [
+    "eclat_exception",
+    "eclat_exception",
+    "sceau_lame",
+    "chronique"
+   ]
+  },
+  "boss_neige": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cendres",
+     1,
+     3,
+     5
+    ]
+   ],
+   "tier": 4,
+   "weapon": 1,
+   "fixed": [
+    "eclat_exception",
+    "eclat_exception",
+    "sceau_lame",
+    "chronique"
+   ]
+  },
+  "boss_volcan": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cendres",
+     1,
+     3,
+     5
+    ]
+   ],
+   "tier": 4,
+   "weapon": 1,
+   "fixed": [
+    "eclat_exception",
+    "eclat_exception",
+    "sceau_lame",
+    "chronique"
+   ]
+  },
+  "boss_malvorak": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cendres",
+     1,
+     3,
+     5
+    ]
+   ],
+   "tier": 4,
+   "weapon": 1,
+   "fixed": [
+    "eclat_exception",
+    "eclat_exception",
+    "sceau_lame",
+    "chronique"
+   ]
+  },
+  "crabe_epave": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 3,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "pirate_noye": {
+   "mats": [
+    [
+     "fer",
+     0.6,
+     1,
+     3
+    ],
+    [
+     "essence_spectrale",
+     0.4,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 3,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "sirene_brume": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 3,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "loup_dore": {
+   "mats": [
+    [
+     "croc",
+     0.7,
+     1,
+     3
+    ],
+    [
+     "cuir",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 4,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "brigand": {
+   "mats": [
+    [
+     "acier",
+     0.5,
+     1,
+     2
+    ],
+    [
+     "cuir",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 4,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "frelon_dore": {
+   "mats": [
+    [
+     "cuir",
+     0.4,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 4,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "golem_cristal": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.9,
+     2,
+     4
+    ],
+    [
+     "mithril",
+     0.4,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 4,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "oeil_prisme": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.7,
+     1,
+     3
+    ],
+    [
+     "fragment_runique",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 4,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "sylphe_cristal": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.08,
+   "tier": 4,
+   "seal": 0.04,
+   "relic": 0.05
+  },
+  "serpent_jungle": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "panthere": {
+   "mats": [
+    [
+     "cuir",
+     0.7,
+     1,
+     3
+    ],
+    [
+     "croc",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "lezard_sauvage": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.7,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "scorpion_mirage": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "djinn": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.8,
+     1,
+     3
+    ],
+    [
+     "cendres",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "momie_ancienne": {
+   "mats": [
+    [
+     "essence_spectrale",
+     0.8,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "ogre_fer": {
+   "mats": [
+    [
+     "acier",
+     0.8,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "harpie": {
+   "mats": [
+    [
+     "cuir",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "golem_fer": {
+   "mats": [
+    [
+     "acier",
+     0.9,
+     2,
+     5
+    ],
+    [
+     "mithril",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.1,
+   "tier": 4,
+   "seal": 0.05,
+   "relic": 0.06
+  },
+  "boss_cote": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cristal_magique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 5,
+   "seal": 0.5,
+   "relic": 0.4
+  },
+  "boss_plaines": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cristal_magique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 5,
+   "seal": 0.5,
+   "relic": 0.4
+  },
+  "boss_cristal": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cristal_magique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 5,
+   "seal": 0.5,
+   "relic": 0.4
+  },
+  "boss_jungle": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cristal_magique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 5,
+   "seal": 0.5,
+   "relic": 0.4
+  },
+  "boss_oasis": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cristal_magique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 5,
+   "seal": 0.5,
+   "relic": 0.4
+  },
+  "boss_monts": {
+   "mats": [
+    [
+     "acier",
+     1,
+     4,
+     6
+    ],
+    [
+     "mithril",
+     1,
+     2,
+     4
+    ],
+    [
+     "cristal_magique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.6,
+   "tier": 5,
+   "seal": 0.5,
+   "relic": 0.4
+  },
+  "loup_vent": {
+   "mats": [
+    [
+     "croc",
+     0.7,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "harpie_tempete": {
+   "mats": [
+    [
+     "cuir",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "geant_roc": {
+   "mats": [
+    [
+     "acier",
+     0.8,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "ombre_errante": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.8,
+     1,
+     3
+    ],
+    [
+     "fragment_runique",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "chevalier_dechu": {
+   "mats": [
+    [
+     "acier",
+     0.6,
+     1,
+     3
+    ],
+    [
+     "essence_spectrale",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "oeil_vide": {
+   "mats": [
+    [
+     "fragment_runique",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "pillard_fjord": {
+   "mats": [
+    [
+     "fer",
+     0.6,
+     2,
+     4
+    ],
+    [
+     "cuir",
+     0.5,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "ours_glace": {
+   "mats": [
+    [
+     "cuir",
+     0.8,
+     2,
+     4
+    ],
+    [
+     "croc",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "serpent_mer": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.8,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.12,
+   "tier": 5,
+   "seal": 0.06,
+   "relic": 0.07
+  },
+  "boss_hurlevents": {
+   "mats": [
+    [
+     "acier",
+     1,
+     5,
+     7
+    ],
+    [
+     "mithril",
+     1,
+     3,
+     5
+    ],
+    [
+     "cristal_magique",
+     1,
+     3,
+     5
+    ]
+   ],
+   "weapon": 0.7,
+   "tier": 5,
+   "seal": 0.6,
+   "relic": 0.5
+  },
+  "boss_ombres": {
+   "mats": [
+    [
+     "acier",
+     1,
+     5,
+     7
+    ],
+    [
+     "mithril",
+     1,
+     3,
+     5
+    ],
+    [
+     "cristal_magique",
+     1,
+     3,
+     5
+    ]
+   ],
+   "weapon": 0.7,
+   "tier": 5,
+   "seal": 0.6,
+   "relic": 0.5
+  },
+  "boss_fjord": {
+   "mats": [
+    [
+     "acier",
+     1,
+     5,
+     7
+    ],
+    [
+     "mithril",
+     1,
+     3,
+     5
+    ],
+    [
+     "cristal_magique",
+     1,
+     3,
+     5
+    ]
+   ],
+   "weapon": 0.7,
+   "tier": 5,
+   "seal": 0.6,
+   "relic": 0.5
+  },
+  "sirene": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.8,
+     2,
+     3
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "crabe_geant": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.8,
+     2,
+     3
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "corsaire": {
+   "mats": [
+    [
+     "fer",
+     0.6,
+     2,
+     4
+    ],
+    [
+     "mithril",
+     0.2,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "sylphe_celeste": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.7,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "golem_celeste": {
+   "mats": [
+    [
+     "mithril",
+     0.6,
+     1,
+     3
+    ],
+    [
+     "cristal_magique",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "gardien_aether": {
+   "mats": [
+    [
+     "fragment_runique",
+     0.7,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "horreur": {
+   "mats": [
+    [
+     "cendres",
+     0.8,
+     2,
+     4
+    ],
+    [
+     "mithril",
+     0.4,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "cultiste_nyx": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.8,
+     2,
+     3
+    ],
+    [
+     "fragment_runique",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "loup_corrompu": {
+   "mats": [
+    [
+     "croc",
+     0.8,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.14,
+   "tier": 5,
+   "seal": 0.07,
+   "relic": 0.08
+  },
+  "boss_archipel": {
+   "mats": [
+    [
+     "mithril",
+     1,
+     4,
+     6
+    ],
+    [
+     "cristal_magique",
+     1,
+     4,
+     6
+    ],
+    [
+     "fragment_runique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.8,
+   "tier": 5,
+   "seal": 0.7,
+   "relic": 0.6
+  },
+  "boss_aether": {
+   "mats": [
+    [
+     "mithril",
+     1,
+     4,
+     6
+    ],
+    [
+     "cristal_magique",
+     1,
+     4,
+     6
+    ],
+    [
+     "fragment_runique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.8,
+   "tier": 5,
+   "seal": 0.7,
+   "relic": 0.6
+  },
+  "boss_corrompues": {
+   "mats": [
+    [
+     "mithril",
+     1,
+     4,
+     6
+    ],
+    [
+     "cristal_magique",
+     1,
+     4,
+     6
+    ],
+    [
+     "fragment_runique",
+     1,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.8,
+   "tier": 5,
+   "seal": 0.7,
+   "relic": 0.6
+  },
+  "mineur_maudit": {
+   "mats": [
+    [
+     "fer",
+     0.8,
+     2,
+     4
+    ],
+    [
+     "mithril",
+     0.3,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "chauve_mithral": {
+   "mats": [
+    [
+     "mithril",
+     0.4,
+     1,
+     1
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "golem_mithral": {
+   "mats": [
+    [
+     "mithril",
+     0.9,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "salamandre_geante": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.8,
+     2,
+     4
+    ],
+    [
+     "cendres",
+     0.6,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "elementaire_magma": {
+   "mats": [
+    [
+     "cendres",
+     0.9,
+     2,
+     4
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "chauve_lave": {
+   "mats": [
+    [
+     "cendres",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "gardien_temple": {
+   "mats": [
+    [
+     "fragment_runique",
+     0.7,
+     1,
+     3
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "pretre_enfoui": {
+   "mats": [
+    [
+     "cristal_magique",
+     0.8,
+     2,
+     3
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "serpent_temple": {
+   "mats": [
+    [
+     "ecaille_drake",
+     0.6,
+     1,
+     2
+    ]
+   ],
+   "weapon": 0.15,
+   "tier": 5,
+   "seal": 0.08,
+   "relic": 0.09
+  },
+  "boss_mines": {
+   "mats": [
+    [
+     "mithril",
+     1,
+     5,
+     8
+    ],
+    [
+     "cristal_magique",
+     1,
+     4,
+     6
+    ],
+    [
+     "fragment_runique",
+     1,
+     3,
+     5
+    ]
+   ],
+   "weapon": 0.85,
+   "tier": 5,
+   "seal": 0.8,
+   "relic": 0.7
+  },
+  "boss_lave": {
+   "mats": [
+    [
+     "mithril",
+     1,
+     5,
+     8
+    ],
+    [
+     "cristal_magique",
+     1,
+     4,
+     6
+    ],
+    [
+     "fragment_runique",
+     1,
+     3,
+     5
+    ]
+   ],
+   "weapon": 0.85,
+   "tier": 5,
+   "seal": 0.8,
+   "relic": 0.7
+  },
+  "boss_temple": {
+   "mats": [
+    [
+     "mithril",
+     1,
+     5,
+     8
+    ],
+    [
+     "cristal_magique",
+     1,
+     4,
+     6
+    ],
+    [
+     "fragment_runique",
+     1,
+     3,
+     5
+    ]
+   ],
+   "weapon": 0.85,
+   "tier": 5,
+   "seal": 0.8,
+   "relic": 0.7
+  }
+ },
+ "LOOT_RARITY": {
+  "1": {
+   "1": 80,
+   "2": 18,
+   "3": 2
+  },
+  "2": {
+   "1": 55,
+   "2": 30,
+   "3": 13,
+   "4": 2
+  },
+  "3": {
+   "2": 40,
+   "3": 40,
+   "4": 17,
+   "5": 3
+  },
+  "4": {
+   "3": 40,
+   "4": 45,
+   "5": 15
+  }
+ },
+ "AMBUSH": {
+  "forest": {
+   "k": [
+    "goblin_rogue",
+    "wolf_brute",
+    "orc_warrior",
+    "bee"
+   ],
+   "say": "Des brigands surgissent des fourrés !"
+  },
+  "ruins": {
+   "k": [
+    "skeleton_archer",
+    "bat",
+    "dark_mage"
+   ],
+   "say": "Des morts se relèvent autour de toi !"
+  },
+  "camp": {
+   "k": [
+    "goblin_rogue",
+    "orc_warrior"
+   ],
+   "say": "Les gobelins te tendent un piège !"
+  },
+  "desert": {
+   "k": [
+    "chacal",
+    "pillard",
+    "serpent_sable",
+    "guerrier_sable"
+   ],
+   "say": "Des pillards jaillissent des dunes !"
+  },
+  "neige": {
+   "k": [
+    "loup_neiges",
+    "ogre_glace",
+    "squelette_gele",
+    "mage_givre"
+   ],
+   "say": "Une meute sort de la tempête !"
+  },
+  "marais": {
+   "k": [
+    "gelee_toxique",
+    "moustique",
+    "ombre_marais",
+    "revenant"
+   ],
+   "say": "Le marais s'agite : des créatures t'encerclent !"
+  },
+  "volcan": {
+   "k": [
+    "salamandre",
+    "chauve_ardente",
+    "orc_forge",
+    "mage_cendre"
+   ],
+   "say": "Des créatures de braise t'encerclent !"
+  },
+  "citadelle": {
+   "k": [
+    "chevalier_demon",
+    "cultiste",
+    "garde_ossements"
+   ],
+   "say": "Des sbires de Malvorak te cernent !"
+  }
+ },
+ "DUNGEON_ROOMS": [
+  [
+   "d1_r1",
+   "Abysses — la salle des échos muets",
+   "temple",
+   262,
+   490,
+   "lore_pillar",
+   "Des bouches de pierre ouvertes sur les murs, toutes muettes. Au sol : « Ici, on ne parle pas. On écoute. »"
+  ],
+  [
+   "d1_r2",
+   "Abysses — la galerie des noms",
+   "temple",
+   256,
+   482,
+   "lore_grave",
+   "Des centaines de noms gravés, tous effacés au couteau sauf un : celui d'un prêtre d'Aether, Orvann l'Ancien."
+  ],
+  [
+   "d1_r3",
+   "Abysses — la porte des trois voix",
+   "temple",
+   250,
+   474,
+   "lore_pillar",
+   "Une porte sans poignée. Trois cavités dans la pierre : un soleil, un croissant de lune, un cercle brisé."
+  ],
+  [
+   "d1_r4",
+   "Abysses — le sanctuaire du silence",
+   "temple",
+   244,
+   466,
+   "lore_crystal",
+   "Une salle ronde où même ton souffle ne fait plus de bruit. Au centre, une silhouette de pierre se tourne vers toi."
+  ],
+  [
+   "d2_r1",
+   "Ruines — le parvis suspendu",
+   "aether",
+   124,
+   378,
+   "lore_pillar",
+   "Un parvis de marbre qui tangue doucement. Des statues brisées montrent toutes la même direction : le cœur des ruines."
+  ],
+  [
+   "d2_r2",
+   "Ruines — la bibliothèque renversée",
+   "aether",
+   130,
+   384,
+   "lore_bones",
+   "Des étagères au plafond, des livres qui flottent. Un seul est ouvert : « La Couronne d'Aube ne fut pas brisée. Elle fut partagée. »"
+  ],
+  [
+   "d2_r3",
+   "Ruines — l'horloge d'Aether",
+   "aether",
+   136,
+   390,
+   "lore_pillar",
+   "Une horloge à quatre aiguilles, arrêtée. Sous le cadran : « Remets le temps dans l'ordre de la Création. »"
+  ],
+  [
+   "d2_r4",
+   "Ruines — la salle du trône vide",
+   "aether",
+   142,
+   396,
+   "lore_crystal",
+   "Un trône de lumière, vide. Une couronne fendue est posée dessus, translucide. Un gardien d'Aether s'éveille à ton approche."
+  ]
+ ],
+ "WORLD.spawns": [
+  {
+   "kind": "slime",
+   "x": 1408,
+   "y": 1280,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "slime",
+   "x": 1728,
+   "y": 1408,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "bee",
+   "x": 960,
+   "y": 1280,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "snake",
+   "x": 832,
+   "y": 1472,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "bat",
+   "x": 576,
+   "y": 384,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "skeleton_archer",
+   "x": 480,
+   "y": 384,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "skeleton_archer",
+   "x": 704,
+   "y": 448,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "goblin_rogue",
+   "x": 2496,
+   "y": 1056,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "orc_warrior",
+   "x": 2560,
+   "y": 1152,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "goblin_rogue",
+   "x": 2240,
+   "y": 1024,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "wolf_brute",
+   "x": 2112,
+   "y": 544,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "lizard_spearman",
+   "x": 1088,
+   "y": 1056,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "dark_mage",
+   "x": 704,
+   "y": 832,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "eyeball",
+   "x": 1856,
+   "y": 960,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "slime",
+   "x": 1216,
+   "y": 768,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "bee",
+   "x": 1920,
+   "y": 1216,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "lizard_spearman",
+   "x": 1728,
+   "y": 768,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "demon_brute",
+   "x": 960,
+   "y": 576,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "orc_warrior",
+   "x": 1504,
+   "y": 384,
+   "n": 2,
+   "r": 128
+  },
+  {
+   "kind": "boss_orc_chief",
+   "x": 1536,
+   "y": 224,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_sultan",
+   "x": 4800,
+   "y": 960,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "chacal",
+   "x": 3776,
+   "y": 448,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "chacal",
+   "x": 4160,
+   "y": 1664,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "serpent_sable",
+   "x": 4032,
+   "y": 768,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "serpent_sable",
+   "x": 3328,
+   "y": 1856,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "pillard",
+   "x": 4320,
+   "y": 1472,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "pillard",
+   "x": 5440,
+   "y": 640,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "guerrier_sable",
+   "x": 5120,
+   "y": 1664,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "guerrier_sable",
+   "x": 4544,
+   "y": 448,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "momie_archere",
+   "x": 5632,
+   "y": 1536,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "momie_archere",
+   "x": 5312,
+   "y": 1984,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "chacal",
+   "x": 5760,
+   "y": 384,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "guerrier_sable",
+   "x": 4800,
+   "y": 1472,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_neige",
+   "x": 8384,
+   "y": 832,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "loup_neiges",
+   "x": 7168,
+   "y": 448,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "loup_neiges",
+   "x": 7552,
+   "y": 1728,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "squelette_gele",
+   "x": 7808,
+   "y": 1408,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "ogre_glace",
+   "x": 7360,
+   "y": 768,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "ogre_glace",
+   "x": 8704,
+   "y": 1664,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "mage_givre",
+   "x": 8000,
+   "y": 256,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "mage_givre",
+   "x": 7040,
+   "y": 1792,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "loup_neiges",
+   "x": 8832,
+   "y": 320,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "squelette_gele",
+   "x": 6560,
+   "y": 448,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "ogre_glace",
+   "x": 8384,
+   "y": 1856,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_marais",
+   "x": 1408,
+   "y": 4064,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "gelee_toxique",
+   "x": 768,
+   "y": 3072,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "gelee_toxique",
+   "x": 2240,
+   "y": 2880,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "moustique",
+   "x": 960,
+   "y": 3584,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "moustique",
+   "x": 2368,
+   "y": 3968,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "ombre_marais",
+   "x": 640,
+   "y": 4160,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "ombre_marais",
+   "x": 2112,
+   "y": 3456,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "lezard_marais",
+   "x": 768,
+   "y": 3776,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "lezard_marais",
+   "x": 2432,
+   "y": 3200,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "revenant",
+   "x": 1920,
+   "y": 4288,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "revenant",
+   "x": 384,
+   "y": 2688,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_volcan",
+   "x": 4800,
+   "y": 4032,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "chauve_ardente",
+   "x": 3520,
+   "y": 2688,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "chauve_ardente",
+   "x": 5440,
+   "y": 2880,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "salamandre",
+   "x": 4160,
+   "y": 2944,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "salamandre",
+   "x": 5632,
+   "y": 3968,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "orc_forge",
+   "x": 3968,
+   "y": 4096,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "orc_forge",
+   "x": 3200,
+   "y": 3968,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "elementaire",
+   "x": 5312,
+   "y": 3200,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "elementaire",
+   "x": 4224,
+   "y": 3776,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "mage_cendre",
+   "x": 5824,
+   "y": 2688,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "mage_cendre",
+   "x": 3328,
+   "y": 2752,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_malvorak",
+   "x": 7872,
+   "y": 3456,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "chevalier_demon",
+   "x": 6976,
+   "y": 2880,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "chevalier_demon",
+   "x": 8384,
+   "y": 4096,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "cultiste",
+   "x": 7360,
+   "y": 2688,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "cultiste",
+   "x": 8640,
+   "y": 2880,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "garde_ossements",
+   "x": 7040,
+   "y": 4096,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "garde_ossements",
+   "x": 8704,
+   "y": 3648,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "chevalier_demon",
+   "x": 8832,
+   "y": 3200,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "cultiste",
+   "x": 6848,
+   "y": 4288,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "crabe_epave",
+   "x": 704,
+   "y": 5952,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "crabe_epave",
+   "x": 2112,
+   "y": 6080,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "pirate_noye",
+   "x": 640,
+   "y": 6336,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "pirate_noye",
+   "x": 2304,
+   "y": 5120,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "sirene_brume",
+   "x": 2624,
+   "y": 6272,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "crabe_epave",
+   "x": 384,
+   "y": 4928,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "pirate_noye",
+   "x": 1920,
+   "y": 4800,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "loup_dore",
+   "x": 3712,
+   "y": 4864,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "loup_dore",
+   "x": 5632,
+   "y": 6272,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "brigand",
+   "x": 3840,
+   "y": 6080,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "brigand",
+   "x": 5312,
+   "y": 4992,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "frelon_dore",
+   "x": 3328,
+   "y": 5440,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "frelon_dore",
+   "x": 5824,
+   "y": 5440,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "brigand",
+   "x": 4800,
+   "y": 6528,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "golem_cristal",
+   "x": 7552,
+   "y": 4992,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "golem_cristal",
+   "x": 8512,
+   "y": 6400,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "oeil_prisme",
+   "x": 8000,
+   "y": 5440,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "oeil_prisme",
+   "x": 6592,
+   "y": 6400,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "sylphe_cristal",
+   "x": 8768,
+   "y": 5120,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "sylphe_cristal",
+   "x": 7424,
+   "y": 6528,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "golem_cristal",
+   "x": 8960,
+   "y": 5824,
+   "n": 1,
+   "r": 64
+  },
+  {
+   "kind": "serpent_jungle",
+   "x": 640,
+   "y": 7296,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "serpent_jungle",
+   "x": 2240,
+   "y": 8640,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "panthere",
+   "x": 2304,
+   "y": 7296,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "panthere",
+   "x": 512,
+   "y": 8704,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "lezard_sauvage",
+   "x": 1920,
+   "y": 8192,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "lezard_sauvage",
+   "x": 768,
+   "y": 8064,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "scorpion_mirage",
+   "x": 3712,
+   "y": 7232,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "scorpion_mirage",
+   "x": 5632,
+   "y": 8704,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "djinn",
+   "x": 5440,
+   "y": 7296,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "djinn",
+   "x": 3520,
+   "y": 8704,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "momie_ancienne",
+   "x": 3968,
+   "y": 8384,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "momie_ancienne",
+   "x": 5888,
+   "y": 8064,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "ogre_fer",
+   "x": 6784,
+   "y": 7296,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "ogre_fer",
+   "x": 8640,
+   "y": 8640,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "harpie",
+   "x": 8384,
+   "y": 7232,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "harpie",
+   "x": 6592,
+   "y": 8704,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "golem_fer",
+   "x": 8832,
+   "y": 8000,
+   "n": 1,
+   "r": 64
+  },
+  {
+   "kind": "golem_fer",
+   "x": 6848,
+   "y": 8256,
+   "n": 1,
+   "r": 64
+  },
+  {
+   "kind": "boss_cote",
+   "x": 2368,
+   "y": 5888,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_plaines",
+   "x": 5632,
+   "y": 6400,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_cristal",
+   "x": 8640,
+   "y": 6080,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_jungle",
+   "x": 768,
+   "y": 8576,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_oasis",
+   "x": 5632,
+   "y": 8832,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_monts",
+   "x": 8704,
+   "y": 8704,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "loup_vent",
+   "x": 640,
+   "y": 9600,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "loup_vent",
+   "x": 2304,
+   "y": 10880,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "harpie_tempete",
+   "x": 2240,
+   "y": 9600,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "harpie_tempete",
+   "x": 512,
+   "y": 10240,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "geant_roc",
+   "x": 1920,
+   "y": 10560,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "geant_roc",
+   "x": 2688,
+   "y": 9984,
+   "n": 1,
+   "r": 64
+  },
+  {
+   "kind": "ombre_errante",
+   "x": 3712,
+   "y": 9536,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "ombre_errante",
+   "x": 5440,
+   "y": 9600,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "chevalier_dechu",
+   "x": 3840,
+   "y": 10880,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "chevalier_dechu",
+   "x": 5888,
+   "y": 10240,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "oeil_vide",
+   "x": 3328,
+   "y": 10240,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "oeil_vide",
+   "x": 5120,
+   "y": 11264,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "pillard_fjord",
+   "x": 6720,
+   "y": 9600,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "pillard_fjord",
+   "x": 8640,
+   "y": 10240,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "ours_glace",
+   "x": 6848,
+   "y": 10752,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "ours_glace",
+   "x": 8384,
+   "y": 9600,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "serpent_mer",
+   "x": 7040,
+   "y": 11072,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "serpent_mer",
+   "x": 6400,
+   "y": 10240,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_hurlevents",
+   "x": 768,
+   "y": 10880,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_ombres",
+   "x": 5632,
+   "y": 11008,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_fjord",
+   "x": 8704,
+   "y": 10880,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "sirene",
+   "x": 2240,
+   "y": 13056,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "corsaire",
+   "x": 512,
+   "y": 13248,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "crabe_geant",
+   "x": 2560,
+   "y": 11904,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "crabe_geant",
+   "x": 1408,
+   "y": 12544,
+   "n": 1,
+   "r": 64
+  },
+  {
+   "kind": "corsaire",
+   "x": 768,
+   "y": 11904,
+   "n": 1,
+   "r": 32
+  },
+  {
+   "kind": "sylphe_celeste",
+   "x": 4480,
+   "y": 12032,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "golem_celeste",
+   "x": 5504,
+   "y": 13056,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "gardien_aether",
+   "x": 3584,
+   "y": 13248,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "sylphe_celeste",
+   "x": 5632,
+   "y": 12032,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "gardien_aether",
+   "x": 3584,
+   "y": 11904,
+   "n": 1,
+   "r": 32
+  },
+  {
+   "kind": "horreur",
+   "x": 6848,
+   "y": 11904,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "horreur",
+   "x": 8640,
+   "y": 13568,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "cultiste_nyx",
+   "x": 8384,
+   "y": 11904,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "cultiste_nyx",
+   "x": 6592,
+   "y": 13440,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "loup_corrompu",
+   "x": 8000,
+   "y": 12800,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "loup_corrompu",
+   "x": 7040,
+   "y": 12928,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_archipel",
+   "x": 2240,
+   "y": 13184,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_aether",
+   "x": 5504,
+   "y": 13248,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_corrompues",
+   "x": 8704,
+   "y": 13184,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "mineur_maudit",
+   "x": 640,
+   "y": 14208,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "mineur_maudit",
+   "x": 2304,
+   "y": 15680,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "chauve_mithral",
+   "x": 2240,
+   "y": 14208,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "chauve_mithral",
+   "x": 576,
+   "y": 15040,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "golem_mithral",
+   "x": 1984,
+   "y": 15232,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "golem_mithral",
+   "x": 2688,
+   "y": 14592,
+   "n": 1,
+   "r": 64
+  },
+  {
+   "kind": "salamandre_geante",
+   "x": 3712,
+   "y": 14144,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "salamandre_geante",
+   "x": 5504,
+   "y": 14208,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "elementaire_magma",
+   "x": 3840,
+   "y": 15552,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "elementaire_magma",
+   "x": 5888,
+   "y": 14912,
+   "n": 2,
+   "r": 64
+  },
+  {
+   "kind": "chauve_lave",
+   "x": 3328,
+   "y": 14912,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "chauve_lave",
+   "x": 5120,
+   "y": 15872,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "gardien_temple",
+   "x": 6720,
+   "y": 14208,
+   "n": 3,
+   "r": 96
+  },
+  {
+   "kind": "gardien_temple",
+   "x": 8640,
+   "y": 14592,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "pretre_enfoui",
+   "x": 6848,
+   "y": 15424,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "pretre_enfoui",
+   "x": 8384,
+   "y": 14208,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "serpent_temple",
+   "x": 7040,
+   "y": 15936,
+   "n": 3,
+   "r": 128
+  },
+  {
+   "kind": "serpent_temple",
+   "x": 6400,
+   "y": 14912,
+   "n": 2,
+   "r": 96
+  },
+  {
+   "kind": "boss_mines",
+   "x": 768,
+   "y": 15488,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_lave",
+   "x": 5632,
+   "y": 15616,
+   "n": 1,
+   "r": 96
+  },
+  {
+   "kind": "boss_temple",
+   "x": 8704,
+   "y": 15488,
+   "n": 1,
+   "r": 96
+  }
+ ]
+}
