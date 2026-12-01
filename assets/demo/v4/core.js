@@ -342,7 +342,8 @@ export function resize() {
 }
 let frameN = 0;
 export function render() {
-  frameN++; renderer.shadowMap.autoUpdate = STATE.qual > 0; if (STATE.qual === 0) renderer.shadowMap.needsUpdate = frameN % 2 === 0;
+  frameN++; const shEvery = STATE.shadowEvery || (STATE.qual === 0 ? 2 : 1); // P4 : cadence des ombres réglable (par défaut : exactement comme avant)
+  renderer.shadowMap.autoUpdate = shEvery === 1; if (shEvery > 1) renderer.shadowMap.needsUpdate = frameN % shEvery === 0;
   POST.mat.uniforms.uPix.value = STATE.pix ? 1 : 0; POST.mat.uniforms.uNight.value = DAY.cur ? DAY.cur.night : 0;
   renderer.setRenderTarget(POST.rt); renderer.render(scene, camera); renderer.setRenderTarget(null); renderer.render(POST.sc, POST.cam);
 }

@@ -4,7 +4,7 @@
 //  caméra réglable (angle 24°–69°, rotation, distance), visée immersive, cycle jour/nuit, qualité automatique.
 //  La logique reste entièrement celle du jeu (voir js3d/bridge2d.js).
 // =====================================================================
-import { THREE, scene, camera, renderer, STATE, U, time, DAY, applyDay, buildPost, resize as resize3d, render as render3d, MOBILE, FOGU, POST, COL, RES } from '../assets/demo/v4/core.js';
+import { THREE, scene, camera, renderer, STATE, U, time, DAY, applyDay, buildPost, resize as resize3d, render as render3d, MOBILE, FOGU, POST, COL, RES, sun } from '../assets/demo/v4/core.js';
 import { updateGuide3D, GUIDE3D } from './guide3d.js';
 import { updateWorld, forceBuildAround, groundH, CHUNKS, WPEND } from './world3d.js';
 import { BATCH } from './batch3d.js';
@@ -58,6 +58,15 @@ function syncQual() {
 }
 B.qualLabel = () => (SET.gfx === 'auto' || !SET.gfx ? 'auto (' : '') + ['basse', 'moyenne', 'haute'][STATE.qual] + (SET.gfx === 'auto' || !SET.gfx ? ')' : '');
 
+// P4 (Sprint 1 · T2) : ombres « économiques », option SET.c3d.ombres = 'eco', DÉSACTIVÉE par défaut tant que le créateur ne
+// l'a pas validée (elle change l'aspect des ombres) : ombres recalculées une image sur deux (une sur trois en qualité basse),
+// zone d'ombre de ±18 m au lieu de ±24 m autour du héros, carte d'ombre d'un cran plus petite. Option fermée : rien ne change.
+const SH0 = { ext: 24 };
+function shadowEco() {
+  const eco = !!(SET.c3d && SET.c3d.ombres === 'eco'); STATE.shadowEvery = eco ? (STATE.qual === 0 ? 3 : 2) : 0;
+  const ext = eco ? 18 : SH0.ext, c = sun.shadow.camera; if (c.right !== ext) { c.left = -ext; c.right = ext; c.top = ext; c.bottom = -ext; c.updateProjectionMatrix(); }
+  const sm = (eco ? [1024, 1024, 1536] : [1024, 1536, 2048])[STATE.qual]; if (sun.shadow.mapSize.x !== sm) { sun.shadow.mapSize.set(sm, sm); if (sun.shadow.map) { sun.shadow.map.dispose(); sun.shadow.map = null; } }
+}
 // ---------------- mesure du temps par image (diagnostic) ----------------
 const PROF = { world: 0, actors: 0, fx: 0, render: 0, frame: 0, fps: 0, nAct: 0, fxUp: 0 };
 const pm = (k, t0) => { PROF[k] = PROF[k] * 0.92 + (performance.now() - t0) * 0.08; };
@@ -527,7 +536,7 @@ B.frame3d = function () {
   // profondeur : brume minimale qui fond l'horizon chargé, flou léger de l'arrière-plan (mise au point sur le héros)
   if (POST.mat && POST.mat.uniforms.uDof) { POST.mat.uniforms.uDof.value = c.dof === false ? 0 : 0.55; POST.mat.uniforms.uFocus.value = cd + 8; }
   updateGuide3D(dt, P, px, pz);
-  const t3 = performance.now(); render3d(); pm('render', t3);
+  shadowEco(); const t3 = performance.now(); render3d(); pm('render', t3);
   pm('frame', now);
   // qualité automatique (mesurée en temps réel)
   fpsN++; fpsAcc += rdt; if (fpsAcc > 1.5) { PROF.fps = fpsN / fpsAcc; fpsN = 0; fpsAcc = 0; syncQual();

@@ -1,0 +1,51 @@
+{
+ "forest": {
+  "ferme": {
+   "fps": 1.15,
+   "img_ms": 871.5,
+   "appels": 304,
+   "triangles": 453928,
+   "envoi_webgl_ms": 46.05
+  },
+  "ouvert": {
+   "fps": 1.28,
+   "img_ms": 780.9,
+   "appels": 254,
+   "triangles": 433118,
+   "envoi_webgl_ms": 15.3
+  }
+ },
+ "marais": {
+  "ferme": {
+   "fps": 0.84,
+   "img_ms": 1197.1,
+   "appels": 988,
+   "triangles": 1028846,
+   "envoi_webgl_ms": 23.66
+  },
+  "ouvert": {
+   "fps": 0.98,
+   "img_ms": 1020.1,
+   "appels": 942,
+   "triangles": 1008362,
+   "envoi_webgl_ms": 20.66
+  }
+ },
+ "village": {
+  "ferme": {
+   "fps": 0.87,
+   "img_ms": 1152.8,
+   "appels": 1071,
+   "triangles": 985430,
+   "envoi_webgl_ms": 24.42
+  },
+  "ouvert": {
+   "fps": 1.01,
+   "img_ms": 990.9,
+   "appels": 946,
+   "triangles": 923198,
+   "envoi_webgl_ms": 29.97
+  }
+ },
+ "erreurs": []
+}
