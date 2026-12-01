@@ -31,7 +31,8 @@ static func hit_hero(hero: PlayerController3D, attack: Dictionary) -> Dictionary
 			out.result = "parade"
 			if attacker and attacker.has_method("stagger"): attacker.stagger(PARRY_STAGGER)
 		else:
-			var taken := dmg * (GUARD_MULT if color == YELLOW else GUARD_MULT_BLUE)
+			var gm := hero.guard_mult()
+			var taken: float = dmg * (gm if color == YELLOW else max(gm, GUARD_MULT_BLUE))
 			if hero.stamina_c.spend(dmg * GUARD_STAMINA):
 				out.result = "garde"; out.dmg = taken
 			else:

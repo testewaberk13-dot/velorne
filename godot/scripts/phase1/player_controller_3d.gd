@@ -49,6 +49,7 @@ var _was_aiming := false
 var _trajectory: MeshInstance3D
 var levitation  # LevitationComponent (P1-06), facultatif
 var hurtbox: DamageSystem.Hurtbox
+var weapons: WeaponStyleSystem
 ## Récompenses de test (P1-07) et réaction aux coups.
 var xp := 0
 var gold := 0
@@ -132,6 +133,8 @@ func _input(ev: InputEvent) -> void:
 	for i in 10:
 		if ev.is_action_pressed("p1_spell_%d" % (i + 1)): selected_spell = i; cast(i)
 	if ev.is_action_pressed("p1_attack"): attack()
+	if ev.is_action_pressed("p1_heavy") and weapons: weapons.attack(true)
+	if ev.is_action_pressed("p1_weapon_next") and weapons: weapons.next_style()
 	if ev.is_action_pressed("p1_dodge"): dodge()
 	if ev.is_action_pressed("p1_jump") and not (levitation and levitation.active()): jump()
 	if ev.is_action_pressed("p1_guard"): guard_pressed_at = Time.get_ticks_msec() / 1000.0
@@ -149,7 +152,12 @@ func request_levitate() -> void:
 
 ## Vrai si un coup reçu maintenant tomberait dans la fenêtre de parade.
 func in_parry_window() -> bool:
-	return guarding and Time.get_ticks_msec() / 1000.0 - guard_pressed_at <= PARRY_WINDOW
+	var win := weapons.parry_window() if weapons else PARRY_WINDOW
+	return guarding and win > 0.0 and Time.get_ticks_msec() / 1000.0 - guard_pressed_at <= win
+
+## Part des dégâts subis en garde contre un coup jaune (dépend du style : bouclier 0,15, épée 0,3…).
+func guard_mult() -> float:
+	return weapons.guard_mult() if weapons else DamageSystem.GUARD_MULT
 
 ## Réaction visible à un coup subi : petit recul, clignotement, secousse de caméra.
 func hit_react(from: Vector3) -> void:
@@ -205,6 +213,7 @@ func cast(i: int) -> String:
 	return err
 
 func attack() -> int:
+	if weapons: return weapons.attack(false)
 	if attack_cd > 0.0: return 0
 	attack_cd = 0.45
 	facing = -aim_angle() - PI / 2.0
@@ -215,7 +224,7 @@ func attack() -> int:
 
 func dodge() -> bool:
 	if dodge_cd > 0.0: return false
-	if not stamina_c.spend(Gauges.StaminaComponent.COST_DODGE): message.emit("Pas assez d'endurance pour esquiver"); return false
+	if not stamina_c.spend(Gauges.StaminaComponent.COST_DODGE * (weapons.dodge_cost_mult() if weapons else 1.0)): message.emit("Pas assez d'endurance pour esquiver"); return false
 	var dir := _move_input()
 	if dir == Vector3.ZERO: dir = -cam.flat_forward()
 	dodge_dir = dir.normalized(); dodge_t = dodge_time; iframes = dodge_iframes; dodge_cd = dodge_cooldown
@@ -238,6 +247,7 @@ func _physics_process(dt: float) -> void:
 	_aim_update(dt)
 	attack_cd = max(0.0, attack_cd - dt); dodge_cd = max(0.0, dodge_cd - dt); iframes = max(0.0, iframes - dt)
 	hitstop = max(0.0, hitstop - dt)
+	if weapons: weapons.physics(dt)
 	_react_t = max(0.0, _react_t - dt)
 	var dir := _move_input()
 	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding and dir != Vector3.ZERO and is_on_floor()

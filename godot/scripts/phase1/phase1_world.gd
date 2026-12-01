@@ -24,6 +24,8 @@ func _ready() -> void:
 	bridge = P1CombatBridge.new(); bridge.name = "Combat"; add_child(bridge)
 	hero.bridge = bridge; add_child(hero); bridge.hero = hero
 	hero.mana.caster = bridge.caster
+	var ws := WeaponStyleSystem.new(); ws.name = "Weapons"; ws.hero = hero; ws.bridge = bridge; hero.add_child(ws); hero.weapons = ws
+	ws.style_changed.connect(func(_id): pass)
 	var lev := LevitationComponent.new(); lev.name = "Levitation"; lev.hero = hero; hero.add_child(lev); hero.levitation = lev
 	_no_fly_zone(Vector3(-24, 0, 14), Vector3(10, 12, 10))
 	_water(Vector3(20, 0.02, 2), Vector2(8, 6))

@@ -119,6 +119,8 @@ func _make(s: SpellInstance) -> Node3D:
 		body.add_child(_light(ORANGE, 5.0, 2.5))
 	elif s is FireSkills.Flamme:
 		n.add_child(P1Mats.cyl(0.3, 0.6, P1Mats.glow(ORANGE, 3.0, 0.75), Vector3(0, 0.3, 0), 0.02))
+	elif s is P1Arrow:
+		var shaft := P1Mats.box(Vector3(0.04, 0.04, 0.7), P1Mats.glow(Color(1, 0.95, 0.8), 1.5)); shaft.name = "f"; n.add_child(shaft)
 	elif s is FireSkills.Soleil:
 		var sun := P1Mats.sphere(1.0, P1Mats.glow(WHITE_HOT, 5.0, 0.9)); sun.name = "sun"; n.add_child(sun)
 		var mark := P1Mats.cyl(1.0, 0.02, P1Mats.glow(GOLD, 1.5, 0.3)); mark.name = "mark"; n.add_child(mark)
@@ -174,6 +176,8 @@ func _update(s, n: Node3D, st: Dictionary) -> void:
 		for side in [-1, 1]: (b.get_node("aile%d" % side) as Node3D).rotation.z = side * 0.5 * sin(s.t * 15.0)
 		b.visible = s.t < s.before + s.fly
 		if s.boomed and not st.has("boom"): st["boom"] = true; explosion(to3(s.to), FireSkills.prm(s.sk, "explosion", "radius_m"))
+	elif s is P1Arrow:
+		n.position = to3(s.pos, 1.0); n.rotation.y = -atan2(s.vel.y, s.vel.x) - PI / 2.0
 	elif s is FireSkills.Flamme:
 		n.position = to3(s.pos, 0.0); n.scale = Vector3.ONE * (1.0 - s.t / s.life * 0.6)
 	elif s is FireSkills.Soleil:

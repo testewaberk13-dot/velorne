@@ -54,7 +54,9 @@ func _process(_dt: float) -> void:
 	_bars.sta.max_value = w.hero.max_stamina; _bars.sta.value = w.hero.stamina
 	_bars.lev.max_value = w.hero.max_lev; _bars.lev.value = w.hero.lev
 	var sel := w.bridge.fire_skills[w.hero.selected_spell]
-	_sel.text = "Sort choisi : %s — %s" % [sel.display_name, sel.role]
+	var wtxt := ""
+	if w.hero.weapons: wtxt = "Arme : %s (coup %d/%d)   ·   " % [w.hero.weapons.style().display_name, w.hero.weapons.combo + 1, w.hero.weapons.style().combos.size()]
+	_sel.text = wtxt + "Sort choisi : %s — %s" % [sel.display_name, sel.role]
 	var p := w.hero.global_position
 	_debug.text = "%d IPS | %s\nposition %.1f ; %.1f ; %.1f\nsorts actifs %d | ennemis vivants %d" % [Engine.get_frames_per_second(), w.hero.state_name, p.x, p.y, p.z, w.bridge.world.spells.size(), w.bridge.enemies.filter(func(e): return e.is_alive()).size()]
 	for i in 10:

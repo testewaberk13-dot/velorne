@@ -39,6 +39,6 @@ func test_hud_minimal():
 	await wait_frames(3)
 	for k in ["hp", "mp", "sta", "lev", "ult"]: assert_true(W.hud._bars.has(k), "barre %s" % k)
 	assert_eq(W.hud._bars.sta.value, W.hero.stamina)
-	assert_true(W.hud._sel.text.begins_with("Sort choisi : Brasier initial"))
+	assert_true(W.hud._sel.text.contains("Sort choisi : Brasier initial"), "sort choisi affiché")
 	assert_true(W.hud._debug.text.contains("IPS"), "journal de débogage")
 	assert_eq(W.hud._spells.size(), 10)

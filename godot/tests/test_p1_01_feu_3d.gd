@@ -39,7 +39,7 @@ func test_les_10_sorts_se_lancent_et_touchent_en_3d():
 		else: assert_eq(W.bridge.caster.ult, 0.0, "ultime : jauge consommée")
 		if i == 7 or i == 8:
 			_step(0.2)
-			for j in 3: W.hero.attack_cd = 0.0; W.hero.attack(); _step(0.2)
+			for j in 3: W.hero.attack_cd = 0.0; W.hero.weapons._busy = 0.0; W.hero.attack(); _step(0.2)
 		if i == 8:
 			W.hero.dodge(); _step(0.1)
 		_step(4.0)

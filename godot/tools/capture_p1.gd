@@ -56,6 +56,18 @@ func _initialize() -> void:
 			print("parade : ", r.result)
 			W.hero.global_position = W.mobs[1].global_position + Vector3(0, 0, 1.6); await frames(10)
 			W.hero.lock.current = W.mobs[1]; W.hero.attack(); await frames(4); await shot("p1_07_coup_arme_recul")
+		"armes":
+			W.hero.global_position = Vector3(0, 0.05, -1.0); await frames(15)
+			W.hero.lock.current = W.dummies[1]; W.cam.pitch = -0.3
+			for id in W.hero.weapons.ORDER:
+				W.hero.weapons.equip(id); await frames(8)
+				W.hero.weapons._busy = 0.0
+				var n := W.hero.weapons.attack(id == "katana")
+				await frames(4 if id != "arc" else 12)
+				await shot("p1_08_%s" % id)
+				print("arme %s : touches %d, durée d'un coup %.2f s, allonge %.2f m" % [id, n, W.hero.weapons.swing_time(), W.hero.weapons.reach_m(false)])
+				await frames(40)
+				W.hero.global_position = Vector3(0, 0.05, -1.0)
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)
