@@ -627,7 +627,7 @@ func in_safe_zone(p: Vector3) -> bool:
 ## Point d'apparition dans Brumeval v4 : hors de la zone sûre Godot, sur une case libre (settleEnemies de jeu3d),
 ## à l'intérieur du bord du monde.
 func _wild_spot(x: float, z: float) -> Vector2:
-	var q := v4.nearest_reachable(x - v4.OX, z - v4.OZ, 45.0, _walkable)
+	var q := v4.nearest_reachable(x - v4.OX, z - v4.OZ, 70.0, _walkable)
 	if q == Vector2.INF: return Vector2(x, z)
 	return Vector2(q.x + v4.OX, q.y + v4.OZ)
 
@@ -678,6 +678,10 @@ func save_extra() -> Dictionary:
 		"quests": {"intro": intro_stage_web(), "main": 1 if main_quest_accepted else 0},
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
+		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}},
+		"inv": inventory.duplicate(),
+		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
 
 func load_extra(d: Dictionary) -> void:
@@ -692,6 +696,20 @@ func load_extra(d: Dictionary) -> void:
 		quest.from_dict({"accepted": st >= 1, "step": [0, 1, 3, 3, 3, P2IntroQuest.DONE][clampi(st, 0, 5)]})
 	if d.has("style") and hero.weapons: hero.weapons.equip(str(d.style))
 	if day and d.has("day_h"): day.set_hour(float(d.day_h))
+	# B-06 : village pilote et missions
+	var F: Dictionary = d.get("flags", {})
+	if F.has("bru"):
+		var B: Dictionary = F.bru
+		for k in bru.keys(): if B.has(k): bru[k] = B[k]
+		bru.day = int(bru.day); bru.repair = int(bru.repair)
+	if narr and F.has("narr") and F.narr is Dictionary and not (F.narr as Dictionary).is_empty():
+		for k in narr.N.keys(): if F.narr.has(k): narr.N[k] = F.narr[k]
+		narr.sync_places(); narr.sync_npcs()
+	if d.has("inv"): inventory = (d.inv as Dictionary).duplicate()
+	if bru_life:
+		if bru.found.has("bibliotheque"): bru_life.bookcase_target = 1.0; bru_life.bookcase_open = 1.0
+		bru_life.apply_evolution()
+	if villagers: villagers.refresh_scheds()
 	_update_markers()
 
 # ------------------------------------------------------------------ Brumeval v4 (B-01)

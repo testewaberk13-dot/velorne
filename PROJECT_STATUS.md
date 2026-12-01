@@ -66,3 +66,8 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - Phase 1 validée par le créateur, fusionnée dans main (`129fb76`, D-025).
 - Phase 2 (P2-01 à P2-08) : scène `godot/scenes/phase2/brumeval.tscn`, avec terrain et village de jeu3d, 7 PNJ, dialogues de jeu3d, quête d'introduction avec Magic Spin réel, 24 ennemis, sauvegarde et reprise. **Testés** : 225/225 tests GUT, pilote final en rendu réel 15/15. Rapport : `echanges/rapports/GODOT/P2-08/RAPPORT_PHASE2_FINAL.md`.
 - **En attente** : validation du créateur (F6) ; arbitrages listés dans le rapport (Thobald / Théobald, limites du village, PROPOSITIONS). Branche `godot/phase2-brumeval`, non fusionnée.
+
+## Mise à jour du 01/12/2026 (nuit) — Phase 1B : Brumeval fidèle au v4 (branche `godot/p1b-brumeval-v4`)
+- Phase 2 (`1da1028`) validée par le créateur. Reconstruction fidèle de Brumeval v4 par-dessus, tâches B-01 à B-06 : terrain et 12 bâtiments du village pilote exportés de jeu3d, 6 intérieurs, jour/nuit, 8 habitants à routines, 25 animaux, 7 secrets, arc Q001-Q008, monde du jeu autour du village, sauvegarde `flags.bru` / `flags.narr`.
+- **Testé** : 266/266 tests GUT, pilotes en rendu réel. Rapport : `echanges/rapports/GODOT/PHASE_1B/RAPPORT_PHASE_1B_FINAL.md`. Choix à valider : `CHOIX_A_VALIDER.md`.
+- **En attente** : validation du créateur ; rien n'est fusionné dans main.
