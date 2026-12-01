@@ -18,10 +18,10 @@ var mobs: Array[P1Enemy] = []
 func _ready() -> void:
 	im = InputManager.new(); im.name = "Input"; add_child(im)
 	_environment()
-	_terrain()
+	_build_level()
 	cam = CameraController3D.new(); cam.name = "Camera"; add_child(cam)
 	lock = TargetLockController.new(); lock.name = "Lock"; add_child(lock)
-	hero = PlayerController3D.new(); hero.name = "Hero"; hero.position = Vector3(0, 0.1, 8)
+	hero = PlayerController3D.new(); hero.name = "Hero"; hero.position = hero_spawn(); hero.spawn_point = hero_spawn()
 	hero.cam = cam; hero.lock = lock; hero.im = im
 	bridge = P1CombatBridge.new(); bridge.name = "Combat"; add_child(bridge)
 	hero.bridge = bridge; add_child(hero); bridge.hero = hero
@@ -29,21 +29,30 @@ func _ready() -> void:
 	var ws := WeaponStyleSystem.new(); ws.name = "Weapons"; ws.hero = hero; ws.bridge = bridge; hero.add_child(ws); hero.weapons = ws
 	ws.style_changed.connect(func(_id): pass)
 	var lev := LevitationComponent.new(); lev.name = "Levitation"; lev.hero = hero; hero.add_child(lev); hero.levitation = lev
-	_no_fly_zone(Vector3(-24, 0, 14), Vector3(10, 12, 10))
-	_water(Vector3(20, 0.02, 2), Vector2(8, 6))
+	_build_extras()
 	cam.exclude(hero); cam.yaw = 0.0; cam.follow(hero.global_position, 0.0)
 	lock.candidates = func(): return bridge.enemies
-	_spawn_enemies()
-	_spawn_fighters()
-	_spawn_boss()
+	_spawn_actors()
 	hud = HUDPhase1.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
 	hero.message.connect(hud.log_line)
 	touch = P1Touch.new(); touch.name = "Touch"; add_child(touch); touch.setup(im, hero)
-	save_sys = SaveSystem.new(); save_sys.name = "Save"; save_sys.world = self; add_child(save_sys)
+	save_sys = SaveSystem.new(); save_sys.name = "Save"; save_sys.world = self; save_sys.path = save_path(); add_child(save_sys)
+	_after_ready()
 	if not P1Mats.headless() and save_sys.has_save():
 		add_child(SaveSystem.StartMenu.new(save_sys))
 	if P1Mats.headless(): save_sys.autosave_s = 0.0   # tests : pas d'écriture automatique
 	P1Quality.apply(self, "performance" if OS.has_feature("mobile") or OS.has_feature("web_android") or OS.has_feature("web_ios") else "standard")
+
+# ---- points d'extension (la Phase 2 / Brumeval les surcharge) ----
+func hero_spawn() -> Vector3: return Vector3(0, 0.1, 8)
+func save_path() -> String: return "user://velorne_phase1_save.json"
+func _build_level() -> void: _terrain()
+func _build_extras() -> void:
+	_no_fly_zone(Vector3(-24, 0, 14), Vector3(10, 12, 10))
+	_water(Vector3(20, 0.02, 2), Vector2(8, 6))
+func _spawn_actors() -> void:
+	_spawn_enemies(); _spawn_fighters(); _spawn_boss()
+func _after_ready() -> void: pass
 
 func _unhandled_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("p1_quality"):

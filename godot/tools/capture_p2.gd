@@ -1,0 +1,33 @@
+# Captures de Brumeval (Phase 2) en rendu réel (OpenGL sous Xvfb).
+# Usage : xvfb-run godot --path godot --rendering-driver opengl3 -s res://tools/capture_p2.gd -- <dossier> <mode>
+extends SceneTree
+var W: BrumevalWorld
+var out := ""
+func frames(n: int) -> void:
+	for i in n: await physics_frame
+func shot(name: String) -> void:
+	await process_frame; await process_frame
+	root.get_viewport().get_texture().get_image().save_png(out + name + ".png"); print("capture ", name)
+func view(pos: Vector3, yaw: float, pitch := -0.4, dist := 5.2) -> void:
+	W.hero.global_position = pos; W.hero.velocity = Vector3.ZERO; W.cam.yaw = yaw; W.cam.pitch = pitch; W.cam.distance = dist
+	await frames(25)
+func _initialize() -> void:
+	var a := OS.get_cmdline_user_args()
+	out = a[0].trim_suffix("/") + "/"; var mode: String = a[1] if a.size() > 1 else "terrain"
+	if FileAccess.file_exists("user://velorne_brumeval_save.json"): DirAccess.remove_absolute(ProjectSettings.globalize_path("user://velorne_brumeval_save.json"))
+	W = load("res://scenes/phase2/brumeval.tscn").instantiate(); root.add_child(W)
+	await frames(30)
+	if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
+	else: await call("mode_" + mode)
+	quit(0)
+func mode_terrain() -> void:
+	await shot("p2_02_depart_place")
+	await view(Vector3(48, 1, 50), PI, -0.55, 14.0); await shot("p2_02_village_vue_haute")
+	await view(Vector3(47.5, 0.5, 48.5), PI, -0.35, 6.0); await shot("p2_02_pont_ruisseau")
+	await view(Vector3(22, 1, 38), PI * 0.3, -0.45, 9.0); await shot("p2_02_etang_ouest")
+	await view(Vector3(66, 2, 28), PI, -0.4, 8.0); await shot("p2_02_collines_foret_nord")
+	# marche contre la limite de zone (est)
+	W.hero.global_position = Vector3(78, 1, 50); W.cam.yaw = -PI / 2; await frames(10)
+	Input.action_press("p1_forward"); await frames(150); Input.action_release("p1_forward")
+	print("limite est : x = %.2f (limite 82)" % W.hero.global_position.x)
+	await shot("p2_02_limite_est")
