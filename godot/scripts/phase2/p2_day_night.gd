@@ -25,6 +25,7 @@ var night := 0.0
 var sun: DirectionalLight3D
 var env: Environment
 var sky_mat: ProceduralSkyMaterial
+var weather_fog := 1.0          # P2 : multiplicateur de brouillard selon la météo de la région
 
 func setup(world: Node) -> void:
 	name = "JourNuit"
@@ -60,7 +61,7 @@ func apply() -> void:
 	if env:
 		env.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
 		env.ambient_light_color = S.hemiS.lerp(S.hemiG, 0.35); env.ambient_light_energy = S.hemiI
-		env.fog_light_color = S.fog; env.fog_density = S.d * FOG_K
+		env.fog_light_color = S.fog; env.fog_density = S.d * FOG_K * weather_fog
 	if sky_mat:
 		sky_mat.sky_top_color = S.top; sky_mat.sky_horizon_color = S.mid; sky_mat.ground_horizon_color = S.bot; sky_mat.ground_bottom_color = S.bot.darkened(0.5)
 

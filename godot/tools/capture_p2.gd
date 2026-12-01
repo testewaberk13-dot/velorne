@@ -212,3 +212,21 @@ func mode_b05() -> void:
 	await free_cam(W.v4.to_world(c.x + 8, c.y + 8, 7.0), W.v4.to_world(c.x, c.y)); await shot("b05_cimetiere_tombe_sans_nom")
 	W.cam.make_current() if W.cam.has_method("make_current") else null
 	await key(KEY_J); await frames(3); await shot("b05_journal_missions")
+func mode_p2() -> void:
+	W.quest.step = P2IntroQuest.DONE
+	# sortie de la zone sûre par le poste du garde
+	await view(Vector3(48, W.ground_y(48, 71.6) + 0.3, 71.6), PI, -0.35, 6.0)
+	print("zone sûre : ", W.regions.is_player_safe(), " — ", W.hud._lines.slice(-2)); await shot("p2a_sortie_zone_sure")
+	# seuil du passage vers le Marais (y = 72, x 42–54)
+	W.hero.global_position = Vector3(48, W.ground_y(48, 72.4) + 0.3, 72.4); W.cam.yaw = PI; await frames(5)
+	Input.action_press("p1_forward"); await frames(90); Input.action_release("p1_forward")
+	print("passage sud : z = %.2f ; " % W.hero.global_position.z, W.hud._lines.slice(-1)); await shot("p2a_passage_marais")
+	# passage vers le désert (x = 96, y 28–40)
+	await view(Vector3(94.5, W.ground_y(94.5, 34) + 0.3, 34), -PI / 2, -0.35, 7.0)
+	Input.action_press("p1_forward"); await frames(120); Input.action_release("p1_forward")
+	print("passage est : x = %.2f ; " % W.hero.global_position.x, W.hud._lines.slice(-1)); await shot("p2a_passage_desert")
+	# bannière de sous-zone (cimetière)
+	await view(Vector3(20, W.ground_y(20, 20) + 0.3, 20), 0.6, -0.4, 7.0); await frames(2)
+	print("bannière : ", W.zone_banner.visible, " ", W.zone_banner.text); await shot("p2a_banniere_cimetiere")
+	# carte du monde
+	W.world_map.toggle(); await frames(3); await shot("p2a_carte_du_monde")

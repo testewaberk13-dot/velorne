@@ -30,7 +30,7 @@ func test_village_pilote_charge():
 	assert_eq(W.v4.roofs.size(), 13, "toits séparés par bâtiment (12) + voûte de la grotte (B-02)")
 	assert_eq(W.v4.instance_total, 5153, "végétation du village pilote dans son rectangle (InstancedMesh de jeu3d, découpés comme dans jeu3d)")
 	assert_eq(W.v4.D.col.circles.size() + W.v4.D.col.segs.size(), 534 + 81, "collisions du village pilote")
-	assert_gt(W.v4.monde_instances, 30000, "décors du monde du jeu autour du village (kit3d)")
+	assert_gt(W.v4.monde_instances, 25000, "décors du monde du jeu dans la région de la forêt (kit3d ; P2 : limités à la région, 0–118 × 0–94 m)")
 
 func test_hauteurs_et_collisions_identiques_a_jeu3d():
 	var maxe := 0.0; var bad := 0

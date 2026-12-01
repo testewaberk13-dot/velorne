@@ -84,12 +84,15 @@ func _lore_mesh(prop: String) -> Node3D:
 ## Personnages de l'arc (NARR_NPCS) : ceux qui sont aussi habitants du village pilote (Édran, Torven, Liora) reçoivent
 ## leur rôle narratif ; les autres (Bérick, Néria, Orlan, Selyne) sont placés comme dans jeu3d. Maëlys l'artisane (PNJ du
 ## jeu, donneuse de Q002) est ajoutée à son poste du v4.
+var pending_npcs: Array = []
 func _place_npcs() -> void:
 	for d in A.npcs:
 		var n: P2Npc = w.npc(str(d.key))
 		if n == null and str(d.key).begins_with("berick"):
 			n = w.npc(str(d.key))
 		if n != null: n.narr = str(d.key); n.narr_def = d; continue
+		# P2 : un personnage placé dans une région pas encore construite (Bérick au désert) attend cette région (P6)
+		if not v4.in_region(float(d.tx) - v4.OX, float(d.ty) - v4.OZ): pending_npcs.append(str(d.key)); continue
 		var pos := _spot(float(d.tx), float(d.ty), 0.5)
 		if pos == Vector2.INF: continue
 		var npc := P2Npc.new()

@@ -116,8 +116,14 @@ func on_bridge(lx: float, lz: float) -> bool:
 	return absf(lz - float(B.z)) < float(B.w) and lx > float(B.x0) and lx < float(B.x1)
 
 ## blocked() de jeu3d (core.js), en coordonnées locales : bord, eau, cercles, segments. Renvoie le type ou "".
+## P2 : la scène couvre la région « Forêt de Sylvemousse » de jeu3d (cases 0-96 × 0-72) et les seuils de ses passages.
+const REGION_RECT := Rect2(0, 0, 97.5, 73.5)
+func in_region(lx: float, lz: float) -> bool: return REGION_RECT.has_point(Vector2(lx + OX, lz + OZ))
+
 func blocked(lx: float, lz: float, r := 0.32) -> String:
-	if Vector2(lx, lz).length() > float(D.bord): return "bord"
+	if M.is_empty():
+		if Vector2(lx, lz).length() > float(D.bord): return "bord"
+	elif not in_region(lx, lz): return "bord"
 	if not M.is_empty() and not in_v4(lx, lz):   # monde du jeu autour du village pilote : rectBlocked de jeu3d
 		var i := clampi(int(round((lx + OX - _mx0) / _mstep)), 0, _mnx - 1); var j := clampi(int(round((lz + OZ - _mz0) / _mstep)), 0, _mnz - 1)
 		return "monde" if _mblk[j * _mnx + i] == 1 else ""
@@ -307,15 +313,21 @@ func _collisions() -> void:
 					var i0 := i
 					while i < _mnx and _mblk[j * _mnx + i] == 1 and not in_v4(_mx0 + i * _mstep - OX, _mz0 + j * _mstep - OZ): i += 1
 					var xa := _mx0 + i0 * _mstep - OX - _mstep * 0.5; var xb := _mx0 + (i - 1) * _mstep - OX + _mstep * 0.5; var zz := _mz0 + j * _mstep - OZ
-					if Vector2((xa + xb) * 0.5, zz).length() < float(D.bord) + 2.0:
+					if true:
 						var bs := BoxShape3D.new(); bs.size = Vector3(xb - xa, 3.0, _mstep)
 						var bc := CollisionShape3D.new(); bc.shape = bs; bc.position = Vector3((xa + xb) * 0.5, walk_h((xa + xb) * 0.5, zz) + 1.2, zz); col_root.add_child(bc)
 				else: i += 1
-	# bord du monde : cercle de rayon 70 m (limite provisoire de la zone, en attendant le monde complet)
-	var n := 48
-	for k in n:
-		var a0 := k * TAU / n; var a1 := (k + 1) * TAU / n
-		_seg(Vector2(cos(a0), sin(a0)) * float(D.bord), Vector2(cos(a1), sin(a1)) * float(D.bord), 0.5, 40.0)
+	# P2 : bords de la région (bords de la carte et murs entre régions : dans le masque du monde) ; au-delà des seuils
+	# des deux passages de la forêt (vers le désert d'Arkhan et le marais de Grisebrume), arrêt tant que ces régions
+	# ne sont pas construites (transition gérée par RegionManager)
+	if M.is_empty():
+		var n := 48
+		for k in n:
+			var a0 := k * TAU / n; var a1 := (k + 1) * TAU / n
+			_seg(Vector2(cos(a0), sin(a0)) * float(D.bord), Vector2(cos(a1), sin(a1)) * float(D.bord), 0.5, 40.0)
+	else:
+		_seg(Vector2(REGION_RECT.end.x - OX, 0 - OZ), Vector2(REGION_RECT.end.x - OX, REGION_RECT.end.y - OZ), 0.3, 8.0)
+		_seg(Vector2(0 - OX, REGION_RECT.end.y - OZ), Vector2(REGION_RECT.end.x - OX, REGION_RECT.end.y - OZ), 0.3, 8.0)
 
 ## Perron invisible (B-02) : là où le seuil de la porte domine le terrain de plus de 0,25 m (chapelle, sur sa butte),
 ## une rampe de collision permet d'entrer, comme dans jeu3d où le héros suit la hauteur sans contrôle de pente.

@@ -475,6 +475,9 @@ func _after_ready() -> void:
 		for k in [KEY_G, KEY_ENTER]:
 			var e := InputEventKey.new(); e.physical_keycode = k; InputMap.action_add_event("p1_interact", e)
 		var j := InputEventJoypadButton.new(); j.button_index = JOY_BUTTON_BACK; InputMap.action_add_event("p1_interact", j)
+	if not InputMap.has_action("p1_carte"):
+		InputMap.add_action("p1_carte", 0.2)
+		var em := InputEventKey.new(); em.physical_keycode = KEY_M; InputMap.action_add_event("p1_carte", em)
 	if not InputMap.has_action("p1_journal"):
 		InputMap.add_action("p1_journal", 0.2)
 		var e2 := InputEventKey.new(); e2.physical_keycode = KEY_J; InputMap.action_add_event("p1_journal", e2)
@@ -488,12 +491,14 @@ func _after_ready() -> void:
 		day = P2DayNight.new(); add_child(day); day.setup(self); day.hour_changed.connect(_on_hour); _on_hour(day.h)
 		bru_life = P2BruLife.new(); add_child(bru_life); bru_life.setup(self)
 		narr = P2Narr.new(); add_child(narr); narr.setup(self)
+		_setup_regions()
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
 	super(ev)
 	if ev.is_action_pressed("p1_interact") and not ui.is_open: interact()
 	elif ev.is_action_pressed("p1_journal"): qhud.toggle_journal()
+	elif ev.is_action_pressed("p1_carte") and world_map: world_map.toggle()
 
 func nearest_npc() -> P2Npc:
 	var best: P2Npc = null; var bd := TALK_RANGE
@@ -579,11 +584,16 @@ func spawn_trial_dummies(q: P2IntroQuest) -> Array:
 var _bord_t := 0.0
 func _physics_process(_dt: float) -> void:
 	if quest == null: return
-	# limite provisoire de la zone (70 m autour de la place), en attendant le reste du monde (phase P2)
-	if not legacy_2d and v4 != null:
+	# P2 : région, zone, zone sûre, passages vers les régions voisines
+	if regions:
 		_bord_t -= _dt
-		if Vector2(hero.global_position.x - v4.OX, hero.global_position.z - v4.OZ).length() > 68.0 and _bord_t <= 0.0:
-			_bord_t = 6.0; hero.message.emit("Au-delà s'étend le reste de Vélorne : ce passage s'ouvrira avec la suite du monde.")
+		var hp := Vector2(hero.global_position.x, hero.global_position.z)
+		regions.check_player_position(hp)
+		var ps := regions.passage_at(hp)
+		if not ps.is_empty():
+			var leaving: bool = (ps.axis == "x" and hp.x > float(ps.at) + 0.6) or (ps.axis == "y" and hp.y > float(ps.at) + 0.6)
+			var key := "%s-%s" % [ps.a, ps.b]
+			if leaving and (_bord_t <= 0.0 or key != _last_ps): _bord_t = 5.0; _last_ps = key; regions.request_transition(ps, "forest")
 	var p := Vector2(hero.global_position.x, hero.global_position.z)
 	var inside := village.grow(0.5).has_point(p)
 	if not inside and not quest.has_style():
@@ -770,6 +780,7 @@ var lanterns: Array = []
 var day: P2DayNight
 func _process(_dt: float) -> void:
 	if legacy_2d or v4 == null or hero == null: return
+	_process_regions(_dt)
 	var lx := hero.global_position.x - v4.OX; var lz := hero.global_position.z - v4.OZ
 	var id := v4.building_at(lx, lz)
 	if id != inside_building:
@@ -812,3 +823,65 @@ func near_closed_door() -> Dictionary:
 		if d.out == null: continue
 		if Vector2(float(d.out.x) - lx, float(d.out.z) - lz).length() < 1.3 and (d.fake or door_locked(str(d.b))): return d
 	return {}
+
+# ------------------------------------------------------------------ architecture du monde (P2)
+var regions: RegionManager
+var _last_ps := ""
+var world_map: WorldMapUI
+var zone_banner: Label
+var _banner_t := 0.0
+var weather_rain: GPUParticles3D
+
+func _setup_regions() -> void:
+	regions = RegionManager.new(); add_child(regions)
+	regions.extra_safe = [{"id": "brumeval_garde", "n": "Brumeval", "rect": village}]   # décision 4
+	regions.built = ["forest"]
+	regions.zone_changed.connect(_on_zone)
+	regions.safe_zone_state_changed.connect(_on_safe)
+	regions.transition_requested.connect(_on_transition)
+	regions.weather_changed.connect(_on_weather)
+	world_map = WorldMapUI.new(); add_child(world_map); world_map.setup(regions, hero)
+	var cl := CanvasLayer.new(); cl.layer = 6; add_child(cl)
+	zone_banner = Label.new(); zone_banner.set_anchors_preset(Control.PRESET_CENTER_TOP); zone_banner.position = Vector2(-300, 90); zone_banner.custom_minimum_size = Vector2(600, 0)
+	zone_banner.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; zone_banner.add_theme_font_size_override("font_size", 30)
+	zone_banner.add_theme_color_override("font_outline_color", Color.BLACK); zone_banner.add_theme_constant_override("outline_size", 8); zone_banner.visible = false; cl.add_child(zone_banner)
+	regions.check_player_position(Vector2(hero.global_position.x, hero.global_position.z))
+
+## Bannière de zone (G.zoneBanner de jeu3d) à l'entrée d'une zone ou d'une région.
+func _on_zone(z: Dictionary) -> void:
+	if z.is_empty(): return
+	zone_banner.text = str(z.name); zone_banner.visible = true; _banner_t = 2.5
+
+## Bannière de zone sûre (js/phaseA.js), mots de jeu3d.
+func _on_safe(is_safe: bool, n: String) -> void:
+	hero.message.emit(("Zone sûre : %s — les monstres n'entrent pas ici" % n) if is_safe else "Tu quittes la zone sûre")
+
+## Passage vers une région voisine : les autres régions seront construites une à une (phase P6).
+func _on_transition(ps: Dictionary, target: String) -> void:
+	var r: Dictionary = regions.regions_database.get(target, {})
+	var gate_txt := " (porte fermée)" if ps.gate else ""
+	hero.message.emit("Passage vers %s%s : cette région n'est pas encore construite dans Godot." % [r.get("name", target), gate_txt])
+
+## Météo (PROPOSITION) : brume plus dense, pluie, lumière plus grise. Option d'assistance : RegionManager.assist_weather.
+func _on_weather(st: String) -> void:
+	var env: Environment = null
+	for c in get_children():
+		if c is WorldEnvironment: env = c.environment
+	if day: day.weather_fog = {"brume": 3.0, "pluie": 1.8, "orage": 2.0, "neige": 2.2, "blizzard": 4.0, "tempete": 2.5}.get(st, 1.0)
+	if not P1Mats.headless():
+		if weather_rain == null:
+			weather_rain = GPUParticles3D.new(); weather_rain.amount = 900; weather_rain.lifetime = 1.2; weather_rain.visibility_aabb = AABB(Vector3(-15, -10, -15), Vector3(30, 25, 30))
+			var pm := ParticleProcessMaterial.new(); pm.emission_shape = ParticleProcessMaterial.EMISSION_SHAPE_BOX; pm.emission_box_extents = Vector3(14, 0.5, 14)
+			pm.direction = Vector3(0.1, -1, 0); pm.spread = 3.0; pm.initial_velocity_min = 14.0; pm.initial_velocity_max = 18.0; pm.gravity = Vector3(0, -9.8, 0)
+			weather_rain.process_material = pm
+			var qm := QuadMesh.new(); qm.size = Vector2(0.02, 0.5); var mm := StandardMaterial3D.new(); mm.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+			mm.albedo_color = Color(0.75, 0.82, 0.95, 0.5); mm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; mm.billboard_mode = BaseMaterial3D.BILLBOARD_FIXED_Y; qm.material = mm
+			weather_rain.draw_pass_1 = qm; add_child(weather_rain)
+		weather_rain.emitting = st in ["pluie", "orage", "tempete"]
+	hero.message.emit("Météo : " + {"clair": "temps clair", "brume": "la brume se lève", "pluie": "il pleut", "orage": "l'orage gronde", "tempete": "tempête"}.get(st, st))
+
+func _process_regions(dt: float) -> void:
+	if zone_banner and _banner_t > 0.0:
+		_banner_t -= dt
+		if _banner_t <= 0.0: zone_banner.visible = false
+	if weather_rain: weather_rain.global_position = hero.global_position + Vector3(0, 12, 0)

@@ -76,7 +76,10 @@ func test_garde_bloque_la_sortie_sans_formation():
 	assert_lt(W.hero.global_position.z, W.village.end.y + 0.6, "renvoyé dans le village (z = %.2f)" % W.hero.global_position.z)
 	W.quest.step = P2IntroQuest.DONE
 	Input.action_press("p1_forward"); await wait_physics_frames(120); Input.action_release("p1_forward")
-	assert_gt(W.hero.global_position.z, W.village.end.y + 1.0, "sortie libre après la formation (z = %.2f)" % W.hero.global_position.z)
+	# P2 : la route du sud mène au passage vers le Marais (y = 72, x 42–54) ; le Marais n'est pas encore construit, le héros
+	# franchit le poste du garde, atteint le seuil du passage et reçoit le message de transition.
+	assert_gt(W.hero.global_position.z, W.village.end.y + 0.5, "sortie libre après la formation (z = %.2f)" % W.hero.global_position.z)
+	assert_string_contains("\n".join(W.hud._lines), "Passage vers Marais", "message du passage vers la région voisine")
 
 func test_mannequin_hors_style_ne_compte_pas():
 	W.quest.accept(); W.set_magic("feu", 1); W.quest.step = 3

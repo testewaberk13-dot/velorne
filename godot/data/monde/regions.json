@@ -1,0 +1,1340 @@
+{
+ "source": "jeu3d.html (sprint1/v2.1) en cours d'exécution",
+ "map": {
+  "w": 288,
+  "h": 504
+ },
+ "zones": [
+  {
+   "idx": 0,
+   "id": "village",
+   "name": "Village de Brumeval",
+   "x0": 21,
+   "y0": 31,
+   "x1": 65,
+   "y1": 72,
+   "music": "village",
+   "dark": 0
+  },
+  {
+   "idx": 1,
+   "id": "village",
+   "name": "Village de Brumeval",
+   "x0": 65,
+   "y0": 46,
+   "x1": 72,
+   "y1": 72,
+   "music": "village",
+   "dark": 0
+  },
+  {
+   "idx": 2,
+   "id": "boss",
+   "name": "Clairière du Chef Orc",
+   "x0": 36,
+   "y0": 0,
+   "x1": 62,
+   "y1": 14,
+   "music": "boss",
+   "dark": 0.25
+  },
+  {
+   "idx": 3,
+   "id": "ruins",
+   "name": "Cimetière oublié",
+   "x0": 6,
+   "y0": 4,
+   "x1": 30,
+   "y1": 24,
+   "music": "forest",
+   "dark": 0.35
+  },
+  {
+   "idx": 4,
+   "id": "camp",
+   "name": "Camp gobelin",
+   "x0": 66,
+   "y0": 24,
+   "x1": 92,
+   "y1": 44,
+   "music": "forest",
+   "dark": 0.18
+  },
+  {
+   "idx": 5,
+   "id": "desert",
+   "name": "Désert d'Arkhan",
+   "x0": 96,
+   "y0": 0,
+   "x1": 192,
+   "y1": 72,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "idx": 6,
+   "id": "neige",
+   "name": "Pics de Givrenuit",
+   "x0": 192,
+   "y0": 0,
+   "x1": 288,
+   "y1": 72,
+   "music": "forest",
+   "dark": 0.1
+  },
+  {
+   "idx": 7,
+   "id": "marais",
+   "name": "Marais de Grisebrume",
+   "x0": 0,
+   "y0": 72,
+   "x1": 96,
+   "y1": 144,
+   "music": "forest",
+   "dark": 0.14
+  },
+  {
+   "idx": 8,
+   "id": "volcan",
+   "name": "Cratère de Cendrefeu",
+   "x0": 96,
+   "y0": 72,
+   "x1": 192,
+   "y1": 144,
+   "music": "forest",
+   "dark": 0.04
+  },
+  {
+   "idx": 9,
+   "id": "citadelle",
+   "name": "Citadelle de Malvorak",
+   "x0": 192,
+   "y0": 72,
+   "x1": 288,
+   "y1": 144,
+   "music": "forest",
+   "dark": 0.18
+  },
+  {
+   "idx": 10,
+   "id": "cote",
+   "name": "Côte des Épaves",
+   "x0": 0,
+   "y0": 144,
+   "x1": 96,
+   "y1": 216,
+   "music": "forest",
+   "dark": 0.02
+  },
+  {
+   "idx": 11,
+   "id": "plaines",
+   "name": "Plaines d'Or",
+   "x0": 96,
+   "y0": 144,
+   "x1": 192,
+   "y1": 216,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "idx": 12,
+   "id": "cristal",
+   "name": "Forêt de Cristal",
+   "x0": 192,
+   "y0": 144,
+   "x1": 288,
+   "y1": 216,
+   "music": "forest",
+   "dark": 0.12
+  },
+  {
+   "idx": 13,
+   "id": "jungle",
+   "name": "Jungle Sangvert",
+   "x0": 0,
+   "y0": 216,
+   "x1": 96,
+   "y1": 288,
+   "music": "forest",
+   "dark": 0.16
+  },
+  {
+   "idx": 14,
+   "id": "oasis",
+   "name": "Oasis des Mirages",
+   "x0": 96,
+   "y0": 216,
+   "x1": 192,
+   "y1": 288,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "idx": 15,
+   "id": "monts",
+   "name": "Monts de Fer",
+   "x0": 192,
+   "y0": 216,
+   "x1": 288,
+   "y1": 288,
+   "music": "forest",
+   "dark": 0.08
+  },
+  {
+   "idx": 16,
+   "id": "hurlevents",
+   "name": "Hurlevents",
+   "x0": 0,
+   "y0": 288,
+   "x1": 96,
+   "y1": 360,
+   "music": "forest",
+   "dark": 0.06
+  },
+  {
+   "idx": 17,
+   "id": "ombres",
+   "name": "Vallée des Ombres",
+   "x0": 96,
+   "y0": 288,
+   "x1": 192,
+   "y1": 360,
+   "music": "forest",
+   "dark": 0.32
+  },
+  {
+   "idx": 18,
+   "id": "fjord",
+   "name": "Fjord des Baleines",
+   "x0": 192,
+   "y0": 288,
+   "x1": 288,
+   "y1": 360,
+   "music": "forest",
+   "dark": 0.08
+  },
+  {
+   "idx": 19,
+   "id": "archipel",
+   "name": "Archipel des Sirènes",
+   "x0": 0,
+   "y0": 360,
+   "x1": 96,
+   "y1": 432,
+   "music": "forest",
+   "dark": 0.02
+  },
+  {
+   "idx": 20,
+   "id": "aether",
+   "name": "Îles flottantes d'Aether",
+   "x0": 96,
+   "y0": 360,
+   "x1": 192,
+   "y1": 432,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "idx": 21,
+   "id": "corrompues",
+   "name": "Terres Corrompues",
+   "x0": 192,
+   "y0": 360,
+   "x1": 288,
+   "y1": 432,
+   "music": "forest",
+   "dark": 0.36
+  },
+  {
+   "idx": 22,
+   "id": "mines",
+   "name": "Mines de Mithral",
+   "x0": 0,
+   "y0": 432,
+   "x1": 96,
+   "y1": 504,
+   "music": "forest",
+   "dark": 0.5
+  },
+  {
+   "idx": 23,
+   "id": "lave",
+   "name": "Cavernes de Lave",
+   "x0": 96,
+   "y0": 432,
+   "x1": 192,
+   "y1": 504,
+   "music": "forest",
+   "dark": 0.42
+  },
+  {
+   "idx": 24,
+   "id": "temple",
+   "name": "Temple Enfoui",
+   "x0": 192,
+   "y0": 432,
+   "x1": 288,
+   "y1": 504,
+   "music": "forest",
+   "dark": 0.48
+  },
+  {
+   "idx": 25,
+   "id": "forest",
+   "name": "Forêt de Sylvemousse",
+   "x0": 0,
+   "y0": 0,
+   "x1": 96,
+   "y1": 72,
+   "music": "forest",
+   "dark": 0.18
+  }
+ ],
+ "regions": [
+  "desert",
+  "neige",
+  "marais",
+  "volcan",
+  "citadelle",
+  "cote",
+  "plaines",
+  "cristal",
+  "jungle",
+  "oasis",
+  "monts",
+  "hurlevents",
+  "ombres",
+  "fjord",
+  "archipel",
+  "aether",
+  "corrompues",
+  "mines",
+  "lave",
+  "temple",
+  "forest"
+ ],
+ "walls": [
+  [
+   95,
+   0,
+   97,
+   28
+  ],
+  [
+   95,
+   40,
+   97,
+   72
+  ],
+  [
+   0,
+   71,
+   42,
+   73
+  ],
+  [
+   54,
+   71,
+   96,
+   73
+  ],
+  [
+   191,
+   0,
+   193,
+   30
+  ],
+  [
+   191,
+   42,
+   193,
+   72
+  ],
+  [
+   96,
+   71,
+   140,
+   73
+  ],
+  [
+   152,
+   71,
+   192,
+   73
+  ],
+  [
+   192,
+   71,
+   288,
+   73
+  ],
+  [
+   95,
+   72,
+   97,
+   100
+  ],
+  [
+   95,
+   112,
+   97,
+   144
+  ],
+  [
+   191,
+   72,
+   193,
+   100
+  ],
+  [
+   191,
+   112,
+   193,
+   144
+  ],
+  [
+   0,
+   143,
+   42,
+   145
+  ],
+  [
+   54,
+   143,
+   140,
+   145
+  ],
+  [
+   152,
+   143,
+   288,
+   145
+  ],
+  [
+   95,
+   145,
+   97,
+   172
+  ],
+  [
+   95,
+   184,
+   97,
+   216
+  ],
+  [
+   191,
+   145,
+   193,
+   172
+  ],
+  [
+   191,
+   184,
+   193,
+   216
+  ],
+  [
+   0,
+   215,
+   42,
+   217
+  ],
+  [
+   54,
+   215,
+   140,
+   217
+  ],
+  [
+   152,
+   215,
+   236,
+   217
+  ],
+  [
+   248,
+   215,
+   288,
+   217
+  ],
+  [
+   95,
+   217,
+   97,
+   244
+  ],
+  [
+   95,
+   256,
+   97,
+   288
+  ],
+  [
+   191,
+   217,
+   193,
+   244
+  ],
+  [
+   191,
+   256,
+   193,
+   288
+  ],
+  [
+   0,
+   287,
+   42,
+   289
+  ],
+  [
+   54,
+   287,
+   140,
+   289
+  ],
+  [
+   152,
+   287,
+   236,
+   289
+  ],
+  [
+   248,
+   287,
+   288,
+   289
+  ],
+  [
+   95,
+   289,
+   97,
+   316
+  ],
+  [
+   95,
+   328,
+   97,
+   360
+  ],
+  [
+   191,
+   289,
+   193,
+   316
+  ],
+  [
+   191,
+   328,
+   193,
+   360
+  ],
+  [
+   0,
+   359,
+   42,
+   361
+  ],
+  [
+   54,
+   359,
+   140,
+   361
+  ],
+  [
+   152,
+   359,
+   236,
+   361
+  ],
+  [
+   248,
+   359,
+   288,
+   361
+  ],
+  [
+   95,
+   361,
+   97,
+   432
+  ],
+  [
+   191,
+   361,
+   193,
+   432
+  ],
+  [
+   0,
+   431,
+   42,
+   433
+  ],
+  [
+   54,
+   431,
+   140,
+   433
+  ],
+  [
+   152,
+   431,
+   236,
+   433
+  ],
+  [
+   248,
+   431,
+   288,
+   433
+  ],
+  [
+   95,
+   433,
+   97,
+   460
+  ],
+  [
+   95,
+   472,
+   97,
+   504
+  ],
+  [
+   191,
+   433,
+   193,
+   460
+  ],
+  [
+   191,
+   472,
+   193,
+   504
+  ]
+ ],
+ "gate": [
+  191,
+  100,
+  193,
+  112
+ ],
+ "travel": [
+  {
+   "id": "brumeval",
+   "name": "Village de Brumeval",
+   "x": 48,
+   "y": 66
+  },
+  {
+   "id": "arkhan",
+   "name": "Camp d'Arkhan (désert)",
+   "x": 113,
+   "y": 37
+  },
+  {
+   "id": "vasebourg",
+   "name": "Vasebourg (marais)",
+   "x": 48,
+   "y": 89
+  },
+  {
+   "id": "givrenuit",
+   "name": "Village d'Orélia (Pics de Givrenuit)",
+   "x": 210,
+   "y": 39
+  },
+  {
+   "id": "cendrefeu",
+   "name": "Forge de Cendrefeu (volcan)",
+   "x": 112,
+   "y": 107
+  },
+  {
+   "id": "citadelle",
+   "name": "Entrée de la Citadelle",
+   "x": 206,
+   "y": 108
+  },
+  {
+   "id": "portepave",
+   "name": "Port-Épave (Côte des Épaves)",
+   "x": 40,
+   "y": 173
+  },
+  {
+   "id": "bles",
+   "name": "Hameau des Blés (Plaines d'Or)",
+   "x": 140,
+   "y": 169
+  },
+  {
+   "id": "lumen",
+   "name": "Sanctuaire de Lumen (Forêt de Cristal)",
+   "x": 214,
+   "y": 182
+  },
+  {
+   "id": "sangvert",
+   "name": "Camp de Sangvert (Jungle)",
+   "x": 40,
+   "y": 245
+  },
+  {
+   "id": "mirages",
+   "name": "Oasis des Mirages",
+   "x": 140,
+   "y": 247
+  },
+  {
+   "id": "haldor",
+   "name": "Forteresse de Haldor (Monts de Fer)",
+   "x": 236,
+   "y": 248
+  },
+  {
+   "id": "refuge",
+   "name": "Refuge des Vents (Hurlevents)",
+   "x": 40,
+   "y": 317
+  },
+  {
+   "id": "morwen",
+   "name": "Veille de Morwen (Vallée des Ombres)",
+   "x": 140,
+   "y": 317
+  },
+  {
+   "id": "maelor",
+   "name": "Port de Maelor (Fjord des Baleines)",
+   "x": 236,
+   "y": 320
+  },
+  {
+   "id": "vess",
+   "name": "Village de Vess (Archipel des Sirènes)",
+   "x": 40,
+   "y": 389
+  },
+  {
+   "id": "eshara",
+   "name": "Sanctuaire d'Aether (Îles flottantes)",
+   "x": 140,
+   "y": 389
+  },
+  {
+   "id": "drazek",
+   "name": "Dernier bastion (Terres Corrompues)",
+   "x": 236,
+   "y": 391
+  },
+  {
+   "id": "mineurs",
+   "name": "Camp des mineurs (Mines de Mithral)",
+   "x": 40,
+   "y": 461
+  },
+  {
+   "id": "forgesout",
+   "name": "Forge souterraine (Cavernes de Lave)",
+   "x": 140,
+   "y": 461
+  },
+  {
+   "id": "fouilles",
+   "name": "Fouilles du Temple Enfoui",
+   "x": 236,
+   "y": 463
+  }
+ ],
+ "safe_zones": [
+  {
+   "id": "brumeval",
+   "n": "Brumeval",
+   "rect": [
+    26,
+    48,
+    72,
+    72
+   ]
+  },
+  {
+   "id": "arkhan",
+   "n": "Camp d'Arkhan",
+   "c": [
+    113,
+    35
+   ],
+   "r": 8
+  },
+  {
+   "id": "vasebourg",
+   "n": "Vasebourg",
+   "c": [
+    48,
+    87
+   ],
+   "r": 7
+  },
+  {
+   "id": "orelia",
+   "n": "Village d'Orélia",
+   "c": [
+    210,
+    37
+   ],
+   "r": 7
+  },
+  {
+   "id": "cendrefeu",
+   "n": "Forge de Cendrefeu",
+   "c": [
+    113,
+    106
+   ],
+   "r": 7
+  },
+  {
+   "id": "portepave",
+   "n": "Port-Épave",
+   "c": [
+    40,
+    170
+   ],
+   "r": 8
+  },
+  {
+   "id": "bles",
+   "n": "Hameau des Blés",
+   "c": [
+    140,
+    166
+   ],
+   "r": 8
+  },
+  {
+   "id": "lumen",
+   "n": "Sanctuaire de Lumen",
+   "c": [
+    214,
+    178
+   ],
+   "r": 7
+  },
+  {
+   "id": "sangvert",
+   "n": "Camp de Sangvert",
+   "c": [
+    40,
+    242
+   ],
+   "r": 7
+  },
+  {
+   "id": "mirages",
+   "n": "Oasis des Mirages",
+   "c": [
+    140,
+    244
+   ],
+   "r": 8
+  },
+  {
+   "id": "haldor",
+   "n": "Forteresse de Haldor",
+   "c": [
+    236,
+    244
+   ],
+   "r": 8
+  },
+  {
+   "id": "refuge",
+   "n": "Refuge des Vents",
+   "c": [
+    40,
+    314
+   ],
+   "r": 7
+  },
+  {
+   "id": "morwen",
+   "n": "Veille de Morwen",
+   "c": [
+    140,
+    314
+   ],
+   "r": 7
+  },
+  {
+   "id": "maelor",
+   "n": "Port de Maelor",
+   "c": [
+    236,
+    316
+   ],
+   "r": 8
+  },
+  {
+   "id": "vess",
+   "n": "Village de Vess",
+   "c": [
+    40,
+    386
+   ],
+   "r": 7
+  },
+  {
+   "id": "eshara",
+   "n": "Sanctuaire d'Aether",
+   "c": [
+    140,
+    386
+   ],
+   "r": 7
+  },
+  {
+   "id": "drazek",
+   "n": "Dernier bastion",
+   "c": [
+    236,
+    388
+   ],
+   "r": 7
+  },
+  {
+   "id": "mineurs",
+   "n": "Camp des mineurs",
+   "c": [
+    40,
+    458
+   ],
+   "r": 7
+  },
+  {
+   "id": "forgesout",
+   "n": "Forge souterraine",
+   "c": [
+    140,
+    458
+   ],
+   "r": 7
+  },
+  {
+   "id": "fouilles",
+   "n": "Fouilles du Temple Enfoui",
+   "c": [
+    236,
+    460
+   ],
+   "r": 7
+  }
+ ],
+ "bosses": [
+  {
+   "kind": "boss_orc_chief",
+   "name": "Grakhul, Chef de guerre orc",
+   "x": 48,
+   "y": 7,
+   "lvl": null
+  },
+  {
+   "kind": "boss_sultan",
+   "name": "Sultan Zahrak, roi des sables",
+   "x": 150,
+   "y": 30,
+   "lvl": null
+  },
+  {
+   "kind": "boss_neige",
+   "name": "Kragh l'Alpha blanc",
+   "x": 262,
+   "y": 26,
+   "lvl": null
+  },
+  {
+   "kind": "boss_marais",
+   "name": "Mère Grisebrume, reine du marais",
+   "x": 44,
+   "y": 127,
+   "lvl": null
+  },
+  {
+   "kind": "boss_volcan",
+   "name": "Ignaroth, gardien de braise",
+   "x": 150,
+   "y": 126,
+   "lvl": null
+  },
+  {
+   "kind": "boss_malvorak",
+   "name": "Malvorak, Seigneur démon",
+   "x": 246,
+   "y": 108,
+   "lvl": null
+  },
+  {
+   "kind": "boss_cote",
+   "name": "Capitaine Morne, le noyé",
+   "x": 74,
+   "y": 184,
+   "lvl": null
+  },
+  {
+   "kind": "boss_plaines",
+   "name": "Bralok, roi des brigands",
+   "x": 176,
+   "y": 200,
+   "lvl": null
+  },
+  {
+   "kind": "boss_cristal",
+   "name": "Lumenor, colosse de cristal",
+   "x": 270,
+   "y": 190,
+   "lvl": null
+  },
+  {
+   "kind": "boss_jungle",
+   "name": "Ssyrath, reine-serpent",
+   "x": 24,
+   "y": 268,
+   "lvl": null
+  },
+  {
+   "kind": "boss_oasis",
+   "name": "Azhar, djinn des mirages",
+   "x": 176,
+   "y": 276,
+   "lvl": null
+  },
+  {
+   "kind": "boss_monts",
+   "name": "Gorvak, golem-roi des forges",
+   "x": 272,
+   "y": 272,
+   "lvl": null
+  },
+  {
+   "kind": "boss_hurlevents",
+   "name": "Skald, géant des vents",
+   "x": 24,
+   "y": 340,
+   "lvl": null
+  },
+  {
+   "kind": "boss_ombres",
+   "name": "Vaelor le Déchu",
+   "x": 176,
+   "y": 344,
+   "lvl": null
+  },
+  {
+   "kind": "boss_fjord",
+   "name": "Hrafn, roi des pillards du fjord",
+   "x": 272,
+   "y": 340,
+   "lvl": null
+  },
+  {
+   "kind": "boss_archipel",
+   "name": "Nérissa, reine des sirènes",
+   "x": 70,
+   "y": 412,
+   "lvl": null
+  },
+  {
+   "kind": "boss_aether",
+   "name": "Séraphel, gardien des îles d'Aether",
+   "x": 172,
+   "y": 414,
+   "lvl": null
+  },
+  {
+   "kind": "boss_corrompues",
+   "name": "Nyrathos, rejeton de Nyx",
+   "x": 272,
+   "y": 412,
+   "lvl": null
+  },
+  {
+   "kind": "boss_mines",
+   "name": "Durgrim, roi des mines",
+   "x": 24,
+   "y": 484,
+   "lvl": null
+  },
+  {
+   "kind": "boss_lave",
+   "name": "Pyrrhos, cœur de magma",
+   "x": 176,
+   "y": 488,
+   "lvl": null
+  },
+  {
+   "kind": "boss_temple",
+   "name": "L'Oracle enfoui",
+   "x": 272,
+   "y": 484,
+   "lvl": null
+  }
+ ],
+ "passages": [
+  {
+   "a": "desert",
+   "b": "neige",
+   "axis": "x",
+   "at": 192,
+   "from": 30,
+   "to": 42,
+   "gate": false
+  },
+  {
+   "a": "desert",
+   "b": "volcan",
+   "axis": "y",
+   "at": 72,
+   "from": 140,
+   "to": 152,
+   "gate": false
+  },
+  {
+   "a": "marais",
+   "b": "volcan",
+   "axis": "x",
+   "at": 96,
+   "from": 100,
+   "to": 112,
+   "gate": false
+  },
+  {
+   "a": "marais",
+   "b": "cote",
+   "axis": "y",
+   "at": 144,
+   "from": 42,
+   "to": 54,
+   "gate": false
+  },
+  {
+   "a": "volcan",
+   "b": "citadelle",
+   "axis": "x",
+   "at": 192,
+   "from": 100,
+   "to": 112,
+   "gate": true
+  },
+  {
+   "a": "volcan",
+   "b": "plaines",
+   "axis": "y",
+   "at": 144,
+   "from": 140,
+   "to": 152,
+   "gate": false
+  },
+  {
+   "a": "cote",
+   "b": "plaines",
+   "axis": "x",
+   "at": 96,
+   "from": 172,
+   "to": 184,
+   "gate": false
+  },
+  {
+   "a": "cote",
+   "b": "jungle",
+   "axis": "y",
+   "at": 216,
+   "from": 42,
+   "to": 54,
+   "gate": false
+  },
+  {
+   "a": "plaines",
+   "b": "cristal",
+   "axis": "x",
+   "at": 192,
+   "from": 172,
+   "to": 184,
+   "gate": false
+  },
+  {
+   "a": "plaines",
+   "b": "oasis",
+   "axis": "y",
+   "at": 216,
+   "from": 140,
+   "to": 152,
+   "gate": false
+  },
+  {
+   "a": "cristal",
+   "b": "monts",
+   "axis": "y",
+   "at": 216,
+   "from": 236,
+   "to": 248,
+   "gate": false
+  },
+  {
+   "a": "jungle",
+   "b": "oasis",
+   "axis": "x",
+   "at": 96,
+   "from": 244,
+   "to": 256,
+   "gate": false
+  },
+  {
+   "a": "jungle",
+   "b": "hurlevents",
+   "axis": "y",
+   "at": 288,
+   "from": 42,
+   "to": 54,
+   "gate": false
+  },
+  {
+   "a": "oasis",
+   "b": "monts",
+   "axis": "x",
+   "at": 192,
+   "from": 244,
+   "to": 256,
+   "gate": false
+  },
+  {
+   "a": "oasis",
+   "b": "ombres",
+   "axis": "y",
+   "at": 288,
+   "from": 140,
+   "to": 152,
+   "gate": false
+  },
+  {
+   "a": "monts",
+   "b": "fjord",
+   "axis": "y",
+   "at": 288,
+   "from": 236,
+   "to": 248,
+   "gate": false
+  },
+  {
+   "a": "hurlevents",
+   "b": "ombres",
+   "axis": "x",
+   "at": 96,
+   "from": 316,
+   "to": 328,
+   "gate": false
+  },
+  {
+   "a": "hurlevents",
+   "b": "archipel",
+   "axis": "y",
+   "at": 360,
+   "from": 42,
+   "to": 54,
+   "gate": false
+  },
+  {
+   "a": "ombres",
+   "b": "fjord",
+   "axis": "x",
+   "at": 192,
+   "from": 316,
+   "to": 328,
+   "gate": false
+  },
+  {
+   "a": "ombres",
+   "b": "aether",
+   "axis": "y",
+   "at": 360,
+   "from": 140,
+   "to": 152,
+   "gate": false
+  },
+  {
+   "a": "fjord",
+   "b": "corrompues",
+   "axis": "y",
+   "at": 360,
+   "from": 236,
+   "to": 248,
+   "gate": false
+  },
+  {
+   "a": "archipel",
+   "b": "mines",
+   "axis": "y",
+   "at": 432,
+   "from": 42,
+   "to": 54,
+   "gate": false
+  },
+  {
+   "a": "aether",
+   "b": "lave",
+   "axis": "y",
+   "at": 432,
+   "from": 140,
+   "to": 152,
+   "gate": false
+  },
+  {
+   "a": "corrompues",
+   "b": "temple",
+   "axis": "y",
+   "at": 432,
+   "from": 236,
+   "to": 248,
+   "gate": false
+  },
+  {
+   "a": "mines",
+   "b": "lave",
+   "axis": "x",
+   "at": 96,
+   "from": 460,
+   "to": 472,
+   "gate": false
+  },
+  {
+   "a": "lave",
+   "b": "temple",
+   "axis": "x",
+   "at": 192,
+   "from": 460,
+   "to": 472,
+   "gate": false
+  },
+  {
+   "a": "forest",
+   "b": "desert",
+   "axis": "x",
+   "at": 96,
+   "from": 28,
+   "to": 40,
+   "gate": false
+  },
+  {
+   "a": "forest",
+   "b": "marais",
+   "axis": "y",
+   "at": 72,
+   "from": 42,
+   "to": 54,
+   "gate": false
+  }
+ ]
+}

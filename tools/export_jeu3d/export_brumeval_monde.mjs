@@ -20,7 +20,8 @@ const res = await p.evaluate(async () => {
   const X0 = -22, Z0 = -12, X1 = 118, Z1 = 128, R = 70, OX = BR.OX, OZ = BR.OZ;
   for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) W.forceBuildAround(i * 32 + 16, j * 32 + 16);
   const chunks = [...W.CHUNKS.values()].filter(ch => ch.i <= 3 && ch.j <= 3);
-  const near = (x, z) => Math.hypot(x - OX, z - OZ) < R + 6;
+  // P2 : la scène couvre toute la région « Forêt de Sylvemousse » (0-96 × 0-72), plus une marge visible au-delà
+  const near = (x, z) => x > -20 && x < 118 && z > -10 && z < 94;
   const gGeos = [], instGroups = new Map(), statGroups = new Map(); let nInst = 0;
   const strip = g => { const gg = g.index ? g.toNonIndexed() : g.clone(); for (const a of Object.keys(gg.attributes)) if (!['position', 'normal', 'color', 'uv'].includes(a)) gg.deleteAttribute(a); if (!gg.attributes.normal) gg.computeVertexNormals(); return gg; };
   const keyOf = m => [m.type, m.color ? m.color.getHexString() : '', m.map ? m.map.uuid : '', m.transparent, m.opacity, m.vertexColors, m.side, m.alphaTest].join('|');
@@ -58,9 +59,9 @@ const res = await p.evaluate(async () => {
   for (let jj = 0; jj < NZ; jj++) { const row = []; for (let ii = 0; ii < NX; ii++) { const x = X0 + ii * STEP, z = Z0 + jj * STEP; row.push(Math.round(W.groundH(x, z) * 1000) / 1000);
     if (!BR.inWorld(x, z)) blk[jj * NX + ii] = (x < 0 || z < 0 || window.rectBlocked(x * 32 - 7, z * 32 - 4, 14, 8)) ? 1 : 0; } H.push(row); }
   // cases atteignables à pied depuis le départ du héros (48,5 ; 66) : libres (rectBlocked, ou blocked du village pilote
-  // dedans), pente ≤ 0,45 m par pas de 0,5 m (≈ 42°, limite de Godot), dans le cercle de 70 m. Sert à placer lieux et monstres.
+  // dedans ; murs entre régions compris), pente ≤ 0,45 m par pas de 0,5 m (≈ 42°, limite de Godot), dans la région forêt. Sert à placer lieux et monstres.
   const free = new Uint8Array(NX * NZ);
-  for (let jj = 0; jj < NZ; jj++) for (let ii = 0; ii < NX; ii++) { const x = X0 + ii * STEP, z = Z0 + jj * STEP; if (Math.hypot(x - OX, z - OZ) > R - 1) continue;
+  for (let jj = 0; jj < NZ; jj++) for (let ii = 0; ii < NX; ii++) { const x = X0 + ii * STEP, z = Z0 + jj * STEP; if (x < 0 || z < 0 || x > 97.5 || z > 73.5) continue;   // région forêt (+ seuils des passages)
     free[jj * NX + ii] = (x >= 0 && z >= 0 && !window.rectBlocked(x * 32 - 7, z * 32 - 4, 14, 8)) ? 1 : 0; }
   const reach = new Uint8Array(NX * NZ); const si = Math.round((48.5 - X0) / STEP), sj = Math.round((66 - Z0) / STEP); const q = [sj * NX + si]; reach[q[0]] = 1;
   while (q.length) { const k = q.pop(), ii = k % NX, jj = (k / NX) | 0; for (const [di, dj] of [[1, 0], [-1, 0], [0, 1], [0, -1]]) { const a = ii + di, c = jj + dj; if (a < 0 || c < 0 || a >= NX || c >= NZ) continue; const k2 = c * NX + a; if (reach[k2] || !free[k2]) continue; if (Math.abs(H[c][a] - H[jj][ii]) > 0.45) continue; reach[k2] = 1; q.push(k2); } }

@@ -1,0 +1,7 @@
+zone sûre : true — ["Météo : la brume se lève", "Zone sûre : Brumeval — les monstres n\'entrent pas ici"]
+capture p2a_sortie_zone_sure
+passage sud : z = 72.85 ; ["Passage vers Marais de Grisebrume : cette région n\'est pas encore construite dans Godot."]
+capture p2a_passage_marais
+passage est : x = 96.85 ; ["Passage vers Désert d\'Arkhan : cette région n\'est pas encore construite dans Godot."]
+capture p2a_passage_desert
+bannière : true Cimetière oublié
