@@ -1,0 +1,20 @@
+# Temps pour que le décor autour du héros soit complet après un déplacement soudain (100 m vers l'est, sans reconstruction forcée).
+import asyncio,os,json,time
+import common; common.ROOT=os.environ["ROOT"]
+from common import *
+PORT=int(os.environ.get("PORT","9291")); serve(PORT)
+CNT="()=>{ let n=0; V3D.scene.traverse(o=>{ if(o.isInstancedMesh) n+=o.count; else if(o.isMesh) n++; }); return n; }"
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT,vp={'width':960,'height':540})
+        await pg.evaluate("()=>{SET.gfx='moyenne'; setInterval(()=>{ if(G.dlg)G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; },100);}")
+        await pg.evaluate("()=>{ const P=G.player; P.x=150*32; P.y=30*32; }"); await pg.wait_for_timeout(25000)
+        await pg.evaluate("()=>{ G.player.x+=100*32; }"); t0=time.time(); hist=[]; last=None; stable=0
+        while time.time()-t0<240:
+            await pg.wait_for_timeout(1000); n=await pg.evaluate(CNT); hist.append(n)
+            if n==last: stable+=1
+            else: stable=0
+            last=n
+            if stable>=6: break
+        print(json.dumps({"secondes_jusqu_a_stable":round(time.time()-t0-6,1),"objets_final":last,"courbe":hist[:40]})); await b.close()
+asyncio.run(main())

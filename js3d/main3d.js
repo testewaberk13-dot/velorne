@@ -6,7 +6,7 @@
 // =====================================================================
 import { THREE, scene, camera, renderer, STATE, U, time, DAY, applyDay, buildPost, resize as resize3d, render as render3d, MOBILE, FOGU, POST, COL, RES } from '../assets/demo/v4/core.js';
 import { updateGuide3D, GUIDE3D } from './guide3d.js';
-import { updateWorld, forceBuildAround, groundH } from './world3d.js';
+import { updateWorld, forceBuildAround, groundH, CHUNKS, WPEND } from './world3d.js';
 import { BATCH } from './batch3d.js';
 import { MAP } from './kit3d.js';
 import { BRU, updateBrumeval, brumevalLights, settleNpcs } from './brumeval3d.js';
@@ -563,4 +563,4 @@ B.title3d = function () {
   render3d();
 };
 B.on = true;
-window.V3D = { VCACHE, BATCH, NM3D, GUIDE: GUIDE3D, BRULIFE, BRU, MAGIC3D, THREE, scene, camera, renderer, CAM, ACT, PROF, STATE, DAY, hour: () => HOUR, setHour: h => { HOUR = h; } };
+window.V3D = { VCACHE, BATCH, CHUNKS, WPEND, NM3D, GUIDE: GUIDE3D, BRULIFE, BRU, MAGIC3D, THREE, scene, camera, renderer, CAM, ACT, PROF, STATE, DAY, hour: () => HOUR, setHour: h => { HOUR = h; } };

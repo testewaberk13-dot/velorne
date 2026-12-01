@@ -234,7 +234,9 @@ export function updateWorld(px, pz, t) {
   const ci = Math.floor(px / CH), cj = Math.floor(pz / CH), R = 1;
   let built = 0;
   if (!WPEND.gen) for (let j = cj - R; j <= cj + R && !WPEND.gen; j++) for (let i = ci - R; i <= ci + R; i++) if (i >= 0 && j >= 0 && i * CH < MW && j * CH < MH && !CHUNKS.has(i + ',' + j)) { WPEND.gen = buildChunkGen(i, j); WPEND.key = i + ',' + j; break; }
-  if (WPEND.gen) { built = 1; const t0 = performance.now(); let r; do { r = WPEND.gen.next(); } while (!r.done && performance.now() - t0 < WPEND.budget); if (r.done) { WPEND.gen = null; WPEND.key = null; WPEND.n++; } }
+  // budget : ~3 ms à 60 i/s ; quand l'image est déjà lente, jusqu'à 15 % de sa durée (30 ms au plus), pour que les blocs n'arrivent pas trop tard
+  const tw = performance.now(), fdt = WPEND.last ? tw - WPEND.last : 16; WPEND.last = tw; const bud = Math.max(WPEND.budget, Math.min(30, fdt * 0.15));
+  if (WPEND.gen) { built = 1; const t0 = performance.now(); let r; do { r = WPEND.gen.next(); } while (!r.done && performance.now() - t0 < bud); if (r.done) { WPEND.gen = null; WPEND.key = null; WPEND.n++; } }
   const free = (k, ch) => { ch.dead = true; if (WPEND.key === k) { WPEND.gen = null; WPEND.key = null; } giFree(k, ch); scene.remove(ch.group); ch.group.traverse(o => { if (o.isInstancedMesh) o.dispose(); if (o.geometry && o.isMesh && !o.isInstancedMesh && o.geometry.userData.own) o.geometry.dispose(); }); CHUNKS.delete(k); };
   for (const [k, ch] of CHUNKS) if (Math.abs(ch.i - ci) > R + 1 || Math.abs(ch.j - cj) > R + 1) free(k, ch);
   // qualité graphique changée : les blocs sont reconstruits un par un avec la nouvelle finesse
