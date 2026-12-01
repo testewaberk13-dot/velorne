@@ -1,0 +1,1 @@
+P5 : t3d_270 363/402 (avant 363), liste à examiner identique True, erreurs [] | t_nm132 132/132, erreurs [] | narr2 44/44, après rechargement 44, erreurs [] => IDENTIQUE À AVANT

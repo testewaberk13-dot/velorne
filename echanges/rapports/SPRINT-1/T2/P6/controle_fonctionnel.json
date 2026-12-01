@@ -1,0 +1,28 @@
+{
+ "ordinateur": {
+  "pnj": 112,
+  "lointains": 110,
+  "proches": 2,
+  "temps_jeu_s": 6,
+  "images": 60,
+  "ecart_temps_pnj_lointain_max_s": 0,
+  "appels_sautes": 34650,
+  "pas_abandonnes": 0,
+  "actif": true,
+  "ticks_par_image": 6,
+  "erreurs": []
+ },
+ "telephone": {
+  "pnj": 112,
+  "lointains": 110,
+  "proches": 2,
+  "temps_jeu_s": 3,
+  "images": 60,
+  "ecart_temps_pnj_lointain_max_s": 0,
+  "appels_sautes": 17330,
+  "pas_abandonnes": 180,
+  "actif": true,
+  "ticks_par_image": 3,
+  "erreurs": []
+ }
+}

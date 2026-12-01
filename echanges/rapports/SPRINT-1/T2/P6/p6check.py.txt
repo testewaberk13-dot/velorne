@@ -1,0 +1,21 @@
+# P6 : PNJ lointains mis à jour 1 pas sur 8 (temps cumulé conservé) ; rattrapage plafonné à 3 pas par image sur écran tactile.
+import asyncio,os,json
+import common; common.ROOT=os.environ.get("ROOT","/home/claude/perf_main")
+from common import *
+import measure_js
+serve(9201)
+async def run(p,mobile):
+    b,pg,errs=await boot(p,9201,mobile=mobile)
+    await pg.evaluate("()=>{SET.gfx='basse';}"); await pg.evaluate(measure_js.JS_SETUP)
+    await pg.evaluate("__tp('volcan')"); await pg.evaluate("()=>{ setInterval(()=>{ if(G.dlg)G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; },100); }"); await pg.wait_for_timeout(3000)
+    r=await pg.evaluate("""()=>new Promise(res=>{ const P=G.player; const far=G.npcs.filter(n=>!n.comp&&(Math.abs(n.x-P.x)>1000||Math.abs(n.y-P.y)>1000)); const near=G.npcs.filter(n=>!(Math.abs(n.x-P.x)>1000||Math.abs(n.y-P.y)>1000));
+      const t0=G.t, ft0=far.map(n=>n.t+(n._pdt||0)), PL=window.PERFLOGIC||{skipped:0,dropped:0}, s0=PL.skipped, d0=PL.dropped; let frames=0;
+      const f=()=>{ frames++; if(frames<60) requestAnimationFrame(f); else { const dt=G.t-t0; const fe=far.map((n,i)=>Math.abs((n.t+(n._pdt||0))-ft0[i]-dt)); res({pnj:G.npcs.length, lointains:far.length, proches:near.length, temps_jeu_s:+dt.toFixed(2), images:frames, ecart_temps_pnj_lointain_max_s:+Math.max(0,...fe).toFixed(4), appels_sautes:PL.skipped-s0, pas_abandonnes:PL.dropped-d0, actif:!!window.PERFLOGIC, ticks_par_image:+(dt*60/frames).toFixed(2)}); } }; requestAnimationFrame(f); })""")
+    r["erreurs"]=errs[:5]; await b.close(); return r
+async def main():
+    out={}
+    async with async_playwright() as p:
+        out["ordinateur"]=await run(p,False); print(out["ordinateur"],flush=True)
+        out["telephone"]=await run(p,True); print(out["telephone"],flush=True)
+    json.dump(out,open(os.environ.get("OUT","bench/p6check.json"),"w"),ensure_ascii=False,indent=1)
+asyncio.run(main())
