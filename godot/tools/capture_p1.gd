@@ -68,6 +68,17 @@ func _initialize() -> void:
 				print("arme %s : touches %d, durée d'un coup %.2f s, allonge %.2f m" % [id, n, W.hero.weapons.swing_time(), W.hero.weapons.reach_m(false)])
 				await frames(40)
 				W.hero.global_position = Vector3(0, 0.05, -1.0)
+		"ennemis":
+			W.hero.health.max_value = 9999; W.hero.health.value = 9999; W.cam.pitch = -0.5
+			for e in W.fighters:
+				W.hero.global_position = e.global_position + Vector3(0, 0, 3.5); W.cam.yaw = 0.0
+				for i in 400:
+					await frames(1)
+					W.hero.global_position = e.global_position + Vector3(0, 0, 3.5 if e.ai.combat.kind != "melee" else 1.6)
+					if e.ai.state == EnemyAI.S.ATTACK and e.ai._t > e.ai.combat.windup * 0.5: break
+				await shot("p1_09_telegraphe_%s" % e.name.to_lower())
+				await frames(60)
+				print("%s : état %s, attaques %d, PV héros perdus %d" % [e.name, e.ai.NAMES[e.ai.state], e.ai.attacks_done, int(9999 - W.hero.hp)])
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)

@@ -32,6 +32,7 @@ func _ready() -> void:
 	cam.exclude(hero); cam.yaw = 0.0; cam.follow(hero.global_position, 0.0)
 	lock.candidates = func(): return bridge.enemies
 	_spawn_enemies()
+	_spawn_fighters()
 	hud = P1Hud.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
 	hero.message.connect(hud.log_line)
 	touch = P1Touch.new(); touch.name = "Touch"; add_child(touch); touch.setup(im, hero)
@@ -96,6 +97,28 @@ func _water(center: Vector3, size: Vector2) -> void:
 	a.body_entered.connect(func(body): if body == hero: hero.status.apply("eau", 9999.0))
 	a.body_exited.connect(func(body): if body == hero: hero.status.effects.erase("eau"))
 	add_child(a)
+
+## Les 5 ennemis de combat (P1-09) : fiches de jeu3d + profil de comportement de test.
+const COMBAT_ENEMIES := [
+	{"id": "goblin_rogue", "nom": "Gobelin", "at": Vector3(-12, 0.05, -20), "col": Color(0.4, 0.6, 0.3), "kind": "melee", "color": "jaune", "flee": 0.25},
+	{"id": "wolf_brute", "nom": "Loup", "at": Vector3(-4, 0.05, -24), "col": Color(0.4, 0.38, 0.45), "kind": "charge", "color": "bleu", "detect": 11.0},
+	{"id": "skeleton_archer", "nom": "Squelette", "at": Vector3(4, 0.05, -24), "col": Color(0.85, 0.85, 0.78), "kind": "melee", "color": "rouge", "melee_variant": true, "windup_k": 1.8},
+	{"id": "skeleton_archer", "nom": "Archer", "at": Vector3(12, 0.05, -26), "col": Color(0.7, 0.7, 0.62), "kind": "shoot", "color": "bleu", "keep": 4.0, "detect": 12.0},
+	{"id": "demon_brute", "nom": "Brute", "at": Vector3(20, 0.05, -20), "col": Color(0.45, 0.25, 0.2), "kind": "slam", "color": "rouge", "windup_k": 2.0},
+]
+var fighters: Array[P1Enemy] = []
+
+func _spawn_fighters() -> void:
+	for spec in COMBAT_ENEMIES:
+		var ed: EnemyData = (load("res://data/res/ennemis/%s.tres" % spec.id) as EnemyData).duplicate()
+		if spec.get("melee_variant", false):
+			# PROPOSITION de test : pas de squelette de mêlée dans jeu3d ; variante du squelette archer au corps à corps.
+			ed.display_name = "Squelette guerrier (test)"; ed.attack_range = 32.0; ed.windup_s = 0.4; ed.attack_cooldown_s = 1.4
+		var e := P1Enemy.new(); e.name = spec.nom; add_child(e)
+		e.setup(ed, spec.at, spec.col, false); e.hero = hero
+		bridge.register_enemy(e)
+		var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, hero, spec)
+		fighters.append(e)
 
 func _spawn_enemies() -> void:
 	var dummy_data: EnemyData = (load("res://data/res/ennemis/dummy.tres") as EnemyData).duplicate()

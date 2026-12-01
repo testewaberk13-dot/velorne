@@ -22,7 +22,7 @@ func _place(z: float) -> void:
 func test_scene_charge_heros_camera_hud():
 	assert_not_null(W.hero); assert_not_null(W.cam.cam); assert_not_null(W.hud)
 	assert_eq(W.bridge.fire_skills.size(), 10)
-	assert_eq(W.bridge.enemies.size(), 6, "3 mannequins + 3 ennemis simples")
+	assert_eq(W.bridge.enemies.size(), 11, "3 mannequins + 3 ennemis simples + 5 ennemis de combat (P1-09)")
 	assert_true(W.cam.cam.current, "caméra active")
 
 func test_les_10_sorts_se_lancent_et_touchent_en_3d():

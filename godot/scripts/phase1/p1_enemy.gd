@@ -11,6 +11,7 @@ var chase := false
 ## Mannequin d'entraînement : fixé au sol, ignore le recul.
 var immovable := false
 var hero: Node3D
+var ai  # EnemyAI (P1-09), facultatif
 var kb_vel := Vector3.ZERO
 var spawn_point := Vector3.ZERO
 var respawn_s := 6.0
@@ -65,6 +66,7 @@ func stagger(seconds: float) -> void:
 
 func on_hit(dmg: float, src: String) -> void:
 	_shown = 3.0
+	if ai: ai.on_damaged()
 	if src == "sort" or src == "arme":
 		_poise_acc += dmg; _poise_t = 2.0
 		if _poise_acc >= target.max_hp * poise_ratio and stagger_t <= 0.0 and not target.is_boss:
@@ -76,6 +78,7 @@ func step(dt: float) -> void:
 	if target.dead:
 		if _dead_t < 0.0:
 			_dead_t = 0.0; died.emit(self); collision_layer = 0
+			if ai: ai.on_death()
 		_dead_t += dt
 		scale = Vector3.ONE * max(0.05, 1.0 - _dead_t * 2.0)
 		if _dead_t > respawn_s: _respawn()
@@ -102,10 +105,13 @@ func step(dt: float) -> void:
 	if target.root_t > 0.0: st.append("Immobilisé")
 	if target.stun > 0.0: st.append("Étourdi")
 	if stagger_t > 0.0: st.append("Déséquilibré")
+	if ai: st.append(ai.NAMES[ai.state])
 	if _state_label is Label3D: _state_label.text = " · ".join(st)
-	# déplacement : recul + poursuite (vitesse du jeu web : px/s ÷ 32)
+	# déplacement : recul + IA (P1-09) ou poursuite simple (vitesse du jeu web : px/s ÷ 32)
 	var move := Vector3.ZERO
-	if chase and hero and target.root_t <= 0.0 and target.stun <= 0.0 and stagger_t <= 0.0 and freeze_t <= 0.0:
+	if ai and freeze_t <= 0.0:
+		move = ai.step(dt) + _separation()
+	elif chase and hero and target.root_t <= 0.0 and target.stun <= 0.0 and stagger_t <= 0.0 and freeze_t <= 0.0:
 		var to := hero.global_position - global_position; to.y = 0
 		if to.length() > 1.4:
 			var spd: float = data.speed / 32.0 * (0.4 if target.slow_t > 0.0 else 1.0)
@@ -115,6 +121,16 @@ func step(dt: float) -> void:
 	velocity.y = -4.0 if not is_on_floor() else 0.0
 	move_and_slide()
 	kb_vel = kb_vel.lerp(Vector3.ZERO, min(1.0, dt * 8.0))
+
+## Séparation douce entre ennemis pour éviter qu'ils se superposent.
+func _separation() -> Vector3:
+	var push := Vector3.ZERO
+	for o in get_parent().get_children():
+		if o == self or not (o is P1Enemy) or not o.is_alive(): continue
+		var d: Vector3 = global_position - o.global_position; d.y = 0
+		var l := d.length()
+		if l > 0.01 and l < 1.2: push += d / l * (1.2 - l) * 3.0
+	return push
 
 func add_knockback(kb2d: Vector2) -> void:
 	if not immovable: kb_vel += Vector3(kb2d.x, 0, kb2d.y)
