@@ -45,7 +45,7 @@ clipMat(terrain.material); for (const m of [water.mat, water.fallMat]) clipMat(m
 // végétation et décors du village pilote hors zone : instances retirées (le camp, le cimetière et le reste du monde gardent les leurs)
 const _m = new THREE.Matrix4(), _v = new THREE.Vector3();
 ROOT.traverse(o => {
-  if (o.isInstancedMesh) { let n = 0; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, _m); _v.setFromMatrixPosition(_m); if (inLocal(_v.x, _v.z)) { if (n !== i) { o.setMatrixAt(n, _m); if (o.instanceColor) { const c = new THREE.Color(); o.getColorAt(i, c); o.setColorAt(n, c); } } n++; } } o.count = n; o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; o.computeBoundingSphere && o.computeBoundingSphere(); }
+  if (o.isInstancedMesh) { let n = 0; for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, _m); _v.setFromMatrixPosition(_m); if (inLocal(_v.x, _v.z)) { if (n !== i) { o.setMatrixAt(n, _m); if (o.instanceColor) { const c = new THREE.Color(); o.getColorAt(i, c); o.setColorAt(n, c); } } n++; } } o.count = n; if (!n) o.layers.mask = 0; /* P2 : objet instancié vidé (aucun exemplaire dans la zone) : plus dessiné du tout ; avant, il coûtait un appel de dessin vide partout où le village pilote était dans le champ */ o.instanceMatrix.needsUpdate = true; if (o.instanceColor) o.instanceColor.needsUpdate = true; o.computeBoundingSphere && o.computeBoundingSphere(); }
   else if (o.isMesh && o !== terrain && o.geometry && o.parent === ROOT) { o.geometry.computeBoundingBox(); const bb = o.geometry.boundingBox; if (bb) { const cx = (bb.min.x + bb.max.x) / 2 + o.position.x, cz = (bb.min.z + bb.max.z) / 2 + o.position.z; if (bb.max.x - bb.min.x < 30 && !inLocal(cx, cz)) o.visible = false; } }
 });
 

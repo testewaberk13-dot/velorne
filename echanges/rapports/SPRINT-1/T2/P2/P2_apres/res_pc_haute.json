@@ -1,0 +1,920 @@
+{
+ "cfg": "pc_haute",
+ "date": "2026-12-01 05:59",
+ "res": {
+  "forest": {
+   "tp": [
+    85,
+    10,
+    0
+   ],
+   "exploration": {
+    "fps": 1.0,
+    "ms_moy": 1034.4,
+    "ms_p95": 1057.6,
+    "ms_max": 1106.5,
+    "draw_moy": 187,
+    "draw_max": 187,
+    "tri_moy": 1188752,
+    "longtasks": 6,
+    "lt_max": 1099,
+    "prof": {
+     "world": 9.66,
+     "actors": 1.72,
+     "fx": 0.38,
+     "render": 27.74,
+     "frame": 43.49,
+     "fps": 1,
+     "nAct": 0,
+     "fxUp": 1
+    },
+    "vc": {
+     "same": 7,
+     "hit": 0,
+     "miss": 3,
+     "nocache": 0,
+     "taille": 37
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0.2,
+      0.14
+     ],
+     "updateEnemies": [
+      0.33,
+      0.14
+     ],
+     "updateProjs": [
+      0,
+      0.14
+     ],
+     "updateFx": [
+      0,
+      0.14
+     ],
+     "updateZones": [
+      0.06,
+      0.14
+     ],
+     "updateMfx": [
+      0,
+      0.14
+     ],
+     "updateMagic3": [
+      0,
+      0.14
+     ],
+     "updateNpc": [
+      0.01,
+      16
+     ],
+     "ambientParticles": [
+      0,
+      0.14
+     ],
+     "ambientWorld": [
+      0.06,
+      0.14
+     ],
+     "tick": [
+      0.74,
+      0.14
+     ],
+     "render": [
+      8.69,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 130,
+    "geo": 699,
+    "tex": 56,
+    "progs": 155,
+    "scene": {
+     "obj": 1708,
+     "vis": 1243,
+     "mesh": 441,
+     "inst": 658,
+     "instN": 16555,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 5,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 393,
+     "parts": 14,
+     "mfx": 0,
+     "proj": 0,
+     "zone": "forest",
+     "weather": null
+    }
+   },
+   "combat": {
+    "fps": 0.8,
+    "ms_moy": 1217.7,
+    "ms_p95": 1214.2,
+    "ms_max": 1240.8,
+    "draw_moy": 226,
+    "draw_max": 226,
+    "tri_moy": 1189616,
+    "longtasks": 6,
+    "lt_max": 1274,
+    "prof": {
+     "world": 4.25,
+     "actors": 1.29,
+     "fx": 0.78,
+     "render": 16,
+     "frame": 24.52,
+     "fps": 1,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 54,
+     "hit": 0,
+     "miss": 0,
+     "nocache": 0,
+     "taille": 44
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0,
+      0
+     ],
+     "updateEnemies": [
+      0,
+      0
+     ],
+     "updateProjs": [
+      0,
+      0
+     ],
+     "updateFx": [
+      0,
+      0
+     ],
+     "updateZones": [
+      0,
+      0
+     ],
+     "updateMfx": [
+      0,
+      0
+     ],
+     "updateMagic3": [
+      0,
+      0
+     ],
+     "updateNpc": [
+      0,
+      0
+     ],
+     "ambientParticles": [
+      0,
+      0
+     ],
+     "ambientWorld": [
+      0,
+      0
+     ],
+     "tick": [
+      0,
+      0
+     ],
+     "render": [
+      14.88,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 149,
+    "geo": 708,
+    "tex": 65,
+    "progs": 155,
+    "scene": {
+     "obj": 1733,
+     "vis": 1269,
+     "mesh": 459,
+     "inst": 666,
+     "instN": 16619,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 6,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 401,
+     "parts": 28,
+     "mfx": 0,
+     "proj": 0,
+     "zone": "forest",
+     "weather": null,
+     "casts": [
+      1,
+      1
+     ]
+    },
+    "kinds": [
+     "slime",
+     "bee",
+     "snake",
+     "bat",
+     "skeleton_archer",
+     "goblin_rogue",
+     "orc_warrior",
+     "wolf_brute",
+     "lizard_spearman",
+     "dark_mage",
+     "eyeball",
+     "demon_brute"
+    ]
+   }
+  },
+  "marais": {
+   "tp": [
+    48,
+    108,
+    0
+   ],
+   "exploration": {
+    "fps": 1.3,
+    "ms_moy": 750.6,
+    "ms_p95": 785.1,
+    "ms_max": 807.7,
+    "draw_moy": 648,
+    "draw_max": 658,
+    "tri_moy": 873381,
+    "longtasks": 8,
+    "lt_max": 781,
+    "prof": {
+     "world": 4.75,
+     "actors": 0.88,
+     "fx": 0.58,
+     "render": 12.43,
+     "frame": 19.66,
+     "fps": 1.26,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 10,
+     "hit": 0,
+     "miss": 0,
+     "nocache": 0,
+     "taille": 59
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0.06,
+      0.1
+     ],
+     "updateEnemies": [
+      0.12,
+      0.1
+     ],
+     "updateProjs": [
+      0,
+      0.1
+     ],
+     "updateFx": [
+      0,
+      0.1
+     ],
+     "updateZones": [
+      0.03,
+      0.1
+     ],
+     "updateMfx": [
+      0,
+      0.1
+     ],
+     "updateMagic3": [
+      0.01,
+      0.1
+     ],
+     "updateNpc": [
+      0,
+      11.2
+     ],
+     "ambientParticles": [
+      0,
+      0.1
+     ],
+     "ambientWorld": [
+      0.01,
+      0.1
+     ],
+     "tick": [
+      0.26,
+      0.1
+     ],
+     "render": [
+      17.25,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 117,
+    "geo": 738,
+    "tex": 72,
+    "progs": 155,
+    "scene": {
+     "obj": 1690,
+     "vis": 1222,
+     "mesh": 436,
+     "inst": 667,
+     "instN": 14367,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 5,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 393,
+     "parts": 28,
+     "mfx": 0,
+     "proj": 0,
+     "zone": "marais",
+     "weather": null
+    }
+   },
+   "combat": {
+    "fps": 0.8,
+    "ms_moy": 1319.1,
+    "ms_p95": 1314.4,
+    "ms_max": 1337.9,
+    "draw_moy": 698,
+    "draw_max": 698,
+    "tri_moy": 1212838,
+    "longtasks": 6,
+    "lt_max": 1354,
+    "prof": {
+     "world": 5.51,
+     "actors": 0.78,
+     "fx": 0.49,
+     "render": 11.62,
+     "frame": 19.37,
+     "fps": 1,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 54,
+     "hit": 0,
+     "miss": 0,
+     "nocache": 0,
+     "taille": 64
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0,
+      0
+     ],
+     "updateEnemies": [
+      0,
+      0
+     ],
+     "updateProjs": [
+      0,
+      0
+     ],
+     "updateFx": [
+      0,
+      0
+     ],
+     "updateZones": [
+      0,
+      0
+     ],
+     "updateMfx": [
+      0,
+      0
+     ],
+     "updateMagic3": [
+      0,
+      0
+     ],
+     "updateNpc": [
+      0,
+      0
+     ],
+     "ambientParticles": [
+      0,
+      0
+     ],
+     "ambientWorld": [
+      0,
+      0
+     ],
+     "tick": [
+      0,
+      0
+     ],
+     "render": [
+      19.13,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 112,
+    "geo": 751,
+    "tex": 80,
+    "progs": 155,
+    "scene": {
+     "obj": 1736,
+     "vis": 1269,
+     "mesh": 465,
+     "inst": 677,
+     "instN": 18318,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 5,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 401,
+     "parts": 28,
+     "mfx": 0,
+     "proj": 0,
+     "zone": "marais",
+     "weather": null,
+     "casts": [
+      0,
+      0
+     ]
+    },
+    "kinds": [
+     "gelee_toxique",
+     "moustique",
+     "ombre_marais",
+     "lezard_marais",
+     "revenant"
+    ]
+   }
+  },
+  "village": {
+   "tp": [
+    48,
+    60,
+    0
+   ],
+   "exploration": {
+    "fps": 1.1,
+    "ms_moy": 939.5,
+    "ms_p95": 966.5,
+    "ms_max": 1013.8,
+    "draw_moy": 737,
+    "draw_max": 737,
+    "tri_moy": 1529883,
+    "longtasks": 6,
+    "lt_max": 994,
+    "prof": {
+     "world": 5.23,
+     "actors": 1.08,
+     "fx": 0.99,
+     "render": 12.67,
+     "frame": 21.58,
+     "fps": 1.03,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 8,
+     "hit": 0,
+     "miss": 0,
+     "nocache": 0,
+     "taille": 91
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0.07,
+      0.13
+     ],
+     "updateEnemies": [
+      0.21,
+      0.13
+     ],
+     "updateProjs": [
+      0,
+      0.13
+     ],
+     "updateFx": [
+      0,
+      0.13
+     ],
+     "updateZones": [
+      0.04,
+      0.13
+     ],
+     "updateMfx": [
+      0,
+      0.13
+     ],
+     "updateMagic3": [
+      0,
+      0.13
+     ],
+     "updateNpc": [
+      0.01,
+      14
+     ],
+     "ambientParticles": [
+      0,
+      0.13
+     ],
+     "ambientWorld": [
+      0.01,
+      0.13
+     ],
+     "tick": [
+      0.41,
+      0.13
+     ],
+     "render": [
+      26.35,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 114,
+    "geo": 762,
+    "tex": 84,
+    "progs": 155,
+    "scene": {
+     "obj": 1781,
+     "vis": 1343,
+     "mesh": 495,
+     "inst": 711,
+     "instN": 29012,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 9,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 393,
+     "parts": 29,
+     "mfx": 0,
+     "proj": 0,
+     "zone": "village",
+     "weather": null
+    }
+   },
+   "combat": {
+    "fps": 0.7,
+    "ms_moy": 1537.2,
+    "ms_p95": 1519.5,
+    "ms_max": 1555,
+    "draw_moy": 819,
+    "draw_max": 819,
+    "tri_moy": 2024888,
+    "longtasks": 3,
+    "lt_max": 1789,
+    "prof": {
+     "world": 3.55,
+     "actors": 1.25,
+     "fx": 0.71,
+     "render": 13.88,
+     "frame": 21.21,
+     "fps": 1,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 45,
+     "hit": 0,
+     "miss": 0,
+     "nocache": 0,
+     "taille": 96
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0,
+      0
+     ],
+     "updateEnemies": [
+      0,
+      0
+     ],
+     "updateProjs": [
+      0,
+      0
+     ],
+     "updateFx": [
+      0,
+      0
+     ],
+     "updateZones": [
+      0,
+      0
+     ],
+     "updateMfx": [
+      0,
+      0
+     ],
+     "updateMagic3": [
+      0,
+      0
+     ],
+     "updateNpc": [
+      0,
+      0
+     ],
+     "ambientParticles": [
+      0,
+      0
+     ],
+     "ambientWorld": [
+      0,
+      0
+     ],
+     "tick": [
+      0,
+      0
+     ],
+     "render": [
+      21.62,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 112,
+    "geo": 771,
+    "tex": 92,
+    "progs": 155,
+    "scene": {
+     "obj": 1864,
+     "vis": 1444,
+     "mesh": 547,
+     "inst": 739,
+     "instN": 36317,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 9,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 401,
+     "parts": 30,
+     "mfx": 0,
+     "proj": 0,
+     "zone": "village",
+     "weather": null,
+     "casts": [
+      0,
+      0
+     ]
+    },
+    "kinds": [
+     "slime"
+    ]
+   }
+  },
+  "volcan": {
+   "tp": [
+    144,
+    108,
+    0
+   ],
+   "exploration": {
+    "fps": 2.8,
+    "ms_moy": 355.3,
+    "ms_p95": 391.5,
+    "ms_max": 414.3,
+    "draw_moy": 188,
+    "draw_max": 195,
+    "tri_moy": 524462,
+    "longtasks": 17,
+    "lt_max": 414,
+    "prof": {
+     "world": 6.72,
+     "actors": 0.54,
+     "fx": 0.46,
+     "render": 8.67,
+     "frame": 17.21,
+     "fps": 2.71,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 21,
+     "hit": 2,
+     "miss": 8,
+     "nocache": 0,
+     "taille": 96
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0.09,
+      0.28
+     ],
+     "updateEnemies": [
+      0.37,
+      0.28
+     ],
+     "updateProjs": [
+      0,
+      0.28
+     ],
+     "updateFx": [
+      0.01,
+      0.28
+     ],
+     "updateZones": [
+      0.06,
+      0.28
+     ],
+     "updateMfx": [
+      0,
+      0.28
+     ],
+     "updateMagic3": [
+      0,
+      0.28
+     ],
+     "updateNpc": [
+      0.02,
+      31.11
+     ],
+     "ambientParticles": [
+      0,
+      0.28
+     ],
+     "ambientWorld": [
+      0.07,
+      0.28
+     ],
+     "tick": [
+      0.67,
+      0.28
+     ],
+     "render": [
+      18.72,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 117,
+    "geo": 764,
+    "tex": 68,
+    "progs": 156,
+    "scene": {
+     "obj": 1704,
+     "vis": 1260,
+     "mesh": 442,
+     "inst": 699,
+     "instN": 11102,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 7,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 393,
+     "parts": 34,
+     "mfx": 1,
+     "proj": 0,
+     "zone": "volcan",
+     "weather": null
+    }
+   },
+   "combat": {
+    "fps": 1.3,
+    "ms_moy": 779.4,
+    "ms_p95": 798.7,
+    "ms_max": 826.5,
+    "draw_moy": 259,
+    "draw_max": 262,
+    "tri_moy": 636750,
+    "longtasks": 8,
+    "lt_max": 850,
+    "prof": {
+     "world": 5.77,
+     "actors": 1.65,
+     "fx": 0.62,
+     "render": 9.39,
+     "frame": 18.48,
+     "fps": 1.29,
+     "nAct": 0,
+     "fxUp": 2
+    },
+    "vc": {
+     "same": 73,
+     "hit": 1,
+     "miss": 7,
+     "nocache": 0,
+     "taille": 96
+    },
+    "wrap_ms_par_image": {
+     "updatePlayer": [
+      0.11,
+      0.11
+     ],
+     "updateEnemies": [
+      0.16,
+      0.11
+     ],
+     "updateProjs": [
+      0,
+      0.11
+     ],
+     "updateFx": [
+      0,
+      0.11
+     ],
+     "updateZones": [
+      0.03,
+      0.11
+     ],
+     "updateMfx": [
+      0.01,
+      0.11
+     ],
+     "updateMagic3": [
+      0.01,
+      0.11
+     ],
+     "updateNpc": [
+      0.01,
+      12.44
+     ],
+     "ambientParticles": [
+      0,
+      0.11
+     ],
+     "ambientWorld": [
+      0.04,
+      0.11
+     ],
+     "tick": [
+      0.42,
+      0.11
+     ],
+     "render": [
+      21.38,
+      1
+     ]
+    },
+    "qual": 2,
+    "heap_mo": 134,
+    "geo": 776,
+    "tex": 76,
+    "progs": 156,
+    "scene": {
+     "obj": 1773,
+     "vis": 1332,
+     "mesh": 479,
+     "inst": 723,
+     "instN": 17208,
+     "points": 3,
+     "sprite": 0,
+     "lights": 9,
+     "lightsVis": 7,
+     "shadowLights": 1,
+     "lines": 0
+    },
+    "game": {
+     "en": 401,
+     "parts": 37,
+     "mfx": 1,
+     "proj": 0,
+     "zone": "volcan",
+     "weather": null,
+     "casts": [
+      0,
+      0
+     ]
+    },
+    "kinds": [
+     "chauve_ardente",
+     "salamandre",
+     "orc_forge",
+     "elementaire",
+     "mage_cendre"
+    ]
+   }
+  }
+ },
+ "ua": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/153.0.0.0 Safari/537.36",
+ "gl": "ANGLE (Mesa, Vulkan 1.4.335 (llvmpipe (LLVM 20.1.2 256 bits) (0x00000000)), llvmpipe)",
+ "canvas": [
+  747,
+  420
+ ],
+ "errs": []
+}

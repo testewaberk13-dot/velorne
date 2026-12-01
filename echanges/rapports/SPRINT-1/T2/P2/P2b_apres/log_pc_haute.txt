@@ -1,0 +1,4 @@
+forest      zone=forest     EXP   1.1 fps p95  946.5ms draw  212 tri  553986 | CMB   0.8 fps p95 1244.3 draw  242 parts 28 mfx 0 en 401
+marais      zone=marais     EXP   1.3 fps p95  778.8ms draw  688 tri  757692 | CMB   0.7 fps p95 1321.6 draw  823 parts 30 mfx 0 en 401
+village     zone=village    EXP   1.2 fps p95  933.8ms draw  761 tri  801771 | CMB   0.7 fps p95 1323.4 draw  942 parts 30 mfx 0 en 401
+volcan      zone=volcan     EXP   3.2 fps p95  334.5ms draw  227 tri  377291 | CMB   1.3 fps p95  802.4 draw  284 parts 43 mfx 1 en 401

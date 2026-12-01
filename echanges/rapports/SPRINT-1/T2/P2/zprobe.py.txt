@@ -1,0 +1,19 @@
+import asyncio,os,json
+import common; common.ROOT=os.environ.get("ROOT","/home/claude/perf_main")
+from common import *
+import measure_js
+serve(9241)
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,9241,vp={'width':640,'height':360})
+        await pg.evaluate("()=>{SET.gfx='haute';}"); await pg.evaluate(measure_js.JS_SETUP)
+        for R in os.environ.get("REGS","marais,village,forest").split(","):
+            if R=='village': await pg.evaluate("()=>{G.player.x=48*32+16; G.player.y=60*32+16;}")
+            else: await pg.evaluate(f"__tp('{R}')")
+            await pg.wait_for_timeout(8000)
+            r=await pg.evaluate("""()=>new Promise(res=>{ const C={}; const objs=[]; let bru=null; V3D.scene.traverse(o=>{ if(o.isMesh){ o.__ob=o.onBeforeRender; o.onBeforeRender=function(){ let root=this; while(root.parent&&root.parent!==V3D.scene) root=root.parent; const k=(this.isInstancedMesh?('inst n='+(this.count===0?'0':this.count<8?'1-7':'8+')):'mesh')+' | racine '+(root.name||root.type)+'/'+root.children.length; C[k]=(C[k]||0)+1; if(this.__ob) return this.__ob.apply(this,arguments); }; objs.push(o);} });
+              const R=V3D.renderer; R.info.autoReset=false; R.info.reset();
+              requestAnimationFrame(()=>{ R.info.reset(); for(const k in C) delete C[k]; requestAnimationFrame(()=>{ const calls=R.info.render.calls; R.info.autoReset=true; for(const o of objs){ o.onBeforeRender=o.__ob; delete o.__ob; } res({calls, cat:Object.entries(C).sort((a,b)=>b[1]-a[1]).slice(0,12)}); }); }); })""")
+            print("==",R,"appels sur une image (ombres+principal+post):",r['calls']); [print("   ",x) for x in r['cat']]
+        await b.close()
+asyncio.run(main())

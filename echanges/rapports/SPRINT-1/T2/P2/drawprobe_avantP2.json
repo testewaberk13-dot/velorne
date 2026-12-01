@@ -1,0 +1,150 @@
+{
+ "forest": [
+  [
+   "principal | instancié: (<8 inst)",
+   156
+  ],
+  [
+   "principal | instancié:",
+   20
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial (groupe)",
+   10
+  ],
+  [
+   "principal | points",
+   6
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial",
+   4
+  ],
+  [
+   "principal | Mesh:ShaderMaterial",
+   2
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial",
+   2
+  ],
+  [
+   "principal | Mesh:ShaderMaterial (groupe)",
+   2
+  ]
+ ],
+ "marais": [
+  [
+   "principal | instancié: (<8 inst)",
+   1248
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial (groupe)",
+   578
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial (groupe)",
+   104
+  ],
+  [
+   "principal | instancié:",
+   70
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial",
+   14
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial",
+   12
+  ],
+  [
+   "principal | Mesh:ShaderMaterial (groupe)",
+   12
+  ],
+  [
+   "principal | points",
+   6
+  ],
+  [
+   "principal | Mesh:ShaderMaterial",
+   2
+  ]
+ ],
+ "village": [
+  [
+   "principal | instancié: (<8 inst)",
+   774
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial (groupe)",
+   262
+  ],
+  [
+   "principal | instancié:",
+   114
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial (groupe)",
+   52
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial",
+   42
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial",
+   40
+  ],
+  [
+   "principal | Mesh:ShaderMaterial (groupe)",
+   12
+  ],
+  [
+   "principal | points",
+   6
+  ],
+  [
+   "principal | Mesh:ShaderMaterial",
+   2
+  ]
+ ],
+ "volcan": [
+  [
+   "principal | instancié: (<8 inst)",
+   282
+  ],
+  [
+   "principal | instancié:",
+   54
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial (groupe)",
+   38
+  ],
+  [
+   "principal | Mesh:MeshLambertMaterial",
+   14
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial",
+   12
+  ],
+  [
+   "principal | Mesh:MeshBasicMaterial (groupe)",
+   10
+  ],
+  [
+   "principal | Mesh:ShaderMaterial (groupe)",
+   8
+  ],
+  [
+   "principal | points",
+   6
+  ],
+  [
+   "principal | Mesh:ShaderMaterial",
+   2
+  ]
+ ]
+}
