@@ -1,0 +1,27 @@
+import asyncio,os,json
+import common; common.ROOT="/home/claude/perf_main"
+from common import *
+serve(9211)
+async def main():
+    async with async_playwright() as p:
+        b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=ARGS)
+        for mobile in [False,True]:
+            ctx=await b.new_context(viewport={"width":844,"height":390} if mobile else {"width":1280,"height":720}, device_scale_factor=2 if mobile else 1, is_mobile=mobile, has_touch=mobile)
+            pg=await ctx.new_page(); errs=[]; pg.on("pageerror",lambda e:errs.append(str(e)[:200]))
+            await pg.goto("http://127.0.0.1:9211/jeu3d.html"+("?perf=1" if mobile else ""))
+            for i in range(120):
+                await pg.wait_for_timeout(1000)
+                if await pg.evaluate("typeof G!=='undefined' && G.mode==='title' && !!window.V3D"): break
+            await pg.evaluate("()=>{localStorage.removeItem('vel_td_save_v1'); startGame(defaultLook('humain','m'), null);}"); await pg.wait_for_timeout(5000)
+            await pg.evaluate("()=>{ if (G.dlg) G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; }")
+            if not mobile: await pg.keyboard.press("F3")
+            await pg.wait_for_timeout(8000)
+            txt=await pg.evaluate("document.getElementById('perfhud') && getComputedStyle(document.getElementById('perfhud')).display!=='none' ? document.getElementById('perfhud').innerText : null")
+            print("téléphone" if mobile else "ordinateur", "\n", txt, "\n erreurs", errs[:3], flush=True)
+            await pg.screenshot(path=f"/home/claude/perf/bench/p8_{'telephone' if mobile else 'ordinateur'}.png")
+            if not mobile:
+                await pg.keyboard.press("F3"); await pg.wait_for_timeout(1500)
+                print(" après F3 :", await pg.evaluate("getComputedStyle(document.getElementById('perfhud')).display"))
+            await ctx.close()
+        await b.close()
+asyncio.run(main())
