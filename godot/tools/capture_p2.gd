@@ -66,3 +66,24 @@ func mode_pnj() -> void:
 	await view(W.npc_pos("aldric") + Vector3(0, 0.3, 2.2), 0.0, -0.25, 4.5); await key(KEY_G); await frames(3); await shot("p2_04_garde_aldric")
 	W.ui.close()
 	await key(KEY_J); await frames(3); await shot("p2_04_journal_de_quete")
+func talk(k: String) -> void:
+	await view(W.npc_pos(k) + Vector3(0, 0.3, 2.2), 0.0, -0.25, 4.5); await key(KEY_G); await frames(3)
+func mode_quete() -> void:
+	await talk("theobald"); await key(KEY_1); await frames(3)
+	await view(W.pois["Cercle des Arcanes"] + Vector3(0, 0.3, 4), 0.0, -0.35, 7.0); await shot("p2_05_vers_le_cercle_des_arcanes")
+	await talk("orvael"); await key(KEY_1); await key(KEY_1); await key(KEY_1); await frames(4)
+	print("Magic Spin : ", W.magic, " rareté ", W.magic_tier, " (", W.magic_tier_name(), ")")
+	await shot("p2_05_magic_spin_resultat")
+	W.ui.close()
+	await talk("kaelen"); await shot("p2_05_kaelen_initiation"); await key(KEY_1); await frames(5)
+	await view(W.npc_pos("kaelen") + Vector3(0, 0.3, 6), 0.0, -0.4, 7.0); await shot("p2_05_mannequins")
+	for d in W.quest.dummies.duplicate():
+		for i in 80:
+			if not d.is_alive(): break
+			W.hero.global_position = d.global_position + Vector3(0, 0.3, 1.0); W.hero.velocity = Vector3.ZERO; W.cam.yaw = 0.0
+			W.hero.weapons.attack(false); await frames(12)
+		print("mannequin détruit, restant ", W.quest.trial_left)
+	await shot("p2_05_mannequins_detruits")
+	await talk("kaelen"); print("quête terminée : ", W.quest.is_done(), " xp ", W.hero.xp, " or ", W.hero.gold)
+	await shot("p2_05_fin_kaelen"); W.ui.close()
+	await key(KEY_J); await frames(3); await shot("p2_05_journal_termine")
