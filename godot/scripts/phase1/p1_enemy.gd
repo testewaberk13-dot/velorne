@@ -24,6 +24,13 @@ var _contact_cd := 0.0
 var _shown := 0.0
 ## Vrai quand le héros verrouille cet ennemi (barre de vie toujours visible).
 var locked := false
+## Équilibre (P1-07) : les dégâts cumulés sur 2 s au-delà d'un seuil déséquilibrent (interrompt l'attaque).
+var poise_ratio := 0.2
+var stagger_t := 0.0
+var freeze_t := 0.0
+var _poise_acc := 0.0
+var _poise_t := 0.0
+signal staggered(enemy: P1Enemy)
 
 func setup(enemy: EnemyData, at: Vector3, col: Color, chases: bool) -> void:
 	data = enemy; spawn_point = at; position = at; _base_col = col; chase = chases
@@ -50,8 +57,18 @@ func _label(at: Vector3, size: int) -> Node3D:
 func is_alive() -> bool:
 	return target != null and not target.dead
 
+func stagger(seconds: float) -> void:
+	if target == null or target.dead: return
+	var s := seconds * (0.4 if target.is_boss else 1.0)
+	stagger_t = max(stagger_t, s); staggered.emit(self)
+	if has_method("interrupt"): call("interrupt")
+
 func on_hit(dmg: float, src: String) -> void:
 	_shown = 3.0
+	if src == "sort" or src == "arme":
+		_poise_acc += dmg; _poise_t = 2.0
+		if _poise_acc >= target.max_hp * poise_ratio and stagger_t <= 0.0 and not target.is_boss:
+			_poise_acc = 0.0; stagger(0.6)
 	_flash = 0.12 if src == "sort" else 0.06
 
 func step(dt: float) -> void:
@@ -64,6 +81,9 @@ func step(dt: float) -> void:
 		if _dead_t > respawn_s: _respawn()
 		return
 	_flash = max(0.0, _flash - dt)
+	stagger_t = max(0.0, stagger_t - dt); freeze_t = max(0.0, freeze_t - dt)
+	_poise_t -= dt
+	if _poise_t <= 0.0: _poise_acc = 0.0
 	# couleurs d'état : brûlure orange, ralentissement bleu, immobilisation rouge sombre, étourdissement jaune
 	var c := _base_col
 	if target.burn > 0.0: c = c.lerp(Color(1.0, 0.45, 0.1), 0.55)
@@ -81,16 +101,17 @@ func step(dt: float) -> void:
 	if target.slow_t > 0.0: st.append("Ralenti")
 	if target.root_t > 0.0: st.append("Immobilisé")
 	if target.stun > 0.0: st.append("Étourdi")
+	if stagger_t > 0.0: st.append("Déséquilibré")
 	if _state_label is Label3D: _state_label.text = " · ".join(st)
 	# déplacement : recul + poursuite (vitesse du jeu web : px/s ÷ 32)
 	var move := Vector3.ZERO
-	if chase and hero and target.root_t <= 0.0 and target.stun <= 0.0:
+	if chase and hero and target.root_t <= 0.0 and target.stun <= 0.0 and stagger_t <= 0.0 and freeze_t <= 0.0:
 		var to := hero.global_position - global_position; to.y = 0
 		if to.length() > 1.4:
 			var spd: float = data.speed / 32.0 * (0.4 if target.slow_t > 0.0 else 1.0)
 			move = to.normalized() * spd
 			look_at(global_position + to, Vector3.UP)
-	velocity = move + kb_vel
+	velocity = (move + kb_vel) if freeze_t <= 0.0 else Vector3.ZERO
 	velocity.y = -4.0 if not is_on_floor() else 0.0
 	move_and_slide()
 	kb_vel = kb_vel.lerp(Vector3.ZERO, min(1.0, dt * 8.0))

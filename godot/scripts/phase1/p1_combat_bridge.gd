@@ -11,6 +11,8 @@ var mp_regen: float:
 	get: return hero.mana.regen if hero and hero.get("mana") else 0.0
 	set(v): if hero and hero.get("mana"): hero.mana.regen = v
 const WALL_LAYER := 2
+## Arrêt sur image d'un coup d'arme qui touche (P1-07).
+const HITSTOP := 0.06
 
 var world := CombatWorld.new()
 var caster := CombatCaster.new()
@@ -35,6 +37,7 @@ func _ready() -> void:
 func register_enemy(e: P1Enemy) -> void:
 	var t := CombatTarget.from_enemy(e.data, _v2(e.global_position))
 	e.target = world.add_target(t); _by_id[t.id] = e; enemies.append(e)
+	e.died.connect(func(en): if hero and hero.has_method("reward"): hero.reward(en))
 
 static func _v2(p: Vector3) -> Vector2:
 	return Vector2(p.x, p.z)
@@ -107,4 +110,7 @@ func weapon_strike(aim_angle: float, reach_m: float, arc_rad: float, mult: float
 		var d := e.target.pos - caster.pos
 		if d.length() <= reach_m + e.target.radius_m and absf(wrapf(atan2(d.y, d.x) - aim_angle, -PI, PI)) <= arc_rad * 0.5:
 			world.strike(e.target, mult, false, "physique"); n += 1
+			e.freeze_t = HITSTOP
+	if n > 0 and hero.get("hitstop") != null:
+		hero.hitstop = HITSTOP; hero.cam.shake(0.12)
 	return n

@@ -46,6 +46,18 @@ func follow(target_pos: Vector3, dt: float) -> void:
 	arm.position.x = lerp(arm.position.x, shoulder * (1.6 if aiming else 1.0), min(1.0, dt * 8.0))
 	cam.fov = lerp(cam.fov, aim_fov if aiming else fov, min(1.0, dt * 8.0))
 
+var _shake := 0.0
+func shake(amount: float) -> void:
+	_shake = max(_shake, amount)
+
+func _process(dt: float) -> void:
+	if cam == null: return
+	if _shake > 0.0:
+		_shake = max(0.0, _shake - dt * 2.5)
+		cam.h_offset = randf_range(-1, 1) * _shake * 0.15; cam.v_offset = randf_range(-1, 1) * _shake * 0.15
+	else:
+		cam.h_offset = 0.0; cam.v_offset = 0.0
+
 func mouse_look(rel: Vector2) -> void:
 	yaw -= rel.x * sensitivity; pitch -= rel.y * sensitivity
 

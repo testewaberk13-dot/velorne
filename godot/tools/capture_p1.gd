@@ -45,6 +45,17 @@ func _initialize() -> void:
 			Input.action_press("p1_forward"); await frames(70); await shot("p1_06_au_dessus_de_la_tour"); await frames(80); Input.action_release("p1_forward")
 			print("lévitation : y = %.2f, z = %.2f, état %s" % [W.hero.global_position.y, W.hero.global_position.z, W.hero.state_name])
 			W.hero.levitation.toggle(); await frames(60); await shot("p1_06_descente_planee")
+		"degats":
+			await frames(20)
+			for spec in [[Vector3(-3, 0, 4), DamageSystem.RED], [Vector3(0, 0, 3), DamageSystem.YELLOW], [Vector3(3, 0, 4), DamageSystem.BLUE]]:
+				W.add_child(DamageSystem.AreaEffect.new(W.hero, spec[0], 1.6, 2.0, {"dmg": 10, "color": spec[1]}))
+			await frames(50); await shot("p1_07_telegraphes_rouge_jaune_bleu")
+			W.hero.guarding = true; W.hero.guard_pressed_at = Time.get_ticks_msec() / 1000.0
+			var r := DamageSystem.hit_hero(W.hero, {"dmg": 20, "color": DamageSystem.YELLOW, "attacker": W.mobs[1], "from": W.hero.global_position + Vector3(0, 0, -2)})
+			await frames(8); await shot("p1_07_parade"); W.hero.guarding = false
+			print("parade : ", r.result)
+			W.hero.global_position = W.mobs[1].global_position + Vector3(0, 0, 1.6); await frames(10)
+			W.hero.lock.current = W.mobs[1]; W.hero.attack(); await frames(4); await shot("p1_07_coup_arme_recul")
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)

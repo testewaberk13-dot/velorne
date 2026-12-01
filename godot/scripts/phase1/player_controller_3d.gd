@@ -31,6 +31,7 @@ var dodge_dir := Vector3.ZERO
 var guarding := false
 var attack_cd := 0.0
 var input_enabled := true
+var spawn_point := Vector3(0, 0.1, 8)
 var visual: Node3D
 ## Tactile : visée et garde maintenues par les boutons.
 var touch_aim := false
@@ -47,6 +48,16 @@ var _slowmo_cd := 0.0
 var _was_aiming := false
 var _trajectory: MeshInstance3D
 var levitation  # LevitationComponent (P1-06), facultatif
+var hurtbox: DamageSystem.Hurtbox
+## Récompenses de test (P1-07) et réaction aux coups.
+var xp := 0
+var gold := 0
+var kills := 0
+var hitstop := 0.0
+var _react_t := 0.0
+var _react_dir := Vector3.ZERO
+var last_hit_result := ""
+signal hit_result(result: String, dmg: float, color: String)
 var health: Gauges.HealthComponent
 var mana: Gauges.ManaComponent
 var stamina_c: Gauges.StaminaComponent
@@ -79,6 +90,8 @@ func _ready() -> void:
 	stamina_c = Gauges.StaminaComponent.new(); stamina_c.name = "Stamina"; add_child(stamina_c)
 	status = Gauges.StatusEffectComponent.new(); status.name = "Status"; status.health = health; add_child(status)
 	mana = Gauges.ManaComponent.new(); mana.name = "Mana"; add_child(mana)
+	hurtbox = DamageSystem.Hurtbox.new(self); hurtbox.name = "Hurtbox"; add_child(hurtbox)
+	health.died.connect(_on_died)
 	stamina_c.exhausted.connect(func(): message.emit("Épuisé : plus d'endurance"))
 	mana.shortage.connect(func(c): message.emit("Pas assez de mana (%d)" % int(c)))
 	_trajectory = P1Mats.box(Vector3(0.05, 0.05, 1.0), P1Mats.glow(Color(1, 0.7, 0.3), 2.0, 0.6))
@@ -138,6 +151,34 @@ func request_levitate() -> void:
 func in_parry_window() -> bool:
 	return guarding and Time.get_ticks_msec() / 1000.0 - guard_pressed_at <= PARRY_WINDOW
 
+## Réaction visible à un coup subi : petit recul, clignotement, secousse de caméra.
+func hit_react(from: Vector3) -> void:
+	var d := global_position - from; d.y = 0
+	_react_dir = d.normalized() if d.length() > 0.01 else -cam.flat_forward()
+	_react_t = 0.18
+	cam.shake(0.25)
+
+func on_hit_result(out: Dictionary, color: String) -> void:
+	last_hit_result = out.result
+	var names := {"esquive": "Esquivé !", "parade": "PARADE !", "garde": "Gardé", "garde_brisee": "Garde brisée !", "touche": "-%d" % int(out.dmg)}
+	if bridge and bridge.vfx: bridge.vfx.text(global_position + Vector3(0, 2.2, 0), names[out.result], DamageSystem.COLORS.get(color, Color.WHITE) if out.result != "touche" else Color(1, 0.3, 0.3), 1.2)
+	hit_result.emit(out.result, out.dmg, color)
+
+func _on_died() -> void:
+	message.emit("Le héros est à terre — retour au point de départ dans 3 s")
+	input_enabled = false
+	get_tree().create_timer(3.0).timeout.connect(respawn)
+
+func respawn() -> void:
+	health.value = health.max_value; stamina_c.value = stamina_c.max_value; status.effects.clear()
+	global_position = spawn_point; velocity = Vector3.ZERO; input_enabled = true
+	message.emit("Le héros se relève")
+
+func reward(enemy: P1Enemy) -> void:
+	kills += 1; xp += enemy.data.xp; gold += int((enemy.data.gold_min + enemy.data.gold_max) / 2.0)
+	if bridge and bridge.vfx: bridge.vfx.text(enemy.global_position + Vector3(0, 2.4, 0), "+%d XP  +%d or" % [enemy.data.xp, int((enemy.data.gold_min + enemy.data.gold_max) / 2.0)], Color(1, 0.9, 0.4))
+	message.emit("%s vaincu : +%d XP" % [enemy.data.display_name, enemy.data.xp])
+
 func toggle_lock() -> void:
 	if lock.current: lock.current.locked = false
 	var t := lock.toggle(global_position, cam.flat_forward())
@@ -196,6 +237,8 @@ func _physics_process(dt: float) -> void:
 	guarding = g
 	_aim_update(dt)
 	attack_cd = max(0.0, attack_cd - dt); dodge_cd = max(0.0, dodge_cd - dt); iframes = max(0.0, iframes - dt)
+	hitstop = max(0.0, hitstop - dt)
+	_react_t = max(0.0, _react_t - dt)
 	var dir := _move_input()
 	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding and dir != Vector3.ZERO and is_on_floor()
 	if sprint: sprint = stamina_c.drain(Gauges.StaminaComponent.COST_SPRINT, dt)
@@ -212,6 +255,8 @@ func _physics_process(dt: float) -> void:
 		hv = hv.move_toward(dir * spd, accel * dt)
 	else:
 		hv = hv.move_toward(Vector3.ZERO, decel * dt)
+	if _react_t > 0.0: hv = _react_dir * 4.0
+	if hitstop > 0.0: hv = Vector3.ZERO
 	velocity.x = hv.x; velocity.z = hv.z
 	if levitation and levitation.active():
 		var up := input_enabled and Input.is_action_pressed("p1_jump")
