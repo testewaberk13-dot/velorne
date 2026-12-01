@@ -1,0 +1,12 @@
+import json,sys
+def load(tag,c):
+    return json.load(open(f"/home/claude/perf/bench/{tag}/res_{c}.json"))["res"]
+a,b=sys.argv[1],sys.argv[2]
+for c in ["pc_haute","mob_basse"]:
+    A,B=load(a,c),load(b,c); print(f"\n### {c} : {a} → {b}")
+    print("| Lieu / mode | FPS | Image moy. (ms) | p95 (ms) | Appels de dessin | Triangles | Acteurs 3D (ms) | Envoi WebGL (ms) | Logique tick (ms/image) |")
+    print("|---|---|---|---|---|---|---|---|---|")
+    for r in A:
+        for m in ["exploration","combat"]:
+            x,y=A[r][m],B[r][m]; t=lambda d:(d['wrap_ms_par_image'].get('tick') or [0])[0]
+            print(f"| {r} {m} | {x['fps']} → {y['fps']} | {x['ms_moy']} → {y['ms_moy']} | {x['ms_p95']} → {y['ms_p95']} | {x['draw_moy']} → {y['draw_moy']} | {x['tri_moy']} → {y['tri_moy']} | {x['prof']['actors']} → {y['prof']['actors']} | {x['prof']['render']} → {y['prof']['render']} | {t(x)} → {t(y)} |")

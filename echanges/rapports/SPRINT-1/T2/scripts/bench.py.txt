@@ -1,0 +1,80 @@
+import asyncio,json,sys,time
+from common import *
+import os, common
+common.ROOT=os.environ.get("ROOT","/home/claude/perf_main")
+CFG=sys.argv[1]   # pc_haute | mob_moyenne | mob_basse
+MOB=CFG.startswith('mob'); GFX=CFG.split('_')[1]
+PORT=int(os.environ.get('PORT','9141'))
+EXP=float(sys.argv[2]) if len(sys.argv)>2 else 6; CMB=EXP
+serve(PORT)
+REG=os.environ["REGS"].split(",") if os.environ.get("REGS") else ["forest","desert","neige","marais","volcan","citadelle","cote","plaines","cristal","jungle","oasis","monts","hurlevents","ombres","fjord","archipel","aether","corrompues","mines","lave","temple"]
+JS_SETUP=r"""()=>{
+ window.__lt=[]; try{ new PerformanceObserver(l=>{for(const e of l.getEntries()) __lt.push(e.duration)}).observe({type:'longtask',buffered:false}); }catch(e){}
+ window.__W={}; window.__wrap=(n)=>{ const f=window[n]; if(typeof f!=='function'||f.__w) return; const w=function(){ const t=performance.now(); try{ return f.apply(this,arguments) } finally { const r=__W[n]||(__W[n]={ms:0,c:0}); r.ms+=performance.now()-t; r.c++; } }; w.__w=1; window[n]=w; };
+ ['tick','render','updatePlayer','updateEnemies','updateProjs','updateFx','updateMfx','updateMagic3','updateZones','updateNpc','ambientParticles','ambientWorld','saveGame'].forEach(__wrap);
+ window.__meas=(sec)=>new Promise(res=>{ for(const k in __W){__W[k].ms=0;__W[k].c=0;} if(window.__vc) __vc(); const R=V3D.renderer; R.info.autoReset=false; R.info.reset(); const dts=[],info=[]; __lt.length=0;
+   let last=performance.now(), t0=last, n=0;
+   function f(){ const now=performance.now(); dts.push(now-last); last=now; n++;
+     if(n%4===0) info.push([R.info.render.calls,R.info.render.triangles,R.info.render.points]);
+     R.info.reset();
+     if(now-t0<sec*1000) requestAnimationFrame(f); else { R.info.autoReset=true;
+       const P=V3D.PROF; res({dts,info,lt:__lt.slice(),mem:Object.assign({},R.info.memory),progs:(R.info.programs||[]).length,
+         wr:Object.fromEntries(Object.entries(__W).map(([k,v])=>[k,[+(v.ms/n).toFixed(2),+(v.c/n).toFixed(2)]])), vc:(window.__vc?__vc():null), prof:Object.fromEntries(Object.entries(P).map(([k,v])=>[k,+(+v).toFixed(2)])), qual:V3D.STATE.qual,
+         heap: performance.memory? Math.round(performance.memory.usedJSHeapSize/1048576):null}); } }
+   requestAnimationFrame(f); });
+ window.__scene=()=>{ const c={obj:0,vis:0,mesh:0,inst:0,instN:0,points:0,sprite:0,lights:0,lightsVis:0,shadowLights:0,lines:0};
+   V3D.scene.traverse(o=>{ c.obj++; let v=true; for(let p=o;p;p=p.parent) if(!p.visible){v=false;break}
+     if(v) c.vis++; if(!v) return;
+     if(o.isInstancedMesh){c.inst++; c.instN+=o.count} else if(o.isMesh) c.mesh++;
+     if(o.isPoints) c.points++; if(o.isSprite) c.sprite++; if(o.isLine) c.lines++;
+     if(o.isLight){ c.lights++; if(o.intensity>0) c.lightsVis++; if(o.castShadow) c.shadowLights++; } });
+   return c; };
+ window.__walk=(on)=>{ clearInterval(window.__wi); const ks=['KeyD','KeyS','KeyA','KeyW']; const up=c=>window.dispatchEvent(new KeyboardEvent('keyup',{code:c,bubbles:true})); ks.forEach(up); if(!on) return; let i=0; const step=()=>{ ks.forEach(up); window.dispatchEvent(new KeyboardEvent('keydown',{code:ks[i%4],bubbles:true})); i++; if(G.dlg)G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; }; step(); window.__wi=setInterval(step,1500); };
+ window.__vc=()=>{ const V=V3D.VCACHE; if(!V) return null; const r={same:V.same,hit:V.hit,miss:V.miss,nocache:V.nocache,taille:V.map.size}; V.same=V.hit=V.miss=V.nocache=0; return r; };
+ window.__game=()=>({en:G.enemies.length, parts:(G.parts||[]).length, mfx:(G.mfx||[]).length, proj:(G.proj||G.projs||[]).length, zone:(G.zone||{}).id, weather:(window.B2D&&B2D.weather)?B2D.weather.kind:null});
+ window.__tp=(id)=>{ const zs=WORLD.zones.filter(z=>z.id===id); const z=zs[zs.length-1]; const P=G.player; let cx=Math.floor((z.x0+z.x1)/2), cy=Math.floor((z.y0+z.y1)/2); if(id==='forest'){cx=85;cy=10;} if(id==='village'){cx=48;cy=60;}
+   for(let r=0;r<40;r++){ for(let dx=-r;dx<=r;dx++) for(let dy=-r;dy<=r;dy++){ if(Math.max(Math.abs(dx),Math.abs(dy))!==r) continue; const tx=cx+dx,ty=cy+dy; if(!isSolidTile(tx,ty)){ P.x=tx*32+16; P.y=ty*32+16; return [tx,ty,r]; } } } return null; };
+ window.__fight=(on)=>{ clearInterval(window.__fi); if(!on){ G.enemies=G.enemies.filter(e=>!e.__perf); return; }
+   const P=G.player, z=WORLD.zones.filter(z=>z.id===(G.zone||{}).id).pop();
+   let kinds=[...new Set(WORLD.spawns.filter(s=>z&&s.x/32>=z.x0&&s.x/32<z.x1&&s.y/32>=z.y0&&s.y/32<z.y1).map(s=>s.kind))].filter(k=>ENEMIES[k]&&!ENEMIES[k].boss);
+   if(!kinds.length) kinds=['slime']; window.__casts=[0,0];
+   for(let i=0;i<8;i++){ const a=i/8*6.283; const e=spawnEnemy(kinds[i%kinds.length],P.x+Math.cos(a)*70,P.y+Math.sin(a)*70); e.hp=e.maxhp=1e9; e.aggro=true; e.__perf=1; }
+   P.magic='feu'; P.mastery=P.mastery||{}; P.mastery.feu=99999; try{rebuildPlayer(P)}catch(e){}
+   for(let i=1;i<=5;i++){ try{ equipM(P,'s'+i,'C'+i) }catch(e){} }
+   let k=0; window.__fi=setInterval(()=>{ try{ P.hp=P.st8?P.st8.maxhp:P.hp; if(P.st8){P.st8.maxmp=99999;} P.mp=99999; P.cd={}; if(G.dlg)G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false;
+       const s='s'+(1+(k%5)); if(P.state!=='cast'){ const ok=castSkill(P,s,0,0,0,s); __casts[0]++; if(ok!==false) __casts[1]++; }
+       const ev=(t)=>window.dispatchEvent(new KeyboardEvent(t,{code:'KeyJ',key:'j',bubbles:true})); ev('keydown'); setTimeout(()=>ev('keyup'),60); k++; }catch(e){ console.warn('fight',e) } },350);
+   return kinds; };
+ window.__castsGet=()=>window.__casts;
+}"""
+def stats(r):
+    d=sorted(r['dts'][3:]) or [0]; n=len(d); avg=sum(d)/n
+    calls=[i[0] for i in r['info']] or [0]; tri=[i[1] for i in r['info']] or [0]
+    return {"fps":round(1000/avg,1) if avg else 0,"ms_moy":round(avg,1),"ms_p95":round(d[int(n*0.95)-1],1) if n>1 else 0,"ms_max":round(d[-1],1),
+            "draw_moy":round(sum(calls)/len(calls)),"draw_max":max(calls),"tri_moy":round(sum(tri)/len(tri)),"longtasks":len(r['lt']),"lt_max":round(max(r['lt']),0) if r['lt'] else 0,
+            "prof":r['prof'],"vc":r.get("vc"),"wrap_ms_par_image":r['wr'],"qual":r['qual'],"heap_mo":r['heap'],"geo":r['mem'].get('geometries'),"tex":r['mem'].get('textures'),"progs":r['progs']}
+async def main():
+    out={"cfg":CFG,"date":time.strftime('%Y-%m-%d %H:%M'),"res":{}}
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT,MOB)
+        await pg.evaluate(f"()=>{{SET.gfx='{GFX}'; V3D.setHour(12);}}")
+        await pg.evaluate(JS_SETUP)
+        if os.environ.get('CAD'): await pg.evaluate("()=>{ let l=performance.now(); const f=()=>{ const n=performance.now(), d=(n-l)/1000; l=n; if(d>0) window.__speed=Math.min(1,(1/60)/d); requestAnimationFrame(f); }; requestAnimationFrame(f); }")
+        out["ua"]=await pg.evaluate("navigator.userAgent"); out["gl"]=await pg.evaluate("(()=>{const g=V3D.renderer.getContext(); const e=g.getExtension('WEBGL_debug_renderer_info'); return e?g.getParameter(e.UNMASKED_RENDERER_WEBGL):g.getParameter(g.RENDERER)})()")
+        out["canvas"]=await pg.evaluate("[V3D.renderer.domElement.width,V3D.renderer.domElement.height]")
+        for rid in REG:
+            tp=await pg.evaluate(f"__tp('{rid}')"); await pg.wait_for_timeout(4000)
+            await pg.evaluate("()=>{ if (G.dlg) G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; V3D.setHour(12); }")
+            await pg.evaluate("__walk(true)"); ex=await pg.evaluate(f"__meas({EXP})"); await pg.evaluate("__walk(false)"); sc=await pg.evaluate("__scene()"); gm=await pg.evaluate("__game()")
+            if rid in os.environ.get("CAPS","forest,volcan,aether,temple").split(","): await pg.screenshot(path=os.environ.get("CAP","/home/claude/perf/cap_")+f"{CFG}_{rid}_exploration.png")
+            kinds=await pg.evaluate("__fight(true)"); await pg.wait_for_timeout(1500)
+            cb=await pg.evaluate(f"__meas({CMB})"); sc2=await pg.evaluate("__scene()"); gm2=await pg.evaluate("__game()"); gm2["casts"]=await pg.evaluate("__castsGet()")
+            if rid in os.environ.get("CAPS","forest,volcan,aether,temple").split(","): await pg.screenshot(path=os.environ.get("CAP","/home/claude/perf/cap_")+f"{CFG}_{rid}_combat.png")
+            await pg.evaluate("__fight(false)")
+            out["res"][rid]={"tp":tp,"exploration":stats(ex)|{"scene":sc,"game":gm},"combat":stats(cb)|{"scene":sc2,"game":gm2,"kinds":kinds}}
+            e,c=out["res"][rid]["exploration"],out["res"][rid]["combat"]
+            print(f"{rid:11} zone={gm['zone']:10} EXP {e['fps']:5} fps p95 {e['ms_p95']:6}ms draw {e['draw_moy']:4} tri {e['tri_moy']:7} | CMB {c['fps']:5} fps p95 {c['ms_p95']:6} draw {c['draw_moy']:4} parts {gm2['parts']} mfx {gm2['mfx']} en {gm2['en']}",flush=True)
+        out["errs"]=errs[:30]
+        await b.close()
+    json.dump(out,open(os.environ.get("OUT",f"/home/claude/perf/res_{CFG}.json"),"w"),ensure_ascii=False,indent=1)
+asyncio.run(main())

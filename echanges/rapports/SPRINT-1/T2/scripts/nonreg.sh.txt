@@ -1,0 +1,8 @@
+#!/bin/bash
+# Tests de non-régression (t3d_270, t_nm132, narr2) contre un dossier de jeu donné. Usage : nonreg.sh DOSSIER ETIQUETTE
+ROOT=$1; TAG=$2; OUT=/home/claude/perf/nonreg/$TAG; mkdir -p $OUT
+for t in t3d_270 t_nm132 narr2; do
+  sed "s#/home/claude/topdown#$ROOT#g" /home/claude/shots/$t.py > $OUT/$t.py
+  start=$(date +%s); timeout 2400 python3 $OUT/$t.py > $OUT/$t.out 2>&1; echo "code=$? durée=$(( $(date +%s)-start ))s" >> $OUT/$t.out
+done
+echo FINI > $OUT/done

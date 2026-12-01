@@ -1,0 +1,23 @@
+# P1 : vérifie que l'image des personnages avec cache est identique, pixel par pixel, à l'image calculée comme avant.
+import asyncio,json,os
+import common; common.ROOT=os.environ.get("ROOT","/home/claude/perf_main")
+from common import *
+import measure_js
+PORT=9161; serve(PORT)
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT)
+        await pg.evaluate("()=>{SET.gfx='basse';}"); await pg.evaluate(measure_js.JS_SETUP)
+        res={}
+        for r,mode in [(x.split(":")[0],x.split(":")[1]) for x in os.environ.get("SITES","forest:walk,volcan:fight,village:walk").split(",")]:
+            if r=="village": await pg.evaluate("()=>{G.player.x=48*32+16; G.player.y=60*32+16;}")
+            else: await pg.evaluate(f"__tp('{r}')")
+            await pg.wait_for_timeout(3000)
+            await pg.evaluate("__walk(true)" if mode=="walk" else "__fight(true)")
+            await pg.evaluate("()=>{const V=V3D.VCACHE; V.check=true; V.chk=V.bad=V.same=V.hit=V.miss=V.nocache=0; V.badBy={}; V.badEx=[];}")
+            await pg.wait_for_timeout(12000)
+            res[r]=await pg.evaluate("()=>{const V=V3D.VCACHE; V.check=false; return {compares:V.chk, differences:V.bad, identiques_sautees:V.same, cache:V.hit, nouvelles:V.miss, non_memorisables:V.nocache, parCategorie:V.badBy, exemples:V.badEx}}")
+            await pg.evaluate("__walk(false)"); await pg.evaluate("__fight(false)")
+            print(r,mode,res[r],flush=True)
+        res["erreurs"]=errs[:10]; json.dump(res,open(os.environ.get("OUT","bench/p1_controle_pixels.json"),"w"),ensure_ascii=False,indent=1); print(errs[:5]); await b.close()
+asyncio.run(main())

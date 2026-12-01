@@ -1,0 +1,33 @@
+{
+ "forest": {
+  "compares": 231,
+  "differences": 0,
+  "identiques_sautees": 140,
+  "cache": 18,
+  "nouvelles": 73,
+  "non_memorisables": 0,
+  "parCategorie": {},
+  "exemples": []
+ },
+ "volcan": {
+  "compares": 643,
+  "differences": 0,
+  "identiques_sautees": 275,
+  "cache": 13,
+  "nouvelles": 355,
+  "non_memorisables": 0,
+  "parCategorie": {},
+  "exemples": []
+ },
+ "village": {
+  "compares": 250,
+  "differences": 0,
+  "identiques_sautees": 0,
+  "cache": 20,
+  "nouvelles": 230,
+  "non_memorisables": 0,
+  "parCategorie": {},
+  "exemples": []
+ },
+ "erreurs": []
+}

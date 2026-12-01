@@ -1,0 +1,403 @@
+feu:C1                 Brasier initial            base  192.7 med  176.3 max  208.5 appels+    6 parts  117 obj+   14 dmg 136
+feu:C2                 Danse des flammes          base  169.7 med  184.7 max  237.6 appels+   11 parts  147 obj+   12 dmg 215
+feu:C3                 Lance ardente              base  167.3 med  169.4 max  230.4 appels+    4 parts  106 obj+    0 dmg 87
+feu:C4                 Fournaise terrestre        base  177.1 med  158.7 max  196.4 appels+   25 parts  207 obj+   17 dmg 363
+feu:C5                 Météore incandescent       base  176.3 med  177.1 max  208.6 appels+    4 parts  182 obj+    5 dmg 252
+feu:C6                 Chaînes pyriques           base  165.6 med  179.7 max  225.5 appels+   93 parts  200 obj+   48 dmg 213
+feu:C7                 Phénix incandescent        base  175.1 med  171.2 max  231.8 appels+   10 parts  165 obj+    7 dmg 122
+feu:C8                 Fourreau solaire           base  171.2 med  165.6 max    180 appels+    9 parts   41 obj+    9 dmg 0
+feu:C9                 Cœur du volcan             base  166.3 med  173.1 max  201.5 appels+   10 parts   74 obj+    5 dmg 0
+feu:ULT                Soleil dévorant            base  171.4 med  180.9 max  214.2 appels+   30 parts  162 obj+   21 dmg 117
+eau:C1                 Fouet des marées           base  189.9 med  180.3 max  198.5 appels+    5 parts   49 obj+    9 dmg 32
+eau:C2                 Lame de courant            base  174.4 med  168.3 max    189 appels+    2 parts   63 obj+    0 dmg 58
+eau:C3                 Prison abyssale            base  166.9 med  175.2 max  206.9 appels+   24 parts  109 obj+   13 dmg 240
+eau:C4                 Vortex des profondeurs     base  165.9 med  170.4 max  183.2 appels+    6 parts  108 obj+    0 dmg 237
+eau:C5                 Marée déferlante           base  158.4 med  139.3 max  169.4 appels+    6 parts   76 obj+    0 dmg 177
+eau:C6                 Aiguilles de pression      base  172.4 med  176.2 max    201 appels+   16 parts  156 obj+    7 dmg 262
+eau:C7                 Manteau des courants       base  168.7 med  172.9 max  247.9 appels+    5 parts   31 obj+    2 dmg 0
+eau:C8                 Pas de l'onde              base    161 med    185 max  209.7 appels+    9 parts   94 obj+   13 dmg 80
+eau:C9                 Colonne du Léviathan       base  165.1 med  170.9 max  189.2 appels+   20 parts   70 obj+    4 dmg 154
+eau:ULT                Jugement de l'océan        base  169.6 med  171.9 max  202.5 appels+   32 parts  108 obj+   26 dmg 363
+glace:C1               Éclat givré                base  187.3 med  176.8 max    230 appels+    1 parts   94 obj+    3 dmg 29
+glace:C2               Cercle de stalagmites      base  168.8 med  182.7 max  247.2 appels+    7 parts   87 obj+    0 dmg 87
+glace:C3               Prison des mille cristaux  base  167.3 med  179.2 max  194.5 appels+   13 parts  105 obj+   16 dmg 273
+glace:C4               Miroir polaire             base  216.7 med  171.6 max  239.5 appels+   14 parts   42 obj+    0 dmg 0
+glace:C5               Glissade du blizzard       base  172.5 med  171.6 max  190.9 appels+   12 parts   81 obj+    2 dmg 67
+glace:C6               Aiguilles du zéro absolu   base    179 med  200.7 max  264.7 appels+   -7 parts  151 obj+    0 dmg 195
+glace:C7               Fracture hivernale         base  166.8 med  173.7 max  187.1 appels+   11 parts  163 obj+   11 dmg 175
+glace:C8               Brouillard du givre        base  161.6 med  179.6 max  202.2 appels+   26 parts   77 obj+   11 dmg 79
+glace:C9               Colosse de cristal         base  170.4 med  174.5 max  207.4 appels+   16 parts   46 obj+   19 dmg 40
+glace:ULT              Royaume du zéro absolu     base  173.6 med  174.2 max  227.7 appels+   32 parts  113 obj+   30 dmg 225
+foudre:C1              Trait fulgurant            base    150 med  183.7 max  272.1 appels+    5 parts   95 obj+    2 dmg 167
+foudre:C2              Arc rebondissant           base  192.3 med  167.2 max  187.1 appels+   10 parts   82 obj+   13 dmg 101
+foudre:C3              Champ magnétique           base  178.3 med    175 max  205.5 appels+   22 parts   98 obj+    7 dmg 181
+foudre:C4              Marque du tonnerre         base    168 med  175.5 max  254.5 appels+    9 parts   43 obj+   13 dmg 0
+foudre:C5              Surcharge nerveuse         base  162.7 med  177.1 max    229 appels+   -3 parts  109 obj+    2 dmg 281
+foudre:C6              Pas de l'éclair            base  177.1 med  201.5 max  213.8 appels+   17 parts   48 obj+   13 dmg 51
+foudre:C7              Cage de foudre             base  144.4 med  180.2 max  215.9 appels+    4 parts   69 obj+    3 dmg 93
+foudre:C8              Lance des mille volts      base    192 med    178 max  222.4 appels+    8 parts   70 obj+    0 dmg 68
+foudre:C9              Orage vivant               base  164.2 med  174.7 max  202.4 appels+   -7 parts   81 obj+    0 dmg 175
+foudre:ULT             Tempête du souverain élect base  167.6 med    183 max  228.5 appels+   10 parts   75 obj+   14 dmg 113
+vent:C1                Lame aérienne              base  171.4 med  164.8 max    239 appels+   -7 parts   67 obj+    0 dmg 52
+vent:C2                Spirale ascendante         base  144.4 med  167.8 max  218.9 appels+    2 parts  118 obj+    8 dmg 324
+vent:C3                Pas du zéphyr              base  152.7 med  186.9 max    256 appels+   26 parts   87 obj+   14 dmg 62
+vent:C4                Mur des bourrasques        base  176.6 med  167.7 max  179.9 appels+   -3 parts   27 obj+    0 dmg 0
+vent:C5                Cyclone chasseur           base  168.7 med  189.3 max  224.8 appels+    6 parts   79 obj+    1 dmg 143
+vent:C6                Pression du ciel           base  162.8 med  169.3 max  189.1 appels+   14 parts  133 obj+   11 dmg 264
+vent:C7                Mille plumes               base  161.8 med  158.4 max  223.5 appels+   18 parts  212 obj+   17 dmg 303
+vent:C8                Courant ascendant          base  160.8 med  175.1 max  212.1 appels+   14 parts   40 obj+   18 dmg 0
+vent:C9                Tornade du gardien         base  168.7 med  177.2 max  201.3 appels+    4 parts   46 obj+    0 dmg 21
+vent:ULT               Ciel déchaîné              base  176.1 med  175.5 max  217.3 appels+   16 parts   57 obj+   17 dmg 72
+terre:C1               Poing de pierre            base  168.1 med  184.3 max    229 appels+   -1 parts  119 obj+    0 dmg 223
+terre:C2               Rempart tellurique         base  160.3 med  184.8 max  233.8 appels+   -1 parts   86 obj+    0 dmg 95
+terre:C3               Faille sismique            base  164.8 med  169.5 max  205.6 appels+   11 parts   73 obj+   17 dmg 60
+terre:C4               Étreinte des racines minér base  171.4 med    211 max  228.4 appels+  113 parts  106 obj+   66 dmg 225
+terre:C5               Pluie de météorites        base  177.9 med  176.3 max  197.4 appels+   10 parts   79 obj+    0 dmg 145
+terre:C6               Carapace du titan          base  172.8 med  181.7 max  221.8 appels+    2 parts   37 obj+    9 dmg 0
+terre:C7               Tremblement profond        base  171.5 med  184.8 max    262 appels+   21 parts  144 obj+   23 dmg 368
+terre:C8               Pilier ascendant           base  191.7 med    182 max  213.5 appels+    4 parts  128 obj+    7 dmg 234
+terre:C9               Golem ancestral            base  174.3 med  181.9 max  264.3 appels+   16 parts   60 obj+   19 dmg 43
+terre:ULT              Colère du monde            base  172.7 med  174.6 max  225.7 appels+   30 parts  128 obj+   24 dmg 282
+nature:C1              Épine prédatrice           base  166.6 med  173.4 max  236.4 appels+    7 parts   65 obj+    6 dmg 51
+nature:C2              Racines voraces            base  206.3 med  177.4 max  200.5 appels+   10 parts  101 obj+   11 dmg 229
+nature:C3              Fleur carnivore            base  167.3 med  183.2 max  237.3 appels+   20 parts   44 obj+   12 dmg 42
+nature:C4              Nuage de spores            base    182 med  181.2 max  209.3 appels+   26 parts   81 obj+   11 dmg 150
+nature:C5              Liane funambule            base  221.9 med  148.3 max  229.2 appels+   20 parts   41 obj+   19 dmg 26
+nature:C6              Floraison régénératrice    base  180.3 med  176.2 max  199.9 appels+   20 parts   39 obj+   20 dmg 0
+nature:C7              Ronces du jugement         base  172.9 med  173.2 max  203.8 appels+   11 parts  154 obj+   14 dmg 292
+nature:C8              Gardien sylvestre          base  175.5 med  175.7 max  201.8 appels+   16 parts   45 obj+   16 dmg 58
+nature:C9              Forêt mouvante             base  169.9 med  178.2 max  228.2 appels+   20 parts  175 obj+   19 dmg 300
+nature:ULT             Réveil de l'Arbre-Monde    base  182.1 med  197.7 max  264.1 appels+   30 parts   26 obj+   29 dmg 0
+metal:C1               Éclat d'acier              base  174.1 med  185.4 max  244.8 appels+    9 parts   72 obj+   10 dmg 62
+metal:C2               Arsenal flottant           base  164.8 med  179.2 max  259.8 appels+   -2 parts  117 obj+    4 dmg 239
+metal:C3               Cage d'acier               base  172.7 med  182.9 max    273 appels+   13 parts  114 obj+   17 dmg 177
+metal:C4               Main magnétique            base  170.6 med    180 max  237.8 appels+    6 parts   80 obj+    1 dmg 231
+metal:C5               Lame reconstituée          base    182 med  172.4 max    240 appels+  -10 parts   32 obj+    0 dmg 0
+metal:C6               Pluie de dagues            base  175.4 med  170.3 max  247.7 appels+    9 parts  171 obj+   24 dmg 324
+metal:C7               Armure forgée              base  164.6 med  170.6 max  207.1 appels+   12 parts   30 obj+   19 dmg 0
+metal:C8               Prison des chaînes         base  167.6 med    184 max  225.5 appels+   50 parts  152 obj+   53 dmg 374
+metal:C9               Forge spectrale            base  167.5 med  169.8 max  231.5 appels+   34 parts  113 obj+   17 dmg 304
+metal:ULT              Jugement de l'arsenal      base  171.5 med  179.4 max  215.9 appels+   43 parts  202 obj+   46 dmg 364
+lave:C1                Goutte de magma            base  172.1 med  171.7 max  186.3 appels+  -32 parts   97 obj+    0 dmg 87
+lave:C2                Coulée infernale           base    170 med  174.9 max  209.4 appels+    5 parts   91 obj+    5 dmg 122
+lave:C3                Croûte volcanique          base  173.5 med  183.3 max  227.6 appels+    5 parts   40 obj+    4 dmg 0
+lave:C4                Éruption soudaine          base  170.6 med  183.8 max  216.8 appels+    5 parts  167 obj+    0 dmg 403
+lave:C5                Gueule du volcan           base  160.5 med  172.3 max  199.1 appels+    5 parts  157 obj+    7 dmg 319
+lave:C6                Chaînes de magma           base    159 med  187.5 max  215.2 appels+   95 parts  163 obj+   56 dmg 345
+lave:C7                Rocher météorique          base  176.5 med  194.9 max  239.8 appels+    5 parts  130 obj+    0 dmg 286
+lave:C8                Pas du noyau               base    170 med  180.6 max  237.8 appels+   18 parts   60 obj+   13 dmg 59
+lave:C9                Titan magmatique           base  161.2 med  172.7 max  185.3 appels+   -2 parts   37 obj+    0 dmg 0
+lave:ULT               Cœur du cataclysme         base  157.7 med  177.8 max  242.6 appels+   23 parts  143 obj+   34 dmg 304
+ombre:C1               Lame de l'éclipse          base  168.1 med  169.7 max  215.6 appels+   -5 parts   72 obj+    0 dmg 69
+ombre:C2               Tentacules du néant        base  153.7 med  172.7 max  240.2 appels+  101 parts  105 obj+   45 dmg 240
+ombre:C3               Voile de la nuit           base  168.5 med  179.4 max    249 appels+   26 parts   31 obj+   11 dmg 0
+ombre:C4               Poignard des ténèbres      base  184.7 med  178.7 max  239.7 appels+    2 parts   58 obj+    0 dmg 70
+ombre:C5               Marche des ombres          base  162.9 med  154.8 max  200.4 appels+   28 parts   58 obj+   24 dmg 0
+ombre:C6               Nuée d'ombres              base  170.2 med    174 max  208.7 appels+   10 parts   97 obj+    2 dmg 169
+ombre:C7               Chaînes de l'oubli         base  165.9 med  178.9 max    258 appels+   98 parts   69 obj+   47 dmg 153
+ombre:C8               Avatar de l'ombre          base  192.3 med  178.1 max  243.8 appels+   24 parts   47 obj+   25 dmg 60
+ombre:C9               Puits des ténèbres         base    180 med  166.3 max  205.1 appels+    7 parts   86 obj+    3 dmg 287
+ombre:ULT              Éclipse totale             base  161.4 med  174.7 max  226.4 appels+  136 parts  211 obj+   71 dmg 339
+sang:C1                Lame de sang               base  183.1 med    183 max  222.3 appels+   -4 parts   93 obj+    0 dmg 63
+sang:C2                Liens du pacte             base  176.4 med  186.4 max  210.3 appels+  -14 parts   99 obj+    0 dmg 174
+sang:C3                Marque de sang             base  180.4 med  183.4 max  241.7 appels+    8 parts   82 obj+    0 dmg 122
+sang:C4                Pluie de sang              base  168.5 med  184.8 max  205.4 appels+   14 parts   85 obj+   21 dmg 123
+sang:C5                Cœur sacrificiel           base    161 med  189.7 max  213.7 appels+   19 parts  146 obj+   20 dmg 288
+sang:C6                Marionnettes de sang       base  165.2 med  150.1 max  176.5 appels+   31 parts  134 obj+    9 dmg 362
+sang:C7                Bouclier de sang           base  157.1 med  175.4 max  237.6 appels+    5 parts   33 obj+    7 dmg 0
+sang:C8                Éveil du prédateur         base    157 med  176.9 max  243.9 appels+  -21 parts   44 obj+    0 dmg 0
+sang:C9                Rituel de l'hémorragie     base  136.5 med  175.1 max  191.5 appels+   21 parts  167 obj+   10 dmg 281
+sang:ULT               Banquet de sang            base    174 med  183.9 max  223.8 appels+   52 parts  165 obj+   45 dmg 244
+poison:C1              Dard toxique               base  174.6 med  171.7 max  205.4 appels+   11 parts   59 obj+    0 dmg 23
+poison:C2              Nuage putride              base  169.9 med  183.2 max  214.7 appels+    4 parts   64 obj+    0 dmg 74
+poison:C3              Étreinte venimeuse         base  171.5 med  180.7 max  207.2 appels+  112 parts  103 obj+   57 dmg 110
+poison:C4              Marque de corruption       base  156.7 med    174 max  205.2 appels+    8 parts   68 obj+    6 dmg 67
+poison:C5              Pluie acide                base  169.3 med  175.7 max  220.1 appels+   -8 parts   70 obj+    0 dmg 39
+poison:C6              Spores paralysantes        base  171.2 med  181.5 max  191.4 appels+   34 parts   62 obj+   22 dmg 32
+poison:C7              Dague de venin             base  177.9 med  182.3 max    250 appels+    4 parts   74 obj+    9 dmg 33
+poison:C8              Miasme ancestral           base  167.4 med  173.8 max  189.2 appels+   26 parts   95 obj+    9 dmg 78
+poison:C9              Hydre toxique              base  167.6 med  173.6 max  180.7 appels+   74 parts   66 obj+   38 dmg 53
+poison:ULT             Apocalypse putride         base  189.2 med  192.1 max  251.8 appels+  126 parts  108 obj+   63 dmg 92
+neant:C1               Orbe du néant              base  174.5 med  180.6 max  271.3 appels+   -3 parts   57 obj+    0 dmg 39
+neant:C2               Fissure du néant           base  168.9 med    166 max  223.4 appels+  -26 parts   95 obj+    4 dmg 387
+neant:C3               Rayon d'absence            base  181.5 med  178.4 max  236.6 appels+    8 parts  103 obj+    8 dmg 476
+neant:C4               Puits d'oubli              base    162 med  175.4 max  209.8 appels+    7 parts   59 obj+    4 dmg 100
+neant:C5               Fragments du néant         base  163.9 med  178.4 max  222.2 appels+   22 parts   59 obj+   15 dmg 199
+neant:C6               Marche du vide             base  140.2 med  170.1 max  207.7 appels+    9 parts   33 obj+    1 dmg 0
+neant:C7               Étreinte du néant          base    172 med  173.4 max  208.5 appels+   93 parts   88 obj+   36 dmg 183
+neant:C8               Bouclier d'absence         base  178.9 med  188.4 max  272.2 appels+    5 parts   31 obj+   10 dmg 0
+neant:C9               Singularité                base    171 med  174.7 max  198.3 appels+    2 parts   94 obj+    4 dmg 199
+neant:ULT              Annihilation               base  166.7 med  155.1 max  213.7 appels+    9 parts  107 obj+    4 dmg 228
+ames:C1                Éclat d'âme                base  174.4 med  175.9 max  221.5 appels+   14 parts   81 obj+    5 dmg 70
+ames:C2                Chaînes de l'esprit        base    169 med  184.6 max  233.4 appels+   79 parts   85 obj+   38 dmg 174
+ames:C3                Cri des âmes               base  175.8 med  168.5 max  175.4 appels+    6 parts  105 obj+    0 dmg 252
+ames:C4                Possession partielle       base  182.1 med  173.7 max  218.9 appels+   18 parts   61 obj+   21 dmg 112
+ames:C5                Gardien spectral           base  170.2 med  178.6 max  248.6 appels+    4 parts   48 obj+    0 dmg 73
+ames:C6                Drain d'essence            base  169.3 med  175.7 max  251.7 appels+   18 parts  118 obj+   11 dmg 325
+ames:C7                Marche des esprits         base  163.7 med    169 max  224.6 appels+   34 parts   38 obj+   23 dmg 0
+ames:C8                Tempête d'âmes             base  165.9 med  172.8 max  225.5 appels+   18 parts   90 obj+   13 dmg 289
+ames:C9                Miroir de l'âme            base    166 med  182.6 max  262.7 appels+  -18 parts   30 obj+    0 dmg 0
+ames:ULT               Jugement des âmes          base  168.9 med  192.3 max  238.7 appels+   34 parts  112 obj+   25 dmg 219
+malediction:C1         Sceau de la ruine          base    183 med  206.7 max  252.6 appels+   21 parts  166 obj+    4 dmg 226
+malediction:C2         Chaînes du destin          base    186 med  185.8 max  264.4 appels+   36 parts   60 obj+    4 dmg 82
+malediction:C3         Marque de la fin           base  181.6 med  234.2 max  309.9 appels+  -14 parts   33 obj+    0 dmg 0
+malediction:C4         Rituel de la décadence     base  171.4 med  176.3 max  224.2 appels+   24 parts  132 obj+    0 dmg 176
+malediction:C5         Regard de la condamnation  base  180.9 med  169.2 max  223.7 appels+    8 parts  101 obj+    8 dmg 172
+malediction:C6         Bouclier maudit            base  169.8 med  174.2 max  191.5 appels+  -17 parts   38 obj+    0 dmg 0
+malediction:C7         Marionnettes maudites      base  180.2 med  182.5 max  208.7 appels+   34 parts  120 obj+   29 dmg 329
+malediction:C8         Invocation du bourreau     base  175.9 med  179.2 max  241.8 appels+   24 parts   52 obj+   16 dmg 144
+malediction:C9         Prophétie de la fin        base  178.9 med  179.5 max  233.4 appels+  -24 parts  197 obj+    0 dmg 645
+malediction:ULT        Apocalypse maudite         base  176.9 med  185.4 max  213.6 appels+  178 parts  149 obj+   97 dmg 211
+necromancie:C1         Trait d'os                 base  179.9 med  173.9 max  205.6 appels+    4 parts   89 obj+    6 dmg 82
+necromancie:C2         Mains de la tombe          base  153.3 med  179.2 max  269.5 appels+   44 parts  106 obj+   33 dmg 278
+necromancie:C3         Invocation de squelette    base  167.7 med  174.6 max  178.9 appels+   46 parts   64 obj+   46 dmg 95
+necromancie:C4         Nuage de peste             base  180.2 med  183.8 max  237.9 appels+   22 parts  156 obj+   10 dmg 181
+necromancie:C5         Chaînes de la mort         base  175.6 med  187.4 max    249 appels+   94 parts  103 obj+   53 dmg 168
+necromancie:C6         Explosion de cadavre       base  176.3 med  182.5 max  281.4 appels+    5 parts  148 obj+    4 dmg 326
+necromancie:C7         Armure d'os                base  160.9 med  171.9 max  189.4 appels+   11 parts   42 obj+   11 dmg 0
+necromancie:C8         Légion des morts           base  161.2 med    179 max  205.5 appels+   34 parts  126 obj+   23 dmg 267
+necromancie:C9         Seigneur des tombeaux      base  168.5 med  185.8 max  213.9 appels+   16 parts   45 obj+   13 dmg 25
+necromancie:ULT        Réveil des anciens         base  173.4 med  177.4 max  184.2 appels+   26 parts  228 obj+   32 dmg 436
+chaos:C1               Orbe chaotique             base  176.8 med  168.5 max  199.4 appels+    3 parts   86 obj+    0 dmg 52
+chaos:C2               Mutation forcée            base    173 med  177.7 max  220.2 appels+  -33 parts   51 obj+    0 dmg 0
+chaos:C3               Zone d'instabilité         base  169.3 med  177.9 max  209.3 appels+   20 parts  121 obj+   17 dmg 222
+chaos:C4               Éclair chaotique           base  172.5 med  158.3 max  203.4 appels+    4 parts  111 obj+    5 dmg 196
+chaos:C5               Invocation chaotique       base  173.7 med  173.8 max  206.4 appels+   24 parts   43 obj+   14 dmg 67
+chaos:C6               Téléportation chaotique    base  158.8 med  160.1 max  196.9 appels+   23 parts   77 obj+    8 dmg 45
+chaos:C7               Bouclier instable          base  161.8 med  166.6 max  194.4 appels+  -33 parts   33 obj+    0 dmg 0
+chaos:C8               Tempête de mutations       base  169.6 med  178.1 max  193.3 appels+   11 parts  115 obj+    1 dmg 244
+chaos:C9               Réalité fracturée          base  174.4 med  180.7 max  223.5 appels+   14 parts   93 obj+   11 dmg 198
+chaos:ULT              Apocalypse chaotique       base  161.9 med  176.9 max  220.1 appels+   22 parts  161 obj+   26 dmg 278
+demoniaque:C1          Griffe infernale           base  219.6 med  197.1 max  221.8 appels+  -11 parts  132 obj+    0 dmg 291
+demoniaque:C2          Portail mineur             base    172 med  179.5 max  226.5 appels+    4 parts   68 obj+    0 dmg 91
+demoniaque:C3          Pacte de puissance         base  171.9 med  177.8 max  200.2 appels+    8 parts   44 obj+    3 dmg 0
+demoniaque:C4          Flammes de l'enfer         base  180.6 med  180.1 max  204.5 appels+    0 parts  190 obj+    0 dmg 299
+demoniaque:C5          Ailes de la corruption     base  163.5 med    178 max  230.9 appels+    6 parts  117 obj+    5 dmg 165
+demoniaque:C6          Chaînes de l'enfer         base    172 med  178.2 max  241.1 appels+   98 parts  164 obj+   63 dmg 255
+demoniaque:C7          Bouclier démoniaque        base    171 med    181 max  237.6 appels+    5 parts   36 obj+    0 dmg 0
+demoniaque:C8          Seigneur des abîmes        base  168.7 med  178.6 max  241.5 appels+   24 parts   47 obj+   22 dmg 34
+demoniaque:C9          Pluie de l'enfer           base  167.2 med  181.4 max  198.7 appels+   12 parts  112 obj+   19 dmg 157
+demoniaque:ULT         Apocalypse infernale       base  170.7 med  177.7 max    215 appels+   28 parts  226 obj+   41 dmg 424
+lumiere:C1             Rayon purificateur         base  149.8 med  180.4 max  217.6 appels+    1 parts  112 obj+    0 dmg 364
+lumiere:C2             Orbe de révélation         base  168.9 med  168.7 max    239 appels+   12 parts   53 obj+   10 dmg 34
+lumiere:C3             Bouclier de pureté         base    165 med  176.3 max  191.6 appels+   -1 parts   38 obj+    0 dmg 0
+lumiere:C4             Ailes de lumière           base  162.3 med  205.7 max  241.7 appels+   10 parts  108 obj+    6 dmg 116
+lumiere:C5             Jugement divin             base  176.1 med  194.7 max  234.4 appels+    8 parts   67 obj+    5 dmg 157
+lumiere:C6             Colonne de lumière         base  166.1 med  174.5 max    213 appels+    8 parts  105 obj+    5 dmg 271
+lumiere:C7             Gardien de lumière         base  159.2 med  173.9 max  253.6 appels+   26 parts   47 obj+   11 dmg 59
+lumiere:C8             Pluie de pureté            base  162.5 med  181.3 max  232.6 appels+   31 parts   79 obj+   28 dmg 175
+lumiere:C9             Forme divine               base  187.1 med  173.5 max  196.5 appels+   19 parts   52 obj+   10 dmg 39
+lumiere:ULT            Jugement final             base  165.7 med  175.1 max  184.7 appels+   12 parts  114 obj+   26 dmg 200
+temps:C1               Flèche du temps            base  168.3 med  175.8 max  204.8 appels+    5 parts   57 obj+    3 dmg 33
+temps:C2               Bulle temporelle           base  165.6 med  178.6 max  241.1 appels+   32 parts   87 obj+    9 dmg 165
+temps:C3               Accélération personnelle   base  171.9 med  170.6 max  189.8 appels+   22 parts   37 obj+    8 dmg 0
+temps:C4               Rembobinage mineur         base    171 med  169.8 max    189 appels+   18 parts   34 obj+   13 dmg 0
+temps:C5               Marque temporelle          base  166.4 med  161.6 max    200 appels+    8 parts   32 obj+    1 dmg 0
+temps:C6               Ondes de ralentissement    base  172.6 med  172.7 max  214.1 appels+    6 parts  102 obj+   10 dmg 273
+temps:C7               Accélération ennemie       base  174.2 med  170.4 max  210.5 appels+   34 parts   84 obj+   21 dmg 316
+temps:C8               Gardien du temps           base  175.1 med  174.7 max  188.8 appels+   24 parts   55 obj+   13 dmg 64
+temps:C9               Dilatation massive         base  164.9 med  188.6 max  202.6 appels+   38 parts   95 obj+   29 dmg 166
+temps:ULT              Arrêt du temps             base  167.6 med  175.2 max    221 appels+   40 parts   32 obj+   21 dmg 0
+gravite:C1             Orbe de gravité            base  167.2 med  167.3 max  182.8 appels+    7 parts   49 obj+    5 dmg 34
+gravite:C2             Puits gravitationnel       base  163.2 med  167.7 max  192.3 appels+   -1 parts  108 obj+    0 dmg 283
+gravite:C3             Écrasement                 base  159.5 med  172.1 max  213.2 appels+   27 parts  100 obj+   17 dmg 303
+gravite:C4             Onde de répulsion          base    160 med  157.9 max  169.5 appels+    2 parts  119 obj+    2 dmg 245
+gravite:C5             Marche lourde              base  170.7 med  178.3 max  189.3 appels+   16 parts   38 obj+   18 dmg 0
+gravite:C6             Ancre gravitationnelle     base  164.6 med  174.4 max  209.8 appels+  -12 parts  104 obj+    0 dmg 289
+gravite:C7             Bouclier de masse          base  170.4 med  169.4 max  220.8 appels+    5 parts   37 obj+   10 dmg 0
+gravite:C8             Champ de gravité           base  161.6 med  168.5 max  180.7 appels+   20 parts  113 obj+    5 dmg 247
+gravite:C9             Singularité gravitationnel base    163 med  171.9 max  221.9 appels+    7 parts  113 obj+   12 dmg 205
+gravite:ULT            Effondrement gravitationne base  165.1 med  159.8 max  177.9 appels+   19 parts  113 obj+   11 dmg 192
+espace:C1              Portail mineur             base  168.7 med  166.7 max  186.8 appels+   -3 parts   52 obj+    0 dmg 0
+espace:C2              Orbe spatial               base  170.6 med    161 max  212.4 appels+    5 parts   48 obj+    9 dmg 37
+espace:C3              Déchirure dimensionnelle   base  158.7 med  173.8 max  193.1 appels+    0 parts   95 obj+    0 dmg 190
+espace:C4              Miroir spatial             base  160.6 med  167.3 max  210.6 appels+   14 parts   40 obj+    8 dmg 0
+espace:C5              Pas dimensionnel           base  164.5 med    149 max  199.2 appels+   14 parts   69 obj+    6 dmg 50
+espace:C6              Cage dimensionnelle        base    158 med  168.1 max  223.7 appels+   24 parts  104 obj+    0 dmg 212
+espace:C7              Rayon spatial              base  167.2 med  178.1 max  190.2 appels+    8 parts  117 obj+   11 dmg 503
+espace:C8              Invocation spatiale        base  176.2 med  169.7 max  180.7 appels+    8 parts   52 obj+    0 dmg 65
+espace:C9              Fracture de l'espace       base  167.7 med    183 max    211 appels+   13 parts   93 obj+   14 dmg 179
+espace:ULT             Effondrement spatial       base  169.9 med  170.5 max  188.2 appels+   26 parts  125 obj+   13 dmg 206
+astrale:C1             Projection astrale         base  178.5 med  172.6 max  214.1 appels+   19 parts   52 obj+   12 dmg 59
+astrale:C2             Constellation              base  159.9 med  175.4 max  194.4 appels+   -5 parts  123 obj+    0 dmg 280
+astrale:C3             Marche astrale             base  168.8 med  166.9 max  202.8 appels+   27 parts   70 obj+   14 dmg 52
+astrale:C4             Lien astral                base  167.9 med  164.9 max  235.4 appels+  -10 parts  151 obj+    0 dmg 363
+astrale:C5             Gardien astral             base  166.7 med  173.3 max  204.1 appels+   24 parts   42 obj+   19 dmg 64
+astrale:C6             Tempête d'étoiles          base  161.1 med  172.8 max    226 appels+   14 parts   84 obj+   11 dmg 99
+astrale:C7             Bouclier de constellations base    181 med  172.5 max  199.2 appels+   -1 parts   37 obj+    0 dmg 0
+astrale:C8             Forme astrale              base  162.5 med  178.8 max  215.5 appels+    1 parts   36 obj+    7 dmg 0
+astrale:C9             Rituel des étoiles         base  169.9 med  183.3 max  238.9 appels+   24 parts   83 obj+   10 dmg 218
+astrale:ULT            Ascension astrale          base  167.6 med  171.4 max  194.2 appels+   44 parts  153 obj+   39 dmg 378
+cristal:C1             Éclat de cristal           base  163.8 med  170.6 max  202.6 appels+   13 parts   76 obj+    1 dmg 74
+cristal:C2             Mur de cristal             base  161.1 med  165.8 max  211.3 appels+    4 parts   77 obj+    0 dmg 100
+cristal:C3             Prison de cristal          base  164.3 med  158.7 max  195.6 appels+   13 parts   70 obj+   16 dmg 166
+cristal:C4             Lame de cristal            base  162.1 med  169.5 max  217.2 appels+    4 parts  142 obj+    6 dmg 377
+cristal:C5             Pluie de cristaux          base  166.5 med  188.8 max  213.1 appels+   17 parts   98 obj+   20 dmg 99
+cristal:C6             Miroir de cristal          base  168.4 med  180.7 max  234.6 appels+   23 parts   41 obj+   18 dmg 0
+cristal:C7             Colosse de cristal         base  173.5 med    179 max  210.9 appels+   16 parts   68 obj+   11 dmg 59
+cristal:C8             Réfraction                 base    173 med  184.2 max  211.9 appels+    2 parts   73 obj+    1 dmg 134
+cristal:C9             Forme cristalline          base  177.5 med  177.6 max  216.7 appels+    5 parts   35 obj+    4 dmg 25
+cristal:ULT            Royaume de cristal         base  169.7 med  160.6 max  207.7 appels+   18 parts  146 obj+   20 dmg 266
+son:C1                 Note perçante              base  177.9 med  169.3 max  232.4 appels+    5 parts   84 obj+    0 dmg 53
+son:C2                 Onde de choc               base  160.9 med  160.6 max    180 appels+    1 parts  123 obj+    5 dmg 230
+son:C3                 Résonance                  base    189 med  163.1 max  196.5 appels+    4 parts  115 obj+    3 dmg 334
+son:C4                 Silence                    base  165.7 med  176.4 max  228.3 appels+    4 parts   88 obj+    2 dmg 129
+son:C5                 Mélodie de guerre          base  166.1 med  170.4 max    214 appels+    4 parts   36 obj+    4 dmg 0
+son:C6                 Cri de puissance           base  134.5 med  171.9 max  230.1 appels+    4 parts  119 obj+    1 dmg 241
+son:C7                 Bouclier sonore            base  169.2 med  169.1 max  229.7 appels+    3 parts   30 obj+    0 dmg 0
+son:C8                 Invocation harmonique      base    166 med  184.5 max  244.9 appels+   26 parts   62 obj+   21 dmg 95
+son:C9                 Symphonie destructive      base  159.9 med  174.9 max  209.7 appels+   11 parts  103 obj+    2 dmg 226
+son:ULT                Silence final              base  151.3 med  176.9 max  255.3 appels+   -9 parts   33 obj+    0 dmg 0
+illusion:C1            Double illusoire           base  150.7 med  168.3 max  235.2 appels+    1 parts   47 obj+    0 dmg 67
+illusion:C2            Mirage                     base  159.3 med  173.1 max  227.7 appels+   14 parts  122 obj+   11 dmg 139
+illusion:C3            Lame illusoire             base  181.1 med  172.4 max  212.2 appels+    4 parts   99 obj+    0 dmg 260
+illusion:C4            Invisibilité               base  155.5 med  168.2 max  214.8 appels+   10 parts   38 obj+    8 dmg 0
+illusion:C5            Labyrinthe illusoire       base  147.1 med  167.6 max  243.4 appels+   12 parts   94 obj+    1 dmg 157
+illusion:C6            Marionnette illusoire      base    175 med  177.1 max    194 appels+   34 parts   32 obj+   32 dmg 27
+illusion:C7            Bouclier de mirages        base  173.9 med  178.3 max  205.5 appels+   14 parts   29 obj+    0 dmg 0
+illusion:C8            Armée illusoire            base  166.3 med  180.6 max    204 appels+  -18 parts   59 obj+    0 dmg 134
+illusion:C9            Réalité alternative        base  166.6 med  170.7 max  218.6 appels+   24 parts   91 obj+   16 dmg 157
+illusion:ULT           Illusion ultime            base  166.5 med  187.7 max  283.6 appels+   44 parts  122 obj+   22 dmg 166
+runes:C1               Rune de projection         base  170.2 med  191.3 max  221.5 appels+   21 parts   65 obj+    1 dmg 29
+runes:C2               Cercle de protection       base  170.8 med  188.4 max  207.6 appels+  -28 parts   32 obj+    0 dmg 0
+runes:C3               Rune d'entrave             base  206.5 med  181.3 max  226.6 appels+    2 parts   70 obj+    0 dmg 140
+runes:C4               Explosion runique          base  189.9 med  169.3 max  200.1 appels+   -6 parts  104 obj+    2 dmg 279
+runes:C5               Rune de renforcement       base  170.9 med  176.5 max  215.5 appels+    2 parts   44 obj+    1 dmg 0
+runes:C6               Mur runique                base  178.5 med  176.8 max    193 appels+   20 parts   71 obj+   11 dmg 91
+runes:C7               Invocation runique         base  157.4 med  181.8 max    208 appels+    2 parts   51 obj+    4 dmg 76
+runes:C8               Rune de téléportation      base  172.8 med  197.2 max  222.7 appels+   26 parts   77 obj+   10 dmg 49
+runes:C9               Champ runique              base  187.8 med  176.6 max  211.2 appels+   -2 parts  100 obj+    0 dmg 184
+runes:ULT              Jugement runique           base  165.7 med  182.4 max  234.4 appels+   22 parts   24 obj+    9 dmg 0
+orochi:C1              Morsure du premier chef    base  173.7 med    177 max  196.2 appels+   -1 parts   79 obj+    0 dmg 99
+orochi:C2              Crachat des huit gueules   base  174.1 med  174.3 max  215.5 appels+    2 parts  170 obj+    8 dmg 186
+orochi:C3              Têtes lancées              base  169.9 med  170.1 max  184.4 appels+    2 parts  132 obj+    0 dmg 254
+orochi:C4              Garde des cous entrelacés  base    173 med  172.3 max  180.8 appels+    2 parts   40 obj+    8 dmg 0
+orochi:C5              Morsure en relais          base  171.4 med  182.4 max  255.7 appels+    2 parts   67 obj+    0 dmg 116
+orochi:C6              Souffle des chefs          base  173.3 med  170.5 max  189.3 appels+    2 parts  124 obj+    5 dmg 469
+orochi:C7              Déluge de crocs            base  178.6 med    176 max  215.6 appels+   24 parts   69 obj+   25 dmg 126
+orochi:C8              Frappe convergente         base  178.8 med  175.2 max  231.1 appels+    6 parts  107 obj+   15 dmg 243
+orochi:C9              Rugissement-canon          base    165 med  160.8 max  175.6 appels+    8 parts   69 obj+    3 dmg 142
+orochi:ULT             Huit Couronnes, une seule  base  167.1 med  191.1 max  215.8 appels+  369 parts   56 obj+  613 dmg 90
+orochi:C11             Corps du serpent-roi       base  173.9 med  190.1 max  214.5 appels+  478 parts  139 obj+  339 dmg 314
+phenix:C1              Plumes de braise           base  172.1 med  184.4 max  223.1 appels+ -252 parts  104 obj+    0 dmg 118
+phenix:C2              Javelot solaire            base  165.5 med  180.8 max    214 appels+    2 parts   88 obj+    0 dmg 123
+phenix:C3              Tempête de plumes          base  168.9 med  171.7 max  293.6 appels+    2 parts  109 obj+    8 dmg 331
+phenix:C4              Oiseau de feu              base    171 med  178.6 max  207.8 appels+    2 parts  112 obj+    0 dmg 163
+phenix:C5              Plongée du plumage         base  136.6 med  187.6 max  233.3 appels+    8 parts   84 obj+    4 dmg 209
+phenix:C6              Pluie de braises           base  170.5 med  184.9 max  235.7 appels+   10 parts  112 obj+   21 dmg 164
+phenix:C7              Rappel des cendres         base  175.3 med  171.2 max  190.1 appels+   45 parts   33 obj+   39 dmg 0
+phenix:C8              Aube incandescente         base  181.8 med  179.3 max  197.2 appels+    6 parts   59 obj+    8 dmg 174
+phenix:C9              Mue du grand Phénix        base  177.6 med  190.1 max    216 appels+  135 parts   61 obj+  137 dmg 0
+phenix:ULT             Seconde Aube               base  161.5 med  148.9 max  241.6 appels+ -126 parts   83 obj+    0 dmg 447
+phenix:C11             Renaissance conditionnelle base  168.6 med  160.2 max  206.3 appels+   -2 parts  154 obj+    0 dmg 604
+titan:C1               Poing d'inertie            base  164.4 med    158 max  185.6 appels+  -28 parts   52 obj+    0 dmg 60
+titan:C2               Onde de choc frontale      base  162.2 med  156.7 max  252.8 appels+   10 parts   77 obj+    9 dmg 125
+titan:C3               Poing projeté              base  165.6 med  165.9 max  203.8 appels+   -2 parts   63 obj+    0 dmg 71
+titan:C4               Charge inexorable          base  168.9 med  177.3 max  199.1 appels+    4 parts   72 obj+    8 dmg 58
+titan:C5               Saisie du géant            base  165.8 med  165.7 max  233.5 appels+    2 parts   40 obj+    8 dmg 59
+titan:C6               Salve de pression          base  140.4 med  158.6 max  194.8 appels+    2 parts   86 obj+    2 dmg 237
+titan:C7               Frappe sonique             base  163.5 med  172.5 max    192 appels+    7 parts  136 obj+    6 dmg 272
+titan:C8               Bond des hauteurs          base  149.1 med  178.7 max  232.9 appels+    6 parts   68 obj+    0 dmg 147
+titan:C9               Forme du Titan             base  167.3 med  168.1 max  212.2 appels+   56 parts   56 obj+   81 dmg 0
+titan:ULT              Le Poids du Premier Géant  base  164.4 med  171.2 max  188.4 appels+  -26 parts   65 obj+    0 dmg 168
+titan:C11              Rupture d'inertie          base    172 med  141.2 max  167.6 appels+    4 parts   60 obj+    5 dmg 273
+kitsune:C1             Feux follets               base  168.1 med    176 max  241.7 appels+   -2 parts   84 obj+    0 dmg 140
+kitsune:C2             Griffe du renard           base  167.8 med  172.1 max  213.8 appels+    2 parts   53 obj+    8 dmg 55
+kitsune:C3             Sceau explosif             base    153 med  166.9 max  234.8 appels+    2 parts   65 obj+    0 dmg 157
+kitsune:C4             Neuf flammes-renards       base  174.4 med  177.5 max  233.6 appels+    2 parts  155 obj+    0 dmg 189
+kitsune:C5             Queue entravante           base  145.5 med  170.1 max  206.8 appels+    2 parts   44 obj+    8 dmg 48
+kitsune:C6             Rayon du renard céleste    base  163.7 med    170 max  201.6 appels+    8 parts  124 obj+    3 dmg 480
+kitsune:C7             Sceau de permutation       base  170.3 med  184.4 max  213.8 appels+    7 parts   83 obj+    0 dmg 161
+kitsune:C8             Éventail des queues        base    169 med  168.4 max  243.7 appels+    2 parts   76 obj+    5 dmg 138
+kitsune:C9             Masque du renard ancien    base  163.5 med  176.2 max  191.8 appels+  145 parts   53 obj+  233 dmg 0
+kitsune:ULT            Les Neuf Portes du Renard  base  166.7 med  199.7 max  220.5 appels+ -116 parts   49 obj+    0 dmg 58
+kitsune:C11            Palais des sceaux          base  169.3 med  166.3 max  198.5 appels+   10 parts   73 obj+    6 dmg 256
+dixombres:C1           Meute lancée               base    167 med  170.9 max  186.8 appels+    2 parts   77 obj+    0 dmg 113
+dixombres:C2           Traque du second familier  base  160.9 med  162.9 max  193.4 appels+    2 parts   45 obj+    0 dmg 32
+dixombres:C3           Rapace d'ombre             base  167.7 med    168 max  238.9 appels+    2 parts   74 obj+    8 dmg 104
+dixombres:C4           Bond du quatrième familier base  172.3 med  171.1 max  210.6 appels+    2 parts   62 obj+    2 dmg 148
+dixombres:C5           Lien des deux ombres       base  163.8 med    172 max  238.3 appels+    2 parts   56 obj+    0 dmg 104
+dixombres:C6           Formation de chasse        base  153.7 med    162 max  191.9 appels+    2 parts   34 obj+    0 dmg 0
+dixombres:C7           Serpent d'ombre            base  196.1 med  176.1 max  216.6 appels+    2 parts   64 obj+    7 dmg 94
+dixombres:C8           Fusion des silhouettes     base  172.7 med  173.4 max    209 appels+    2 parts   44 obj+    0 dmg 78
+dixombres:C9           Essaim des ombres          base  169.7 med  185.7 max  202.9 appels+   50 parts   74 obj+   41 dmg 150
+dixombres:ULT          Le Dixième Serment         base    176 med  186.1 max  293.5 appels+   44 parts  103 obj+   33 dmg 467
+dixombres:C11          Maître des ombres incarnée base    193 med  179.4 max  230.5 appels+   20 parts   97 obj+  208 dmg 690
+arsenal:C1             Lame jurée projetée        base  176.6 med  178.8 max  218.4 appels+ -107 parts   70 obj+    0 dmg 76
+arsenal:C2             Pluie d'épées royales      base  164.9 med  178.8 max  230.4 appels+   31 parts   69 obj+   20 dmg 275
+arsenal:C3             Égide du trône brisé       base  171.3 med  172.8 max  202.6 appels+    8 parts   36 obj+   19 dmg 0
+arsenal:C4             Chaînes du régent          base  163.5 med  168.4 max  196.8 appels+   34 parts   38 obj+   13 dmg 26
+arsenal:C5             Salve de lances            base  169.6 med  159.9 max  246.4 appels+    2 parts  186 obj+    0 dmg 283
+arsenal:C6             Clé des salles scellées    base  166.5 med  170.3 max  193.8 appels+    2 parts   51 obj+    5 dmg 23
+arsenal:C7             Couronne d'autorité        base  163.4 med  177.9 max  207.3 appels+    2 parts   77 obj+    0 dmg 202
+arsenal:C8             Marteau du jugement royal  base    163 med  180.2 max  257.2 appels+    6 parts   69 obj+    9 dmg 195
+arsenal:C9             Ordre de succession        base  173.8 med  178.3 max  213.4 appels+   30 parts   64 obj+   19 dmg 193
+arsenal:ULT            Testament du Roi déchu     base  172.7 med  169.1 max  214.6 appels+  116 parts  115 obj+   71 dmg 316
+arsenal:C11            Exécution royale           base  182.3 med  189.3 max  295.9 appels+    7 parts   63 obj+    7 dmg 252
+architecte:C1          Planche de franchissement  base  184.6 med  180.9 max  229.4 appels+   -2 parts   47 obj+    1 dmg 0
+architecte:C2          Pieu projeté               base  165.8 med  173.5 max  183.4 appels+    2 parts   63 obj+    0 dmg 76
+architecte:C3          Piège à ressort            base  177.1 med  170.6 max  230.6 appels+    2 parts   40 obj+    8 dmg 28
+architecte:C4          Rempart modulaire          base  159.1 med    172 max  184.4 appels+    2 parts   36 obj+    0 dmg 0
+architecte:C5          Baliste instantanée        base  166.7 med  172.5 max  250.2 appels+    2 parts   69 obj+    8 dmg 185
+architecte:C6          Catapulte                  base  166.3 med  175.8 max  188.5 appels+    6 parts   67 obj+    6 dmg 200
+architecte:C7          Tourelle à impulsion       base  155.3 med  161.9 max  202.6 appels+   -2 parts   38 obj+    0 dmg 38
+architecte:C8          Rail de poutres            base  168.8 med  173.1 max  215.2 appels+    1 parts   72 obj+    5 dmg 172
+architecte:C9          Effondrement de charpente  base  170.1 med  165.1 max  195.5 appels+   40 parts   73 obj+   29 dmg 210
+architecte:ULT         Citadelle en un souffle    base  187.1 med  161.8 max    192 appels+    5 parts   57 obj+    6 dmg 161
+architecte:C11         Batterie de tourelles      base  171.5 med  197.3 max  267.9 appels+   -1 parts   48 obj+    0 dmg 64
+energie:C1             Trait d'énergie            base  202.5 med  164.7 max  176.3 appels+    1 parts   65 obj+    5 dmg 217
+energie:C2             Sphère de condensation     base  175.7 med    181 max  194.5 appels+    1 parts  100 obj+    0 dmg 340
+energie:C3             Rayon concentré            base  152.6 med  180.9 max  275.9 appels+    7 parts  108 obj+    3 dmg 593
+energie:C4             Onde de libération         base    163 med  159.7 max  232.2 appels+    8 parts   77 obj+    7 dmg 167
+energie:C5             Lance d'énergie            base  152.8 med  177.4 max  220.2 appels+   -2 parts   74 obj+    2 dmg 111
+energie:C6             Pluie d'énergie            base  163.9 med  170.7 max    195 appels+   19 parts   91 obj+   27 dmg 153
+energie:C7             Orbes orbitaux             base  146.1 med  153.7 max  190.6 appels+    2 parts   30 obj+    2 dmg 0
+energie:C8             Compression absolue        base  161.1 med  167.2 max  209.7 appels+    2 parts   43 obj+    0 dmg 87
+energie:C9             Faisceau prismatique       base  164.9 med  176.1 max  239.1 appels+    8 parts  214 obj+    9 dmg 791
+energie:ULT            Cataclysme originel        base  166.9 med  173.6 max    189 appels+   40 parts   28 obj+   23 dmg 0
+energie:C11            Déferlement énergétique    base  175.3 med  172.2 max  197.4 appels+   -9 parts   73 obj+    0 dmg 112
+decoupe:C1             Trait de rupture           base  167.1 med  169.9 max  201.8 appels+  -25 parts   66 obj+    0 dmg 82
+decoupe:C2             Coupe adaptative           base  176.4 med  177.5 max  192.3 appels+    3 parts   65 obj+    6 dmg 77
+decoupe:C3             Double incision            base    165 med  168.6 max  186.8 appels+    4 parts   93 obj+    0 dmg 153
+decoupe:C4             Croissants de rupture      base  167.8 med  181.4 max  240.2 appels+    4 parts  203 obj+    7 dmg 258
+decoupe:C5             Quadrillage de rupture     base    163 med  177.6 max  203.5 appels+    6 parts  140 obj+    9 dmg 211
+decoupe:C6             Lame volante               base  163.5 med    179 max    192 appels+    3 parts   93 obj+    0 dmg 100
+decoupe:C7             Pluie de sections          base  137.7 med  137.4 max  222.6 appels+    3 parts   93 obj+    6 dmg 224
+decoupe:C8             Tranchant à distance       base    168 med  165.3 max    192 appels+    9 parts  133 obj+    7 dmg 214
+decoupe:C9             Coupe différée             base  175.4 med  149.5 max  221.1 appels+    2 parts   33 obj+    5 dmg 0
+decoupe:ULT            Verdict des mille sections base  164.8 med  177.3 max  212.3 appels+   14 parts   91 obj+   14 dmg 107
+decoupe:C11            Sentence de section        base  170.9 med  170.5 max  184.5 appels+    0 parts   89 obj+    0 dmg 369
+possession:C1          Poing spectral projeté     base  176.4 med  173.9 max  220.6 appels+    2 parts   62 obj+    0 dmg 68
+possession:C2          Regard foudroyant          base  188.6 med  199.8 max  214.8 appels+    2 parts   43 obj+   17 dmg 35
+possession:C3          Main du Possesseur         base  208.3 med  175.7 max  184.3 appels+    2 parts   41 obj+    0 dmg 50
+possession:C4          Décharge du Sceau          base  189.9 med  198.3 max  256.3 appels+    8 parts  102 obj+    9 dmg 532
+possession:C5          Salve ancestrale           base  175.1 med  180.4 max  204.1 appels+    2 parts   84 obj+    2 dmg 166
+possession:C6          Piliers ancestraux         base  181.2 med    187 max  228.1 appels+    2 parts  107 obj+    0 dmg 142
+possession:C7          Griffes spectrales         base  176.4 med  181.3 max  238.3 appels+    2 parts  195 obj+    0 dmg 234
+possession:C8          Déchaînement               base  179.2 med  182.5 max  192.9 appels+   22 parts   46 obj+   25 dmg 87
+possession:C9          Manifestation partielle    base  175.7 med  181.9 max  224.6 appels+   22 parts   61 obj+   37 dmg 0
+possession:ULT         Éveil du Premier Possesseu base  175.5 med    190 max  231.6 appels+   40 parts   52 obj+   39 dmg 0
+possession:C11         Coexistence absolue        base  176.8 med  155.4 max    188 appels+  -53 parts   66 obj+    0 dmg 293
+dragon:C1              Écailles-lames             base  172.2 med  182.7 max  219.1 appels+    2 parts   88 obj+    2 dmg 156
+dragon:C2              Griffes du Dragon céleste  base  162.4 med    169 max  247.1 appels+    8 parts   68 obj+    6 dmg 217
+dragon:C3              Souffle du jugement célest base  174.4 med  188.8 max  218.3 appels+    8 parts  114 obj+    6 dmg 539
+dragon:C4              Comète draconique          base  178.2 med  183.1 max  204.2 appels+    2 parts   67 obj+    1 dmg 123
+dragon:C5              Descente impériale         base  172.9 med  189.4 max  214.4 appels+    9 parts   80 obj+    0 dmg 186
+dragon:C6              Orbe de l'origine          base  177.9 med  181.9 max  219.1 appels+    2 parts   73 obj+    8 dmg 136
+dragon:C7              Trois têtes ancestrales    base  176.3 med  181.3 max  194.7 appels+    8 parts  222 obj+    8 dmg 953
+dragon:C8              Ascension du Dragon divin  base  169.2 med  188.1 max  212.7 appels+   42 parts   58 obj+   48 dmg 0
+dragon:C9              Rugissement de l'Empereur  base  178.1 med  176.6 max    190 appels+  -31 parts   78 obj+    0 dmg 161
+dragon:ULT             Apocalypse draconique : Le base  179.7 med  176.9 max  251.2 appels+  111 parts   62 obj+  153 dmg 0
+dragon:C11             Incarnation du Dragon divi base  171.5 med  180.1 max  218.1 appels+ -112 parts  148 obj+    0 dmg 1777
+leviathan:C1           Lance des abysses          base  171.1 med  181.5 max  221.4 appels+    2 parts   62 obj+    0 dmg 72
+leviathan:C2           Fouet des abysses          base  172.1 med    176 max  190.2 appels+    2 parts   61 obj+    5 dmg 62
+leviathan:C3           Pression des grands fonds  base    182 med  179.6 max  192.1 appels+    2 parts   67 obj+    2 dmg 147
+leviathan:C4           Torrent abyssal            base  197.1 med    193 max  223.1 appels+    8 parts   97 obj+    9 dmg 417
+leviathan:C5           Gueule du Léviathan        base  203.7 med  175.2 max  189.5 appels+    2 parts   75 obj+    0 dmg 164
+leviathan:C6           Geysers des profondeurs    base  172.1 med  180.6 max  199.3 appels+    2 parts   68 obj+    2 dmg 167
+leviathan:C7           Mâchoires des profondeurs  base    181 med  168.5 max  222.7 appels+    2 parts   78 obj+    5 dmg 383
+leviathan:C8           Éveil de l'hôte abyssal    base  176.7 med  190.5 max  201.1 appels+   76 parts   60 obj+  106 dmg 0
+leviathan:C9           Effondrement abyssal       base  189.7 med  182.9 max    211 appels+  -68 parts   71 obj+    0 dmg 158
+leviathan:ULT          Fin des profondeurs : L'Év base  174.1 med  192.7 max  218.2 appels+  111 parts   22 obj+  166 dmg 158
+leviathan:C11          Incarnation du Léviathan   base  189.9 med  191.8 max  227.1 appels+  -40 parts   66 obj+    5 dmg 338
+FINI

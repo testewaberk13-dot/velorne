@@ -1,0 +1,403 @@
+rang;famille;emplacement;nom;nouvelle;indice;surcout_image_ms_median;surcout_image_ms_pic;image_ms_median;appels_dessin_ajoutes;particules_max;objets3d_ajoutes;degats;erreurs
+1;orochi;ULT;Huit Couronnes, une seule gueule;non;823;24.0;48.7;191.1;369;56;613;90;0
+2;orochi;C11;Corps du serpent-roi;non;679;16.2;40.6;190.1;478;139;339;314;0
+3;kitsune;C9;Masque du renard ancien;non;327;12.7;28.3;176.2;145;53;233;0;0
+4;malediction;ULT;Apocalypse maudite;non;248;8.5;36.7;185.4;178;149;97;211;0
+5;leviathan;ULT;Fin des profondeurs : L'Éveil du Dévoreur;non;248;18.6;44.1;192.7;111;22;166;158;0
+6;phenix;C9;Mue du grand Phénix;non;240;12.5;38.4;190.1;135;61;137;0;0
+7;dragon;ULT;Apocalypse draconique : Le Dieu parmi les mortels;non;220;-2.8;71.5;176.9;111;62;153;0;0
+8;ombre;ULT;Éclipse totale;non;212;13.3;65.0;174.7;136;211;71;339;0
+9;terre;C4;Étreinte des racines minérales;non;208;39.6;57.0;211;113;106;66;225;0
+10;dixombres;C11;Maître des ombres incarnées;non;204;-13.6;37.5;179.4;20;97;208;690;0
+11;lave;C6;Chaînes de magma;non;182;28.5;56.2;187.5;95;163;56;345;0
+12;leviathan;C8;Éveil de l'hôte abyssal;non;173;13.8;24.4;190.5;76;60;106;0;0
+13;poison;ULT;Apocalypse putride;non;167;2.9;62.6;192.1;126;108;63;92;0
+14;arsenal;ULT;Testament du Roi déchu;non;164;-3.6;41.9;169.1;116;115;71;316;0
+15;feu;C6;Chaînes pyriques;non;161;14.1;59.9;179.7;93;200;48;213;0
+16;demoniaque;C6;Chaînes de l'enfer;non;160;6.2;69.1;178.2;98;164;63;255;0
+17;poison;C3;Étreinte venimeuse;non;159;9.2;35.7;180.7;112;103;57;110;0
+18;ombre;C2;Tentacules du néant;non;155;19.0;86.5;172.7;101;105;45;240;0
+19;necromancie;C5;Chaînes de la mort;non;146;11.8;73.4;187.4;94;103;53;168;0
+20;ombre;C7;Chaînes de l'oubli;non;140;13.0;92.1;178.9;98;69;47;153;0
+21;metal;C8;Prison des chaînes;non;128;16.4;57.9;184;50;152;53;374;0
+22;ames;C2;Chaînes de l'esprit;non;125;15.6;64.4;184.6;79;85;38;174;0
+23;titan;C9;Forme du Titan;non;119;0.8;44.9;168.1;56;56;81;0;0
+24;sang;ULT;Banquet de sang;non;117;9.9;49.8;183.9;52;165;45;244;0
+25;metal;ULT;Jugement de l'arsenal;non;115;7.9;44.4;179.4;43;202;46;364;0
+26;neant;C7;Étreinte du néant;non;115;1.4;36.5;173.4;93;88;36;183;0
+27;necromancie;C2;Mains de la tombe;non;112;25.9;116.2;179.2;44;106;33;278;0
+28;dragon;C8;Ascension du Dragon divin;non;106;18.9;43.5;188.1;42;58;48;0;0
+29;poison;C9;Hydre toxique;non;105;6.0;13.1;173.6;74;66;38;53;0
+30;dixombres;C9;Essaim des ombres;non;105;16.0;33.2;185.7;50;74;41;150;0
+31;sang;C9;Rituel de l'hémorragie;non;103;38.6;55.0;175.1;21;167;10;281;0
+32;demoniaque;ULT;Apocalypse infernale;non;102;7.0;44.3;177.7;28;226;41;424;0
+33;temps;C9;Dilatation massive;non;100;23.7;37.7;188.6;38;95;29;166;0
+34;illusion;ULT;Illusion ultime;non;99;21.2;117.1;187.7;44;122;22;166;0
+35;lave;ULT;Cœur du cataclysme;non;96;20.1;84.9;177.8;23;143;34;304;0
+36;ames;ULT;Jugement des âmes;non;96;23.4;69.8;192.3;34;112;25;219;0
+37;astrale;ULT;Ascension astrale;non;96;3.8;26.6;171.4;44;153;39;378;0
+38;sang;C5;Cœur sacrificiel;non;93;28.7;52.7;189.7;19;146;20;288;0
+39;necromancie;C3;Invocation de squelette;non;92;6.9;11.2;174.6;46;64;46;95;0
+40;vent;C3;Pas du zéphyr;non;91;34.2;103.3;186.9;26;87;14;62;0
+41;phenix;C5;Plongée du plumage;non;91;51.0;96.7;187.6;8;84;4;209;0
+42;dixombres;ULT;Le Dixième Serment;non;91;10.1;117.5;186.1;44;103;33;467;0
+43;necromancie;ULT;Réveil des anciens;non;90;4.0;10.8;177.4;26;228;32;436;0
+44;possession;ULT;Éveil du Premier Possesseur;non;90;14.5;56.1;190;40;52;39;0;0
+45;necromancie;C8;Légion des morts;non;89;17.8;44.3;179;34;126;23;267;0
+46;lumiere;C4;Ailes de lumière;non;88;43.4;79.4;205.7;10;108;6;116;0
+47;chaos;ULT;Apocalypse chaotique;non;85;15.0;58.2;176.9;22;161;26;278;0
+48;lumiere;C8;Pluie de pureté;non;84;18.8;70.1;181.3;31;79;28;175;0
+49;feu;ULT;Soleil dévorant;non;79;9.5;42.8;180.9;30;162;21;117;0
+50;malediction;C1;Sceau de la ruine;non;78;23.7;69.6;206.7;21;166;4;226;0
+51;terre;C7;Tremblement profond;non;77;13.3;90.5;184.8;21;144;23;368;0
+52;malediction;C3;Marque de la fin;non;75;52.6;128.3;234.2;-14;33;0;0;0
+53;cristal;C5;Pluie de cristaux;non;75;22.3;46.6;188.8;17;98;20;99;0
+54;son;C6;Cri de puissance;non;73;37.4;95.6;171.9;4;119;1;241;0
+55;runes;C8;Rune de téléportation;non;73;24.4;49.9;197.2;26;77;10;49;0
+56;malediction;C7;Marionnettes maudites;non;72;2.3;28.5;182.5;34;120;29;329;0
+57;son;C8;Invocation harmonique;non;72;18.5;78.9;184.5;26;62;21;95;0
+58;nature;C9;Forêt mouvante;non;71;8.3;58.3;178.2;20;175;19;300;0
+59;nature;ULT;Réveil de l'Arbre-Monde;non;71;15.6;82.0;197.7;30;26;29;0;0
+60;phenix;C7;Rappel des cendres;non;71;-4.1;14.8;171.2;45;33;39;0;0
+61;arsenal;C2;Pluie d'épées royales;non;70;13.9;65.5;178.8;31;69;20;275;0
+62;feu;C4;Fournaise terrestre;non;68;-18.4;19.3;158.7;25;207;17;363;0
+63;glace;ULT;Royaume du zéro absolu;non;68;0.6;54.1;174.2;32;113;30;225;0
+64;gravite;C3;Écrasement;non;68;12.6;53.7;172.1;27;100;17;303;0
+65;poison;C6;Spores paralysantes;non;67;10.3;20.2;181.5;34;62;22;32;0
+66;eau;ULT;Jugement de l'océan;non;66;2.3;32.9;171.9;32;108;26;363;0
+67;foudre;C1;Trait fulgurant;non;66;33.7;122.1;183.7;5;95;2;167;0
+68;terre;ULT;Colère du monde;non;66;1.9;53.0;174.6;30;128;24;282;0
+69;architecte;C9;Effondrement de charpente;non;66;-5.0;25.4;165.1;40;73;29;210;0
+70;possession;C9;Manifestation partielle;non;66;6.2;48.9;181.9;22;61;37;0;0
+71;eau;C8;Pas de l'onde;non;65;24;48.7;185;9;94;13;80;0
+72;glace;C8;Brouillard du givre;non;65;18.0;40.6;179.6;26;77;11;79;0
+73;foudre;C6;Pas de l'éclair;non;64;24.4;36.7;201.5;17;48;13;51;0
+74;foudre;C7;Cage de foudre;non;64;35.8;71.5;180.2;4;69;3;93;0
+75;sang;C4;Pluie de sang;non;64;16.3;36.9;184.8;14;85;21;123;0
+76;energie;C9;Faisceau prismatique;non;64;11.2;74.2;176.1;8;214;9;791;0
+77;feu;C2;Danse des flammes;non;63;15.0;67.9;184.7;11;147;12;215;0
+78;vent;C7;Mille plumes;non;63;-3.4;61.7;158.4;18;212;17;303;0
+79;temps;C2;Bulle temporelle;non;63;13.0;75.5;178.6;32;87;9;165;0
+80;phenix;C6;Pluie de braises;non;63;14.4;65.2;184.9;10;112;21;164;0
+81;energie;C3;Rayon concentré;non;63;28.3;123.3;180.9;7;108;3;593;0
+82;demoniaque;C9;Pluie de l'enfer;non;62;14.2;31.5;181.4;12;112;19;157;0
+83;lumiere;ULT;Jugement final;non;62;9.4;19.0;175.1;12;114;26;200;0
+84;temps;ULT;Arrêt du temps;non;62;7.6;53.4;175.2;40;32;21;0;0
+85;energie;ULT;Cataclysme originel;non;62;6.7;22.1;173.6;40;28;23;0;0
+86;metal;C9;Forge spectrale;non;61;2.3;64.0;169.8;34;113;17;304;0
+87;chaos;C3;Zone d'instabilité;non;61;8.6;40.0;177.9;20;121;17;222;0
+88;energie;C6;Pluie d'énergie;non;61;6.8;31.1;170.7;19;91;27;153;0
+89;decoupe;C4;Croissants de rupture;non;61;13.6;72.4;181.4;4;203;7;258;0
+90;lumiere;C1;Rayon purificateur;non;60;30.6;67.8;180.4;1;112;0;364;0
+91;illusion;C6;Marionnette illusoire;non;60;2.1;19;177.1;34;32;32;27;0
+92;vent;C2;Spirale ascendante;non;59;23.4;74.5;167.8;2;118;8;324;0
+93;eau;C3;Prison abyssale;non;58;8.3;40.0;175.2;24;109;13;240;0
+94;neant;C5;Fragments du néant;non;58;14.5;58.3;178.4;22;59;15;199;0
+95;ames;C7;Marche des esprits;non;58;5.3;60.9;169;34;38;23;0;0
+96;astrale;C9;Rituel des étoiles;non;58;13.4;69.0;183.3;24;83;10;218;0
+97;illusion;C2;Mirage;non;58;13.8;68.4;173.1;14;122;11;139;0
+98;demoniaque;C8;Seigneur des abîmes;non;57;9.9;72.8;178.6;24;47;22;34;0
+99;temps;C7;Accélération ennemie;non;57;-3.8;36.3;170.4;34;84;21;316;0
+100;espace;C9;Fracture de l'espace;non;57;15.3;43.3;183;13;93;14;179;0
+101;dragon;C7;Trois têtes ancestrales;non;57;5.0;18.4;181.3;8;222;8;953;0
+102;glace;C3;Prison des mille cristaux;non;56;11.9;27.2;179.2;13;105;16;273;0
+103;metal;C3;Cage d'acier;non;56;10.2;100.3;182.9;13;114;17;177;0
+104;metal;C6;Pluie de dagues;non;56;-5.1;72.3;170.3;9;171;24;324;0
+105;necromancie;C4;Nuage de peste;non;56;3.6;57.7;183.8;22;156;10;181;0
+106;lumiere;C7;Gardien de lumière;non;56;14.7;94.4;173.9;26;47;11;59;0
+107;cristal;C6;Miroir de cristal;non;55;12.3;66.2;180.7;23;41;18;0;0
+108;cristal;ULT;Royaume de cristal;non;55;-9.1;38.0;160.6;18;146;20;266;0
+109;runes;C1;Rune de projection;non;55;21.1;51.3;191.3;21;65;1;29;0
+110;titan;C8;Bond des hauteurs;non;55;29.6;83.8;178.7;6;68;0;147;0
+111;arsenal;C9;Ordre de succession;non;55;4.5;39.6;178.3;30;64;19;193;0
+112;decoupe;C5;Quadrillage de rupture;non;55;14.6;40.5;177.6;6;140;9;211;0
+113;glace;C6;Aiguilles du zéro absolu;non;54;21.7;85.7;200.7;-7;151;0;195;0
+114;glace;C7;Fracture hivernale;non;54;6.9;20.3;173.7;11;163;11;175;0
+115;decoupe;ULT;Verdict des mille sections;non;54;12.5;47.5;177.3;14;91;14;107;0
+116;nature;C3;Fleur carnivore;non;53;15.9;70.0;183.2;20;44;12;42;0
+117;sang;C6;Marionnettes de sang;non;53;-15.1;11.3;150.1;31;134;9;362;0
+118;neant;C6;Marche du vide;non;53;29.9;67.5;170.1;9;33;1;0;0
+119;necromancie;C9;Seigneur des tombeaux;non;53;17.3;45.4;185.8;16;45;13;25;0
+120;illusion;C5;Labyrinthe illusoire;non;53;20.5;96.3;167.6;12;94;1;157;0
+121;foudre;ULT;Tempête du souverain électrique;non;52;15.4;60.9;183;10;75;14;113;0
+122;lave;C5;Gueule du volcan;non;52;11.8;38.6;172.3;5;157;7;319;0
+123;espace;ULT;Effondrement spatial;non;52;0.6;18.3;170.5;26;125;13;206;0
+124;illusion;C9;Réalité alternative;non;52;4.1;52.0;170.7;24;91;16;157;0
+125;kitsune;ULT;Les Neuf Portes du Renard;non;52;33.0;53.8;199.7;-116;49;0;58;0
+126;vent;C6;Pression du ciel;non;51;6.5;26.3;169.3;14;133;11;264;0
+127;vent;C8;Courant ascendant;non;51;14.3;51.3;175.1;14;40;18;0;0
+128;poison;C8;Miasme ancestral;non;51;6.4;21.8;173.8;26;95;9;78;0
+129;ames;C6;Drain d'essence;non;51;6.4;82.4;175.7;18;118;11;325;0
+130;lave;C7;Rocher météorique;non;50;18.4;63.3;194.9;5;130;0;286;0
+131;ombre;C5;Marche des ombres;non;50;-8.1;37.5;154.8;28;58;24;0;0
+132;runes;ULT;Jugement runique;non;50;16.7;68.7;182.4;22;24;9;0;0
+133;orochi;C7;Déluge de crocs;non;50;-2.6;37.0;176;24;69;25;126;0
+134;eau;C6;Aiguilles de pression;non;49;3.8;28.6;176.2;16;156;7;262;0
+135;lave;C4;Éruption soudaine;non;49;13.2;46.2;183.8;5;167;0;403;0
+136;espace;C6;Cage dimensionnelle;non;49;10.1;65.7;168.1;24;104;0;212;0
+137;espace;C7;Rayon spatial;non;49;10.9;23.0;178.1;8;117;11;503;0
+138;astrale;C5;Gardien astral;non;49;6.6;37.4;173.3;24;42;19;64;0
+139;astrale;C6;Tempête d'étoiles;non;49;11.7;64.9;172.8;14;84;11;99;0
+140;arsenal;C4;Chaînes du régent;non;49;4.9;33.3;168.4;34;38;13;26;0
+141;possession;C8;Déchaînement;non;49;3.3;13.7;182.5;22;46;25;87;0
+142;dragon;C3;Souffle du jugement céleste;non;49;14.4;43.9;188.8;8;114;6;539;0
+143;terre;C9;Golem ancestral;non;48;7.6;90.0;181.9;16;60;19;43;0
+144;lave;C8;Pas du noyau;non;48;10.6;67.8;180.6;18;60;13;59;0
+145;ombre;C3;Voile de la nuit;non;48;10.9;80.5;179.4;26;31;11;0;0
+146;ames;C8;Tempête d'âmes;non;48;6.9;59.6;172.8;18;90;13;289;0
+147;demoniaque;C5;Ailes de la corruption;non;48;14.5;67.4;178;6;117;5;165;0
+148;kitsune;C5;Queue entravante;non;48;24.6;61.3;170.1;2;44;8;48;0
+149;terre;C2;Rempart tellurique;non;47;24.5;73.5;184.8;-1;86;0;95;0
+150;gravite;C8;Champ de gravité;non;47;6.9;19.1;168.5;20;113;5;247;0
+151;son;C9;Symphonie destructive;non;47;15.0;49.8;174.9;11;103;2;226;0
+152;energie;C5;Lance d'énergie;non;47;24.6;67.4;177.4;-2;74;2;111;0
+153;vent;C5;Cyclone chasseur;non;46;20.6;56.1;189.3;6;79;1;143;0
+154;nature;C7;Ronces du jugement;non;46;0.3;30.9;173.2;11;154;14;292;0
+155;ombre;C8;Avatar de l'ombre;non;46;-14.2;51.5;178.1;24;47;25;60;0
+156;malediction;C4;Rituel de la décadence;non;46;4.9;52.8;176.3;24;132;0;176;0
+157;lumiere;C5;Jugement divin;non;46;18.6;58.3;194.7;8;67;5;157;0
+158;gravite;C9;Singularité gravitationnelle;non;46;8.9;58.9;171.9;7;113;12;205;0
+159;runes;C7;Invocation runique;non;46;24.4;50.6;181.8;2;51;4;76;0
+160;arsenal;C8;Marteau du jugement royal;non;46;17.2;94.2;180.2;6;69;9;195;0
+161;poison;C4;Marque de corruption;non;45;17.3;48.5;174;8;68;6;67;0
+162;titan;C7;Frappe sonique;non;45;9.0;28.5;172.5;7;136;6;272;0
+163;malediction;C8;Invocation du bourreau;non;44;3.3;65.9;179.2;24;52;16;144;0
+164;chaos;C9;Réalité fracturée;non;44;6.3;49.1;180.7;14;93;11;198;0
+165;gravite;C5;Marche lourde;non;43;7.6;18.6;178.3;16;38;18;0;0
+166;astrale;C3;Marche astrale;non;43;-1.9;34.0;166.9;27;70;14;52;0
+167;terre;C1;Poing de pierre;non;42;16.2;60.9;184.3;-1;119;0;223;0
+168;nature;C4;Nuage de spores;non;42;-0.8;27.3;181.2;26;81;11;150;0
+169;metal;C1;Éclat d'acier;non;42;11.3;70.7;185.4;9;72;10;62;0
+170;metal;C2;Arsenal flottant;non;42;14.4;95.0;179.2;-2;117;4;239;0
+171;gravite;ULT;Effondrement gravitationnel;non;42;-5.3;12.8;159.8;19;113;11;192;0
+172;cristal;C4;Lame de cristal;non;42;7.4;55.1;169.5;4;142;6;377;0
+173;titan;C6;Salve de pression;non;42;18.2;54.4;158.6;2;86;2;237;0
+174;architecte;C11;Batterie de tourelles;non;42;25.8;96.4;197.3;-1;48;0;64;0
+175;possession;C4;Décharge du Sceau;non;42;8.4;66.4;198.3;8;102;9;532;0
+176;dragon;C5;Descente impériale;non;42;16.5;41.5;189.4;9;80;0;186;0
+177;feu;C7;Phénix incandescent;non;41;-3.9;56.7;171.2;10;165;7;122;0
+178;glace;C9;Colosse de cristal;non;41;4.1;37.0;174.5;16;46;19;40;0
+179;terre;C3;Faille sismique;non;41;4.7;40.8;169.5;11;73;17;60;0
+180;ames;C4;Possession partielle;non;41;-8.4;36.8;173.7;18;61;21;112;0
+181;astrale;C2;Constellation;non;41;15.5;34.5;175.4;-5;123;0;280;0
+182;possession;C7;Griffes spectrales;non;41;4.9;61.9;181.3;2;195;0;234;0
+183;malediction;C2;Chaînes du destin;non;40;-0.2;78.4;185.8;36;60;4;82;0
+184;necromancie;C6;Explosion de cadavre;non;40;6.2;105.1;182.5;5;148;4;326;0
+185;chaos;C8;Tempête de mutations;non;40;8.5;23.7;178.1;11;115;1;244;0
+186;cristal;C7;Colosse de cristal;non;40;5.5;37.4;179;16;68;11;59;0
+187;feu;C5;Météore incandescent;non;39;0.8;32.3;177.1;4;182;5;252;0
+188;foudre;C3;Champ magnétique;non;39;-3.3;27.2;175;22;98;7;181;0
+189;foudre;C5;Surcharge nerveuse;non;39;14.4;66.3;177.1;-3;109;2;281;0
+190;sang;C7;Bouclier de sang;non;39;18.3;80.5;175.4;5;33;7;0;0
+191;necromancie;C7;Armure d'os;non;39;11.0;28.5;171.9;11;42;11;0;0
+192;lumiere;C6;Colonne de lumière;non;39;8.4;46.9;174.5;8;105;5;271;0
+193;son;ULT;Silence final;non;39;25.6;104.0;176.9;-9;33;0;0;0
+194;eau;C9;Colonne du Léviathan;non;38;5.8;24.1;170.9;20;70;4;154;0
+195;glace;C2;Cercle de stalagmites;non;38;13.9;78.4;182.7;7;87;0;87;0
+196;nature;C6;Floraison régénératrice;non;38;-4.1;19.6;176.2;20;39;20;0;0
+197;metal;C7;Armure forgée;non;38;6.0;42.5;170.6;12;30;19;0;0
+198;chaos;C6;Téléportation chaotique;non;38;1.3;38.1;160.1;23;77;8;45;0
+199;temps;C8;Gardien du temps;non;38;-0.4;13.7;174.7;24;55;13;64;0
+200;kitsune;C6;Rayon du renard céleste;non;38;6.3;37.9;170;8;124;3;480;0
+201;kitsune;C7;Sceau de permutation;non;38;14.1;43.5;184.4;7;83;0;161;0
+202;decoupe;C6;Lame volante;non;38;15.5;28.5;179;3;93;0;100;0
+203;possession;C2;Regard foudroyant;non;38;11.2;26.2;199.8;2;43;17;35;0
+204;nature;C5;Liane funambule;non;37;-73.6;7.3;148.3;20;41;19;26;0
+205;chaos;C5;Invocation chaotique;non;37;0.1;32.7;173.8;24;43;14;67;0
+206;illusion;C4;Invisibilité;non;37;12.7;59.3;168.2;10;38;8;0;0
+207;orochi;C2;Crachat des huit gueules;non;37;0.2;41.4;174.3;2;170;8;186;0
+208;phenix;C2;Javelot solaire;non;37;15.3;48.5;180.8;2;88;0;123;0
+209;feu;C1;Brasier initial;non;36;-16.4;15.8;176.3;6;117;14;136;0
+210;vent;ULT;Ciel déchaîné;non;36;-0.6;41.2;175.5;16;57;17;72;0
+211;neant;C4;Puits d'oubli;non;36;13.4;47.8;175.4;7;59;4;100;0
+212;espace;C3;Déchirure dimensionnelle;non;36;15.1;34.4;173.8;0;95;0;190;0
+213;runes;C6;Mur runique;non;36;-1.7;14.5;176.8;20;71;11;91;0
+214;dragon;C11;Incarnation du Dragon divin;non;36;8.6;46.6;180.1;-112;148;0;1777;0
+215;foudre;C4;Marque du tonnerre;non;35;7.5;86.5;175.5;9;43;13;0;0
+216;cristal;C3;Prison de cristal;non;35;-5.6;31.3;158.7;13;70;16;166;0
+217;orochi;C8;Frappe convergente;non;35;-3.6;52.3;175.2;6;107;15;243;0
+218;decoupe;C8;Tranchant à distance;non;35;-2.7;24;165.3;9;133;7;214;0
+219;nature;C2;Racines voraces;non;34;-28.9;-5.8;177.4;10;101;11;229;0
+220;sang;C8;Éveil du prédateur;non;34;19.9;86.9;176.9;-21;44;0;0;0
+221;malediction;C9;Prophétie de la fin;non;34;0.6;54.5;179.5;-24;197;0;645;0
+222;astrale;C8;Forme astrale;non;34;16.3;53.0;178.8;1;36;7;0;0
+223;son;C4;Silence;non;34;10.7;62.6;176.4;4;88;2;129;0
+224;phenix;C1;Plumes de braise;non;34;12.3;51.0;184.4;-252;104;0;118;0
+225;arsenal;C7;Couronne d'autorité;non;34;14.5;43.9;177.9;2;77;0;202;0
+226;feu;C9;Cœur du volcan;non;33;6.8;35.2;173.1;10;74;5;0;0
+227;nature;C8;Gardien sylvestre;non;33;0.2;26.3;175.7;16;45;16;58;0
+228;espace;C4;Miroir spatial;non;33;6.7;50.0;167.3;14;40;8;0;0
+229;astrale;C1;Projection astrale;non;33;-5.9;35.6;172.6;19;52;12;59;0
+230;titan;C4;Charge inexorable;non;33;8.4;30.2;177.3;4;72;8;58;0
+231;arsenal;C5;Salve de lances;non;33;-9.7;76.8;159.9;2;186;0;283;0
+232;architecte;C6;Catapulte;non;33;9.5;22.2;175.8;6;67;6;200;0
+233;foudre;C2;Arc rebondissant;non;32;-25.1;-5.2;167.2;10;82;13;101;0
+234;demoniaque;C4;Flammes de l'enfer;non;32;-0.5;23.9;180.1;0;190;0;299;0
+235;cristal;C1;Éclat de cristal;non;32;6.8;38.8;170.6;13;76;1;74;0
+236;illusion;C1;Double illusoire;non;32;17.6;84.5;168.3;1;47;0;67;0
+237;kitsune;C4;Neuf flammes-renards;non;32;3.1;59.2;177.5;2;155;0;189;0
+238;dragon;C1;Écailles-lames;non;32;10.5;46.9;182.7;2;88;2;156;0
+239;metal;C4;Main magnétique;non;31;9.4;67.2;180;6;80;1;231;0
+240;poison;C2;Nuage putride;non;31;13.3;44.8;183.2;4;64;0;74;0
+241;lumiere;C9;Forme divine;non;31;-13.6;9.4;173.5;19;52;10;39;0
+242;gravite;C6;Ancre gravitationnelle;non;31;9.8;45.2;174.4;-12;104;0;289;0
+243;kitsune;C3;Sceau explosif;non;31;13.9;81.8;166.9;2;65;0;157;0
+244;arsenal;C11;Exécution royale;non;31;7.0;113.6;189.3;7;63;7;252;0
+245;dragon;C2;Griffes du Dragon céleste;non;31;6.6;84.7;169;8;68;6;217;0
+246;terre;C8;Pilier ascendant;non;30;-9.7;21.8;182;4;128;7;234;0
+247;nature;C1;Épine prédatrice;non;30;6.8;69.8;173.4;7;65;6;51;0
+248;lave;C2;Coulée infernale;non;30;4.9;39.4;174.9;5;91;5;122;0
+249;ombre;C6;Nuée d'ombres;non;30;3.8;38.5;174;10;97;2;169;0
+250;sang;C2;Liens du pacte;non;30;10.0;33.9;186.4;-14;99;0;174;0
+251;neant;C3;Rayon d'absence;non;30;-3.1;55.1;178.4;8;103;8;476;0
+252;neant;C8;Bouclier d'absence;non;30;9.5;93.3;188.4;5;31;10;0;0
+253;ames;C1;Éclat d'âme;non;30;1.5;47.1;175.9;14;81;5;70;0
+254;malediction;C5;Regard de la condamnation;non;30;-11.7;42.8;169.2;8;101;8;172;0
+255;temps;C4;Rembobinage mineur;non;30;-1.2;18;169.8;18;34;13;0;0
+256;temps;C6;Ondes de ralentissement;non;30;0.1;41.5;172.7;6;102;10;273;0
+257;phenix;C3;Tempête de plumes;non;30;2.8;124.7;171.7;2;109;8;331;0
+258;phenix;C4;Oiseau de feu;non;30;7.6;36.8;178.6;2;112;0;163;0
+259;arsenal;C3;Égide du trône brisé;non;30;1.5;31.3;172.8;8;36;19;0;0
+260;leviathan;C4;Torrent abyssal;non;30;-4.1;26.0;193;8;97;9;417;0
+261;eau;C4;Vortex des profondeurs;non;29;4.5;17.3;170.4;6;108;0;237;0
+262;poison;C7;Dague de venin;non;29;4.4;72.1;182.3;4;74;9;33;0
+263;temps;C3;Accélération personnelle;non;29;-1.3;17.9;170.6;22;37;8;0;0
+264;cristal;C8;Réfraction;non;29;11.2;38.9;184.2;2;73;1;134;0
+265;illusion;C8;Armée illusoire;non;29;14.3;37.7;180.6;-18;59;0;134;0
+266;runes;C2;Cercle de protection;non;29;17.6;36.8;188.4;-28;32;0;0;0
+267;foudre;C9;Orage vivant;non;28;10.5;38.2;174.7;-7;81;0;175;0
+268;neant;ULT;Annihilation;non;28;-11.6;47.0;155.1;9;107;4;228;0
+269;titan;C2;Onde de choc frontale;non;28;-5.5;90.6;156.7;10;77;9;125;0
+270;terre;C6;Carapace du titan;non;27;8.9;49.0;181.7;2;37;9;0;0
+271;lave;C3;Croûte volcanique;non;27;9.8;54.1;183.3;5;40;4;0;0
+272;ames;C9;Miroir de l'âme;non;27;16.6;96.7;182.6;-18;30;0;0;0
+273;espace;C5;Pas dimensionnel;non;27;-15.5;34.7;149;14;69;6;50;0
+274;orochi;C5;Morsure en relais;non;27;11.0;84.3;182.4;2;67;0;116;0
+275;orochi;C6;Souffle des chefs;non;27;-2.8;16.0;170.5;2;124;5;469;0
+276;architecte;C5;Baliste instantanée;non;27;5.8;83.5;172.5;2;69;8;185;0
+277;possession;C6;Piliers ancestraux;non;27;5.8;46.9;187;2;107;0;142;0
+278;neant;C9;Singularité;non;26;3.7;27.3;174.7;2;94;4;199;0
+279;chaos;C4;Éclair chaotique;non;26;-14.2;30.9;158.3;4;111;5;196;0
+280;lumiere;C2;Orbe de révélation;non;26;-0.2;70.1;168.7;12;53;10;34;0
+281;temps;C1;Flèche du temps;non;26;7.5;36.5;175.8;5;57;3;33;0
+282;astrale;C4;Lien astral;non;26;-3.0;67.5;164.9;-10;151;0;363;0
+283;son;C2;Onde de choc;non;26;-0.3;19.1;160.6;1;123;5;230;0
+284;phenix;C11;Renaissance conditionnelle;non;26;-8.4;37.7;160.2;-2;154;0;604;0
+285;dragon;C6;Orbe de l'origine;non;26;4.0;41.2;181.9;2;73;8;136;0
+286;leviathan;C1;Lance des abysses;non;26;10.4;50.3;181.5;2;62;0;72;0
+287;leviathan;C6;Geysers des profondeurs;non;26;8.5;27.2;180.6;2;68;2;167;0
+288;son;C3;Résonance;non;25;-25.9;7.5;163.1;4;115;3;334;0
+289;kitsune;C1;Feux follets;non;25;7.9;73.6;176;-2;84;0;140;0
+290;kitsune;C11;Palais des sceaux;non;25;-3.0;29.2;166.3;10;73;6;256;0
+291;architecte;C4;Rempart modulaire;non;25;12.9;25.3;172;2;36;0;0;0
+292;energie;C2;Sphère de condensation;non;25;5.3;18.8;181;1;100;0;340;0
+293;energie;C4;Onde de libération;non;25;-3.3;69.2;159.7;8;77;7;167;0
+294;feu;C3;Lance ardente;non;24;2.1;63.1;169.4;4;106;0;87;0
+295;glace;C5;Glissade du blizzard;non;24;-0.9;18.4;171.6;12;81;2;67;0
+296;sang;C3;Marque de sang;non;24;3.0;61.3;183.4;8;82;0;122;0
+297;demoniaque;C2;Portail mineur;non;24;7.5;54.5;179.5;4;68;0;91;0
+298;demoniaque;C3;Pacte de puissance;non;24;5.9;28.3;177.8;8;44;3;0;0
+299;gravite;C2;Puits gravitationnel;non;24;4.5;29.1;167.7;-1;108;0;283;0
+300;orochi;C3;Têtes lancées;non;24;0.2;14.5;170.1;2;132;0;254;0
+301;possession;C5;Salve ancestrale;non;24;5.3;29.0;180.4;2;84;2;166;0
+302;necromancie;C1;Trait d'os;non;23;-6.0;25.7;173.9;4;89;6;82;0
+303;demoniaque;C7;Bouclier démoniaque;non;23;10;66.6;181;5;36;0;0;0
+304;gravite;C4;Onde de répulsion;non;23;-2.1;9.5;157.9;2;119;2;245;0
+305;kitsune;C2;Griffe du renard;non;23;4.3;46.0;172.1;2;53;8;55;0
+306;architecte;C8;Rail de poutres;non;23;4.3;46.4;173.1;1;72;5;172;0
+307;decoupe;C3;Double incision;non;23;3.6;21.8;168.6;4;93;0;153;0
+308;decoupe;C7;Pluie de sections;non;23;-0.3;84.9;137.4;3;93;6;224;0
+309;vent;C9;Tornade du gardien;non;22;8.5;32.6;177.2;4;46;0;21;0
+310;ombre;C9;Puits des ténèbres;non;22;-13.7;25.1;166.3;7;86;3;287;0
+311;ames;C3;Cri des âmes;non;22;-7.3;-0.4;168.5;6;105;0;252;0
+312;ames;C5;Gardien spectral;non;22;8.4;78.4;178.6;4;48;0;73;0
+313;demoniaque;C1;Griffe infernale;non;22;-22.5;2.2;197.1;-11;132;0;291;0
+314;cristal;C2;Mur de cristal;non;22;4.7;50.2;165.8;4;77;0;100;0
+315;dixombres;C5;Lien des deux ombres;non;22;8.2;74.5;172;2;56;0;104;0
+316;architecte;C2;Pieu projeté;non;22;7.7;17.6;173.5;2;63;0;76;0
+317;feu;C8;Fourreau solaire;non;21;-5.6;8.8;165.6;9;41;9;0;0
+318;terre;C5;Pluie de météorites;non;21;-1.6;19.5;176.3;10;79;0;145;0
+319;lave;C9;Titan magmatique;non;21;11.5;24.1;172.7;-2;37;0;0;0
+320;lumiere;C3;Bouclier de pureté;non;21;11.3;26.6;176.3;-1;38;0;0;0
+321;illusion;C7;Bouclier de mirages;non;21;4.4;31.6;178.3;14;29;0;0;0
+322;phenix;C8;Aube incandescente;non;21;-2.5;15.4;179.3;6;59;8;174;0
+323;dixombres;C3;Rapace d'ombre;non;21;0.3;71.2;168;2;74;8;104;0
+324;leviathan;C2;Fouet des abysses;non;21;3.9;18.1;176;2;61;5;62;0
+325;poison;C5;Pluie acide;non;20;6.4;50.8;175.7;-8;70;0;39;0
+326;illusion;C3;Lame illusoire;non;20;-8.7;31.1;172.4;4;99;0;260;0
+327;orochi;C9;Rugissement-canon;non;20;-4.2;10.6;160.8;8;69;3;142;0
+328;titan;ULT;Le Poids du Premier Géant;non;20;6.8;24.0;171.2;-26;65;0;168;0
+329;dixombres;C1;Meute lancée;non;20;3.9;19.8;170.9;2;77;0;113;0
+330;decoupe;C2;Coupe adaptative;non;20;1.1;15.9;177.5;3;65;6;77;0
+331;dragon;C4;Comète draconique;non;20;4.9;26.0;183.1;2;67;1;123;0
+332;eau;C1;Fouet des marées;non;19;-9.6;8.6;180.3;5;49;9;32;0
+333;glace;C1;Éclat givré;non;19;-10.5;42.7;176.8;1;94;3;29;0
+334;neant;C2;Fissure du néant;non;19;-2.9;54.5;166;-26;95;4;387;0
+335;espace;C2;Orbe spatial;non;19;-9.6;41.8;161;5;48;9;37;0
+336;runes;C4;Explosion runique;non;19;-20.6;10.2;169.3;-6;104;2;279;0
+337;arsenal;C6;Clé des salles scellées;non;19;3.8;27.3;170.3;2;51;5;23;0
+338;leviathan;C7;Mâchoires des profondeurs;non;19;-12.5;41.7;168.5;2;78;5;383;0
+339;foudre;C8;Lance des mille volts;non;18;-14;30.4;178;8;70;0;68;0
+340;poison;C1;Dard toxique;non;18;-2.9;30.8;171.7;11;59;0;23;0
+341;neant;C1;Orbe du néant;non;18;6.1;96.8;180.6;-3;57;0;39;0
+342;gravite;C1;Orbe de gravité;non;18;0.1;15.6;167.3;7;49;5;34;0
+343;gravite;C7;Bouclier de masse;non;18;-1.0;50.4;169.4;5;37;10;0;0
+344;son;C1;Note perçante;non;18;-8.6;54.5;169.3;5;84;0;53;0
+345;son;C5;Mélodie de guerre;non;18;4.3;47.9;170.4;4;36;4;0;0
+346;orochi;C1;Morsure du premier chef;non;18;3.3;22.5;177;-1;79;0;99;0
+347;kitsune;C8;Éventail des queues;non;18;-0.6;74.7;168.4;2;76;5;138;0
+348;dixombres;C6;Formation de chasse;non;18;8.3;38.2;162;2;34;0;0;0
+349;dixombres;C7;Serpent d'ombre;non;18;-20.0;20.5;176.1;2;64;7;94;0
+350;architecte;ULT;Citadelle en un souffle;non;18;-25.3;4.9;161.8;5;57;6;161;0
+351;energie;C7;Orbes orbitaux;non;18;7.6;44.5;153.7;2;30;2;0;0
+352;leviathan;C11;Incarnation du Léviathan;non;18;1.9;37.2;191.8;-40;66;5;338;0
+353;eau;C5;Marée déferlante;non;17;-19.1;11.0;139.3;6;76;0;177;0
+354;glace;C4;Miroir polaire;non;17;-45.1;22.8;171.6;14;42;0;0;0
+355;chaos;C1;Orbe chaotique;non;17;-8.3;22.6;168.5;3;86;0;52;0
+356;runes;C5;Rune de renforcement;non;17;5.6;44.6;176.5;2;44;1;0;0
+357;runes;C9;Champ runique;non;17;-11.2;23.4;176.6;-2;100;0;184;0
+358;titan;C11;Rupture d'inertie;non;17;-30.8;-4.4;141.2;4;60;5;273;0
+359;energie;C8;Compression absolue;non;17;6.1;48.6;167.2;2;43;0;87;0
+360;eau;C7;Manteau des courants;non;16;4.2;79.2;172.9;5;31;2;0;0
+361;lave;C1;Goutte de magma;non;16;-0.4;14.2;171.7;-32;97;0;87;0
+362;sang;C1;Lame de sang;non;16;-0.1;39.2;183;-4;93;0;63;0
+363;energie;C1;Trait d'énergie;non;16;-37.8;-26.2;164.7;1;65;5;217;0
+364;chaos;C2;Mutation forcée;non;15;4.7;47.2;177.7;-33;51;0;0;0
+365;espace;C8;Invocation spatiale;non;15;-6.5;4.5;169.7;8;52;0;65;0
+366;orochi;C4;Garde des cous entrelacés;non;15;-0.7;7.8;172.3;2;40;8;0;0
+367;titan;C5;Saisie du géant;non;15;-0.1;67.7;165.7;2;40;8;59;0
+368;arsenal;C1;Lame jurée projetée;non;15;2.2;41.8;178.8;-107;70;0;76;0
+369;architecte;C3;Piège à ressort;non;15;-6.5;53.5;170.6;2;40;8;28;0
+370;architecte;C7;Tourelle à impulsion;non;15;6.6;47.3;161.9;-2;38;0;38;0
+371;decoupe;C1;Trait de rupture;non;15;2.8;34.7;169.9;-25;66;0;82;0
+372;decoupe;C11;Sentence de section;non;15;-0.4;13.6;170.5;0;89;0;369;0
+373;ombre;C1;Lame de l'éclipse;non;14;1.6;47.5;169.7;-5;72;0;69;0
+374;phenix;ULT;Seconde Aube;non;14;-12.6;80.1;148.9;-126;83;0;447;0
+375;dixombres;C4;Bond du quatrième familier;non;14;-1.2;38.3;171.1;2;62;2;148;0
+376;leviathan;C3;Pression des grands fonds;non;14;-2.4;10.1;179.6;2;67;2;147;0
+377;leviathan;C5;Gueule du Léviathan;non;14;-28.5;-14.2;175.2;2;75;0;164;0
+378;cristal;C9;Forme cristalline;non;13;0.1;39.2;177.6;5;35;4;25;0
+379;runes;C3;Rune d'entrave;non;13;-25.2;20.1;181.3;2;70;0;140;0
+380;dragon;C9;Rugissement de l'Empereur;non;13;-1.5;11.9;176.6;-31;78;0;161;0
+381;eau;C2;Lame de courant;non;12;-6.1;14.6;168.3;2;63;0;58;0
+382;malediction;C6;Bouclier maudit;non;12;4.4;21.7;174.2;-17;38;0;0;0
+383;chaos;C7;Bouclier instable;non;12;4.8;32.6;166.6;-33;33;0;0;0
+384;temps;C5;Marque temporelle;non;12;-4.8;33.6;161.6;8;32;1;0;0
+385;dixombres;C2;Traque du second familier;non;12;2.0;32.5;162.9;2;45;0;32;0
+386;energie;C11;Déferlement énergétique;non;12;-3.1;22.1;172.2;-9;73;0;112;0
+387;possession;C1;Poing spectral projeté;non;12;-2.5;44.2;173.9;2;62;0;68;0
+388;leviathan;C9;Effondrement abyssal;non;12;-6.8;21.3;182.9;-68;71;0;158;0
+389;vent;C1;Lame aérienne;non;11;-6.6;67.6;164.8;-7;67;0;52;0
+390;ombre;C4;Poignard des ténèbres;non;11;-6.0;55.0;178.7;2;58;0;70;0
+391;titan;C3;Poing projeté;non;11;0.3;38.2;165.9;-2;63;0;71;0
+392;decoupe;C9;Coupe différée;non;11;-25.9;45.7;149.5;2;33;5;0;0
+393;possession;C11;Coexistence absolue;non;11;-21.4;11.2;155.4;-53;66;0;293;0
+394;dixombres;C8;Fusion des silhouettes;non;10;0.7;36.3;173.4;2;44;0;78;0
+395;espace;C1;Portail mineur;non;9;-2.0;18.1;166.7;-3;52;0;0;0
+396;titan;C1;Poing d'inertie;non;9;-6.4;21.2;158;-28;52;0;60;0
+397;architecte;C1;Planche de franchissement;non;9;-3.7;44.8;180.9;-2;47;1;0;0
+398;possession;C3;Main du Possesseur;non;8;-32.6;-24.0;175.7;2;41;0;50;0
+399;son;C7;Bouclier sonore;non;7;-0.1;60.5;169.1;3;30;0;0;0
+400;astrale;C7;Bouclier de constellations;non;6;-8.5;18.2;172.5;-1;37;0;0;0
+401;vent;C4;Mur des bourrasques;non;5;-8.9;3.3;167.7;-3;27;0;0;0
+402;metal;C5;Lame reconstituée;non;5;-9.6;58;172.4;-10;32;0;0;0

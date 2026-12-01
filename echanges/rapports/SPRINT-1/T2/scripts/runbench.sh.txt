@@ -1,0 +1,7 @@
+#!/bin/bash
+# Banc témoin : 4 lieux (Forêt, Marais, Village de Brumeval, Cratère), exploration en marchant + combat, PC haute et mobile basse.
+ROOT=$1; TAG=$2; mkdir -p /home/claude/perf/bench/$TAG
+for c in pc_haute mob_basse; do
+  ROOT=$ROOT REGS=forest,marais,village,volcan CAPS=village,volcan CAP=/home/claude/perf/bench/$TAG/cap_ OUT=/home/claude/perf/bench/$TAG/res_$c.json PORT=9171 CAD=$CAD timeout 1200 python3 /home/claude/perf/bench.py $c 6 > /home/claude/perf/bench/$TAG/log_$c.txt 2>&1
+done
+echo FINI > /home/claude/perf/bench/$TAG/done

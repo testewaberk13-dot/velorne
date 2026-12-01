@@ -84,6 +84,60 @@ function volumize(cv) {
   for (let i = 0; i < n; i++) { if (!d[i]) { D[i * 4 + 3] = 0; continue; } const t = Math.sqrt(Math.min(d[i], VOL.K) / VOL.K); D[i * 4 + 3] = VOL.A0 + Math.round(t * (255 - VOL.A0)); }
   x.putImageData(id, 0, 0);
 }
+// P1 (Sprint 1 · T2, 01/12) : le dessin d'un personnage est enregistré (liste exacte des ordres de dessin). Si la liste est
+// identique à l'image précédente, rien n'est recalculé ni renvoyé à la carte graphique ; si elle a déjà été vue récemment,
+// le relief calculé est repris dans un cache. Résultat identique au pixel près : seul un dessin réellement nouveau passe
+// par volumize(). Les sources dont le contenu change d'une image à l'autre (toile FLASH des clignotements, dégradés…)
+// rendent l'image « non mémorisable » : elle est alors redessinée comme avant.
+const VCACHE = { map: new Map(), max: MOBILE ? 48 : 96, ids: new WeakMap(), nid: 1, scratch: new Map(), on: true, hit: 0, same: 0, miss: 0, nocache: 0, check: false, chk: 0, bad: 0 };
+function vcId(o) { let i = VCACHE.ids.get(o); if (!i) { i = VCACHE.nid++; VCACHE.ids.set(o, i); if (VCACHE.check) (VCACHE.rev || (VCACHE.rev = new Map())).set(i, o); } return i; }
+function vcArg(v, st) {
+  if (v == null || typeof v !== 'object') return typeof v === 'number' ? Math.round(v * 1000) / 1000 : v;
+  if (VCACHE.vol.has(v)) { if (st.cov) return '%' + vcId(v); st.ok = false; return 0; } // toile de travail : son contenu est décrit par l'appel enregistré juste avant
+  if (v instanceof HTMLImageElement || v instanceof HTMLCanvasElement || (typeof ImageBitmap !== 'undefined' && v instanceof ImageBitmap)) return '#' + vcId(v);
+  st.ok = false; return 0; // dégradé, motif, chemin : non mémorisable
+}
+// toiles de travail du jeu (clignotement, diagonales composées) : leur contenu dépend d'un appel de dessin du jeu,
+// dont les paramètres sont enregistrés par les enveloppes ci-dessous ; sans cet enregistrement, l'image n'est pas mémorisée.
+VCACHE.vol = new Set(['FLASH', 'B2D_TC', 'B2D_MC'].map(n => { try { return (0, eval)(n); } catch (e) { return null; } }).filter(Boolean));
+for (const fn of ['drawChar', 'drawMon', 'drawMonDeath']) {
+  const f0 = window[fn]; if (typeof f0 !== 'function') continue;
+  window[fn] = function (...a) { const st = VCACHE.rec; if (st) { st.cov = true; st.log.push(fn, B.dir8, B.dir4, a[0] === (typeof B2D_TX !== 'undefined' && B2D_TX) ? 'cT' : a[0] === (typeof B2D_MX !== 'undefined' && B2D_MX) ? 'cM' : 'cP'); for (const e of a.slice(1)) st.log.push(e && typeof e === 'object' ? (e.im || e.anims ? 's' + vcId(e.im || e) : (st.ok = false, 0)) : vcArg(e, st)); } return f0.apply(this, a); };
+}
+function vcScratch(S) {
+  let s = VCACHE.scratch.get(S); if (s) return s;
+  const c = document.createElement('canvas'); c.width = c.height = S; const x = c.getContext('2d', { willReadFrequently: true });
+  const st = { log: [], ok: true };
+  const px = new Proxy(x, {
+    get(t, k) { const v = t[k]; if (typeof v !== 'function') return v; return (...a) => { st.log.push(k); for (const e of a) st.log.push(vcArg(e, st)); return v.apply(t, a); }; },
+    set(t, k, v) { st.log.push('=' + k); st.log.push(vcArg(v, st)); t[k] = v; return true; }
+  });
+  s = { c, x, st, fake: { width: S, height: S, getContext: () => px } }; VCACHE.scratch.set(S, s); return s;
+}
+function drawActorCached(a, kind, o) {
+  const S = a.c.width; let sc = vcScratch(S); sc.st.log.length = 0; sc.st.ok = true; sc.st.cov = false;
+  VCACHE.rec = sc.st; try { B.drawActor(sc.fake, kind, o); } finally { VCACHE.rec = null; }
+  const key = sc.st.ok ? S + '|' + sc.st.log.join('\u0001') : null;
+  if (key !== null && key === a.vkey) { VCACHE.same++; if (VCACHE.check) vcCheck(a, kind, o, 'same'); return false; } // image identique à la précédente : rien à faire
+  if (key === null) { // non mémorisable : dessin et relief exactement comme avant P1
+    VCACHE.nocache++; B.drawActor(a.c, kind, o); volumize(a.c); a.tex.image = a.c; a.vkey = null; if (VCACHE.check) vcCheck(a, kind, o, 'nocache'); return true;
+  }
+  let cv = VCACHE.map.get(key);
+  VCACHE._lastHit = !!cv; if (cv) { VCACHE.hit++; VCACHE.map.delete(key); VCACHE.map.set(key, cv); } // remonté en tête (le plus récent)
+  else { // nouvelle image : la toile de travail elle-même devient l'image mémorisée (aucune recopie, donc aucun arrondi)
+    VCACHE.miss++; volumize(sc.c); cv = sc.c; VCACHE.scratch.delete(S); VCACHE.map.set(key, cv);
+    while (VCACHE.map.size > VCACHE.max) VCACHE.map.delete(VCACHE.map.keys().next().value);
+  }
+  const _hit = VCACHE._lastHit; a.tex.image = cv; a.vkey = key; if (VCACHE.check) vcCheck(a, kind, o, _hit ? 'hit' : 'miss', key); return true;
+}
+// contrôle (tests seulement, VCACHE.check = true) : redessine l'image comme avant P1 et la compare pixel par pixel
+function vcCheck(a, kind, o, cat, key) {
+  const S = a.c.width, t = document.createElement('canvas'); t.width = t.height = S; t.getContext('2d', { willReadFrequently: true });
+  B.drawActor(t, kind, o); volumize(t);
+  const A = t.getContext('2d').getImageData(0, 0, S, S).data, Bd = a.tex.image.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, S, S).data;
+  VCACHE.chk++; let nd = 0, md = 0; for (let i = 0; i < A.length; i++) if (A[i] !== Bd[i]) { nd++; md = Math.max(md, Math.abs(A[i] - Bd[i])); }
+  if (nd) { VCACHE.bad++; const b = VCACHE.badBy || (VCACHE.badBy = {}); const k2 = kind + ':' + cat; b[k2] = (b[k2] || 0) + 1; (VCACHE.badEx || (VCACHE.badEx = [])).length < 12 && VCACHE.badEx.push({ k2, nd, md, key: (key || a.vkey || '').slice(0, 600) }); }
+}
 const SHELL_N = 4, SHELL_DZ = 0.032; // 4 tranches de chaque côté : ±0,13 m au plus épais
 function makeShell(a, mat, g) {
   const sm = new THREE.MeshLambertMaterial({ map: a.tex, alphaTest: 0.4, side: THREE.DoubleSide, emissive: mat.emissive.clone(), emissiveMap: a.tex });
@@ -161,7 +215,11 @@ function updateActors(px, pz) {
   for (const [o, kind] of list) {
     const a = actor(o, kind); a.seen = frameId; const ox = m(o.x), oz = m(o.y), d2 = (ox - px) ** 2 + (oz - pz) ** 2;
     const s = sigOf(o, kind, d2);
-    if (s === null || s !== a.sig) { B.drawActor(a.c, kind, o); if (a.shell) volumize(a.c); a.tex.needsUpdate = true; a.sig = s === null ? '' : s; n++; }
+    if (s === null || s !== a.sig) {
+      if (a.shell && VCACHE.on) { if (drawActorCached(a, kind, o)) { a.tex.needsUpdate = true; n++; } }
+      else { B.drawActor(a.c, kind, o); if (a.shell) volumize(a.c); a.tex.needsUpdate = true; n++; }
+      a.sig = s === null ? '' : s;
+    }
     const gy = groundH(ox, oz);
     if (a.blob) {
       // mouvement : vitesse lissée, rebond de pas, respiration au repos, légère inclinaison dans le sens de la marche (vu de la caméra)
@@ -504,4 +562,4 @@ B.title3d = function () {
   render3d();
 };
 B.on = true;
-window.V3D = { NM3D, GUIDE: GUIDE3D, BRULIFE, BRU, MAGIC3D, THREE, scene, camera, renderer, CAM, ACT, PROF, STATE, DAY, hour: () => HOUR, setHour: h => { HOUR = h; } };
+window.V3D = { VCACHE, NM3D, GUIDE: GUIDE3D, BRULIFE, BRU, MAGIC3D, THREE, scene, camera, renderer, CAM, ACT, PROF, STATE, DAY, hour: () => HOUR, setHour: h => { HOUR = h; } };

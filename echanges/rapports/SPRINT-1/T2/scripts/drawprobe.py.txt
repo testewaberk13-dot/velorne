@@ -1,0 +1,28 @@
+# Répartition des appels de dessin par catégorie d'objet (passage ombres + passage principal), sur une image.
+import asyncio,json,sys,os
+import common; common.ROOT=os.environ.get("ROOT","/home/claude/perf_main")
+from common import *
+import measure_js
+PORT=int(os.environ.get("PORT","9151")); serve(PORT)
+REGS=os.environ.get("REGS","forest,marais,village,volcan").split(",")
+JS=r"""()=>{ window.__cat=o=>{ let p=o, path=[]; for(let i=0;i<6&&p;i++){ path.push(p.name||p.type); p=p.parent; }
+   if(o.isInstancedMesh){ const m=o.material; return 'instancié:'+(m&&m.name||'')+(o.count<8?' (<8 inst)':''); }
+   if(o.isPoints) return 'points'; if(o.isSprite) return 'sprite';
+   return (o.type)+':'+((o.material&&o.material.type)||'')+(o.parent&&o.parent.isGroup?' (groupe)':''); };
+ window.__probe=()=>new Promise(res=>{ const C={}; const R=V3D.renderer; const objs=[];
+   V3D.scene.traverse(o=>{ if(o.isMesh||o.isPoints||o.isLine||o.isSprite){ o.__ob=o.onBeforeRender; o.onBeforeRender=function(r,s,cam){ const pass=cam.isOrthographicCamera?'ombre':'principal'; const k=pass+' | '+__cat(this); C[k]=(C[k]||0)+1; if(this.__ob) return this.__ob.apply(this,arguments); }; objs.push(o);} });
+   requestAnimationFrame(()=>requestAnimationFrame(()=>{ for(const o of objs){ o.onBeforeRender=o.__ob; delete o.__ob; } res(Object.entries(C).sort((a,b)=>b[1]-a[1])); })); }); }"""
+async def main():
+    out={}
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT)
+        await pg.evaluate("()=>{SET.gfx='haute'; V3D.setHour(12);}"); await pg.evaluate(measure_js.JS_SETUP); await pg.evaluate(JS)
+        await pg.evaluate("()=>{ const f=window.__tp; window.__tp=(id)=>{ if(id==='village'){ G.player.x=48*32+16; G.player.y=60*32+16; return [48,60]; } return f(id); }; }")
+        for r in REGS:
+            await pg.evaluate(f"__tp('{r}')"); await pg.wait_for_timeout(6000)
+            # deux images mesurées : la répartition par passage
+            out[r]=await pg.evaluate("__probe()")
+            tot={}; [tot.__setitem__(k.split(' | ')[0], tot.get(k.split(' | ')[0],0)+v) for k,v in out[r]]
+            print("==",r,tot); [print("   ",k,v) for k,v in out[r][:14]]
+        json.dump(out,open(os.environ.get("OUT","drawprobe.json"),"w"),ensure_ascii=False,indent=1); await b.close()
+asyncio.run(main())

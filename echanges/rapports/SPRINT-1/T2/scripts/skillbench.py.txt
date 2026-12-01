@@ -1,0 +1,69 @@
+# Mesure, compétence par compétence, le coût de chacune des compétences de jeu3d.html (270 historiques + 132 nouvelles).
+import asyncio,json,sys,os,time
+from common import *
+ROOTDIR=sys.argv[1] if len(sys.argv)>1 else "/home/claude/perf_main"; OUT=sys.argv[2] if len(sys.argv)>2 else "skills/skills_avant.json"
+import common; common.ROOT=ROOTDIR
+PORT=int(os.environ.get("PORT","9131")); serve(PORT)
+WIN=float(os.environ.get("WIN","2.4"))
+SETUP=r"""()=>{
+ window.__W={}; const wrap=(n)=>{ const f=window[n]; if(typeof f!=='function'||f.__w) return; const w=function(){ const t=performance.now(); try{ return f.apply(this,arguments) } finally { const r=__W[n]||(__W[n]={ms:0}); r.ms+=performance.now()-t; } }; w.__w=1; window[n]=w; };
+ ['updateFx','updateMfx','updateMagic3','updateProjs','updateZones'].forEach(wrap);
+ const P=G.player; P.mastery=P.mastery||{}; P.stylesKnown=P.stylesKnown||{}; P.stylesKnown.epee=1; P.style='epee'; G.npcs.length=0; G.enemies.length=0;
+ window.__unp=setInterval(()=>{ if(G.mode==='play'){ G.paused=false; G.dlg=null; } },40);
+ window.__cnt=()=>(G.parts||[]).length+(G.mfx||[]).length+(G.fx||[]).length+(G.projs||[]).length;
+ window.__objs=()=>{ let n=0; V3D.scene.traverse(o=>{ if(o.visible) n++; }); return n; };
+ window.__run=(f,s,win)=>new Promise(res=>{
+   const P=G.player; P.magic=f; P.mastery[f]=5000; try{rebuildPlayer(P);}catch(e){}
+   G.enemies.length=0; G.mfx.length=0; G.parts.length=0; G.fx.length=0; G.projs.length=0;
+   P.x=__HX; P.y=__HY; P.hp=P.st8.maxhp=99999; P.st8.maxmp=99999; P.mp=99999; P.state='idle'; P.cd={}; P.iframes=0; P.gb={}; P.gsh=0; P.dirty=true;
+   if(window.NM&&NM.META&&NM.META[f]){ P.nmForm=null; P.nmGuards=[]; try{ nmSet(P,f,NM.META[f].max) }catch(e){} }
+   for(const o of [[50,0],[62,16],[58,-18],[84,6]]){ const e=spawnEnemy('slime',P.x+o[0],P.y+o[1]); e.def=Object.assign({},e.def,{spd:0,dmg:0}); e.hp=e.maxhp=99999; e.aggro=false; }
+   const R=V3D.renderer; R.info.autoReset=false;
+   // ligne de base : 0,6 s sans sort
+   const base=[], bcalls=[]; let last=performance.now(), t0=last;
+   const o0=__objs();
+   const fb=()=>{ const now=performance.now(); base.push(now-last); bcalls.push(R.info.render.calls); last=now; R.info.reset(); if(now-t0<1200) requestAnimationFrame(fb); else go(); };
+   const go=()=>{
+     for(const k in __W) __W[k].ms=0; const fx0=V3D.PROF.fx;
+     let ok=true; try{ if(s==='ULT'){ P.ultSel='C10'; P.ult=100; castUlt(P,0,0,0); } else { P.eqM={s1:s}; equipM(P,'s1',s); castSkill(P,'s1',0,0,0,'s1'); } }catch(e){ ok=String(e).slice(0,120); }
+     const dts=[], calls=[]; let mx=0, mxObj=0, fxms=[]; last=performance.now(); const t1=last;
+     const f1=()=>{ const now=performance.now(); dts.push(now-last); last=now; calls.push(R.info.render.calls); R.info.reset(); mx=Math.max(mx,__cnt()); fxms.push(V3D.PROF.fx);
+       if(dts.length%3===0) mxObj=Math.max(mxObj,__objs()-o0);
+       if(now-t1<win*1000) requestAnimationFrame(f1); else { R.info.autoReset=true;
+         const es=G.enemies.slice(0,4);
+         const med=a=>{const b=a.slice().sort((x,y)=>x-y); return b[Math.floor(b.length/2)]||0}; res({ok, base_ms: med(base.slice(1)), base_calls: Math.max(...bcalls.slice(1)), dts, med_ms: med(dts.slice(1)), calls_max:Math.max(...calls), calls_moy:calls.reduce((a,b)=>a+b,0)/calls.length,
+           parts_max:mx, objs3d_max:mxObj, js_effets_ms:Object.fromEntries(Object.entries(__W).map(([k,v])=>[k,+(v.ms/dts.length).toFixed(2)])), fx3d_ms_max:Math.max(...fxms),
+           dmg: es.reduce((a,e)=>a+Math.round(99999-e.hp),0) }); } };
+     requestAnimationFrame(f1); };
+   requestAnimationFrame(fb);
+ });
+}"""
+async def main():
+    out={"root":ROOTDIR,"date":time.strftime('%Y-%m-%d %H:%M'),"win_s":WIN,"res":{}}
+    if os.path.exists(OUT+".part"): out=json.load(open(OUT+".part"))
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT,vp={'width':640,'height':360})
+        await pg.evaluate("()=>{SET.gfx='basse';}"); await pg.wait_for_timeout(1500)
+        await pg.evaluate(SETUP); import measure_js; await pg.evaluate(measure_js.JS_SETUP); out['lieu']=await pg.evaluate("__tp('mines')"); await pg.wait_for_timeout(5000); await pg.evaluate("()=>{window.__HX=G.player.x; window.__HY=G.player.y; V3D.setHour(12);}")
+        fams=await pg.evaluate("Object.keys(GRIMOIRE)"); out["familles"]=len(fams)
+        names={}
+        for f in fams:
+            n=await pg.evaluate("GRIMOIRE[%s].length"%json.dumps(f))
+            nm=await pg.evaluate("GRIMOIRE[%s].map(g=>g.n)"%json.dumps(f))
+            for i in range(1,n+1):
+                s='ULT' if i==10 else 'C%d'%i; key=f+':'+s
+                if key in out["res"]: continue
+                e0=len(errs)
+                r=await pg.evaluate("([f,s,w])=>__run(f,s,w)",[f,s,WIN])
+                d=sorted(r["dts"]) or [0]; avg=sum(d)/len(d)
+                row={"famille":f,"slot":s,"nom":nm[i-1] if i-1<len(nm) else '',"nouvelle":bool(await pg.evaluate("!!(window.NM&&NM.META&&NM.META[%s])"%json.dumps(f))),
+                     "base_ms":round(r["base_ms"],1),"img_ms_moy":round(avg,1),"img_ms_p95":round(d[max(0,int(len(d)*0.95)-1)],1),"img_ms_max":round(d[-1],1),
+                     "img_ms_med":round(r["med_ms"],1),"surcout_ms":round(r["med_ms"]-r["base_ms"],1),"surcout_max_ms":round(d[-1]-r["base_ms"],1),"appels_base":r["base_calls"],"appels_ajoutes":r["calls_max"]-r["base_calls"],"appels_max":r["calls_max"],"appels_moy":round(r["calls_moy"]),"particules_max":r["parts_max"],
+                     "objets3d_ajoutes_max":r["objs3d_max"],"js_effets_ms":r["js_effets_ms"],"fx3d_ms_max":round(r["fx3d_ms_max"],2),"degats":r["dmg"],"erreurs":len(errs)-e0,"lance":r["ok"]}
+                out["res"][key]=row
+                print(f"{key:22} {row['nom'][:26]:26} base {row['base_ms']:6} med {row['img_ms_med']:6} max {row['img_ms_max']:6} appels+ {row['appels_ajoutes']:4} parts {row['particules_max']:4} obj+ {row['objets3d_ajoutes_max']:4} dmg {row['degats']}",flush=True)
+                if len(out["res"])%20==0: json.dump(out,open(OUT+".part","w"),ensure_ascii=False)
+        out["errs"]=errs[:40]; await b.close()
+    json.dump(out,open(OUT,"w"),ensure_ascii=False,indent=1)
+    if os.path.exists(OUT+".part"): os.remove(OUT+".part")
+asyncio.run(main())

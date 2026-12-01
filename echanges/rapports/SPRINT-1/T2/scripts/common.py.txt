@@ -1,0 +1,21 @@
+import asyncio, threading, http.server, functools, json
+from playwright.async_api import async_playwright
+ROOT="/home/claude/perf_main"
+class Q(http.server.SimpleHTTPRequestHandler):
+    def log_message(self,*a): pass
+def serve(port):
+    threading.Thread(target=lambda: http.server.ThreadingHTTPServer(("127.0.0.1",port),functools.partial(Q,directory=__import__("common").ROOT)).serve_forever(),daemon=True).start()
+ARGS=["--no-sandbox","--use-gl=angle","--use-angle=swiftshader","--enable-unsafe-swiftshader","--disable-gpu-vsync","--disable-frame-rate-limit"]
+async def boot(p,port,mobile=False,vp=None):
+    b=await p.chromium.launch(executable_path="/usr/bin/google-chrome",args=ARGS)
+    ctx=await b.new_context(viewport=vp or ({"width":844,"height":390} if mobile else {"width":1280,"height":720}), device_scale_factor=2 if mobile else 1, is_mobile=mobile, has_touch=mobile)
+    pg=await ctx.new_page(); errs=[]
+    pg.on("pageerror",lambda e:errs.append("PE "+str(e)[:300])); pg.on("console",lambda m:errs.append("CE "+m.text[:300]) if m.type=='error' and 'GPU stall' not in m.text else None)
+    await pg.goto(f"http://127.0.0.1:{port}/jeu3d.html")
+    for i in range(120):
+        await pg.wait_for_timeout(1000)
+        if await pg.evaluate("typeof G!=='undefined' && G.mode==='title' && !!window.V3D"): break
+    await pg.evaluate("()=>{localStorage.removeItem('vel_td_save_v1'); startGame(defaultLook('humain','m'), null);}")
+    await pg.wait_for_timeout(5000)
+    await pg.evaluate("()=>{ if (G.dlg) G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); G.paused=false; for(const k in (window.TIPS||{})) G.flags['tip_'+k]=1; }")
+    return b,pg,errs
