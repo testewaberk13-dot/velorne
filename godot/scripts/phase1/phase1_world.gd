@@ -23,6 +23,7 @@ func _ready() -> void:
 	hero.cam = cam; hero.lock = lock; hero.im = im
 	bridge = P1CombatBridge.new(); bridge.name = "Combat"; add_child(bridge)
 	hero.bridge = bridge; add_child(hero); bridge.hero = hero
+	hero.mana.caster = bridge.caster
 	cam.exclude(hero); cam.yaw = 0.0; cam.follow(hero.global_position, 0.0)
 	lock.candidates = func(): return bridge.enemies
 	_spawn_enemies()

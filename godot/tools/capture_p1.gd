@@ -29,6 +29,14 @@ func _initialize() -> void:
 			await frames(20); W.hero.jump(); await frames(10); await shot("p1_04_saut")
 			await frames(40); W.hero.dodge(); await frames(6); await shot("p1_04_esquive")
 			print("journal : verrou=%s, visée testée, saut, esquive" % W.lock.current.name)
+		"jauges":
+			await frames(20)
+			W.hero.cast(4); W.hero.health.damage(35)
+			Input.action_press("p1_forward"); Input.action_press("p1_sprint"); await frames(90)
+			Input.action_release("p1_forward"); Input.action_release("p1_sprint")
+			W.hero.jump(); await frames(4)
+			print("jauges : PV %.0f, mana %.0f, endurance %.0f" % [W.hero.hp, W.bridge.caster.mp, W.hero.stamina])
+			await shot("p1_05_jauges_en_usage")
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)

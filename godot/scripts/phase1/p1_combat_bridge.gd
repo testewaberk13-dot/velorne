@@ -6,8 +6,10 @@ extends Node
 signal damage_event(ev: Dictionary)
 signal cast_result(skill_id: String, err: String)
 
-## Régénération du mana par seconde — paramètre de test (0 dans certains tests pour mesurer les coûts exacts).
-var mp_regen := 4.0
+## Régénération du mana : assurée par le ManaComponent du héros (P1-05). mp_regen est relayé pour les tests.
+var mp_regen: float:
+	get: return hero.mana.regen if hero and hero.get("mana") else 0.0
+	set(v): if hero and hero.get("mana"): hero.mana.regen = v
 const WALL_LAYER := 2
 
 var world := CombatWorld.new()
@@ -52,7 +54,6 @@ func _physics_process(dt: float) -> void:
 func physics_step(dt: float) -> void:
 	if hero == null: return
 	caster.pos = _v2(hero.global_position)
-	caster.mp = min(caster.max_mp, caster.mp + mp_regen * dt)
 	for e in enemies:
 		if not e.target.dead: e.target.pos = _v2(e.global_position)
 	world.step(dt)

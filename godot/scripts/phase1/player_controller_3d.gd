@@ -47,20 +47,40 @@ var _slowmo_cd := 0.0
 var _was_aiming := false
 var _trajectory: MeshInstance3D
 var levitation  # LevitationComponent (P1-06), facultatif
-var hp := 100.0
-var max_hp := 100.0
-## Endurance et jauge de lévitation : valeurs de départ ; les composants de P1-05 / P1-06 les gèrent.
-var stamina := 100.0
-var max_stamina := 100.0
-var lev := 100.0
-var max_lev := 100.0
+var health: Gauges.HealthComponent
+var mana: Gauges.ManaComponent
+var stamina_c: Gauges.StaminaComponent
+var status: Gauges.StatusEffectComponent
 var state_name := "au sol"
+## Accès simples pour le HUD et la sauvegarde.
+var hp: float:
+	get: return health.value if health else 0.0
+	set(v): if health: health.value = v
+var max_hp: float:
+	get: return health.max_value if health else 100.0
+var stamina: float:
+	get: return stamina_c.value if stamina_c else 0.0
+	set(v): if stamina_c: stamina_c.value = v
+var max_stamina: float:
+	get: return stamina_c.max_value if stamina_c else 100.0
+## Jauge de lévitation : la lévitation consomme l'Endurance (P1-06) ; la jauge affichée est donc l'Endurance
+## disponible pour voler, mise à zéro dans les zones interdites.
+var lev: float:
+	get: return (0.0 if (levitation and levitation.forbidden) else stamina)
+var max_lev: float:
+	get: return max_stamina
 
 func _ready() -> void:
 	collision_layer = 1; collision_mask = 1 | 2 | 4
 	var sh := CollisionShape3D.new(); var cap := CapsuleShape3D.new(); cap.radius = 0.35; cap.height = 1.75
 	sh.shape = cap; sh.position.y = 0.875; add_child(sh)
 	visual = _build_visual(); add_child(visual)
+	health = Gauges.HealthComponent.new(); health.name = "Health"; add_child(health)
+	stamina_c = Gauges.StaminaComponent.new(); stamina_c.name = "Stamina"; add_child(stamina_c)
+	status = Gauges.StatusEffectComponent.new(); status.name = "Status"; status.health = health; add_child(status)
+	mana = Gauges.ManaComponent.new(); mana.name = "Mana"; add_child(mana)
+	stamina_c.exhausted.connect(func(): message.emit("Épuisé : plus d'endurance"))
+	mana.shortage.connect(func(c): message.emit("Pas assez de mana (%d)" % int(c)))
 	_trajectory = P1Mats.box(Vector3(0.05, 0.05, 1.0), P1Mats.glow(Color(1, 0.7, 0.3), 2.0, 0.6))
 	_trajectory.visible = false; add_child(_trajectory)
 
@@ -107,6 +127,7 @@ func _input(ev: InputEvent) -> void:
 
 func jump() -> bool:
 	if not is_on_floor(): return false
+	if not stamina_c.spend(Gauges.StaminaComponent.COST_JUMP): message.emit("Pas assez d'endurance pour sauter"); return false
 	velocity.y = jump_velocity
 	return true
 
@@ -153,6 +174,7 @@ func attack() -> int:
 
 func dodge() -> bool:
 	if dodge_cd > 0.0: return false
+	if not stamina_c.spend(Gauges.StaminaComponent.COST_DODGE): message.emit("Pas assez d'endurance pour esquiver"); return false
 	var dir := _move_input()
 	if dir == Vector3.ZERO: dir = -cam.flat_forward()
 	dodge_dir = dir.normalized(); dodge_t = dodge_time; iframes = dodge_iframes; dodge_cd = dodge_cooldown
@@ -175,8 +197,10 @@ func _physics_process(dt: float) -> void:
 	_aim_update(dt)
 	attack_cd = max(0.0, attack_cd - dt); dodge_cd = max(0.0, dodge_cd - dt); iframes = max(0.0, iframes - dt)
 	var dir := _move_input()
-	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding
-	var spd := (sprint_speed if sprint else walk_speed) * (0.45 if guarding or cam.aiming else 1.0)
+	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding and dir != Vector3.ZERO and is_on_floor()
+	if sprint: sprint = stamina_c.drain(Gauges.StaminaComponent.COST_SPRINT, dt)
+	var spd := (sprint_speed if sprint else walk_speed) * (0.45 if guarding or cam.aiming else 1.0) * status.speed_mult()
+	state_name = "esquive" if dodge_t > 0.0 else ("en l'air" if not is_on_floor() else ("sprint" if sprint else ("garde" if guarding else "au sol")))
 	var hv := Vector3(velocity.x, 0, velocity.z)
 	if dodge_t > 0.0:
 		dodge_t -= dt; hv = dodge_dir * dodge_speed
