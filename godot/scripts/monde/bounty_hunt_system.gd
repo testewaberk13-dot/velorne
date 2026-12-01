@@ -1,5 +1,5 @@
 ## Quêtes de traque (P5, prompt V2 §8) : Q-CRIM-01 à 05, une par faction criminelle des routes (P4), monnaie Écu Noir,
-## reliques. Noms des chefs (sauf Dorgan Bras-d'Enclume, donné par le prompt), niveaux, or et repaires : CHOIX 50.
+## reliques. Noms des chefs (sauf Garrik Bras-d'Enclume, donné par le prompt), niveaux, or et repaires : CHOIX 50.
 ## Déroulement : affiche au tableau des primes de Brumeval → accepter → 2 embuscades de la bande repoussées (indices)
 ## → repaire révélé (direction et carte) → chef vaincu à son repaire → retour au tableau : or, relique, 1 Écu Noir.
 ## Les repaires sont dans des régions pas encore construites (P6) : le chef apparaît quand le héros arrive à 40 m.
@@ -19,9 +19,9 @@ const BOUNTIES := {
 	"Q-CRIM-02": {"faction": "crochet_rouge", "chief": "Rashid au Crochet", "lvl": 22, "gold": 1200, "relic": "rel_cimeterre_crochet",
 		"lair": "Le campement des dunes", "region": "desert", "at": Vector2(132, 46),
 		"poster": "Recherché : Rashid au Crochet. La Guilde du Crochet Rouge attire les caravanes dans de faux campements du Désert d'Arkhan."},
-	"Q-CRIM-03": {"faction": "scorie_noir", "chief": "Dorgan Bras-d'Enclume", "lvl": 34, "gold": 2200, "relic": "rel_broyeroche",
+	"Q-CRIM-03": {"faction": "scorie_noir", "chief": "Garrik Bras-d'Enclume", "lvl": 34, "gold": 2200, "relic": "rel_broyeroche",
 		"lair": "Le fond de la mine des Monts de Fer", "region": "monts", "at": Vector2(240, 262),
-		"poster": "Recherché : Dorgan Bras-d'Enclume. La Bande du Scorie Noir provoque des éboulements sur les routes des Monts de Fer."},
+		"poster": "Recherché : Garrik Bras-d'Enclume. La Bande du Scorie Noir provoque des éboulements sur les routes des Monts de Fer."},
 	"Q-CRIM-04": {"faction": "ecume", "chief": "Capitaine Morue-Noire", "lvl": 30, "gold": 1800, "relic": "rel_harpon_abysses",
 		"lair": "Le Fanal Mort", "region": "cote", "at": Vector2(18, 196),
 		"poster": "Recherché : le Capitaine Morue-Noire. Les Maraudeurs de l'Écume allument de faux fanaux sur la Côte des Épaves."},

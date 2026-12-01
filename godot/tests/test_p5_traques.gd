@@ -24,7 +24,7 @@ func test_cinq_primes_une_par_bande():
 		assert_true(W.regions.regions_database.has(B[id].region))
 		assert_eq(W.regions.region_at(B[id].at), B[id].region, "repaire dans sa région")
 	assert_eq(facs.size(), 5)
-	assert_eq(B["Q-CRIM-03"].chief, "Dorgan Bras-d'Enclume", "nom donné par le prompt")
+	assert_eq(B["Q-CRIM-03"].chief, "Garrik Bras-d'Enclume", "nom donné par le prompt")
 
 func test_reliques_du_prompt():
 	var names := {"rel_egide_sergent": ["Égide du Sergent Déchu", "bouclier", "A"], "rel_cimeterre_crochet": ["Cimeterre Crochet d'Arkhan", "sabre", "A"],

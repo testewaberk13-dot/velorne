@@ -20,7 +20,7 @@ critical_damage = 1.6
 stackable = false
 unique = true
 description = "Brise les parois fissurées ; les coups chargés font trembler le sol autour de l'impact."
-lore = "Forgée dans un essieu de wagon par Dorgan Bras-d'Enclume. La Bande du Scorie Noir s'en servait pour ouvrir les filons… et les coffres."
+lore = "Forgée dans un essieu de wagon par Garrik Bras-d'Enclume. La Bande du Scorie Noir s'en servait pour ouvrir les filons… et les coffres."
 extra = {
 "acquisition": "Q-CRIM-03",
 "relic": true,
