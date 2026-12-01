@@ -33,6 +33,12 @@ var input_enabled := true
 var visual: Node3D
 var hp := 100.0
 var max_hp := 100.0
+## Endurance et jauge de lévitation : valeurs de départ ; les composants de P1-05 / P1-06 les gèrent.
+var stamina := 100.0
+var max_stamina := 100.0
+var lev := 100.0
+var max_lev := 100.0
+var state_name := "au sol"
 
 func _ready() -> void:
 	collision_layer = 1; collision_mask = 1 | 2 | 4

@@ -9,14 +9,16 @@ var _log: Label
 var _lines: PackedStringArray = []
 var _target: Label
 var _reticle: Label
+var _debug: Label
+var _sel: Label
 
 func setup(world: Phase1World) -> void:
 	w = world
 	var root := Control.new(); root.set_anchors_preset(Control.PRESET_FULL_RECT); root.mouse_filter = Control.MOUSE_FILTER_IGNORE; add_child(root)
 	var box := VBoxContainer.new(); box.position = Vector2(16, 14); root.add_child(box)
-	for k in [["hp", "PV", Color(0.85, 0.2, 0.2)], ["mp", "Mana", Color(0.25, 0.5, 1.0)], ["ult", "Ultime", Color(1.0, 0.75, 0.2)]]:
+	for k in [["hp", "PV", Color(0.85, 0.2, 0.2)], ["mp", "Mana", Color(0.25, 0.5, 1.0)], ["sta", "Endurance", Color(0.35, 0.8, 0.35)], ["lev", "Lévitation", Color(0.6, 0.85, 1.0)], ["ult", "Ultime", Color(1.0, 0.75, 0.2)]]:
 		var row := HBoxContainer.new(); box.add_child(row)
-		var l := Label.new(); l.text = k[1]; l.custom_minimum_size.x = 70; row.add_child(l)
+		var l := Label.new(); l.text = k[1]; l.custom_minimum_size.x = 90; row.add_child(l)
 		var p := ProgressBar.new(); p.custom_minimum_size = Vector2(220, 16); p.show_percentage = false
 		var sb := StyleBoxFlat.new(); sb.bg_color = k[2]; p.add_theme_stylebox_override("fill", sb)
 		row.add_child(p); _bars[k[0]] = p
@@ -27,7 +29,11 @@ func setup(world: Phase1World) -> void:
 		l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER; l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART; l.add_theme_font_size_override("font_size", 11)
 		var sb := StyleBoxFlat.new(); sb.bg_color = Color(0.1, 0.06, 0.04, 0.75); sb.set_corner_radius_all(6); l.add_theme_stylebox_override("normal", sb)
 		bar.add_child(l); _spells.append(l)
-	_log = Label.new(); _log.position = Vector2(16, 120); _log.add_theme_font_size_override("font_size", 13); root.add_child(_log)
+	_debug = Label.new(); _debug.set_anchors_preset(Control.PRESET_TOP_RIGHT); _debug.position = Vector2(-330, 12); _debug.custom_minimum_size.x = 320
+	_debug.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT; _debug.add_theme_font_size_override("font_size", 12); root.add_child(_debug)
+	_sel = Label.new(); _sel.set_anchors_preset(Control.PRESET_CENTER_BOTTOM); _sel.position = Vector2(-200, -96); _sel.custom_minimum_size.x = 400
+	_sel.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; root.add_child(_sel)
+	_log = Label.new(); _log.position = Vector2(16, 170); _log.add_theme_font_size_override("font_size", 13); root.add_child(_log)
 	_target = Label.new(); _target.set_anchors_preset(Control.PRESET_CENTER_TOP); _target.position = Vector2(-150, 12); _target.custom_minimum_size.x = 300
 	_target.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; root.add_child(_target)
 	_reticle = Label.new(); _reticle.text = "+"; _reticle.set_anchors_preset(Control.PRESET_CENTER); _reticle.add_theme_font_size_override("font_size", 28)
@@ -45,6 +51,12 @@ func _process(_dt: float) -> void:
 	_bars.hp.max_value = w.hero.max_hp; _bars.hp.value = w.hero.hp
 	_bars.mp.max_value = c.max_mp; _bars.mp.value = c.mp
 	_bars.ult.max_value = 100; _bars.ult.value = c.ult
+	_bars.sta.max_value = w.hero.max_stamina; _bars.sta.value = w.hero.stamina
+	_bars.lev.max_value = w.hero.max_lev; _bars.lev.value = w.hero.lev
+	var sel := w.bridge.fire_skills[w.hero.selected_spell]
+	_sel.text = "Sort choisi : %s — %s" % [sel.display_name, sel.role]
+	var p := w.hero.global_position
+	_debug.text = "%d IPS | %s\nposition %.1f ; %.1f ; %.1f\nsorts actifs %d | ennemis vivants %d" % [Engine.get_frames_per_second(), w.hero.state_name, p.x, p.y, p.z, w.bridge.world.spells.size(), w.bridge.enemies.filter(func(e): return e.is_alive()).size()]
 	for i in 10:
 		var sk := w.bridge.fire_skills[i]
 		var cd := float(c.cooldowns.get("feu_%d" % i, 0.0))
