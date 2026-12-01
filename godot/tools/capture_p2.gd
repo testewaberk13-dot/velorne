@@ -107,3 +107,22 @@ func mode_ennemis() -> void:
 		W.hero.weapons.attack(false); await frames(10)
 	print("gobelin vivant : ", g.is_alive())
 	await shot("p2_06_gobelin_vaincu")
+func mode_reprise() -> void:
+	await talk("theobald"); await key(KEY_1); await frames(3)
+	W.quest.start_ritual(); W.ui.close()
+	await view(W.npc_pos("kaelen") + Vector3(3, 0.3, 4), 0.3, -0.3, 5.0)
+	W.hero.health.value = 64.0
+	print("sauvegarde : ", W.save_sys.save(), " magie ", W.magic, " étape ", W.quest.step)
+	var pos := W.hero.global_position
+	W.queue_free(); await process_frame; await process_frame
+	W = load("res://scenes/phase2/brumeval.tscn").instantiate(); root.add_child(W)
+	await process_frame; await process_frame; await process_frame
+	var menu: Node = null
+	for c in W.get_children():
+		if c is SaveSystem.StartMenu: menu = c
+	print("menu Continuer / Nouvelle partie affiché : ", menu != null, " ; jeu en pause : ", paused)
+	await shot("p2_07_menu_continuer")
+	menu._choose(true); await frames(20)
+	print("reprise : magie ", W.magic, " étape ", W.quest.step, " PV ", W.hero.health.value, " écart position ", W.hero.global_position.distance_to(pos))
+	await shot("p2_07_partie_reprise")
+	W.save_sys.delete_save()

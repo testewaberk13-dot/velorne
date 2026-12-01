@@ -399,6 +399,7 @@ func _after_ready() -> void:
 	quest = P2IntroQuest.new(self); add_child(quest)
 	quest.changed.connect(_update_markers)
 	qhud = P2QuestHud.new(); add_child(qhud); qhud.setup(self)
+	save_sys.title = "Vélorne — Brumeval"
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -525,3 +526,34 @@ func _spawn_wild() -> void:
 			var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, hero, WILD_PROFILES.get(kind, {"kind": "melee"}))
 			ai.aggro.safe_zone = in_safe_zone
 			wild.append(e)
+
+# ------------------------------------------------------------------ sauvegarde (P2-07)
+## Champs ajoutés à la sauvegarde de la Phase 1 (format vel_td_save_v1) : magie innée réelle (null avant le rituel,
+## comme jeu3d), quêtes au format web (G.quests : intro 0 / 1 / 2 / 5, main) et état exact de la quête en Godot.
+func intro_stage_web() -> int:
+	if not quest.accepted: return 0
+	if quest.is_done(): return 5
+	return 1 if quest.step <= 2 else 2
+
+func save_extra() -> Dictionary:
+	return {
+		"godot_phase": "P2", "zone": "brumeval",
+		"magic": magic if magic != "" else null, "magic_tier": magic_tier, "name": hero_name,
+		"style": hero.weapons.current if hero.weapons else "epee",
+		"stylesKnown": {"epee": 1} if quest.has_style() else {},
+		"quests": {"intro": intro_stage_web(), "main": 1 if main_quest_accepted else 0},
+		"intro_quest": quest.to_dict(),
+	}
+
+func load_extra(d: Dictionary) -> void:
+	var m = d.get("magic")
+	if m == null or str(m) == "" or not families.has(str(m)): magic = ""; magic_tier = 0
+	else: set_magic(str(m), int(d.get("magic_tier", families[str(m)].tier)))
+	var q: Dictionary = d.get("quests", {})
+	main_quest_accepted = int(q.get("main", 0)) >= 1
+	if d.has("intro_quest"): quest.from_dict(d.intro_quest)
+	else:   # sauvegarde web sans état Godot : on reconstruit depuis G.quests.intro
+		var st := int(q.get("intro", 0))
+		quest.from_dict({"accepted": st >= 1, "step": [0, 1, 3, 3, 3, P2IntroQuest.DONE][clampi(st, 0, 5)]})
+	if d.has("style") and hero.weapons: hero.weapons.equip(str(d.style))
+	_update_markers()

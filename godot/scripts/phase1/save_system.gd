@@ -9,6 +9,7 @@ const VERSION := 1
 var path := "user://velorne_phase1_save.json"
 var world: Phase1World
 var autosave_s := 15.0
+var title := "Vélorne — Phase 1"   # titre du menu Continuer / Nouvelle partie (Brumeval le remplace)
 var _t := 0.0
 
 func has_save() -> bool:
@@ -17,7 +18,7 @@ func has_save() -> bool:
 func snapshot() -> Dictionary:
 	var h := world.hero; var c := world.bridge.caster
 	var p := h.global_position
-	return {
+	var snap := {
 		"key": SAVE_KEY, "v": VERSION, "godot_phase": "P1",
 		# champs du format web (vel_td_save_v1)
 		"x": p.x * 32.0, "y": p.z * 32.0, "lvl": 1 + int(h.xp / 100), "xp": h.xp, "gold": h.gold, "kills": h.kills,
@@ -28,6 +29,8 @@ func snapshot() -> Dictionary:
 		"settings": {"sensibilite": world.cam.sensitivity, "qualite": world.quality if "quality" in world else "standard"},
 		"date": Time.get_datetime_string_from_system(),
 	}
+	if world.has_method("save_extra"): snap.merge(world.save_extra(), true)   # P2-07 : données de la Phase 2
+	return snap
 
 func save() -> bool:
 	var f := FileAccess.open(path, FileAccess.WRITE)
@@ -48,6 +51,7 @@ func load_save() -> bool:
 	h.selected_spell = int(d.get("selected_spell", 0))
 	if d.has("cam"): world.cam.yaw = float(d.cam[0]); world.cam.pitch = float(d.cam[1])
 	if d.has("settings"): world.cam.sensitivity = float(d.settings.get("sensibilite", world.cam.sensitivity))
+	if world.has_method("load_extra"): world.load_extra(d)
 	h.message.emit("Partie chargée (%s)" % d.get("date", ""))
 	return true
 
@@ -69,7 +73,7 @@ class StartMenu extends CanvasLayer:
 	func _ready() -> void:
 		var bg := ColorRect.new(); bg.color = Color(0, 0, 0, 0.6); bg.set_anchors_preset(Control.PRESET_FULL_RECT); add_child(bg)
 		var box := VBoxContainer.new(); box.set_anchors_preset(Control.PRESET_CENTER); box.position = Vector2(-120, -60); add_child(box)
-		var t := Label.new(); t.text = "Vélorne — Phase 1"; t.add_theme_font_size_override("font_size", 28); box.add_child(t)
+		var t := Label.new(); t.text = sys.title; t.add_theme_font_size_override("font_size", 28); box.add_child(t)
 		for spec in [["Continuer", true], ["Nouvelle partie", false]]:
 			var b := Button.new(); b.text = spec[0]; b.custom_minimum_size = Vector2(240, 44)
 			var cont: bool = spec[1]
