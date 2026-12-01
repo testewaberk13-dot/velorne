@@ -1,0 +1,84 @@
+## Scène de test de la Phase 1 (P1-01) : terrain, héros, caméra, verrouillage, mannequins et ennemis simples,
+## 10 sorts de Feu branchés sur le noyau de combat de G-04. Construite par code pour rester lisible et testable.
+class_name Phase1World
+extends Node3D
+
+var bridge: P1CombatBridge
+var hero: PlayerController3D
+var cam: CameraController3D
+var lock: TargetLockController
+var hud: P1Hud
+var dummies: Array[P1Enemy] = []
+var mobs: Array[P1Enemy] = []
+
+func _ready() -> void:
+	P1Input.setup()
+	_environment()
+	_terrain()
+	cam = CameraController3D.new(); cam.name = "Camera"; add_child(cam)
+	lock = TargetLockController.new(); lock.name = "Lock"; add_child(lock)
+	hero = PlayerController3D.new(); hero.name = "Hero"; hero.position = Vector3(0, 0.1, 8)
+	hero.cam = cam; hero.lock = lock
+	bridge = P1CombatBridge.new(); bridge.name = "Combat"; add_child(bridge)
+	hero.bridge = bridge; add_child(hero); bridge.hero = hero
+	cam.exclude(hero); cam.yaw = 0.0; cam.follow(hero.global_position, 0.0)
+	lock.candidates = func(): return bridge.enemies
+	_spawn_enemies()
+	hud = P1Hud.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
+	hero.message.connect(hud.log_line)
+
+func _environment() -> void:
+	var env := WorldEnvironment.new(); var e := Environment.new()
+	var sky := Sky.new(); var sm := ProceduralSkyMaterial.new()
+	sm.sky_top_color = Color(0.32, 0.5, 0.82); sm.sky_horizon_color = Color(0.78, 0.82, 0.88)
+	sm.ground_horizon_color = Color(0.55, 0.6, 0.55); sm.ground_bottom_color = Color(0.25, 0.3, 0.22)
+	sky.sky_material = sm; e.sky = sky; e.background_mode = Environment.BG_SKY
+	e.ambient_light_source = Environment.AMBIENT_SOURCE_SKY; e.ambient_light_energy = 0.45
+	e.tonemap_mode = Environment.TONE_MAPPER_FILMIC
+	e.fog_enabled = true; e.fog_density = 0.004; e.fog_light_color = Color(0.75, 0.8, 0.9)
+	e.glow_enabled = true; e.glow_intensity = 0.4; e.glow_hdr_threshold = 1.2
+	env.environment = e; add_child(env)
+	var sun := DirectionalLight3D.new(); sun.rotation_degrees = Vector3(-50, -35, 0)
+	sun.light_energy = 1.2; sun.shadow_enabled = true; sun.light_color = Color(1.0, 0.96, 0.88)
+	sun.directional_shadow_max_distance = 45.0
+	add_child(sun)
+
+func _static(shape: Shape3D, mesh: MeshInstance3D, at: Vector3, layer: int, rot := Vector3.ZERO) -> StaticBody3D:
+	var b := StaticBody3D.new(); b.position = at; b.rotation_degrees = rot; b.collision_layer = layer; b.collision_mask = 0
+	var cs := CollisionShape3D.new(); cs.shape = shape; b.add_child(cs); b.add_child(mesh); add_child(b)
+	return b
+
+func _box(size: Vector3, at: Vector3, col: Color, layer := 2, rot := Vector3.ZERO) -> StaticBody3D:
+	var s := BoxShape3D.new(); s.size = size
+	return _static(s, P1Mats.box(size, P1Mats.flat(col)), at, layer, rot)
+
+func _terrain() -> void:
+	# sol (calque 1)
+	_box(Vector3(70, 1, 70), Vector3(0, -0.5, 0), Color(0.27, 0.42, 0.22), 1)
+	# murs d'enceinte et murs de test (calque 2 « murs » : bloquent les sorts — Lance, Brasier, Phénix)
+	var stone := Color(0.55, 0.52, 0.5)
+	for p in [[Vector3(0, 1.5, -35), Vector3(70, 3, 1)], [Vector3(0, 1.5, 35), Vector3(70, 3, 1)], [Vector3(-35, 1.5, 0), Vector3(1, 3, 70)], [Vector3(35, 1.5, 0), Vector3(1, 3, 70)]]:
+		_box(p[1], p[0], stone)
+	_box(Vector3(6, 2.5, 0.8), Vector3(-9, 1.25, -4), stone)
+	_box(Vector3(0.8, 2.5, 6), Vector3(10, 1.25, -2), stone)
+	# rochers, pente légère et plateformes (calque 1 : on marche dessus)
+	for r in [[Vector3(-14, 0.6, 10), 1.3], [Vector3(15, 0.5, 12), 1.0], [Vector3(-4, 0.4, -16), 0.9], [Vector3(18, 0.7, -14), 1.5]]:
+		var sh := SphereShape3D.new(); sh.radius = r[1]
+		_static(sh, P1Mats.sphere(r[1], P1Mats.flat(Color(0.48, 0.45, 0.42))), r[0], 1)
+	_box(Vector3(6, 0.5, 8), Vector3(-18, 0.6, -10), Color(0.6, 0.5, 0.36), 1, Vector3(12, 0, 0))
+	_box(Vector3(4, 1.0, 4), Vector3(-20, 0.5, -20), Color(0.6, 0.5, 0.36), 1)
+	_box(Vector3(4, 2.0, 4), Vector3(-25, 1.0, -20), Color(0.6, 0.5, 0.36), 1)
+	_box(Vector3(4, 6.0, 4), Vector3(22, 3.0, 20), Color(0.5, 0.45, 0.42), 2)   # tour (obstacle vertical pour la lévitation)
+
+func _spawn_enemies() -> void:
+	var dummy_data: EnemyData = (load("res://data/res/ennemis/dummy.tres") as EnemyData).duplicate()
+	dummy_data.hp = 5000; dummy_data.display_name = "Mannequin"
+	for i in 3:
+		var d := P1Enemy.new(); d.name = "Mannequin%d" % i; add_child(d)
+		d.setup(dummy_data, Vector3(-4 + i * 4, 0.05, -2), Color(0.8, 0.68, 0.45), false)
+		d.respawn_s = 3.0; d.immovable = true; bridge.register_enemy(d); dummies.append(d)
+	for spec in [["slime", Vector3(-10, 0.05, -12), Color(0.45, 0.75, 0.35)], ["goblin_rogue", Vector3(6, 0.05, -14), Color(0.4, 0.55, 0.3)], ["loup_corrompu", Vector3(14, 0.05, -6), Color(0.35, 0.33, 0.4)]]:
+		var ed: EnemyData = load("res://data/res/ennemis/%s.tres" % spec[0])
+		var e := P1Enemy.new(); e.name = spec[0]; add_child(e)
+		e.setup(ed, spec[1], spec[2], true); e.hero = hero
+		bridge.register_enemy(e); mobs.append(e)

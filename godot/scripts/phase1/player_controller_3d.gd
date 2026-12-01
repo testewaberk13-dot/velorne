@@ -1,0 +1,155 @@
+## Héros jouable de la Phase 1 : déplacement fluide (accélération, décélération, rotation), sprint, saut,
+## esquive avec invulnérabilité, garde, coup d'arme, sorts de Feu, verrouillage et visée.
+## Valeurs = paramètres de test (pas des décisions d'équilibrage).
+class_name PlayerController3D
+extends CharacterBody3D
+
+signal message(text: String)
+
+@export var walk_speed := 4.5
+@export var sprint_speed := 7.5
+@export var accel := 30.0
+@export var decel := 26.0
+@export var turn_speed := 12.0
+@export var gravity := 22.0
+@export var jump_velocity := 7.5
+@export var dodge_speed := 11.0
+@export var dodge_time := 0.3
+@export var dodge_iframes := 0.35
+@export var dodge_cooldown := 0.6
+
+var bridge: P1CombatBridge
+var cam: CameraController3D
+var lock: TargetLockController
+var selected_spell := 0
+var facing := 0.0                  # angle (radians) autour de Y
+var dodge_t := 0.0
+var dodge_cd := 0.0
+var iframes := 0.0
+var dodge_dir := Vector3.ZERO
+var guarding := false
+var attack_cd := 0.0
+var input_enabled := true
+var visual: Node3D
+var hp := 100.0
+var max_hp := 100.0
+
+func _ready() -> void:
+	collision_layer = 1; collision_mask = 1 | 2 | 4
+	var sh := CollisionShape3D.new(); var cap := CapsuleShape3D.new(); cap.radius = 0.35; cap.height = 1.75
+	sh.shape = cap; sh.position.y = 0.875; add_child(sh)
+	visual = _build_visual(); add_child(visual)
+
+## Héros provisoire « stylisé 3D HD » : silhouette lisible, cape, arme ; à remplacer par le vrai modèle riggé.
+func _build_visual() -> Node3D:
+	var v := Node3D.new(); v.name = "Visual"
+	var cloth := P1Mats.flat(Color(0.18, 0.32, 0.55), 0.7, 0.35)
+	var skin := P1Mats.flat(Color(0.93, 0.76, 0.62), 0.6, 0.3)
+	var leather := P1Mats.flat(Color(0.35, 0.22, 0.14), 0.8, 0.2)
+	var c := CapsuleMesh.new(); c.radius = 0.32; c.height = 1.1
+	v.add_child(P1Mats.mesh(c, cloth, Vector3(0, 0.95, 0)))
+	v.add_child(P1Mats.sphere(0.24, skin, Vector3(0, 1.68, 0)))
+	v.add_child(P1Mats.sphere(0.26, P1Mats.flat(Color(0.95, 0.85, 0.55), 0.5, 0.4), Vector3(0, 1.76, 0.04)))
+	v.add_child(P1Mats.box(Vector3(0.62, 0.9, 0.06), P1Mats.flat(Color(0.6, 0.12, 0.12), 0.7, 0.3), Vector3(0, 1.05, 0.3)))
+	v.add_child(P1Mats.box(Vector3(0.5, 0.12, 0.5), leather, Vector3(0, 0.62, 0)))
+	for s in [-1, 1]:
+		v.add_child(P1Mats.cyl(0.1, 0.55, leather, Vector3(0.14 * s, 0.28, 0)))
+		v.add_child(P1Mats.cyl(0.08, 0.6, cloth, Vector3(0.4 * s, 1.0, 0)))
+	var blade := P1Mats.box(Vector3(0.06, 0.06, 1.0), P1Mats.flat(Color(0.85, 0.88, 0.95), 0.2, 0.6), Vector3(0.45, 0.85, -0.5))
+	blade.name = "Weapon"; v.add_child(blade)
+	v.add_child(P1Mats.sphere(0.04, P1Mats.glow(Color(0.2, 0.15, 0.1), 0.3), Vector3(-0.08, 1.7, -0.22)))
+	v.add_child(P1Mats.sphere(0.04, P1Mats.glow(Color(0.2, 0.15, 0.1), 0.3), Vector3(0.08, 1.7, -0.22)))
+	return v
+
+func _input(ev: InputEvent) -> void:
+	if not input_enabled: return
+	if ev is InputEventMouseMotion and Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
+		cam.mouse_look(ev.relative)
+	elif ev is InputEventMouseButton and ev.pressed and Input.mouse_mode != Input.MOUSE_MODE_CAPTURED and DisplayServer.get_name() != "headless":
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	if ev.is_action_pressed("p1_pause"): Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+	if ev.is_action_pressed("p1_lock"): toggle_lock()
+	if ev.is_action_pressed("p1_spell_next"): selected_spell = (selected_spell + 1) % 10
+	if ev.is_action_pressed("p1_spell_prev"): selected_spell = (selected_spell + 9) % 10
+	if ev.is_action_pressed("p1_cast"): cast(selected_spell)
+	for i in 10:
+		if ev.is_action_pressed("p1_spell_%d" % (i + 1)): selected_spell = i; cast(i)
+	if ev.is_action_pressed("p1_attack"): attack()
+	if ev.is_action_pressed("p1_dodge"): dodge()
+	if ev.is_action_pressed("p1_jump") and is_on_floor(): velocity.y = jump_velocity
+	if ev.is_action_pressed("p1_ult_fill"): bridge.caster.ult = 100.0; message.emit("Jauge d'ultime remplie (touche de test)")
+
+func toggle_lock() -> void:
+	if lock.current: lock.current.locked = false
+	var t := lock.toggle(global_position, cam.flat_forward())
+	if t: t.locked = true
+	cam.lock_target = t
+	message.emit("Cible verrouillée : %s" % t.data.display_name if t else "Verrouillage annulé")
+
+## Angle de visée sur le plan du sol (convention du noyau : atan2(z, x)).
+func aim_angle() -> float:
+	if lock.current and lock.current.is_alive():
+		var to := lock.current.global_position - global_position
+		return atan2(to.z, to.x)
+	var f := cam.flat_forward()
+	return atan2(f.z, f.x)
+
+func cast(i: int) -> String:
+	var err := bridge.cast_fire(i, aim_angle(), lock.current)
+	var sk := bridge.fire_skills[i]
+	if err == "":
+		facing = -aim_angle() - PI / 2.0
+		message.emit("%s lancé" % sk.display_name)
+	else:
+		message.emit("%s : %s" % [sk.display_name, err])
+	return err
+
+func attack() -> int:
+	if attack_cd > 0.0: return 0
+	attack_cd = 0.45
+	facing = -aim_angle() - PI / 2.0
+	var n := bridge.weapon_strike(aim_angle(), 2.0, deg_to_rad(110.0), 1.0)
+	var w := visual.get_node("Weapon") as Node3D
+	var tw := create_tween(); tw.tween_property(w, "rotation:y", -1.4, 0.08); tw.tween_property(w, "rotation:y", 0.0, 0.18)
+	return n
+
+func dodge() -> bool:
+	if dodge_cd > 0.0: return false
+	var dir := _move_input()
+	if dir == Vector3.ZERO: dir = -cam.flat_forward()
+	dodge_dir = dir.normalized(); dodge_t = dodge_time; iframes = dodge_iframes; dodge_cd = dodge_cooldown
+	bridge.caster.dodge_vel = Vector2(dodge_dir.x, dodge_dir.z)
+	FireSkills.on_dodge(bridge.world)
+	return true
+
+func _move_input() -> Vector3:
+	if not input_enabled: return Vector3.ZERO
+	var v := Input.get_vector("p1_left", "p1_right", "p1_forward", "p1_back")
+	return cam.flat_right() * v.x - cam.flat_forward() * v.y
+
+func _physics_process(dt: float) -> void:
+	lock.validate()
+	if lock.current == null: cam.lock_target = null
+	cam.aiming = input_enabled and Input.is_action_pressed("p1_aim")
+	guarding = input_enabled and Input.is_action_pressed("p1_guard")
+	attack_cd = max(0.0, attack_cd - dt); dodge_cd = max(0.0, dodge_cd - dt); iframes = max(0.0, iframes - dt)
+	var dir := _move_input()
+	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding
+	var spd := (sprint_speed if sprint else walk_speed) * (0.45 if guarding or cam.aiming else 1.0)
+	var hv := Vector3(velocity.x, 0, velocity.z)
+	if dodge_t > 0.0:
+		dodge_t -= dt; hv = dodge_dir * dodge_speed
+	elif dir != Vector3.ZERO:
+		hv = hv.move_toward(dir * spd, accel * dt)
+	else:
+		hv = hv.move_toward(Vector3.ZERO, decel * dt)
+	velocity.x = hv.x; velocity.z = hv.z
+	if not is_on_floor(): velocity.y -= gravity * dt
+	move_and_slide()
+	# orientation : vers la cible verrouillée ou la visée, sinon vers le déplacement
+	if lock.current or cam.aiming:
+		facing = -aim_angle() - PI / 2.0
+	elif hv.length() > 0.3:
+		facing = atan2(-hv.x, -hv.z)
+	visual.rotation.y = lerp_angle(visual.rotation.y, facing, min(1.0, dt * turn_speed))
+	cam.follow(global_position, dt)
