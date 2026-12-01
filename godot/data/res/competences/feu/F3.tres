@@ -1,0 +1,111 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/effects/projectile_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+speed_mps = 17.5
+range_m = 9.0625
+count = 1
+spread_deg = 0.0
+pierce = -1
+homing = false
+damage_mult = 1.15
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"charge_s": 0.22,
+"hit_dy_m": 0.375,
+"hit_radius_m": 0.375,
+"kb": 140.0,
+"life_s": 1.2,
+"role": "lance",
+"spawn_dy_m": -0.375,
+"spawn_fwd_x_m": 0.4375,
+"spawn_fwd_y_m": 0.28125
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
+
+[resource]
+script = ExtResource("ext_4")
+id = "F3"
+family = "feu"
+slot = "C3"
+display_name = "Lance ardente"
+role = "Perforation en ligne"
+description = "Les flammes se compriment en une lance fine qui traverse tous les ennemis alignés. Chaque passage brûle. Laisse une ligne calcinée."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.541176, 0.180392, 0.054902, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6")])
+has_code_effect = false
+catalog_concept = "Lance de feu purement perforante qui traverse les ennemis alignés."
+catalog_mechanic = "Attaque perforante en ligne. Traverse plusieurs cibles. Brûlure à chaque passage."
+catalog_function = "Compression → formation de la lance → projection ultra-rapide."
+catalog_visual = "Lance fine, pointe blanc brûlant, corps orange, traînée qui se divise."
+catalog_animation = "Flammes qui se compriment et s’allongent → projection tendue → perforation visuelle + étincelles."
+catalog_vfx = "Ligne de chaleur, étincelles à chaque traversée."
+catalog_sound = "Compression aiguë → sifflement → impacts successifs."
+catalog_impact = "Perforation + recul dans l’axe."
+catalog_environment = "Ligne scorched + braises."
+catalog_upgrades = "Longueur, rebond sur murs, brûlure renforcée."
+catalog_interactions = "Métal (plus fine et perforante), Glace (vapeur à l’impact)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Lance ardente"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.43"
+source_code = "cast(P, E) {
+      sfx('fb_charge'); const a = E.a; const hit = new Set();
+      mfx({ life: 1.2, x: P.x, y: P.y - 12, ang: a, d: 0, passes: ['glow'], seed: rnd(0, 9), trail: [], fired: false,
+        upd(o, dt) {
+          if (o.t < 0.22) { o.px = P.x + Math.cos(a) * 14; o.py = P.y - 12 + Math.sin(a) * 9; addLight(o.px, o.py, 50, '255,160,70', 0.8); return; }
+          if (!o.fired) { o.fired = true; sfx('fb_lance'); o.x = o.px; o.y = o.py; }
+          const v = 560 * dt; o.x += Math.cos(a) * v; o.y += Math.sin(a) * v; o.d += v; o.trail.push([o.x, o.y]); if (o.trail.length > 12) o.trail.shift();
+          addLight(o.x, o.y, 70, '255,170,80', 0.95);
+          if (Math.random() < 0.8) part(o.x, o.y, { col: fcol(), life: 0.3, size: 1, add: true, vx: rnd(-30, 30), vy: rnd(-30, 30) });
+          for (const e of G.enemies) if (!hit.has(e) && inCircle(e, o.x, o.y + 12, 12)) { hit.add(e); fireHit(P, e, E.base(1.15), { kb: 140 }); sparks(e.x, e.y - 14, a, 10, '#ffd24a'); shake(2); }
+          if (Math.floor(o.d / 26) > (o.lastScorch || 0)) { o.lastScorch = Math.floor(o.d / 26); scorch(o.x, o.y + 12, 13, 6, 2.5, 1); }
+          if (o.d > 290 || isSolidTile(Math.floor(o.x / TILE), Math.floor((o.y + 12) / TILE))) { o.dead = true; sparks(o.x, o.y, a + Math.PI, 14, '#ffd24a'); embers(o.x, o.y + 12, 5, 60, 110); boomRays(o.x, o.y + 12, 16, 0.2); }
+        },
+        draw(o, ctx, cx, cy) {
+          if (o.t < 0.22) { const k = o.t / 0.22; const x = o.px - cx, y = o.py - cy; for (let i = 0; i < 12; i++) { const aa = i / 12 * 6.28 + o.t * 6, r = 20 * (1 - k); ctx.fillStyle = fcol(); ctx.fillRect(Math.round(x + Math.cos(aa) * r), Math.round(y + Math.sin(aa) * r * 0.8), 2, 2); } fireBall(ctx, x, y, 3 + k * 4, o.t, o.seed); return; }
+          const x = o.x - cx, y = o.y - cy, L = 34;
+          for (let w = -1; w <= 1; w++) { ctx.globalAlpha = w ? 0.45 : 0.8; for (let i = 1; i < o.trail.length; i += 2) { const p = o.trail[i]; const off = w * (3 + i * 0.5) * Math.sin(o.t * 18 + i); ctx.fillStyle = w ? '#ff6a1a' : '#ffa42a'; ctx.fillRect(Math.round(p[0] - cx - Math.sin(a) * off), Math.round(p[1] - cy + Math.cos(a) * off), 2, 2); } } ctx.globalAlpha = 1;
+          for (let i = 0; i < L; i += 2) { const u = i / L, wd = 1 + 3 * Math.sin(u * 3.1), px_ = x - Math.cos(a) * (L - i), py_ = y - Math.sin(a) * (L - i); ctx.fillStyle = u > 0.85 ? '#ffffff' : u > 0.55 ? '#ffe08a' : u > 0.25 ? '#ff9a2a' : '#c23a12'; ctx.fillRect(Math.round(px_ - wd / 2), Math.round(py_ - wd / 2), Math.ceil(wd), Math.ceil(wd)); }
+          glow(ctx, x, y, 22, '255,200,100', 0.5);
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { for (let i = 0; i < 18; i++) { R_(c, i > 13 ? '#ffffff' : i > 8 ? '#ffd24a' : '#ff6a1a', 4 + i, 26 - i, 3, 3 - (i > 13 ? 1 : 0)); } R_(c, '#c23a12', 4, 26, 4, 2); R_(c, '#ff8a2a', 8, 27, 4, 1); R_(c, '#ff8a2a', 3, 24, 3, 1); }"
+}
+}
+source_commit = "08c7b12"

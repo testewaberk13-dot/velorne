@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-dixombres-U"
+family = "dixombres"
+slot = "ULT"
+display_name = "Le Dixième Serment"
+role = "Chorégraphie des dix puis convergence"
+description = "Les dix créatures apparaissent tour à tour et exécutent leur rôle, puis convergent en une manifestation colossale sur la cible principale. Elles sont ensuite toutes en récupération (60 s)."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.0745098, 0.0431373, 0.117647, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Les dix créatures apparaissent successivement, chacune exécutant son rôle dans une chorégraphie coordonnée. Elles convergent ensuite en une manifestation colossale qui frappe la cible principale. Les créatures sont toutes mises en récupération après l'ultime."
+catalog_visual = "Dix entrées avec silhouettes distinctes, convergence massive, dissipation en ombre."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Le Dixième Serment"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.396"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "dégâts successifs puis convergence ; aucun contrôle",
+"fam": "dixombres",
+"ic": ["skull", "star"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const t = nmTarget(P, E, 280); const cx0 = t ? t.x : E.tx, cy0 = t ? t.y : E.ty; sfx(F + '_u'); flashScreen('#000000', 0.4);
+      ROLES.forEach((r, i) => later(() => { const a = i / 10 * 6.28, x = cx0 + Math.cos(a) * 60, y = cy0 + Math.sin(a) * 36; num(x, y - 30, r, p()[4]); nmAoe(P, (x + cx0) / 2, (y + cy0) / 2, 40, E, 0.55, { kb: 30 }); tag(mfx({ life: 0.5, x, y, big: 1, passes: ['glow'], upd() { }, draw(m, ctx, cx, cy) { ctx.globalAlpha = 1 - m.t / 0.5; shadowDraw(7)(ctx, x - cx + (cx0 - x) * m.t * 1.6, y - cy + (cy0 - y) * m.t * 1.6, { dir: x < cx0 ? 1 : -1 }, p(), m.t); ctx.globalAlpha = 1; } })); }, i * 200));
+      later(() => { NK.delayed({ at: () => ({ x: cx0, y: cy0 }), r: 72, delay: 0.6, mult: 4.0, kb: 200, shk: 12 })(P, E); for (const s of NM.sh) s.down = G.t + 60; }, 2100); }"
+}
+}
+source_commit = "08c7b12"

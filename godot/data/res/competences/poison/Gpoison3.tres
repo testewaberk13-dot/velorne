@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gpoison3"
+family = "poison"
+slot = "C3"
+display_name = "Étreinte venimeuse"
+role = "Contrôle — immobilise + poison (3 s)"
+description = "Des vignes violettes aux épines vertes jaillissent, saisissent les ennemis et les empoisonnent."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.184314, 0.478431, 0.133333, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Vignes ou tentacules empoisonnés qui saisissent."
+catalog_mechanic = "Contrôle. Immobilisation + poison fort."
+catalog_function = "Vignes toxiques qui s’enroulent."
+catalog_visual = "Vignes vertes-pourpres, gouttes, vapeur."
+catalog_animation = "Surgissement → étreinte → relâchement."
+catalog_vfx = "Vapeur, gouttes, diffusion."
+catalog_sound = "Craquements + sifflements."
+catalog_impact = "Immobilisation + poison."
+catalog_environment = "Traces toxiques."
+catalog_upgrades = "Nombre, durée, poison."
+catalog_interactions = "Nature (plus végétal), Ombre (plus sombre)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Étreinte venimeuse"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1543"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "poison",
+"ic": ["thorn", "chain"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere5"
+family = "lumiere"
+slot = "C5"
+display_name = "Jugement divin"
+role = "Marquage — dégâts bonus contre les corrompus (7 s)"
+description = "Une balance de lumière juge les ennemis : vulnérables, ils subissent bien plus de dégâts s'ils sont corrompus."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Marque de jugement qui frappe plus fort les impurs."
+catalog_mechanic = "Marquage. Dégâts bonus contre les corrompus."
+catalog_function = "Marque de lumière sur la cible."
+catalog_visual = "Glyphe blanc-or, lumière."
+catalog_animation = "Pose → pulse → activation."
+catalog_vfx = "Lumière, purification."
+catalog_sound = "Chœur + activation."
+catalog_impact = "Dégâts bonus."
+catalog_environment = "Aucun."
+catalog_upgrades = "Force, durée, multi-marques."
+catalog_interactions = "Malédiction (contre), Démoniaque (très fort)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Jugement divin"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2525"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["scale", "sun"]
+}
+source_commit = "08c7b12"

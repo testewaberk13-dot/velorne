@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-dixombres-07"
+family = "dixombres"
+slot = "C7"
+display_name = "Serpent d'ombre"
+role = "Serpent qui file au sol"
+description = "Le Serpent glisse au ras du sol sur une longue distance, mord et ralentit tout ce qu'il traverse."
+mana_cost = 26
+cooldown_s = 12.0
+color = Color(0.0745098, 0.0431373, 0.117647, 1)
+skill_type = "offensive"
+gain = 6
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "[PROPOSITION] Le Serpent d'ombre glisse au ras du sol sur une longue distance ; il mord et ralentit tout ce qu'il traverse."
+catalog_visual = "[PROPOSITION] Serpent de matière noire ondulant au sol, ombre qui se déforme sur son passage ; morsures rapides, ennemis ralentis entourés de filaments sombres."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Rappelle tous les familiers actifs vers le joueur. Leur retour interrompt leurs actions et réduit le coût de la prochaine invocation.",
+"visual": "Les créatures se replient en rubans d'ombre vers les pieds."
+},
+"nom_document": "Rappel au creux",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.372"
+}
+catalog_name = "Rappel au creux"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.372"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "dixombres",
+"ic": ["whip", "skull"],
+"inv": true,
+"no": 7.0,
+"raw": {
+"__fn__": "(P, E) => { const E2 = aimAt(P, E, o.len || 320), seen = new Set(), oh = o.onHit;
+    NK.wave(Object.assign({ spd: 300, len: 320, w: 36, mult: 0.9, kb: 120, thick: 22 }, o, oh ? { upd: (P2, E3, m) => { const c = Math.cos(E2.a), si = Math.sin(E2.a); for (const e of G.enemies) if (!e.dead && !seen.has(e)) { const dx = e.x - m.x, dy = e.y - m.y, u = dx * c + dy * si, v = -dx * si + dy * c; if (Math.abs(v) < (o.w || 36) && Math.abs(u) < 22) { seen.add(e); oh(P2, e); } } } } : {}))(P, E2); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

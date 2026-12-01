@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "la_tempetes"
+display_name = "Lance des tempêtes"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 4
+rank = ""
+price = 0
+base_damage = 21.0
+attack_speed = 1.0
+attack_range = 56.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Synergie avec le vent et la foudre."
+lore = "Sa pointe attire la foudre comme un paratonnerre."
+extra = {
+"acquisition": "Spin des Lames (épique).",
+"activeSkills": ["lance_tempete"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Lance mystique",
+"combatStyle": "lance",
+"durability": 200.0,
+"icon": "Lance",
+"magicSynergies": ["vent", "foudre"],
+"passiveEffects": ["stormLance"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_spear_storm",
+"weaponId": "la_tempetes",
+"weight": 3.0
+}

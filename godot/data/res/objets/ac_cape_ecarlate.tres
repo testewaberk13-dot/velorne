@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ac_cape_ecarlate"
+display_name = "Cape écarlate"
+kind = "accessory"
+slot = "acc"
+style = ""
+rarity = 2
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = ""
+lore = "Elle claque au vent pendant les charges."
+extra = {
+"atk": 2.0,
+"c": {
+"color_1": "red"
+},
+"def": 1.0,
+"icon": "CloakRed",
+"lpc": "cape",
+"stack": 1.0,
+"tradeRules": "tradable",
+"type": "Cape (visible)"
+}

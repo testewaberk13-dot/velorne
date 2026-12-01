@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace1"
+family = "espace"
+slot = "C1"
+display_name = "Portail mineur"
+role = "Mobilité — téléportation courte"
+description = "Deux portails s'ouvrent : tu entres par l'un et sors par l'autre quelques mètres plus loin."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Petit portail de déplacement."
+catalog_mechanic = "Mobilité. Téléportation courte."
+catalog_function = "Portail → déplacement → fermeture."
+catalog_visual = "Portail bleu-noir, étoiles, déchirure."
+catalog_animation = "Ouverture → passage → fermeture."
+catalog_vfx = "Étoiles, distorsion, déchirure."
+catalog_sound = "Ouverture de portail + passage."
+catalog_impact = "Aucun majeur."
+catalog_environment = "Portail résiduel."
+catalog_upgrades = "Distance, multi-portails, durée."
+catalog_interactions = "Temps (plus stable), Ombre (plus furtif)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Portail mineur"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2881"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["portal"]
+}
+source_commit = "08c7b12"

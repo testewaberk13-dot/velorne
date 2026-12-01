@@ -1,0 +1,139 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/effects/transform_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_4"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_5"]
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+form_id = "coeur_du_volcan"
+duration_s = 7.0
+replaces_body = false
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"atk_mult": 1.25,
+"mag_mult": 1.2,
+"poise": true,
+"role": "volcan"
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_3")
+radius_m = 0.9375
+duration_s = 0.0
+tick_s = 0.0
+offset_m = 0.0
+damage_mult = 0.5
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"chance": 0.4,
+"icd_s": 0.15,
+"kb": 110.0,
+"raw_mult": true,
+"role": "eruption_au_coup"
+}
+
+[sub_resource type="Resource" id="sub_8"]
+script = ExtResource("ext_3")
+radius_m = 0.5625
+duration_s = 2.2
+tick_s = 0.4
+offset_m = 0.0
+damage_mult = 0.3
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"back_k": 4.0,
+"count": 4,
+"kb": 0.0,
+"raw_mult": true,
+"role": "flammes_esquive",
+"spacing_s": 0.055
+}
+
+[sub_resource type="Resource" id="sub_9"]
+script = ExtResource("ext_4")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
+
+[resource]
+script = ExtResource("ext_5")
+id = "F9"
+family = "feu"
+slot = "C9"
+display_name = "Cœur du volcan"
+role = "Transformation (7 s)"
+description = "Tu deviens un volcan vivant : dégâts accrus, tes coups déclenchent de petites explosions et chaque esquive laisse des flammes derrière toi. Finit en cendres."
+mana_cost = 30
+cooldown_s = 22.0
+color = Color(0.541176, 0.180392, 0.054902, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([SubResource("sub_6"), SubResource("sub_7"), SubResource("sub_8"), SubResource("sub_9")])
+has_code_effect = false
+catalog_concept = "Le joueur devient un volcan vivant temporaire."
+catalog_mechanic = "Transformation 6-8 s. Dégâts ↑, explosions sur attaques, esquives brûlantes."
+catalog_function = "Fissures lumineuses sur le corps + aura incandescente."
+catalog_visual = "Fissures orange-blanc, aura dense, souffle de vapeur chaude, yeux brillants."
+catalog_animation = "Sol tremble → fissures apparaissent → aura pulse → fin en cendres."
+catalog_vfx = "Distorsion permanente, cendres, explosions mineures."
+catalog_sound = "Grondement + souffles de chaleur + explosions."
+catalog_impact = "Plus de recul + brûlure renforcée."
+catalog_environment = "Traces de feu sur esquives."
+catalog_upgrades = "Durée, plus d’explosions, aura offensive."
+catalog_interactions = "Terre (plus de roches), Démoniaque (aura plus sombre)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Cœur du volcan"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.121"
+source_code = "cast(P, E) {
+      sfx('fb_volcan'); shake(6); flashScreen('#ff7a2a', 0.22); P.buffs.volcan = G.t + 7; P.dirty = true; slowmo(0.2, 0.4);
+      const cr = []; for (let i = 0; i < 10; i++) { const a = i / 10 * 6.28 + rnd(-0.2, 0.2); const pts = [[0, 0]]; let x = 0, y = 0, aa = a; for (let k = 0; k < 4; k++) { aa += rnd(-0.4, 0.4); x += Math.cos(aa) * rnd(10, 16); y += Math.sin(aa) * rnd(10, 16) * 0.55; pts.push([x, y]); } cr.push(pts); }
+      mfx({ life: 1.3, x: P.x, y: P.y, passes: ['ground'], upd(o) { addLight(o.x, o.y, 90, '255,100,40', 1 - o.t / 1.3); }, draw(o, ctx, cx, cy) { const k = o.t / 1.3; ctx.globalAlpha = (1 - k); for (const pts of cr) { const n = Math.min(pts.length - 1, Math.ceil(Math.min(1, o.t / 0.35) * (pts.length - 1))); for (let i = 0; i < n; i++) { pxLine(ctx, o.x - cx + pts[i][0], o.y - cy + pts[i][1], o.x - cx + pts[i + 1][0], o.y - cy + pts[i + 1][1], '#ff6a1a', 3); pxLine(ctx, o.x - cx + pts[i][0], o.y - cy + pts[i][1], o.x - cx + pts[i + 1][0], o.y - cy + pts[i + 1][1], '#ffe08a', 1); } } } });
+      embers(P.x, P.y, 16, 100, 190); ring(P.x, P.y, 60, '#ff8a2a', 0.5, 5);
+      for (const o of G.mfx) if (o.kind === 'volcan') o.dead = true;
+      mfx({ kind: 'volcan', life: 7, x: P.x, y: P.y, passes: ['glow'], seed: rnd(0, 9),
+        upd(o, dt) { o.x = P.x; o.y = P.y; const left = P.buffs.volcan - G.t; if (left <= 0 || P.state === 'dead') { o.dead = true; for (let i = 0; i < 26; i++) part(P.x + rnd(-8, 8), P.y - rnd(0, 34), { col: choice(['#555', '#777', '#999', '#ffb347']), life: rnd(0.6, 1.3), size: 2, vx: rnd(-25, 25), vy: rnd(-8, 8), rise: rnd(10, 40), g: 0 }); toast('Le volcan s\\'éteint…', '#ffb35a'); return; } addLight(P.x, P.y - 14, 90, '255,110,40', 0.9); if (Math.random() < 0.35) part(P.x + rnd(-8, 8), P.y - rnd(20, 36), { col: choice(['#9a9a9a', '#cfcfcf']), life: 0.8, size: 2, rise: 28, vx: rnd(-10, 10) }); if (Math.random() < 0.5) part(P.x + rnd(-10, 10), P.y - rnd(0, 30), { col: fcol(), life: 0.5, size: 2, add: true, rise: 30 }); },
+        draw(o, ctx, cx, cy) {
+          const left = P.buffs.volcan - G.t, f = Math.min(1, left / 1.2) * Math.min(1, o.t / 0.5), x = P.x - cx, y = P.y - cy, pul = 0.6 + 0.4 * Math.sin(o.t * 7);
+          glow(ctx, x, y - 16, 34, '255,100,30', 0.4 * f * pul); glow(ctx, x, y - 16, 18, '255,200,100', 0.22 * f);
+          ctx.globalAlpha = f; const C = [[-5, -30, -3, -22, -6, -14], [4, -31, 6, -22, 3, -12], [-2, -20, 1, -13, -1, -5], [6, -18, 4, -12, 7, -6], [-7, -24, -8, -16, -5, -9]];
+          for (const [a, b, c, d, e, g] of C) { pxLine(ctx, x + a, y + b, x + c, y + d, '#ff6a1a', 2); pxLine(ctx, x + c, y + d, x + e, y + g, '#ffb43a', 2); pxLine(ctx, x + a, y + b, x + c, y + d, pul > 0.8 ? '#ffffff' : '#ffd24a', 1); }
+          if (P.dir !== 0) { ctx.fillStyle = '#fff3b0'; const ex = P.dir === 2 ? 3 : 2; const sx = P.dir === 1 ? -2 : P.dir === 3 ? 2 : 0; ctx.fillRect(Math.round(x - ex + sx - 1), Math.round(y - 29), 2, 2); ctx.fillRect(Math.round(x + ex + sx - 1), Math.round(y - 29), 2, 2); }
+          ctx.globalAlpha = 1;
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { c.fillStyle = '#3a1c12'; c.beginPath(); c.moveTo(3, 28); c.lineTo(12, 13); c.lineTo(20, 13); c.lineTo(29, 28); c.fill(); R_(c, '#ff6a1a', 12, 10, 8, 4); R_(c, '#ffd24a', 14, 8, 4, 4); R_(c, '#ff8a2a', 9, 4, 2, 3); R_(c, '#ffb43a', 21, 5, 2, 3); c.strokeStyle = '#ff8a2a'; c.lineWidth = 2; c.beginPath(); c.moveTo(14, 16); c.lineTo(12, 22); c.lineTo(15, 27); c.moveTo(19, 16); c.lineTo(21, 23); c.stroke(); }"
+}
+}
+source_commit = "08c7b12"

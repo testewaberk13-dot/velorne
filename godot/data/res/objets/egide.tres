@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "egide"
+display_name = "Égide des anciens"
+kind = "weapon"
+slot = "weapon"
+style = "bouclier"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 22.0
+attack_speed = 1.0
+attack_range = 32.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = true
+description = "Barrières avancées et protection de zone."
+lore = "Les premiers rois de Vélorne y ont gravé leurs serments. Tant qu'un serment tient, l'Égide ne cède pas."
+extra = {
+"acquisition": "Spin d'Exception.",
+"activeSkills": ["barriere_sacree"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": {
+"form": "forteresse",
+"req": {
+"mastery": 3.0,
+"mats": {
+"coeur_eveil": 1.0
+}
+}
+},
+"block": 0.95,
+"category": "Bouclier relique",
+"combatStyle": "bouclier",
+"durability": 200.0,
+"icon": "ShieldCrestedGolden",
+"magicSynergies": ["lumiere", "terre"],
+"passiveEffects": ["ancientAegis", "bulwark"],
+"stack": 1.0,
+"tradeRules": "bound",
+"upgradePaths": {
+"type": "awaken"
+},
+"vis": "shield_crusader",
+"weaponId": "egide",
+"weight": 3.0
+}

@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_cime"
+targets = PackedStringArray("p_cime")
+count = 1
+text = "Le cercle de neige se soulève. Une silhouette de givre se dresse, couronne brisée sur la tête…"
+hint = "Atteindre le belvédère, au nord des cimes"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "echo_givre"
+targets = PackedStringArray("echo_givre")
+count = 1
+text = ""
+hint = "Vaincre l'Écho du givre"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "echo_givre",
+"n": 1.0,
+"place": "p_cime"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Orélia, veilleuse des cimes"
+targets = PackedStringArray("Orélia, veilleuse des cimes")
+count = 1
+text = "Il portait la couronne fendue ? Alors ce n'est pas un hasard. Quelqu'un réveille les échos, un par un, et signe son travail. Morwen, dans la Vallée des Ombres, en saura plus. Elle garde des noms que nous avons oubliés."
+hint = "Revenir voir Orélia"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q012"
+kind = "mission"
+arc = "a2"
+number = 12
+quest_type = "Lieu"
+display_name = "L'écho des cimes"
+giver = "Orélia, veilleuse des cimes"
+level = 16
+requirement = ""
+context = "Un souffle de Nyx dort au belvédère des cimes, au-dessus du village d'Orélia."
+trigger = "Orélia a compris ce que montrait la sentinelle."
+intro = "Le <b>belvédère</b> est au nord des cimes, sur le promontoire le plus haut. Quand tu y seras, l'écho prendra forme — comme à Brumeval. Couvre-toi. Le froid de là-haut n'est pas seulement le froid."
+goal = "Faire taire l'écho du belvédère des cimes."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les échos portent tous la couronne fendue : quelqu'un les réveille volontairement."
+events = "Combat contre l'Écho du givre."
+outro = "Le vent des cimes se calme."
+consequences = "Le belvédère change d'aspect. Morwen devient l'étape suivante (niveau 40 conseillé)."
+link = "Deuxième Veilleuse ; le mystère de la couronne fendue s'étend."
+reward = {
+"gold": 900.0,
+"items": [["eclat_exception", 1.0]],
+"rel": ["Orélia, veilleuse des cimes", 70.0],
+"rep": ["pacte", 80.0],
+"ws": "cimes_apaisees",
+"xp": 2600.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q011')"
+}
+}

@@ -1,0 +1,65 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/malediction/Gmalediction10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "malediction"
+display_name = "Malédiction"
+tier = 4
+color = Color(0.752941, 0.14902, 0.827451, 1)
+is_new = false
+element = "ombre"
+category = "obscure"
+description = "Les maléfices : les ennemis maudits subissent plus de dégâts."
+ultimate_name = "Anathème"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Marque, destin funeste, sentence inéluctable. Rituelle, sombre, fatale. Noirs, pourpres, runes sombres, sceaux, chaînes maudites."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1921"
+extra = {
+"aff": "ombre",
+"rgb": "192,38,211",
+"spells": [{
+"cd": 3.0,
+"d": "Maudit la cible : elle subit +25 % de dégâts pendant 6 s.",
+"k": "proj",
+"mp": 12.0,
+"n": "Maléfice",
+"p": 0.9,
+"st": "curse"
+}, {
+"cd": 7.0,
+"d": "Un sceau maudit et ralentit tous les ennemis de la zone.",
+"fx": "snakebite",
+"k": "burst",
+"mp": 20.0,
+"n": "Sceau maudit",
+"p": 1.1,
+"r": 52.0,
+"st": "curse"
+}, {
+"cd": 8.0,
+"d": "La malédiction passe d'ennemi en ennemi.",
+"k": "chain",
+"mp": 22.0,
+"n": "Fléau des âmes",
+"n2": 4.0,
+"p": 1.1,
+"st": "curse"
+}]
+}

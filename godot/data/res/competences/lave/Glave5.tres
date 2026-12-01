@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glave5"
+family = "lave"
+slot = "C5"
+display_name = "Gueule du volcan"
+role = "Piège — jets périodiques (5 s)"
+description = "Un cratère s'ouvre dans le sol et crache des jets de magma à intervalle régulier : zone interdite."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.541176, 0.12549, 0.0313726, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ouverture volcanique qui expulse périodiquement."
+catalog_mechanic = "Piège. Dégâts répétés + zone interdite."
+catalog_function = "Cratère qui s’ouvre avec fissures rouges."
+catalog_visual = "Cratère, fissures, jets de magma."
+catalog_animation = "Ouverture → jets périodiques → fermeture."
+catalog_vfx = "Fumée, jets, lumière."
+catalog_sound = "Grondement + jets."
+catalog_impact = "Dégâts périodiques."
+catalog_environment = "Cratère temporaire."
+catalog_upgrades = "Fréquence, dégâts, taille."
+catalog_interactions = "Terre (plus profond), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Gueule du volcan"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1157"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lave",
+"ic": ["mountain", "fire"]
+}
+source_commit = "08c7b12"

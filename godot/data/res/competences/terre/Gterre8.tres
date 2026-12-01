@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre8"
+family = "terre"
+slot = "C8"
+display_name = "Pilier ascendant"
+role = "Terrain — projection + obstacle (5 s)"
+description = "Un pilier de blocs surgit et projette la cible ; il reste ensuite comme obstacle avant de s'effondrer."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Pilier de pierre qui surgit."
+catalog_mechanic = "Manipulation du terrain. Projection verticale + obstacle."
+catalog_function = "Sol se soulève en blocs successifs."
+catalog_visual = "Pilier de blocs, poussière."
+catalog_animation = "Soulèvement progressif → stabilisation."
+catalog_vfx = "Poussière, débris."
+catalog_sound = "Grondement ascendant."
+catalog_impact = "Projection."
+catalog_environment = "Pilier temporaire."
+catalog_upgrades = "Hauteur, largeur, solidité."
+catalog_interactions = "Nature (végétalisé), Métal (renforcé)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Pilier ascendant"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.788"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["column"]
+}
+source_commit = "08c7b12"

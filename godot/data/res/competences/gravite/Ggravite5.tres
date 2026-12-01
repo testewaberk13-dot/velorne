@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Ggravite5"
+family = "gravite"
+slot = "C5"
+display_name = "Marche lourde"
+role = "Buff — chaque pas génère une onde (8 s)"
+description = "Tes pas pèsent : chaque foulée émet une onde de choc qui blesse et repousse, mais tu es plus lent."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.290196, 0.333333, 0.407843, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Chaque pas crée une onde de gravité."
+catalog_mechanic = "Buff. Pas qui génèrent des ondes."
+catalog_function = "Aura de gravité sur les pas."
+catalog_visual = "Ondes à chaque pas, distorsion."
+catalog_animation = "Activation → pas → ondes → fin."
+catalog_vfx = "Ondes, distorsion, particules."
+catalog_sound = "Grondements à chaque pas."
+catalog_impact = "Ondes de dégâts."
+catalog_environment = "Traces."
+catalog_upgrades = "Force, durée, rayon des ondes."
+catalog_interactions = "Terre (plus fort), Métal (plus lourd)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Marche lourde"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2797"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "gravite",
+"ic": ["boot", "ring"]
+}
+source_commit = "08c7b12"

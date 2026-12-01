@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere10"
+family = "lumiere"
+slot = "ULT"
+display_name = "Jugement final"
+role = "Ultime — purification massive + terrain de lumière"
+description = "Une lumière absolue descend sur le champ de bataille : dégâts massifs aux ennemis, soin et purification pour toi."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Lumière pure qui juge et purifie massivement."
+catalog_mechanic = "Ultime. Dégâts massifs + purification massive + terrain de lumière."
+catalog_function = "Lumière qui inonde tout."
+catalog_visual = "Inondation de lumière pure, flash massif, pureté."
+catalog_animation = "Accumulation → inondation → jugement."
+catalog_vfx = "Flash extrême, pureté, terrain de lumière."
+catalog_sound = "Chœur apocalyptique."
+catalog_impact = "Purification massive + dégâts."
+catalog_environment = "Terrain de lumière long."
+catalog_upgrades = "Zone, force, durée."
+catalog_interactions = "Ombre/Démoniaque (très fort), Chaos (contre)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Jugement final"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2590"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["sun", "angel"]
+}
+source_commit = "08c7b12"

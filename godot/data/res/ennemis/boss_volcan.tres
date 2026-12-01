@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_volcan"
+display_name = "Ignaroth, gardien de braise"
+hp = 10500
+damage = 82
+speed = 64.0
+xp = 5200
+gold_min = 600
+gold_max = 800
+element = "feu"
+ai = "boss"
+resistances = {
+"feu": 0.95,
+"glace": -0.5
+}
+is_boss = true
+is_elite = false
+scale = 2.3
+attack_range = 74.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 32.0
+source_look = "demon_brute"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 30.0,
+"demon": 1.0,
+"minion": ["salamandre", "elementaire"],
+"seal": "volcan",
+"short": "Ignaroth"
+}

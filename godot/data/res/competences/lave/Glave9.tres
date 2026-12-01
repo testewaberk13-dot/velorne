@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glave9"
+family = "lave"
+slot = "C9"
+display_name = "Titan magmatique"
+role = "Transformation — plaques de basalte (9 s)"
+description = "Ton corps se couvre de basalte aux fissures lumineuses : résistance accrue et chaleur qui brûle autour de toi."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.541176, 0.12549, 0.0313726, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Corps recouvert de roche volcanique."
+catalog_mechanic = "Transformation. Résistance ↑ + attaques de zone + impacts lourds."
+catalog_function = "Plaques de basalte + fissures lumineuses + souffle de chaleur."
+catalog_visual = "Titan de basalte et magma, fissures, fumée."
+catalog_animation = "Enveloppe → combats lourds → chute des plaques."
+catalog_vfx = "Fumée, lumière des fissures, impacts lourds."
+catalog_sound = "Grondement + impacts."
+catalog_impact = "Impacts lourds + zone."
+catalog_environment = "Traces de magma."
+catalog_upgrades = "Durée, résistance, dégâts."
+catalog_interactions = "Terre (plus massif), Feu (plus chaud)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Titan magmatique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1209"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lave",
+"ic": ["mountain", "fire"]
+}
+source_commit = "08c7b12"

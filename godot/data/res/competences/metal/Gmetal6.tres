@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmetal6"
+family = "metal"
+slot = "C6"
+display_name = "Pluie de dagues"
+role = "Zone — dagues perforantes"
+description = "Un éventail de dagues d'acier tombe du ciel sur la zone et reste planté dans le sol."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.415686, 0.454902, 0.509804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Dagues métalliques qui tombent."
+catalog_mechanic = "Attaque multiple. Impacts multiples + perforation."
+catalog_function = "Formation de lames suspendues en éventail → chute."
+catalog_visual = "Dagues d’acier, reflets, étincelles."
+catalog_animation = "Formation → chute → impacts."
+catalog_vfx = "Traînées, étincelles, impacts."
+catalog_sound = "Sifflements multiples + impacts."
+catalog_impact = "Perforations multiples."
+catalog_environment = "Dagues plantées."
+catalog_upgrades = "Nombre, précision, dégâts."
+catalog_interactions = "Foudre (électriques), Poison (empoisonnées)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Pluie de dagues"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1034"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "metal",
+"ic": ["blade", "meteor"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "dorn_maitre_de_forge"
+display_name = "Dorn, maître de forge"
+role = "smith"
+tile = Vector2(115, 108.25)
+zone = ""
+source_look = "npc_smith"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 1.0,
+"x": 3680.0,
+"y": 3464.0
+}

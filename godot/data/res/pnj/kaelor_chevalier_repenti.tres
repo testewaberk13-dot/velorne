@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "kaelor_chevalier_repenti"
+display_name = "Kaelor, chevalier repenti"
+role = "cahier"
+tile = Vector2(240.5, 108.5)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Kaelor, chevalier repenti",
+"dir": 2.0,
+"x": 7696.0,
+"y": 3472.0
+}

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ac_collier_vie"
+display_name = "Collier de vitalité"
+kind = "accessory"
+slot = "acc"
+style = ""
+rarity = 2
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = ""
+lore = "Une goutte de sève d'arbre-cœur dans un pendentif."
+extra = {
+"hp": 30.0,
+"icon": "NecklaceJewelRed",
+"lpc": "necklace",
+"regenHp": 0.6,
+"stack": 1.0,
+"tradeRules": "tradable",
+"type": "Collier"
+}

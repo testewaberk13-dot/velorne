@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnecromancie2"
+family = "necromancie"
+slot = "C2"
+display_name = "Mains de la tombe"
+role = "Contrôle — immobilise + dégâts (3 s)"
+description = "Des mains osseuses jaillissent de la terre et agrippent les chevilles des ennemis."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.290196, 0.415686, 0.0705882, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Mains squelettiques qui sortent du sol et saisissent."
+catalog_mechanic = "Contrôle. Immobilisation + dégâts."
+catalog_function = "Mains qui remontent et agrippent."
+catalog_visual = "Mains osseuses, vert putride, terre."
+catalog_animation = "Remontée → agrippement → retrait."
+catalog_vfx = "Terre, fragments, lumière putride."
+catalog_sound = "Grincements + terre."
+catalog_impact = "Immobilisation."
+catalog_environment = "Trous de mains."
+catalog_upgrades = "Nombre, durée, dégâts."
+catalog_interactions = "Terre (plus nombreuses), Ombre (plus sombres)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Mains de la tombe"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2074"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "necromancie",
+"ic": ["hand", "skull"]
+}
+source_commit = "08c7b12"

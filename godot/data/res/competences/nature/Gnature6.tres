@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature6"
+family = "nature"
+slot = "C6"
+display_name = "Floraison régénératrice"
+role = "Soutien — régénération (7 s)"
+description = "Une fleur lumineuse éclot à tes pieds et te soigne progressivement dans un nuage de pollen doré."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Fleur qui libère une énergie régénératrice."
+catalog_mechanic = "Soutien. Régénération progressive des alliés proches."
+catalog_function = "Pétales s’ouvrent avec pollen lumineux."
+catalog_visual = "Fleur lumineuse, pollen doré/vert."
+catalog_animation = "Ouverture → libération → fermeture."
+catalog_vfx = "Pollen lumineux, particules de vie."
+catalog_sound = "Douce mélodie organique."
+catalog_impact = "Soin."
+catalog_environment = "Fleur résiduelle."
+catalog_upgrades = "Soin, rayon, durée."
+catalog_interactions = "Lumière (plus fort), Sang (vie partagée)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Floraison régénératrice"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.898"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["heart", "leaf"]
+}
+source_commit = "08c7b12"

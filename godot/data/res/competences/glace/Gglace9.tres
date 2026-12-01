@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gglace9"
+family = "glace"
+slot = "C9"
+display_name = "Colosse de cristal"
+role = "Invocation défensive (10 s)"
+description = "Un gardien de glace taillé en facettes frappe lourdement et te protège, puis se fragmente à la fin."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.305882, 0.560784, 0.815686, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Gardien de glace qui protège et frappe."
+catalog_mechanic = "Invocation défensive. Protection + coups lourds + fragmentation à la fin."
+catalog_function = "Assemblage de plaques cristallines autour d’un noyau."
+catalog_visual = "Colosse géométrique translucide, noyau lumineux."
+catalog_animation = "Assemblage → combats → fragmentation finale."
+catalog_vfx = "Éclats, givre, lumière réfractée."
+catalog_sound = "Craquements lourds + impacts cristallins."
+catalog_impact = "Coups lourds + gel."
+catalog_environment = "Fragments au sol."
+catalog_upgrades = "Durée, solidité, dégâts."
+catalog_interactions = "Terre (plus massif), Lumière (plus brillant)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Colosse de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.393"
+source_code = "(P, E) => { gbuff(P, 'colosse', 10, { dr: 0.15 }); K.summon({ n: 1, dur: 10, spd: 75, every: 1.2, mult: 1.7, range: 170, hitR: 30, kb: 190, hover: 0, orb: 34, st: 'slow',
+      onHit(P2, e, E2, s) { chill(e, 1); shake(3); ring(e.x, e.y, 28, '#d9f6ff', 0.25, 3); }, onEnd(P2, E2, s) { sfx('glace_i'); shatter(s.x, s.y - 20, 30, PALS.glace, 150); aoeE(P2, s.x, s.y, 50, E2.base(1.2), E2, 'slow', { kb: 140 }); for (let i = 0; i < 5; i++) decal(s.x + rnd(-20, 20), s.y + rnd(-8, 8), 5, 3, 3.5, '#d9f6ff', 0.6); },
+      draw(ctx, x, y, s, p, t) { const sw = s.st > 0 ? Math.sin(s.st / 0.25 * 3.14) * 10 : 0; ctx.fillStyle = 'rgba(0,0,0,0.3)'; ctx.beginPath(); ctx.ellipse(x, y, 16, 6, 0, 0, 7); ctx.fill(); const poly = (pts, col) => { ctx.fillStyle = col; ctx.beginPath(); pts.forEach((q, i) => i ? ctx.lineTo(x + q[0], y + q[1]) : ctx.moveTo(x + q[0], y + q[1])); ctx.closePath(); ctx.fill(); }; poly([[-9, 0], [-7, -16], [7, -16], [9, 0]], p[1]); poly([[-7, -3], [-5, -16], [0, -16], [-1, -3]], p[2]); poly([[-12, -26], [-4, -34], [4, -34], [12, -26], [8, -14], [-8, -14]], p[2]); poly([[-6, -26], [0, -32], [-2, -16]], p[3]); poly([[-4, -38], [0, -46], [4, -38], [2, -33], [-2, -33]], p[3]); poly([[-15, -24 - sw], [-11, -26], [-9, -10 + sw], [-14, -8 + sw]], p[2]); poly([[15, -24 - sw], [11, -26], [9, -10 + sw], [14, -8 + sw]], p[2]); ctx.fillStyle = p[4]; ctx.fillRect(Math.round(x - 2), Math.round(y - 25), 4, 4); glow(ctx, x, y - 24, 16, '217,246,255', 0.5 + 0.2 * Math.sin(t * 5)); ctx.fillStyle = p[4]; ctx.fillRect(Math.round(x - 3), Math.round(y - 39), 2, 2); ctx.fillRect(Math.round(x + 1), Math.round(y - 39), 2, 2); } })(P, E); }"
+extra = {
+"fam": "glace",
+"ic": ["fist", "shard"]
+}
+source_commit = "08c7b12"

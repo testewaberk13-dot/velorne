@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "rel_sablier"
+display_name = "Sablier des anciens"
+kind = "relic"
+slot = "acc"
+style = ""
+rarity = 6
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = true
+description = ""
+lore = "Le sable qui s'y écoule vient d'une plage qui n'existe plus."
+extra = {
+"active": {
+"cd": 90.0,
+"desc": "Fige les ennemis pendant 3 s.",
+"dur": 3.0,
+"n": "Arrêt du temps"
+},
+"icon": "GlyphYellow",
+"stack": 1.0,
+"tradeRules": "tradable",
+"type": "Artefact divin"
+}

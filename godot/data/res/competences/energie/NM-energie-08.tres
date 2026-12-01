@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-energie-08"
+family = "energie"
+slot = "C8"
+display_name = "Compression absolue"
+role = "Impact ponctuel très dense"
+description = "Compresse un petit volume d'énergie jusqu'à un état très dense puis le relâche : très fort sur une cible unique, zone minime."
+mana_cost = 26
+cooldown_s = 13.0
+color = Color(0.227451, 0.227451, 0.541176, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 25
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Compresse un petit volume d'énergie jusqu'à un état très dense puis le relâche en impact ponctuel. Très fort contre une cible unique, faible zone."
+catalog_visual = "Point lumineux minuscule puis détonation brève et dense."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Compression absolue"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.600"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "energie",
+"ic": ["spiral", "orb"],
+"no": 8.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F, 25); NK.delayed({ r: 20, delay: 0.5, mult: 3.0 * k, kb: 150, shk: 6 })(P, E); }"
+}
+}
+source_commit = "08c7b12"

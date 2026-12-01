@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "mage_cendre"
+display_name = "Mage de cendre"
+hp = 400
+damage = 46
+speed = 44.0
+xp = 120
+gold_min = 36
+gold_max = 56
+element = ""
+ai = "caster"
+resistances = {
+"feu": 0.7
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 160.0
+attack_cooldown_s = 2.6
+windup_s = 0.6
+radius = 14.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "spellcast",
+"undead": 1.0
+}

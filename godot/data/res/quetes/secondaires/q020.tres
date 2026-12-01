@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "boss_fjord"
+targets = PackedStringArray("boss_fjord")
+count = 1
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q020"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Q020 — Le roi des pillards"
+giver = "fjord"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "<b>Hrafn</b> rançonne les baleiniers depuis le sud-est du fjord. Rends le port à Maelor."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 4500.0,
+"items": [["mithril", 5.0]],
+"xp": 7500.0
+}
+lore_status = "PROPOSITION"
+extra = {}

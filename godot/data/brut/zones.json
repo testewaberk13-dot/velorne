@@ -1,0 +1,3755 @@
+{
+ "WORLD.zones": [
+  {
+   "id": "village",
+   "name": "Village de Brumeval",
+   "x0": 21,
+   "y0": 31,
+   "x1": 65,
+   "y1": 72,
+   "music": "village",
+   "dark": 0,
+   "bru": true
+  },
+  {
+   "id": "village",
+   "name": "Village de Brumeval",
+   "x0": 65,
+   "y0": 46,
+   "x1": 72,
+   "y1": 72,
+   "music": "village",
+   "dark": 0,
+   "bru": true,
+   "bru2": true
+  },
+  {
+   "id": "boss",
+   "name": "Clairière du Chef Orc",
+   "x0": 36,
+   "y0": 0,
+   "x1": 62,
+   "y1": 14,
+   "music": "boss",
+   "dark": 0.25
+  },
+  {
+   "id": "ruins",
+   "name": "Cimetière oublié",
+   "x0": 6,
+   "y0": 4,
+   "x1": 30,
+   "y1": 24,
+   "music": "forest",
+   "dark": 0.35
+  },
+  {
+   "id": "camp",
+   "name": "Camp gobelin",
+   "x0": 66,
+   "y0": 24,
+   "x1": 92,
+   "y1": 44,
+   "music": "forest",
+   "dark": 0.18
+  },
+  {
+   "id": "desert",
+   "name": "Désert d'Arkhan",
+   "x0": 96,
+   "y0": 0,
+   "x1": 192,
+   "y1": 72,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "id": "neige",
+   "name": "Pics de Givrenuit",
+   "x0": 192,
+   "y0": 0,
+   "x1": 288,
+   "y1": 72,
+   "music": "forest",
+   "dark": 0.1
+  },
+  {
+   "id": "marais",
+   "name": "Marais de Grisebrume",
+   "x0": 0,
+   "y0": 72,
+   "x1": 96,
+   "y1": 144,
+   "music": "forest",
+   "dark": 0.14
+  },
+  {
+   "id": "volcan",
+   "name": "Cratère de Cendrefeu",
+   "x0": 96,
+   "y0": 72,
+   "x1": 192,
+   "y1": 144,
+   "music": "forest",
+   "dark": 0.04
+  },
+  {
+   "id": "citadelle",
+   "name": "Citadelle de Malvorak",
+   "x0": 192,
+   "y0": 72,
+   "x1": 288,
+   "y1": 144,
+   "music": "forest",
+   "dark": 0.18
+  },
+  {
+   "id": "cote",
+   "name": "Côte des Épaves",
+   "x0": 0,
+   "y0": 144,
+   "x1": 96,
+   "y1": 216,
+   "music": "forest",
+   "dark": 0.02
+  },
+  {
+   "id": "plaines",
+   "name": "Plaines d'Or",
+   "x0": 96,
+   "y0": 144,
+   "x1": 192,
+   "y1": 216,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "id": "cristal",
+   "name": "Forêt de Cristal",
+   "x0": 192,
+   "y0": 144,
+   "x1": 288,
+   "y1": 216,
+   "music": "forest",
+   "dark": 0.12
+  },
+  {
+   "id": "jungle",
+   "name": "Jungle Sangvert",
+   "x0": 0,
+   "y0": 216,
+   "x1": 96,
+   "y1": 288,
+   "music": "forest",
+   "dark": 0.16
+  },
+  {
+   "id": "oasis",
+   "name": "Oasis des Mirages",
+   "x0": 96,
+   "y0": 216,
+   "x1": 192,
+   "y1": 288,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "id": "monts",
+   "name": "Monts de Fer",
+   "x0": 192,
+   "y0": 216,
+   "x1": 288,
+   "y1": 288,
+   "music": "forest",
+   "dark": 0.08
+  },
+  {
+   "id": "hurlevents",
+   "name": "Hurlevents",
+   "x0": 0,
+   "y0": 288,
+   "x1": 96,
+   "y1": 360,
+   "music": "forest",
+   "dark": 0.06
+  },
+  {
+   "id": "ombres",
+   "name": "Vallée des Ombres",
+   "x0": 96,
+   "y0": 288,
+   "x1": 192,
+   "y1": 360,
+   "music": "forest",
+   "dark": 0.32
+  },
+  {
+   "id": "fjord",
+   "name": "Fjord des Baleines",
+   "x0": 192,
+   "y0": 288,
+   "x1": 288,
+   "y1": 360,
+   "music": "forest",
+   "dark": 0.08
+  },
+  {
+   "id": "archipel",
+   "name": "Archipel des Sirènes",
+   "x0": 0,
+   "y0": 360,
+   "x1": 96,
+   "y1": 432,
+   "music": "forest",
+   "dark": 0.02
+  },
+  {
+   "id": "aether",
+   "name": "Îles flottantes d'Aether",
+   "x0": 96,
+   "y0": 360,
+   "x1": 192,
+   "y1": 432,
+   "music": "forest",
+   "dark": 0
+  },
+  {
+   "id": "corrompues",
+   "name": "Terres Corrompues",
+   "x0": 192,
+   "y0": 360,
+   "x1": 288,
+   "y1": 432,
+   "music": "forest",
+   "dark": 0.36
+  },
+  {
+   "id": "mines",
+   "name": "Mines de Mithral",
+   "x0": 0,
+   "y0": 432,
+   "x1": 96,
+   "y1": 504,
+   "music": "forest",
+   "dark": 0.5
+  },
+  {
+   "id": "lave",
+   "name": "Cavernes de Lave",
+   "x0": 96,
+   "y0": 432,
+   "x1": 192,
+   "y1": 504,
+   "music": "forest",
+   "dark": 0.42
+  },
+  {
+   "id": "temple",
+   "name": "Temple Enfoui",
+   "x0": 192,
+   "y0": 432,
+   "x1": 288,
+   "y1": 504,
+   "music": "forest",
+   "dark": 0.48
+  },
+  {
+   "id": "forest",
+   "name": "Forêt de Sylvemousse",
+   "x0": 0,
+   "y0": 0,
+   "x1": 96,
+   "y1": 72,
+   "music": "forest",
+   "dark": 0.18
+  }
+ ],
+ "REGION_NAMES": [
+  "Forêt",
+  "Désert d'Arkhan",
+  "Pics de Givrenuit",
+  "Marais de Grisebrume",
+  "Cratère de Cendrefeu",
+  "Citadelle de Malvorak",
+  "Côte des Épaves",
+  "Plaines d'Or",
+  "Forêt de Cristal",
+  "Jungle Sangvert",
+  "Oasis des Mirages",
+  "Monts de Fer",
+  "Hurlevents",
+  "Vallée des Ombres",
+  "Fjord des Baleines",
+  "Archipel des Sirènes",
+  "Îles flottantes d'Aether",
+  "Terres Corrompues",
+  "Mines de Mithral",
+  "Cavernes de Lave",
+  "Temple Enfoui"
+ ],
+ "REGION_ECO": {
+  "village": {
+   "f": 1,
+   "spec": [
+    "herbe",
+    "bois_ancien",
+    "cuir",
+    "p_truite"
+   ]
+  },
+  "forest": {
+   "f": 1,
+   "spec": [
+    "herbe",
+    "bois_ancien",
+    "cuir",
+    "p_truite"
+   ]
+  },
+  "plaines": {
+   "f": 1.03,
+   "spec": [
+    "cuir",
+    "herbe",
+    "p_truite"
+   ]
+  },
+  "desert": {
+   "f": 1.06,
+   "spec": [
+    "ecaille_drake",
+    "croc"
+   ]
+  },
+  "oasis": {
+   "f": 1.05,
+   "spec": [
+    "herbe",
+    "ecaille_drake"
+   ]
+  },
+  "marais": {
+   "f": 1.08,
+   "spec": [
+    "gelee",
+    "herbe",
+    "p_carpe"
+   ]
+  },
+  "jungle": {
+   "f": 1.1,
+   "spec": [
+    "herbe",
+    "cuir",
+    "p_carpe"
+   ]
+  },
+  "neige": {
+   "f": 1.1,
+   "spec": [
+    "croc",
+    "acier",
+    "p_saumon"
+   ]
+  },
+  "monts": {
+   "f": 1.1,
+   "spec": [
+    "fer",
+    "acier",
+    "mithril"
+   ]
+  },
+  "hurlevents": {
+   "f": 1.12,
+   "spec": [
+    "croc",
+    "acier"
+   ]
+  },
+  "fjord": {
+   "f": 1.12,
+   "spec": [
+    "p_saumon",
+    "cuir"
+   ]
+  },
+  "mines": {
+   "f": 1.12,
+   "spec": [
+    "fer",
+    "mithril",
+    "acier"
+   ]
+  },
+  "volcan": {
+   "f": 1.15,
+   "spec": [
+    "cendres",
+    "ecaille_drake",
+    "p_braise"
+   ]
+  },
+  "lave": {
+   "f": 1.18,
+   "spec": [
+    "cendres",
+    "mithril",
+    "p_braise"
+   ]
+  },
+  "cote": {
+   "f": 1.06,
+   "spec": [
+    "p_lune",
+    "cuir"
+   ]
+  },
+  "archipel": {
+   "f": 1.1,
+   "spec": [
+    "p_lune",
+    "cristal_magique"
+   ]
+  },
+  "cristal": {
+   "f": 1.15,
+   "spec": [
+    "cristal_magique",
+    "fragment_runique",
+    "p_cristal"
+   ]
+  },
+  "aether": {
+   "f": 1.2,
+   "spec": [
+    "cristal_magique",
+    "fragment_runique",
+    "p_cristal"
+   ]
+  },
+  "temple": {
+   "f": 1.18,
+   "spec": [
+    "fragment_runique",
+    "essence_spectrale"
+   ]
+  },
+  "ombres": {
+   "f": 1.22,
+   "spec": [
+    "essence_spectrale",
+    "p_ombre"
+   ]
+  },
+  "corrompues": {
+   "f": 1.2,
+   "spec": [
+    "essence_spectrale",
+    "gelee"
+   ]
+  },
+  "citadelle": {
+   "f": 1.25,
+   "spec": [
+    "essence_spectrale",
+    "cendres"
+   ]
+  }
+ },
+ "REGION_TILES": [
+  {
+   "land": 0,
+   "water": 0
+  },
+  {
+   "land": 2,
+   "water": 0
+  },
+  {
+   "land": 1,
+   "water": 1
+  },
+  {
+   "land": 3,
+   "water": 4
+  },
+  {
+   "land": 5,
+   "water": 6
+  },
+  {
+   "land": 7,
+   "water": 8
+  },
+  {
+   "land": 9,
+   "water": 10
+  },
+  {
+   "land": 11,
+   "water": 0
+  },
+  {
+   "land": 12,
+   "water": 13
+  },
+  {
+   "land": 14,
+   "water": 15
+  },
+  {
+   "land": 16,
+   "water": 10
+  },
+  {
+   "land": 17,
+   "water": 18
+  },
+  {
+   "land": 19,
+   "water": 0
+  },
+  {
+   "land": 20,
+   "water": 21
+  },
+  {
+   "land": 22,
+   "water": 23
+  },
+  {
+   "land": 24,
+   "water": 25
+  },
+  {
+   "land": 26,
+   "water": 27
+  },
+  {
+   "land": 28,
+   "water": 29
+  },
+  {
+   "land": 30,
+   "water": 31
+  },
+  {
+   "land": 32,
+   "water": 33
+  },
+  {
+   "land": 34,
+   "water": 15
+  }
+ ],
+ "REGION_WALLS": [
+  [
+   95,
+   0,
+   97,
+   28
+  ],
+  [
+   95,
+   40,
+   97,
+   72
+  ],
+  [
+   0,
+   71,
+   42,
+   73
+  ],
+  [
+   54,
+   71,
+   96,
+   73
+  ],
+  [
+   191,
+   0,
+   193,
+   30
+  ],
+  [
+   191,
+   42,
+   193,
+   72
+  ],
+  [
+   96,
+   71,
+   140,
+   73
+  ],
+  [
+   152,
+   71,
+   192,
+   73
+  ],
+  [
+   192,
+   71,
+   288,
+   73
+  ],
+  [
+   95,
+   72,
+   97,
+   100
+  ],
+  [
+   95,
+   112,
+   97,
+   144
+  ],
+  [
+   191,
+   72,
+   193,
+   100
+  ],
+  [
+   191,
+   112,
+   193,
+   144
+  ],
+  [
+   0,
+   143,
+   42,
+   145
+  ],
+  [
+   54,
+   143,
+   140,
+   145
+  ],
+  [
+   152,
+   143,
+   288,
+   145
+  ],
+  [
+   95,
+   145,
+   97,
+   172
+  ],
+  [
+   95,
+   184,
+   97,
+   216
+  ],
+  [
+   191,
+   145,
+   193,
+   172
+  ],
+  [
+   191,
+   184,
+   193,
+   216
+  ],
+  [
+   0,
+   215,
+   42,
+   217
+  ],
+  [
+   54,
+   215,
+   140,
+   217
+  ],
+  [
+   152,
+   215,
+   236,
+   217
+  ],
+  [
+   248,
+   215,
+   288,
+   217
+  ],
+  [
+   95,
+   217,
+   97,
+   244
+  ],
+  [
+   95,
+   256,
+   97,
+   288
+  ],
+  [
+   191,
+   217,
+   193,
+   244
+  ],
+  [
+   191,
+   256,
+   193,
+   288
+  ],
+  [
+   0,
+   287,
+   42,
+   289
+  ],
+  [
+   54,
+   287,
+   140,
+   289
+  ],
+  [
+   152,
+   287,
+   236,
+   289
+  ],
+  [
+   248,
+   287,
+   288,
+   289
+  ],
+  [
+   95,
+   289,
+   97,
+   316
+  ],
+  [
+   95,
+   328,
+   97,
+   360
+  ],
+  [
+   191,
+   289,
+   193,
+   316
+  ],
+  [
+   191,
+   328,
+   193,
+   360
+  ],
+  [
+   0,
+   359,
+   42,
+   361
+  ],
+  [
+   54,
+   359,
+   140,
+   361
+  ],
+  [
+   152,
+   359,
+   236,
+   361
+  ],
+  [
+   248,
+   359,
+   288,
+   361
+  ],
+  [
+   95,
+   361,
+   97,
+   432
+  ],
+  [
+   191,
+   361,
+   193,
+   432
+  ],
+  [
+   0,
+   431,
+   42,
+   433
+  ],
+  [
+   54,
+   431,
+   140,
+   433
+  ],
+  [
+   152,
+   431,
+   236,
+   433
+  ],
+  [
+   248,
+   431,
+   288,
+   433
+  ],
+  [
+   95,
+   433,
+   97,
+   460
+  ],
+  [
+   95,
+   472,
+   97,
+   504
+  ],
+  [
+   191,
+   433,
+   193,
+   460
+  ],
+  [
+   191,
+   472,
+   193,
+   504
+  ]
+ ],
+ "SAFE_ZONES": [
+  {
+   "id": "brumeval",
+   "n": "Brumeval",
+   "rect": [
+    26,
+    48,
+    72,
+    72
+   ]
+  },
+  {
+   "id": "arkhan",
+   "n": "Camp d'Arkhan",
+   "c": [
+    113,
+    35
+   ],
+   "r": 8
+  },
+  {
+   "id": "vasebourg",
+   "n": "Vasebourg",
+   "c": [
+    48,
+    87
+   ],
+   "r": 7
+  },
+  {
+   "id": "orelia",
+   "n": "Village d'Orélia",
+   "c": [
+    210,
+    37
+   ],
+   "r": 7
+  },
+  {
+   "id": "cendrefeu",
+   "n": "Forge de Cendrefeu",
+   "c": [
+    113,
+    106
+   ],
+   "r": 7
+  },
+  {
+   "id": "portepave",
+   "n": "Port-Épave",
+   "c": [
+    40,
+    170
+   ],
+   "r": 8
+  },
+  {
+   "id": "bles",
+   "n": "Hameau des Blés",
+   "c": [
+    140,
+    166
+   ],
+   "r": 8
+  },
+  {
+   "id": "lumen",
+   "n": "Sanctuaire de Lumen",
+   "c": [
+    214,
+    178
+   ],
+   "r": 7
+  },
+  {
+   "id": "sangvert",
+   "n": "Camp de Sangvert",
+   "c": [
+    40,
+    242
+   ],
+   "r": 7
+  },
+  {
+   "id": "mirages",
+   "n": "Oasis des Mirages",
+   "c": [
+    140,
+    244
+   ],
+   "r": 8
+  },
+  {
+   "id": "haldor",
+   "n": "Forteresse de Haldor",
+   "c": [
+    236,
+    244
+   ],
+   "r": 8
+  },
+  {
+   "id": "refuge",
+   "n": "Refuge des Vents",
+   "c": [
+    40,
+    314
+   ],
+   "r": 7
+  },
+  {
+   "id": "morwen",
+   "n": "Veille de Morwen",
+   "c": [
+    140,
+    314
+   ],
+   "r": 7
+  },
+  {
+   "id": "maelor",
+   "n": "Port de Maelor",
+   "c": [
+    236,
+    316
+   ],
+   "r": 8
+  },
+  {
+   "id": "vess",
+   "n": "Village de Vess",
+   "c": [
+    40,
+    386
+   ],
+   "r": 7
+  },
+  {
+   "id": "eshara",
+   "n": "Sanctuaire d'Aether",
+   "c": [
+    140,
+    386
+   ],
+   "r": 7
+  },
+  {
+   "id": "drazek",
+   "n": "Dernier bastion",
+   "c": [
+    236,
+    388
+   ],
+   "r": 7
+  },
+  {
+   "id": "mineurs",
+   "n": "Camp des mineurs",
+   "c": [
+    40,
+    458
+   ],
+   "r": 7
+  },
+  {
+   "id": "forgesout",
+   "n": "Forge souterraine",
+   "c": [
+    140,
+    458
+   ],
+   "r": 7
+  },
+  {
+   "id": "fouilles",
+   "n": "Fouilles du Temple Enfoui",
+   "c": [
+    236,
+    460
+   ],
+   "r": 7
+  }
+ ],
+ "R25_ZONE": {
+  "village": {
+   "grade": "rgb(255,232,186)",
+   "ga": 0.16,
+   "fog": "186,214,200",
+   "fa": 0.3,
+   "rays": 0.09
+  },
+  "forest": {
+   "grade": "rgb(214,255,190)",
+   "ga": 0.14,
+   "fog": "170,205,180",
+   "fa": 0.34,
+   "rays": 0.08
+  },
+  "camp": {
+   "grade": "rgb(255,214,170)",
+   "ga": 0.14,
+   "fog": "180,190,160",
+   "fa": 0.32,
+   "rays": 0.06
+  },
+  "ruins": {
+   "grade": "rgb(150,170,220)",
+   "ga": 0.22,
+   "fog": "120,130,160",
+   "fa": 0.45,
+   "rays": 0
+  },
+  "desert": {
+   "grade": "rgb(255,196,120)",
+   "ga": 0.2,
+   "fog": "240,214,166",
+   "fa": 0.36,
+   "rays": 0.12
+  },
+  "neige": {
+   "grade": "rgb(176,206,255)",
+   "ga": 0.2,
+   "fog": "226,236,248",
+   "fa": 0.42,
+   "rays": 0.06
+  },
+  "marais": {
+   "grade": "rgb(120,170,130)",
+   "ga": 0.24,
+   "fog": "128,160,138",
+   "fa": 0.48,
+   "rays": 0
+  },
+  "volcan": {
+   "grade": "rgb(255,126,64)",
+   "ga": 0.22,
+   "fog": "120,64,44",
+   "fa": 0.4,
+   "rays": 0
+  },
+  "citadelle": {
+   "grade": "rgb(130,92,210)",
+   "ga": 0.24,
+   "fog": "62,42,96",
+   "fa": 0.45,
+   "rays": 0
+  },
+  "boss": {
+   "grade": "rgb(210,70,60)",
+   "ga": 0.2,
+   "fog": "70,30,30",
+   "fa": 0.4,
+   "rays": 0
+  },
+  "cote": {
+   "grade": "rgb(190,230,255)",
+   "ga": 0.16,
+   "fog": "200,226,240",
+   "fa": 0.36,
+   "rays": 0.08
+  },
+  "plaines": {
+   "grade": "rgb(255,220,140)",
+   "ga": 0.18,
+   "fog": "246,226,170",
+   "fa": 0.3,
+   "rays": 0.12
+  },
+  "cristal": {
+   "grade": "rgb(150,170,255)",
+   "ga": 0.24,
+   "fog": "120,140,220",
+   "fa": 0.42,
+   "rays": 0.05
+  },
+  "jungle": {
+   "grade": "rgb(140,230,150)",
+   "ga": 0.22,
+   "fog": "110,170,120",
+   "fa": 0.46,
+   "rays": 0.1
+  },
+  "oasis": {
+   "grade": "rgb(255,206,140)",
+   "ga": 0.2,
+   "fog": "250,226,180",
+   "fa": 0.38,
+   "rays": 0.12
+  },
+  "monts": {
+   "grade": "rgb(200,205,225)",
+   "ga": 0.18,
+   "fog": "170,176,190",
+   "fa": 0.44,
+   "rays": 0.04
+  },
+  "hurlevents": {
+   "grade": "rgb(200,220,200)",
+   "ga": 0.16,
+   "fog": "200,210,200",
+   "fa": 0.5,
+   "rays": 0.06
+  },
+  "ombres": {
+   "grade": "rgb(120,90,180)",
+   "ga": 0.28,
+   "fog": "50,36,80",
+   "fa": 0.55,
+   "rays": 0
+  },
+  "fjord": {
+   "grade": "rgb(180,210,255)",
+   "ga": 0.2,
+   "fog": "214,228,244",
+   "fa": 0.44,
+   "rays": 0.05
+  },
+  "archipel": {
+   "grade": "rgb(170,225,255)",
+   "ga": 0.18,
+   "fog": "200,232,250",
+   "fa": 0.36,
+   "rays": 0.1
+  },
+  "aether": {
+   "grade": "rgb(220,230,255)",
+   "ga": 0.2,
+   "fog": "220,232,255",
+   "fa": 0.5,
+   "rays": 0.14
+  },
+  "corrompues": {
+   "grade": "rgb(200,60,90)",
+   "ga": 0.28,
+   "fog": "60,10,24",
+   "fa": 0.55,
+   "rays": 0
+  },
+  "mines": {
+   "grade": "rgb(150,170,220)",
+   "ga": 0.22,
+   "fog": "20,24,40",
+   "fa": 0.5,
+   "rays": 0
+  },
+  "lave": {
+   "grade": "rgb(255,120,50)",
+   "ga": 0.26,
+   "fog": "60,16,6",
+   "fa": 0.5,
+   "rays": 0
+  },
+  "temple": {
+   "grade": "rgb(130,220,170)",
+   "ga": 0.24,
+   "fog": "14,40,30",
+   "fa": 0.5,
+   "rays": 0
+  }
+ },
+ "TRAVEL": [
+  {
+   "id": "brumeval",
+   "n": "Village de Brumeval",
+   "x": 48,
+   "y": 66
+  },
+  {
+   "id": "arkhan",
+   "n": "Camp d'Arkhan (désert)",
+   "x": 113,
+   "y": 37
+  },
+  {
+   "id": "vasebourg",
+   "n": "Vasebourg (marais)",
+   "x": 48,
+   "y": 89
+  },
+  {
+   "id": "givrenuit",
+   "n": "Village d'Orélia (Pics de Givrenuit)",
+   "x": 210,
+   "y": 39
+  },
+  {
+   "id": "cendrefeu",
+   "n": "Forge de Cendrefeu (volcan)",
+   "x": 112,
+   "y": 107
+  },
+  {
+   "id": "citadelle",
+   "n": "Entrée de la Citadelle",
+   "x": 206,
+   "y": 108,
+   "gate": 1
+  },
+  {
+   "id": "portepave",
+   "n": "Port-Épave (Côte des Épaves)",
+   "x": 40,
+   "y": 173
+  },
+  {
+   "id": "bles",
+   "n": "Hameau des Blés (Plaines d'Or)",
+   "x": 140,
+   "y": 169
+  },
+  {
+   "id": "lumen",
+   "n": "Sanctuaire de Lumen (Forêt de Cristal)",
+   "x": 214,
+   "y": 182
+  },
+  {
+   "id": "sangvert",
+   "n": "Camp de Sangvert (Jungle)",
+   "x": 40,
+   "y": 245
+  },
+  {
+   "id": "mirages",
+   "n": "Oasis des Mirages",
+   "x": 140,
+   "y": 247
+  },
+  {
+   "id": "haldor",
+   "n": "Forteresse de Haldor (Monts de Fer)",
+   "x": 236,
+   "y": 248
+  },
+  {
+   "id": "refuge",
+   "n": "Refuge des Vents (Hurlevents)",
+   "x": 40,
+   "y": 317
+  },
+  {
+   "id": "morwen",
+   "n": "Veille de Morwen (Vallée des Ombres)",
+   "x": 140,
+   "y": 317
+  },
+  {
+   "id": "maelor",
+   "n": "Port de Maelor (Fjord des Baleines)",
+   "x": 236,
+   "y": 320
+  },
+  {
+   "id": "vess",
+   "n": "Village de Vess (Archipel des Sirènes)",
+   "x": 40,
+   "y": 389
+  },
+  {
+   "id": "eshara",
+   "n": "Sanctuaire d'Aether (Îles flottantes)",
+   "x": 140,
+   "y": 389
+  },
+  {
+   "id": "drazek",
+   "n": "Dernier bastion (Terres Corrompues)",
+   "x": 236,
+   "y": 391
+  },
+  {
+   "id": "mineurs",
+   "n": "Camp des mineurs (Mines de Mithral)",
+   "x": 40,
+   "y": 461
+  },
+  {
+   "id": "forgesout",
+   "n": "Forge souterraine (Cavernes de Lave)",
+   "x": 140,
+   "y": 461
+  },
+  {
+   "id": "fouilles",
+   "n": "Fouilles du Temple Enfoui",
+   "x": 236,
+   "y": 463
+  }
+ ],
+ "VILLAGE_BOUNDS": {
+  "x0": 21,
+  "y0": 31,
+  "x1": 72,
+  "y1": 72
+ },
+ "BIOME_TILES": {
+  "2": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#c89a4a",
+    "#f4dc98"
+   ],
+   "D": [
+    "#80562e",
+    "#cf9e60"
+   ]
+  },
+  "3": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#18261a",
+    "#5a7a3c"
+   ],
+   "D": [
+    "#2a2016",
+    "#625034"
+   ]
+  },
+  "4": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#0e2a22",
+    "#52946a"
+   ]
+  },
+  "5": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#1a1414",
+    "#5e4e4a"
+   ],
+   "D": [
+    "#2e1a10",
+    "#84502e"
+   ]
+  },
+  "6": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#6a1200",
+    "#ffb82a"
+   ]
+  },
+  "7": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#12101e",
+    "#4a4464"
+   ],
+   "D": [
+    "#1e142c",
+    "#5e4a80"
+   ]
+  },
+  "8": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#0a0616",
+    "#42306e"
+   ]
+  },
+  "9": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#7a7a3a",
+    "#cfc884"
+   ],
+   "D": [
+    "#a08654",
+    "#f2e2b0"
+   ]
+  },
+  "10": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#08304e",
+    "#4ab4dc"
+   ]
+  },
+  "11": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#7a6418",
+    "#f2d25a"
+   ],
+   "D": [
+    "#6a4824",
+    "#c8945e"
+   ]
+  },
+  "12": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#18263e",
+    "#6a8ed0"
+   ],
+   "D": [
+    "#1e1636",
+    "#7e6eaa"
+   ]
+  },
+  "13": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#0e1e40",
+    "#86e6ff"
+   ]
+  },
+  "14": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#0c3418",
+    "#3aa444"
+   ],
+   "D": [
+    "#3a2814",
+    "#7a5a30"
+   ]
+  },
+  "15": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#0a3628",
+    "#3a9c7c"
+   ]
+  },
+  "16": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#9a7a34",
+    "#f0d48a"
+   ],
+   "D": [
+    "#9a6a36",
+    "#eab872"
+   ]
+  },
+  "17": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#262630",
+    "#7e7e8a"
+   ],
+   "D": [
+    "#3a2a24",
+    "#8e6e5e"
+   ]
+  },
+  "18": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#181828",
+    "#5a6a8e"
+   ]
+  },
+  "19": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#4a5a3a",
+    "#a8b88a"
+   ],
+   "D": [
+    "#5a5244",
+    "#a8a08a"
+   ]
+  },
+  "20": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#14101e",
+    "#4a3e62"
+   ],
+   "D": [
+    "#1a1222",
+    "#4e3e5a"
+   ]
+  },
+  "21": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#0a0614",
+    "#3a2a5a"
+   ]
+  },
+  "22": {
+   "src": "env/terrain_winter.png",
+   "G": [
+    "#6a7a8a",
+    "#eef4fa"
+   ],
+   "D": [
+    "#4a4a52",
+    "#9aa0aa"
+   ]
+  },
+  "23": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#06223e",
+    "#3a8ac0"
+   ]
+  },
+  "24": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#5a7a3a",
+    "#c8d88a"
+   ],
+   "D": [
+    "#b09a6a",
+    "#f4e6c0"
+   ]
+  },
+  "25": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#04305a",
+    "#3aa8e0"
+   ]
+  },
+  "26": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#4a7a5a",
+    "#e0f4c8"
+   ],
+   "D": [
+    "#7a7a98",
+    "#e0e0f4"
+   ]
+  },
+  "27": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#02020c",
+    "#4a6ab0"
+   ]
+  },
+  "28": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#240a14",
+    "#7a2a48"
+   ],
+   "D": [
+    "#180a10",
+    "#5a2236"
+   ]
+  },
+  "29": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#180008",
+    "#8a1a3a"
+   ]
+  },
+  "30": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#1a1e28",
+    "#5a6274"
+   ],
+   "D": [
+    "#22222a",
+    "#5e5a62"
+   ]
+  },
+  "31": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#0a0c14",
+    "#3a4a6a"
+   ]
+  },
+  "32": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#1e1412",
+    "#5a3e34"
+   ],
+   "D": [
+    "#2a140c",
+    "#6a3a22"
+   ]
+  },
+  "33": {
+   "src": "env/terrain_summer.png",
+   "W": [
+    "#6a1000",
+    "#ffb02a"
+   ]
+  },
+  "34": {
+   "src": "env/terrain_summer.png",
+   "G": [
+    "#142218",
+    "#4a6a4a"
+   ],
+   "D": [
+    "#1e2218",
+    "#5e6a4e"
+   ]
+  }
+ },
+ "PROPS": {
+  "oak1": {
+   "im": "env/trees_summer.png",
+   "r": [
+    129,
+    16,
+    94,
+    93
+   ],
+   "col": [
+    -11,
+    -10,
+    22,
+    10
+   ],
+   "sh": 30,
+   "fade": 1
+  },
+  "oak2": {
+   "im": "env/trees_summer.png",
+   "r": [
+    225,
+    16,
+    94,
+    100
+   ],
+   "col": [
+    -14,
+    -10,
+    28,
+    10
+   ],
+   "sh": 32,
+   "fade": 1
+  },
+  "oak3": {
+   "im": "env/trees_summer.png",
+   "r": [
+    321,
+    16,
+    94,
+    125
+   ],
+   "col": [
+    -10,
+    -9,
+    20,
+    9
+   ],
+   "sh": 30,
+   "fade": 1
+  },
+  "oak6": {
+   "im": "env/trees_summer.png",
+   "r": [
+    417,
+    112,
+    94,
+    125
+   ],
+   "col": [
+    -10,
+    -9,
+    20,
+    9
+   ],
+   "sh": 30,
+   "fade": 1
+  },
+  "oak8": {
+   "im": "env/trees_summer.png",
+   "r": [
+    129,
+    144,
+    94,
+    93
+   ],
+   "col": [
+    -11,
+    -10,
+    22,
+    10
+   ],
+   "sh": 30,
+   "fade": 1
+  },
+  "oak9": {
+   "im": "env/trees_summer.png",
+   "r": [
+    225,
+    144,
+    94,
+    100
+   ],
+   "col": [
+    -14,
+    -10,
+    28,
+    10
+   ],
+   "sh": 32,
+   "fade": 1
+  },
+  "dark13": {
+   "im": "env/trees_summer.png",
+   "r": [
+    129,
+    272,
+    94,
+    93
+   ],
+   "col": [
+    -11,
+    -10,
+    22,
+    10
+   ],
+   "sh": 30,
+   "fade": 1
+  },
+  "dark14": {
+   "im": "env/trees_summer.png",
+   "r": [
+    225,
+    272,
+    94,
+    100
+   ],
+   "col": [
+    -14,
+    -10,
+    28,
+    10
+   ],
+   "sh": 32,
+   "fade": 1
+  },
+  "dark15": {
+   "im": "env/trees_summer.png",
+   "r": [
+    321,
+    272,
+    94,
+    125
+   ],
+   "col": [
+    -10,
+    -9,
+    20,
+    9
+   ],
+   "sh": 30,
+   "fade": 1
+  },
+  "pine17": {
+   "im": "env/trees_summer.png",
+   "r": [
+    420,
+    357,
+    85,
+    136
+   ],
+   "col": [
+    -9,
+    -9,
+    18,
+    9
+   ],
+   "sh": 26,
+   "fade": 1
+  },
+  "pine18": {
+   "im": "env/trees_summer.png",
+   "r": [
+    132,
+    389,
+    85,
+    104
+   ],
+   "col": [
+    -10,
+    -9,
+    20,
+    9
+   ],
+   "sh": 26,
+   "fade": 1
+  },
+  "pine19": {
+   "im": "env/trees_summer.png",
+   "r": [
+    228,
+    389,
+    85,
+    111
+   ],
+   "col": [
+    -12,
+    -9,
+    24,
+    9
+   ],
+   "sh": 28,
+   "fade": 1
+  },
+  "wall4": {
+   "im": "env/trees_summer.png",
+   "r": [
+    417,
+    16,
+    94,
+    80
+   ],
+   "col": [
+    -40,
+    -44,
+    80,
+    40
+   ],
+   "fade": 1
+  },
+  "wall10": {
+   "im": "env/trees_summer.png",
+   "r": [
+    321,
+    176,
+    94,
+    80
+   ],
+   "col": [
+    -40,
+    -44,
+    80,
+    40
+   ],
+   "fade": 1
+  },
+  "wall16": {
+   "im": "env/trees_summer.png",
+   "r": [
+    417,
+    272,
+    94,
+    80
+   ],
+   "col": [
+    -40,
+    -44,
+    80,
+    40
+   ],
+   "fade": 1
+  },
+  "wall20": {
+   "im": "env/trees_summer.png",
+   "r": [
+    324,
+    421,
+    85,
+    91
+   ],
+   "col": [
+    -34,
+    -40,
+    68,
+    36
+   ],
+   "fade": 1
+  },
+  "deadtree": {
+   "im": "env/trees_summer.png",
+   "r": [
+    3,
+    274,
+    90,
+    123
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ],
+   "sh": 20
+  },
+  "stump": {
+   "im": "env/trees_summer.png",
+   "r": [
+    26,
+    437,
+    43,
+    31
+   ],
+   "col": [
+    -14,
+    -14,
+    28,
+    12
+   ]
+  },
+  "witheredtree": {
+   "im": "env/sot_whitheredtree1.png",
+   "r": [
+    0,
+    0,
+    76,
+    92
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ],
+   "sh": 18
+  },
+  "bush0": {
+   "im": "env/plants_summer.png",
+   "r": [
+    0,
+    0,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "bush1": {
+   "im": "env/plants_summer.png",
+   "r": [
+    32,
+    0,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "bush2": {
+   "im": "env/plants_summer.png",
+   "r": [
+    64,
+    0,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "bush3": {
+   "im": "env/plants_summer.png",
+   "r": [
+    96,
+    32,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "bush4": {
+   "im": "env/plants_summer.png",
+   "r": [
+    128,
+    32,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "bush5": {
+   "im": "env/plants_summer.png",
+   "r": [
+    160,
+    0,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "conifer": {
+   "im": "env/plants_summer.png",
+   "r": [
+    67,
+    77,
+    28,
+    49
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ]
+  },
+  "fern": {
+   "im": "env/plants_summer.png",
+   "r": [
+    99,
+    77,
+    55,
+    51
+   ]
+  },
+  "bigfern": {
+   "im": "env/plants_summer.png",
+   "r": [
+    160,
+    76,
+    87,
+    52
+   ]
+  },
+  "tallgrass1": {
+   "im": "env/plants_summer.png",
+   "r": [
+    355,
+    0,
+    25,
+    53
+   ]
+  },
+  "tallgrass2": {
+   "im": "env/plants_summer.png",
+   "r": [
+    386,
+    0,
+    27,
+    53
+   ]
+  },
+  "grass1": {
+   "im": "env/plants_summer.png",
+   "r": [
+    263,
+    23,
+    22,
+    28
+   ],
+   "flat": 1
+  },
+  "grass2": {
+   "im": "env/plants_summer.png",
+   "r": [
+    295,
+    23,
+    22,
+    28
+   ],
+   "flat": 1
+  },
+  "grass3": {
+   "im": "env/plants_summer.png",
+   "r": [
+    259,
+    63,
+    27,
+    43
+   ]
+  },
+  "lily1": {
+   "im": "env/plants_summer.png",
+   "r": [
+    386,
+    74,
+    26,
+    16
+   ],
+   "flat": 1
+  },
+  "lily2": {
+   "im": "env/plants_summer.png",
+   "r": [
+    419,
+    74,
+    25,
+    17
+   ],
+   "flat": 1
+  },
+  "lily3": {
+   "im": "env/plants_summer.png",
+   "r": [
+    391,
+    107,
+    17,
+    13
+   ],
+   "flat": 1
+  },
+  "reed1": {
+   "im": "env/plants_summer.png",
+   "r": [
+    456,
+    69,
+    13,
+    18
+   ],
+   "flat": 1
+  },
+  "reed2": {
+   "im": "env/plants_summer.png",
+   "r": [
+    457,
+    102,
+    12,
+    16
+   ],
+   "flat": 1
+  },
+  "rockbig": {
+   "im": "env/rocks.png",
+   "r": [
+    0,
+    0,
+    64,
+    91
+   ],
+   "col": [
+    -28,
+    -26,
+    56,
+    24
+   ]
+  },
+  "rockmed": {
+   "im": "env/rocks.png",
+   "r": [
+    130,
+    3,
+    59,
+    54
+   ],
+   "col": [
+    -26,
+    -22,
+    52,
+    20
+   ]
+  },
+  "rocktall": {
+   "im": "env/rocks.png",
+   "r": [
+    64,
+    96,
+    55,
+    95
+   ],
+   "col": [
+    -24,
+    -24,
+    48,
+    22
+   ]
+  },
+  "rockflat": {
+   "im": "env/rocks.png",
+   "r": [
+    64,
+    65,
+    58,
+    30
+   ],
+   "col": [
+    -26,
+    -18,
+    52,
+    16
+   ]
+  },
+  "rocksm": {
+   "im": "env/rocks.png",
+   "r": [
+    129,
+    71,
+    29,
+    24
+   ],
+   "col": [
+    -12,
+    -12,
+    24,
+    10
+   ]
+  },
+  "pebble": {
+   "im": "env/rocks.png",
+   "r": [
+    163,
+    77,
+    27,
+    14
+   ],
+   "flat": 1
+  },
+  "rockgrey": {
+   "im": "env/rocks.png",
+   "r": [
+    130,
+    259,
+    59,
+    54
+   ],
+   "col": [
+    -26,
+    -22,
+    52,
+    20
+   ]
+  },
+  "rockgreybig": {
+   "im": "env/rocks.png",
+   "r": [
+    0,
+    256,
+    64,
+    91
+   ],
+   "col": [
+    -28,
+    -26,
+    56,
+    24
+   ]
+  },
+  "house_a": {
+   "im": "env/house_a.png",
+   "r": [
+    0,
+    0,
+    256,
+    224
+   ],
+   "col": [
+    -104,
+    -112,
+    208,
+    92
+   ],
+   "fade": 1
+  },
+  "house_b": {
+   "im": "env/house_b.png",
+   "r": [
+    0,
+    0,
+    192,
+    192
+   ],
+   "col": [
+    -66,
+    -100,
+    132,
+    84
+   ],
+   "fade": 1
+  },
+  "house_c": {
+   "im": "env/house_c.png",
+   "r": [
+    0,
+    0,
+    160,
+    160
+   ],
+   "col": [
+    -80,
+    -92,
+    160,
+    70
+   ],
+   "fade": 1
+  },
+  "fountain": {
+   "im": "env/fountain.png",
+   "r": [
+    0,
+    0,
+    64,
+    77
+   ],
+   "col": [
+    -28,
+    -30,
+    56,
+    26
+   ],
+   "sh": 0
+  },
+  "barrel": {
+   "im": "env/barrel.png",
+   "r": [
+    2,
+    10,
+    28,
+    37
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    9
+   ]
+  },
+  "barrel2": {
+   "im": "env/barrel.png",
+   "r": [
+    96,
+    2,
+    48,
+    61
+   ],
+   "col": [
+    -22,
+    -14,
+    44,
+    12
+   ]
+  },
+  "crate": {
+   "im": "env/crate.png",
+   "r": [
+    69,
+    37,
+    22,
+    24
+   ],
+   "col": [
+    -10,
+    -9,
+    20,
+    8
+   ]
+  },
+  "crates": {
+   "im": "env/crate.png",
+   "r": [
+    0,
+    0,
+    64,
+    128
+   ],
+   "col": [
+    -30,
+    -40,
+    60,
+    38
+   ]
+  },
+  "lamp": {
+   "im": "env/lamp.png",
+   "r": [
+    7,
+    4,
+    18,
+    80
+   ],
+   "col": [
+    -4,
+    -5,
+    8,
+    5
+   ],
+   "light": [
+    0,
+    -64,
+    70,
+    "255,200,120"
+   ]
+  },
+  "anvil": {
+   "im": "env/anvils.png",
+   "r": [
+    75,
+    3,
+    46,
+    27
+   ],
+   "col": [
+    -20,
+    -10,
+    40,
+    9
+   ]
+  },
+  "tent": {
+   "im": "env/sot_tent.png",
+   "r": [
+    2,
+    5,
+    124,
+    150
+   ],
+   "col": [
+    -56,
+    -70,
+    112,
+    64
+   ],
+   "fade": 1
+  },
+  "grave1": {
+   "im": "env/sot_gravestones.png",
+   "r": [
+    32,
+    20,
+    57,
+    76
+   ],
+   "col": [
+    -24,
+    -20,
+    48,
+    16
+   ]
+  },
+  "grave2": {
+   "im": "env/sot_gravestones.png",
+   "r": [
+    98,
+    1,
+    61,
+    94
+   ],
+   "col": [
+    -26,
+    -22,
+    52,
+    18
+   ]
+  },
+  "grave3": {
+   "im": "env/sot_gravestones.png",
+   "r": [
+    70,
+    66,
+    18,
+    29
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    6
+   ]
+  },
+  "mushroom": {
+   "im": "env/sot_mushrooms.png",
+   "r": [
+    7,
+    5,
+    17,
+    24
+   ],
+   "flat": 1
+  },
+  "campfire": {
+   "im": "env/campfire.png",
+   "anim": [
+    [
+     0,
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32,
+     32
+    ],
+    [
+     64,
+     32,
+     32,
+     32
+    ],
+    [
+     96,
+     32,
+     32,
+     32
+    ]
+   ],
+   "r": [
+    0,
+    32,
+    32,
+    32
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    9
+   ],
+   "light": [
+    0,
+    -12,
+    110,
+    "255,150,60"
+   ]
+  },
+  "chest": {
+   "im": "env/chest.png",
+   "r": [
+    66,
+    0,
+    28,
+    27
+   ],
+   "open": [
+    66,
+    32,
+    28,
+    27
+   ],
+   "col": [
+    -13,
+    -10,
+    26,
+    9
+   ],
+   "interact": "chest"
+  },
+  "arcane_circle": {
+   "im": "env/rocks.png",
+   "r": [
+    0,
+    0,
+    1,
+    1
+   ],
+   "flat": true,
+   "arcane": "196,181,253",
+   "label": "Cercle des Arcanes"
+  },
+  "sanctuary": {
+   "im": "env/rocks.png",
+   "r": [
+    64,
+    65,
+    58,
+    30
+   ],
+   "col": [
+    -26,
+    -16,
+    52,
+    14
+   ],
+   "interact": "spin_weapon",
+   "circle": "255,214,120",
+   "label": "Sanctuaire des lames"
+  },
+  "altar": {
+   "im": "env/rocks.png",
+   "r": [
+    0,
+    256,
+    64,
+    91
+   ],
+   "col": [
+    -26,
+    -24,
+    52,
+    22
+   ],
+   "interact": "spin_exc",
+   "circle": "255,93,143",
+   "label": "Autel de l'Exception"
+  },
+  "stash": {
+   "im": "env/chest.png",
+   "r": [
+    0,
+    0,
+    64,
+    64
+   ],
+   "col": [
+    -28,
+    -18,
+    56,
+    16
+   ],
+   "interact": "stash",
+   "label": "Réserve du village"
+  },
+  "ore_iron": {
+   "im": "env/rocks.png",
+   "r": [
+    129,
+    71,
+    29,
+    24
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    9
+   ],
+   "interact": "gather",
+   "yields": [
+    [
+     "fer",
+     1,
+     3
+    ]
+   ],
+   "glint": "#ffb36b",
+   "label": "Filon de fer",
+   "respawn": 90
+  },
+  "ore_mithril": {
+   "im": "env/rocks.png",
+   "r": [
+    130,
+    259,
+    59,
+    54
+   ],
+   "col": [
+    -26,
+    -20,
+    52,
+    18
+   ],
+   "interact": "gather",
+   "yields": [
+    [
+     "mithril",
+     1,
+     2
+    ],
+    [
+     "fer",
+     1,
+     2
+    ]
+   ],
+   "glint": "#7dd3fc",
+   "label": "Filon de mithril",
+   "respawn": 180
+  },
+  "herb": {
+   "im": "env/plants_summer.png",
+   "r": [
+    99,
+    77,
+    55,
+    51
+   ],
+   "interact": "gather",
+   "yields": [
+    [
+     "herbe",
+     1,
+     3
+    ]
+   ],
+   "glint": "#9dff8a",
+   "label": "Herbes médicinales",
+   "respawn": 60
+  },
+  "oldwood": {
+   "im": "env/trees_summer.png",
+   "r": [
+    26,
+    437,
+    43,
+    31
+   ],
+   "col": [
+    -14,
+    -12,
+    28,
+    10
+   ],
+   "interact": "gather",
+   "yields": [
+    [
+     "bois_ancien",
+     1,
+     3
+    ]
+   ],
+   "glint": "#e0b070",
+   "label": "Souche de bois ancien",
+   "respawn": 80
+  },
+  "cache": {
+   "im": "env/chest.png",
+   "r": [
+    98,
+    0,
+    28,
+    27
+   ],
+   "open": [
+    98,
+    32,
+    28,
+    27
+   ],
+   "interact": "cache",
+   "label": "Cache secrète"
+  },
+  "tomb": {
+   "im": "env/sot_gravestones.png",
+   "r": [
+    98,
+    1,
+    61,
+    94
+   ],
+   "col": [
+    -26,
+    -22,
+    52,
+    18
+   ],
+   "interact": "tomb",
+   "label": "Tombeau royal"
+  },
+  "flower0": {
+   "im": "env/wildflowers_summer.png",
+   "r": [
+    4,
+    10,
+    6,
+    6
+   ],
+   "flat": 1
+  },
+  "flower1": {
+   "im": "env/wildflowers_summer.png",
+   "r": [
+    21,
+    5,
+    7,
+    11
+   ],
+   "flat": 1
+  },
+  "flower2": {
+   "im": "env/wildflowers_summer.png",
+   "r": [
+    52,
+    7,
+    8,
+    9
+   ],
+   "flat": 1
+  },
+  "flower3": {
+   "im": "env/wildflowers_summer.png",
+   "r": [
+    68,
+    9,
+    7,
+    7
+   ],
+   "flat": 1
+  },
+  "flower4": {
+   "im": "env/wildflowers_summer.png",
+   "r": [
+    84,
+    23,
+    8,
+    9
+   ],
+   "flat": 1
+  },
+  "flower5": {
+   "im": "env/wildflowers_summer.png",
+   "r": [
+    116,
+    25,
+    8,
+    7
+   ],
+   "flat": 1
+  },
+  "cactus": {
+   "im": "gen/cactus.png",
+   "r": [
+    0,
+    0,
+    28,
+    44
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ],
+   "sh": 14
+  },
+  "palm": {
+   "im": "gen/palm.png",
+   "r": [
+    0,
+    0,
+    64,
+    92
+   ],
+   "col": [
+    -6,
+    -8,
+    12,
+    8
+   ],
+   "sh": 22,
+   "fade": 1
+  },
+  "icespike": {
+   "im": "gen/icespike.png",
+   "r": [
+    0,
+    0,
+    36,
+    56
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    10
+   ],
+   "sh": 14
+  },
+  "snowpine": {
+   "im": "gen/snowpine.png",
+   "r": [
+    0,
+    0,
+    48,
+    76
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ],
+   "sh": 20,
+   "fade": 1
+  },
+  "obsidian": {
+   "im": "gen/obsidian.png",
+   "r": [
+    0,
+    0,
+    36,
+    60
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    10
+   ],
+   "sh": 14,
+   "light": [
+    0,
+    -4,
+    40,
+    "255,120,40"
+   ]
+  },
+  "pillar": {
+   "im": "gen/pillar.png",
+   "r": [
+    0,
+    0,
+    28,
+    64
+   ],
+   "col": [
+    -9,
+    -10,
+    18,
+    10
+   ],
+   "sh": 12
+  },
+  "bones": {
+   "im": "gen/bones.png",
+   "r": [
+    0,
+    0,
+    34,
+    18
+   ],
+   "flat": 1
+  },
+  "mangrove": {
+   "im": "gen/mangrove.png",
+   "r": [
+    0,
+    0,
+    72,
+    96
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    10
+   ],
+   "sh": 26,
+   "fade": 1
+  },
+  "brazier": {
+   "im": "gen/brazier.png",
+   "r": [
+    0,
+    0,
+    24,
+    40
+   ],
+   "anim": [
+    [
+     0,
+     0,
+     24,
+     40
+    ],
+    [
+     24,
+     0,
+     24,
+     40
+    ],
+    [
+     48,
+     0,
+     24,
+     40
+    ],
+    [
+     72,
+     0,
+     24,
+     40
+    ]
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ],
+   "light": [
+    0,
+    -26,
+    120,
+    "255,140,50"
+   ]
+  },
+  "darkgate": {
+   "im": "gen/darkgate.png",
+   "r": [
+    0,
+    0,
+    72,
+    104
+   ],
+   "anim": [
+    [
+     0,
+     0,
+     72,
+     104
+    ],
+    [
+     72,
+     0,
+     72,
+     104
+    ],
+    [
+     144,
+     0,
+     72,
+     104
+    ],
+    [
+     216,
+     0,
+     72,
+     104
+    ]
+   ],
+   "light": [
+    0,
+    -50,
+    120,
+    "170,90,255"
+   ]
+  },
+  "zz_winter": {
+   "im": "env/terrain_winter.png",
+   "r": [
+    0,
+    0,
+    1,
+    1
+   ]
+  },
+  "wreck": {
+   "im": "gen/wreck.png",
+   "r": [
+    0,
+    0,
+    96,
+    56
+   ],
+   "col": [
+    -40,
+    -16,
+    80,
+    14
+   ],
+   "sh": 34,
+   "fade": 1
+  },
+  "crystal": {
+   "im": "gen/crystal.png",
+   "r": [
+    0,
+    0,
+    34,
+    58
+   ],
+   "col": [
+    -12,
+    -10,
+    24,
+    10
+   ],
+   "sh": 14,
+   "light": [
+    0,
+    -24,
+    46,
+    "140,200,255"
+   ],
+   "interact": "gather",
+   "yields": [
+    [
+     "cristal_magique",
+     1,
+     2
+    ]
+   ],
+   "glint": "#9fdcff",
+   "label": "Cristal chantant",
+   "respawn": 150
+  },
+  "crystaltree": {
+   "im": "gen/crystaltree.png",
+   "r": [
+    0,
+    0,
+    60,
+    90
+   ],
+   "col": [
+    -8,
+    -8,
+    16,
+    8
+   ],
+   "sh": 24,
+   "fade": 1
+  },
+  "haystack": {
+   "im": "gen/haystack.png",
+   "r": [
+    0,
+    0,
+    40,
+    34
+   ],
+   "col": [
+    -16,
+    -12,
+    32,
+    10
+   ],
+   "sh": 16
+  },
+  "wheat": {
+   "im": "gen/wheat.png",
+   "r": [
+    0,
+    0,
+    26,
+    30
+   ]
+  },
+  "ironore": {
+   "im": "gen/ironore.png",
+   "r": [
+    0,
+    0,
+    36,
+    30
+   ],
+   "col": [
+    -14,
+    -10,
+    28,
+    9
+   ],
+   "sh": 14,
+   "interact": "gather",
+   "yields": [
+    [
+     "fer",
+     1,
+     3
+    ]
+   ],
+   "glint": "#ffb36b",
+   "label": "Minerai de fer",
+   "respawn": 100
+  },
+  "lore_rock": {
+   "im": "env/rocks.png",
+   "r": [
+    64,
+    65,
+    58,
+    30
+   ],
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_stump": {
+   "im": "env/trees_summer.png",
+   "r": [
+    26,
+    437,
+    43,
+    31
+   ],
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_pillar": {
+   "im": "gen/pillar.png",
+   "r": [
+    0,
+    0,
+    28,
+    64
+   ],
+   "sh": 12,
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_dead": {
+   "im": "env/sot_whitheredtree1.png",
+   "r": [
+    0,
+    0,
+    76,
+    92
+   ],
+   "sh": 18,
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_grave": {
+   "im": "env/sot_gravestones.png",
+   "r": [
+    32,
+    20,
+    57,
+    76
+   ],
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_bones": {
+   "im": "gen/bones.png",
+   "r": [
+    0,
+    0,
+    34,
+    18
+   ],
+   "flat": 1,
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_fire": {
+   "im": "env/campfire.png",
+   "anim": [
+    [
+     0,
+     32,
+     32,
+     32
+    ],
+    [
+     32,
+     32,
+     32,
+     32
+    ],
+    [
+     64,
+     32,
+     32,
+     32
+    ],
+    [
+     96,
+     32,
+     32,
+     32
+    ]
+   ],
+   "r": [
+    0,
+    32,
+    32,
+    32
+   ],
+   "light": [
+    0,
+    -12,
+    110,
+    "255,150,60"
+   ],
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_lamp": {
+   "im": "env/lamp.png",
+   "r": [
+    7,
+    4,
+    18,
+    80
+   ],
+   "light": [
+    0,
+    -64,
+    70,
+    "255,200,120"
+   ],
+   "interact": "lore",
+   "label": "Examiner"
+  },
+  "lore_crystal": {
+   "im": "gen/crystal.png",
+   "r": [
+    0,
+    0,
+    34,
+    58
+   ],
+   "sh": 14,
+   "light": [
+    0,
+    -24,
+    46,
+    "140,200,255"
+   ],
+   "interact": "lore",
+   "yields": [
+    [
+     "cristal_magique",
+     1,
+     2
+    ]
+   ],
+   "glint": "#9fdcff",
+   "label": "Examiner",
+   "respawn": 150
+  },
+  "lore_obsidian": {
+   "im": "gen/obsidian.png",
+   "r": [
+    0,
+    0,
+    36,
+    60
+   ],
+   "sh": 14,
+   "light": [
+    0,
+    -4,
+    40,
+    "255,120,40"
+   ],
+   "interact": "lore",
+   "label": "Examiner"
+  }
+ },
+ "SOUTH_TIER": {
+  "crabe_epave": 3,
+  "pirate_noye": 3,
+  "sirene_brume": 3,
+  "loup_dore": 4,
+  "brigand": 4,
+  "frelon_dore": 4,
+  "golem_cristal": 4,
+  "oeil_prisme": 4,
+  "sylphe_cristal": 4
+ },
+ "SOUTH_WALLS": [
+  [
+   0,
+   143,
+   42,
+   145
+  ],
+  [
+   54,
+   143,
+   140,
+   145
+  ],
+  [
+   152,
+   143,
+   288,
+   145
+  ],
+  [
+   95,
+   145,
+   97,
+   172
+  ],
+  [
+   95,
+   184,
+   97,
+   216
+  ],
+  [
+   191,
+   145,
+   193,
+   172
+  ],
+  [
+   191,
+   184,
+   193,
+   216
+  ]
+ ],
+ "ROW2_WALLS": [
+  [
+   0,
+   215,
+   42,
+   217
+  ],
+  [
+   54,
+   215,
+   140,
+   217
+  ],
+  [
+   152,
+   215,
+   236,
+   217
+  ],
+  [
+   248,
+   215,
+   288,
+   217
+  ],
+  [
+   95,
+   217,
+   97,
+   244
+  ],
+  [
+   95,
+   256,
+   97,
+   288
+  ],
+  [
+   191,
+   217,
+   193,
+   244
+  ],
+  [
+   191,
+   256,
+   193,
+   288
+  ]
+ ],
+ "ROW3_WALLS": [
+  [
+   0,
+   287,
+   42,
+   289
+  ],
+  [
+   54,
+   287,
+   140,
+   289
+  ],
+  [
+   152,
+   287,
+   236,
+   289
+  ],
+  [
+   248,
+   287,
+   288,
+   289
+  ],
+  [
+   95,
+   289,
+   97,
+   316
+  ],
+  [
+   95,
+   328,
+   97,
+   360
+  ],
+  [
+   191,
+   289,
+   193,
+   316
+  ],
+  [
+   191,
+   328,
+   193,
+   360
+  ]
+ ],
+ "ROW4_WALLS": [
+  [
+   0,
+   359,
+   42,
+   361
+  ],
+  [
+   54,
+   359,
+   140,
+   361
+  ],
+  [
+   152,
+   359,
+   236,
+   361
+  ],
+  [
+   248,
+   359,
+   288,
+   361
+  ],
+  [
+   95,
+   361,
+   97,
+   432
+  ],
+  [
+   191,
+   361,
+   193,
+   432
+  ]
+ ],
+ "ROW5_WALLS": [
+  [
+   0,
+   431,
+   42,
+   433
+  ],
+  [
+   54,
+   431,
+   140,
+   433
+  ],
+  [
+   152,
+   431,
+   236,
+   433
+  ],
+  [
+   248,
+   431,
+   288,
+   433
+  ],
+  [
+   95,
+   433,
+   97,
+   460
+  ],
+  [
+   95,
+   472,
+   97,
+   504
+  ],
+  [
+   191,
+   433,
+   193,
+   460
+  ],
+  [
+   191,
+   472,
+   193,
+   504
+  ]
+ ],
+ "ISLES_A": [
+  [
+   40,
+   386,
+   8,
+   6
+  ],
+  [
+   70,
+   412,
+   10,
+   7
+  ],
+  [
+   16,
+   414,
+   6,
+   5
+  ],
+  [
+   80,
+   372,
+   5,
+   4
+  ],
+  [
+   24,
+   372,
+   4,
+   3
+  ]
+ ],
+ "ISLES_B": [
+  [
+   140,
+   386,
+   8,
+   6
+  ],
+  [
+   172,
+   414,
+   10,
+   7
+  ],
+  [
+   112,
+   414,
+   6,
+   5
+  ],
+  [
+   176,
+   376,
+   5,
+   4
+  ],
+  [
+   112,
+   372,
+   4,
+   3
+  ]
+ ],
+ "GATE": [
+  191,
+  100,
+  193,
+  112
+ ],
+ "RITUAL_SITE": {
+  "tx": 66,
+  "ty": 61
+ },
+ "WORLD.gateProp": {
+  "type": "darkgate",
+  "x": 6140,
+  "y": 3432,
+  "def": {
+   "im": "gen/darkgate.png",
+   "r": [
+    0,
+    0,
+    72,
+    104
+   ],
+   "anim": [
+    [
+     0,
+     0,
+     72,
+     104
+    ],
+    [
+     72,
+     0,
+     72,
+     104
+    ],
+    [
+     144,
+     0,
+     72,
+     104
+    ],
+    [
+     216,
+     0,
+     72,
+     104
+    ]
+   ],
+   "light": [
+    0,
+    -50,
+    120,
+    "170,90,255"
+   ]
+  },
+  "isGate": 1
+ },
+ "WORLD.dragonNest": {
+  "x": 4976,
+  "y": 3248
+ }
+}

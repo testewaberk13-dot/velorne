@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "caldris_le_marchand_d_eclats"
+display_name = "Caldris le marchand d'éclats"
+role = "shop"
+tile = Vector2(136, 389)
+zone = ""
+source_look = "npc_merchant"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"x": 4352.0,
+"y": 12448.0
+}

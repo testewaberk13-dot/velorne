@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-phenix-02"
+family = "phenix"
+slot = "C2"
+display_name = "Javelot solaire"
+role = "Lance de feu perforante"
+description = "Une lance de flammes traverse tout sur sa trajectoire et explose en bout de course en laissant des plumes de braise."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.556863, 0.109804, 0.0313726, 1)
+skill_type = "offensive"
+gain = 6
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "[PROPOSITION] Le joueur lance une lance de flammes qui traverse tous les ennemis sur sa trajectoire, puis explose en bout de course en laissant des plumes de braise au sol."
+catalog_visual = "[PROPOSITION] Lance fine rouge-cuivre au cœur blanc brûlant, traînée de plumes incandescentes, explosion en éventail de plumes ; bras projeté vers l'avant, ailes entrouvertes."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Un battement d'ailes soulève le joueur et lui permet de franchir un obstacle bas ou une attaque au sol. Ne donne pas de vol libre.",
+"visual": "Battement vertical, poussière de cendre et retombée contrôlée."
+},
+"nom_document": "Ailes de remontée",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.120"
+}
+catalog_name = "Ailes de remontée"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.120"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "phenix",
+"ic": ["spear", "sun"],
+"no": 2.0,
+"raw": {
+"__fn__": "(P, E) => PJ(Object.assign({ spd: 560, life: 0.75, r: 13, mult: 1.6, pierce: 99, kb: 140, shake: 3 }, o))(P, aimAt(P, E, o.range || 420))"
+},
+"v2": true
+}
+source_commit = "08c7b12"

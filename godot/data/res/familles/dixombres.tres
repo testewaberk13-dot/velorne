@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/dixombres/NM-dixombres-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "dixombres"
+display_name = "Dix Ombres"
+tier = 4
+color = Color(0.239216, 0.172549, 0.337255, 1)
+is_new = true
+element = "ombre"
+category = "transfo"
+description = "Dix créatures d'ombre tangibles, chacune avec son rôle, liées à une réserve commune."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — transformation"
+catalog_signature = "Dix créatures d'ombre incarnées, chacune avec une fonction de combat propre. Elles ne sont ni des morts-vivants ni des doubles illusoires. Elles sont des formes d'ombre tangibles, liées à des emplacements de commandement et à une réserve commune."
+catalog_resource = "Commandement (0–100) et disponibilité individuelle des familiers. Une créature mise hors combat devient indisponible jusqu'à récupération au sanctuaire ou condition de maîtrise définie ; pas de réinvocation infinie immédiate."
+catalog_appearance = "Le joueur conserve une silhouette humanoïde, mais son ombre devient une matière vivante en volume, noire et profonde, avec des contours animés et des reflets discrets. Les dix créatures d'ombre doivent être des modèles 3D individuels, chacun avec une anatomie, une silhouette, une démarche, une animation de déplacement, des attaques et des réactions qui lui sont propres. Elles doivent être immédiatement reconnaissables même dans une scène sombre. Elles ne doivent pas ressembler à de simples squelettes, animaux naturels ou familiers élémentaires. Leur apparition se fait par émergence depuis l'ombre du joueur ou du sol, avec une transition de matière cohérente. Leur taille, leur occupation de l'espace et leurs collisions doivent être contrôlées pour ne pas obstruer la caméra ou les passages."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.328 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1013"
+extra = {
+"aff": null,
+"rgb": "61,44,86",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

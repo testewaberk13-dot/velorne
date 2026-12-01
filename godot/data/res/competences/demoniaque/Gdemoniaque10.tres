@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque10"
+family = "demoniaque"
+slot = "ULT"
+display_name = "Apocalypse infernale"
+role = "Ultime — invocations, terrain corrompu"
+description = "L'enfer s'ouvre : démons invoqués, pluie de flammes, terrain corrompu et dégâts massifs."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ouverture d’un portail massif vers l’enfer."
+catalog_mechanic = "Ultime. Dégâts massifs + invocations + terrain corrompu + corruption massive."
+catalog_function = "Portail massif → démons + flammes + corruption."
+catalog_visual = "Portail géant, démons, flammes, corruption massive."
+catalog_animation = "Ouverture → invasion → fermeture."
+catalog_vfx = "Portail, démons, flammes, corruption, terrain."
+catalog_sound = "Ouverture apocalyptique + rires + rugissements."
+catalog_impact = "Dégâts massifs + corruption longue."
+catalog_environment = "Terrain corrompu long."
+catalog_upgrades = "Zone, durée, force."
+catalog_interactions = "Chaos (imprévisible), Vide (plus absurde)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Apocalypse infernale"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2450"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["skull", "fire"]
+}
+source_commit = "08c7b12"

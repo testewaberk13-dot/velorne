@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "amon_pretre_dechu"
+display_name = "Amon, prêtre déchu"
+role = "cahier"
+tile = Vector2(240.5, 396.5)
+zone = ""
+source_look = "npc_runemaster"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Amon, prêtre déchu",
+"dir": 2.0,
+"x": 7696.0,
+"y": 12688.0
+}

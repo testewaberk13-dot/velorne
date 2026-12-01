@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "kaelen_maitresse_d_armes"
+display_name = "Kaelen, maîtresse d'armes"
+role = "master"
+tile = Vector2(33.5, 54.5)
+zone = ""
+source_look = "npc_m_epee"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"style": "epee",
+"x": 1072.0,
+"y": 1744.0
+}

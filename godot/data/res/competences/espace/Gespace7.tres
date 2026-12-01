@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace7"
+family = "espace"
+slot = "C7"
+display_name = "Rayon spatial"
+role = "Rayon — perforant"
+description = "Un rayon cyan et magenta traverse tous les ennemis alignés et leur inflige des dégâts continus."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Rayon qui traverse l’espace et les ennemis."
+catalog_mechanic = "Rayon. Perforation + possible téléportation."
+catalog_function = "Rayon spatial."
+catalog_visual = "Rayon bleu-noir, étoiles, traînée."
+catalog_animation = "Charge → tir → maintien."
+catalog_vfx = "Étoiles, distorsion, perforation."
+catalog_sound = "Sons cosmiques + rayon."
+catalog_impact = "Perforation + possible téléportation."
+catalog_environment = "Trace."
+catalog_upgrades = "Largeur, durée, force."
+catalog_interactions = "Foudre (plus électrique), Vide (plus fort)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Rayon spatial"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2959"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["beam", "portal"]
+}
+source_commit = "08c7b12"

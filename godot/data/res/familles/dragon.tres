@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/dragon/NM-dragon-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "dragon"
+display_name = "Dragon divin"
+tier = 5
+color = Color(0.909804, 0.811765, 0.478431, 1)
+is_new = true
+element = "arcane"
+category = "legende"
+description = "Souveraineté d'un dragon primordial : présence, souffle originel, incarnation."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Légendaire"
+catalog_signature = "Souveraineté draconique : autorité d'un dragon primordial, présence, souffle originel et maîtrise de l'incarnation. Ce n'est pas une simple addition de Feu, Foudre, Vent, Lumière et Astral."
+catalog_resource = "Souveraineté draconique (0–100), paliers Éveil (0–33), Autorité (34–66), Souveraineté (67–100). Les techniques draconiques alimentent la jauge ; les incarnations et souffles majeurs la dépensent."
+catalog_appearance = "Créer un modèle 3D draconique majestueux, souverain et original, avec une silhouette puissante, des ailes massives, une longue queue, des cornes et des écailles finement travaillées. Palette noble et lumineuse, avec matériaux nacrés, or ancien et accents célestes ; éviter le dragon générique couvert de flammes. Les états partiels doivent faire apparaître progressivement les écailles, griffes, ailes ou attributs draconiques sur le personnage. L'Incarnation du Dragon divin doit utiliser un modèle 3D complet et contrôlable, avec rig de vol, animations de battement, piqué, virage, attaque, atterrissage et transitions. L'ultime hybride doit utiliser un modèle humanoïde-draconique 3D distinct, et non réutiliser simplement le modèle du dragon complet avec une échelle réduite."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.772 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1037"
+extra = {
+"aff": null,
+"rgb": "232,207,122",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

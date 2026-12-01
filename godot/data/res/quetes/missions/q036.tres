@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "item"
+target = "herbe"
+targets = PackedStringArray("herbe")
+count = 3
+text = ""
+hint = "Réunir 3 herbes médicinales pour l'encens"
+choices = Array[Dictionary]([])
+extra = {
+"take": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "p_nid"
+targets = PackedStringArray("p_nid")
+count = 1
+text = "La clochette tinte. Un long silence… puis une panthère sort des fougères, s'approche, et pose sa tête contre ta main."
+hint = "Retourner au nid et faire tinter la clochette"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Vaëlys, éclaireuse de Sangvert"
+targets = PackedStringArray("Vaëlys, éclaireuse de Sangvert")
+count = 1
+text = "Elles se sont couchées autour du nid, comme avant. Tu viens de faire ce que les Gardiens du Vivant cherchaient depuis des années. Sylva serait fière."
+hint = "Revenir voir Vaëlys"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q036"
+kind = "mission"
+arc = "a5"
+number = 36
+quest_type = "Événement"
+display_name = "Celle qui attend"
+giver = "Vaëlys, éclaireuse de Sangvert"
+level = 32
+requirement = ""
+context = "Une clochette nettoyée et des herbes apaisantes pourraient rendre aux panthères leur calme, sans combat."
+trigger = "Vaëlys a nettoyé la clochette de Sylva."
+intro = "J'ai gratté la cire : la clochette tinte de nouveau. Apporte-moi <b>3 herbes médicinales</b> pour l'encens, puis va au <b>nid</b> et fais-la tinter. Si j'ai raison, elles viendront à toi — sans griffes."
+goal = "Apaiser les panthères d'ombre sans les combattre."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les bêtes de Vélorne peuvent retrouver leur calme."
+events = "Aucun combat : la mission se résout par le lien."
+outro = "Les panthères redeviennent paisibles autour du nid."
+consequences = "Fin de l'arc « Créatures et liens » (première partie)."
+link = "Conclusion de l'arc 5."
+reward = {
+"gold": 2400.0,
+"items": [["eclat_exception", 1.0]],
+"rel": ["Vaëlys, éclaireuse de Sangvert", 80.0],
+"rep": ["vivant", 200.0],
+"ws": "pantheres_apaisees",
+"xp": 6000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q035')"
+}
+}

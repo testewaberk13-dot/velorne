@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmetal4"
+family = "metal"
+slot = "C4"
+display_name = "Main magnétique"
+role = "Attraction — déséquilibre"
+description = "Un anneau magnétique attire tous les ennemis vers son centre et les déséquilibre."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.415686, 0.454902, 0.509804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Attraction d’objets métalliques et déséquilibre."
+catalog_mechanic = "Attraction. Déplacement d’objets + perturbation cibles équipées."
+catalog_function = "Anneau magnétique + particules métalliques convergentes."
+catalog_visual = "Anneau, particules de métal, lignes de force."
+catalog_animation = "Activation → attraction → relâchement."
+catalog_vfx = "Particules, distorsion magnétique."
+catalog_sound = "Bourdonnement magnétique."
+catalog_impact = "Déséquilibre."
+catalog_environment = "Objets attirés."
+catalog_upgrades = "Force, rayon, durée."
+catalog_interactions = "Foudre (très fort), Gravité (synergie)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Main magnétique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1008"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "metal",
+"ic": ["magnet"]
+}
+source_commit = "08c7b12"

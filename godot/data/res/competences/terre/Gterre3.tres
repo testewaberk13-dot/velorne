@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre3"
+family = "terre"
+slot = "C3"
+display_name = "Faille sismique"
+role = "Fissure en ligne — déséquilibre"
+description = "Une fissure profonde traverse le terrain, ouvre le sol et projette débris et poussière."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Fissure qui traverse et frappe."
+catalog_mechanic = "Attaque en ligne. Dégâts + déséquilibre + ouverture terrain."
+catalog_function = "Sol se sépare avec projection de poussière."
+catalog_visual = "Fissure profonde, poussière, débris."
+catalog_animation = "Propagation → impact → fermeture partielle."
+catalog_vfx = "Onde de poussière, débris."
+catalog_sound = "Craquement long + impact."
+catalog_impact = "Déséquilibre."
+catalog_environment = "Fissure temporaire."
+catalog_upgrades = "Longueur, largeur, profondeur."
+catalog_interactions = "Lave (magma dans la faille), Glace (plus fragile)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Faille sismique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.723"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["bolt", "rune"]
+}
+source_commit = "08c7b12"

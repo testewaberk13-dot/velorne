@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "squelette_gele"
+targets = PackedStringArray("squelette_gele")
+count = 5
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "archers"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Archers gelés"
+giver = "neige"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Des squelettes gelés tirent depuis le brouillard. Détruis-en <b>5</b>."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 600.0,
+"items": [["mithril", 1.0]],
+"xp": 360.0
+}
+lore_status = "PROPOSITION"
+extra = {}

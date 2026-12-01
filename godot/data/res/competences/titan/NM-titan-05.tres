@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-titan-05"
+family = "titan"
+slot = "C5"
+display_name = "Saisie du géant"
+role = "Saisir et projeter"
+description = "Saisit un ennemi de taille compatible, le soulève et le projette ; les ennemis lourds et boss encaissent un coup de paume à la place."
+mana_cost = 26
+cooldown_s = 11.0
+color = Color(0.262745, 0.219608, 0.298039, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Saisit un ennemi de taille compatible, le soulève et le projette dans une direction choisie. Les ennemis lourds et boss ne sont pas attrapés ; ils encaissent un coup de paume à la place."
+catalog_visual = "Main gigantesque, animation de prise lisible et fenêtre d'évasion."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Saisie du géant"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.212"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "titan",
+"ic": ["hand"],
+"no": 5.0,
+"raw": {
+"__fn__": "(P, E) => { const t = nmTarget(P, E, 70); if (!t) { toast('Rien à saisir à portée', p()[3]); return; } sfx(F + '_c');
+        if (nmIsBig(t)) { nmHit(P, t, E, 1.2, { kb: 0 }); ring(t.x, t.y, 30, p()[3], 0.3, 3); return; }
+        t.rootT = Math.max(t.rootT || 0, 0.5); later(() => { if (t.dead) return; const a = P.aim; let d = 90; while (d > 10 && !lineClear(t.x, t.y, t.x + Math.cos(a) * d, t.y + Math.sin(a) * d)) d -= 10; t.x += Math.cos(a) * d; t.y += Math.sin(a) * d; shake(6); sfx(F + '_i'); nmHit(P, t, E, 1.4, { kb: 40 }); nmAoe(P, t.x, t.y, 34, E, 0.5, { kb: 90 }); ring(t.x, t.y, 36, p()[3], 0.35, 3); }, 380); }"
+}
+}
+source_commit = "08c7b12"

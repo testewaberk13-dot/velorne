@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gterre10"
+family = "terre"
+slot = "ULT"
+display_name = "Colère du monde"
+role = "Ultime — failles, piliers et éboulements"
+description = "Le terrain se fracture, des piliers jaillissent et des éboulements s'abattent : dégâts massifs, contrôle et terrain transformé."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.419608, 0.290196, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Succession de failles, piliers et éboulements."
+catalog_mechanic = "Ultime. Dégâts massifs + contrôle + transformation du terrain."
+catalog_function = "Terrain se fracture → soulèvement massif."
+catalog_visual = "Fractures progressives, piliers, éboulements."
+catalog_animation = "Propagation des failles → soulèvement → éboulements."
+catalog_vfx = "Secousse, poussière massive, débris."
+catalog_sound = "Grondement apocalyptique."
+catalog_impact = "Contrôle total."
+catalog_environment = "Terrain entièrement transformé temporairement."
+catalog_upgrades = "Zone, durée, force."
+catalog_interactions = "Lave (éruption), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Colère du monde"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.814"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "terre",
+"ic": ["meteor", "column"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,141 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+status = "root"
+duration_s = 2.9
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 4
+magic = true
+extra = {
+"boss_release_s": 1.5,
+"role": "chaines",
+"root_refresh_s": 0.15,
+"root_start_s": 0.3,
+"search_radius_m": 3.125,
+"tick_mult": 0.22,
+"tick_s": 0.5,
+"tick_start_s": 0.5
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+radius_m = 0.8125
+duration_s = 0.0
+tick_s = 0.0
+offset_m = 0.0
+damage_mult = 0.8
+element = "feu"
+delay_s = 2.78
+max_targets = 0
+magic = true
+extra = {
+"kb": 120.0,
+"role": "rupture"
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_2")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
+
+[resource]
+script = ExtResource("ext_4")
+id = "F6"
+family = "feu"
+slot = "C6"
+display_name = "Chaînes pyriques"
+role = "Contrôle de zone (2,8 s)"
+description = "Des serpents de flammes jaillissent du sol, s'enroulent autour de jusqu'à 4 ennemis et les immobilisent en les brûlant avant de rompre dans une explosion."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.478431, 0.164706, 0.0627451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7")])
+has_code_effect = false
+catalog_concept = "Serpents de feu qui surgissent et enchaînent les ennemis."
+catalog_mechanic = "Contrôle de zone. Immobilise plusieurs ennemis 2,5-3 s + brûlure."
+catalog_function = "Chaînes sortent du sol → s’enroulent → se brisent."
+catalog_visual = "Chaînes de flammes vivantes, maillons qui pulsent, braises qui tombent."
+catalog_animation = "Sol s’illumine → serpents jaillissent et s’enroulent → rupture explosive."
+catalog_vfx = "Liens visuels entre cibles, distorsion, cendres."
+catalog_sound = "Sifflements de chaînes + tension + rupture."
+catalog_impact = "Immobilisation + silhouette enflammée."
+catalog_environment = "Traces de chaînes scorched."
+catalog_upgrades = "Plus de cibles, durée, explosion à la rupture."
+catalog_interactions = "Sang (drain), Ombre (semi-invisibles)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Chaînes pyriques"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.82"
+source_code = "cast(P, E) {
+      sfx('fb_chain'); let targets = G.enemies.filter(e => !e.dead && dist(E.tx, E.ty, e.x, e.y) < 100).sort((a, b) => dist(E.tx, E.ty, a.x, a.y) - dist(E.tx, E.ty, b.x, b.y)).slice(0, 4);
+      const deco = targets.length === 0; if (deco) targets = [{ x: E.tx - 14, y: E.ty, dead: false, def: { r: 8 }, fake: true }, { x: E.tx + 14, y: E.ty + 4, dead: false, def: { r: 8 }, fake: true }];
+      const LIFE = 2.9; let tick = 0, burst_ = false; const seed = rnd(0, 9);
+      mfx({ life: LIFE, x: E.tx, y: E.ty, big: true, passes: ['ground', 'glow'],
+        upd(o, dt) {
+          tick -= dt; const alive = targets.filter(e => !e.dead);
+          if (o.t > 0.3) for (const e of alive) if (!e.fake) { if (e.def.boss && o.t > 1.5) continue; e.rootT = Math.max(e.rootT || 0, 0.15); }
+          if (o.t > 0.5 && tick <= 0) { tick = 0.5; for (const e of alive) if (!e.fake) fireHit(P, e, E.base(0.22), { kb: 0 }, false); }
+          for (const e of alive) if (o.t > 0.3 && Math.random() < 0.3) part(e.x + rnd(-8, 8), e.y - rnd(0, 30), { col: fcol(), rise: 30, life: 0.45, size: 2, add: true });
+          if (o.t > 0.3 && o.t < 0.36) sfx('fb_chain');
+          if (!burst_ && o.t >= LIFE - 0.12) { burst_ = true; sfx('fb_snap'); shake(5); for (const e of alive) { ring(e.x, e.y, 30, '#ffb35a', 0.3, 3); boomRays(e.x, e.y, 28, 0.28); if (!e.fake) fireArea(P, e.x, e.y, 26, E.base(0.8), { kb: 120 }); embers(e.x, e.y, 5, 90, 150); scorch(e.x, e.y, 16, 8, 2.5, 1); } }
+        },
+        draw(o, ctx, cx, cy, pass) {
+          const alive = targets.filter(e => !e.dead); const grow = clamp((o.t - 0.3) / 0.4, 0, 1), pre = clamp(o.t / 0.3, 0, 1), endK = o.t > LIFE - 0.2 ? Math.max(0, (LIFE - o.t) / 0.2) : 1;
+          for (const e of alive) {
+            const x = e.x - cx, y = e.y - cy;
+            if (pass === 'ground') { ctx.globalAlpha = 0.5 * pre * endK; ctx.fillStyle = '#ff6a1a'; ctx.beginPath(); ctx.ellipse(x, y, 16 + grow * 4, 8, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 0.5; ctx.fillStyle = '#1a0c08'; ctx.beginPath(); ctx.ellipse(x, y, 10, 5, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; continue; }
+            if (grow <= 0) continue;
+            for (let s = 0; s < 2; s++) { // deux serpents entrelacés
+              const n = Math.floor(22 * grow * endK); let px_ = null, py_ = null;
+              for (let j = 0; j < n; j++) {
+                const u = j / 22, ang = o.t * (3.4 + s * 0.6) + u * 10 + s * Math.PI + seed, rad = 13 * (1 - 0.25 * u), z = 2 + u * 34;
+                const xx = x + Math.cos(ang) * rad, yy = y + Math.sin(ang) * rad * 0.55 - z;
+                if (px_ !== null) { pxLine(ctx, px_, py_, xx, yy, '#c23a12', 4); pxLine(ctx, px_, py_, xx, yy, '#ff9a2a', 2); }
+                if (j % 4 === 2) { ctx.fillStyle = '#ffd24a'; ctx.fillRect(Math.round(xx - 2), Math.round(yy - 2), 4, 4); ctx.fillStyle = '#5a1608'; ctx.fillRect(Math.round(xx - 1), Math.round(yy - 1), 2, 2); }
+                px_ = xx; py_ = yy;
+              }
+              if (n > 4) flameTongue(ctx, px_, py_ + 1, 9, 3, o.t, seed + s);
+            }
+            glow(ctx, x, y - 16, 28, '255,110,30', 0.3 * endK);
+          }
+          if (pass === 'glow') for (let i = 0; i + 1 < alive.length; i++) { // maillons entre les cibles
+            const a = alive[i], b = alive[i + 1]; const n = Math.floor(8 * grow * endK);
+            for (let j = 1; j < n; j++) { const u = j / 8, xx = lerp(a.x, b.x, u) - cx, yy = lerp(a.y, b.y, u) - cy - 14 + Math.sin(u * 3.14) * 8 + Math.sin(o.t * 8 + j) * 1.5; ctx.fillStyle = j % 2 ? '#ffb43a' : '#ff6a1a'; ctx.fillRect(Math.round(xx - 2), Math.round(yy - 1), 4, 3); }
+          }
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { for (let i = 0; i < 3; i++) { c.strokeStyle = '#ff9a2a'; c.lineWidth = 3; c.strokeRect(6 + i * 7, 12 + (i % 2) * 5, 8, 6); c.strokeStyle = '#ffe08a'; c.lineWidth = 1; c.strokeRect(7.5 + i * 7, 13.5 + (i % 2) * 5, 5, 3); } R_(c, '#ff6a1a', 4, 22, 5, 7); R_(c, '#ffb43a', 5, 20, 3, 5); R_(c, '#ff6a1a', 22, 5, 5, 7); R_(c, '#ffb43a', 23, 4, 3, 5); }"
+}
+}
+source_commit = "08c7b12"

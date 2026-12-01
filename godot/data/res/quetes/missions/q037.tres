@@ -1,0 +1,79 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_squelette"
+targets = PackedStringArray("p_squelette")
+count = 1
+text = "Des noms d'enfants gravés, et un plus récent, d'une main tremblante : « Elles ne chantent plus. »"
+hint = "Examiner le squelette de baleine sur la grève"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "n_mer_interieure"
+targets = PackedStringArray("n_mer_interieure")
+count = 1
+text = "L'eau est calme, trop calme. Pas un chant. Au loin, sur une falaise, une conque de pierre résonne d'un chant étranger, grinçant."
+hint = "Atteindre la Mer Intérieure, au bout du fjord"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["baleines", "Un chant étranger a chassé les baleines de la Mer Intérieure."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Olyss la baleinière"
+targets = PackedStringArray("Olyss la baleinière")
+count = 1
+text = ""
+hint = "Revenir voir Olyss"
+choices = Array[Dictionary]([])
+extra = {
+"say": {
+"__fn__": "() => narrDone('q024') ? 'Le chant de l\\'archipel… tu l\\'as déjà fait taire ? Alors c\\'en était l\\'écho. Les baleines reviendront. Je les vois déjà, au large.' : 'Un chant… comme celui des Sirènes. Si quelqu\\'un fait taire ce qui chante dans l\\'archipel, les baleines reviendront. Je l\\'espère.'"
+}
+}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q037"
+kind = "mission"
+arc = "a5"
+number = 37
+quest_type = "Mystère"
+display_name = "Les baleines égarées"
+giver = "Olyss la baleinière"
+level = 50
+requirement = ""
+context = "Des baleines s'échouent sur la grève du fjord. Olyss, qui les chasse depuis l'enfance, refuse de croire au hasard."
+trigger = "Olyss contemple une baleine échouée, sans son harpon."
+intro = "Je chasse les baleines, oui. Mais je ne les laisse pas mourir sur le sable. Elles fuient quelque chose. Va voir le <b>squelette de baleine</b> sur la grève, puis la <b>Mer Intérieure</b>, au bout du fjord : c'est là qu'elles devraient être."
+goal = "Comprendre pourquoi les baleines fuient la Mer Intérieure."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les baleines fuient le même chant que celui de la conque de Nérissa."
+events = "Exploration du fjord."
+outro = "Olyss range son harpon pour la saison."
+consequences = "Les baleines reviennent si la conque est apaisée (Q024)."
+link = "Relie les créatures à l'arc des Peuples de la mer."
+reward = {
+"gold": 3200.0,
+"items": [["potion", 4.0]],
+"rel": ["Olyss la baleinière", 60.0],
+"rep": ["vivant", 120.0],
+"xp": 8000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q019')"
+}
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere8"
+family = "lumiere"
+slot = "C8"
+display_name = "Pluie de pureté"
+role = "Zone — soigne et blesse (5 s)"
+description = "Une pluie dorée tombe : elle brûle les ennemis et te soigne si tu restes dedans."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Pluie de lumière qui soigne les alliés et brûle les ennemis."
+catalog_mechanic = "Zone. Soin alliés + dégâts ennemis + purification."
+catalog_function = "Pluie de lumière."
+catalog_visual = "Pluie blanc-or, particules, flashs."
+catalog_animation = "Apparition → pluie → fin."
+catalog_vfx = "Particules, flashs, purification/soin."
+catalog_sound = "Chœur + pluie de lumière."
+catalog_impact = "Soin + dégâts."
+catalog_environment = "Zone de lumière."
+catalog_upgrades = "Densité, soin, dégâts."
+catalog_interactions = "Nature (plus fort), Eau (plus large)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Pluie de pureté"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2564"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["drop", "sun"]
+}
+source_commit = "08c7b12"

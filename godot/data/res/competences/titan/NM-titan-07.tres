@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-titan-07"
+family = "titan"
+slot = "C7"
+display_name = "Frappe sonique"
+role = "Rayon de choc instantané"
+description = "Un coup porté à vitesse colossale crée une ligne de choc instantanée qui traverse tout sur une grande distance."
+mana_cost = 26
+cooldown_s = 12.0
+color = Color(0.262745, 0.219608, 0.298039, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 16
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "[PROPOSITION] Un coup porté à une vitesse colossale crée instantanément une ligne de choc qui traverse tout sur une grande distance."
+catalog_visual = "[PROPOSITION] Mouvement à peine visible, ligne de choc blanche instantanée, air déchiré et poussière qui suit avec un temps de retard ; détonation sèche."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Concentre la masse dans un membre pendant un bref instant. Le prochain coup de ce membre gagne portée d'impact et puissance, au prix d'une récupération plus longue.",
+"visual": "Muscles contractés, distorsion d'air autour du membre."
+},
+"nom_document": "Compression musculaire",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.224"
+}
+catalog_name = "Compression musculaire"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.224"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "titan",
+"ic": ["bolt", "fist"],
+"no": 7.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F3, 16); beam({ len: 340, w: 16, dur: 0.25, tick: 0.08, mult: 0.75 * k, kb: 160, delay: 0.05 })(P, E); shake(6); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

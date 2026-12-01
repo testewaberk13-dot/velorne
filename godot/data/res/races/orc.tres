@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="RaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/race_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "orc"
+display_name = "Orc"
+origin = "Venus des steppes au-delà des montagnes, les clans orcs vénèrent la force et l'honneur au combat. Tous ne suivent pas Grakhul : certains ont rejoint Brumeval pour le combattre."
+resistances = {
+"arcane": -0.1,
+"poison": 0.15,
+"terre": 0.1
+}
+traits = PackedStringArray("PV +24, attaque physique +4, défense physique +2", "Insensible aux reculs lors des attaques lourdes", "Les coups critiques soignent 2 % des PV")
+weaknesses = PackedStringArray("Faiblesse à l\'arcane (−10 %). Mana −12.")
+extra = {
+"active": {
+"cd": 60.0,
+"desc": "Pendant 8 s : attaque +30 %, insensible aux reculs et aux étourdissements.",
+"id": "rage",
+"n": "Rage sanguinaire"
+},
+"beard": true,
+"faces": {
+"f": ["hd_orc_f"],
+"m": ["hd_orc_m"]
+},
+"flags": {
+"critHeal": 0.02,
+"poiseHeavy": 1.0
+},
+"growth": {
+"atk": 2.6,
+"hp": 15.0,
+"mag": 1.4,
+"mp": 4.0
+},
+"growthText": "Évolue vers la force : +15 PV et +2,6 attaque par niveau, peu de mana.",
+"mods": {
+"atk": 4.0,
+"defP": 2.0,
+"maxhp": 24.0,
+"maxmp": -12.0
+},
+"nose": false,
+"physique": "Peau verte, mâchoire puissante et défenses, carrure massive.",
+"short": "Guerriers des steppes rouges",
+"skins": ["green", "pale_green", "dark_green", "bright_green", "zombie_green", "olive"]
+}

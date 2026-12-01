@@ -1,0 +1,131 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "d2_r1"
+targets = PackedStringArray("d2_r1")
+count = 1
+text = "Les statues montrent toutes le cœur des ruines."
+hint = "Le parvis suspendu"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "d2_r2"
+targets = PackedStringArray("d2_r2")
+count = 1
+text = "« La Couronne d'Aube ne fut pas brisée. Elle fut partagée. » La suite parle de quatre aiguilles : l'Aube, l'Ordre, la Rupture, le Renouveau."
+hint = "La bibliothèque renversée"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["couronne_partagee", "Selon les Ruines d'Aether, la Couronne d'Aube fut partagée, pas brisée."]
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "riddle"
+target = "d2_r3"
+targets = PackedStringArray("d2_r3")
+count = 1
+text = "Quatre aiguilles portent quatre mots. Dans quel ordre les placer ?"
+hint = "L'horloge d'Aether : remettre le temps dans l'ordre de la Création"
+choices = Array[Dictionary]([{
+"key": false,
+"label": "Ordre → Aube → Rupture → Renouveau",
+"result": "L'horloge grince. Des gardiens d'Aether surgissent !"
+}, {
+"key": true,
+"label": "Aube → Ordre → Rupture → Renouveau",
+"result": "Les aiguilles s'alignent. Le Premier Souffle, puis l'ordre d'Aether, la rupture de Nyx, et ce qui renaît. L'horloge se remet à battre."
+}, {
+"key": false,
+"label": "Rupture → Renouveau → Aube → Ordre",
+"result": "Le cadran se fend. Des gardiens d'Aether surgissent !"
+}])
+extra = {
+"fail": {
+"kind": "gardien_aether",
+"n": 2.0
+},
+"opts": [["Ordre → Aube → Rupture → Renouveau", false, "L'horloge grince. Des gardiens d'Aether surgissent !"], ["Aube → Ordre → Rupture → Renouveau", true, "Les aiguilles s'alignent. Le Premier Souffle, puis l'ordre d'Aether, la rupture de Nyx, et ce qui renaît. L'horloge se remet à battre."], ["Rupture → Renouveau → Aube → Ordre", false, "Le cadran se fend. Des gardiens d'Aether surgissent !"]]
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "read"
+target = "d2_r4"
+targets = PackedStringArray("d2_r4")
+count = 1
+text = "La couronne fendue posée sur le trône est un reflet : l'une des parts de la Couronne d'Aube. Son gardien s'éveille."
+hint = "La salle du trône vide"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gardien_trone"
+targets = PackedStringArray("gardien_trone")
+count = 1
+text = ""
+hint = "Vaincre le Gardien du trône"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gardien_trone",
+"n": 1.0,
+"place": "d2_r4"
+}
+}
+
+[sub_resource type="Resource" id="sub_8"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Eshara, archéologue d'Aether"
+targets = PackedStringArray("Eshara, archéologue d\'Aether")
+count = 1
+text = "Une part de la Couronne… partagée, pas brisée. Le médaillon de Bérick, la tombe sans nom, la couronne fendue des échos : ce sont peut-être toutes des parts. Et le Sans-Nom les cherche."
+hint = "Revenir voir Eshara"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "d02"
+kind = "mission"
+arc = "a6"
+number = 102
+quest_type = "Donjon"
+display_name = "Les Ruines d'Aether"
+giver = "Eshara, archéologue d'Aether"
+level = 60
+requirement = ""
+context = "Au cœur des îles flottantes, une cité d'Aether n'a jamais fini de tomber. Eshara veut atteindre sa salle du trône."
+trigger = "Le dernier gardien des îles est tombé : le chemin des ruines est libre."
+intro = "Les <b>Ruines d'Aether</b> ! Parvis, bibliothèque, horloge, salle du trône. Les textes parlent d'une énigme du temps à l'horloge. Ne te trompe pas : l'horloge a des gardiens."
+goal = "Atteindre la salle du trône des Ruines d'Aether."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7"), SubResource("sub_8")])
+discoveries = "La Couronne d'Aube a été partagée en plusieurs parts."
+events = "Donjon : salles, énigme, gardiens, boss."
+outro = "Eshara étudie la part de couronne."
+consequences = "Le fil rouge s'élargit : la Couronne partagée."
+link = "Donjon de l'arc 6, relié au fil rouge et au canon de la Couronne d'Aube."
+reward = {
+"gold": 9000.0,
+"items": [["coeur_eveil", 1.0], ["eclat_exception", 1.0]],
+"rel": ["Eshara, archéologue d'Aether", 80.0],
+"rep": ["archives", 250.0],
+"xp": 24000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q044')"
+}
+}

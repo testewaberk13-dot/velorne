@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque8"
+family = "demoniaque"
+slot = "C8"
+display_name = "Seigneur des abîmes"
+role = "Transformation — ailes, griffes, aura (10 s)"
+description = "Tu prends ta forme démoniaque : ailes, cornes, puissance accrue et aura de corruption qui brûle autour de toi."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Transformation en seigneur démoniaque."
+catalog_mechanic = "Transformation. Puissance ↑ + ailes + griffes + aura de corruption."
+catalog_function = "Transformation complète."
+catalog_visual = "Forme démoniaque, ailes, cornes, flammes, aura."
+catalog_animation = "Transformation → puissance → retour."
+catalog_vfx = "Aura, flammes, corruption."
+catalog_sound = "Rugissement démoniaque."
+catalog_impact = "Puissance + aura."
+catalog_environment = "Zone de corruption."
+catalog_upgrades = "Durée, puissance, aura."
+catalog_interactions = "Chaos (plus chaotique), Sang (plus viscéral)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Seigneur des abîmes"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2424"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["horn", "wing"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-architecte-05"
+family = "architecte"
+slot = "C5"
+display_name = "Baliste instantanée"
+role = "Trois carreaux lourds"
+description = "Une baliste s'assemble en un instant et tire trois carreaux lourds vers la cible."
+mana_cost = 26
+cooldown_s = 11.0
+color = Color(0.352941, 0.266667, 0.188235, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 12
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "[PROPOSITION] Une baliste s'assemble en un instant devant le joueur et tire trois carreaux lourds vers la cible."
+catalog_visual = "[PROPOSITION] Baliste de bois et de fer construite pièce par pièce en accéléré, corde tendue, trois tirs successifs ; la baliste se démonte ensuite."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Installe un treuil entre deux points d'ancrage valides. Le joueur peut se hisser ou tirer un objet léger ; ne permet pas de traverser des zones interdites.",
+"visual": "Câble tendu, manivelle, crochet et animation de traction."
+},
+"nom_document": "Treuil de rappel",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.508"
+}
+catalog_name = "Treuil de rappel"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.508"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "architecte",
+"ic": ["gear", "spear"],
+"no": 5.0,
+"raw": {
+"__fn__": "(P, E) => { nmSpend(P, F7, 12); barrage({ n: 3, gap: 200, spd: 600, life: 0.75, r: 11, mult: 1.0, pierce: 3, look: 'spear', s: 1.4, homing: 2, kb: 160, rand: 0.05 })(P, E); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

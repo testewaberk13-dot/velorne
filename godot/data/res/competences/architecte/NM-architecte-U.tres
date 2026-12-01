@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-architecte-U"
+family = "architecte"
+slot = "ULT"
+display_name = "Citadelle en un souffle"
+role = "Deux remparts, passerelle, lanceur"
+description = "Construit en séquence une petite citadelle temporaire : deux remparts, une passerelle et un dispositif de lancement ; avantage de positionnement, destructible."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.352941, 0.266667, 0.188235, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Construit en séquence une petite citadelle temporaire : deux remparts, une passerelle et un dispositif de lancement. Elle crée un avantage tactique de positionnement, mais peut être détruite et ne piège pas automatiquement les boss."
+catalog_visual = "Assemblage spectaculaire en plusieurs modules avec collisions réelles."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Citadelle en un souffle"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.544"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "destructible, ne piège pas les boss",
+"fam": "architecte",
+"ic": ["column", "star"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const a = P.aim, x = P.x, y = P.y; sfx(F + '_u');
+      later(() => wallAt(x + Math.cos(a) * 40, y + Math.sin(a) * 24, a + Math.PI / 2, 70, { hp: 9, dur: 18 }), 0);
+      later(() => wallAt(x + Math.cos(a + 1.4) * 40, y + Math.sin(a + 1.4) * 24, a + 1.4 + Math.PI / 2, 60, { hp: 9, dur: 18 }), 250);
+      later(() => { const o = P.aim; P.aim = a - 1.4; spanAt(P, 90, { dur: 18 }); P.aim = o; }, 500);
+      later(() => build({ kind: 'bascule', x: x - Math.cos(a) * 20, y: y - Math.sin(a) * 12, r: 12, a, arm: G.t + 0.3, hp: 6, dur: 18 }), 750);
+      later(() => { nmAoe(P, x + Math.cos(a) * 60, y + Math.sin(a) * 36, 50, E, 1.4, { kb: 160 }); shake(6); }, 800); }"
+}
+}
+source_commit = "08c7b12"

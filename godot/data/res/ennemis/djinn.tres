@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "djinn"
+display_name = "Djinn des sables"
+hp = 620
+damage = 64
+speed = 44.0
+xp = 210
+gold_min = 50
+gold_max = 76
+element = "feu"
+ai = "caster"
+resistances = {
+"eau": -0.4,
+"feu": 0.7
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 160.0
+attack_cooldown_s = 2.6
+windup_s = 0.6
+radius = 14.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "spellcast",
+"undead": 1.0
+}

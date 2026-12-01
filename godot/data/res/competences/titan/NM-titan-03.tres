@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-titan-03"
+family = "titan"
+slot = "C3"
+display_name = "Poing projeté"
+role = "Poing de pression à distance"
+description = "Un coup de poing si violent que l'air comprimé part en un poing de pression qui frappe loin et repousse fort."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.262745, 0.219608, 0.298039, 1)
+skill_type = "offensive"
+gain = 5
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "[PROPOSITION] Un coup de poing si violent que l'air comprimé part en un poing de pression : il frappe loin et repousse fortement la cible."
+catalog_visual = "[PROPOSITION] Armé lent puis détente brutale, poing d'air translucide aux contours déformants, onde de choc à l'impact ; lignes d'énergie internes qui s'allument dans le bras."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Le joueur plante ses pieds et devient très difficile à déplacer pendant un court instant. Les dégâts reçus alimentent une partie de l'inertie, mais l'ancrage réduit la mobilité.",
+"visual": "Jambes élargies, muscles contractés, lignes de pression au sol."
+},
+"nom_document": "Ancrage colossal",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.200"
+}
+catalog_name = "Ancrage colossal"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.200"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "titan",
+"ic": ["fist", "wave"],
+"no": 3.0,
+"raw": {
+"__fn__": "(P, E) => { const v = Math.min(nmRes(P, F3), 25); nmSet(P, F3, nmRes(P, F3) - v); PJ({ look: 'fist', s: 1.5 + v / 30, spd: 480, life: 0.75, r: 16, pierce: 3, mult: 1.3 + v / 20, kb: 260, shake: 4 })(P, aimAt(P, E, 380)); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

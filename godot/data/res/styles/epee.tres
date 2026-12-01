@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponStyleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_style_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "epee"
+display_name = "Épée"
+combos = PackedStringArray("slash", "backslash", "halfslash")
+heavy = "slash"
+arc = 1.15
+ranged = false
+technique = "taille_tournoyante"
+description = "Polyvalente : combos en trois coups, peut porter un bouclier en main secondaire."
+extra = {
+"icon": "SabreSteel",
+"offhand": "shield"
+}

@@ -1,0 +1,38 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_malvorak"
+display_name = "Malvorak, Seigneur démon"
+hp = 16000
+damage = 100
+speed = 70.0
+xp = 9000
+gold_min = 1200
+gold_max = 1600
+element = "ombre"
+ai = "boss"
+resistances = {
+"lumiere": -0.4,
+"ombre": 0.7
+}
+is_boss = true
+is_elite = false
+scale = 2.6
+attack_range = 80.0
+attack_cooldown_s = 1.0
+windup_s = 0.45
+radius = 34.0
+source_look = "king_specter"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 14.0,
+"bw": 32.0,
+"demon": 1.0,
+"minion": ["chevalier_demon", "cultiste"],
+"seal": "final",
+"short": "Malvorak"
+}

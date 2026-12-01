@@ -1,0 +1,25 @@
+[  0.63 s] scène chargée : héros (0, 0.000241, 8), 6 ennemis
+[  0.85 s] capture p1_01_00_scene
+[  1.79 s] déplacement clavier : 3.05 m
+[  2.48 s] verrouillage : Mannequin1
+[  3.73 s] capture p1_01_01_F1
+[  6.32 s] F1 Brasier initial        mana  12  touches  1  brûlures  5  dégâts    137  cibles 1  ult après 1
+[  8.10 s] capture p1_01_02_F2
+[ 10.78 s] F2 Danse des flammes      mana  20  touches  4  brûlures  7  dégâts    251  cibles 1  ult après 7
+[ 11.85 s] capture p1_01_03_F3
+[ 14.36 s] F3 Lance ardente          mana  16  touches  1  brûlures  7  dégâts    114  cibles 1  ult après 9
+[ 16.81 s] capture p1_01_04_F4
+[ 19.36 s] F4 Fournaise terrestre    mana  26  touches  9  brûlures  9  dégâts    388  cibles 1  ult après 22
+[ 21.25 s] capture p1_01_05_F5
+[ 23.88 s] F5 Météore incandescent   mana  32  touches  3  brûlures  8  dégâts    254  cibles 1  ult après 27
+[ 25.86 s] capture p1_01_06_F6
+[ 28.46 s] F6 Chaînes pyriques       mana  23  touches  6  brûlures  7  dégâts    217  cibles 1  ult après 36
+[ 30.52 s] capture p1_01_07_F7
+[ 33.30 s] F7 Phénix incandescent    mana  34  touches  1  brûlures  9  dégâts    167  cibles 1  ult après 37
+[ 34.93 s] capture p1_01_08_F8
+[ 37.52 s] F8 Fourreau solaire       mana  18  touches  6  brûlures  6  dégâts    185  cibles 1  ult après 46
+[ 39.74 s] capture p1_01_09_F9
+[ 42.70 s] F9 Cœur du volcan         mana  28  touches  8  brûlures  7  dégâts    276  cibles 1  ult après 58
+[ 46.24 s] capture p1_01_10_F10
+[ 49.00 s] F10 Soleil dévorant        mana   0  touches  7  brûlures 21  dégâts   1082  cibles 3  ult après 10
+[ 49.21 s] capture p1_01_11_fin

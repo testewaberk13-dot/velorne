@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "yrsa_dresseuse_de_lynx"
+display_name = "Yrsa, dresseuse de lynx"
+role = "stable2"
+tile = Vector2(206.5, 60.5)
+zone = ""
+source_look = "npc_relic"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"mounts": ["lynx"],
+"x": 6608.0,
+"y": 1936.0
+}

@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnecromancie5"
+family = "necromancie"
+slot = "C5"
+display_name = "Chaînes de la mort"
+role = "Contrôle — immobilise + drain"
+description = "Des chaînes d'os et d'esprit entravent les ennemis, leur drainent la vie et te soignent."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.290196, 0.415686, 0.0705882, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Chaînes qui lient et drainent la vie vers les morts."
+catalog_mechanic = "Contrôle. Immobilisation + drain + soin des invocations."
+catalog_function = "Chaînes osseuses/éthérées."
+catalog_visual = "Chaînes d’os et d’esprit, vert putride."
+catalog_animation = "Apparition → enroulement → drain → rupture."
+catalog_vfx = "Drain, particules, lumière putride."
+catalog_sound = "Grincements + drain."
+catalog_impact = "Immobilisation + drain."
+catalog_environment = "Traces."
+catalog_upgrades = "Nombre, drain, durée."
+catalog_interactions = "Âmes (plus fort), Sang (plus viscéral)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Chaînes de la mort"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2113"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "necromancie",
+"ic": ["chain", "skull"]
+}
+source_commit = "08c7b12"

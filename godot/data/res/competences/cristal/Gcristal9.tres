@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal9"
+family = "cristal"
+slot = "C9"
+display_name = "Forme cristalline"
+role = "Transformation — défense ↑ + éclats (10 s)"
+description = "Ton corps se couvre de facettes de cristal : forte défense, épines qui renvoient les coups et éclats en orbite."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Transformation en être de cristal."
+catalog_mechanic = "Transformation. Défense ↑ + attaques de cristal + réfraction."
+catalog_function = "Corps de cristal."
+catalog_visual = "Forme cristalline, reflets, facettes."
+catalog_animation = "Transformation → puissance → retour."
+catalog_vfx = "Reflets, lumière, facettes."
+catalog_sound = "Tintements + solidification."
+catalog_impact = "Défense + attaques."
+catalog_environment = "Fragments."
+catalog_upgrades = "Durée, défense, attaques."
+catalog_interactions = "Métal (plus solide), Glace (plus froid)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Forme cristalline"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3257"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["gem", "shield"]
+}
+source_commit = "08c7b12"

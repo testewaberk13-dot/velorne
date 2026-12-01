@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="RaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/race_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "lezard"
+display_name = "Homme-lézard"
+origin = "Les hommes-lézards habitent les marais du sud. Leur sang froid et leurs écailles les rendent endurants ; leur régénération est légendaire. Certains clans servent de mercenaires."
+resistances = {
+"eau": 0.15,
+"glace": -0.2,
+"poison": 0.25
+}
+traits = PackedStringArray("Régénération +0,6 PV/s", "Écailles : défense physique +3", "Résistance aux altérations +10 %")
+weaknesses = PackedStringArray("Faiblesse au froid : glace −20 %.")
+extra = {
+"active": {
+"cd": 70.0,
+"desc": "Soigne 30 % des PV en 5 s et purge le poison.",
+"id": "mue",
+"n": "Mue régénératrice"
+},
+"beard": false,
+"faces": {
+"f": ["hd_liz_f"],
+"m": ["hd_liz_m"]
+},
+"flags": {
+"regenPerLvl": 0.05
+},
+"growth": {
+"atk": 2.1,
+"hp": 13.0,
+"mag": 1.8,
+"mp": 5.0
+},
+"growthText": "Évolue vers l'endurance : régénération +0,05 PV/s par niveau.",
+"mods": {
+"defP": 3.0,
+"maxhp": 12.0,
+"regenHp": 0.6,
+"statusRes": 0.1
+},
+"nose": false,
+"physique": "Tête reptilienne, écailles, queue, yeux jaunes.",
+"short": "Peuple des marais de Vasebrume",
+"skins": ["green", "dark_green", "bright_green", "pale_green", "blue", "bronze", "taupe"],
+"tail": "tail_lizard"
+}

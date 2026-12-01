@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Geau5"
+family = "eau"
+slot = "C5"
+display_name = "Marée déferlante"
+role = "Vague frontale — recul puissant"
+description = "Un mur d'eau haute avance, emporte tout sur son passage et laisse un sol trempé."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.0588235, 0.372549, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Vague massive qui avance et emporte."
+catalog_mechanic = "Attaque frontale de zone. Recul puissant + déplacement d’objets."
+catalog_function = "Mur d’eau animé se forme et avance."
+catalog_visual = "Vague haute avec écume, débris, reflets."
+catalog_animation = "Formation du mur → avancée puissante → écrasement + retrait."
+catalog_vfx = "Écume, projections, déformation du sol temporaire."
+catalog_sound = "Rugissement de vague + impact lourd + clapotis."
+catalog_impact = "Recul fort + animation emportée."
+catalog_environment = "Sol trempé + objets déplacés."
+catalog_upgrades = "Hauteur, force, longueur."
+catalog_interactions = "Terre (emporte plus de débris), Lave (vapeur explosive)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Marée déferlante"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.205"
+source_code = "(P, E) => {
+  const o = Object.assign({ spd: 210, len: 230, w: 52, mult: 1, kb: 150, thick: 22, life: 1.4 }, o0); const p = PALS[E.fam]; sfx(E.fam + '_c'); const a = E.a, hit = new Set(); const x0 = P.x + Math.cos(a) * 14, y0 = P.y + Math.sin(a) * 8;
+  mfx({ life: o.life, x: x0, y: y0, big: 1, passes: PS(E, o.passes || ['ground', 'glow']), d: 0,
+    upd(m, dt) {
+      m.d += o.spd * dt; m.x = x0 + Math.cos(a) * m.d; m.y = y0 + Math.sin(a) * m.d; addLight(m.x, m.y - 10, 70, rgbOf(p[2]), 0.8);
+      if (m.d > o.len || dirSolid(m.x, m.y)) { m.dead = true; if (o.onEnd) o.onEnd(P, E, m); return; }
+      const c = Math.cos(a), s = Math.sin(a); for (const e of G.enemies) if (!e.dead) { const dx = e.x - m.x, dy = e.y - m.y, u = dx * c + dy * s, v = -dx * s + dy * c; if (Math.abs(v) < o.w && Math.abs(u) < o.thick) { if (!hit.has(e)) { hit.add(e); hitE(P, e, E.base(o.mult), E, o.st, { kb: 0, fx: o.fx }); sfx(E.fam + '_i'); } e.kbx += c * o.kb * 0.15; e.kby += s * o.kb * 0.15; } }
+      if (o.upd) o.upd(P, E, m, dt);
+    },
+    draw(m, ctx, cx, cy, pass) { o.draw(ctx, m.x - cx, m.y - cy, m, pass, p, { a, w: o.w, d: m.d, len: o.len }); } });
+}"
+extra = {
+"fam": "eau",
+"ic": ["wave", "wave"]
+}
+source_commit = "08c7b12"

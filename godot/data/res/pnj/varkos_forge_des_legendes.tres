@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "varkos_forge_des_legendes"
+display_name = "Varkos, forge des légendes"
+role = "cahier"
+tile = Vector2(144.5, 468.5)
+zone = ""
+source_look = "npc_smith"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"cahier": "Varkos, forge des légendes",
+"dir": 2.0,
+"x": 4624.0,
+"y": 14992.0
+}

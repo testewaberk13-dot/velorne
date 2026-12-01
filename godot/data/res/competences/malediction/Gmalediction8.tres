@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmalediction8"
+family = "malediction"
+slot = "C8"
+display_name = "Invocation du bourreau"
+role = "Invocation — exécute les maudits (10 s)"
+description = "Un bourreau encapuchonné s'attaque aux ennemis maudits et achève ceux qui sont presque morts."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.478431, 0.101961, 0.541176, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bourreau spectral qui exécute les marqués."
+catalog_mechanic = "Invocation. Cible les ennemis marqués + exécution."
+catalog_function = "Apparition d’un bourreau maudit."
+catalog_visual = "Silhouette sombre, hache, runes."
+catalog_animation = "Apparition → exécutions → dissipation."
+catalog_vfx = "Runes, lumière sombre, exécutions."
+catalog_sound = "Chant + impacts d’exécution."
+catalog_impact = "Exécutions sur marqués."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Durée, force, multi-exécutions."
+catalog_interactions = "Ombre (plus sombre), Démoniaque (plus cruel)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Invocation du bourreau"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2016"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "malediction",
+"ic": ["axe", "skull"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "maelle_la_marchande"
+display_name = "Maëlle la marchande"
+role = "shop"
+tile = Vector2(55.1, 61.6)
+zone = ""
+source_look = "npc_merchant"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"x": 1763.2,
+"y": 1971.2
+}

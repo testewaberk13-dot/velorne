@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "boss_cote"
+targets = PackedStringArray("boss_cote")
+count = 1
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q018"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Q018 — Le capitaine qui ne meurt pas"
+giver = "cote"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Le <b>Capitaine Morne</b> commande les noyés depuis l'épave à l'est du port. Libère la baie."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 1500.0,
+"items": [["mithril", 2.0]],
+"xp": 2500.0
+}
+lore_status = "PROPOSITION"
+extra = {}

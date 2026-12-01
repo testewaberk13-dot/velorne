@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/eau/Geau10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "eau"
+display_name = "Eau"
+tier = 1
+color = Color(0.309804, 0.639216, 1, 1)
+is_new = false
+element = "eau"
+category = "elem"
+description = "Les flots qui repoussent, ralentissent et emportent."
+ultimate_name = "Déluge"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Mouvement, pression, courants, marées, fluidité, adaptation. Matière fluide, lourde et puissante. Pas d’explosions principales."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.149"
+extra = {
+"aff": "glace",
+"rgb": "79,163,255",
+"spells": [{
+"cd": 3.0,
+"d": "Un trait d'eau sous pression qui repousse et ralentit.",
+"k": "proj",
+"kb": 160.0,
+"mp": 14.0,
+"n": "Javelot d'eau",
+"p": 1.0,
+"st": "slow"
+}, {
+"cd": 6.0,
+"d": "Un geyser projette les ennemis en l'air et les étourdit.",
+"fx": "torrentacle",
+"k": "burst",
+"mp": 20.0,
+"n": "Geyser",
+"p": 1.25,
+"r": 44.0,
+"st": "stun"
+}, {
+"cd": 9.0,
+"d": "Une vague déferle autour de toi et repousse tout.",
+"k": "nova",
+"kb": 320.0,
+"mp": 24.0,
+"n": "Marée",
+"p": 0.9,
+"r": 80.0,
+"st": "slow"
+}]
+}

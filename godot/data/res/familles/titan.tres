@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/titan/NM-titan-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "titan"
+display_name = "Titan"
+tier = 4
+color = Color(0.541176, 0.470588, 0.596078, 1)
+is_new = true
+element = "physique"
+category = "transfo"
+description = "Masse, inertie, ancrage et force physique : le corps devient un colosse vivant."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — transformation"
+catalog_signature = "Contrôle de la masse corporelle, de l'inertie, de l'ancrage et de la force physique. Aucun contrôle de roche, de magma ou de terrain. Le joueur devient un colosse vivant, pas un golem."
+catalog_resource = "Inertie (0–100). Les déplacements et charges construisent l'élan ; les changements brusques de direction le dissipent. Les attaques lourdes dépensent l'inertie."
+catalog_appearance = "Transformation 3D du joueur en une forme humanoïde gigantesque, dense et puissante. Anatomie massive, épaules très larges, bras imposants, jambes épaisses, mains lourdes, proportions qui communiquent le poids et l'inertie. La matière corporelle ne doit pas être simplement de la roche : privilégier une peau surnaturelle dense, des plaques organiques ou minérales discrètes et des lignes d'énergie internes. Chaque pas doit transmettre le poids par l'animation, le son, la poussière et une réaction maîtrisée du décor. Les attaques doivent être lentes à engager mais très impactantes, avec anticipation lisible. Le modèle doit avoir des variantes d'animation selon la vitesse, l'inertie et les changements de direction ; éviter une sensation de personnage normal simplement agrandi."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.180 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1005"
+extra = {
+"aff": null,
+"rgb": "138,120,152",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

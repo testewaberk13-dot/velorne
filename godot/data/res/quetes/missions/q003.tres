@@ -1,0 +1,81 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_souche"
+targets = PackedStringArray("p_souche")
+count = 1
+text = "Un cercle brisé, tracé à la cendre. Derrière toi, la brume s'épaissit…"
+hint = "Trouver la souche noire, quelque part entre l'étang et le vieux cimetière (au nord-ouest)"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["cercle", "Le symbole du cercle brisé a été tracé sur la souche noire."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "sans_visage"
+targets = PackedStringArray("sans_visage")
+count = 1
+text = ""
+hint = "Affronter l'homme sans visage"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "sans_visage",
+"n": 1.0,
+"place": "p_souche"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "torven"
+targets = PackedStringArray("torven")
+count = 1
+text = "Il s'est dissous en brume quand tu l'as frappé ? Et il a laissé ça — un éclat de cire noire. Ce cercle brisé… Grakhul portait le même sur son bouclier. Peut-être que je retournerai couper du bois, finalement. Liora va être contente."
+hint = "Raconter à Torven ce que tu as trouvé"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q003"
+kind = "mission"
+arc = "a1"
+number = 3
+quest_type = "Mystère"
+display_name = "Ce que Torven a vu"
+giver = "torven"
+level = 4
+requirement = ""
+context = "Torven, le bûcheron, a cessé de travailler du jour au lendemain. Il refuse d'expliquer pourquoi."
+trigger = "Son nom figure sur une page du registre. Il accepte de parler à quelqu'un qui n'est pas du village."
+intro = "Tu veux savoir ? Bien. Il y a un mois, je coupais près de la <b>souche noire</b>, entre l'étang et le vieux cimetière. Un homme est sorti de la brume. Il n'avait pas de visage. Il a tracé quelque chose sur l'arbre, puis il m'a regardé — sans yeux, tu comprends ? Je ne retournerai pas là-bas. Toi, peut-être."
+goal = "Trouver la souche noire et découvrir qui est « l'homme sans visage »."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "L'homme sans visage est une forme de brume qui porte le symbole du cercle brisé, comme Grakhul."
+events = "L'homme sans visage apparaît quand on examine la souche."
+outro = "Torven reprend courage."
+consequences = "La souche noire change d'aspect (le symbole est effacé). Torven pourra retourner travailler."
+link = "Relie la brume au cercle brisé, et donc aux porteurs du sceau noir."
+reward = {
+"gold": 120.0,
+"items": [["sceau_lame", 1.0]],
+"rel": ["torven", 50.0],
+"rep": ["garde", 40.0],
+"xp": 220.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q001')"
+}
+}

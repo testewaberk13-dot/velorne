@@ -1,0 +1,73 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "torven"
+targets = PackedStringArray("torven")
+count = 1
+text = "Elle t'a demandé de venir me chercher, hein ? Trente ans que j'attends ce jour. Je ne vais pas reculer devant un arbre."
+hint = "Parler à Torven"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "edran"
+targets = PackedStringArray("edran")
+count = 1
+text = "Une page heureuse ! Il était temps. J'apporte le registre et ma plus belle plume."
+hint = "Demander à Édran d'apporter le registre"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "p_chene"
+targets = PackedStringArray("p_chene")
+count = 1
+text = "Le village entier est là. Torven et Liora nouent un ruban neuf aux racines du chêne. Édran écrit : « An 214 — Torven et Liora se promettent l'un à l'autre. Mariage célébré. » Puis il te tend la plume : « Signe comme témoin. »"
+hint = "Se rendre au Chêne des serments"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q057"
+kind = "mission"
+arc = "a8"
+number = 57
+quest_type = "Personnage"
+display_name = "Les rubans du chêne"
+giver = "liora"
+level = 8
+requirement = ""
+context = "Le registre de Brumeval le disait : en l'an 201, le mariage de Torven et Liora a été reporté à cause de la brume. La brume n'est plus."
+trigger = "Liora te parle avec un sourire inhabituel."
+intro = "Tu te souviens de la page du registre ? « Mariage reporté : la brume. » Eh bien… la brume est partie. Torven n'ose pas le dire, alors je le dis : nous voulons nous marier au <b>Chêne des serments</b>. Va lui parler, puis demande à <b>Édran</b> d'apporter le registre."
+goal = "Préparer le mariage de Torven et Liora au Chêne des serments."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les promesses suspendues par la brume reprennent."
+events = "Cérémonie au Chêne des serments."
+outro = "Torven et Liora sont mariés."
+consequences = "Le registre de Brumeval porte ta signature. Le village réagit."
+link = "Destinée personnelle de deux habitants rencontrés dans l'arc 1."
+reward = {
+"gold": 300.0,
+"items": [["potion", 3.0]],
+"rel": ["liora", 80.0],
+"rep": ["archives", 80.0],
+"ws": "mariage",
+"xp": 800.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q008') && narrDone('q003') && narrDone('q004')"
+}
+}

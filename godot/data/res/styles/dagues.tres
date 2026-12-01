@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="WeaponStyleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_style_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "dagues"
+display_name = "Dagues"
+combos = PackedStringArray("slash", "thrust", "slash", "thrust")
+heavy = "thrust"
+arc = 1.05
+ranged = false
+technique = "danse_lames"
+description = "Frappes très rapides, critiques fréquents, esquives économes."
+extra = {
+"icon": "Dagger"
+}

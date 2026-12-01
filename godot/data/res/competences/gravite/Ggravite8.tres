@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Ggravite8"
+family = "gravite"
+slot = "C8"
+display_name = "Champ de gravité"
+role = "Zone — gravité ↑ puis ↓ (5 s)"
+description = "Une zone où la pesanteur varie : d'abord écrasante et ralentissante, puis inversée et repoussante."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.290196, 0.333333, 0.407843, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Champ qui altère la gravité dans une zone."
+catalog_mechanic = "Zone. Gravité ↑ ou ↓ selon choix."
+catalog_function = "Champ de distorsion."
+catalog_visual = "Champ violet-noir, distorsion, particules."
+catalog_animation = "Formation → maintien → fin."
+catalog_vfx = "Distorsion, particules, effets de gravité."
+catalog_sound = "Grondement constant."
+catalog_impact = "Altération de gravité."
+catalog_environment = "Zone de distorsion."
+catalog_upgrades = "Force, durée, rayon."
+catalog_interactions = "Vent (contre), Espace (plus large)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Champ de gravité"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2836"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "gravite",
+"ic": ["arrowdown", "arrowup"]
+}
+source_commit = "08c7b12"

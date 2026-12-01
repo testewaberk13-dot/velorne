@@ -1,0 +1,100 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "p_harpe"
+targets = PackedStringArray("p_harpe")
+count = 1
+text = "Le vent joue une note grave, longue. Au loin, une meute répond."
+hint = "Passer par la harpe du vent"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_refuge_vide"
+targets = PackedStringArray("p_refuge_vide")
+count = 1
+text = "Une louve et ses petits, blottis près du bol plein de neige. La louve te fixe sans grogner."
+hint = "Trouver le refuge abandonné, au sud-est des Hurlevents"
+choices = Array[Dictionary]([])
+extra = {
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "choice"
+target = "Eirik le colporteur"
+targets = PackedStringArray("Eirik le colporteur")
+count = 1
+text = "Eirik attend ta réponse. « Alors ? Je passe ou pas ? »"
+hint = "Revenir voir Eirik"
+choices = Array[Dictionary]([{
+"key": "detour",
+"label": "Laisser le refuge aux loups et tracer un détour pour Eirik",
+"result": "Eirik soupire, puis sourit. « Un détour d'une heure contre une louve et ses petits… D'accord. » Les loups ne l'attaqueront jamais : ils le connaissent maintenant."
+}, {
+"key": "deplacer",
+"label": "Conduire la meute plus haut, vers les cols sauvages",
+"result": "Il te faut deux jours et beaucoup de viande, mais la meute te suit jusqu'aux cols. Le refuge est libre, et la meute aussi."
+}, {
+"key": "force",
+"label": "Dire à Eirik de passer de force, avec une escorte",
+"result": "Eirik engage deux gardes. La meute recule devant les torches. Le passage est rouvert, mais plus personne n'entendra la louve hurler la nuit."
+}])
+extra = {
+"key": "loups",
+"opts": [["Laisser le refuge aux loups et tracer un détour pour Eirik", "detour", "Eirik soupire, puis sourit. « Un détour d'une heure contre une louve et ses petits… D'accord. » Les loups ne l'attaqueront jamais : ils le connaissent maintenant."], ["Conduire la meute plus haut, vers les cols sauvages", "deplacer", "Il te faut deux jours et beaucoup de viande, mais la meute te suit jusqu'aux cols. Le refuge est libre, et la meute aussi."], ["Dire à Eirik de passer de force, avec une escorte", "force", "Eirik engage deux gardes. La meute recule devant les torches. Le passage est rouvert, mais plus personne n'entendra la louve hurler la nuit."]]
+}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q038"
+kind = "mission"
+arc = "a5"
+number = 38
+quest_type = "Choix"
+display_name = "Le col des loups"
+giver = "Eirik le colporteur"
+level = 44
+requirement = ""
+context = "Une meute de loups des Hurlevents s'est installée dans le refuge abandonné. Eirik ne peut plus passer avec ses marchandises."
+trigger = "Eirik a dû rebrousser chemin trois fois."
+intro = "Les loups ont pris le <b>refuge abandonné</b>. Je ne leur veux pas de mal, mais je dois passer. Va voir, écoute la <b>harpe du vent</b> en chemin — Ysold dit qu'elle parle aux bêtes — et décide."
+goal = "Régler le problème des loups du refuge."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les loups des Hurlevents n'attaquent que pour protéger leurs petits."
+events = "Rencontre pacifique avec une louve."
+outro = "Le col est réglé, d'une façon ou d'une autre."
+consequences = "Selon ton choix : Gardiens du Vivant ou Garde des Routes."
+link = "Le lien entre les gens et les bêtes, encore."
+reward = {
+"choice": {
+"deplacer": {
+"gold": 400.0,
+"rep": ["vivant", 120.0]
+},
+"detour": {
+"rep": ["vivant", 180.0]
+},
+"force": {
+"gold": 600.0,
+"rep": ["garde", 180.0]
+}
+},
+"gold": 2600.0,
+"rel": ["Eirik le colporteur", 50.0],
+"xp": 7000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q009')"
+}
+}

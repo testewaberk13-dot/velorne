@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-arsenal-03"
+family = "arsenal"
+slot = "C3"
+display_name = "Égide du trône brisé"
+role = "Panneau bloquant"
+description = "Un panneau-relique bloque une attaque frontale importante et arrête les projectiles, puis se fissure et doit récupérer (décret Garde : deux blocages)."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.290196, 0.25098, 0.188235, 1)
+skill_type = "défensive"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Déploie un panneau-relique devant le joueur. Il bloque une attaque frontale importante puis se fissure et doit récupérer."
+catalog_visual = "Bouclier rectangulaire cérémoniel, emblème brisé."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Égide du trône brisé"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.422"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "arsenal",
+"ic": ["shield"],
+"no": 3.0,
+"raw": {
+"__fn__": "(P, E) => { relic('egide'); nmGuard(P, { n: NM.decree === 'garde' ? 2 : 1, a: () => P.aim, arc: 1.4, red: 1, dur: 6, col: p()[3], onBreak: (P2) => { ring(P2.x + Math.cos(P2.aim) * 18, P2.y + Math.sin(P2.aim) * 10, 16, p()[3], 0.3, 3); toast('Égide fissurée', p()[3]); } }); NK.buff({ dur: 6, key: 'egide', gb: {}, deflect: 28, draw(ctx, x, y, P2, q, z) { const a = P2.aim; ctx.globalAlpha = z.k; ctx.fillStyle = q[2]; ctx.fillRect(Math.round(x + Math.cos(a) * 16 - 5), Math.round(y + Math.sin(a) * 9 - 24), 10, 18); ctx.fillStyle = q[4]; ctx.fillRect(Math.round(x + Math.cos(a) * 16 - 1), Math.round(y + Math.sin(a) * 9 - 20), 2, 10); ctx.globalAlpha = 1; } })(P, E); }"
+}
+}
+source_commit = "08c7b12"

@@ -1,0 +1,203 @@
+{
+ "statut": "PROPOSITION",
+ "decision": "créateur, 01/12/2026 13 h 03 : fiches des 49 compétences en écart mises à jour d'après les compétences actives du jeu (attaques à distance), ancien nom et anciens textes du document conservés en métadonnées",
+ "source": "rédigé par Claude d'après la description, le rôle et le type de chaque compétence dans jeu3d gelé (08c7b12) et l'apparence de chaque famille (dossier des 12 nouvelles magies, section 8)",
+ "fiches": {
+  "NM-orochi-02": {
+   "function": "[PROPOSITION] Les huit têtes se déploient en arc devant le joueur et crachent ensemble huit jets corrosifs en éventail, à longue portée. Chaque jet qui touche empoisonne sa cible ; plusieurs jets peuvent toucher une grosse cible.",
+   "visual": "[PROPOSITION] Huit gueules ouvertes en demi-cercle, jets verdâtres épais aux reflets dorés, gouttes corrosives qui fument au sol ; recul synchrone des huit cous au moment du crachat."
+  },
+  "NM-orochi-03": {
+   "function": "[PROPOSITION] Trois têtes s'allongent à grande vitesse et cherchent chacune un ennemi. Elles traversent leur première cible, puis la marquent : la prochaine Morsure du premier chef sur une cible marquée inflige son impact de suivi.",
+   "visual": "[PROPOSITION] Trois cous qui s'étirent comme des ressorts, trajectoires courbes lisibles, mâchoires qui claquent en traversant ; marque rituelle dorée qui reste sur la cible."
+  },
+  "NM-orochi-07": {
+   "function": "[PROPOSITION] Les têtes s'élèvent au-dessus du joueur puis abattent une pluie de crocs sur la zone visée, loin devant. Les crocs tombent en plusieurs vagues et frappent tout ce qui se trouve dans la zone.",
+   "visual": "[PROPOSITION] Cous dressés vers le ciel, ombre de la zone annoncée au sol, crocs d'ivoire sombre qui se plantent puis éclatent en fragments ; poussière soulevée à chaque vague."
+  },
+  "NM-orochi-09": {
+   "function": "[PROPOSITION] Les huit gueules rugissent dans la même direction : une onde parcourt le sol droit devant. Elle désoriente les ennemis ordinaires et frappe fort les boss, sans étourdissement forcé.",
+   "visual": "[PROPOSITION] Huit têtes alignées, ondes sonores superposées en cônes concentriques, sol qui se soulève sur la trajectoire ; huit timbres distincts qui se fondent en un grondement."
+  },
+  "NM-phenix-02": {
+   "function": "[PROPOSITION] Le joueur lance une lance de flammes qui traverse tous les ennemis sur sa trajectoire, puis explose en bout de course en laissant des plumes de braise au sol.",
+   "visual": "[PROPOSITION] Lance fine rouge-cuivre au cœur blanc brûlant, traînée de plumes incandescentes, explosion en éventail de plumes ; bras projeté vers l'avant, ailes entrouvertes."
+  },
+  "NM-phenix-03": {
+   "function": "[PROPOSITION] Douze plumes incandescentes jaillissent l'une après l'autre et filent vers les ennemis. Chaque plume qui touche marque sa cible pour la combustion du Phénix.",
+   "visual": "[PROPOSITION] Plumes 3D lumineuses détachées des ailes une à une, trajectoires chercheuses gracieuses, marque de flamme sur la cible ; battement d'ailes rythmé à chaque tir."
+  },
+  "NM-phenix-04": {
+   "function": "[PROPOSITION] Un grand oiseau de flammes s'envole droit devant le joueur, traverse les ennemis en les brûlant et explose au bout de sa course.",
+   "visual": "[PROPOSITION] Oiseau de feu aux ailes déployées, plumage orange-or qui ondule, sillage de cendres ; explosion finale en deux ailes de flammes qui retombent en braises."
+  },
+  "NM-phenix-06": {
+   "function": "[PROPOSITION] Une pluie de braises s'abat sur la zone visée pendant un court instant. Les cibles déjà marquées par le Phénix s'embrasent sous la pluie.",
+   "visual": "[PROPOSITION] Ciel de la zone qui rougeoie, braises en gouttes lumineuses, petites gerbes au contact ; les cibles marquées s'enflamment d'un coup avec un éclat doré."
+  },
+  "NM-titan-02": {
+   "function": "[PROPOSITION] Le Titan frappe le sol : une onde de pression file droit devant sur une longue distance et renverse les ennemis légers sur son passage.",
+   "visual": "[PROPOSITION] Poing ou pied qui s'abat avec anticipation lisible, sol qui se fend en ligne, poussière et éclats soulevés par l'onde ; grondement sourd et prolongé."
+  },
+  "NM-titan-03": {
+   "function": "[PROPOSITION] Un coup de poing si violent que l'air comprimé part en un poing de pression : il frappe loin et repousse fortement la cible.",
+   "visual": "[PROPOSITION] Armé lent puis détente brutale, poing d'air translucide aux contours déformants, onde de choc à l'impact ; lignes d'énergie internes qui s'allument dans le bras."
+  },
+  "NM-titan-06": {
+   "function": "[PROPOSITION] Trois coups de poing successifs projettent trois poings de pression vers les ennemis, l'un après l'autre.",
+   "visual": "[PROPOSITION] Enchaînement gauche-droite-gauche, trois poings d'air distincts, impacts successifs lisibles ; épaules massives qui roulent à chaque coup."
+  },
+  "NM-titan-07": {
+   "function": "[PROPOSITION] Un coup porté à une vitesse colossale crée instantanément une ligne de choc qui traverse tout sur une grande distance.",
+   "visual": "[PROPOSITION] Mouvement à peine visible, ligne de choc blanche instantanée, air déchiré et poussière qui suit avec un temps de retard ; détonation sèche."
+  },
+  "NM-kitsune-01": {
+   "function": "[PROPOSITION] Cinq feux follets jaillissent des queues et poursuivent les ennemis à distance ; chacun se dirige vers une cible.",
+   "visual": "[PROPOSITION] Flammes-renards ivoire et vermillon, petites et vives, trajectoires sinueuses ; les queues s'ouvrent en éventail au lancement."
+  },
+  "NM-kitsune-03": {
+   "function": "[PROPOSITION] Le joueur lance un sceau sur la cible lointaine : il explose après un court instant, puis reste au sol où il peut servir à la permutation.",
+   "visual": "[PROPOSITION] Sceau graphique original vermillon et or qui tournoie en vol, se colle au sol, s'illumine puis explose ; le sceau reste visible, légèrement pulsant."
+  },
+  "NM-kitsune-04": {
+   "function": "[PROPOSITION] Neuf flammes en forme de renard partent en éventail devant le joueur et portent loin.",
+   "visual": "[PROPOSITION] Neuf silhouettes de renard en flamme claire, chacune issue d'une queue, éventail large et lisible ; traînées dorées."
+  },
+  "NM-kitsune-06": {
+   "function": "[PROPOSITION] Les queues se rejoignent derrière le joueur et projettent un long rayon doré qui traverse tout.",
+   "visual": "[PROPOSITION] Queues qui convergent en couronne, rayon doré continu aux bords ivoire, motifs de sceaux le long du faisceau ; posture ancrée, regard lumineux."
+  },
+  "NM-dixombres-01": {
+   "function": "[PROPOSITION] Quatre loups d'ombre bondissent vers les ennemis, chacun sur une cible différente si possible, et marquent les cibles touchées.",
+   "visual": "[PROPOSITION] Loups émergeant de l'ombre du joueur, matière noire en volume aux contours animés, bonds puissants ; marque d'ombre violacée sur la cible."
+  },
+  "NM-dixombres-03": {
+   "function": "[PROPOSITION] Le Rapace d'ombre plonge en ligne droite sur une longue distance et transperce tout sur son passage.",
+   "visual": "[PROPOSITION] Grand rapace d'ombre aux ailes repliées en piqué, sillage de matière sombre, reflets discrets ; sifflement aigu puis impact."
+  },
+  "NM-dixombres-07": {
+   "function": "[PROPOSITION] Le Serpent d'ombre glisse au ras du sol sur une longue distance ; il mord et ralentit tout ce qu'il traverse.",
+   "visual": "[PROPOSITION] Serpent de matière noire ondulant au sol, ombre qui se déforme sur son passage ; morsures rapides, ennemis ralentis entourés de filaments sombres."
+  },
+  "NM-dixombres-09": {
+   "function": "[PROPOSITION] L'Essaim des ombres s'abat en nuée sur la zone visée, loin devant, et frappe tout ce qui s'y trouve.",
+   "visual": "[PROPOSITION] Nuée de petites créatures d'ombre qui tourbillonne puis plonge, zone assombrie, bruissement d'ailes ; dispersion en fumée noire."
+  },
+  "NM-arsenal-01": {
+   "function": "[PROPOSITION] Une grande lame-relique est lancée en tournoyant : elle traverse les ennemis à l'aller, puis revient vers le joueur en frappant de nouveau.",
+   "visual": "[PROPOSITION] Lame royale ancienne aux reflets bronze et or, rotation rapide, sillage métallique ; retour dans la main avec un éclat de commandement."
+  },
+  "NM-arsenal-02": {
+   "function": "[PROPOSITION] Des dizaines d'épées-reliques tombent du ciel sur la zone visée et frappent tout ce qui s'y trouve.",
+   "visual": "[PROPOSITION] Épées d'époques différentes qui se matérialisent en hauteur puis s'abattent, se plantent et disparaissent en poussière dorée ; zone annoncée au sol."
+  },
+  "NM-arsenal-05": {
+   "function": "[PROPOSITION] Cinq lances royales partent en salve vers l'avant et traversent les rangs ennemis.",
+   "visual": "[PROPOSITION] Cinq lances qui apparaissent derrière le joueur en formation, départ successif, pointes dorées ; impacts qui traversent en ligne."
+  },
+  "NM-arsenal-10": {
+   "function": "[PROPOSITION] Une épée colossale tombe du ciel sur la cible lointaine : l'impact est annoncé, puis une onde de choc frappe tout autour.",
+   "visual": "[PROPOSITION] Épée gigantesque qui descend lentement puis accélère, ombre au sol qui grandit, impact en cratère avec onde dorée ; le joueur lève la main pour l'appeler."
+  },
+  "NM-architecte-02": {
+   "function": "[PROPOSITION] Le joueur assemble une poutre de charpente et la projette comme un pieu : elle traverse les ennemis sur une longue distance.",
+   "visual": "[PROPOSITION] Planches qui s'assemblent en un instant avec chevilles et ferrures, poutre lancée en tension, éclats de bois à l'impact."
+  },
+  "NM-architecte-05": {
+   "function": "[PROPOSITION] Une baliste s'assemble en un instant devant le joueur et tire trois carreaux lourds vers la cible.",
+   "visual": "[PROPOSITION] Baliste de bois et de fer construite pièce par pièce en accéléré, corde tendue, trois tirs successifs ; la baliste se démonte ensuite."
+  },
+  "NM-architecte-06": {
+   "function": "[PROPOSITION] Une catapulte expédie un bloc massif en cloche sur la cible lointaine : l'impact est annoncé et inflige de gros dégâts de zone.",
+   "visual": "[PROPOSITION] Catapulte assemblée en accéléré, bras qui bascule, bloc taillé en vol haut, ombre au sol ; impact lourd et éclats de pierre."
+  },
+  "NM-architecte-08": {
+   "function": "[PROPOSITION] Une ligne de poutres jaillit du sol l'une après l'autre vers l'avant et projette les ennemis qu'elle rencontre.",
+   "visual": "[PROPOSITION] Poutres qui surgissent en séquence comme une palissade, terre soulevée, ennemis éjectés ; rythme de chantier."
+  },
+  "NM-architecte-09": {
+   "function": "[PROPOSITION] Une charpente entière s'assemble au-dessus de la zone visée, puis s'effondre poutre par poutre sur les ennemis.",
+   "visual": "[PROPOSITION] Structure de charpente qui apparaît en hauteur, craquements, chute poutre par poutre lisible, nuage de poussière final."
+  },
+  "NM-architecte-10": {
+   "function": "[PROPOSITION] Le joueur construit trois tourelles autour de lui ; elles tirent sur les ennemis visibles jusqu'à épuisement de leurs munitions.",
+   "visual": "[PROPOSITION] Trois petites tourelles de bois et de fer montées en accéléré, carreaux tirés à cadence régulière, tourelles qui se démontent une fois vides."
+  },
+  "NM-energie-01": {
+   "function": "[PROPOSITION] Trois traits d'énergie pure partent coup sur coup, très vite et très loin.",
+   "visual": "[PROPOSITION] Traits fins et lumineux, couleur d'énergie pure aux reflets prismatiques, départ en rafale depuis la paume ; éclats nets à l'impact."
+  },
+  "NM-energie-05": {
+   "function": "[PROPOSITION] Le joueur condense sa réserve en une lance géante qui traverse tout. Plus la réserve dépensée est haute (jusqu'à 30), plus la lance frappe fort.",
+   "visual": "[PROPOSITION] Énergie qui converge dans les mains et se densifie en lance géante, taille et éclat proportionnels à la réserve dépensée ; ligne de lumière qui traverse l'écran."
+  },
+  "NM-energie-06": {
+   "function": "[PROPOSITION] Des dizaines de projectiles d'énergie tombent sur la zone visée.",
+   "visual": "[PROPOSITION] Projectiles lumineux qui pleuvent en traits obliques, zone annoncée par un halo, petites détonations en cascade."
+  },
+  "NM-energie-09": {
+   "function": "[PROPOSITION] Un faisceau d'énergie se divise en trois longs rayons en éventail.",
+   "visual": "[PROPOSITION] Faisceau unique qui se fend en trois au sortir de la main, rayons prismatiques continus, bords nets ; légère vibration de l'air."
+  },
+  "NM-decoupe-04": {
+   "function": "[PROPOSITION] Trois croissants de rupture partent en éventail et tranchent tout sur leur passage.",
+   "visual": "[PROPOSITION] Croissants fins et tranchants, lignes de coupe nettes qui restent un instant dans l'air ; geste de taille large."
+  },
+  "NM-decoupe-06": {
+   "function": "[PROPOSITION] Un grand croissant de coupe file très loin et traverse les ennemis.",
+   "visual": "[PROPOSITION] Croissant géant et fin, sillage de coupe qui fend l'air et le sol, sections nettes sur les obstacles ; geste ample et précis."
+  },
+  "NM-decoupe-08": {
+   "function": "[PROPOSITION] Une ligne de rupture instantanée se trace sur une grande longueur et sectionne tout ce qu'elle traverse.",
+   "visual": "[PROPOSITION] Trait instantané, puis séparation visuelle le long de la ligne avec un temps de retard, poussière fine ; son de lame qui glisse."
+  },
+  "NM-possession-01": {
+   "function": "[PROPOSITION] La conscience ancestrale projette un poing spectral blanc et rouge qui frappe loin et marque la cible.",
+   "visual": "[PROPOSITION] Poing spectral translucide blanc veiné de rouge, silhouette ancestrale fugace derrière le joueur ; marque rouge sur la cible."
+  },
+  "NM-possession-02": {
+   "function": "[PROPOSITION] Les yeux du joueur s'allument en rouge : un éclair blanc et rouge frappe instantanément la cible lointaine et l'expose.",
+   "visual": "[PROPOSITION] Yeux rouges lumineux, éclair instantané blanc et rouge, cible auréolée d'un halo d'exposition ; aucun temps de vol."
+  },
+  "NM-possession-05": {
+   "function": "[PROPOSITION] Six lames spectrales apparaissent autour du joueur et filent vers les ennemis.",
+   "visual": "[PROPOSITION] Six lames blanches veinées de rouge en couronne autour du joueur, départ successif vers les cibles ; traînées spectrales."
+  },
+  "NM-possession-06": {
+   "function": "[PROPOSITION] Des piliers de lumière rouge et blanche jaillissent du sol l'un après l'autre, droit vers la cible.",
+   "visual": "[PROPOSITION] Piliers verticaux qui surgissent en séquence, sol fissuré lumineux, progression lisible vers la cible ; grondement ancestral."
+  },
+  "NM-possession-07": {
+   "function": "[PROPOSITION] Trois griffes spectrales en croissant sont projetées en éventail et lacèrent à distance.",
+   "visual": "[PROPOSITION] Trois griffes rouges et blanches en croissant, geste de griffure ample, lacérations lumineuses sur les cibles."
+  },
+  "NM-possession-08": {
+   "function": "[PROPOSITION] La conscience se déchaîne : dix frappes spectrales s'abattent sur la zone visée.",
+   "visual": "[PROPOSITION] Silhouette ancestrale qui se dresse derrière le joueur, dix frappes blanches et rouges en rafale sur la zone, impacts lumineux successifs."
+  },
+  "NM-dragon-01": {
+   "function": "[PROPOSITION] Six écailles dorées se détachent du joueur et filent comme des lames vers les ennemis.",
+   "visual": "[PROPOSITION] Écailles dorées de souverain qui se détachent du corps, rotation en vol, trajectoires chercheuses, éclats d'or à l'impact."
+  },
+  "NM-dragon-04": {
+   "function": "[PROPOSITION] Un projectile de souveraineté en forme de comète traverse les ennemis puis explose en bout de course.",
+   "visual": "[PROPOSITION] Comète dorée à longue traîne, aura de souveraineté, explosion finale en couronne de lumière ; geste impérieux."
+  },
+  "NM-dragon-07": {
+   "function": "[PROPOSITION] Trois têtes de dragons ancestraux apparaissent derrière le joueur et soufflent ensemble trois longs faisceaux.",
+   "visual": "[PROPOSITION] Trois têtes draconiques majestueuses, translucides et dorées, qui se matérialisent derrière le joueur ; trois souffles continus et parallèles."
+  },
+  "NM-leviathan-01": {
+   "function": "[PROPOSITION] Une lance d'os et d'eau noire traverse les ennemis sur une longue distance et marque chacun d'eux.",
+   "visual": "[PROPOSITION] Lance d'os pâle gainée d'eau noire, gouttelettes en sillage, marque abyssale sur chaque cible traversée."
+  },
+  "NM-leviathan-04": {
+   "function": "[PROPOSITION] Un jet d'eau abyssale sous une pression écrasante part en long faisceau et repousse les ennemis légers.",
+   "visual": "[PROPOSITION] Jet d'eau sombre et dense, écume aux bords, pression visible qui déforme l'air ; recul du joueur au lancement."
+  },
+  "NM-leviathan-06": {
+   "function": "[PROPOSITION] Cinq geysers abyssaux jaillissent l'un après l'autre en ligne vers la cible.",
+   "visual": "[PROPOSITION] Geysers d'eau noire qui percent le sol en séquence, colonnes d'écume, retombée en pluie ; grondement des profondeurs."
+  }
+ }
+}

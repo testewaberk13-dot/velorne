@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/energie/NM-energie-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "energie"
+display_name = "Manipulation de l'Énergie"
+tier = 4
+color = Color(0.603922, 0.658824, 1, 1)
+is_new = true
+element = "arcane"
+category = "maitrise"
+description = "Créer, condenser, moduler et libérer sa propre énergie neutre."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — non transformationnelle"
+catalog_signature = "Créer, accumuler, condenser, moduler et libérer sa propre énergie neutre. Ne vole ni ne draine l'énergie ennemie ; n'est ni électricité, ni lumière purificatrice, ni gravité, ni énergie du vide."
+catalog_resource = "Réserve énergétique (0–100). Les attaques légères et les impacts réussis génèrent une réserve ; les condensations, rayons et amplifications la dépensent. La surcharge augmente la puissance mais impose une récupération contrôlée."
+catalog_appearance = "L'énergie produite par le joueur est neutre et personnelle, sans code élémentaire emprunté à la foudre, au feu, à la lumière ou au vide. Direction visuelle : noyau lumineux dense, gradients blanc-bleu ou blanc-violet très subtils, couches de distorsion, filaments et ondes de pression. Les formes condensées doivent présenter un volume et une densité perceptibles ; les rayons doivent avoir un cœur et une périphérie distincts ; les impulsions doivent déformer brièvement l'air et produire une onde spatiale visuelle. Le corps du joueur peut être parcouru de lignes énergétiques pendant la canalisation, sans devenir une transformation corporelle."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.550 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1025"
+extra = {
+"aff": null,
+"rgb": "154,168,255",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

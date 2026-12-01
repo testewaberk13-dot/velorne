@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "la_chasseur"
+display_name = "Lance du chasseur"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 3
+rank = ""
+price = 0
+base_damage = 17.0
+attack_speed = 0.95
+attack_range = 60.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Favorise la portée et les attaques pénétrantes."
+lore = "Assez longue pour tenir un loup-garou à distance."
+extra = {
+"acquisition": "Évolution de la Lance du soldat, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Lance longue",
+"combatStyle": "lance",
+"durability": 200.0,
+"icon": "Lance",
+"magicSynergies": [],
+"passiveEffects": ["pierce"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_longspear",
+"weaponId": "la_chasseur",
+"weight": 3.0
+}

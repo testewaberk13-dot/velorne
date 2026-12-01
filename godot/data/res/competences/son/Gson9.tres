@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gson9"
+family = "son"
+slot = "C9"
+display_name = "Symphonie destructive"
+role = "Zone — dégâts croissants + interruption (5 s)"
+description = "Un crescendo : à chaque mesure les dégâts augmentent et un accord final étourdit les ennemis."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.776471, 0.588235, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Symphonie qui s’amplifie et détruit."
+catalog_mechanic = "Zone. Dégâts croissants + interruption."
+catalog_function = "Symphonie qui monte en puissance."
+catalog_visual = "Ondes multiples, notes, couleurs, distorsion."
+catalog_animation = "Début → amplification → climax → fin."
+catalog_vfx = "Ondes massives, distorsion, couleurs."
+catalog_sound = "Symphonie qui monte."
+catalog_impact = "Dégâts croissants."
+catalog_environment = "Zone vibrante."
+catalog_upgrades = "Force, durée, rayon."
+catalog_interactions = "Chaos (imprévisible), Foudre (synergie)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Symphonie destructive"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3393"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "son",
+"ic": ["note", "bolt"]
+}
+source_commit = "08c7b12"

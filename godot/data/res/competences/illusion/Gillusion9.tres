@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gillusion9"
+family = "illusion"
+slot = "C9"
+display_name = "Réalité alternative"
+role = "Zone — inverse les perceptions (5 s)"
+description = "La zone bascule dans une autre réalité : les ennemis sont confus, affaiblis et fragilisés."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.658824, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Zone où la réalité est remplacée par une illusion."
+catalog_mechanic = "Zone. Confusion massive + effets illusoires."
+catalog_function = "Zone de réalité alternative."
+catalog_visual = "Zone entièrement illusoire, couleurs, distorsion."
+catalog_animation = "Formation → maintien → dissipation."
+catalog_vfx = "Illusion totale, couleurs, distorsion."
+catalog_sound = "Échos + sons trompeurs."
+catalog_impact = "Confusion massive."
+catalog_environment = "Zone illusoire."
+catalog_upgrades = "Densité, durée, rayon."
+catalog_interactions = "Chaos (très fort), Ombre (plus sombre)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Réalité alternative"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3529"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "illusion",
+"ic": ["eye", "spiral"]
+}
+source_commit = "08c7b12"

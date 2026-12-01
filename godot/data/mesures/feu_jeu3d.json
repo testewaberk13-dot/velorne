@@ -1,0 +1,5754 @@
+{
+ "source_commit": "08c7b12",
+ "unite": "pixels du jeu web (32 px = 1 m)",
+ "mag": 40,
+ "atk": 30,
+ "joueur_px": [
+  7632,
+  3392
+ ],
+ "mannequin": "dummy (r = 13 px), épinglé, résistances nulles",
+ "scenarios": [
+  {
+   "id": "F1_cible",
+   "n": 1,
+   "aim": 0,
+   "dummies": [
+    [
+     120,
+     0
+    ],
+    [
+     140,
+     0
+    ],
+    [
+     165,
+     0
+    ],
+    [
+     120,
+     30
+    ],
+    [
+     120,
+     -40
+    ]
+   ],
+   "dur": 6,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 120,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 14,
+    "cd": 3,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.45,
+      "e": 0,
+      "dmg": 62,
+      "el": "feu",
+      "kb": 100,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.45,
+      "e": 1,
+      "dmg": 62,
+      "el": "feu",
+      "kb": 100,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.45,
+      "e": 3,
+      "dmg": 62,
+      "el": "feu",
+      "kb": 100,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.4667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.4667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.4667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.05,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.05,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.05,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 100
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 100
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 100
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 62,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "1": {
+     "sort": 62,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "3": {
+     "sort": 62,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    }
+   }
+  },
+  {
+   "id": "F1_portee",
+   "n": 1,
+   "aim": 0,
+   "dummies": [
+    [
+     330,
+     0
+    ],
+    [
+     450,
+     0
+    ]
+   ],
+   "dur": 6,
+   "resultat": {
+    "E": {
+     "t": null,
+     "tx": 80,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 14,
+    "cd": 3,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 1.1,
+      "e": 0,
+      "dmg": 62,
+      "el": "feu",
+      "kb": 100,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.1167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.15,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 100
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 62,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    }
+   }
+  },
+  {
+   "id": "F2",
+   "n": 2,
+   "aim": 0,
+   "dummies": [
+    [
+     40,
+     0
+    ],
+    [
+     0,
+     50
+    ],
+    [
+     62,
+     0
+    ],
+    [
+     75,
+     0
+    ]
+   ],
+   "dur": 6,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 40,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 22,
+    "cd": 8,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.35,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.35,
+      "e": 1,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.35,
+      "e": 2,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.3667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.3667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.75,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.75,
+      "e": 1,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.75,
+      "e": 2,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.15,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.15,
+      "e": 1,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.15,
+      "e": 2,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.4,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.4,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.4,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5667,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.5667,
+      "e": 1,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.5667,
+      "e": 2,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 20,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.9167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.9167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.9167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.4333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.4333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.4333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.95,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.95,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.95,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.9833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.9833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.9833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.5,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.5,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.5,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 360
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 360
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 360
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 184,
+     "brulure": 72,
+     "coups_sort": 4,
+     "coups_brulure": 9
+    },
+    "1": {
+     "sort": 184,
+     "brulure": 72,
+     "coups_sort": 4,
+     "coups_brulure": 9
+    },
+    "2": {
+     "sort": 184,
+     "brulure": 72,
+     "coups_sort": 4,
+     "coups_brulure": 9
+    }
+   }
+  },
+  {
+   "id": "F3",
+   "n": 3,
+   "aim": 0,
+   "dummies": [
+    [
+     60,
+     0
+    ],
+    [
+     150,
+     0
+    ],
+    [
+     250,
+     0
+    ],
+    [
+     300,
+     0
+    ],
+    [
+     335,
+     0
+    ],
+    [
+     150,
+     25
+    ]
+   ],
+   "dur": 5.5,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 60,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 18,
+    "cd": 5,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.2833,
+      "e": 0,
+      "dmg": 60,
+      "el": "feu",
+      "kb": 140,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.4333,
+      "e": 1,
+      "dmg": 60,
+      "el": "feu",
+      "kb": 140,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.45,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.45,
+      "e": 5,
+      "dmg": 60,
+      "el": "feu",
+      "kb": 140,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.4667,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.6167,
+      "e": 2,
+      "dmg": 60,
+      "el": "feu",
+      "kb": 140,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.6333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.7,
+      "e": 3,
+      "dmg": 60,
+      "el": "feu",
+      "kb": 140,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.7167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9833,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.15,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.2333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.3333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.4833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.75,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.85,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0167,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.1833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.3667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5333,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.7,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.7833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.8833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.0333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.05,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.2167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.3,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 140
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 140
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 140
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 140
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 140
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 60,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "1": {
+     "sort": 60,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "2": {
+     "sort": 60,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "3": {
+     "sort": 60,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "5": {
+     "sort": 60,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    }
+   }
+  },
+  {
+   "id": "F4",
+   "n": 4,
+   "aim": 0,
+   "dummies": [
+    [
+     100,
+     0
+    ],
+    [
+     140,
+     0
+    ],
+    [
+     152,
+     0
+    ],
+    [
+     165,
+     0
+    ],
+    [
+     100,
+     30
+    ]
+   ],
+   "dur": 10,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 100,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 28,
+    "cd": 12,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.15,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.15,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.15,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.1667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.1667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.1667,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.6667,
+      "e": 0,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.6667,
+      "e": 1,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.6667,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.6667,
+      "e": 4,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.6833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.6833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.6833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.6833,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.1833,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.1833,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.1833,
+      "e": 2,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.1833,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.2,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.2,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.2,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.2,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.7,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.7,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.7,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.7,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.7167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.7167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.7167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.7167,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2167,
+      "e": 0,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.2167,
+      "e": 1,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.2167,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.2167,
+      "e": 4,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.2333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2333,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.7333,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7333,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7333,
+      "e": 2,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7333,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.75,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.75,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.75,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.75,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.25,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.25,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.25,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.25,
+      "e": 3,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.25,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.2667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.2667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.2667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.2667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.2667,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7667,
+      "e": 0,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.7667,
+      "e": 1,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.7667,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.7667,
+      "e": 3,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.7667,
+      "e": 4,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.7833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7833,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.2833,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.2833,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.2833,
+      "e": 2,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.2833,
+      "e": 3,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.2833,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.3,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.3,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.3,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.3,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.3,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.8,
+      "e": 0,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.8,
+      "e": 1,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.8,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.8,
+      "e": 3,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.8,
+      "e": 4,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.8167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.8167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.8167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.8167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.8167,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.3167,
+      "e": 0,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 5.3167,
+      "e": 1,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 5.3167,
+      "e": 2,
+      "dmg": 30,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 5.3167,
+      "e": 3,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 5.3167,
+      "e": 4,
+      "dmg": 39,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 5.3333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.3333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.3333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.3333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.3333,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.85,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.85,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.85,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.85,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.85,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.3667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.3667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.3667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.3667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.3667,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.8833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.8833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.8833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.8833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.8833,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.4,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.4,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.4,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.4,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.4,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.9167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.9167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.9167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.9167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.9167,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 1.2,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 1.2,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 1.2,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 1.2,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 1.2,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 366,
+     "brulure": 128,
+     "coups_sort": 11,
+     "coups_brulure": 16
+    },
+    "1": {
+     "sort": 366,
+     "brulure": 128,
+     "coups_sort": 11,
+     "coups_brulure": 16
+    },
+    "2": {
+     "sort": 327,
+     "brulure": 120,
+     "coups_sort": 10,
+     "coups_brulure": 15
+    },
+    "3": {
+     "sort": 168,
+     "brulure": 80,
+     "coups_sort": 5,
+     "coups_brulure": 10
+    },
+    "4": {
+     "sort": 366,
+     "brulure": 128,
+     "coups_sort": 11,
+     "coups_brulure": 16
+    }
+   }
+  },
+  {
+   "id": "F5",
+   "n": 5,
+   "aim": 0,
+   "dummies": [
+    [
+     120,
+     0
+    ],
+    [
+     180,
+     0
+    ],
+    [
+     195,
+     0
+    ],
+    [
+     120,
+     50
+    ],
+    [
+     220,
+     0
+    ],
+    [
+     120,
+     -60
+    ]
+   ],
+   "dur": 7,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 120,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 34,
+    "cd": 14,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.95,
+      "e": 0,
+      "dmg": 110,
+      "el": "feu",
+      "kb": 250,
+      "stun": 0.35,
+      "src": "sort"
+     },
+     {
+      "t": 0.95,
+      "e": 1,
+      "dmg": 110,
+      "el": "feu",
+      "kb": 250,
+      "stun": 0.35,
+      "src": "sort"
+     },
+     {
+      "t": 0.95,
+      "e": 3,
+      "dmg": 110,
+      "el": "feu",
+      "kb": 250,
+      "stun": 0.35,
+      "src": "sort"
+     },
+     {
+      "t": 0.95,
+      "e": 5,
+      "dmg": 110,
+      "el": "feu",
+      "kb": 250,
+      "stun": 0.35,
+      "src": "sort"
+     },
+     {
+      "t": 0.9667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9667,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.8667,
+      "e": 1,
+      "dmg": 32,
+      "el": "feu",
+      "kb": 40,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.8667,
+      "e": 2,
+      "dmg": 32,
+      "el": "feu",
+      "kb": 40,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.8667,
+      "e": 3,
+      "dmg": 32,
+      "el": "feu",
+      "kb": 40,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.8833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.1167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.1167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.1167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.1167,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.4,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6333,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.15,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.15,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.15,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.15,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6667,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.95,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.1833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.1833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.4667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.7,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.7,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.35,
+      "kbSum": 250
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.35,
+      "kbSum": 290
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 40
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.35,
+      "kbSum": 290
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.35,
+      "kbSum": 250
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 110,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "1": {
+     "sort": 142,
+     "brulure": 64,
+     "coups_sort": 2,
+     "coups_brulure": 8
+    },
+    "2": {
+     "sort": 32,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "3": {
+     "sort": 142,
+     "brulure": 64,
+     "coups_sort": 2,
+     "coups_brulure": 8
+    },
+    "5": {
+     "sort": 110,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    }
+   }
+  },
+  {
+   "id": "F6",
+   "n": 6,
+   "aim": 0,
+   "dummies": [
+    [
+     100,
+     0
+    ],
+    [
+     130,
+     0
+    ],
+    [
+     100,
+     40
+    ],
+    [
+     70,
+     0
+    ],
+    [
+     160,
+     30
+    ],
+    [
+     215,
+     0
+    ]
+   ],
+   "dur": 7.5,
+   "resultat": {
+    "E": {
+     "t": 3,
+     "tx": 70,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 24,
+    "cd": 11,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.5167,
+      "e": 3,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.5167,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.5167,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.5167,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.5333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.5333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.5333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.5333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.0333,
+      "e": 3,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.0333,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.0333,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.0333,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.05,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.05,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.05,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.05,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.55,
+      "e": 3,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.55,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.55,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.55,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.5667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0667,
+      "e": 3,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.0667,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.0667,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.0667,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.0833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5833,
+      "e": 3,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.5833,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.5833,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.5833,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.6,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.6,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.7833,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 3,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 1,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 2,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 3,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 2,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 0,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.7833,
+      "e": 1,
+      "dmg": 46,
+      "el": "feu",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.1167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.15,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.15,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.15,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.15,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.6667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.6667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.6667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.6667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.1833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.1833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.1833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.1833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.7,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.7,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.7,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.7,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0.15,
+      "stun": 0,
+      "kbSum": 360
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0.15,
+      "stun": 0,
+      "kbSum": 240
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0.15,
+      "stun": 0,
+      "kbSum": 240.00000000000003
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0.15,
+      "stun": 0,
+      "kbSum": 240
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 253,
+     "brulure": 88,
+     "coups_sort": 8,
+     "coups_brulure": 11
+    },
+    "1": {
+     "sort": 207,
+     "brulure": 88,
+     "coups_sort": 7,
+     "coups_brulure": 11
+    },
+    "2": {
+     "sort": 207,
+     "brulure": 88,
+     "coups_sort": 7,
+     "coups_brulure": 11
+    },
+    "3": {
+     "sort": 207,
+     "brulure": 88,
+     "coups_sort": 7,
+     "coups_brulure": 11
+    }
+   }
+  },
+  {
+   "id": "F7",
+   "n": 7,
+   "aim": 0,
+   "dummies": [
+    [
+     80,
+     0
+    ],
+    [
+     160,
+     0
+    ],
+    [
+     230,
+     0
+    ],
+    [
+     260,
+     0
+    ],
+    [
+     160,
+     30
+    ],
+    [
+     230,
+     55
+    ]
+   ],
+   "dur": 6,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 80,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 36,
+    "cd": 15,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.7833,
+      "e": 0,
+      "dmg": 64,
+      "el": "feu",
+      "kb": 150,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.9833,
+      "e": 1,
+      "dmg": 64,
+      "el": "feu",
+      "kb": 150,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1,
+      "e": 4,
+      "dmg": 64,
+      "el": "feu",
+      "kb": 150,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.0167,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.1833,
+      "e": 2,
+      "dmg": 64,
+      "el": "feu",
+      "kb": 150,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.2,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.3167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.4,
+      "e": 2,
+      "dmg": 90,
+      "el": "feu",
+      "kb": 230,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.4,
+      "e": 3,
+      "dmg": 90,
+      "el": "feu",
+      "kb": 230,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.4,
+      "e": 5,
+      "dmg": 90,
+      "el": "feu",
+      "kb": 230,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.4167,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.4167,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.5333,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.7167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.8333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.9333,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.9333,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.05,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.35,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.45,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.45,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.55,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.5667,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.75,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.8667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9667,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9667,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.0667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.0833,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.2667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.3833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4833,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4833,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.5833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.7833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4,
+      "e": 3,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4,
+      "e": 5,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.3,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 150
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 150
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 380
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 230
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 149.99999999999997
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 229.99999999999997
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 64,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "1": {
+     "sort": 64,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "2": {
+     "sort": 154,
+     "brulure": 56,
+     "coups_sort": 2,
+     "coups_brulure": 7
+    },
+    "3": {
+     "sort": 90,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "4": {
+     "sort": 64,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "5": {
+     "sort": 90,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    }
+   }
+  },
+  {
+   "id": "F8",
+   "n": 8,
+   "aim": 0,
+   "dummies": [
+    [
+     30,
+     0
+    ]
+   ],
+   "dur": 13,
+   "strikes": [
+    [
+     0.3,
+     0
+    ],
+    [
+     0.8,
+     0
+    ],
+    [
+     1.3,
+     0
+    ],
+    [
+     9.6,
+     0
+    ]
+   ],
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 30,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 20,
+    "cd": 18,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.3,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 0.3,
+      "e": 0,
+      "dmg": 30,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3,
+      "e": 0,
+      "dmg": 12,
+      "el": "feu",
+      "kb": 80,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "dmg": 30,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "dmg": 12,
+      "el": "feu",
+      "kb": 80,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.3,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 1.3,
+      "e": 0,
+      "dmg": 30,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.3,
+      "e": 0,
+      "dmg": 12,
+      "el": "feu",
+      "kb": 80,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.35,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.8667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.3833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.9333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 9.6,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 9.6,
+      "e": 0,
+      "dmg": 30,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     }
+    ],
+    "status": [
+     {
+      "burn": 2.9833333333333334,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 319.659292488155
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 156,
+     "brulure": 64,
+     "coups_sort": 7,
+     "coups_brulure": 8
+    }
+   }
+  },
+  {
+   "id": "F9",
+   "n": 9,
+   "aim": 0,
+   "rnd": 0.3,
+   "dummies": [
+    [
+     30,
+     0
+    ],
+    [
+     50,
+     0
+    ],
+    [
+     5,
+     0
+    ]
+   ],
+   "dur": 9,
+   "strikes": [
+    [
+     0.3,
+     0
+    ],
+    [
+     0.8,
+     0
+    ],
+    [
+     7.5,
+     0
+    ]
+   ],
+   "dodge": [
+    2.0
+   ],
+   "resultat": {
+    "E": {
+     "t": 2,
+     "tx": 5,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 30,
+    "cd": 22,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.3,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 0.3,
+      "e": 0,
+      "dmg": 36,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 110,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 110,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 110,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.3167,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.3167,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.3167,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "dmg": 36,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8,
+      "e": 0,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 110,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8,
+      "e": 1,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 110,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8,
+      "e": 2,
+      "dmg": 23,
+      "el": "feu",
+      "kb": 110,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.8333,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8333,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.8333,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.35,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.35,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.35,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.8667,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.8667,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.8667,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.0333,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.0833,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.1333,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.1833,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.3833,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.3833,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.3833,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.45,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.5,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.55,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.6,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.8667,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.9,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.9167,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.9667,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.0167,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.2833,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.3333,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.3833,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.4167,
+      "e": 0,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4167,
+      "e": 1,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4167,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.4333,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.7,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.75,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.8,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.85,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 3.9333,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.1167,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.1667,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.2167,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.2667,
+      "e": 2,
+      "dmg": 14,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 4.45,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.9667,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.4833,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 6.5167,
+      "e": 2,
+      "dmg": 9,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.0333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 7.5167,
+      "e": 0,
+      "marker": "frappe"
+     },
+     {
+      "t": 7.5167,
+      "e": 0,
+      "dmg": 29,
+      "el": "physique",
+      "kb": 120,
+      "stun": 0,
+      "src": "sort"
+     }
+    ],
+    "status": [
+     {
+      "burn": 2.9833333333333334,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 257.5033189487915
+     },
+     {
+      "burn": 2.9833333333333334,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 97.67367270471402
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 97.67367270471402
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 147,
+     "brulure": 63,
+     "coups_sort": 5,
+     "coups_brulure": 7
+    },
+    "1": {
+     "sort": 46,
+     "brulure": 63,
+     "coups_sort": 2,
+     "coups_brulure": 7
+    },
+    "2": {
+     "sort": 382,
+     "brulure": 125,
+     "coups_sort": 26,
+     "coups_brulure": 14
+    }
+   }
+  },
+  {
+   "id": "F10",
+   "n": 10,
+   "aim": 0,
+   "ult": true,
+   "dummies": [
+    [
+     100,
+     0
+    ],
+    [
+     180,
+     0
+    ],
+    [
+     240,
+     0
+    ],
+    [
+     320,
+     0
+    ],
+    [
+     100,
+     100
+    ]
+   ],
+   "dur": 8,
+   "resultat": {
+    "E": {
+     "t": 0,
+     "tx": 100,
+     "ty": 0,
+     "a": 0
+    },
+    "cost": 0,
+    "cd": 0,
+    "ultAfter": 0,
+    "mag": 40,
+    "atk": 30,
+    "log": [
+     {
+      "t": 0.7,
+      "e": 0,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.7,
+      "e": 1,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.7,
+      "e": 4,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 0.7167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.7167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 0.7167,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.1667,
+      "e": 0,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.1667,
+      "e": 1,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.1667,
+      "e": 4,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.2333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.2333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.2333,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.6333,
+      "e": 0,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.6333,
+      "e": 1,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.6333,
+      "e": 4,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 1.75,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.75,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 1.75,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.1,
+      "e": 0,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.1,
+      "e": 1,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.1,
+      "e": 4,
+      "dmg": 26,
+      "el": "feu",
+      "kb": 0,
+      "stun": 0,
+      "src": "sort"
+     },
+     {
+      "t": 2.2667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.2667,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 2.4667,
+      "e": 0,
+      "dmg": 222,
+      "el": "feu",
+      "kb": 340,
+      "stun": 0.9,
+      "src": "sort"
+     },
+     {
+      "t": 2.4667,
+      "e": 1,
+      "dmg": 222,
+      "el": "feu",
+      "kb": 340,
+      "stun": 0.9,
+      "src": "sort"
+     },
+     {
+      "t": 2.4667,
+      "e": 2,
+      "dmg": 222,
+      "el": "feu",
+      "kb": 340,
+      "stun": 0.9,
+      "src": "sort"
+     },
+     {
+      "t": 2.4667,
+      "e": 4,
+      "dmg": 222,
+      "el": "feu",
+      "kb": 340,
+      "stun": 0.9,
+      "src": "sort"
+     },
+     {
+      "t": 2.4833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1667,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1667,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.1667,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.3667,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6833,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6833,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.6833,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 3.8833,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.2,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.2,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.2,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.4,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.7167,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.7167,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.7167,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 4.9167,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.2333,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.2333,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.2333,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.4333,
+      "e": 2,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.75,
+      "e": 0,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.75,
+      "e": 1,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     },
+     {
+      "t": 5.75,
+      "e": 4,
+      "dmg": 8,
+      "el": "physique",
+      "kb": 0,
+      "stun": 0,
+      "src": "brulure"
+     }
+    ],
+    "status": [
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.9,
+      "kbSum": 2990
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.9,
+      "kbSum": 2990
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.9,
+      "kbSum": 2990
+     },
+     {
+      "burn": 0,
+      "slow": 0,
+      "root": 0,
+      "stun": 0,
+      "kbSum": 0
+     },
+     {
+      "burn": 3,
+      "slow": 0,
+      "root": 0,
+      "stun": 0.9,
+      "kbSum": 2990
+     }
+    ],
+    "buffs": []
+   },
+   "totaux": {
+    "0": {
+     "sort": 326,
+     "brulure": 80,
+     "coups_sort": 5,
+     "coups_brulure": 10
+    },
+    "1": {
+     "sort": 326,
+     "brulure": 80,
+     "coups_sort": 5,
+     "coups_brulure": 10
+    },
+    "2": {
+     "sort": 222,
+     "brulure": 48,
+     "coups_sort": 1,
+     "coups_brulure": 6
+    },
+    "4": {
+     "sort": 326,
+     "brulure": 80,
+     "coups_sort": 5,
+     "coups_brulure": 10
+    }
+   }
+  }
+ ],
+ "erreurs_page": []
+}

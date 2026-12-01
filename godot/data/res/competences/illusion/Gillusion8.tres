@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gillusion8"
+family = "illusion"
+slot = "C8"
+display_name = "Armée illusoire"
+role = "Invocation — 3 fantômes de guerre (8 s)"
+description = "Trois soldats fantômes chargent les ennemis, chacun frappant et se dissipant à la fin."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.658824, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Armée de doubles qui charge."
+catalog_mechanic = "Invocation de groupe. Charge + confusion + dégâts."
+catalog_function = "Apparition d’une armée de doubles."
+catalog_visual = "Armée de doubles, couleurs, mirages."
+catalog_animation = "Apparition → charge → dissipation."
+catalog_vfx = "Doubles, couleurs, mirages."
+catalog_sound = "Échos massifs + charge."
+catalog_impact = "Confusion + dégâts."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Nombre, force, durée."
+catalog_interactions = "Ombre (plus sombre), Chaos (plus chaotique)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Armée illusoire"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3516"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "illusion",
+"ic": ["ghost", "sword"]
+}
+source_commit = "08c7b12"

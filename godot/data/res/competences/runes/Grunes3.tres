@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Grunes3"
+family = "runes"
+slot = "C3"
+display_name = "Rune d'entrave"
+role = "Contrôle — rune piège, immobilise (3 s)"
+description = "Une rune gravée au sol entrave ceux qui s'y trouvent : immobilisés et ralentis."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.164706, 0.478431, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Rune qui entrave."
+catalog_mechanic = "Contrôle. Immobilisation + affaiblissement."
+catalog_function = "Rune sur la cible ou au sol."
+catalog_visual = "Rune, chaînes runiques, lumière."
+catalog_animation = "Inscription → activation → fin."
+catalog_vfx = "Lumière, chaînes, runes."
+catalog_sound = "Chant + activation."
+catalog_impact = "Immobilisation."
+catalog_environment = "Rune au sol."
+catalog_upgrades = "Durée, force, multi-runes."
+catalog_interactions = "Malédiction (renforcé), Métal (plus solide)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Rune d’entrave"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3587"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "runes",
+"ic": ["rune", "chain"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_plaines"
+display_name = "Bralok, roi des brigands"
+hp = 13225
+damage = 78
+speed = 74.0
+xp = 5200
+gold_min = 400
+gold_max = 600
+element = ""
+ai = "boss"
+resistances = {
+"physique": 0.2
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 62.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "orc_warrior"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["brigand", "loup_dore"],
+"short": "Bralok"
+}

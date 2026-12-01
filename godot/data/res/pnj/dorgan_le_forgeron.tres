@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "dorgan_le_forgeron"
+display_name = "Dorgan le forgeron"
+role = "smith"
+tile = Vector2(239, 246.25)
+zone = ""
+source_look = "npc_smith"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 1.0,
+"x": 7648.0,
+"y": 7880.0
+}

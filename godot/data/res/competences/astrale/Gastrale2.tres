@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gastrale2"
+family = "astrale"
+slot = "C2"
+display_name = "Constellation"
+role = "Zone — dégâts + liens entre ennemis (4 s)"
+description = "Des étoiles se fixent sur les ennemis et se relient en constellation, partageant les dégâts."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.227451, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Constellation qui se forme et frappe."
+catalog_mechanic = "Zone. Dégâts + liens entre ennemis."
+catalog_function = "Étoiles qui se connectent."
+catalog_visual = "Constellation, étoiles, liens, lumière."
+catalog_animation = "Formation → connexions → frappes → dissipation."
+catalog_vfx = "Étoiles, liens, lumière, particules."
+catalog_sound = "Sons cosmiques + connexions."
+catalog_impact = "Dégâts + liens."
+catalog_environment = "Étoiles résiduelles."
+catalog_upgrades = "Nombre d’étoiles, force, liens."
+catalog_interactions = "Foudre (plus électrique), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Constellation"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3030"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "astrale",
+"ic": ["star", "link"]
+}
+source_commit = "08c7b12"

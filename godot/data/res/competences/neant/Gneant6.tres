@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant6"
+family = "neant"
+slot = "C6"
+display_name = "Marche du vide"
+role = "Mobilité — vide à l'arrivée"
+description = "Tu disparais et réapparais plus loin, ouvrant un petit vide qui attire et blesse à l'arrivée."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Déplacement en traversant le vide."
+catalog_mechanic = "Mobilité. Téléportation + zone de vide à l’arrivée."
+catalog_function = "Disparition → déplacement → réapparition avec zone."
+catalog_visual = "Disparition dans le noir, réapparition."
+catalog_animation = "Disparition → déplacement → réapparition."
+catalog_vfx = "Distorsion, zone de vide."
+catalog_sound = "Silence + réapparition."
+catalog_impact = "Zone de vide à l’arrivée."
+catalog_environment = "Zone de vide."
+catalog_upgrades = "Distance, zone, multi-pas."
+catalog_interactions = "Espace (très fort), Ombre (plus furtif)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Marche du vide"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1718"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["boot", "hole"]
+}
+source_commit = "08c7b12"

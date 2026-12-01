@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gglace7"
+family = "glace"
+slot = "C7"
+display_name = "Fracture hivernale"
+role = "Ligne de terrain explosive"
+description = "Une fissure de glace se propage en ligne droite puis explose en fragments de cristal tout du long."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.305882, 0.560784, 0.815686, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Ligne de glace qui se propage puis explose en fragments."
+catalog_mechanic = "Attaque de terrain en ligne. Dégâts + projection de cristaux."
+catalog_function = "Fissures géométriques → explosion."
+catalog_visual = "Fissures blanches anguleuses, explosion de cristaux."
+catalog_animation = "Propagation → explosion en fragments."
+catalog_vfx = "Éclats, givre, onde de froid."
+catalog_sound = "Craquement long → explosion cristalline."
+catalog_impact = "Projection de fragments."
+catalog_environment = "Ligne de glace + fragments."
+catalog_upgrades = "Longueur, force explosion."
+catalog_interactions = "Terre (plus profonde), Feu (vapeur)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Fracture hivernale"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.367"
+source_code = "(P, E) => { const p = PALS.glace, a = E.a, c = Math.cos(a), s = Math.sin(a), x0 = P.x + c * 12, y0 = P.y + s * 8, LEN = 240, pts = [[0, 0]]; sfx('glace_c'); let d = 0, off = 0; while (d < LEN) { d += rnd(14, 24); off = clamp(off + rnd(-9, 9), -14, 14); pts.push([d, off]); } let boom = false; const wp = (q) => [x0 + c * q[0] - s * q[1], y0 + s * q[0] * 1 + c * q[1] * 0.6 + s * 0];
+      mfx({ life: 1.7, x: x0, y: y0, big: 1, passes: ['ground', 'glow'], upd(m, dt) { const prog = cap01(m.t / 0.5); m.prog = prog; if (m.t < 0.5 && Math.random() < 0.5) { const q = wp(pts[Math.min(pts.length - 1, Math.floor(prog * (pts.length - 1)))]); part(q[0], q[1], { col: '#d9f6ff', life: 0.4, size: 1, vz: 20, g: 100 }); } for (const q of pts) { } if (!boom && m.t > 0.95) { boom = true; sfx('glace_i'); shake(6); for (let i = 1; i < pts.length; i += 2) { const q = wp(pts[i]); aoeE(P, q[0], q[1], 30, E.base(1.0), E, 'slow', { kb: 110 }); shatter(q[0], q[1], 7, p, 140); ring(q[0], q[1], 26, p[3], 0.25, 2); for (let k = 0; k < 2; k++) decal(q[0] + rnd(-8, 8), q[1] + rnd(-4, 4), 4, 2, 4, '#d9f6ff', 0.6); } for (const e of G.enemies) if (!e.dead && e.chill) { } } },
+        draw(m, ctx, cx, cy, pass) { const n = Math.floor(m.prog * (pts.length - 1)); const ex = m.t > 0.95 ? cap01(1 - (m.t - 0.95) / 0.7) : 1; if (pass === 'ground') { ctx.globalAlpha = 0.35 * ex; ctx.strokeStyle = '#1b3d6b'; ctx.lineWidth = 8; ctx.beginPath(); for (let i = 0; i <= n; i++) { const q = wp(pts[i]); i ? ctx.lineTo(q[0] - cx, q[1] - cy) : ctx.moveTo(q[0] - cx, q[1] - cy); } ctx.stroke(); ctx.globalAlpha = 1; return; } ctx.globalAlpha = ex; for (let i = 1; i <= n; i++) { const A = wp(pts[i - 1]), B = wp(pts[i]); pxLine(ctx, A[0] - cx, A[1] - cy, B[0] - cx, B[1] - cy, '#4e8fd0', 4); pxLine(ctx, A[0] - cx, A[1] - cy, B[0] - cx, B[1] - cy, '#ffffff', 2); if (i % 2 === 0) { const br = i % 4 === 0 ? 1 : -1; pxLine(ctx, B[0] - cx, B[1] - cy, B[0] - cx + br * 8, B[1] - cy + 9, '#d9f6ff', 1); } if (m.t > 0.5 && m.t < 0.95) { const g = (m.t - 0.5) / 0.45; iceSpike(ctx, B[0] - cx, B[1] - cy, 12 * g * (1 + (i % 3) * 0.4), 3, p, i % 2); } } ctx.globalAlpha = 1; } }); }"
+extra = {
+"fam": "glace",
+"ic": ["bolt", "shard"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,19 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "seraphine_specialiste_des_reliques"
+display_name = "Séraphine, spécialiste des reliques"
+role = "reliques"
+tile = Vector2(41.5, 65.6)
+zone = ""
+source_look = "npc_relic"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 3.0,
+"x": 1328.0,
+"y": 2099.2
+}

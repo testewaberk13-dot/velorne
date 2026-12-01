@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="RaceData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/race_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "humain"
+display_name = "Humain"
+origin = "Descendants des royaumes de la plaine de Brumeval, les humains ont bâti les villages, les routes et les premières académies de magie. Leur force tient à leur capacité d'adaptation."
+resistances = {}
+traits = PackedStringArray("Expérience gagnée +10 %", "Maîtrise des armes et des styles +15 % plus rapide", "Récupération d\'endurance +10 %")
+weaknesses = PackedStringArray("Aucune faiblesse élémentaire, aucune résistance non plus.")
+extra = {
+"active": {
+"cd": 60.0,
+"desc": "Pendant 8 s : dégâts +20 %, endurance illimitée.",
+"id": "determination",
+"n": "Détermination"
+},
+"beard": true,
+"faces": {
+"f": ["hd_hf1", "hd_hf2", "hd_hf3"],
+"m": ["hd_hm1", "hd_hm2", "hd_hm3", "hd_hm4"]
+},
+"flags": {
+"masteryMul": 1.15,
+"staRegen": 1.1,
+"xpMul": 1.1
+},
+"growth": {
+"atk": 2.0,
+"hp": 12.0,
+"mag": 2.0,
+"mp": 6.0
+},
+"growthText": "Progression équilibrée : chaque niveau apporte autant de force que de magie.",
+"mods": {
+"atk": 1.0,
+"mag": 1.0,
+"maxhp": 6.0,
+"maxmp": 6.0
+},
+"nose": true,
+"physique": "Silhouettes variées, aucun trait particulier. Peau claire à très foncée.",
+"short": "Polyvalents et ambitieux",
+"skins": ["light", "amber", "olive", "taupe", "bronze", "brown", "black"]
+}

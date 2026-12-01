@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gombre7"
+family = "ombre"
+slot = "C7"
+display_name = "Chaînes de l'oubli"
+role = "Contrôle — immobilise + silence"
+description = "Des chaînes d'ombre enserrent les ennemis : immobilisés et réduits au silence, leurs attaques faiblissent."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.231373, 0.101961, 0.478431, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Chaînes d’ombre qui lient et affaiblissent la mémoire des compétences."
+catalog_mechanic = "Contrôle. Immobilisation + silence partiel."
+catalog_function = "Chaînes noires qui s’enroulent."
+catalog_visual = "Chaînes d’ombre, fumée."
+catalog_animation = "Apparition → enroulement → rupture."
+catalog_vfx = "Assombrissement, liens."
+catalog_sound = "Chuchotements + cliquetis sourds."
+catalog_impact = "Immobilisation + silence."
+catalog_environment = "Traces d’ombre."
+catalog_upgrades = "Durée, silence, multi-cibles."
+catalog_interactions = "Malédiction (renforcé), Âmes (plus spirituel)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Chaînes de l’oubli"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1323"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ombre",
+"ic": ["chain", "moon"]
+}
+source_commit = "08c7b12"

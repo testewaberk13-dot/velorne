@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gillusion4"
+family = "illusion"
+slot = "C4"
+display_name = "Invisibilité"
+role = "Furtivité — première attaque renforcée (6 s)"
+description = "Tu disparais aux regards : esquive élevée et vitesse accrue, et ta première attaque frappe plus fort."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.658824, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Invisibilité temporaire."
+catalog_mechanic = "Furtivité. Invisibilité + premier coup renforcé."
+catalog_function = "Disparition visuelle."
+catalog_visual = "Semi-transparence → invisibilité."
+catalog_animation = "Activation → invisibilité → réapparition."
+catalog_vfx = "Distorsion, couleurs."
+catalog_sound = "Échos sourds."
+catalog_impact = "Premier coup renforcé."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, force du premier coup, multi-usages."
+catalog_interactions = "Ombre (très fort), Espace (plus loin)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Invisibilité"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3464"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "illusion",
+"ic": ["eye", "ghost"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "pillard_fjord"
+display_name = "Pillard du fjord"
+hp = 1600
+damage = 96
+speed = 74.0
+xp = 360
+gold_min = 90
+gold_max = 130
+element = ""
+ai = "melee"
+resistances = {
+"glace": 0.5
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 30.0
+attack_cooldown_s = 0.9
+windup_s = 0.22
+radius = 14.0
+source_look = "goblin_rogue"
+region = ""
+extra = {
+"atk": "slash",
+"dodgy": 1.0
+}

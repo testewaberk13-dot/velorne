@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gillusion1"
+family = "illusion"
+slot = "C1"
+display_name = "Double illusoire"
+role = "Invocation — leurre qui attire (6 s)"
+description = "Un double translucide de toi attire l'attention des ennemis et explose au contact de la fin."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.658824, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Double qui trompe et distrait."
+catalog_mechanic = "Invocation. Double qui attire les attaques."
+catalog_function = "Apparition d’un double."
+catalog_visual = "Double semi-transparent, couleurs changeantes."
+catalog_animation = "Apparition → distraction → dissipation."
+catalog_vfx = "Mirages, couleurs, semi-transparence."
+catalog_sound = "Échos + rires distordus."
+catalog_impact = "Distraction."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, multi-doubles, solidité."
+catalog_interactions = "Ombre (plus sombre), Âmes (plus spirituel)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Double illusoire"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3425"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "illusion",
+"ic": ["ghost"]
+}
+source_commit = "08c7b12"

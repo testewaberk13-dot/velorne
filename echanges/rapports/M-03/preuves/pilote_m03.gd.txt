@@ -1,0 +1,69 @@
+extends SceneTree
+# Pilote de la checklist M-03 (hors projet). Envoie de vrais evenements d'entree :
+# clics de souris aux coordonnees des boutons et touches clavier, en temps reel.
+var A
+var t0 := 0.0
+const OUT := "/home/claude/reception/captures_m03/"
+func now() -> float: return Time.get_ticks_msec() / 1000.0
+func say(s: String) -> void: print("[PILOTE %6.2fs] %s" % [now() - t0, s])
+func etat() -> String:
+	var s := ""
+	for i in 2: s += A._slot_labels[i].text + " | "
+	return s + "ennemis:%d vaincus:%d morts:%d | %s" % [A.enemies.size(), A.kills, A.creature_deaths, A._speed_button.text]
+func shot(n: String) -> void:
+	await process_frame; await process_frame
+	root.get_viewport().get_texture().get_image().save_png(OUT + n + ".png"); say("capture " + n)
+func btn(txt: String) -> Button:
+	for b in root.find_children("*", "Button", true, false):
+		if b.text.begins_with(txt): return b
+	return null
+func click(txt: String) -> void:
+	var b := btn(txt); var p := b.get_global_rect().get_center(); var etat_avant := "désactivé" if b.disabled else "actif"
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new(); ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = pressed; ev.position = p; ev.global_position = p
+		Input.parse_input_event(ev); await process_frame
+	say("clic souris sur « %s » (bouton %s au moment du clic)" % [txt, etat_avant])
+func key(code: Key, down: bool) -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = code; ev.keycode = code; ev.pressed = down
+	Input.parse_input_event(ev); await process_frame
+func tap(code: Key, nom: String) -> void:
+	await key(code, true); await key(code, false); say("touche " + nom)
+func wait_until(c: Callable, maxs: float) -> bool:
+	var e := now() + maxs
+	while now() < e:
+		if c.call(): return true
+		await process_frame
+	return false
+func _initialize() -> void:
+	A = load("res://scenes/m03/m03_arena.tscn").instantiate(); root.add_child(A); run()
+func run() -> void:
+	await process_frame; await process_frame; t0 = now()
+	say("ÉTAPE 1 — lancement : " + etat()); await shot("m03_1_lancement")
+	say("ÉTAPE 2 — invocation des deux créatures")
+	await click("Invoquer")                      # Chasseur (choix par défaut), à la souris
+	await tap(KEY_TAB, "Tab (choix suivant : Bouclier)")
+	await tap(KEY_F, "F (invoquer)")
+	say(etat()); await shot("m03_2_deux_invocations")
+	say("ÉTAPE 3 — combat : le joueur avance vers l'ennemi (D maintenu) et attaque (Espace)")
+	await key(KEY_D, true); await wait_until(func(): return A.enemies.is_empty() or A.player.position.distance_to(A.enemies[0].position) < 60.0, 6.0); await key(KEY_D, false)
+	var shot_fight := [false]
+	var ok := await wait_until(func():
+		if not shot_fight[0] and not A.enemies.is_empty() and A.enemies[0].hp < A.enemies[0].max_hp * 0.7: shot_fight[0] = true; root.get_viewport().get_texture().get_image().save_png(OUT + "m03_3a_combat.png"); say("capture m03_3a_combat (combat en cours) — " + etat())
+		if not A.enemies.is_empty() and A.player.position.distance_to(A.enemies[0].position) < 55.0: Input.parse_input_event(_space(true)); Input.parse_input_event(_space(false))
+		return A.kills >= 1, 30.0)
+	say("ennemi vaincu : %s — %s" % [ok, etat()]); await shot("m03_3_ennemi_vaincu")
+	say("ÉTAPE 4 — mort d'une créature : le joueur recule, l'ennemi suivant attaque les créatures")
+	await key(KEY_A, true); await wait_until(func(): return false, 1.2); await key(KEY_A, false)
+	ok = await wait_until(func(): return A.creature_deaths >= 1, 60.0)
+	say("créature morte : %s — %s" % [ok, etat()]); await shot("m03_4_mort_creature")
+	say("ÉTAPE 5 — délai de 60 s visible"); await wait_until(func(): return false, 2.0); say(etat()); await shot("m03_5_delai_60s")
+	say("ÉTAPE 6 — vitesse x10 puis retour à l'état libre et nouvelle invocation")
+	await click("Vitesse"); var tk := now()
+	var dead_slot := 0 if A.manager.cooldown_left(0) > 0.0 else 1
+	ok = await wait_until(func(): return A.manager.cooldown_left(dead_slot) <= 0.0, 15.0)
+	say("slot %d libre après %.2f s réelles en x10 : %s — %s" % [dead_slot + 1, now() - tk, ok, etat()]); await shot("m03_6_x10_slot_libre")
+	await click("Invoquer"); say(etat()); await shot("m03_7_reinvocation")
+	await click("Vitesse")
+	say("FIN PILOTE"); quit()
+func _space(d: bool) -> InputEventKey:
+	var ev := InputEventKey.new(); ev.physical_keycode = KEY_SPACE; ev.keycode = KEY_SPACE; ev.pressed = d; return ev

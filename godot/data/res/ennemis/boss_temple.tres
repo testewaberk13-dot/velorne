@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_temple"
+display_name = "L'Oracle enfoui"
+hp = 59800
+damage = 176
+speed = 70.0
+xp = 23000
+gold_min = 1000
+gold_max = 1500
+element = "ombre"
+ai = "boss"
+resistances = {
+"lumiere": -0.4,
+"ombre": 0.8
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 72.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "king_specter"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["gardien_temple", "pretre_enfoui"],
+"short": "Oracle"
+}

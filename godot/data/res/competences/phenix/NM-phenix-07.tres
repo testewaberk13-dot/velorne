@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-phenix-07"
+family = "phenix"
+slot = "C7"
+display_name = "Rappel des cendres"
+role = "Rappel des plumes plantées"
+description = "Les plumes déposées reviennent vers le joueur en frappant sur leur trajet ; chaque plume récupérée restaure du Cycle de Cendres."
+mana_cost = 26
+cooldown_s = 12.0
+color = Color(0.556863, 0.109804, 0.0313726, 1)
+skill_type = "utilitaire"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Rappelle les plumes déposées sur le terrain vers le joueur. Chaque plume récupérée restaure une petite portion du Cycle de Cendres ; les plumes déjà détruites ne reviennent pas."
+catalog_visual = "Filets de cendres remontant au bras et se reformant en plumes."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Rappel des cendres"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.150"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "phenix",
+"ic": ["wings", "spiral"],
+"no": 7.0,
+"raw": {
+"__fn__": "(P, E) => { const fs = NM.feathers.splice(0); if (!fs.length) { toast('Aucune plume sur le terrain', p()[3]); return; } sfx(F + '_c');
+        for (const f of fs) { const hit = new Set(); mfx({ life: 1.2, x: f.x, y: f.y, big: 1, passes: ['glow'], upd(m, dt) { const d = dist(m.x, m.y, P.x, P.y); if (d < 12) { m.dead = true; nmGain(P, F, 5); return; } m.x += (P.x - m.x) / d * Math.min(d, 380 * dt); m.y += (P.y - m.y) / d * Math.min(d, 380 * dt); for (const e of near(m.x, m.y, 14)) if (!hit.has(e)) { hit.add(e); nmHit(P, e, E, 0.5, { kb: 20 }); ignite(P, e, E); } },
+          draw(m, ctx, cx, cy) { NMD.line(ctx, m.x - cx, m.y - cy - 8, m.x - cx + 4, m.y - cy - 12, p(), 2); } }); } }"
+}
+}
+source_commit = "08c7b12"

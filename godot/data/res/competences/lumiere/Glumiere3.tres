@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glumiere3"
+family = "lumiere"
+slot = "C3"
+display_name = "Bouclier de pureté"
+role = "Défense — absorbe + purifie (8 s)"
+description = "Un bouclier de lumière absorbe les dégâts et efface immédiatement les effets négatifs qui te frappent."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.878431, 0.721569, 0.290196, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bouclier de lumière qui protège et purifie."
+catalog_mechanic = "Défense. Absorption + purification des effets négatifs."
+catalog_function = "Bouclier de lumière pure."
+catalog_visual = "Bouclier blanc-or, ailes, particules."
+catalog_animation = "Formation → impacts → purification."
+catalog_vfx = "Flash, particules, purification."
+catalog_sound = "Chœur + impacts."
+catalog_impact = "Absorption + purification."
+catalog_environment = "Aucun."
+catalog_upgrades = "Absorption, purification, durée."
+catalog_interactions = "Cristal (plus solide), Âmes (plus fort)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Bouclier de pureté"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2499"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lumiere",
+"ic": ["shield", "sun"]
+}
+source_commit = "08c7b12"

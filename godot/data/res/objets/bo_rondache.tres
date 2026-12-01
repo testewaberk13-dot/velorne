@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "bo_rondache"
+display_name = "Rondache d'acier"
+kind = "weapon"
+slot = "weapon"
+style = "bouclier"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 12.0
+attack_speed = 1.0
+attack_range = 30.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Bouclier d'acier poli."
+lore = "Le bouclier des miliciens de la côte."
+extra = {
+"acquisition": "Évolution, fabrication.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"block": 0.85,
+"category": "Rondache",
+"combatStyle": "bouclier",
+"durability": 200.0,
+"icon": "ShieldCrestedGolden",
+"magicSynergies": [],
+"passiveEffects": [],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "shield_round_silver",
+"weaponId": "bo_rondache",
+"weight": 3.0
+}

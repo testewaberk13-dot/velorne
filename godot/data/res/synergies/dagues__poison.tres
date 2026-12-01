@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="SynergyData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/synergy_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "dagues:poison"
+style = "dagues"
+family = "poison"
+display_name = "Charges toxiques"
+trigger = "hit"
+mana_cost = 1
+internal_cooldown_s = 0.3
+description = "Chaque frappe ajoute une charge de poison (max 5), qui inflige des dégâts continus."
+effects = Array[ExtResource("ext_1")]([])
+extra = {}

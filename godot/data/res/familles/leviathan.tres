@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/leviathan/NM-leviathan-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "leviathan"
+display_name = "Léviathan"
+tier = 5
+color = Color(0.054902, 0.352941, 0.478431, 1)
+is_new = true
+element = "eau"
+category = "legende"
+description = "Pression abyssale, courants de dérive, mâchoires et manifestation de l'hôte."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Légendaire"
+catalog_signature = "Pression abyssale, courants de dérive, compression des profondeurs et physiologie d'un prédateur colossal. Pas une simple magie d'eau, de glace, de vide ou de gravité."
+catalog_resource = "Profondeur abyssale (0–100), paliers Surface (0–33), Profondeur (34–66), Abysses (67–100). Les techniques de pression et de manifestation consomment la jauge ; les déplacements contrôlés et marques réussies la régénèrent."
+catalog_appearance = "La manifestation doit évoquer une entité abyssale gigantesque et ancienne. Modèle 3D serpentin massif, anatomie longue et fluide, plaques osseuses, nageoires, appendices, mâchoires puissantes et bioluminescence turquoise dans une palette bleu abyssal très sombre. Pour le joueur-hôte, créer un modèle humanoïde 3D partiellement manifesté : appendices fonctionnels, plaques, nageoires et éléments de mâchoire apparaissent progressivement, sans transformer le joueur en simple monstre marin complet. Les appendices doivent être riggés et animés individuellement, avec points d'ancrage précis pour les compétences. Les effets de pression et de courant doivent souligner le poids des profondeurs sans transformer toutes les attaques en vagues d'eau."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.846 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1041"
+extra = {
+"aff": null,
+"rgb": "14,90,122",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

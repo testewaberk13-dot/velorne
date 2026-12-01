@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/architecte/NM-architecte-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "architecte"
+display_name = "Architecte des structures"
+tier = 4
+color = Color(0.603922, 0.478431, 0.321569, 1)
+is_new = true
+element = "physique"
+category = "maitrise"
+description = "Ouvrages temporaires assemblés : passerelles, piliers, pièges, remparts, tourelles."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — non transformationnelle"
+catalog_signature = "Construction tactique d'ouvrages temporaires avec pièces physiques assemblables : passerelles, supports, pièges mécaniques, couverts et dispositifs. Ne manipule pas la terre ni les cristaux ; chaque construction a un plan, un coût, une collision et une durée."
+catalog_resource = "Plans et matériaux éthérés (0–100). Les constructions coûtent selon leur complexité ; elles sont limitées en nombre simultané et disparaissent à durée ou résistance épuisée."
+catalog_appearance = "Les constructions doivent avoir une apparence d'ingénierie fantasy : modules assemblés, pièces porteuses, joints, attaches, mécanismes, renforts et éléments mobiles visibles. Palette de matériaux cohérente et différenciable selon la fonction : pierre taillée, bois renforcé, métal d'assemblage et matériaux composites fantastiques. Chaque structure doit se construire par étapes visibles, avec des pièces qui s'emboîtent réellement. Les pièges, plateformes, passerelles et protections doivent avoir une géométrie 3D claire, des collisions fiables et une durée lisible. Ne pas représenter cette magie par de simples murs de terre ou des murs runiques recolorés."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.476 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1021"
+extra = {
+"aff": null,
+"rgb": "154,122,82",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_coeur"
+targets = PackedStringArray("p_coeur")
+count = 1
+text = "Une coulée de cire noire fige une veine du cœur. Des braises s'en détachent."
+hint = "Examiner le cœur battant des Cavernes de Lave"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["coeur", "Un sceau noir accélère le cœur de la montagne."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "braise_vive"
+targets = PackedStringArray("braise_vive")
+count = 4
+text = ""
+hint = "Éteindre les braises vivantes"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "braise_vive",
+"n": 4.0,
+"place": "p_coeur"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Iska, gardienne des cavernes"
+targets = PackedStringArray("Iska, gardienne des cavernes")
+count = 1
+text = "Le cœur ralentit. Mais le sceau n'était qu'une goutte : la source est plus bas, à la <b>fournaise endormie</b>, à l'ouest des cavernes. C'est là que dort le dernier souffle."
+hint = "Revenir voir Iska"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q015"
+kind = "mission"
+arc = "a2"
+number = 15
+quest_type = "Région"
+display_name = "Le cœur qui bat trop vite"
+giver = "Iska, gardienne des cavernes"
+level = 70
+requirement = ""
+context = "Iska garde le cœur battant de la montagne. Depuis peu, il bat trop vite, et des braises vivantes en sortent."
+trigger = "Morwen t'a envoyé vers Iska."
+intro = "Tu sens la chaleur ? Le <b>cœur battant</b> s'emballe. Des braises vivantes en sortent et brûlent mes galeries. Calme-les, et regarde le cœur de près : quelque chose le pousse."
+goal = "Examiner le cœur battant et éteindre les braises vivantes."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le porteur des sceaux a scellé le cœur de la montagne."
+events = "Des braises vivantes jaillissent du cœur."
+outro = "Le cœur de la montagne retrouve son rythme."
+consequences = "Ouvre « Le dernier Veilleur »."
+link = "Quatrième Veilleuse."
+reward = {
+"gold": 5200.0,
+"items": [["mithril", 3.0]],
+"rel": ["Iska, gardienne des cavernes", 60.0],
+"rep": ["cendre", 120.0],
+"xp": 12000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q014') && G.player.lvl >= 66"
+}
+}

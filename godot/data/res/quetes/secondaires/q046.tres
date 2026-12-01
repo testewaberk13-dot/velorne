@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "boss_mines"
+targets = PackedStringArray("boss_mines")
+count = 1
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q046"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Q046 — Le roi sous la montagne"
+giver = "mines"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "<b>Durgrim</b>, roi des mines, garde le filon le plus pur au sud-ouest. Il ne laissera passer personne."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 6500.0,
+"items": [["mithril", 8.0]],
+"xp": 10800.0
+}
+lore_status = "PROPOSITION"
+extra = {}

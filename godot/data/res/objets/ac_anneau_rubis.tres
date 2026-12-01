@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ac_anneau_rubis"
+display_name = "Anneau de rubis"
+kind = "accessory"
+slot = "acc"
+style = ""
+rarity = 3
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = ""
+lore = "Le rubis pulse au rythme du cœur de son porteur."
+extra = {
+"atk": 4.0,
+"crit": 0.05,
+"critDmg": 0.15,
+"icon": "RingSilverJeweledRedMagic",
+"stack": 1.0,
+"tradeRules": "tradable",
+"type": "Anneau"
+}

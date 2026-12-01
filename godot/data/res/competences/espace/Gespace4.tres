@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace4"
+family = "espace"
+slot = "C4"
+display_name = "Miroir spatial"
+role = "Défense — renvoie les projectiles (6 s)"
+description = "Un cadre dimensionnel renvoie les projectiles ennemis vers leur envoyeur."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Miroir qui téléporte les projectiles ou le joueur."
+catalog_mechanic = "Défense/utilitaire. Téléportation de projectiles ou de soi."
+catalog_function = "Miroir spatial."
+catalog_visual = "Miroir bleu-noir, étoiles, reflets."
+catalog_animation = "Apparition → impacts → téléportation."
+catalog_vfx = "Reflets, étoiles, téléportation."
+catalog_sound = "Sons cosmiques + téléportation."
+catalog_impact = "Téléportation."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, types, multi-miroirs."
+catalog_interactions = "Illusion (plus trompeur), Cristal (plus solide)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Miroir spatial"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2920"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["mirror", "portal"]
+}
+source_commit = "08c7b12"

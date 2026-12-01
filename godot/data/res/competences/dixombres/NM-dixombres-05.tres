@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-dixombres-05"
+family = "dixombres"
+slot = "C5"
+display_name = "Lien des deux ombres"
+role = "Deux familiers liés"
+description = "Deux familiers liés : quand l'un frappe, l'autre se repositionne de l'autre côté de la cible. Le lien ne double pas les dégâts."
+mana_cost = 26
+cooldown_s = 11.0
+color = Color(0.0745098, 0.0431373, 0.117647, 1)
+skill_type = "utilitaire"
+gain = -1
+energy_cost = 14
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Relie deux familiers actifs : quand l'un frappe, l'autre effectue un déplacement de repositionnement. Le lien ne duplique pas les dégâts."
+catalog_visual = "Fil d'ombre tendu entre les deux créatures."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Lien des deux ombres"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.360"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "dixombres",
+"ic": ["chain", "skull"],
+"inv": true,
+"no": 5.0,
+"raw": {
+"__fn__": "(P, E) => { if (!need(P, 4) || !need(P, 5)) return; nmSpend(P, F, 14); const pair = new Set();
+        summon({ n: 2, dur: 9, mult: 0.6, every: 0.7, spd: 150, sz: 6, onTick: (P2, E2, s) => pair.add(s), onHit: (P2, tg, E2, s) => { for (const o of pair) if (o !== s) { const a = Math.atan2(s.y - tg.y, s.x - tg.x) + Math.PI; const nx = tg.x + Math.cos(a) * 20, ny = tg.y + Math.sin(a) * 12; if (!dirSolid(nx, ny)) { o.x = nx; o.y = ny; } } } })(P, E); }"
+}
+}
+source_commit = "08c7b12"

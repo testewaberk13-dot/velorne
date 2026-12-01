@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ar_ombre_bottes"
+display_name = "Bottes de l'ombre"
+kind = "armor"
+slot = "feet"
+style = ""
+rarity = 3
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = false
+description = ""
+lore = "Silencieuses sur la pierre comme sur les feuilles."
+extra = {
+"c": {
+"color_1": "black"
+},
+"cat": "special",
+"def": 2.0,
+"durability": 250.0,
+"icon": "BootsLeatherHard",
+"lpc": "boots",
+"mdef": 0.0,
+"res": {},
+"set": "ombre",
+"spd": 0.06,
+"stack": 1.0,
+"tradeRules": "tradable",
+"weight": 2.0
+}

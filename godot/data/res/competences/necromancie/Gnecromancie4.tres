@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnecromancie4"
+family = "necromancie"
+slot = "C4"
+display_name = "Nuage de peste"
+role = "Zone — DoT + affaiblit (6 s)"
+description = "Un nuage vert de putréfaction ronge les ennemis et leur ôte leurs forces."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.290196, 0.415686, 0.0705882, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Nuage de peste nécrotique."
+catalog_mechanic = "Zone. DoT + affaiblissement + possible conversion."
+catalog_function = "Nuage vert putride."
+catalog_visual = "Nuage vert, particules, putréfaction."
+catalog_animation = "Libération → expansion → dissipation."
+catalog_vfx = "Particules, putréfaction visuelle."
+catalog_sound = "Sons de putréfaction."
+catalog_impact = "DoT + affaiblissement."
+catalog_environment = "Zone putride."
+catalog_upgrades = "Densité, durée, conversion."
+catalog_interactions = "Poison (très fort), Sang (plus viscéral)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Nuage de peste"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2100"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "necromancie",
+"ic": ["cloud", "skull"]
+}
+source_commit = "08c7b12"

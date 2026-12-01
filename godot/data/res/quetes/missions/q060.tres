@@ -1,0 +1,94 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Nadir, chef caravanier"
+targets = PackedStringArray("Nadir, chef caravanier")
+count = 1
+text = "Écris ceci : « Zahrak n'était pas cruel. Il avait peur. Et quelqu'un lui a vendu un remède contre la peur. »"
+hint = "Recueillir le témoignage de Nadir (camp d'Arkhan)"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Mère Odile, guérisseuse"
+targets = PackedStringArray("Mère Odile, guérisseuse")
+count = 1
+text = "« Grisebrume a soigné tout le marais pendant cinquante ans. Le jour où elle a accepté le sceau, elle voulait seulement soigner plus vite. »"
+hint = "Recueillir le témoignage de Mère Odile (Vasebourg)"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Orélia, veilleuse des cimes"
+targets = PackedStringArray("Orélia, veilleuse des cimes")
+count = 1
+text = "« Kragh protégeait sa meute. On lui a promis qu'avec le sceau, plus aucun louveteau ne mourrait de froid. »"
+hint = "Recueillir le témoignage d'Orélia (village des cimes)"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Kaïra, gardienne de la forge"
+targets = PackedStringArray("Kaïra, gardienne de la forge")
+count = 1
+text = "« Ignaroth voulait un feu qui ne s'éteigne jamais. Le sceau le lui a donné. Il a tout brûlé avec. »"
+hint = "Recueillir le témoignage de Kaïra (forge de Cendrefeu)"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "edran"
+targets = PackedStringArray("edran")
+count = 1
+text = "Quatre gardiens, quatre peurs, quatre promesses. Et chaque fois, quelqu'un pour leur offrir un sceau. Le Sans-Nom, déjà. Cette chronique s'appellera « Ceux qui ont dit oui »."
+hint = "Rapporter les témoignages à Édran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q060"
+kind = "mission"
+arc = "a8"
+number = 60
+quest_type = "Personnage"
+display_name = "Les voix de Vélorne"
+giver = "edran"
+level = 22
+requirement = ""
+context = "Édran veut écrire la chronique de la chute des quatre gardiens, avec les mots de ceux qui les ont vus tomber."
+trigger = "Édran a rempli son encrier."
+intro = "Une chronique n'a de valeur que si les témoins parlent. Va recueillir les paroles de <b>Nadir</b> (désert), <b>Mère Odile</b> (marais), <b>Orélia</b> (cimes) et <b>Kaïra</b> (cratère). Je mettrai tout dans le registre."
+goal = "Recueillir quatre témoignages pour la chronique d'Édran."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7")])
+discoveries = "Chaque gardien a accepté un sceau par peur ou par amour, sur la promesse d'un inconnu."
+events = "Voyage entre quatre régions."
+outro = "Édran écrit « Ceux qui ont dit oui »."
+consequences = "La trame principale prend un sens nouveau ; les quatre gardiens sont reliés au Sans-Nom."
+link = "Relie la trame principale au fil rouge."
+reward = {
+"gold": 1500.0,
+"items": [["chronique", 1.0]],
+"rel": ["edran", 60.0],
+"rep": ["archives", 200.0],
+"xp": 4500.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q001') && G.flags.dead_boss_sultan && G.flags.dead_boss_marais && G.flags.dead_boss_neige && G.flags.dead_boss_volcan"
+}
+}

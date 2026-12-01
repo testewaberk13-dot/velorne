@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-decoupe-U"
+family = "decoupe"
+slot = "ULT"
+display_name = "Verdict des mille sections"
+role = "Ruptures en cascade"
+description = "Le joueur trace de nombreuses lignes sur une grande zone puis déclenche une cascade de ruptures ; chaque ligne est annoncée et peut être évitée."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.227451, 0.0235294, 0.0627451, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Le joueur marque plusieurs lignes sur une grande zone et déclenche une séquence de ruptures en cascade. Les boss peuvent sortir des zones annoncées et leurs protections spécifiques réduisent l'effet ; aucun découpage automatique de cible."
+catalog_visual = "Grande zone quadrillée de lignes rouges sombres, activation en cascade et détonation finale en silence."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Verdict des mille sections"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.692"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "zones annoncées esquivables, aucun découpage automatique",
+"fam": "decoupe",
+"ic": ["blade", "star"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { const x = E.tx, y = E.ty; sfx(F + '_u'); flashScreen(p()[2], 0.25); for (let i = 0; i < 16; i++) { const a = rnd(0, 3.14), r = Math.sqrt(Math.random()) * 110, b = rnd(0, 6.28); cutLine(P, E, x + Math.cos(b) * r, y + Math.sin(b) * r * 0.6, a, 70, 1.0, 0.8 + i * 0.09, null); }
+      later(() => { NK.delayed({ at: () => ({ x, y }), r: 60, delay: 0.3, mult: 2.4, kb: 120, shk: 10, cross: 1 })(P, E); }, 2400); }"
+}
+}
+source_commit = "08c7b12"

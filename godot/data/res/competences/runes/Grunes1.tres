@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Grunes1"
+family = "runes"
+slot = "C1"
+display_name = "Rune de projection"
+role = "Projectile — rune lancée, éclate"
+description = "Une rune gravée file vers la cible et éclate en un burst d'énergie runique."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.164706, 0.478431, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Rune qui se projette et frappe."
+catalog_mechanic = "Projectile. Dégâts + effet runique."
+catalog_function = "Rune qui se forme et est projetée."
+catalog_visual = "Rune or-rouge-noir, lumière, traînée."
+catalog_animation = "Inscription → projection → impact."
+catalog_vfx = "Lumière runique, particules, activation."
+catalog_sound = "Chant runique + impact."
+catalog_impact = "Dégâts + effet."
+catalog_environment = "Rune résiduelle."
+catalog_upgrades = "Force, multi-runes, effets."
+catalog_interactions = "Foudre (plus électrique), Feu (plus chaude)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Rune de projection"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3561"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "runes",
+"ic": ["rune"]
+}
+source_commit = "08c7b12"

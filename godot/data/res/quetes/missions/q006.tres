@@ -1,0 +1,87 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_tombe"
+targets = PackedStringArray("p_tombe")
+count = 1
+text = "La couronne fendue, la même que sur le médaillon de Bérick."
+hint = "Lire la tombe sans nom, au fond du cimetière (nord-ouest)"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["tombe", "La tombe sans nom porte une couronne fendue."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_stele"
+targets = PackedStringArray("p_stele")
+count = 1
+text = "La stèle parle des Cent Nuits — l'Éclipse, quand le soleil a disparu."
+hint = "Lire la stèle de l'Éclipse"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_ossuaire"
+targets = PackedStringArray("p_ossuaire")
+count = 1
+text = "« Le roi est tombé ici. Le souffle est resté. »"
+hint = "Lire l'inscription de l'ossuaire"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["souffle", "Aldaran est tombé au cimetière, et « le souffle est resté »."]
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "neria"
+targets = PackedStringArray("neria")
+count = 1
+text = "« Le souffle est resté »… Le roi Aldaran est mort ici, à Brumeval. Et ce qui l'a tué n'est jamais vraiment parti. La brume, c'est ça : un reste de Nyx, accroché à l'endroit où le roi est tombé. Il faut en parler à <b>Selyne</b>. Elle seule sait comment on apaise un souffle."
+hint = "Revenir voir Néria"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q006"
+kind = "mission"
+arc = "a1"
+number = 6
+quest_type = "Lieu"
+display_name = "Les noms du cimetière"
+giver = "neria"
+level = 6
+requirement = ""
+context = "Néria est la fille du fossoyeur qui entretenait le cimetière oublié. Depuis que les squelettes l'occupent, elle ne peut plus y aller."
+trigger = "Néria a entendu parler du cercle brisé. Elle pense savoir où chercher."
+intro = "Le cercle brisé… mon père en parlait, à la fin. Il disait que le cimetière <b>garde la mémoire</b> de ce qui s'est passé. Va lire la <b>tombe sans nom</b>, la <b>stèle de l'Éclipse</b> et l'<b>ossuaire</b>. Puis reviens me dire ce qu'ils racontent."
+goal = "Lire trois lieux du cimetière oublié."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6")])
+discoveries = "La brume serait un souffle de Nyx resté là où Aldaran est tombé."
+events = "Le cimetière est infesté de squelettes."
+outro = "Néria comprend enfin les dernières paroles de son père."
+consequences = "Néria t'oriente vers Selyne. Séraphine réagit si tu as déjà apaisé le Spectre du dernier roi."
+link = "Révélation centrale de l'arc : l'origine de la brume."
+reward = {
+"gold": 160.0,
+"items": [["chronique", 1.0]],
+"rel": ["neria", 60.0],
+"rep": ["archives", 60.0],
+"xp": 300.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q003')"
+}
+}

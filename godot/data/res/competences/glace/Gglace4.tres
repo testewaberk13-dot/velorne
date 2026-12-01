@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gglace4"
+family = "glace"
+slot = "C4"
+display_name = "Miroir polaire"
+role = "Défense frontale + renvoi (6 s)"
+description = "Un panneau de glace facetté devant toi renvoie les projectiles ennemis et amortit les coups."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.305882, 0.560784, 0.815686, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Panneau de glace qui renvoie certains projectiles."
+catalog_mechanic = "Défense + contre. Protection frontale + renvoi."
+catalog_function = "Surface cristalline se construit en facettes."
+catalog_visual = "Miroir de glace facetté, reflets froids."
+catalog_animation = "Construction → impacts → renvoi ou brisure."
+catalog_vfx = "Reflets, éclats, givre."
+catalog_sound = "Tintements + impacts cristallins."
+catalog_impact = "Projectiles renvoyés."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Durée, angle, force de renvoi."
+catalog_interactions = "Lumière (plus réfléchissant), Son (résonance)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Miroir polaire"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.328"
+source_code = "(P, E) => {
+  const o = Object.assign({ dur: 8, gb: {}, orbit: null }, o0); const p = PALS[E.fam]; sfx(E.fam + '_u'); const name = 'b_' + E.fam + '_' + (o.key || 'x'); const me = {}; gbuff(P, name, o.dur, Object.assign({ onEnd: o.onEnd }, o.gb));
+  for (const m of G.mfx) if (m.kind === name) m.dead = true; ring(P.x, P.y, 36, p[3], 0.4, 3); const orb = o.orbit; const hitT = new Map();
+  mfx({ kind: name, life: o.dur, x: P.x, y: P.y, passes: PS(E, o.passes || ['glow']),
+    upd(m, dt) { m.x = P.x; m.y = P.y; if (!gbOn(P, name)) { m.dead = true; return; } addLight(P.x, P.y - 12, o.light || 70, rgbOf(p[2]), 0.8);
+      if (orb) { const n = orb.n; for (let i = 0; i < n; i++) { const ang = m.t * (orb.spd || 3) + i / n * 6.2832, ox = P.x + Math.cos(ang) * orb.rad, oy = P.y + Math.sin(ang) * orb.rad * 0.6; for (const e of G.enemies) if (!e.dead && inCircle(e, ox, oy, orb.r || 12) && (hitT.get(e) || 0) < G.t) { hitT.set(e, G.t + (orb.tick || 0.5)); hitE(P, e, E.base(orb.mult || 0.5), E, orb.st, { kb: 70 }); sparks(e.x, e.y - 12, ang, 4, p[3]); } } }
+      if (o.deflect) for (const q of G.projs) if (q.from === 'e' && dist(q.x, q.y, P.x, P.y) < o.deflect) { if (o.deflect2 === 'reflect') { q.from = 'p'; q.vx *= -1.2; q.vy *= -1.2; q.mult = 1; q.dmg = (q.dmg || 8) * 1; } else q.life = 0; ring(q.x, q.y, 12, p[3], 0.2, 2); }
+      if (o.onTick) o.onTick(P, E, m, dt); },
+    draw(m, ctx, cx, cy) { const left = P.gb && P.gb[name] ? P.gb[name].t - G.t : 0; const k = cap01(Math.min(left / 1.2, m.t / 0.4)); o.draw(ctx, P.x - cx, P.y - cy, P, p, { t: m.t, k, left }); if (orb && orb.draw) for (let i = 0; i < orb.n; i++) { const ang = m.t * (orb.spd || 3) + i / orb.n * 6.2832; orb.draw(ctx, P.x - cx + Math.cos(ang) * orb.rad, P.y - cy + Math.sin(ang) * orb.rad * 0.6 - 10, i, p, m.t, ang); } } });
+}"
+extra = {
+"fam": "glace",
+"ic": ["mirror"]
+}
+source_commit = "08c7b12"

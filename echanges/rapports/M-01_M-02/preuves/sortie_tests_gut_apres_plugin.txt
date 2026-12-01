@@ -1,0 +1,48 @@
+Godot Engine v4.3.stable.official.77dcf97d8 - https://godotengine.org
+
+---  GUT  ---
+[1m[INFO]:  [0musing [/root/.local/share/godot/app_userdata/Velorne] for temporary output.
+Godot version:  4.3.0
+GUT version:  9.4.0
+[4m
+
+res://tests/test_slot_presenter.gd
+[0m* test_free_slot_text
+* test_active_slot_text
+* test_cooldown_text_rounds_up
+* test_slot_free_again_after_delay
+* test_second_slot_text_independent
+[1m5/5 passed.
+[0m[4m
+
+res://tests/test_summon_slot_manager.gd
+[0m* test_starts_with_two_free_slots
+* test_fills_slots_in_order
+* test_third_summon_refused
+* test_empty_id_refused
+* test_dead_slot_blocked_until_60s
+* test_other_summon_stays_active
+* test_slot_cooldowns_are_independent
+* test_free_slot_usable_during_other_cooldown
+* test_kill_empty_or_invalid_slot
+* test_non_positive_tick_ignored
+* test_slot_ready_signal_emitted_once
+[1m11/11 passed.
+[0m
+
+
+
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+---- Totals ----
+Scripts           2
+Tests             16
+  Passing         16
+Asserts           32
+Time              0.008s
+
+
+[32m---- All tests passed! ----
+[0m

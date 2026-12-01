@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "boss_archipel"
+targets = PackedStringArray("boss_archipel")
+count = 1
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q022"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Q022 — Le chant de Nérissa"
+giver = "archipel"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "<b>Nérissa</b>, reine des sirènes, attire les marins sur l'île du sud-est. Brise son chant."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 5000.0,
+"items": [["mithril", 5.0]],
+"xp": 8200.0
+}
+lore_status = "PROPOSITION"
+extra = {}

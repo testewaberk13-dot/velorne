@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "vaelys_eclaireuse_de_sangvert"
+display_name = "Vaëlys, éclaireuse de Sangvert"
+role = "south"
+tile = Vector2(40, 241)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "jungle",
+"saga": "jungle",
+"x": 1280.0,
+"y": 7712.0
+}

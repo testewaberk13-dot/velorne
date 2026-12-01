@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "rel_larme"
+display_name = "Larme de lune"
+kind = "relic"
+slot = "acc"
+style = ""
+rarity = 6
+rank = ""
+price = 0
+base_damage = 0.0
+attack_speed = 0.0
+attack_range = 0.0
+critical_chance = 0.0
+critical_damage = 0.0
+stackable = false
+unique = true
+description = ""
+lore = "Recueillie la nuit où la lune pleura sur Vélorne."
+extra = {
+"active": {
+"cd": 120.0,
+"desc": "Soigne tous les PV et le mana et retire les altérations.",
+"dur": 0.0,
+"n": "Grâce lunaire"
+},
+"icon": "CrystalsPurple",
+"mp": 20.0,
+"stack": 1.0,
+"tradeRules": "tradable",
+"type": "Artefact divin"
+}

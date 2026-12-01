@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Ggravite7"
+family = "gravite"
+slot = "C7"
+display_name = "Bouclier de masse"
+role = "Défense — absorbe + résiste au recul (8 s)"
+description = "Une coque de masse dense t'enveloppe : forte absorption, aucun recul, mais tu es plus lourd."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.290196, 0.333333, 0.407843, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bouclier qui augmente la masse et absorbe."
+catalog_mechanic = "Défense. Absorption + résistance au recul + poids."
+catalog_function = "Bouclier de gravité."
+catalog_visual = "Bouclier violet-noir, distorsion."
+catalog_animation = "Formation → impacts → dissipation."
+catalog_vfx = "Distorsion, absorption."
+catalog_sound = "Grondement + impacts."
+catalog_impact = "Absorption + poids."
+catalog_environment = "Aucun."
+catalog_upgrades = "Absorption, durée, poids."
+catalog_interactions = "Métal (plus solide), Terre (plus lourd)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Bouclier de masse"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2823"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "gravite",
+"ic": ["shield", "arrowdown"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gfoudre9"
+family = "foudre"
+slot = "C9"
+display_name = "Orage vivant"
+role = "Invocation — frappes automatiques (10 s)"
+description = "Un petit nuage orageux te suit et foudroie périodiquement les ennemis proches, avec propagation."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.541176, 0.360784, 0.964706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Noyau orageux qui suit le joueur et frappe périodiquement."
+catalog_mechanic = "Invocation. Attaques automatiques + propagation."
+catalog_function = "Nuage compact avec éclairs ramifiés."
+catalog_visual = "Petit nuage orageux, éclairs, noyau lumineux."
+catalog_animation = "Apparition → suivi → frappes périodiques → dissipation."
+catalog_vfx = "Éclairs, arcs entre cibles."
+catalog_sound = "Grésillements constants + décharges."
+catalog_impact = "Frappes automatiques."
+catalog_environment = "Scorchmarks."
+catalog_upgrades = "Fréquence, dégâts, rayon."
+catalog_interactions = "Vent (plus mobile), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Orage vivant"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.529"
+source_code = "(P, E) => {
+  const o = Object.assign({ n: 2, dur: 8, spd: 120, every: 0.8, mult: 0.7, range: 150, hitR: 20, kb: 60, hover: 14 }, o0); const p = PALS[E.fam]; sfx(E.fam + '_u'); const sm = []; ring(P.x, P.y, 34, p[3], 0.4, 3);
+  for (let i = 0; i < o.n; i++) { const a = i / o.n * 6.28; sm.push({ x: P.x + Math.cos(a) * 24, y: P.y + Math.sin(a) * 14, cd: i * 0.2, ang: a, seed: rnd(0, 9), st: 0 }); }
+  mfx({ life: o.dur + 0.6, x: P.x, y: P.y, big: 1, passes: PS(E, ['ground', 'glow']),
+    upd(m, dt) { const fade = m.t > o.dur; if (fade && !m.ended) { m.ended = 1; if (o.onEnd) for (const s of sm) o.onEnd(P, E, s); } for (const s of sm) { let tg = null, bd = o.range; for (const e of G.enemies) if (!e.dead) { const d = dist(s.x, s.y, e.x, e.y); if (d < bd) { bd = d; tg = e; } } const hx = (tg && !o.ranged) ? tg.x : P.x + Math.cos(s.ang + m.t * 0.8) * (o.orb || 28), hy = (tg && !o.ranged) ? tg.y : P.y + Math.sin(s.ang + m.t * 0.8) * (o.orb ? o.orb * 0.55 : 16); const d = dist(s.x, s.y, hx, hy); if (d > ((tg && !o.ranged) ? 12 : 3)) { s.x += (hx - s.x) / d * Math.min(d, o.spd * dt); s.y += (hy - s.y) / d * Math.min(d, o.spd * dt); } s.dir = hx < s.x ? -1 : 1; s.cd -= dt; if (tg && !fade && s.cd <= 0 && (o.ranged || d < o.hitR + tg.def.r * 0.5)) { s.cd = o.every; s.st = 0.25; hitE(P, tg, E.base(o.mult), E, o.st, { kb: o.kb }); sparks(tg.x, tg.y - 14, rnd(0, 6.28), 5, p[3]); if (o.onHit) o.onHit(P, tg, E, s); } s.st = Math.max(0, s.st - dt); addLight(s.x, s.y - 10, 40, rgbOf(p[2]), 0.6); if (o.onTick) o.onTick(P, E, s, dt); } },
+    draw(m, ctx, cx, cy, pass) { const f = m.t > o.dur ? cap01(1 - (m.t - o.dur) / 0.6) : cap01(m.t / 0.3); for (const s of sm) { const x = s.x - cx, y = s.y - cy; if (pass === 'ground') { ctx.globalAlpha = 0.3 * f; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(x, y, 7, 3, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } else { ctx.globalAlpha = f; o.draw(ctx, x, y - o.hover - Math.sin(m.t * 4 + s.seed) * 2, s, p, m.t); ctx.globalAlpha = 1; } } } });
+}"
+extra = {
+"fam": "foudre",
+"ic": ["cloud", "bolt"]
+}
+source_commit = "08c7b12"

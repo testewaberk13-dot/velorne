@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "p_nid"
+targets = PackedStringArray("p_nid")
+count = 1
+text = "Les panthères se lèvent l'une après l'autre. La plus jeune, celle que Rhogar avait soignée, vient se placer à ton côté et ne te quitte plus."
+hint = "Se rendre au nid des panthères"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Vaëlys, éclaireuse de Sangvert"
+targets = PackedStringArray("Vaëlys, éclaireuse de Sangvert")
+count = 1
+text = "Elle t'a choisi. Désormais, elle combattra à tes côtés quand tu le voudras : tu peux l'appeler depuis ton camp. Prends soin d'elle. Elle prendra soin de toi."
+hint = "Revenir voir Vaëlys"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q040"
+kind = "mission"
+arc = "a5"
+number = 40
+quest_type = "Principale de l'arc"
+display_name = "Le lien"
+giver = "Vaëlys, éclaireuse de Sangvert"
+level = 58
+requirement = ""
+context = "Panthères, baleines, loups, griffon : partout, le héros a choisi de comprendre les bêtes plutôt que de les combattre."
+trigger = "Vaëlys a entendu parler de tes voyages."
+intro = "Les Gardiens du Vivant ont un rite, très ancien. On le propose à ceux que les bêtes ont choisis. Va au <b>nid des panthères</b>. Si l'une d'elles te suit quand tu repars, alors le lien est fait."
+goal = "Accomplir le rite du lien au nid des panthères."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Le rite des Gardiens du Vivant."
+events = "Une panthère d'ombre te choisit."
+outro = "La panthère devient ta compagne."
+consequences = "Compagne disponible au camp : la panthère d'ombre. Fin de l'arc « Créatures et liens »."
+link = "Conclusion de l'arc 5."
+reward = {
+"gold": 4000.0,
+"rel": ["Vaëlys, éclaireuse de Sangvert", 80.0],
+"rep": ["vivant", 250.0],
+"ws": "compagnon_panthere",
+"xp": 10000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q036') && narrDone('q037') && narrDone('q038') && narrDone('q039')"
+}
+}

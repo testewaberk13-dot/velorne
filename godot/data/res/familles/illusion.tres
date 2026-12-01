@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/illusion/Gillusion10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "illusion"
+display_name = "Illusion"
+tier = 3
+color = Color(0.941176, 0.670588, 0.988235, 1)
+is_new = false
+element = "arcane"
+category = "celeste"
+description = "Les mirages : tromper, désorienter, disparaître."
+ultimate_name = "Mille reflets"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Tromperie, multiplicité, réalité douteuse. Trompeuse, changeante. Couleurs changeantes, mirages, doubles, orbes, images."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3421"
+extra = {
+"aff": "temps",
+"rgb": "240,171,252",
+"spells": [{
+"cd": 2.8,
+"d": "Un projectile trompeur qui désoriente la cible.",
+"k": "proj",
+"mp": 12.0,
+"n": "Mirage",
+"p": 0.9,
+"st": "slow"
+}, {
+"buff": {
+"spd": 0.25
+},
+"cd": 12.0,
+"d": "Tu deviens intouchable 1,5 s et plus rapide pendant 5 s.",
+"dur": 5.0,
+"iframes": 1.5,
+"k": "buff",
+"mp": 18.0,
+"n": "Double illusoire"
+}, {
+"cd": 8.0,
+"d": "Une explosion de reflets aveugle et étourdit.",
+"k": "nova",
+"mp": 22.0,
+"n": "Kaléidoscope",
+"p": 1.0,
+"r": 75.0,
+"st": "stun"
+}]
+}

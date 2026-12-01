@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-energie-03"
+family = "energie"
+slot = "C3"
+display_name = "Rayon concentré"
+role = "Faisceau : précis à l'arrêt"
+description = "Faisceau continu de courte durée : plus précis et puissant si le joueur reste immobile ; bouger le disperse et réduit les dégâts."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.227451, 0.227451, 0.541176, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 12
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Canalise un faisceau continu de courte durée. La précision augmente s'il reste immobile ; bouger disperse le rayon et réduit les dégâts."
+catalog_visual = "Rayon blanc neutre, contours prismatiques, point d'impact qui s'échauffe."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Rayon concentré"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.570"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "energie",
+"ic": ["bolt", "eye"],
+"no": 3.0,
+"raw": {
+"__fn__": "(P, E) => { nmSpend(P, F, 12); const st = { k: 1, x: P.x, y: P.y }; const E2 = Object.assign({}, E, { base: (x) => E.base(x) * st.k }); NK.beam({ len: 210, w: 8, dur: 1.2, mult: 0.4, tick: 0.12, track: 1, upd: (P2, E3, b, dt) => { const mv = dist(P2.x, P2.y, st.x, st.y) > 2; st.x = P2.x; st.y = P2.y; st.k = mv ? Math.max(0.4, st.k - dt * 3) : Math.min(1.4, st.k + dt * 0.8); } })(P, E2); }"
+}
+}
+source_commit = "08c7b12"

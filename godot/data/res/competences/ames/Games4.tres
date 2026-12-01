@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Games4"
+family = "ames"
+slot = "C4"
+display_name = "Possession partielle"
+role = "Contrôle — un ennemi attaque ses alliés"
+description = "Un esprit prend brièvement le contrôle d'un ennemi, qui se retourne contre ses alliés."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.352941, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Possession brève d’un ennemi pour le retourner."
+catalog_mechanic = "Contrôle. Ennemi attaque ses alliés brièvement."
+catalog_function = "Âme qui entre dans la cible."
+catalog_visual = "Aura éthérée sur la cible, yeux qui changent."
+catalog_animation = "Entrée → contrôle → sortie."
+catalog_vfx = "Aura, particules, changement d’yeux."
+catalog_sound = "Chuchotements + prise de contrôle."
+catalog_impact = "Contrôle temporaire."
+catalog_environment = "Aucun."
+catalog_upgrades = "Durée, force, multi-cibles."
+catalog_interactions = "Illusion (plus trompeur), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Possession partielle"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1828"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ames",
+"ic": ["ghost", "user"]
+}
+source_commit = "08c7b12"

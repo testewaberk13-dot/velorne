@@ -1,0 +1,59 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=14 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-01.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-02.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-03.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-04.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-05.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-06.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-07.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-08.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-09.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-U.tres" id="ext_12"]
+[ext_resource type="Resource" path="res://data/res/competences/decoupe/NM-decoupe-10.tres" id="ext_13"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "decoupe"
+display_name = "Art de la Découpe"
+tier = 4
+color = Color(0.603922, 0.0784314, 0.156863, 1)
+is_new = true
+element = "physique"
+category = "maitrise"
+description = "Marquer, tracer des lignes de rupture et déclencher une section précise."
+ultimate_name = ""
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12"), ExtResource("ext_13")])
+catalog_identity = ""
+catalog_rarity_category = "Épique — non transformationnelle"
+catalog_signature = "Marquer une cible ou une surface, tracer des lignes de rupture et déclencher une section précise. Ce ne sont pas des lames de vent, métal ou cristal, ni des déchirures spatiales. La compétence impose une rupture sur une zone définie et résistible."
+catalog_resource = "Précision de coupe (0–100). Les marquages précis et les déclenchements réussis génèrent la jauge ; les ruptures multiples et différées la dépensent."
+catalog_appearance = "Le signe visuel central est une marque de rupture extrêmement fine, posée sur une cible ou une surface. Le joueur trace des lignes de section géométriques, visibles brièvement comme des traits de tension ou des fissures lumineuses très contrôlées, puis déclenche leur ouverture. L'effet doit donner l'impression que la zone marquée se sépare selon une coupe imposée, pas qu'une lame ou un projectile traverse l'écran. Les lignes doivent épouser les volumes 3D et les surfaces touchées, avec une lecture claire de la zone affectée. Éviter les gerbes de lames, les vagues de vent ou les déchirures dimensionnelles."
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.624 ; apparence : Velorne_12_Nouvelles_Magies_132_Competences.md l.1029"
+extra = {
+"aff": null,
+"rgb": "154,20,40",
+"spells": [{
+"cd": 3.0,
+"k": "proj",
+"mp": 14.0,
+"n": "—",
+"p": 1.0
+}, {
+"cd": 6.0,
+"k": "burst",
+"mp": 18.0,
+"n": "—",
+"p": 1.0,
+"r": 44.0
+}, {
+"cd": 9.0,
+"k": "nova",
+"mp": 22.0,
+"n": "—",
+"p": 1.0,
+"r": 70.0
+}]
+}

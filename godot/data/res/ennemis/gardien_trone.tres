@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "gardien_trone"
+display_name = "Gardien du trône d'Aether"
+hp = 15000
+damage = 132
+speed = 48.0
+xp = 8800
+gold_min = 800
+gold_max = 1100
+element = ""
+ai = "archer"
+resistances = {
+"lumiere": 0.85,
+"ombre": -0.4
+}
+is_boss = false
+is_elite = true
+scale = 1.4
+attack_range = 180.0
+attack_cooldown_s = 2.0
+windup_s = 0.5
+radius = 14.0
+source_look = "skeleton_archer"
+region = ""
+extra = {
+"atk": "shoot",
+"undead": 1.0
+}

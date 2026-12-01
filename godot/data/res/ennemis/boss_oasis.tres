@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_oasis"
+display_name = "Azhar, djinn des mirages"
+hp = 20125
+damage = 100
+speed = 70.0
+xp = 8200
+gold_min = 400
+gold_max = 600
+element = "feu"
+ai = "boss"
+resistances = {
+"eau": -0.5,
+"feu": 0.8
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 64.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["djinn", "scorpion_mirage"],
+"short": "Azhar"
+}

@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "echo_maree"
+display_name = "Écho de la marée"
+hp = 11000
+damage = 116
+speed = 44.0
+xp = 6400
+gold_min = 500
+gold_max = 700
+element = "eau"
+ai = "caster"
+resistances = {
+"eau": 0.85,
+"foudre": -0.5,
+"ombre": 0.4
+}
+is_boss = false
+is_elite = true
+scale = 1.3
+attack_range = 160.0
+attack_cooldown_s = 2.6
+windup_s = 0.6
+radius = 14.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "spellcast",
+"undead": 1.0
+}

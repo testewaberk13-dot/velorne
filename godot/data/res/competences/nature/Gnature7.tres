@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature7"
+family = "nature"
+slot = "C7"
+display_name = "Ronces du jugement"
+role = "Piège de terrain — blesse au passage (6 s)"
+description = "Un réseau de ronces épineuses couvre le sol : dégâts répétés et ralentissement pour qui le traverse."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Réseau de ronces qui blesse au passage."
+catalog_mechanic = "Piège de terrain. Dégâts répétés + ralentissement."
+catalog_function = "Épines et branches qui poussent."
+catalog_visual = "Ronces épineuses, sève."
+catalog_animation = "Croissance depuis plusieurs points → maintien."
+catalog_vfx = "Épines, sève, feuilles."
+catalog_sound = "Craquements + froissements."
+catalog_impact = "Dégâts + ralentissement."
+catalog_environment = "Zone de ronces."
+catalog_upgrades = "Densité, dégâts, durée."
+catalog_interactions = "Poison (toxiques), Feu (brûlent)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Ronces du jugement"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.911"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["thorn", "web"]
+}
+source_commit = "08c7b12"

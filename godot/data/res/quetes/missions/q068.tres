@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gardien_sable"
+targets = PackedStringArray("gardien_sable")
+count = 1
+text = ""
+hint = "Vaincre le Gardien du Sable Rouge"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gardien_sable",
+"n": 1.0,
+"place": "n_sable_rouge"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "odran"
+targets = PackedStringArray("odran")
+count = 1
+text = "Deux. Tu sens le sable dans tes dents ? Il y restera."
+hint = "Revenir voir Maître Odran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q068"
+kind = "mission"
+arc = "a9"
+number = 68
+quest_type = "Épreuve"
+display_name = "L'épreuve des sables"
+giver = "odran"
+level = 82
+requirement = ""
+context = "La deuxième épreuve se trouve au Sable Rouge."
+trigger = "Odran désigne le sud du désert."
+intro = "Le sable rouge a bu une armée. Son gardien en est fait. Va au <b>Sable Rouge</b>."
+goal = "Vaincre le gardien du Sable Rouge."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Le deuxième gardien."
+events = "Combat légendaire."
+outro = "Le sable redevient doré par endroits."
+consequences = "Épreuve suivante."
+link = "Arc 9, épreuve 2/5."
+reward = {
+"gold": 11000.0,
+"items": [["larme_dragon", 1.0]],
+"rep": ["pacte", 150.0],
+"xp": 33000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q067')"
+}
+}

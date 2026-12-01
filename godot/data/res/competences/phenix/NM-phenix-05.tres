@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-phenix-05"
+family = "phenix"
+slot = "C5"
+display_name = "Plongée du plumage"
+role = "Plongée sur une cible marquée"
+description = "Saut bref puis plongée sur une cible marquée ; l'impact disperse les marques en éclats brûlants."
+mana_cost = 26
+cooldown_s = 11.0
+color = Color(0.556863, 0.109804, 0.0313726, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = 14
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Après un saut bref, le joueur plonge sur une cible marquée. L'impact disperse les marques en éclats brûlants autour du point d'arrivée."
+catalog_visual = "Ailes repliées en flèche, impact en cercle de plumes."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Plongée du plumage"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.138"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "phenix",
+"ic": ["meteor", "wings"],
+"no": 5.0,
+"raw": {
+"__fn__": "(P, E) => { const k = nmSpend(P, F, 14); let t = null, bd = 230; for (const e of G.enemies) if (!e.dead && nmMarked(e, F)) { const d = dist(P.x, P.y, e.x, e.y); if (d < bd) { bd = d; t = e; } } t = t || nmTarget(P, E, 200); if (!t) return;
+        P.iframes = Math.max(P.iframes, 0.6); later(() => { if (t.dead) return; const a = Math.atan2(P.y - t.y, P.x - t.x); if (lineClear(P.x, P.y, t.x, t.y)) { P.x = t.x + Math.cos(a) * 18; P.y = t.y + Math.sin(a) * 18; } shake(6); sfx(F + '_i');
+          let marks = 0; for (const e of near(t.x, t.y, 70)) { if (nmMarked(e, F)) { marks++; e.nmMark = null; } } nmAoe(P, t.x, t.y, 50, E, 1.4 * k, { kb: 120 }); for (let i = 0; i < marks * 3; i++) { const a2 = rnd(0, 6.28); later(() => nmAoe(P, t.x + Math.cos(a2) * 40, t.y + Math.sin(a2) * 24, 22, E, 0.4 * k, { st: 'burn' }), 60 + i * 30); } ring(t.x, t.y, 60, p()[3], 0.4, 4); nmFx(t.x, t.y, F, 20, 40); }, 320); }"
+}
+}
+source_commit = "08c7b12"

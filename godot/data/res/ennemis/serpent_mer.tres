@@ -1,0 +1,33 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "serpent_mer"
+display_name = "Serpent des mers"
+hp = 1500
+damage = 98
+speed = 46.0
+xp = 370
+gold_min = 88
+gold_max = 128
+element = "eau"
+ai = "lunger"
+resistances = {
+"eau": 0.8,
+"foudre": -0.5
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 0.0
+attack_cooldown_s = 0.0
+windup_s = 0.0
+radius = 11.0
+source_look = "snake"
+region = ""
+extra = {
+"bh": 8.0,
+"bw": 16.0
+}

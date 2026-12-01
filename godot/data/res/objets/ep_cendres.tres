@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ep_cendres"
+display_name = "Lame des cendres"
+kind = "weapon"
+slot = "weapon"
+style = "epee"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 14.0
+attack_speed = 1.0
+attack_range = 36.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Design sombre aux traces de chaleur."
+lore = "Trempée dans les braises d'un feu de forge qui ne s'est jamais éteint."
+extra = {
+"acquisition": "Spin des Lames, butin des démons.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Épée longue",
+"combatStyle": "epee",
+"durability": 200.0,
+"icon": "Sword04",
+"magicSynergies": ["feu"],
+"passiveEffects": ["burnHeavy"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_arming_copper",
+"weaponId": "ep_cendres",
+"weight": 3.0
+}

@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gglace5"
+family = "glace"
+slot = "C5"
+display_name = "Glissade du blizzard"
+role = "Mobilité — piste de glace"
+description = "Tu glisses sur une piste de glace translucide qui ralentit les ennemis qui la traversent."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.305882, 0.560784, 0.815686, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Glisse sur piste de glace + traînée gelée."
+catalog_mechanic = "Mobilité. Déplacement rapide + ralentissement des ennemis sur la piste."
+catalog_function = "Sol se cristallise sous les pieds."
+catalog_visual = "Piste de glace translucide, givre, cristaux."
+catalog_animation = "Glisse fluide → traînée qui se forme → fin."
+catalog_vfx = "Particules de givre, traces brillantes."
+catalog_sound = "Glissement glacé + craquements."
+catalog_impact = "Ralentissement sur la piste."
+catalog_environment = "Piste de glace temporaire."
+catalog_upgrades = "Distance, durée piste, gel."
+catalog_interactions = "Vent (plus longue), Eau (plus glissante)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Glissade du blizzard"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.341"
+source_code = "(P, E) => {
+  const o = Object.assign({ dist: 110, dur: 0.22, mult: 0.8, r: 16, inv: 1, mode: 'dash' }, o0); const p = PALS[E.fam]; sfx(E.fam + '_c'); const a = E.a, c = Math.cos(a), s = Math.sin(a), hit = new Set(), sx = P.x, sy = P.y; P.iframes = Math.max(P.iframes, o.inv ? o.dur + 0.12 : 0);
+  if (o.mode === 'blink') { let d = o.dist; while (d > 8 && !lineClear(P.x, P.y, P.x + c * d, P.y + s * d)) d -= 8; P.x += c * d; P.y += s * d; if (o.pass) for (const e of G.enemies) if (!e.dead) { const dx = e.x - sx, dy = e.y - sy, u = dx * c + dy * s, v = -dx * s + dy * c; if (u > 0 && u < d && Math.abs(v) < o.r + e.def.r * 0.5) hitE(P, e, E.base(o.mult), E, o.st, { kb: 40, fx: o.fx }); } mfx({ life: o.fxLife || 0.7, x: sx, y: sy, ex: P.x, ey: P.y, big: 1, passes: PS(E, ['glow']), upd() { }, draw(m, ctx, cx, cy) { o.draw(ctx, sx - cx, sy - cy, m.ex - cx, m.ey - cy, m, p, cap01(m.t / (o.fxLife || 0.7))); } }); if (o.onEnd) o.onEnd(P, E, sx, sy); return; }
+  const trail = []; mfx({ life: o.dur + (o.fxLife || 0.5), x: sx, y: sy, big: 1, passes: PS(E, ['glow']), tr: trail,
+    upd(m, dt) { if (m.t < o.dur) { const st = o.dist / o.dur * dt; const x0 = P.x, y0 = P.y; moveBody(P, c * st, s * st); trail.push([P.x, P.y, m.t]); for (const e of G.enemies) if (!e.dead && !hit.has(e) && inCircle(e, P.x, P.y, o.r)) { hit.add(e); hitE(P, e, E.base(o.mult), E, o.st, { kb: 80, fx: o.fx }); sparks(e.x, e.y - 14, a, 6, p[3]); } if (o.onTick) o.onTick(P, E, m, dt); } else if (!m.end) { m.end = 1; if (o.onEnd) o.onEnd(P, E, P.x, P.y); } },
+    draw(m, ctx, cx, cy) { o.draw(ctx, m, trail, cx, cy, p); } });
+}"
+extra = {
+"fam": "glace",
+"ic": ["wings", "wave"]
+}
+source_commit = "08c7b12"

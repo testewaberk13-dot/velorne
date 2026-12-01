@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Games10"
+family = "ames"
+slot = "ULT"
+display_name = "Jugement des âmes"
+role = "Ultime — extraction massive + affaiblissement"
+description = "Les âmes des ennemis sont arrachées et jugées : dégâts massifs, énergie récupérée et affaiblissement durable."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.352941, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Tribunal d’âmes qui juge et punit massivement."
+catalog_mechanic = "Ultime. Dégâts massifs + extraction massive + affaiblissement long."
+catalog_function = "Apparition d’un tribunal d’âmes → jugement → punition."
+catalog_visual = "Tribunal éthéré, silhouettes, lumière, extraction massive."
+catalog_animation = "Apparition → jugement → punition → dissipation."
+catalog_vfx = "Particules massives, silhouettes, lumière, extraction."
+catalog_sound = "Chuchotements solennels → jugement → punition."
+catalog_impact = "Extraction massive + affaiblissement."
+catalog_environment = "Âmes flottantes nombreuses."
+catalog_upgrades = "Zone, force, durée d’affaiblissement."
+catalog_interactions = "Lumière (plus juste), Malédiction (plus cruel)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Jugement des âmes"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1906"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ames",
+"ic": ["ghost", "sun"]
+}
+source_commit = "08c7b12"

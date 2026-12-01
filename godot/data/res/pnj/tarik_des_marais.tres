@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "tarik_des_marais"
+display_name = "Tarik des marais"
+role = "master"
+tile = Vector2(57.5, 69.5)
+zone = ""
+source_look = "npc_m_lance"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"style": "lance",
+"x": 1840.0,
+"y": 2224.0
+}

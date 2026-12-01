@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Ggravite1"
+family = "gravite"
+slot = "C1"
+display_name = "Orbe de gravité"
+role = "Projectile — attire ou repousse"
+description = "Un orbe lourd à anneaux de lentille : à l'impact il attire ou repousse les ennemis voisins."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.290196, 0.333333, 0.407843, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Orbe qui attire ou repousse."
+catalog_mechanic = "Projectile. Attraction ou répulsion + dégâts."
+catalog_function = "Orbe violet-noir → lancement."
+catalog_visual = "Orbe violet-noir, distorsion, particules."
+catalog_animation = "Formation → vol → impact + onde."
+catalog_vfx = "Distorsion, attraction/répulsion, particules."
+catalog_sound = "Grondement + onde."
+catalog_impact = "Attraction/répulsion."
+catalog_environment = "Trace de distorsion."
+catalog_upgrades = "Force, taille, multi-orbes."
+catalog_interactions = "Vide (très fort), Espace (plus large)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Orbe de gravité"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2745"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "gravite",
+"ic": ["orb"]
+}
+source_commit = "08c7b12"

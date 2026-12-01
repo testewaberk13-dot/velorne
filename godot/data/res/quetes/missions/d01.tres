@@ -1,0 +1,142 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=10 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "visit"
+target = "n_abysses"
+targets = PackedStringArray("n_abysses")
+count = 1
+text = "Le silence se referme derrière toi."
+hint = "Descendre l'escalier des Abysses du Silence (au fond du Temple Enfoui)"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "d1_r1"
+targets = PackedStringArray("d1_r1")
+count = 1
+text = "Une bouche de pierre murmure, sans son, trois mots : « Avant l'ordre, l'ombre. »"
+hint = "Salle 1 : la salle des échos muets"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["abysses1", "Abysses : « Avant l'ordre, l'ombre. »"]
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "read"
+target = "d1_r2"
+targets = PackedStringArray("d1_r2")
+count = 1
+text = "Le nom d'Orvann l'Ancien, seul intact. À côté : « J'ai répondu par la lumière. J'avais tort. »"
+hint = "Salle 2 : la galerie des noms"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+type = "riddle"
+target = "d1_r3"
+targets = PackedStringArray("d1_r3")
+count = 1
+text = "La porte attend. Trois cavités : un soleil, un croissant de lune, un cercle brisé. Laquelle presser ?"
+hint = "Salle 3 : ouvrir la porte des trois voix"
+choices = Array[Dictionary]([{
+"key": false,
+"label": "Le soleil (Aether, la lumière)",
+"result": "La porte gronde. Des gardiens de pierre se détachent des murs !"
+}, {
+"key": false,
+"label": "Le croissant de lune",
+"result": "Rien ne se passe… puis des gardiens de pierre s'éveillent !"
+}, {
+"key": true,
+"label": "Le cercle brisé (Nyx, « avant l'ordre, l'ombre »)",
+"result": "La porte glisse sans un bruit. Orvann l'Ancien avait choisi la lumière ; toi, tu as écouté les murs."
+}])
+extra = {
+"fail": {
+"kind": "gardien_temple",
+"n": 2.0
+},
+"opts": [["Le soleil (Aether, la lumière)", false, "La porte gronde. Des gardiens de pierre se détachent des murs !"], ["Le croissant de lune", false, "Rien ne se passe… puis des gardiens de pierre s'éveillent !"], ["Le cercle brisé (Nyx, « avant l'ordre, l'ombre »)", true, "La porte glisse sans un bruit. Orvann l'Ancien avait choisi la lumière ; toi, tu as écouté les murs."]]
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_2")
+type = "read"
+target = "d1_r4"
+targets = PackedStringArray("d1_r4")
+count = 1
+text = "La silhouette de pierre lève une lame. Le Gardien du Silence s'éveille."
+hint = "Salle 4 : le sanctuaire du silence"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_8"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gardien_silence"
+targets = PackedStringArray("gardien_silence")
+count = 1
+text = ""
+hint = "Vaincre le Gardien du Silence"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gardien_silence",
+"n": 1.0,
+"place": "d1_r4"
+}
+}
+
+[sub_resource type="Resource" id="sub_9"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Orvann, archéologue du temple"
+targets = PackedStringArray("Orvann, archéologue du temple")
+count = 1
+text = "Tu as trouvé son nom… et sa dernière phrase. « J'ai répondu par la lumière. J'avais tort. » Les prêtres d'Aether le savaient donc : Nyx était là avant l'ordre. Aether et Nyx ne sont pas ennemis. Ils sont le début et la suite."
+hint = "Remonter voir Orvann"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "d01"
+kind = "mission"
+arc = "a6"
+number = 101
+quest_type = "Donjon"
+display_name = "Les Abysses du Silence"
+giver = "Orvann, archéologue du temple"
+level = 76
+requirement = ""
+context = "Sous le Temple Enfoui, un escalier descend vers les Abysses du Silence, où les prêtres d'Aether enfermaient ce qui ne devait jamais être dit."
+trigger = "Orvann a trouvé l'escalier derrière l'autel de l'Oracle."
+intro = "Derrière l'autel de l'Oracle, un escalier. Les textes l'appellent les <b>Abysses du Silence</b>. Quatre salles, une porte qui demande la bonne réponse, et un gardien. Mon ancêtre, Orvann l'Ancien, y est descendu. Il n'est pas remonté."
+goal = "Traverser les Abysses du Silence."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7"), SubResource("sub_8"), SubResource("sub_9")])
+discoveries = "Les prêtres d'Aether savaient que Nyx précédait l'ordre (fresque des deux puissances)."
+events = "Donjon : salles, énigme, gardiens, boss."
+outro = "Orvann connaît enfin le sort de son ancêtre."
+consequences = "Les Abysses sont apaisés."
+link = "Donjon de l'arc 6, mythologie Aether–Nyx (canon : pas d'opposition morale simpliste)."
+reward = {
+"gold": 14000.0,
+"items": [["coeur_eveil", 1.0], ["eclat_exception", 2.0]],
+"rel": ["Orvann, archéologue du temple", 80.0],
+"rep": ["archives", 300.0],
+"xp": 40000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => sideDoneId('q048')"
+}
+}

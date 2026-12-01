@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "collecteur"
+display_name = "Le Collecteur"
+hp = 6200
+damage = 74
+speed = 54.0
+xp = 2600
+gold_min = 300
+gold_max = 420
+element = ""
+ai = "melee"
+resistances = {}
+is_boss = false
+is_elite = true
+scale = 1.25
+attack_range = 38.0
+attack_cooldown_s = 1.5
+windup_s = 0.42
+radius = 16.0
+source_look = "orc_warrior"
+region = ""
+extra = {
+"atk": "slash",
+"heavy": 1.0
+}

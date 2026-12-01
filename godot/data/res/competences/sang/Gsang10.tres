@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gsang10"
+family = "sang"
+slot = "ULT"
+display_name = "Banquet de sang"
+role = "Ultime — drain massif + soin"
+description = "Une explosion finale aspire le sang de tous les ennemis : dégâts massifs et soin important pour toi."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.478431, 0.0588235, 0.109804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Explosion finale qui draine massivement et soigne le joueur."
+catalog_mechanic = "Ultime. Dégâts massifs + drain massif + soin."
+catalog_function = "Accumulation de sang → explosion + absorption."
+catalog_visual = "Explosion carmin massive, absorption de sang."
+catalog_animation = "Accumulation → explosion → absorption."
+catalog_vfx = "Explosion, gouttes massives, absorption."
+catalog_sound = "Battement apocalyptique → explosion → absorption."
+catalog_impact = "Drain massif + soin."
+catalog_environment = "Large zone de sang."
+catalog_upgrades = "Drain, soin, zone."
+catalog_interactions = "Âmes (plus spirituel), Démoniaque (plus cruel)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Banquet de sang"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1498"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "sang",
+"ic": ["drop", "heart"]
+}
+source_commit = "08c7b12"

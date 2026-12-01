@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos8"
+family = "chaos"
+slot = "C8"
+display_name = "Tempête de mutations"
+role = "Zone mobile — mutations + dégâts (5 s)"
+description = "Une tempête multicolore dérive vers les ennemis, les mutant et les blessant sur son passage."
+mana_cost = 26
+cooldown_s = 14.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Tempête qui mute tout sur son passage."
+catalog_mechanic = "Zone mobile. Mutations + dégâts."
+catalog_function = "Tempête de couleurs et de formes."
+catalog_visual = "Tempête multi-couleurs, glitchs, mutations."
+catalog_animation = "Formation → déplacement → dissipation."
+catalog_vfx = "Mutations massives, glitchs."
+catalog_sound = "Sons de tempête glitchée."
+catalog_impact = "Mutations + dégâts."
+catalog_environment = "Zone instable."
+catalog_upgrades = "Taille, force, durée."
+catalog_interactions = "Vent (plus mobile), Chaos (plus fort)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Tempête de mutations"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2288"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["cloud", "dna"]
+}
+source_commit = "08c7b12"

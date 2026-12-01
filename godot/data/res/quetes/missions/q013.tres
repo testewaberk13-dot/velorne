@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_voile"
+targets = PackedStringArray("p_voile")
+count = 1
+text = "Parmi les noms, un seul a été gratté au couteau — comme le mot « Arkhan » sur la borne de Brumeval."
+hint = "Lire la borne du Voile, à l'ouest de la vallée"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["nom_gratte", "Un nom a été effacé de la borne du Voile, de la même façon que sur la borne de Brumeval."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_autel_nyx"
+targets = PackedStringArray("p_autel_nyx")
+count = 1
+text = "Sous l'autel, une empreinte de sceau noir dans la cire, encore fraîche."
+hint = "Trouver l'autel renversé, au fond de la vallée (sud-est)"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["autel", "Un sceau noir a été apposé récemment sur l'autel renversé de la Vallée des Ombres."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Morwen, veilleuse du Voile"
+targets = PackedStringArray("Morwen, veilleuse du Voile")
+count = 1
+text = "Une empreinte fraîche… Celui qui porte les sceaux est passé ici. Avant de le suivre, il faut faire taire ce que son passage a réveillé. Prépare-toi."
+hint = "Revenir voir Morwen"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q013"
+kind = "mission"
+arc = "a2"
+number = 13
+quest_type = "Mystère"
+display_name = "Les noms sur la borne"
+giver = "Morwen, veilleuse du Voile"
+level = 46
+requirement = ""
+context = "Morwen garde la Vallée des Ombres, la cicatrice laissée par Nyx. Sur la borne du Voile sont gravés les noms de ceux qui l'ont franchie."
+trigger = "Orélia t'a envoyé vers Morwen."
+intro = "Une couronne fendue ? Je connais ce signe. Va lire les noms sur la <b>borne du Voile</b>, puis cherche l'<b>autel renversé</b>, au fond de la vallée, vers le sud-est. Ensuite, reviens."
+goal = "Lire la borne du Voile et trouver l'autel renversé."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le porteur des sceaux noirs efface les noms et laisse son sceau sur les lieux qu'il réveille."
+events = "La vallée est dangereuse."
+outro = "Morwen décide d'agir."
+consequences = "Ouvre « Ce qui reste de l'Éclipse »."
+link = "Relie le porteur des sceaux à l'« étranger au sceau noir » du registre de Brumeval."
+reward = {
+"gold": 2400.0,
+"items": [["eclat_exception", 1.0]],
+"rel": ["Morwen, veilleuse du Voile", 60.0],
+"rep": ["voile", 120.0],
+"xp": 6000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q012') && G.player.lvl >= 40"
+}
+}

@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_coffre"
+targets = PackedStringArray("p_coffre")
+count = 1
+text = "Le coffre est intact. Il est lourd : de l'or, des étoffes… et, dans un double fond, un médaillon d'argent gravé d'une couronne fendue."
+hint = "Trouver le coffre de Bérick au camp gobelin, à l'est de la forêt"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["medaillon", "Bérick possède un médaillon gravé de la même couronne fendue que la tombe sans nom."]
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "choice"
+target = "berick"
+targets = PackedStringArray("berick")
+count = 1
+text = "Tu tends le coffre à Bérick. Ses yeux tombent tout de suite sur le double fond. « Tu… tu as vu le médaillon ? »"
+hint = "Rapporter le coffre à Bérick"
+choices = Array[Dictionary]([{
+"key": "rendu",
+"label": "Tout lui rendre, médaillon compris",
+"result": "Bérick serre le médaillon contre lui. « Il était à ma mère. Elle disait que notre famille gardait quelque chose, autrefois. Je n'ai jamais su quoi. » Il insiste pour te donner ta part, et un peu plus."
+}, {
+"key": "part",
+"label": "Garder une part de l'or, comme convenu",
+"result": "Bérick compte ta part sans un mot, puis glisse le médaillon dans sa chemise. « Nous sommes quittes. » Il ne te regarde plus tout à fait de la même façon."
+}, {
+"key": "question",
+"label": "Lui demander d'où vient le médaillon",
+"result": "Bérick hésite, puis soupire. « De ma mère. Elle venait d'une famille de gardiens, à Brumeval. Gardiens de quoi ? Elle parlait d'une tombe. » Il te laisse le choix de ta récompense, et te remercie de ta franchise."
+}])
+extra = {
+"key": "berick",
+"opts": [["Tout lui rendre, médaillon compris", "rendu", "Bérick serre le médaillon contre lui. « Il était à ma mère. Elle disait que notre famille gardait quelque chose, autrefois. Je n'ai jamais su quoi. » Il insiste pour te donner ta part, et un peu plus."], ["Garder une part de l'or, comme convenu", "part", "Bérick compte ta part sans un mot, puis glisse le médaillon dans sa chemise. « Nous sommes quittes. » Il ne te regarde plus tout à fait de la même façon."], ["Lui demander d'où vient le médaillon", "question", "Bérick hésite, puis soupire. « De ma mère. Elle venait d'une famille de gardiens, à Brumeval. Gardiens de quoi ? Elle parlait d'une tombe. » Il te laisse le choix de ta récompense, et te remercie de ta franchise."]]
+}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q005"
+kind = "mission"
+arc = "a1"
+number = 5
+quest_type = "Choix"
+display_name = "Le coffre de Bérick"
+giver = "berick"
+level = 5
+requirement = ""
+context = "Bérick, un marchand ambulant, a été dépouillé par les gobelins du camp de l'est. Il a tout perdu, sauf un secret : son coffre contient plus que des marchandises."
+trigger = "Bérick fait les cent pas à la sortie sud du village."
+intro = "Les gobelins du <b>camp de l'est</b> ont pris mon coffre. Tout ce que j'ai. Rapporte-le-moi et je te donnerai une part. Il est frappé d'un « B. », tu ne peux pas le manquer."
+goal = "Récupérer le coffre de Bérick au camp gobelin."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "La famille de Bérick gardait autrefois une tombe à Brumeval — sans doute la tombe sans nom."
+events = "Le camp gobelin reste peuplé : il faut s'y frayer un chemin."
+outro = "Bérick reprend la route vers le désert."
+consequences = "Bérick quitte Brumeval et réapparaît au camp d'Arkhan. Sa relation avec toi dépend de ton choix."
+link = "Le médaillon relie la tombe sans nom à une famille de gardiens."
+reward = {
+"choice": {
+"part": {
+"gold": 260.0,
+"rel": ["berick", 10.0]
+},
+"question": {
+"gold": 180.0,
+"items": [["chronique", 1.0]],
+"rel": ["berick", 60.0]
+},
+"rendu": {
+"gold": 120.0,
+"items": [["eclat_exception", 1.0]],
+"rel": ["berick", 80.0]
+}
+},
+"gold": 150.0,
+"items": [["potion", 2.0]],
+"rep": ["garde", 40.0],
+"xp": 240.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q001')"
+}
+}

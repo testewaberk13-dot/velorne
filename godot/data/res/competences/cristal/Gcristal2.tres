@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal2"
+family = "cristal"
+slot = "C2"
+display_name = "Mur de cristal"
+role = "Défense — bloque et renvoie les projectiles (6 s)"
+description = "Un mur de cristaux bloque le passage et réfracte les projectiles ennemis vers leurs envoyeurs."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Mur de cristaux qui bloque et réfracte."
+catalog_mechanic = "Défense. Blocage + réfraction de projectiles."
+catalog_function = "Mur de cristaux qui s’élève."
+catalog_visual = "Mur de cristaux, reflets, facettes."
+catalog_animation = "Érection → impacts → brisure possible."
+catalog_vfx = "Reflets, réfraction, éclats."
+catalog_sound = "Tintements + impacts."
+catalog_impact = "Blocage + réfraction."
+catalog_environment = "Mur temporaire."
+catalog_upgrades = "Solidité, hauteur, réfraction."
+catalog_interactions = "Terre (plus solide), Lumière (plus brillant)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Mur de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3166"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["wall", "gem"]
+}
+source_commit = "08c7b12"

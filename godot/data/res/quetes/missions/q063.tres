@@ -1,0 +1,93 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "pillard"
+targets = PackedStringArray("pillard")
+count = 3
+text = ""
+hint = "Affronter les pillards près de la caravane ensablée"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "pillard",
+"n": 3.0,
+"place": "p_caravane"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "choice"
+target = "berick2"
+targets = PackedStringArray("berick2")
+count = 1
+text = "Les pillards sont partis, mais leur chef reviendra. Bérick se gratte la tête. « Il reste la dette… Qu'est-ce qu'on fait ? »"
+hint = "Revenir voir Bérick"
+choices = Array[Dictionary]([{
+"key": "payer",
+"label": "Payer la dette à sa place (500 or)",
+"result": "Tu déposes 500 pièces au relais des caravanes, au nom des pillards. Bérick ne dit rien pendant un long moment. Puis : « Je te rembourserai. Un jour. Peut-être. »"
+}, {
+"key": "vendre",
+"label": "Lui conseiller de vendre le médaillon",
+"result": "Bérick secoue la tête. « Jamais. » Il préfère travailler deux saisons pour Nadir. Il s'en sortira, à sa façon."
+}, {
+"key": "lecon",
+"label": "Laisser les pillards en paix : ils ont eu leur leçon",
+"result": "Bérick rit nerveusement. « Leur leçon, oui… Espérons qu'ils l'aient comprise. » Les pillards ne reviennent plus. Pour l'instant."
+}])
+extra = {
+"key": "dette",
+"opts": [["Payer la dette à sa place (500 or)", "payer", "Tu déposes 500 pièces au relais des caravanes, au nom des pillards. Bérick ne dit rien pendant un long moment. Puis : « Je te rembourserai. Un jour. Peut-être. »"], ["Lui conseiller de vendre le médaillon", "vendre", "Bérick secoue la tête. « Jamais. » Il préfère travailler deux saisons pour Nadir. Il s'en sortira, à sa façon."], ["Laisser les pillards en paix : ils ont eu leur leçon", "lecon", "Bérick rit nerveusement. « Leur leçon, oui… Espérons qu'ils l'aient comprise. » Les pillards ne reviennent plus. Pour l'instant."]]
+}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q063"
+kind = "mission"
+arc = "a8"
+number = 63
+quest_type = "Choix"
+display_name = "Les dettes de Bérick"
+giver = "berick2"
+level = 12
+requirement = ""
+context = "Bérick doit de l'argent à une bande de pillards du désert depuis sa faillite. Ils sont venus le menacer au camp d'Arkhan."
+trigger = "Bérick a un œil au beurre noir."
+intro = "Les pillards de la dune sont revenus. Je leur dois 500 pièces depuis que les gobelins m'ont ruiné. Ils attendent leur argent à l'<b>ouest du camp</b>. Je ne te demande pas de payer… je te demande juste de venir avec moi."
+goal = "Régler la dette de Bérick envers les pillards."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Bérick a reconstruit sa vie au désert."
+events = "Combat contre des pillards."
+outro = "La dette de Bérick est réglée, d'une façon ou d'une autre."
+consequences = "Bérick se souviendra de ta décision."
+link = "Destinée personnelle de Bérick."
+reward = {
+"choice": {
+"lecon": {
+"rep": ["garde", 80.0]
+},
+"payer": {
+"gold": -500.0,
+"rel": ["berick2", 120.0],
+"rep": ["pacte", 120.0]
+},
+"vendre": {
+"rel": ["berick2", 20.0]
+}
+},
+"gold": 400.0,
+"rel": ["berick2", 40.0],
+"xp": 1400.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q058')"
+}
+}

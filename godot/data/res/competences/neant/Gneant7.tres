@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant7"
+family = "neant"
+slot = "C7"
+display_name = "Étreinte du néant"
+role = "Contrôle — immobilise + draine vie et énergie"
+description = "Un étau de vide serre les ennemis, leur arrache de la vie et t'envoie un peu d'énergie."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Tentacules de vide qui saisissent et aspirent."
+catalog_mechanic = "Contrôle. Immobilisation + aspiration de vie/énergie."
+catalog_function = "Tentacules noirs qui s’enroulent."
+catalog_visual = "Tentacules de vide, contours déchirés."
+catalog_animation = "Surgissement → étreinte → aspiration → retrait."
+catalog_vfx = "Distorsion, aspiration, disparition de particules."
+catalog_sound = "Aspiration + silence."
+catalog_impact = "Immobilisation + aspiration."
+catalog_environment = "Zones de vide."
+catalog_upgrades = "Nombre, durée, aspiration."
+catalog_interactions = "Sang (drain de vie), Âmes (drain d’âme)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Étreinte du néant"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1731"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["hand", "hole"]
+}
+source_commit = "08c7b12"

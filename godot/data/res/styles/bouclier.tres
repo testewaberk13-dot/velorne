@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="WeaponStyleData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/weapon_style_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "bouclier"
+display_name = "Bouclier"
+combos = PackedStringArray("thrust", "slash")
+heavy = "thrust"
+arc = 1.1
+ranged = false
+technique = "charge_rempart"
+description = "Coups de bouclier, parades renforcées et étourdissements."
+extra = {
+"guard": 0.15,
+"icon": "ShieldColored1"
+}

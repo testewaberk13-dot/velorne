@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gtemps2"
+family = "temps"
+slot = "C2"
+display_name = "Bulle temporelle"
+role = "Zone — ralentissement extrême / arrêt (3,5 s)"
+description = "Une sphère où le temps s'écoule à peine : les ennemis y sont quasi figés (les boss seulement ralentis)."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.654902, 0.415686, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Bulle qui isole une zone du temps."
+catalog_mechanic = "Zone. Ralentissement extrême ou arrêt."
+catalog_function = "Bulle de distorsion temporelle."
+catalog_visual = "Bulle or-bleu, sables, distorsion."
+catalog_animation = "Formation → maintien → rupture."
+catalog_vfx = "Distorsion, sables, ralentissement."
+catalog_sound = "Tic-tac ralenti."
+catalog_impact = "Ralentissement extrême."
+catalog_environment = "Zone temporelle."
+catalog_upgrades = "Durée, force, taille."
+catalog_interactions = "Glace (synergie), Gravité (plus fort)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Bulle temporelle"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2622"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "temps",
+"ic": ["clock", "orb"]
+}
+source_commit = "08c7b12"

@@ -1,0 +1,76 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-arsenal-06"
+family = "arsenal"
+slot = "C6"
+display_name = "Clé des salles scellées"
+role = "Expose une défense"
+description = "Une clé-relique projetée expose brièvement une défense mécanique en combat (vulnérabilité). Ouverture de verrous : aucun verrou magique dans le monde actuel, à relier."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.290196, 0.25098, 0.188235, 1)
+skill_type = "utilitaire"
+gain = 4
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Projette une clé-relique qui ouvre un verrou magique ou désactive temporairement un mécanisme de donjon. En combat, elle expose brièvement une défense mécanique."
+catalog_visual = "Clé monumentale, serrure spectrale qui se déverrouille."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Clé des salles scellées"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.440"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "arsenal",
+"ic": ["gear"],
+"no": 6.0,
+"raw": {
+"__fn__": "(P, E) => {
+  const o = Object.assign({ spd: 260, life: 1.1, r: 10, mult: 1, kb: 90, n: 1, spread: 0.2, z: 12, wob: 0, wf: 9, homing: 0, pierce: 0, boom: 0, boomM: 0.6, trailN: 8, light: 60, stagger: 0, bounce: 0 }, o0); const p = PALS[E.fam];
+  sfx(E.fam + '_c'); const mk = (i) => {
+    const aa = E.a + (o.n > 1 ? (i - (o.n - 1) / 2) * o.spread : 0) + (o.rand ? rnd(-o.rand, o.rand) : 0); const hit = new Set(); let bn = o.bounce;
+    const ox = P.x + Math.cos(aa) * 16, oy = P.y - 2 + Math.sin(aa) * 10;
+    const fin = (m) => { if (m.dead) return; m.dead = true; if (o.boom) { sfx(E.fam + '_i'); shake(o.shake || 3); ring(m.x, m.y, o.boom, PALS[E.fam][3], 0.3, 3); aoeE(P, m.x, m.y, o.boom, E.base(o.boomM), E, o.st, { kb: o.boomKb || 100 }); } if (o.onEnd) o.onEnd(P, E, m); };
+    mfx({ life: o.life, x: ox, y: oy, ang: aa, spd: o.spd, z: o.z, seed: rnd(0, 9), hist: [], passes: PS(E, o.passes || ['glow']), tgt: E.t,
+      upd(m, dt) {
+        if (o.accel) m.spd = Math.min(o.maxSpd || o.spd * 2.2, m.spd + o.accel * dt);
+        if (o.homing) { let tg = null, bd = 170; for (const e of G.enemies) if (!e.dead) { const d = dist(m.x, m.y, e.x, e.y); if (d < bd) { bd = d; tg = e; } } if (tg) m.ang += clamp(wrapA(Math.atan2(tg.y - 8 - m.y, tg.x - m.x) - m.ang), -o.homing * dt, o.homing * dt); }
+        if (o.wob) m.ang += Math.cos(m.t * o.wf + m.seed) * o.wob * dt;
+        if (o.ret && m.t > o.life * 0.5) { m.ang += clamp(wrapA(Math.atan2(P.y - m.y, P.x - m.x) - m.ang), -6 * dt, 6 * dt); m.spd = o.spd * 1.1; }
+        const nx = m.x + Math.cos(m.ang) * m.spd * dt, ny = m.y + Math.sin(m.ang) * m.spd * dt;
+        if (dirSolid(nx, ny)) { if (bn > 0) { bn--; m.ang += Math.PI + rnd(-0.6, 0.6); hit.clear(); return; } fin(m); return; } m.x = nx; m.y = ny;
+        m.hist.push([m.x, m.y]); if (m.hist.length > o.trailN) m.hist.shift(); addLight(m.x, m.y - m.z, o.light, rgbOf(p[2]), 0.9);
+        if (o.tr && Math.random() < 0.8) part(m.x, m.y - m.z, { col: choice([p[2], p[3], p[1]]), life: 0.35, size: 2, add: true, vx: rnd(-14, 14), vy: rnd(-14, 14) });
+        if (o.onTick) o.onTick(P, E, m, dt);
+        for (const e of G.enemies) if (!e.dead && !hit.has(e) && inCircle(e, m.x, m.y, o.r)) { hit.add(e); hitE(P, e, E.base(o.mult), E, o.st, { kb: o.kb, fx: o.fx }); sparks(e.x, e.y - 14, m.ang, 6, p[3]); if (o.pull) pushE(e, m.x, m.y, -o.pull); if (o.onHit) o.onHit(P, e, E, m); if (!o.pierce) { fin(m); return; } else if (o.pierce > 0 && hit.size > o.pierce) { fin(m); return; } }
+      },
+      draw(m, ctx, cx, cy) { const x = m.x - cx, y = m.y - cy - m.z; if (o.draw) o.draw(ctx, x, y, m, p, cx, cy); else { glow(ctx, x, y, o.r * 2.2, rgbOf(p[2]), 0.4); blobP(ctx, x, y, o.r * 0.8, p, m.t, m.seed); } },
+      onDead: fin });
+  };
+  for (let i = 0; i < o.n; i++) { if (o.stagger) later(() => mk(i), i * o.stagger * 1000); else mk(i); }
+}"
+}
+}
+source_commit = "08c7b12"

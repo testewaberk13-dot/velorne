@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos10"
+family = "chaos"
+slot = "ULT"
+display_name = "Apocalypse chaotique"
+role = "Ultime — effets massifs aléatoires, terrain instable"
+description = "Le chaos total : mutations massives, effets aléatoires sur tout le champ de bataille et dégâts massifs."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Effondrement total de la réalité locale."
+catalog_mechanic = "Ultime. Effets massifs et aléatoires + dégâts massifs + terrain instable."
+catalog_function = "Réalité qui s’effondre en chaos pur."
+catalog_visual = "Chaos total, couleurs, formes, glitchs, mutations massives."
+catalog_animation = "Accumulation → effondrement → retour chaotique."
+catalog_vfx = "Chaos extrême, mutations, glitchs, distorsions."
+catalog_sound = "Sons d’apocalypse glitchée."
+catalog_impact = "Effets massifs aléatoires."
+catalog_environment = "Terrain instable long."
+catalog_upgrades = "Zone, durée, intensité."
+catalog_interactions = "Toutes (extrême)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Apocalypse chaotique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2314"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["dice", "sun"]
+}
+source_commit = "08c7b12"

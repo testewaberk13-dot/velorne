@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "odo_eleveur_des_plaines"
+display_name = "Odo, éleveur des Plaines"
+role = "stable2"
+tile = Vector2(144.5, 154.5)
+zone = ""
+source_look = "npc_guard"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"mounts": ["destrier"],
+"x": 4624.0,
+"y": 4944.0
+}

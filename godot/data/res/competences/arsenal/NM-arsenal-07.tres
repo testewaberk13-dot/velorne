@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-arsenal-07"
+family = "arsenal"
+slot = "C7"
+display_name = "Couronne d'autorité"
+role = "Couronne de lames + décret"
+description = "Huit lames forment une couronne puis partent une à une vers les ennemis ; le décret change (assaut → garde → poursuite) et modifie les reliques suivantes."
+mana_cost = 26
+cooldown_s = 12.0
+color = Color(0.290196, 0.25098, 0.188235, 1)
+skill_type = "offensive"
+gain = 6
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Active un décret : assaut, garde ou poursuite. Le prochain outil royal reçoit une variante selon le décret choisi."
+catalog_visual = "Couronne flottante au-dessus du front, trois insignes distincts."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Couronne d'autorité"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.446"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "arsenal",
+"ic": ["star", "sword"],
+"no": 7.0,
+"raw": {
+"__fn__": "(P, E) => { const order = ['assaut', 'garde', 'poursuite']; NM.decree = order[(order.indexOf(NM.decree) + 1) % 3]; toast('Décret : ' + { assaut: 'Assaut', garde: 'Garde', poursuite: 'Poursuite' }[NM.decree], PALS[F6][3]);
+      barrage({ n: 8, gap: 75, spd: 520, life: 0.85, r: 9, mult: 0.45 * dk(), look: 'sword', homing: 5, st: NM.decree === 'poursuite' ? 'vuln' : null })(P, E); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

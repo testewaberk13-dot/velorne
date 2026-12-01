@@ -1,0 +1,61 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-energie-05"
+family = "energie"
+slot = "C5"
+display_name = "Lance d'énergie"
+role = "Lance perforante géante"
+description = "Condense la réserve en une lance géante qui traverse tout ; plus la réserve dépensée est haute (jusqu'à 30), plus elle frappe fort."
+mana_cost = 26
+cooldown_s = 11.0
+color = Color(0.227451, 0.227451, 0.541176, 1)
+skill_type = "offensive"
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "[PROPOSITION] Le joueur condense sa réserve en une lance géante qui traverse tout. Plus la réserve dépensée est haute (jusqu'à 30), plus la lance frappe fort."
+catalog_visual = "[PROPOSITION] Énergie qui converge dans les mains et se densifie en lance géante, taille et éclat proportionnels à la réserve dépensée ; ligne de lumière qui traverse l'écran."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "proposition_maj"
+catalog_archive = {
+"champs": {
+"function": "Convertit une portion de réserve en propulsion instantanée dans une direction choisie. Ce n'est pas une téléportation ; les obstacles bloquent le mouvement.",
+"visual": "Traînée de compression et éclat au point de départ."
+},
+"nom_document": "Pas énergétique",
+"source": "Velorne_12_Nouvelles_Magies_132_Competences.md l.582"
+}
+catalog_name = "Pas énergétique"
+catalog_source = "godot/data/catalogue/fiches_maj_proposition.json (PROPOSITION) ; ancien texte : Velorne_12_Nouvelles_Magies_132_Competences.md l.582"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"fam": "energie",
+"ic": ["spear", "bolt"],
+"no": 5.0,
+"raw": {
+"__fn__": "(P, E) => { const v = take(P, 30); lance({ look: 'spear', s: 1.4 + v / 30, mult: 1.3 + v / 20, boom: 40 + v, boomM: 0.5 + v / 50 })(P, E); }"
+},
+"v2": true
+}
+source_commit = "08c7b12"

@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "NM-dragon-U"
+family = "dragon"
+slot = "ULT"
+display_name = "Apocalypse draconique : Le Dieu parmi les mortels"
+role = "Forme hybride, souffle sur une ligne annoncée"
+description = "Forme hybride humanoïde-dragon (distincte de l'incarnation) pendant 12 s ; une séquence de domination culmine en un souffle du jugement sur une ligne annoncée. Jauge entièrement consommée."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.415686, 0.352941, 0.164706, 1)
+skill_type = "ultime"
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = true
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = ""
+catalog_mechanic = ""
+catalog_function = "Le joueur prend une forme hybride humanoïde-dragon distincte de l'incarnation complète. Une séquence de domination culmine en un souffle du jugement qui frappe une ligne annoncée. Durée prototype 12 s ; jauge entièrement consommée."
+catalog_visual = "Couronne, ailes et écailles surgissent, silhouette hybride colossale, rayon final télégraphié."
+catalog_animation = ""
+catalog_vfx = ""
+catalog_sound = ""
+catalog_impact = ""
+catalog_environment = ""
+catalog_upgrades = ""
+catalog_interactions = ""
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Apocalypse draconique : Le Dieu parmi les mortels"
+catalog_source = "Velorne_12_Nouvelles_Magies_132_Competences.md l.840"
+source_code = "(P, E) => { NM.last = s.id; NM.casts[s.id] = (NM.casts[s.id] || 0) + 1;
+      let k = 1; const b = NM.bonus[fam]; if (b && b.t > G.t && !s.setsBonus && !s.mob) { k *= b.k; delete NM.bonus[fam]; num(P.x, P.y - 46, b.label || 'Ouverture', PALS[fam][4], true); }
+      if (s.inv && NM.discount) { P.mp = Math.min(P.st8.maxmp, P.mp + s.mp * 0.5); NM.discount = false; }
+      let PP = P; const w = NM.wisp; if (fam === 'kitsune' && w && w.t > G.t && !s.mob && !s.setsBonus) { PP = Object.create(P); PP.x = w.x; PP.y = w.y; NM.wisp = null; E = Object.assign({}, E, { a: E.t ? Math.atan2(E.t.y - w.y, E.t.x - w.x) : E.a }); ring(w.x, w.y, 30, PALS.kitsune[3], 0.4, 3); }
+      try { c0(PP, nmK(E, k)); } catch (er) { console.error('NM cast ' + s.id, er); }
+      if (s.gain) nmGain(P, fam, s.gain); if (NM.after[fam]) try { NM.after[fam](P, E, s); } catch (er) { console.error(er); } }"
+extra = {
+"boss": "ligne annoncée esquivable, aucune neutralisation",
+"fam": "dragon",
+"ic": ["sun", "wings"],
+"no": 11.0,
+"raw": {
+"__fn__": "(P, E) => { nmSet(P, F, 0); nmTransform(P, F, 'dragonu', 12); const a = E.a, x0 = P.x, y0 = P.y; slowmo(0.5, 0.4);
+      mfx({ life: 1.3, x: x0, y: y0, big: 1, passes: ['ground'], upd() { }, draw(m, ctx, cx, cy) { ctx.globalAlpha = 0.35 + 0.3 * Math.sin(m.t * 20); pxLine(ctx, x0 - cx, y0 - cy, x0 + Math.cos(a) * 300 - cx, y0 + Math.sin(a) * 300 - cy, p()[3], 2); ctx.globalAlpha = 1; } });
+      later(() => { NK.beam({ len: 300, w: 22, dur: 1.8, mult: 0.85, tick: 0.12, track: 0, delay: 0.05 })(P, Object.assign({}, E, { a })); shake(10); flashScreen(p()[4], 0.4); }, 1300); }"
+}
+}
+source_commit = "08c7b12"

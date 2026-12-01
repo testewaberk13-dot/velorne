@@ -1,0 +1,66 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=5 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "gardien_astral"
+targets = PackedStringArray("gardien_astral")
+count = 1
+text = ""
+hint = "Vaincre le Gardien des Astres"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "gardien_astral",
+"n": 1.0,
+"place": "n_foret_astrale"
+}
+}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "odran"
+targets = PackedStringArray("odran")
+count = 1
+text = "Cinq. Tu as fait ce que personne n'a fait depuis l'Éclipse. Le seuil t'attend, au sommet des Hurlevents."
+hint = "Revenir voir Maître Odran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q071"
+kind = "mission"
+arc = "a9"
+number = 71
+quest_type = "Épreuve"
+display_name = "L'épreuve des astres"
+giver = "odran"
+level = 88
+requirement = ""
+context = "La cinquième épreuve se trouve dans la Forêt Astrale."
+trigger = "Odran lève les yeux vers le ciel."
+intro = "Le dernier gardien vient d'un autre ciel. Il ne connaît pas nos règles. Va dans la <b>Forêt Astrale</b>."
+goal = "Vaincre le gardien de la Forêt Astrale."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4")])
+discoveries = "Le cinquième gardien."
+events = "Combat légendaire."
+outro = "Les étoiles étrangères pâlissent."
+consequences = "Le seuil du Monde des Dragons s'ouvre."
+link = "Arc 9, épreuve 5/5."
+reward = {
+"gold": 14000.0,
+"items": [["larme_dragon", 1.0]],
+"rep": ["cartographes", 150.0],
+"xp": 42000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q070')"
+}
+}

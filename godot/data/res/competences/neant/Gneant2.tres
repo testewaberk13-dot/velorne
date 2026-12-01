@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gneant2"
+family = "neant"
+slot = "C2"
+display_name = "Fissure du néant"
+role = "Zone — attire + ronge (3,5 s)"
+description = "Une déchirure s'ouvre dans la réalité : elle aspire les ennemis et les efface peu à peu."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.164706, 0.0392157, 0.352941, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Fissure qui s’ouvre et aspire."
+catalog_mechanic = "Zone. Attraction + DoT + disparition partielle."
+catalog_function = "Fissure noire qui s’ouvre au sol."
+catalog_visual = "Fissure déchirée, noir absolu, distorsion."
+catalog_animation = "Ouverture → aspiration → fermeture."
+catalog_vfx = "Attraction, particules qui disparaissent, distorsion."
+catalog_sound = "Déchirure + aspiration."
+catalog_impact = "Attraction + DoT."
+catalog_environment = "Fissure temporaire."
+catalog_upgrades = "Force, durée, taille."
+catalog_interactions = "Gravité (très fort), Espace (plus large)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Fissure du néant"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1666"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "neant",
+"ic": ["rift"]
+}
+source_commit = "08c7b12"

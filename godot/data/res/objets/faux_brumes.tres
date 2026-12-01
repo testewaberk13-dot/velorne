@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "faux_brumes"
+display_name = "Faux des brumes"
+kind = "weapon"
+slot = "weapon"
+style = "faux"
+rarity = 3
+rank = ""
+price = 0
+base_damage = 19.0
+attack_speed = 0.9
+attack_range = 48.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Effets de brume et attaques de zone améliorées."
+lore = "Elle fauchait les marais de l'ouest, où la brume ne se lève jamais."
+extra = {
+"acquisition": "Évolution de la Faux paysanne, Spin des Lames.",
+"activeSkills": ["voile_brume"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Grande faux",
+"combatStyle": "faux",
+"durability": 200.0,
+"icon": "Pike",
+"magicSynergies": [],
+"passiveEffects": ["mistReap"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_scythe_mist",
+"weaponId": "faux_brumes",
+"weight": 3.0
+}

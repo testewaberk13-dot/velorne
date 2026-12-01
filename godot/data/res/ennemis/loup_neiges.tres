@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "loup_neiges"
+display_name = "Loup des neiges"
+hp = 340
+damage = 34
+speed = 70.0
+xp = 84
+gold_min = 22
+gold_max = 36
+element = ""
+ai = "charger"
+resistances = {
+"feu": -0.4,
+"glace": 0.8
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 32.0
+attack_cooldown_s = 1.3
+windup_s = 0.3
+radius = 15.0
+source_look = "wolf_brute"
+region = ""
+extra = {
+"atk": "slash"
+}

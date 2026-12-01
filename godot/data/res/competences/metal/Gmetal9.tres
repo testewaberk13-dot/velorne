@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gmetal9"
+family = "metal"
+slot = "C9"
+display_name = "Forge spectrale"
+role = "Arme temporaire — frappe puissante"
+description = "Une enclume lumineuse forge une arme spectrale qui s'abat devant toi en une attaque spéciale."
+mana_cost = 34
+cooldown_s = 18.0
+color = Color(0.415686, 0.454902, 0.509804, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Arme métallique éphémère qui exécute une attaque spéciale."
+catalog_mechanic = "Création d’arme temporaire. Attaque puissante selon forme."
+catalog_function = "Enclume lumineuse + métal qui prend forme."
+catalog_visual = "Arme forgée, étincelles, lumière de forge."
+catalog_animation = "Forgeage → attaque → dissolution."
+catalog_vfx = "Étincelles de forge, reflets."
+catalog_sound = "Marteau de forge + impact."
+catalog_impact = "Attaque spéciale."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Formes, puissance, durée."
+catalog_interactions = "Feu (forge plus chaude), Runique (enchantée)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Forge spectrale"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1073"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "metal",
+"ic": ["hammer", "blade"]
+}
+source_commit = "08c7b12"

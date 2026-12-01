@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gespace2"
+family = "espace"
+slot = "C2"
+display_name = "Orbe spatial"
+role = "Projectile — déplace la cible"
+description = "Un orbe de cadres emboîtés : à l'impact, la cible est arrachée de sa place et réapparaît ailleurs."
+mana_cost = 18
+cooldown_s = 6.0
+color = Color(0.290196, 0.290196, 0.776471, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Orbe qui téléporte ou déchire."
+catalog_mechanic = "Projectile. Dégâts + téléportation ou déchirure."
+catalog_function = "Orbe spatial → lancement."
+catalog_visual = "Orbe bleu-noir, étoiles, traînée."
+catalog_animation = "Formation → vol → impact."
+catalog_vfx = "Étoiles, distorsion, déchirure."
+catalog_sound = "Sons cosmiques + impact."
+catalog_impact = "Téléportation ou déchirure."
+catalog_environment = "Trace spatiale."
+catalog_upgrades = "Force, multi-orbes, effets."
+catalog_interactions = "Vide (plus fort), Chaos (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Orbe spatial"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2894"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "espace",
+"ic": ["orb", "portal"]
+}
+source_commit = "08c7b12"

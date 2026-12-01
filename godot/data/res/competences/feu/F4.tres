@@ -1,0 +1,129 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_4"]
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+radius_m = 1.375
+duration_s = 5.8
+tick_s = 0.5
+offset_m = 0.0
+damage_mult = 0.4
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"grow_s": 3.0,
+"kb": 0.0,
+"radius_grow_m": 0.5,
+"role": "fournaise",
+"start_s": 0.15,
+"stop_k": 0.97
+}
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_3")
+status = "slow"
+duration_s = 1.2
+power = 0.4
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "ralentissement"
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_3")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
+
+[resource]
+script = ExtResource("ext_4")
+id = "F4"
+family = "feu"
+slot = "C4"
+display_name = "Fournaise terrestre"
+role = "Zone persistante (5,5 s)"
+description = "Le sol se fissure et devient une plaie de magma bouillonnante qui s'étend lentement. Brûle et ralentit fortement ceux qui s'y trouvent."
+mana_cost = 28
+cooldown_s = 12.0
+color = Color(0.415686, 0.101961, 0.0392157, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([SubResource("sub_5"), SubResource("sub_6"), SubResource("sub_7")])
+has_code_effect = false
+catalog_concept = "Le sol devient une plaie brûlante persistante."
+catalog_mechanic = "Zone au sol 5-6 s. Dégâts continus + légère propagation."
+catalog_function = "Frappe le sol → fissure brûlante → stabilisation."
+catalog_visual = "Fissures noires avec magma visible, braises montantes, croûte qui se fissure."
+catalog_animation = "Impact au sol → fissures en vague → bouillonnement → fermeture en cendres."
+catalog_vfx = "Distorsion forte, cendres, lumière rouge qui pulse."
+catalog_sound = "Grondement + bouillonnements + crépitements."
+catalog_impact = "Brûlure continue + légère immobilisation prolongée."
+catalog_environment = "Zone calcinée + propagation visuelle."
+catalog_upgrades = "Durée, propagation, braises explosives."
+catalog_interactions = "Terre (fissures plus profondes), Lave (devient coulée)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Fournaise terrestre"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.56"
+source_code = "cast(P, E) {
+      sfx('fb_rumble'); shake(4); const tx = E.tx, ty = E.ty; const cracks = [];
+      for (let i = 0; i < 9; i++) { const pts = [[0, 0]]; let a = i / 9 * 6.28 + rnd(-0.3, 0.3), x = 0, y = 0; for (let k = 0; k < 5; k++) { a += rnd(-0.5, 0.5); const l = rnd(9, 17); x += Math.cos(a) * l; y += Math.sin(a) * l * 0.55; pts.push([x, y]); } cracks.push(pts); }
+      let tick = 0; const bubbles = [];
+      mfx({ life: 5.8, x: tx, y: ty, big: true, passes: ['ground', 'glow'], R: 44,
+        upd(o, dt) {
+          const k = o.t / o.life; o.R = 44 + 16 * Math.min(1, o.t / 3); addLight(o.x, o.y, o.R + 30, '255,90,30', (o.t < 0.5 ? o.t * 2 : 1) * (k > 0.85 ? (1 - k) / 0.15 : 1) * 0.9);
+          if (o.t < 0.15) return; tick -= dt;
+          if (tick <= 0 && k < 0.97) { tick = 0.5; for (const e of G.enemies) if (inCircle(e, o.x, o.y, o.R)) { fireHit(P, e, E.base(0.4), { kb: 0 }); e.slowT = Math.max(e.slowT || 0, 1.2); } }
+          if (Math.random() < 0.5 && k < 0.9) { part(o.x + rnd(-o.R, o.R) * 0.8, o.y + rnd(-o.R, o.R) * 0.4, { col: fcol(), rise: rnd(30, 70), life: 0.7, size: 2, add: true, vx: rnd(-8, 8) }); }
+          if (Math.random() < 0.08 && k < 0.85) bubbles.push({ x: rnd(-o.R, o.R) * 0.7, y: rnd(-o.R, o.R) * 0.35, t: 0 });
+          for (const b of bubbles) { b.t += dt; if (!b.pop && b.t > 0.5) { b.pop = true; for (let i = 0; i < 4; i++) part(o.x + b.x, o.y + b.y, { col: '#ffcf4a', vz: rnd(30, 80), vx: rnd(-30, 30), vy: rnd(-20, 20), g: 260, life: 0.5, size: 2, add: true }); } }
+          while (bubbles.length && bubbles[0].t > 0.6) bubbles.shift();
+          if (!o.imp) { o.imp = true; ring(o.x, o.y, 60, '#ff8a2a', 0.5, 4); burst(o.x, o.y, 22, ['#ff8a2a', '#ffcf4a', '#3a1a10'], { add: false }); }
+        },
+        draw(o, ctx, cx, cy, pass) {
+          const k = o.t / o.life, fade = k > 0.85 ? Math.max(0, (1 - k) / 0.15) : 1, spread = Math.min(1, o.t / 0.5), R = o.R, x = o.x - cx, y = o.y - cy; const ash = k > 0.85 ? (k - 0.85) / 0.15 : 0;
+          if (pass === 'ground') {
+            ctx.globalAlpha = 0.7 * Math.min(1, o.t * 4) * (ash ? 1 - ash * 0.6 : 1); ctx.fillStyle = ash ? '#3a3633' : '#1a0c08'; ctx.beginPath(); ctx.ellipse(x, y, R * spread, R * 0.55 * spread, 0, 0, 7); ctx.fill();
+            ctx.globalAlpha = 0.5 * Math.min(1, o.t * 4) * (1 - ash); ctx.fillStyle = '#3a160c'; ctx.beginPath(); ctx.ellipse(x, y, R * 0.82 * spread, R * 0.45 * spread, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1;
+          } else {
+            const pul = 0.75 + 0.25 * Math.sin(o.t * 6); ctx.globalAlpha = fade;
+            for (const cr of cracks) { const n = Math.min(cr.length - 1, Math.floor(spread * (cr.length - 1) + 0.999)); for (let i = 0; i < n; i++) { const s = R / 44, a0 = cr[i], b0 = cr[i + 1]; const f = (i === n - 1) ? (spread * (cr.length - 1) - i) : 1; const bx = a0[0] + (b0[0] - a0[0]) * Math.min(1, f), by = a0[1] + (b0[1] - a0[1]) * Math.min(1, f); pxLine(ctx, x + a0[0] * s, y + a0[1] * s, x + bx * s, y + by * s, '#d6481a', 4); pxLine(ctx, x + a0[0] * s, y + a0[1] * s, x + bx * s, y + by * s, pul > 0.85 ? '#fff3b0' : '#ffb43a', 2); } }
+            glow(ctx, x, y, R, '255,90,30', 0.28 * fade * pul);
+            for (const b of bubbles) { const kk = b.t / 0.5; if (kk < 1) { const rr = 1 + kk * 3; ctx.fillStyle = '#ff9a2a'; ctx.fillRect(Math.round(x + b.x - rr), Math.round(y + b.y - rr * 0.6), Math.round(rr * 2), Math.round(rr * 1.2)); ctx.fillStyle = '#ffe08a'; ctx.fillRect(Math.round(x + b.x - rr / 2), Math.round(y + b.y - rr * 0.3), Math.max(1, Math.round(rr)), 1); } }
+            ctx.globalAlpha = 1;
+          }
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { R_(c, '#2a100a', 4, 18, 24, 9); const L = [[6, 20, 12, 24], [12, 24, 18, 20], [18, 20, 26, 25], [16, 21, 15, 15], [15, 15, 20, 10], [10, 22, 6, 17]]; c.lineWidth = 2; for (const [a, b, d, e] of L) { c.strokeStyle = '#ff6a1a'; c.beginPath(); c.moveTo(a, b); c.lineTo(d, e); c.stroke(); } c.strokeStyle = '#ffd24a'; c.lineWidth = 1; c.beginPath(); c.moveTo(12, 24); c.lineTo(18, 20); c.stroke(); R_(c, '#ffb43a', 19, 7, 3, 3); R_(c, '#ff8a2a', 9, 11, 2, 2); }"
+}
+}
+source_commit = "08c7b12"

@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/vent/Gvent10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "vent"
+display_name = "Vent"
+tier = 1
+color = Color(0.784314, 0.968627, 0.909804, 1)
+is_new = false
+element = "vent"
+category = "elem"
+description = "Les courants d'air : mobilité, reculs et tornades."
+ultimate_name = "Ouragan"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Mouvement, liberté, pression atmosphérique, courants, lames invisibles. Légèreté, vitesse, contrôle directionnel. Rubans d’air, spirales, distorsions."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.557"
+extra = {
+"aff": "vent",
+"rgb": "200,247,232",
+"spells": [{
+"cd": 2.5,
+"d": "Une lame d'air tranchante qui traverse les ennemis.",
+"k": "proj",
+"mp": 12.0,
+"n": "Lame de vent",
+"p": 0.9,
+"pierce": 1.0,
+"speed": 280.0
+}, {
+"cd": 8.0,
+"d": "Une tornade avance, aspire et blesse les ennemis.",
+"k": "tornado",
+"mp": 22.0,
+"n": "Tornade",
+"p": 0.45
+}, {
+"cd": 7.0,
+"d": "Une rafale violente repousse tout autour de toi.",
+"k": "nova",
+"kb": 420.0,
+"mp": 18.0,
+"n": "Bourrasque",
+"p": 0.7,
+"r": 90.0
+}]
+}

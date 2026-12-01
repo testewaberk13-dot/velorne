@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal3"
+family = "cristal"
+slot = "C3"
+display_name = "Prison de cristal"
+role = "Contrôle — immobilise + fragilise (3 s)"
+description = "Des cristaux jaillissent autour des ennemis et les emprisonnent ; ainsi figés, ils deviennent fragiles."
+mana_cost = 18
+cooldown_s = 5.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Prison de cristaux qui enferme."
+catalog_mechanic = "Contrôle. Immobilisation + fragilisation."
+catalog_function = "Cristaux qui se forment autour de la cible."
+catalog_visual = "Prison de cristaux, reflets, facettes."
+catalog_animation = "Formation → fermeture → brisure."
+catalog_vfx = "Reflets, éclats, lumière."
+catalog_sound = "Tintements + fermeture."
+catalog_impact = "Immobilisation + fragilisation."
+catalog_environment = "Cristaux au sol."
+catalog_upgrades = "Durée, solidité, multi-prisons."
+catalog_interactions = "Glace (plus froid), Métal (plus solide)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Prison de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3179"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["gem", "chain"]
+}
+source_commit = "08c7b12"

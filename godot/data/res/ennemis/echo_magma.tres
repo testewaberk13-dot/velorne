@@ -1,0 +1,35 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "echo_magma"
+display_name = "Écho de la fournaise"
+hp = 15000
+damage = 150
+speed = 52.0
+xp = 9000
+gold_min = 700
+gold_max = 1000
+element = "feu"
+ai = "melee"
+resistances = {
+"eau": -0.6,
+"feu": 0.9,
+"ombre": 0.4
+}
+is_boss = false
+is_elite = true
+scale = 1.0
+attack_range = 40.0
+attack_cooldown_s = 1.6
+windup_s = 0.5
+radius = 17.0
+source_look = "demon_brute"
+region = ""
+extra = {
+"atk": "slash",
+"demon": 1.0,
+"heavy": 1.0
+}

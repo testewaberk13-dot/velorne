@@ -1,0 +1,78 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "read"
+target = "n_dragons"
+targets = PackedStringArray("n_dragons")
+count = 1
+text = "L'arche s'embrase. Une silhouette immense déploie ses ailes dans le vent brûlant."
+hint = "Monter au seuil, au sommet des Hurlevents"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "dragon_seuil"
+targets = PackedStringArray("dragon_seuil")
+count = 1
+text = ""
+hint = "Vaincre le Dragon du seuil"
+choices = Array[Dictionary]([])
+extra = {
+"spawn": {
+"kind": "dragon_seuil",
+"n": 1.0,
+"place": "n_dragons"
+}
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "odran"
+targets = PackedStringArray("odran")
+count = 1
+text = "Le seuil est ouvert. Ce qu'il y a de l'autre côté, personne ne le sait encore. Pas même moi. Mais le jour où tu voudras le savoir, l'arche t'attendra."
+hint = "Revenir voir Maître Odran"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q072"
+kind = "mission"
+arc = "a9"
+number = 72
+quest_type = "Principale de l'arc"
+display_name = "Le seuil des dragons"
+giver = "odran"
+level = 90
+requirement = ""
+context = "Les cinq épreuves sont surmontées. Le seuil du Monde des Dragons attend son gardien ultime."
+trigger = "Odran t'accompagne jusqu'au pied des Hurlevents."
+intro = "Monte au <b>seuil du Monde des Dragons</b>. Ce qui garde l'arche est plus vieux que l'Éclipse, plus vieux que la Couronne. Si tu gagnes, le monde des dragons s'ouvrira à toi. Si tu perds… eh bien, tu ne perdras pas."
+goal = "Vaincre le gardien du seuil du Monde des Dragons."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Le Monde des Dragons existe, au-delà de l'arche."
+events = "Combat contre le Dragon du seuil."
+outro = "L'arche reste ouverte."
+consequences = "Titre « le Légendaire ». Le Monde des Dragons reste à explorer (suite)."
+link = "Conclusion de l'arc 9 et de l'après-jeu actuel."
+reward = {
+"gold": 30000.0,
+"items": [["larme_dragon", 3.0], ["coeur_eveil", 1.0]],
+"rep": ["voile", 400.0],
+"ws": "seuil_ouvert",
+"xp": 80000.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q071')"
+}
+}

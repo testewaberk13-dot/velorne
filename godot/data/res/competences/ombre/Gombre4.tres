@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gombre4"
+family = "ombre"
+slot = "C4"
+display_name = "Poignard des ténèbres"
+role = "Backstab — dégâts énormes dans le dos"
+description = "Tu te glisses dans le dos de la cible et la poignardes : dégâts très élevés et saignement."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.231373, 0.101961, 0.478431, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Poignard d’ombre qui apparaît derrière la cible."
+catalog_mechanic = "Attaque de backstab. Dégâts élevés si dans le dos."
+catalog_function = "Apparition soudaine derrière → frappe."
+catalog_visual = "Poignard noir, fumée, flash d’ombre."
+catalog_animation = "Apparition → frappe → disparition."
+catalog_vfx = "Assombrissement, particules."
+catalog_sound = "Apparition sourde + impact."
+catalog_impact = "Dégâts critiques si dos."
+catalog_environment = "Ombre résiduelle."
+catalog_upgrades = "Dégâts, portée d’apparition."
+catalog_interactions = "Sang (plus sanglant), Démoniaque (plus cruel)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Poignard des ténèbres"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1284"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ombre",
+"ic": ["dagger"]
+}
+source_commit = "08c7b12"

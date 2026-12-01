@@ -1,0 +1,69 @@
+[gd_resource type="Resource" script_class="FamilyData" load_steps=13 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/family_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps1.tres" id="ext_3"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps2.tres" id="ext_4"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps3.tres" id="ext_5"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps4.tres" id="ext_6"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps5.tres" id="ext_7"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps6.tres" id="ext_8"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps7.tres" id="ext_9"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps8.tres" id="ext_10"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps9.tres" id="ext_11"]
+[ext_resource type="Resource" path="res://data/res/competences/temps/Gtemps10.tres" id="ext_12"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "temps"
+display_name = "Temps"
+tier = 5
+color = Color(0.960784, 0.815686, 0.996078, 1)
+is_new = false
+element = "arcane"
+category = "celeste"
+description = "Le cours du temps : ralentir le monde, s'accélérer soi-même."
+ultimate_name = "Arrêt du temps"
+skills = Array[ExtResource("ext_2")]([ExtResource("ext_3"), ExtResource("ext_4"), ExtResource("ext_5"), ExtResource("ext_6"), ExtResource("ext_7"), ExtResource("ext_8"), ExtResource("ext_9"), ExtResource("ext_10"), ExtResource("ext_11"), ExtResource("ext_12")])
+catalog_identity = "Dilatation, contrôle du flux, maîtrise de l’instant. Solennelle, distordue. Ors, bleus, horloges, sables, distorsions temporelles."
+catalog_rarity_category = ""
+catalog_signature = ""
+catalog_resource = ""
+catalog_appearance = ""
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2605"
+extra = {
+"aff": "temps",
+"rgb": "245,208,254",
+"spells": [{
+"cd": 2.8,
+"d": "Une aiguille qui ralentit la cible.",
+"k": "proj",
+"mp": 13.0,
+"n": "Aiguille temporelle",
+"p": 1.1,
+"speed": 260.0,
+"st": "slow"
+}, {
+"cd": 9.0,
+"d": "Le temps se fige presque dans la zone.",
+"k": "zone",
+"life": 5.0,
+"mp": 22.0,
+"n": "Distorsion",
+"p": 0.2,
+"r": 70.0,
+"st": "freeze"
+}, {
+"buff": {
+"spd": 0.3
+},
+"cd": 18.0,
+"cdr": 1.0,
+"d": "Vitesse +30 %, cadence accrue et recharges réduites de moitié.",
+"dur": 6.0,
+"haste": 1.0,
+"k": "buff",
+"mp": 24.0,
+"n": "Accélération"
+}]
+}

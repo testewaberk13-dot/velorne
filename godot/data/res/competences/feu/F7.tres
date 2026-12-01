@@ -1,0 +1,126 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/effects/summon_effect.gd" id="ext_2"]
+[ext_resource type="Script" path="res://scripts/data/effects/zone_effect.gd" id="ext_3"]
+[ext_resource type="Script" path="res://scripts/data/effects/status_effect.gd" id="ext_4"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_5"]
+
+[sub_resource type="Resource" id="sub_6"]
+script = ExtResource("ext_2")
+summon_id = "phenix_flamme"
+count = 1
+lifetime_s = 2.2
+uses_slot = false
+damage_mult = 1.25
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"before_s": 0.45,
+"distance_m": 7.1875,
+"fly_s": 0.95,
+"hit_radius_m": 0.625,
+"kb": 150.0,
+"min_distance_m": 1.25,
+"role": "phenix",
+"step_m": 0.625
+}
+
+[sub_resource type="Resource" id="sub_7"]
+script = ExtResource("ext_3")
+radius_m = 1.875
+duration_s = 0.0
+tick_s = 0.0
+offset_m = 0.0
+damage_mult = 1.9
+element = "feu"
+delay_s = 1.4
+max_targets = 0
+magic = true
+extra = {
+"kb": 230.0,
+"role": "explosion"
+}
+
+[sub_resource type="Resource" id="sub_8"]
+script = ExtResource("ext_4")
+status = "burn"
+duration_s = 3.0
+power = 1.0
+chance = 1.0
+damage_mult = 0.0
+element = "feu"
+delay_s = 0.0
+max_targets = 0
+magic = true
+extra = {
+"role": "brulure",
+"tick_element": "physique",
+"tick_flat": 3.0,
+"tick_mag": 0.12,
+"tick_s": 0.5
+}
+
+[resource]
+script = ExtResource("ext_5")
+id = "F7"
+family = "feu"
+slot = "C7"
+display_name = "Phénix incandescent"
+role = "Invocation offensive en ligne"
+description = "Un phénix de pure flamme jaillit d'un cercle de feu, traverse le terrain en brûlant tout sur son passage et explose en deux ailes de feu à l'arrivée."
+mana_cost = 36
+cooldown_s = 15.0
+color = Color(0.478431, 0.164706, 0.0627451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([SubResource("sub_6"), SubResource("sub_7"), SubResource("sub_8")])
+has_code_effect = false
+catalog_concept = "Phénix de pure flamme qui traverse et explose."
+catalog_mechanic = "Invocation offensive en ligne + explosion finale."
+catalog_function = "Invocation → survol d’une trajectoire → explosion à l’arrivée."
+catalog_visual = "Oiseau de plumes de flammes animées, ailes qui s’étirent, traînée de braises."
+catalog_animation = "Cercle de feu → élévation → vol organique → explosion en forme d’aile + pluie de braises."
+catalog_vfx = "Traînée de chaleur, plumes qui se détachent, explosion large."
+catalog_sound = "Cri de phénix + battements de flammes + explosion."
+catalog_impact = "Projection + combustion intense."
+catalog_environment = "Ligne brûlée + pluie de braises."
+catalog_upgrades = "Taille, second passage, braises explosives."
+catalog_interactions = "Lumière (purifiant), Âmes (âmes de feu)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Phénix incandescent"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.95"
+source_code = "cast(P, E) {
+      sfx('fb_phenix'); let a = E.a; let D = 230; while (D > 40 && !lineClear(P.x, P.y, P.x + Math.cos(a) * D, P.y + Math.sin(a) * D)) D -= 20;
+      const x0 = P.x, y0 = P.y, hit = new Set(); const FLY = 0.95, BEFORE = 0.45; let boomed = false; const ex = x0 + Math.cos(a) * D, ey = y0 + Math.sin(a) * D; const seed = rnd(0, 9);
+      mfx({ life: BEFORE + FLY + 0.8, x: x0, y: y0, big: true, passes: ['ground', 'glow'],
+        upd(o, dt) {
+          const u = clamp((o.t - BEFORE) / FLY, 0, 1), e = u < 0.5 ? 2 * u * u : 1 - Math.pow(-2 * u + 2, 2) / 2; o.bx = lerp(x0, ex, o.t < BEFORE ? 0 : e); o.by = lerp(y0, ey, o.t < BEFORE ? 0 : e); o.bz = 14 + 12 * Math.min(1, o.t / BEFORE) + Math.sin(o.t * 5) * 3;
+          if (o.t > BEFORE * 0.7 && o.t < BEFORE + FLY) { addLight(o.bx, o.by - o.bz, 120, '255,150,60', 1); if (Math.random() < 0.9) part(o.bx + rnd(-10, 10), o.by - o.bz + rnd(-4, 4), { col: fcol(), life: 0.7, size: 2, add: true, vy: 20, vx: rnd(-15, 15), rise: -10 }); if (Math.random() < 0.3) ember(o.bx + rnd(-8, 8), o.by + rnd(-4, 4), rnd(-20, 20), rnd(-10, 10), rnd(20, 50), 1, o.bz); }
+          if (o.t >= BEFORE && o.t < BEFORE + FLY) { for (const en of G.enemies) if (!hit.has(en) && inCircle(en, o.bx, o.by, 20)) { hit.add(en); fireHit(P, en, E.base(1.25), { kb: 150 }); sparks(en.x, en.y - 14, a, 8, '#ffd24a'); } if (Math.floor((o.t - BEFORE) / 0.12) > (o.ls || 0)) { o.ls = Math.floor((o.t - BEFORE) / 0.12); scorch(o.bx, o.by, 12, 6, 3, 1); } }
+          if (!boomed && o.t >= BEFORE + FLY) { boomed = true; sfx('fb_boom'); sfx('fb_phenix'); shake(8); flashScreen('#ffb060', 0.25); ring(ex, ey, 64, '#ffb35a', 0.4, 5); fireArea(P, ex, ey, 60, E.base(1.9), { kb: 230 }); o.wx = ex; o.wy = ey; for (let i = 0; i < 22; i++) ember(ex + rnd(-40, 40), ey + rnd(-20, 20), rnd(-20, 20), rnd(-10, 10), rnd(-30, 20), rnd(1, 1.7), rnd(40, 90)); }
+        },
+        draw(o, ctx, cx, cy, pass) {
+          if (pass === 'ground') { if (o.t < BEFORE + 0.2) { const k = Math.min(1, o.t / 0.2) * (o.t > BEFORE ? Math.max(0, 1 - (o.t - BEFORE) / 0.2) : 1); drawCircle(ctx, x0 - cx, y0 - cy, 36, o.t * 3, '255,130,40', k); drawCircle(ctx, x0 - cx, y0 - cy, 22, -o.t * 4, '255,220,120', k * 0.8); } if (o.bx !== undefined && o.t < BEFORE + FLY) { ctx.globalAlpha = 0.35; ctx.fillStyle = '#000'; ctx.beginPath(); ctx.ellipse(o.bx - cx, o.by - cy, 13 - o.bz * 0.1, 5, 0, 0, 7); ctx.fill(); ctx.globalAlpha = 1; } return; }
+          if (o.bx !== undefined && o.t < BEFORE + FLY) {
+            const x = o.bx - cx, y = o.by - cy - o.bz, rise = Math.min(1, o.t / BEFORE), flap = Math.sin(o.t * 15), ft = (a > -1.57 && a < 1.57) ? 1 : -1;
+            glow(ctx, x, y, 44, '255,120,40', 0.4 * rise);
+            for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 6; i++) { const ang = -Math.PI / 2 + s * (0.5 + i * 0.2 + flap * 0.35 * (1 - i * 0.1)) , L = (10 + i * 4) * rise; pxLine(ctx, x + s * 4, y - 2, x + s * 4 + Math.cos(ang) * L * 1.4, y - 2 + Math.sin(ang) * L * 0.9 + 4, i % 2 ? '#ffb43a' : '#ff6a1a', 4 - (i > 3 ? 1 : 0)); pxLine(ctx, x + s * 4, y - 2, x + s * 4 + Math.cos(ang) * L * 1.25, y - 2 + Math.sin(ang) * L * 0.8 + 4, '#ffe08a', 2); }
+            for (let i = -1; i <= 1; i++) for (let k = 0; k < 4; k++) { const tx_ = x - Math.cos(a) * (8 + k * 8) + Math.sin(o.t * 9 + i + k) * 3, ty_ = y - Math.sin(a) * (4 + k * 5) + i * 4 + 6 + k * 2; ctx.fillStyle = k < 2 ? '#ffb43a' : '#c23a12'; ctx.fillRect(Math.round(tx_), Math.round(ty_), 3, 3); }
+            fireBall(ctx, x, y, 8, o.t, seed, 1); fireBall(ctx, x + Math.cos(a) * 8, y - 4 + Math.sin(a) * 3, 5, o.t, seed + 3, 1); ctx.fillStyle = '#ffe9a0'; ctx.fillRect(Math.round(x + Math.cos(a) * 12), Math.round(y - 3 + Math.sin(a) * 4), 4, 2);
+          }
+          if (o.wx !== undefined) { const k = clamp((o.t - BEFORE - FLY) / 0.55, 0, 1); ctx.globalAlpha = 1 - k * k; const px_ = -Math.sin(a), py_ = Math.cos(a); for (let s = -1; s <= 1; s += 2) for (let i = 0; i < 9; i++) { const sp = 0.25 + i * 0.12, L = (20 + i * 5) * Math.min(1, k * 2.2 + 0.2); const dx = Math.cos(a) * (1 - sp) * 0.6 + px_ * s * sp * 1.6, dy = (Math.sin(a) * (1 - sp) * 0.6 + py_ * s * sp * 1.6) * 0.6; pxLine(ctx, o.wx - cx, o.wy - cy - 8, o.wx - cx + dx * L, o.wy - cy - 8 + dy * L, i % 3 ? '#ff9a2a' : '#ffd24a', 4 - Math.floor(i / 4)); } fireBall(ctx, o.wx - cx, o.wy - cy - 8, 14 * (1 - k * 0.5), o.t * 2, seed, 1 - k * 0.4); ctx.globalAlpha = 1; }
+        } });
+    }"
+extra = {
+"icon": {
+"__fn__": "icon(c) { R_(c, '#ff6a1a', 13, 13, 6, 8); R_(c, '#ffd24a', 14, 14, 4, 5); R_(c, '#ffffff', 15, 15, 2, 2); R_(c, '#ffb43a', 14, 10, 4, 4); R_(c, '#ffe9a0', 19, 11, 3, 1); for (let i = 0; i < 5; i++) { R_(c, i % 2 ? '#ffb43a' : '#ff6a1a', 11 - i * 2, 12 + i, 3, 2); R_(c, i % 2 ? '#ffb43a' : '#ff6a1a', 19 + i * 2, 12 + i, 3, 2); } for (let i = 0; i < 3; i++) R_(c, '#c23a12', 14 + i * 2, 22 + i * 2, 2, 4); }"
+}
+}
+source_commit = "08c7b12"

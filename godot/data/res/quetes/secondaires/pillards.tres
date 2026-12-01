@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "kill"
+target = "pillard"
+targets = PackedStringArray("pillard")
+count = 6
+text = ""
+hint = ""
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "pillards"
+kind = "secondaire"
+arc = ""
+number = 0
+quest_type = ""
+display_name = "Pillards des dunes"
+giver = "desert"
+level = 0
+requirement = ""
+context = ""
+trigger = ""
+intro = ""
+goal = "Les pillards attaquent nos caravanes. Élimines-en <b>6</b>."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3")])
+discoveries = ""
+events = ""
+outro = ""
+consequences = ""
+link = ""
+reward = {
+"gold": 280.0,
+"items": [["potion", 2.0]],
+"xp": 180.0
+}
+lore_status = "PROPOSITION"
+extra = {}

@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_corrompues"
+display_name = "Nyrathos, rejeton de Nyx"
+hp = 46000
+damage = 154
+speed = 66.0
+xp = 18000
+gold_min = 800
+gold_max = 1200
+element = "ombre"
+ai = "boss"
+resistances = {
+"lumiere": -0.5,
+"ombre": 0.85
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 74.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "demon_brute"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"demon": 1.0,
+"minion": ["horreur", "cultiste_nyx"],
+"short": "Nyrathos"
+}

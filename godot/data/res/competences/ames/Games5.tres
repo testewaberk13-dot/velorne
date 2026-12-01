@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Games5"
+family = "ames"
+slot = "C5"
+display_name = "Gardien spectral"
+role = "Invocation — protège et frappe (12 s)"
+description = "Un gardien éthéré flotte à tes côtés, frappe les ennemis proches et absorbe une part des dégâts."
+mana_cost = 30
+cooldown_s = 13.0
+color = Color(0.352941, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Esprit qui protège et attaque."
+catalog_mechanic = "Invocation. Protection + attaques éthérées."
+catalog_function = "Apparition d’un esprit."
+catalog_visual = "Silhouette éthérée bleu-violet, lumière."
+catalog_animation = "Apparition → protection/attaques → dissipation."
+catalog_vfx = "Particules d’âme, lumière."
+catalog_sound = "Chuchotements + sons éthérés."
+catalog_impact = "Protection + dégâts."
+catalog_environment = "Aucun majeur."
+catalog_upgrades = "Durée, force, multi-esprits."
+catalog_interactions = "Lumière (plus pur), Ombre (plus sombre)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Gardien spectral"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1841"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "ames",
+"ic": ["ghost", "shield"]
+}
+source_commit = "08c7b12"

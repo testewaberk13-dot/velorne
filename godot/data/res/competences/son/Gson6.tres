@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gson6"
+family = "son"
+slot = "C6"
+display_name = "Cri de puissance"
+role = "Zone — dégâts + interruption + repoussement"
+description = "Un cri puissant déferle devant toi en cône : dégâts, étourdissement et repoussement."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.776471, 0.588235, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Cri qui inflige des dégâts et interrompt."
+catalog_mechanic = "Zone. Dégâts + interruption + repoussement."
+catalog_function = "Cri concentré."
+catalog_visual = "Onde de cri, distorsion, couleurs."
+catalog_animation = "Cri → onde → impact."
+catalog_vfx = "Onde, distorsion, particules."
+catalog_sound = "Cri puissant."
+catalog_impact = "Interruption + repoussement."
+catalog_environment = "Trace."
+catalog_upgrades = "Force, rayon, interruption."
+catalog_interactions = "Vent (plus loin), Terre (plus lourd)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Cri de puissance"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3354"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "son",
+"ic": ["mouth", "wave"]
+}
+source_commit = "08c7b12"

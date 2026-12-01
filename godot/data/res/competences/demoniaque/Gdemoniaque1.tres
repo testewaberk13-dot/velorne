@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gdemoniaque1"
+family = "demoniaque"
+slot = "C1"
+display_name = "Griffe infernale"
+role = "Attaque — lacère + corrompt"
+description = "Trois griffes de flamme noire lacèrent devant toi et corrompent ceux qu'elles touchent."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.541176, 0.0588235, 0.0588235, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Griffe démoniaque qui lacère et corrompt."
+catalog_mechanic = "Attaque. Dégâts + corruption."
+catalog_function = "Griffe qui apparaît et frappe."
+catalog_visual = "Griffe rouge-noire, flammes démoniaques, cornes."
+catalog_animation = "Apparition → lacération → corruption."
+catalog_vfx = "Flammes noires, corruption visuelle."
+catalog_sound = "Rugissement + lacération."
+catalog_impact = "Corruption."
+catalog_environment = "Traces de corruption."
+catalog_upgrades = "Dégâts, corruption, multi-griffes."
+catalog_interactions = "Feu (plus chaude), Sang (plus viscéral)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Griffe infernale"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2333"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "demoniaque",
+"ic": ["claw"]
+}
+source_commit = "08c7b12"

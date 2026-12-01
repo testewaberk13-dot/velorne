@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gson4"
+family = "son"
+slot = "C4"
+display_name = "Silence"
+role = "Zone — silence + affaiblit (4 s)"
+description = "Une cloche d'absence de son étouffe les ennemis : ils sont affaiblis et ralentis."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.776471, 0.588235, 0.164706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Zone de silence qui empêche les compétences."
+catalog_mechanic = "Zone. Silence + affaiblissement."
+catalog_function = "Zone où le son est absorbé."
+catalog_visual = "Zone sombre, absence d’ondes, distorsion."
+catalog_animation = "Formation → maintien → fin."
+catalog_vfx = "Absence de son visuelle, distorsion."
+catalog_sound = "Silence (ironique)."
+catalog_impact = "Silence."
+catalog_environment = "Zone de silence."
+catalog_upgrades = "Durée, rayon, force."
+catalog_interactions = "Ombre (plus fort), Vide (plus absurde)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Silence"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3328"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "son",
+"ic": ["mute"]
+}
+source_commit = "08c7b12"

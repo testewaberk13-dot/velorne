@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ka_oriental"
+display_name = "Sabre oriental"
+kind = "weapon"
+slot = "weapon"
+style = "katana"
+rarity = 2
+rank = ""
+price = 0
+base_damage = 13.0
+attack_speed = 1.2
+attack_range = 36.0
+critical_chance = 0.15
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Lame courbe aux critiques fréquents."
+lore = "Courbé comme le croissant de lune des caravanes du désert."
+extra = {
+"acquisition": "Marchands, Spin des Lames.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Sabre oriental",
+"combatStyle": "katana",
+"durability": 200.0,
+"icon": "Saber",
+"magicSynergies": [],
+"passiveEffects": ["keenEdge"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_scimitar",
+"weaponId": "ka_oriental",
+"weight": 3.0
+}

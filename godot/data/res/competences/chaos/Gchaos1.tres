@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gchaos1"
+family = "chaos"
+slot = "C1"
+display_name = "Orbe chaotique"
+role = "Projectile — effet aléatoire"
+description = "Un orbe aux couleurs changeantes et glitchées dont l'effet à l'impact est imprévisible."
+mana_cost = 14
+cooldown_s = 3.0
+color = Color(0.541176, 0.101961, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Orbe qui change de forme et d’effet à chaque utilisation."
+catalog_mechanic = "Projectile. Effet aléatoire (dégâts, contrôle, zone…)."
+catalog_function = "Orbe instable → lancement → effet aléatoire."
+catalog_visual = "Orbe aux couleurs et formes changeantes, glitchs."
+catalog_animation = "Formation instable → vol → explosion/mutation."
+catalog_vfx = "Glitchs, couleurs changeantes, distorsions."
+catalog_sound = "Sons glitchés + explosion imprévisible."
+catalog_impact = "Effet aléatoire."
+catalog_environment = "Zone instable."
+catalog_upgrades = "Plus d’effets possibles, force."
+catalog_interactions = "Toutes (imprévisible)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Orbe chaotique"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.2197"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "chaos",
+"ic": ["dice"]
+}
+source_commit = "08c7b12"

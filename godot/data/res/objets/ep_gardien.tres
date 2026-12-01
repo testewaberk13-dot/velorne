@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "ep_gardien"
+display_name = "Épée du gardien"
+kind = "weapon"
+slot = "weapon"
+style = "epee"
+rarity = 3
+rank = ""
+price = 0
+base_damage = 18.0
+attack_speed = 1.0
+attack_range = 38.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Favorise les parades et les contre-attaques."
+lore = "L'arme des gardes de l'ancienne citadelle de Vélorne, qui ne frappaient qu'après avoir paré."
+extra = {
+"acquisition": "Spin des Lames, coffres.",
+"activeSkills": [],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Épée longue",
+"combatStyle": "epee",
+"durability": 200.0,
+"icon": "Sword06",
+"magicSynergies": [],
+"passiveEffects": ["parryCounter"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_longsword",
+"weaponId": "ep_gardien",
+"weight": 3.0
+}

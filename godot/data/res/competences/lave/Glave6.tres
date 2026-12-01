@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Glave6"
+family = "lave"
+slot = "C6"
+display_name = "Chaînes de magma"
+role = "Contrôle — entrave + brûlure (3,5 s)"
+description = "Des rubans de lave visqueuse s'enroulent autour des ennemis puis se solidifient : entrave et brûlure."
+mana_cost = 22
+cooldown_s = 9.0
+color = Color(0.541176, 0.12549, 0.0313726, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Liens de lave semi-solidifiée."
+catalog_mechanic = "Contrôle. Ralentissement + entrave + brûlure."
+catalog_function = "Rubans visqueux qui se solidifient."
+catalog_visual = "Chaînes de magma, croûte, fumée."
+catalog_animation = "Formation → enroulement → solidification → rupture."
+catalog_vfx = "Fumée, lumière, solidification."
+catalog_sound = "Bouillonnement + solidification."
+catalog_impact = "Entrave + brûlure."
+catalog_environment = "Traces de magma."
+catalog_upgrades = "Nombre, durée, solidité."
+catalog_interactions = "Feu (plus chaudes), Métal (plus dures)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Chaînes de magma"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.1170"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "lave",
+"ic": ["chain", "fire"]
+}
+source_commit = "08c7b12"

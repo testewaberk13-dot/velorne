@@ -1,0 +1,37 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_neige"
+display_name = "Kragh l'Alpha blanc"
+hp = 7600
+damage = 66
+speed = 82.0
+xp = 3400
+gold_min = 450
+gold_max = 600
+element = "glace"
+ai = "boss"
+resistances = {
+"feu": -0.5,
+"glace": 0.9
+}
+is_boss = true
+is_elite = false
+scale = 2.2
+attack_range = 70.0
+attack_cooldown_s = 1.0
+windup_s = 0.45
+radius = 30.0
+source_look = "wolf_brute"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["loup_neiges", "ogre_glace"],
+"seal": "neige",
+"short": "Kragh"
+}

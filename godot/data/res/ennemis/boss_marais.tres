@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_marais"
+display_name = "Mère Grisebrume, reine du marais"
+hp = 5200
+damage = 52
+speed = 58.0
+xp = 2200
+gold_min = 350
+gold_max = 450
+element = "poison"
+ai = "boss"
+resistances = {
+"feu": -0.3,
+"lumiere": -0.4,
+"poison": 0.9
+}
+is_boss = true
+is_elite = false
+scale = 2.0
+attack_range = 66.0
+attack_cooldown_s = 1.1
+windup_s = 0.5
+radius = 30.0
+source_look = "dark_mage"
+region = ""
+extra = {
+"atk": "slash",
+"bh": 12.0,
+"bw": 28.0,
+"minion": ["gelee_toxique", "ombre_marais"],
+"seal": "marais",
+"short": "Grisebrume",
+"undead": 1.0
+}

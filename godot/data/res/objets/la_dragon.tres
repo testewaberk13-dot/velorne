@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "la_dragon"
+display_name = "Lance du dragon primordial"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 31.0
+attack_speed = 1.0
+attack_range = 60.0
+critical_chance = 0.1
+critical_damage = 1.6
+stackable = false
+unique = true
+description = "Charge draconique et compétences uniques."
+lore = "Taillée dans le croc du premier dragon. Elle se souvient de son vol et brûle de le reprendre."
+extra = {
+"acquisition": "Spin d'Exception.",
+"activeSkills": ["charge_draconique"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": {
+"form": "draconique",
+"req": {
+"mastery": 3.0,
+"mats": {
+"coeur_eveil": 1.0
+}
+}
+},
+"category": "Lance mystique",
+"combatStyle": "lance",
+"durability": 200.0,
+"icon": "Lance",
+"magicSynergies": ["feu"],
+"passiveEffects": ["dragonBlood", "pierce"],
+"stack": 1.0,
+"tradeRules": "bound",
+"upgradePaths": {
+"type": "awaken"
+},
+"vis": "w_dragonspear",
+"weaponId": "la_dragon",
+"weight": 3.0
+}

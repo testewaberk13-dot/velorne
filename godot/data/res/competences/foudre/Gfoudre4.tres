@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gfoudre4"
+family = "foudre"
+slot = "C4"
+display_name = "Marque du tonnerre"
+role = "Marquage — décharge différée"
+description = "Un glyphe électrique se grave sur la cible : la marque la fragilise puis déclenche une foudre bonus qui se propage."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.541176, 0.360784, 0.964706, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Marque qui déclenche une décharge supplémentaire."
+catalog_mechanic = "Marquage. Dégâts différés + amplification."
+catalog_function = "Symbole électrique flottant au-dessus de la cible."
+catalog_visual = "Glyphe électrique jaune-violet."
+catalog_animation = "Pose de la marque → activation sur hit suivant."
+catalog_vfx = "Flash à l’activation, arcs."
+catalog_sound = "Pose → décharge forte."
+catalog_impact = "Dégâts bonus."
+catalog_environment = "Aucun."
+catalog_upgrades = "Dégâts, durée de marque, multi-marques."
+catalog_interactions = "Chaos (effets aléatoires), Runique (marque renforcée)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Marque du tonnerre"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.464"
+source_code = "(P, E) => { const t = E.t; if (!t || t.dead) { toast('Aucune cible à marquer', '#ffe066'); P.mp += 0; return; } sfx('foudre_c'); xstat(P, t, 'vuln', 'foudre', 2.2); mfx({ life: 2.2, x: t.x, y: t.y, big: 1, passes: ['glow'], boom: 0,
+        upd(m, dt) { m.x = t.x; m.y = t.y; addLight(t.x, t.y - 20, 50, '255,224,102', 0.6 + 0.3 * Math.sin(m.t * 20)); if (!m.b && m.t > 1.7) { m.b = 1; sfx('foudre_i'); shake(6); flashScreen('#fff7b0', 0.35); const tx = t.x, ty = t.y; hitE(P, t, E.base(2.6), E, 'shock', { kb: 100, stun: 0.6 }); mfx({ life: 0.4, x: tx, y: ty, big: 1, passes: ['glow'], upd() { }, draw(z, ctx, cx, cy) { ctx.globalAlpha = 1 - z.t / 0.4; boltFx(ctx, tx - cx + 6, ty - cy - 240, tx - cx, ty - cy, PALS.foudre, z.t, 5); glow(ctx, tx - cx, ty - cy, 40, '255,224,102', 0.6); ctx.globalAlpha = 1; } }); ring(tx, ty, 50, '#ffe066', 0.35, 4); scorchE(tx, ty, 24); for (const e of near(tx, ty, 80)) if (e !== t) { hitE(P, e, E.base(1.0), E, 'shock', { kb: 60 }); mfx({ life: 0.3, x: e.x, y: e.y, big: 1, passes: ['glow'], upd() { }, draw(z, ctx, cx, cy) { ctx.globalAlpha = 1 - z.t / 0.3; boltFx(ctx, tx - cx, ty - cy - 10, e.x - cx, e.y - cy - 12, PALS.foudre, z.t, 3); ctx.globalAlpha = 1; } }); } } },
+        draw(m, ctx, cx, cy) { if (m.b) return; const x = m.x - cx, y = m.y - cy - 46 + Math.sin(m.t * 4) * 2, k = cap01(m.t / 0.25); ctx.globalAlpha = k; const fl = Math.sin(m.t * 22) > 0; ctx.strokeStyle = fl ? PALS.foudre[4] : PALS.foudre[2]; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.stroke(); ctx.beginPath(); ctx.moveTo(x - 2, y - 7); ctx.lineTo(x + 3, y - 1); ctx.lineTo(x - 3, y + 1); ctx.lineTo(x + 2, y + 7); ctx.stroke(); for (let i = 0; i < 4; i++) { const a = m.t * 6 + i * 1.57; ctx.fillStyle = PALS.foudre[3]; ctx.fillRect(Math.round(x + Math.cos(a) * 12), Math.round(y + Math.sin(a) * 12), 2, 2); } glow(ctx, x, y, 20, '255,224,102', 0.4); ctx.globalAlpha = 1; } }); }"
+extra = {
+"fam": "foudre",
+"ic": ["rune", "bolt"]
+}
+source_commit = "08c7b12"

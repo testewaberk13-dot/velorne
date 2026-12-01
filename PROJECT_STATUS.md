@@ -34,3 +34,30 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 1. Le créateur décide de la visibilité du dépôt (D-010).
 2. ChatGPT émet la première fiche de mission dans `echanges/missions/`.
 3. Mission VEL-0001 sur la machine du créateur.
+
+## Mise à jour du 30/11/2026 — Godot 4 (cadrage ChatGPT/créateur)
+- Direction annoncée par le cadrage : Godot 4. D-001 / D-008 non encore marquées « remplacées » (autorisation du créateur attendue).
+- M-01 (gestionnaire des invocations) : **testé** — 11/11 tests GUT, Godot 4.3 + GUT 9.4.0, dans l'environnement de Claude.
+- M-02 (scène de démonstration) : **testé** — 5/5 tests GUT, scène lancée, checklist 6/6 avec captures.
+- Branche `godot/m01-m02`, projet dans `godot/`. Rapport : `echanges/rapports/M-01_M-02/RAPPORT_M01_M02.md`.
+- Validation finale du créateur : en attente. Non vérifié dans l'éditeur Godot sur la machine du créateur.
+
+## Mise à jour du 30/11/2026 (soir) — M-03
+- M-01 / M-02 : validés techniquement (contrôle indépendant de ChatGPT). Scène M-02 réenregistrée par l'éditeur (commit séparé). Fusion dans `main` bloquée jusqu'à la validation F6 du créateur.
+- M-03 (arène jouable : joueur, 2 invocations, ennemi, délai 60 s, x10) : **testé** — 29/29 tests GUT (dont 13 nouveaux), checklist 7/7 avec captures, dans l'environnement de Claude. Rapport : `echanges/rapports/M-03/RAPPORT_M03.md`.
+- Non vérifié par le créateur en F6 sur sa machine.
+
+## Mise à jour du 30/11/2026 (nuit) — M-04 et build Web
+- M-03 : validé techniquement (sous réserve du test F6 du créateur sur Chromebook). Vitesse x10 sur tout le jeu : acceptée provisoirement.
+- M-04 (combat lisible) : **testé** — 46/46 tests GUT, checklist 10/10 avec captures (`echanges/rapports/M-04/RAPPORT_M04.md`).
+- Build Web M-03 + M-04 avec commandes tactiles : **testée dans Chrome automatisé** (touchers simulés), 54/54 tests GUT ; non essayée sur appareil réel (`echanges/rapports/M-04/RAPPORT_BUILD_WEB.md`).
+- `main`, jeu web, C-09, D-001, D-008 : inchangés.
+
+## Mise à jour du 30/11/2026 — M-05
+- M-05 (Chasseur / Bouclier / Mage, capacités C/V avec recharge, énergie, fiches, messages, commandes tactiles hors arène, dégâts regroupés) : **testé** — 82/82 tests GUT, checklist 14/14 ; build Web régénérée et essayée en tactile simulé. Rapport : `echanges/rapports/M-05/RAPPORT_M05.md`.
+- En attente de la validation du créateur dans Chrome avant M-06.
+
+## Mise à jour du 01/12/2026 — Godot : données (G-01 à G-04) et Phase 1 (noyau jouable)
+- G-01 à G-04 : types de données, export de jeu3d gelé (176 tables), 954 Resources `.tres`, famille Feu traduite (0,00 % d'écart avec jeu3d). **Testés.**
+- Phase 1 (P1-01 à P1-14) : scène `godot/scenes/phase1/phase1_core.tscn`, avec héros, caméra, 10 sorts de Feu, 7 armes, lévitation, dégâts, 5 ennemis avec IA, boss de test, HUD, sauvegarde et niveaux de qualité. **Testés** : 195/195 tests GUT, pilotes en rendu OpenGL réel avec captures. Rapport : `echanges/rapports/GODOT/P1-14/RAPPORT_PHASE1_FINAL.md`.
+- **En attente** : test F6 et validation du créateur ; tests sur appareils réels. Branche `godot/v2-donnees`, non fusionnée.

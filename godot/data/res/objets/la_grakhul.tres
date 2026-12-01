@@ -1,0 +1,47 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "la_grakhul"
+display_name = "Hallebarde de Grakhul"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 5
+rank = ""
+price = 0
+base_damage = 27.0
+attack_speed = 0.78
+attack_range = 58.0
+critical_chance = 0.05
+critical_damage = 1.6
+stackable = false
+unique = false
+description = "Arme du chef de guerre. Coups lourds à 360°."
+lore = "Le chef de guerre orc l'arracha à un chevalier de Vélorne. Elle a goûté le sang de deux peuples."
+extra = {
+"acquisition": "Butin de Grakhul.",
+"activeSkills": ["fauche_du_chef"],
+"audioAssets": {
+"hit": "hit",
+"swing": "swing"
+},
+"awakening": null,
+"category": "Arme d'hast",
+"combatStyle": "lance",
+"durability": 200.0,
+"icon": "AxeHalberd",
+"magicSynergies": [],
+"passiveEffects": ["cleave"],
+"rank": null,
+"stack": 1.0,
+"tradeRules": "tradable",
+"upgradePaths": {
+"type": "upgrade"
+},
+"vis": "w_halberd",
+"weaponId": "la_grakhul",
+"weight": 8.0
+}

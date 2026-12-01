@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="NpcData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/npc_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "aelion_archeologue"
+display_name = "Aelion, archéologue"
+role = "south"
+tile = Vector2(214, 177)
+zone = ""
+source_look = "npc_mage"
+dialogues = PackedStringArray()
+lore_status = "PROPOSITION"
+extra = {
+"dir": 2.0,
+"key": "cristal",
+"saga": "cristal",
+"x": 6848.0,
+"y": 5664.0
+}

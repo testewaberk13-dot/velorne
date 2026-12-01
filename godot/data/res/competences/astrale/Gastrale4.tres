@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gastrale4"
+family = "astrale"
+slot = "C4"
+display_name = "Lien astral"
+role = "Contrôle — lie les cibles (4 s)"
+description = "Un lien d'étoiles unit les ennemis : ils sont ralentis et subissent ensemble les dégâts de chacun."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.227451, 0.290196, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Lien qui connecte et partage les dégâts ou les soins."
+catalog_mechanic = "Utilitaire/contrôle. Lien entre cibles."
+catalog_function = "Lien d’étoiles entre cibles."
+catalog_visual = "Lien violet-bleu, étoiles, lumière."
+catalog_animation = "Connexion → maintien → rupture."
+catalog_vfx = "Étoiles, lumière, partage."
+catalog_sound = "Chuchotements + lien."
+catalog_impact = "Partage de dégâts/soins."
+catalog_environment = "Aucun."
+catalog_upgrades = "Nombre, durée, force."
+catalog_interactions = "Âmes (très fort), Sang (plus viscéral)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Lien astral"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3056"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "astrale",
+"ic": ["link", "star"]
+}
+source_commit = "08c7b12"

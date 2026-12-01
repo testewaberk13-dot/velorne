@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "serpent_jungle"
+display_name = "Serpent de Sangvert"
+hp = 520
+damage = 50
+speed = 46.0
+xp = 150
+gold_min = 36
+gold_max = 56
+element = "poison"
+ai = "lunger"
+resistances = {
+"poison": 0.8
+}
+is_boss = false
+is_elite = false
+scale = 1.0
+attack_range = 0.0
+attack_cooldown_s = 0.0
+windup_s = 0.0
+radius = 11.0
+source_look = "snake"
+region = ""
+extra = {
+"bh": 8.0,
+"bw": 16.0
+}

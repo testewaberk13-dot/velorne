@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gcristal10"
+family = "cristal"
+slot = "ULT"
+display_name = "Royaume de cristal"
+role = "Ultime — immobilise, terrain de cristal, explosion"
+description = "Un royaume de cristaux jaillit du sol : tous les ennemis sont immobilisés et fragilisés avant l'explosion finale."
+mana_cost = 0
+cooldown_s = 0.0
+color = Color(0.101961, 0.541176, 0.658824, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = true
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Transformation d’une zone en domaine de cristal."
+catalog_mechanic = "Ultime. Dégâts + immobilisation + terrain de cristal + explosion finale."
+catalog_function = "Zone qui se cristallise entièrement."
+catalog_visual = "Domaine de cristaux géants, reflets massifs, lumière."
+catalog_animation = "Propagation → cristallisation → explosion."
+catalog_vfx = "Reflets massifs, cristaux, lumière, explosion."
+catalog_sound = "Tintements massifs + explosion."
+catalog_impact = "Immobilisation + explosion."
+catalog_environment = "Terrain de cristal long."
+catalog_upgrades = "Zone, durée, force."
+catalog_interactions = "Glace (plus froid), Lumière (plus brillant)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Royaume de cristal"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.3270"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "cristal",
+"ic": ["gem", "sun"]
+}
+source_commit = "08c7b12"

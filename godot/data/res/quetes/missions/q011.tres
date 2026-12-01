@@ -1,0 +1,75 @@
+[gd_resource type="Resource" script_class="QuestData" load_steps=6 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/quest_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/quest_step_data.gd" id="ext_2"]
+
+[sub_resource type="Resource" id="sub_3"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Orélia, veilleuse des cimes"
+targets = PackedStringArray("Orélia, veilleuse des cimes")
+count = 1
+text = "Ysold t'envoie ? Alors c'est grave. Il y a, au nord-est des cimes, un soldat de la Couronne d'Aube pris dans la glace depuis l'Éclipse. Il montre le sud du doigt. Va le voir : ce qu'il montre a changé."
+hint = "Parler à Orélia, au village des Pics de Givrenuit"
+choices = Array[Dictionary]([])
+extra = {}
+
+[sub_resource type="Resource" id="sub_4"]
+script = ExtResource("ext_2")
+type = "read"
+target = "p_glace"
+targets = PackedStringArray("p_glace")
+count = 1
+text = "La main tendue de la sentinelle ne montre plus le sud : elle montre le sommet, au nord."
+hint = "Trouver la sentinelle prise dans la glace, tout au nord-est des cimes"
+choices = Array[Dictionary]([])
+extra = {
+"clue": ["sentinelle", "La sentinelle de la Couronne d'Aube montre désormais le sommet des cimes."],
+"vague": true
+}
+
+[sub_resource type="Resource" id="sub_5"]
+script = ExtResource("ext_2")
+type = "talk"
+target = "Orélia, veilleuse des cimes"
+targets = PackedStringArray("Orélia, veilleuse des cimes")
+count = 1
+text = "Le sommet… Le belvédère. C'est là que le souffle des cimes dort. S'il s'est éveillé, il faudra le faire taire."
+hint = "Revenir voir Orélia"
+choices = Array[Dictionary]([])
+extra = {}
+
+[resource]
+script = ExtResource("ext_1")
+id = "q011"
+kind = "mission"
+arc = "a2"
+number = 11
+quest_type = "Personnage"
+display_name = "Le message de Selyne"
+giver = "Ysold, gardienne du refuge"
+level = 14
+requirement = ""
+context = "Selyne a envoyé le héros aux Hurlevents. Ysold y garde le premier des quatre lieux où un souffle de Nyx s'est accroché au monde."
+trigger = "Ysold reconnaît le nom de Selyne."
+intro = "Les Quatre Veilleurs. C'est ainsi que les anciens nous appelaient : quatre gardiennes, quatre lieux où Nyx a laissé un souffle. Moi, le vent. <b>Orélia</b>, les cimes. <b>Morwen</b>, le Voile. <b>Iska</b>, le cœur de la montagne. Si l'écho de Brumeval s'est réveillé, les autres aussi. Commence par Orélia, aux Pics de Givrenuit : elle te parlera de la sentinelle prise dans la glace."
+goal = "Rejoindre Orélia et retrouver la sentinelle prise dans la glace."
+steps = Array[ExtResource("ext_2")]([SubResource("sub_3"), SubResource("sub_4"), SubResource("sub_5")])
+discoveries = "Les quatre Veilleuses existent et se connaissent ; la sentinelle des cimes « montre » le souffle."
+events = "Aucun combat obligatoire."
+outro = "Orélia accepte de guider le héros jusqu'au belvédère."
+consequences = "Orélia propose « L'écho des cimes »."
+link = "Ouvre l'arc des Quatre Veilleurs."
+reward = {
+"gold": 600.0,
+"items": [["potion", 3.0]],
+"rel": ["Ysold, gardienne du refuge", 50.0],
+"rep": ["voile", 60.0],
+"xp": 1800.0
+}
+lore_status = "PROPOSITION"
+extra = {
+"req": {
+"__fn__": "() => narrDone('q008')"
+}
+}

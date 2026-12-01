@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="SkillData" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/effects/effect_data.gd" id="ext_1"]
+[ext_resource type="Script" path="res://scripts/data/skill_data.gd" id="ext_2"]
+
+[resource]
+script = ExtResource("ext_2")
+id = "Gnature4"
+family = "nature"
+slot = "C4"
+display_name = "Nuage de spores"
+role = "Zone persistante — affaiblit (5,5 s)"
+description = "Un nuage de spores verts et jaunes ralentit et affaiblit les ennemis qui y respirent."
+mana_cost = 24
+cooldown_s = 11.0
+color = Color(0.121569, 0.541176, 0.227451, 1)
+skill_type = ""
+gain = -1
+energy_cost = -1
+is_ultimate = false
+is_new = false
+effects = Array[ExtResource("ext_1")]([])
+has_code_effect = true
+catalog_concept = "Spores qui affaiblissent."
+catalog_mechanic = "Zone persistante. Ralentissement ou affaiblissement."
+catalog_function = "Nuage coloré de particules organiques."
+catalog_visual = "Nuage de spores verts/jaunes, pollen."
+catalog_animation = "Libération → expansion → dissipation."
+catalog_vfx = "Particules flottantes, réduction de visibilité légère."
+catalog_sound = "Souffle + particules."
+catalog_impact = "Affaiblissement."
+catalog_environment = "Zone de spores."
+catalog_upgrades = "Densité, durée, effet."
+catalog_interactions = "Poison (plus toxique), Vent (propagation)."
+catalog_status = "conforme"
+catalog_archive = {}
+catalog_name = "Nuage de spores"
+catalog_source = "Velorne_Catalogue_Complet_270_Competences.md l.872"
+source_code = "(P, E) => { E.solid = true; c0(P, E); }"
+extra = {
+"fam": "nature",
+"ic": ["cloud", "flask"]
+}
+source_commit = "08c7b12"

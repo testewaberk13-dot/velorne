@@ -1,0 +1,77 @@
+extends SceneTree
+# Pilote de la checklist M-04 (hors projet) : vrais evenements souris/clavier, temps reel, captures.
+var A
+var t0 := 0.0
+const OUT := "/home/claude/reception/captures_m04/"
+func now() -> float: return Time.get_ticks_msec() / 1000.0
+func say(s: String) -> void: print("[PILOTE %6.2fs] %s" % [now() - t0, s])
+func etat() -> String:
+	return "%s | %s | %s | banniere:'%s' | fx:%d" % [A._slot_states[0].text, A._slot_states[1].text, A._counters.text, A.banner_text, A._fx_nodes.filter(func(f): return is_instance_valid(f)).size()]
+func shot(n: String) -> void:
+	root.get_viewport().get_texture().get_image().save_png(OUT + n + ".png"); say("capture " + n + " — " + etat())
+func btn(txt: String) -> Button:
+	for b in root.find_children("*", "Button", true, false):
+		if b.text.begins_with(txt): return b
+	return null
+func click(txt: String) -> void:
+	var b := btn(txt); var p := b.get_global_rect().get_center(); var av := "désactivé" if b.disabled else "actif"
+	for pr in [true, false]:
+		var ev := InputEventMouseButton.new(); ev.button_index = MOUSE_BUTTON_LEFT; ev.pressed = pr; ev.position = p; ev.global_position = p
+		Input.parse_input_event(ev); await process_frame
+	say("clic souris « %s » (bouton %s)" % [txt, av])
+func key(code: Key, down: bool) -> void:
+	var ev := InputEventKey.new(); ev.physical_keycode = code; ev.keycode = code; ev.pressed = down
+	Input.parse_input_event(ev); await process_frame
+func tap(code: Key, nom: String) -> void:
+	await key(code, true); await key(code, false); say("touche " + nom)
+func wait_until(c: Callable, maxs: float) -> bool:
+	var e := now() + maxs
+	while now() < e:
+		if c.call(): return true
+		await process_frame
+	return false
+func _initialize() -> void:
+	A = load("res://scenes/m04/m04_arena.tscn").instantiate(); root.add_child(A); run()
+func run() -> void:
+	await process_frame; await process_frame; t0 = now()
+	say("ÉTAPE 1 — lancement"); await process_frame; shot("m04_1_lancement")
+	say("ÉTAPE 2 — invocation Chasseur (souris) + Bouclier (Tab, F)")
+	await click("Invoquer"); await tap(KEY_TAB, "Tab"); await tap(KEY_F, "F"); await process_frame; await process_frame; shot("m04_2_formes_distinctes")
+	say("ÉTAPE 3 — combat : impacts, dégâts flottants, élan")
+	await key(KEY_D, true); await wait_until(func(): return A.enemies.is_empty() or A.player.position.distance_to(A.enemies[0].position) < 60.0, 6.0); await key(KEY_D, false)
+	var got := [false, false, false]
+	var pending := []  # captures differees de 2 images pour que le rendu reflete l'evenement
+	await wait_until(func():
+		for pnd in pending.duplicate():
+			pnd[1] -= 1
+			if pnd[1] <= 0: shot(pnd[0]); pending.erase(pnd)
+		if not A.enemies.is_empty() and A.player.position.distance_to(A.enemies[0].position) < 55.0:
+			for d in [true, false]:
+				var ev := InputEventKey.new(); ev.physical_keycode = KEY_SPACE; ev.keycode = KEY_SPACE; ev.pressed = d; Input.parse_input_event(ev)
+		if not got[0] and A._fx_nodes.filter(func(f): return is_instance_valid(f) and f.kind == "texte").size() >= 2: got[0] = true; pending.append(["m04_3_impacts_degats", 2])
+		if not got[1] and A.kills >= 1: got[1] = true; pending.append(["m04_4_mort_ennemi_fondu", 3])
+		if not got[2] and A.creature_deaths >= 1: got[2] = true; pending.append(["m04_5_mort_creature_fondu", 3])
+		return got[1] and got[2] and pending.is_empty(), 40.0)
+	if not got[2]:
+		say("ÉTAPE 5 — aucune créature morte pendant le combat : le joueur recule et laisse l'ennemi suivant attaquer")
+		await key(KEY_A, true); await wait_until(func(): return false, 1.0); await key(KEY_A, false)
+		await wait_until(func(): return A.creature_deaths >= 1, 60.0); for _f in 3: await process_frame
+		shot("m04_5_mort_creature_fondu")
+	await wait_until(func(): return false, 1.0)
+	say("ÉTAPE 6 — indicateurs de slot et séparation"); shot("m04_6_indicateurs_separation")
+	var sep := []
+	var units: Array = [A.player]; units.append_array(A.active_creatures()); units.append_array(A.enemies)
+	var minr := 1e9
+	for i in units.size():
+		for j in range(i + 1, units.size()):
+			minr = min(minr, units[i].position.distance_to(units[j].position) - units[i].body_radius() - units[j].body_radius())
+	say("écart minimal entre bords d'unités (négatif = chevauchement) : %.1f px sur %d unités" % [minr, units.size()])
+	say("ÉTAPE 7 — vitesse x10 jusqu'au message « Slot N pret »")
+	await click("Vitesse")
+	var ok := await wait_until(func(): return A.banner_text != "", 15.0)
+	await process_frame; await process_frame; say("message affiché : %s" % ok); shot("m04_7_slot_pret")
+	await click("Vitesse")
+	say("ÉTAPE 8 — Recommencer (souris)")
+	await click("Recommencer"); await process_frame; await process_frame; shot("m04_8_recommencer")
+	say("état après remise à zéro : créatures=%d ennemis=%d vaincus=%d perdues=%d vitesse=x%d" % [A.active_creatures().size(), A.enemies.size(), A.kills, A.creature_deaths, int(A.SPEEDS[A.speed_index])])
+	say("FIN PILOTE"); quit()
