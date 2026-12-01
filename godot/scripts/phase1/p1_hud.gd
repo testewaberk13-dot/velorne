@@ -10,6 +10,9 @@ var _lines: PackedStringArray = []
 var _target: Label
 var _reticle: Label
 var _debug: Label
+var _boss_box: VBoxContainer
+var _boss_name: Label
+var _boss_bar: ProgressBar
 var _sel: Label
 
 func setup(world: Phase1World) -> void:
@@ -36,6 +39,11 @@ func setup(world: Phase1World) -> void:
 	_log = Label.new(); _log.position = Vector2(16, 170); _log.add_theme_font_size_override("font_size", 13); root.add_child(_log)
 	_target = Label.new(); _target.set_anchors_preset(Control.PRESET_CENTER_TOP); _target.position = Vector2(-150, 12); _target.custom_minimum_size.x = 300
 	_target.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; root.add_child(_target)
+	_boss_box = VBoxContainer.new(); _boss_box.set_anchors_preset(Control.PRESET_CENTER_TOP); _boss_box.position = Vector2(-190, 40); _boss_box.custom_minimum_size.x = 520; root.add_child(_boss_box)
+	_boss_name = Label.new(); _boss_name.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER; _boss_box.add_child(_boss_name)
+	_boss_bar = ProgressBar.new(); _boss_bar.custom_minimum_size = Vector2(520, 18); _boss_bar.show_percentage = false
+	var bsb := StyleBoxFlat.new(); bsb.bg_color = Color(0.6, 0.15, 0.55); _boss_bar.add_theme_stylebox_override("fill", bsb); _boss_box.add_child(_boss_bar)
+	_boss_box.visible = false
 	_reticle = Label.new(); _reticle.text = "+"; _reticle.set_anchors_preset(Control.PRESET_CENTER); _reticle.add_theme_font_size_override("font_size", 28)
 	_reticle.position = Vector2(-8, -20); root.add_child(_reticle)
 	log_line("Phase 1 — Feu : 1 à 0 = sorts, E = sort choisi, molette = choisir, Tab = verrouiller, clic droit = viser, U = ultime (test)")
@@ -66,6 +74,13 @@ func _process(_dt: float) -> void:
 		var extra := ("ULT %d%%" % int(c.ult)) if sk.is_ultimate else ("%.1f s" % cd if cd > 0.0 else "%d mana" % sk.mana_cost)
 		_spells[i].text = "[%s] %s\n%s" % [key, sk.display_name, extra]
 		_spells[i].modulate = Color(1, 0.85, 0.4) if i == w.hero.selected_spell else (Color(0.6, 0.6, 0.6) if cd > 0.0 else Color(1, 1, 1))
+	if w.boss:
+		var b := w.boss
+		_boss_box.visible = b.is_alive() and b.global_position.distance_to(w.hero.global_position) < 30.0
+		if _boss_box.visible:
+			var ai: BossAI = b.ai
+			_boss_name.text = "%s — phase %d / 3 — faiblesse : feu" % [b.data.display_name, ai.phase]
+			_boss_bar.max_value = b.target.max_hp; _boss_bar.value = b.target.hp
 	var t := w.lock.current
 	_target.text = ("Cible : %s — %d PV" % [t.data.display_name, int(t.target.hp)]) if t else ""
 	_reticle.modulate = Color(1, 0.5, 0.2) if w.hero.cam.aiming else Color(1, 1, 1, 0.5)

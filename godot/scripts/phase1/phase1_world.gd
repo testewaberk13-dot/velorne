@@ -33,6 +33,7 @@ func _ready() -> void:
 	lock.candidates = func(): return bridge.enemies
 	_spawn_enemies()
 	_spawn_fighters()
+	_spawn_boss()
 	hud = P1Hud.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
 	hero.message.connect(hud.log_line)
 	touch = P1Touch.new(); touch.name = "Touch"; add_child(touch); touch.setup(im, hero)
@@ -107,6 +108,29 @@ const COMBAT_ENEMIES := [
 	{"id": "demon_brute", "nom": "Brute", "at": Vector3(20, 0.05, -20), "col": Color(0.45, 0.25, 0.2), "kind": "slam", "color": "rouge", "windup_k": 2.0},
 ]
 var fighters: Array[P1Enemy] = []
+var boss: P1Enemy
+
+## Boss de test (P1-10), dans l'arène au sud-est.
+func _spawn_boss() -> void:
+	var e := P1Enemy.new(); e.name = "Boss"; add_child(e)
+	e.setup(BossAI.make_data(), Vector3(28, 0.05, -29), Color(0.35, 0.2, 0.45), false); e.hero = hero
+	add_child(P1Mats.cyl(9.0, 0.03, P1Mats.glow(Color(0.6, 0.2, 0.7), 0.6, 0.18), Vector3(27, 0.03, -28)))  # arène du boss
+	e.scale = Vector3.ONE * 1.6; e.respawn_s = 1e9
+	bridge.register_enemy(e)
+	var ai := BossAI.new(); ai.name = "BossIA"; e.add_child(ai); ai.setup(e, hero, self)
+	ai.defeated.connect(func(): hero.message.emit("Gardien d'essai vaincu ! Récompense de test : +300 XP"))
+	boss = e
+
+## Invocation du boss : un gobelin avec IA, qui ne réapparaît pas.
+func spawn_minion(at: Vector3) -> P1Enemy:
+	var ed: EnemyData = (load("res://data/res/ennemis/goblin_rogue.tres") as EnemyData).duplicate()
+	ed.display_name = "Gobelin invoqué"
+	var e := P1Enemy.new(); e.name = "Invocation%d" % bridge.enemies.size(); add_child(e)
+	e.setup(ed, at, Color(0.5, 0.3, 0.6), false); e.hero = hero; e.respawn_s = 1e9
+	bridge.register_enemy(e)
+	var ai := EnemyAI.new(); e.add_child(ai); ai.setup(e, hero, {"kind": "melee", "color": "jaune", "detect": 30.0})
+	ai.aggro.hurt_aggro = true
+	return e
 
 func _spawn_fighters() -> void:
 	for spec in COMBAT_ENEMIES:

@@ -79,6 +79,20 @@ func _initialize() -> void:
 				await shot("p1_09_telegraphe_%s" % e.name.to_lower())
 				await frames(60)
 				print("%s : état %s, attaques %d, PV héros perdus %d" % [e.name, e.ai.NAMES[e.ai.state], e.ai.attacks_done, int(9999 - W.hero.hp)])
+		"boss":
+			var B: P1Enemy = W.boss
+			W.hero.health.max_value = 99999; W.hero.health.value = 99999; W.cam.pitch = -0.45
+			var shots := {}
+			for p in [1, 2, 3]:
+				B.target.hp = B.target.max_hp * [0.9, 0.5, 0.2][p - 1]
+				for i in 500:
+					await frames(1)
+					W.hero.global_position = B.global_position + Vector3(0, 0, 6.0); W.cam.yaw = 0.0
+					var ai: BossAI = B.ai
+					if ai.state == BossAI.S.ATTACK and ai._t > 0.5 and not shots.has(ai._attack) and shots.size() < 5:
+						shots[ai._attack] = true; await shot("p1_10_phase%d_%s" % [ai.phase, ai._attack])
+			print("boss : attaques vues ", (B.ai as BossAI).attacks_log, " phase finale ", (B.ai as BossAI).phase)
+			W.bridge.world.damage(B.target, 99999, false, Vector2.ZERO, 0, 0, "feu"); await frames(10); await shot("p1_10_vaincu")
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)

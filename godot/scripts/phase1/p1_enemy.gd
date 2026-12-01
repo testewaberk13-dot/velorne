@@ -110,7 +110,7 @@ func step(dt: float) -> void:
 	# déplacement : recul + IA (P1-09) ou poursuite simple (vitesse du jeu web : px/s ÷ 32)
 	var move := Vector3.ZERO
 	if ai and freeze_t <= 0.0:
-		move = ai.step(dt) + _separation()
+		move = ai.step(dt) + (_separation() if not target.is_boss else Vector3.ZERO)
 	elif chase and hero and target.root_t <= 0.0 and target.stun <= 0.0 and stagger_t <= 0.0 and freeze_t <= 0.0:
 		var to := hero.global_position - global_position; to.y = 0
 		if to.length() > 1.4:
