@@ -8,17 +8,19 @@ var hero: PlayerController3D
 var cam: CameraController3D
 var lock: TargetLockController
 var hud: P1Hud
+var im: InputManager
+var touch: P1Touch
 var dummies: Array[P1Enemy] = []
 var mobs: Array[P1Enemy] = []
 
 func _ready() -> void:
-	P1Input.setup()
+	im = InputManager.new(); im.name = "Input"; add_child(im)
 	_environment()
 	_terrain()
 	cam = CameraController3D.new(); cam.name = "Camera"; add_child(cam)
 	lock = TargetLockController.new(); lock.name = "Lock"; add_child(lock)
 	hero = PlayerController3D.new(); hero.name = "Hero"; hero.position = Vector3(0, 0.1, 8)
-	hero.cam = cam; hero.lock = lock
+	hero.cam = cam; hero.lock = lock; hero.im = im
 	bridge = P1CombatBridge.new(); bridge.name = "Combat"; add_child(bridge)
 	hero.bridge = bridge; add_child(hero); bridge.hero = hero
 	cam.exclude(hero); cam.yaw = 0.0; cam.follow(hero.global_position, 0.0)
@@ -26,6 +28,7 @@ func _ready() -> void:
 	_spawn_enemies()
 	hud = P1Hud.new(); hud.name = "HUD"; add_child(hud); hud.setup(self)
 	hero.message.connect(hud.log_line)
+	touch = P1Touch.new(); touch.name = "Touch"; add_child(touch); touch.setup(im, hero)
 
 func _environment() -> void:
 	var env := WorldEnvironment.new(); var e := Environment.new()

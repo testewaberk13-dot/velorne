@@ -22,6 +22,13 @@ func _initialize() -> void:
 			Input.action_press("p1_right"); await frames(120); Input.action_release("p1_right")
 			print("x contre le mur : %.2f" % W.hero.global_position.x)
 			await shot("p1_03_contre_le_mur")
+		"controleur":
+			W.hero.global_position = Vector3(0, 0.05, 6); await frames(10)
+			W.hero.toggle_lock(); await frames(40); await shot("p1_04_verrouillage")
+			Input.action_press("p1_aim"); await frames(40); await shot("p1_04_visee_trajectoire"); Input.action_release("p1_aim")
+			await frames(20); W.hero.jump(); await frames(10); await shot("p1_04_saut")
+			await frames(40); W.hero.dodge(); await frames(6); await shot("p1_04_esquive")
+			print("journal : verrou=%s, visée testée, saut, esquive" % W.lock.current.name)
 		_:
 			if W.has_method("capture_" + mode): await W.call("capture_" + mode, self)
 	quit(0)

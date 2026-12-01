@@ -19,6 +19,7 @@ signal message(text: String)
 @export var dodge_cooldown := 0.6
 
 var bridge: P1CombatBridge
+var im: InputManager
 var cam: CameraController3D
 var lock: TargetLockController
 var selected_spell := 0
@@ -31,6 +32,21 @@ var guarding := false
 var attack_cd := 0.0
 var input_enabled := true
 var visual: Node3D
+## Tactile : visée et garde maintenues par les boutons.
+var touch_aim := false
+var touch_guard := false
+## Parade : fenêtre de 0,2 s après l'appui sur garde (utilisée par le système de dégâts, P1-07).
+const PARRY_WINDOW := 0.2
+var guard_pressed_at := -10.0
+## Ralenti de visée : au plus 1,2 s par visée, puis recharge de 4 s (paramètres de test).
+const AIM_SLOWMO_SCALE := 0.6
+const AIM_SLOWMO_MAX := 1.2
+const AIM_SLOWMO_COOLDOWN := 4.0
+var _slowmo_left := 0.0
+var _slowmo_cd := 0.0
+var _was_aiming := false
+var _trajectory: MeshInstance3D
+var levitation  # LevitationComponent (P1-06), facultatif
 var hp := 100.0
 var max_hp := 100.0
 ## Endurance et jauge de lévitation : valeurs de départ ; les composants de P1-05 / P1-06 les gèrent.
@@ -45,6 +61,8 @@ func _ready() -> void:
 	var sh := CollisionShape3D.new(); var cap := CapsuleShape3D.new(); cap.radius = 0.35; cap.height = 1.75
 	sh.shape = cap; sh.position.y = 0.875; add_child(sh)
 	visual = _build_visual(); add_child(visual)
+	_trajectory = P1Mats.box(Vector3(0.05, 0.05, 1.0), P1Mats.glow(Color(1, 0.7, 0.3), 2.0, 0.6))
+	_trajectory.visible = false; add_child(_trajectory)
 
 ## Héros provisoire « stylisé 3D HD » : silhouette lisible, cape, arme ; à remplacer par le vrai modèle riggé.
 func _build_visual() -> Node3D:
@@ -82,8 +100,22 @@ func _input(ev: InputEvent) -> void:
 		if ev.is_action_pressed("p1_spell_%d" % (i + 1)): selected_spell = i; cast(i)
 	if ev.is_action_pressed("p1_attack"): attack()
 	if ev.is_action_pressed("p1_dodge"): dodge()
-	if ev.is_action_pressed("p1_jump") and is_on_floor(): velocity.y = jump_velocity
+	if ev.is_action_pressed("p1_jump"): jump()
+	if ev.is_action_pressed("p1_guard"): guard_pressed_at = Time.get_ticks_msec() / 1000.0
+	if ev.is_action_pressed("p1_levitate"): request_levitate()
 	if ev.is_action_pressed("p1_ult_fill"): bridge.caster.ult = 100.0; message.emit("Jauge d'ultime remplie (touche de test)")
+
+func jump() -> bool:
+	if not is_on_floor(): return false
+	velocity.y = jump_velocity
+	return true
+
+func request_levitate() -> void:
+	if levitation: levitation.toggle()
+
+## Vrai si un coup reçu maintenant tomberait dans la fenêtre de parade.
+func in_parry_window() -> bool:
+	return guarding and Time.get_ticks_msec() / 1000.0 - guard_pressed_at <= PARRY_WINDOW
 
 func toggle_lock() -> void:
 	if lock.current: lock.current.locked = false
@@ -130,14 +162,17 @@ func dodge() -> bool:
 
 func _move_input() -> Vector3:
 	if not input_enabled: return Vector3.ZERO
-	var v := Input.get_vector("p1_left", "p1_right", "p1_forward", "p1_back")
+	var v := im.move_vector() if im else Input.get_vector("p1_left", "p1_right", "p1_forward", "p1_back")
 	return cam.flat_right() * v.x - cam.flat_forward() * v.y
 
 func _physics_process(dt: float) -> void:
 	lock.validate()
 	if lock.current == null: cam.lock_target = null
-	cam.aiming = input_enabled and Input.is_action_pressed("p1_aim")
-	guarding = input_enabled and Input.is_action_pressed("p1_guard")
+	cam.aiming = input_enabled and (Input.is_action_pressed("p1_aim") or touch_aim)
+	var g := input_enabled and (Input.is_action_pressed("p1_guard") or touch_guard)
+	if g and not guarding and touch_guard: guard_pressed_at = Time.get_ticks_msec() / 1000.0
+	guarding = g
+	_aim_update(dt)
 	attack_cd = max(0.0, attack_cd - dt); dodge_cd = max(0.0, dodge_cd - dt); iframes = max(0.0, iframes - dt)
 	var dir := _move_input()
 	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding
@@ -159,3 +194,25 @@ func _physics_process(dt: float) -> void:
 		facing = atan2(-hv.x, -hv.z)
 	visual.rotation.y = lerp_angle(visual.rotation.y, facing, min(1.0, dt * turn_speed))
 	cam.follow(global_position, dt)
+
+## Visée : trajectoire affichée devant le héros, ralenti limité (budget + recharge).
+func _aim_update(dt: float) -> void:
+	var real_dt: float = dt / max(0.05, Engine.time_scale)
+	_slowmo_cd = max(0.0, _slowmo_cd - real_dt)
+	if cam.aiming and not _was_aiming and _slowmo_cd <= 0.0: _slowmo_left = AIM_SLOWMO_MAX
+	if cam.aiming and _slowmo_left > 0.0:
+		_slowmo_left -= real_dt; Engine.time_scale = AIM_SLOWMO_SCALE
+		if _slowmo_left <= 0.0: _slowmo_cd = AIM_SLOWMO_COOLDOWN; Engine.time_scale = 1.0
+	elif Engine.time_scale != 1.0:
+		Engine.time_scale = 1.0
+		if _was_aiming and _slowmo_left > 0.0: _slowmo_cd = AIM_SLOWMO_COOLDOWN; _slowmo_left = 0.0
+	_was_aiming = cam.aiming
+	_trajectory.visible = cam.aiming
+	if cam.aiming:
+		var a := aim_angle(); var L := 10.0
+		_trajectory.scale = Vector3(1, 1, L)
+		_trajectory.global_position = global_position + Vector3(cos(a), 0, sin(a)) * L * 0.5 + Vector3(0, 0.9, 0)
+		_trajectory.global_rotation = Vector3(0, -a - PI / 2.0, 0)
+
+func _exit_tree() -> void:
+	Engine.time_scale = 1.0
