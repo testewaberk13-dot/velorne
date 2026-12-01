@@ -61,3 +61,8 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - G-01 à G-04 : types de données, export de jeu3d gelé (176 tables), 954 Resources `.tres`, famille Feu traduite (0,00 % d'écart avec jeu3d). **Testés.**
 - Phase 1 (P1-01 à P1-14) : scène `godot/scenes/phase1/phase1_core.tscn`, avec héros, caméra, 10 sorts de Feu, 7 armes, lévitation, dégâts, 5 ennemis avec IA, boss de test, HUD, sauvegarde et niveaux de qualité. **Testés** : 195/195 tests GUT, pilotes en rendu OpenGL réel avec captures. Rapport : `echanges/rapports/GODOT/P1-14/RAPPORT_PHASE1_FINAL.md`.
 - **En attente** : test F6 et validation du créateur ; tests sur appareils réels. Branche `godot/v2-donnees`, non fusionnée.
+
+## Mise à jour du 01/12/2026 (soir) — Godot : Phase 1 validée et fusionnée, Phase 2 « Brumeval jouable »
+- Phase 1 validée par le créateur, fusionnée dans main (`129fb76`, D-025).
+- Phase 2 (P2-01 à P2-08) : scène `godot/scenes/phase2/brumeval.tscn`, avec terrain et village de jeu3d, 7 PNJ, dialogues de jeu3d, quête d'introduction avec Magic Spin réel, 24 ennemis, sauvegarde et reprise. **Testés** : 225/225 tests GUT, pilote final en rendu réel 15/15. Rapport : `echanges/rapports/GODOT/P2-08/RAPPORT_PHASE2_FINAL.md`.
+- **En attente** : validation du créateur (F6) ; arbitrages listés dans le rapport (Thobald / Théobald, limites du village, PROPOSITIONS). Branche `godot/phase2-brumeval`, non fusionnée.
