@@ -407,8 +407,55 @@ func _spawn_npcs() -> void:
 				if not legacy_2d:
 					var q := v4_place(float(n.x), float(n.y), V4_POSTS.get(str(n.name)))
 					x = q.x; z = q.y
-				var npc := P2Npc.new(); npc.setup(n, Vector3(x, ground_y(x, z), z), key); add_child(npc); npcs.append(npc)
+				var npc := P2Npc.new()
+				if legacy_2d: npc.setup(n, Vector3(x, ground_y(x, z), z), key)
+				else:
+					var look := str(n.get("look", "")) + "_walk"
+					var extra := {"slash": str(n.look) + "_slash"} if ResourceLoader.exists(P2Figure.DIR + str(n.get("look", "")) + "_slash.png") else {}
+					npc.setup(n, Vector3(x, ground_y(x, z), z), key, look, extra)
+				add_child(npc); npcs.append(npc)
 				break
+	if not legacy_2d: _spawn_villagers()
+
+# ------------------------------------------------------------------ habitants du village pilote (B-03)
+## État du village (G.flags.bru de jeu3d) : secrets trouvés, objets, drapeaux, histoire, réparation, fête, jour.
+var bru := {"found": {}, "items": {}, "flags": {}, "story": {}, "repair": 0, "repairAt": 0, "fete": 0, "day": 1}
+var villagers: P2Villagers
+## Habitants du jeu qui SONT des habitants du village pilote (js3d/brumevalLife.js MERGE) : ils suivent la routine.
+const INTRO_MERGE := {"borin": "borin", "maelle": "maelys"}
+
+func _spawn_villagers() -> void:
+	villagers = P2Villagers.new(); add_child(villagers); villagers.setup(self)
+	var merge: Dictionary = villagers.V.merge
+	for def in villagers.V.npcs:
+		var n: P2Npc = null
+		for k in INTRO_MERGE:
+			if INTRO_MERGE[k] == def.id: n = npc(k)
+		if n == null:
+			# habitant du jeu réuni (Édran, Torven, Liora) : nom du jeu ; sinon habitant propre au village pilote
+			var game_name := ""
+			for gname in merge:
+				if merge[gname] == def.id: game_name = gname
+			var data := {"name": game_name if game_name != "" else "%s, %s" % [def.name, def.title], "role": "bru"}
+			n = P2Npc.new(); n.setup(data, Vector3.ZERO, str(def.id), str(def.sheet), {"slash": str(def.slash)} if def.has("slash") else {})
+			add_child(n); npcs.append(n)
+		else:
+			# le PNJ du jeu prend l'apparence et la routine de l'habitant du village pilote
+			for c in n.get_children():
+				if c is MeshInstance3D and c != n.marker: c.queue_free()
+			if n.figure == null:
+				n.figure = P2Figure.new(); n.figure.setup(str(def.sheet), {}); n.add_child(n.figure)
+		villagers.add(n, def)
+
+## markHints de brumevalLife.js : parler à certains habitants révèle l'indice d'un secret dans le journal.
+func mark_hints(n: P2Npc) -> void:
+	var m := {"edran": "initiales", "gwenna": "chat", "liora": "grotte", "anselme": "grenouille", "hugues": "renard"}
+	var id := str(n.vdef.get("id", ""))
+	if m.has(id): bru.flags["hint_" + m[id]] = 1
+	if id == "gwenna": bru.flags["hint_bibliotheque"] = 1
+
+func bru_context() -> Dictionary:
+	return {"h": day.h if day else 12.0, "found": bru.found, "items": bru.items, "flags": bru.flags, "fete": bool(bru.fete), "repair": int(bru.repair)}
 
 func npc(key: String) -> P2Npc:
 	for n in npcs:
@@ -446,6 +493,7 @@ func _unhandled_input(ev: InputEvent) -> void:
 func nearest_npc() -> P2Npc:
 	var best: P2Npc = null; var bd := TALK_RANGE
 	for n in npcs:
+		if not n.shown: continue   # habitant endormi chez lui : on ne lui parle pas
 		var d: float = n.global_position.distance_to(hero.global_position)
 		if d < bd: bd = d; best = n
 	return best

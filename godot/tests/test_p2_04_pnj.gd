@@ -21,7 +21,8 @@ func _go_near(key: String) -> void:
 	await wait_physics_frames(6)
 
 func test_pnj_noms_roles_positions():
-	assert_eq(W.npcs.size(), 7, "Théobald, Orvael, Kaelen + 4 habitants")
+	# B-03 : 13 PNJ (7 de l'introduction + 6 habitants du village pilote) ; on vérifie ici les 7 de l'introduction
+	for k in ["theobald", "orvael", "kaelen", "borin", "maelle", "isolde", "aldric"]: assert_not_null(W.npc(k), k)
 	var t := W.npc("theobald"); assert_eq(t.npc_name, "Ancien Théobald"); assert_eq(t.role, "quest")
 	assert_almost_eq(t.global_position.x, 1472.0 / 32.0, 0.01); assert_almost_eq(t.global_position.z, 1926.4 / 32.0, 0.01)
 	assert_eq(W.npc("orvael").role, "archmage"); assert_eq(W.npc("kaelen").role, "master")
@@ -72,6 +73,8 @@ func test_conversion_balisage():
 	assert_eq(P2DialogueUI.to_bbcode("a<br><b>b</b> <span style='x'>c</span>"), "a\n[b]b[/b] c")
 
 func test_trop_loin_pas_de_dialogue():
+	# B-03 : les habitants bougent ; on les endort pour ce test de distance
+	for n in W.npcs: if n.key != "theobald": n.set_shown(false)
 	W.hero.global_position = W.npc_pos("theobald") + Vector3(6, 0.3, 0)
 	await wait_physics_frames(4)
 	assert_null(W.nearest_npc()); assert_false(W.interact())

@@ -12,6 +12,11 @@ func _init(world: BrumevalWorld) -> void:
 func talk(n: P2Npc) -> void:
 	n.face(w.hero.global_position)
 	var q: P2IntroQuest = w.quest
+	if not n.vdef.is_empty():
+		n.talking = true
+		if not w.ui.closed.is_connected(_end_talk.bind(n)): w.ui.closed.connect(_end_talk.bind(n), CONNECT_ONE_SHOT)
+	if n.role == "bru":
+		bru_say(n); return
 	match n.key:
 		"theobald": _theobald(n, q)
 		"orvael": _orvael(n, q)
@@ -19,9 +24,9 @@ func talk(n: P2Npc) -> void:
 		"aldric": _aldric(n, q)
 		"isolde": _isolde(n, q)
 		"borin":
-			w.ui.show_dialog(n.npc_name, "[PROPOSITION] Le feu de la forge ne s'éteint jamais. Reviens quand tu auras des matériaux : je t'apprendrai à renforcer tes armes. <small>(Dans jeu3d, Borin ouvre l'atelier de forge : il arrivera dans une phase suivante.)</small>", [["Au revoir", null]])
+			w.ui.show_dialog(n.npc_name, "[PROPOSITION] Le feu de la forge ne s'éteint jamais. Reviens quand tu auras des matériaux : je t'apprendrai à renforcer tes armes. <small>(Dans jeu3d, Borin ouvre l'atelier de forge : il arrivera dans une phase suivante.)</small>", _life_opts(n))
 		"maelle":
-			w.ui.show_dialog(n.npc_name, "[PROPOSITION] Potions, provisions, tout pour la route ! Mon étal ouvrira bientôt. <small>(Dans jeu3d, Maëlle ouvre la boutique : elle arrivera dans une phase suivante.)</small>", [["Au revoir", null]])
+			w.ui.show_dialog(n.npc_name, "[PROPOSITION] Potions, provisions, tout pour la route ! Mon étal ouvrira bientôt. <small>(Dans jeu3d, Maëlle ouvre la boutique : elle arrivera dans une phase suivante.)</small>", _life_opts(n))
 		_:
 			w.ui.show_dialog(n.npc_name, "…", [["Au revoir", null]])
 
@@ -89,3 +94,26 @@ func _aldric(n: P2Npc, q: P2IntroQuest) -> void:
 func _isolde(n: P2Npc, q: P2IntroQuest) -> void:
 	var t := ("La magie coule en toi : ta magie innée est <b>%s</b>. Associée au bon style d'arme, elle crée une synergie. Veux-tu que je restaure tes forces ?" % w.magic_name()) if w.magic != "" else "Je sens une magie endormie en toi… Seul le Maître Mage Orvael peut l'éveiller, au Cercle des Arcanes à l'est. Veux-tu que je restaure tes forces ?"
 	w.ui.show_dialog(n.npc_name, t, [["Oui, restaure-moi", func(): w.hero.health.value = w.hero.max_hp; w.bridge.caster.mp = w.bridge.caster.max_mp], ["Non merci", null]])
+
+# ---- habitants du village pilote (B-03) : say() de brumevalLife.js — répliques une à une, « Suite » puis « Fermer »
+func _end_talk(n: P2Npc) -> void:
+	await w.get_tree().process_frame
+	if w.ui.is_open: w.ui.closed.connect(_end_talk.bind(n), CONNECT_ONE_SHOT); return
+	n.talking = false
+
+## Habitant réuni : son rôle du jeu d'abord, avec en plus « Et la vie au village ? » (indices des secrets).
+func _life_opts(n: P2Npc) -> Array:
+	if n.vdef.is_empty(): return [["Au revoir", null]]
+	return [["« Et la vie au village ? »", func(): bru_say(n)], ["Au revoir", null]]
+
+func bru_say(n: P2Npc) -> void:
+	n.talking = true
+	var lines := P2BruTalk.talk(n, w.bru_context())
+	var title := n.npc_name if n.npc_name.contains(",") else "%s, %s" % [n.npc_name, n.vdef.get("title", "")]
+	w.mark_hints(n)
+	_page(title, lines, 0, n)
+
+func _page(title: String, lines: Array, i: int, n: P2Npc) -> void:
+	var last := i >= lines.size() - 1
+	if last: w.ui.show_dialog(title, str(lines[i]), [["Fermer", func(): n.talking = false]])
+	else: w.ui.show_dialog(title, str(lines[i]), [["Suite", func(): _page(title, lines, i + 1, n)]])

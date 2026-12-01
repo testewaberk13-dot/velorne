@@ -70,7 +70,8 @@ func test_les_six_interieurs_accessibles():
 	for id in W.v4.roofs: if id != "grotte": assert_true(W.v4.roofs[id].visible, "toit de %s visible dehors" % id)
 
 func test_textes_des_portes():
-	W.day.set_hour(23.0)
+	W.day.set_hour(23.0); await wait_physics_frames(3)
+	for n in W.npcs: n.set_shown(false)   # B-03 : un habitant qui passe près de la porte serait plus proche
 	var d := _door("edran")
 	W.hero.global_position = W.v4.to_world(float(d.out.x), float(d.out.z), 0.3); await wait_physics_frames(3)
 	assert_true(W.interact()); assert_eq(W.ui.last_text, "La porte est verrouillée : on dort, à l'intérieur.")

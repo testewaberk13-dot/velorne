@@ -156,3 +156,14 @@ func mode_b02() -> void:
 	for x in W.v4.D.doors: if x.b == "edran": e = x
 	await view(W.v4.to_world(float(e.out.x), float(e.out.z), 0.3), 0.0, -0.3, 5.0)
 	await key(KEY_G); await frames(3); print("porte d'Édran la nuit : ", W.ui.last_text); await shot("b02_porte_nuit_edran"); W.ui.close()
+func mode_b03() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false
+	W.day.set_hour(8.0); await frames(400)
+	await view(Vector3(48, 0.5, 66), 0.0, -0.35, 10.0); await shot("b03_place_8h_habitants")
+	var b := W.npc("borin"); print("Borin : ", b.entry[1], " arrivé ", b.arrived)
+	await view(b.global_position + Vector3(0, 0.3, 3.5), 0.0, -0.25, 4.0); await shot("b03_borin_a_la_forge")
+	W.dialogues.talk(b); W.ui.choose(0); await frames(3); await shot("b03_borin_vie_au_village"); W.ui.close()
+	var h := W.npc("hugues"); await view(h.global_position + Vector3(0, 0.3, 3.0), 0.0, -0.25, 4.0); await shot("b03_hugues_ronde")
+	W.day.set_hour(19.2); await frames(500)
+	await view(Vector3(48, 0.5, 64), 0.0, -0.4, 9.0); await shot("b03_soir_fontaine_conversations")
+	for n in W.villagers.list: print(n.npc_name, " : ", n.entry[1], " (", n.act, ")", " bulle " if n.bubble_t > 0 else "")
