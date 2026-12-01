@@ -44,6 +44,7 @@ func load_data(regions: RegionManager = null) -> RoadNetwork:
 			var d := pts[i].distance_to(pts[j])
 			if d <= END_JOIN and (not best.has(r) or d < best[r].d): best[r] = {"j": j, "d": d}
 		for r in best: astar.connect_points(i, best[r].j)
+	if regions: _join_passages(regions)
 	if regions:
 		for t in regions.D.travel: landmarks.append({"name": str(t.name), "p": Vector2(t.x, t.y)})
 		for z in regions.D.zones:
@@ -51,6 +52,23 @@ func load_data(regions: RegionManager = null) -> RoadNetwork:
 			if str(z.name) in landmarks.map(func(l): return l.name): continue
 			landmarks.append({"name": str(z.name), "p": Vector2((z.x0 + z.x1) / 2.0, (z.y0 + z.y1) / 2.0)})
 	return self
+
+## Raccords aux passages entre régions : dans jeu3d, les chemins de deux régions voisines s'arrêtent de part et d'autre
+## du passage (la route continue à pied par l'ouverture). On relie le point de route le plus proche de chaque côté,
+## à moins de 26 m du milieu du passage, si les deux points sont à moins de 34 m l'un de l'autre.
+var passage_links: Array = []
+func _join_passages(regions: RegionManager) -> void:
+	for ps in regions.D.passages:
+		var mid := Vector2(float(ps.at), (float(ps.from) + float(ps.to)) / 2.0) if ps.axis == "x" else Vector2((float(ps.from) + float(ps.to)) / 2.0, float(ps.at))
+		var ra: Rect2 = regions.regions_database[ps.a].rect; var rb: Rect2 = regions.regions_database[ps.b].rect
+		var ba := -1; var bb := -1; var da := 26.0; var db := 26.0
+		for i in pts.size():
+			var d := pts[i].distance_to(mid)
+			if d < da and ra.has_point(pts[i]): da = d; ba = i
+			if d < db and rb.has_point(pts[i]): db = d; bb = i
+		if ba < 0 or bb < 0 or pts[ba].distance_to(pts[bb]) > 34.0: continue
+		if not astar.are_points_connected(ba, bb) and astar.get_id_path(ba, bb).is_empty():
+			astar.connect_points(ba, bb); passage_links.append([ba, bb, ps])
 
 func nearest_id(p: Vector2) -> int: return astar.get_closest_point(p)
 

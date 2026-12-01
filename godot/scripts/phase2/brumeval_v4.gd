@@ -91,6 +91,14 @@ func in_v4(lx: float, lz: float) -> bool:
 		if absf(dx * c - dz * s) < float(b.w) / 2.0 + 1.0 and absf(dx * s + dz * c) < float(b.d) / 2.0 + 1.6: return true
 	return false
 
+## Intérieur d'un bâtiment (sans marge).
+func building_body(lx: float, lz: float) -> bool:
+	for id in buildings:
+		var b: Dictionary = buildings[id]
+		var c := cos(float(b.rot)); var s := sin(float(b.rot)); var dx := lx - float(b.x); var dz := lz - float(b.z)
+		if absf(dx * c - dz * s) < float(b.w) / 2.0 and absf(dx * s + dz * c) < float(b.d) / 2.0: return true
+	return false
+
 ## Case atteignable à pied depuis le départ du héros (masque calculé à l'export sur les collisions et les pentes de jeu3d).
 func reachable(lx: float, lz: float) -> bool:
 	if _reach.is_empty(): return blocked(lx, lz) == ""
@@ -123,7 +131,7 @@ func in_region(lx: float, lz: float) -> bool: return REGION_RECT.has_point(Vecto
 func blocked(lx: float, lz: float, r := 0.32) -> String:
 	if M.is_empty():
 		if Vector2(lx, lz).length() > float(D.bord): return "bord"
-	elif not in_region(lx, lz): return "bord"
+	elif not in_region(lx, lz) and not in_v4(lx, lz): return "bord"   # la maison abandonnée déborde au sud (CHOIX 48)
 	if not M.is_empty() and not in_v4(lx, lz):   # monde du jeu autour du village pilote : rectBlocked de jeu3d
 		var i := clampi(int(round((lx + OX - _mx0) / _mstep)), 0, _mnx - 1); var j := clampi(int(round((lz + OZ - _mz0) / _mstep)), 0, _mnz - 1)
 		return "monde" if _mblk[j * _mnx + i] == 1 else ""
@@ -327,7 +335,14 @@ func _collisions() -> void:
 			_seg(Vector2(cos(a0), sin(a0)) * float(D.bord), Vector2(cos(a1), sin(a1)) * float(D.bord), 0.5, 40.0)
 	else:
 		_seg(Vector2(REGION_RECT.end.x - OX, 0 - OZ), Vector2(REGION_RECT.end.x - OX, REGION_RECT.end.y - OZ), 0.3, 8.0)
-		_seg(Vector2(0 - OX, REGION_RECT.end.y - OZ), Vector2(REGION_RECT.end.x - OX, REGION_RECT.end.y - OZ), 0.3, 8.0)
+		# limite sud : interrompue là où un bâtiment du village pilote la chevauche (maison abandonnée) ; ses murs ferment
+		var zl: float = REGION_RECT.end.y - OZ; var x0 := -1e9; var xx := 0.0
+		while xx <= REGION_RECT.end.x + 0.01:
+			var lx := xx - OX; var inside := building_body(lx, zl)
+			if not inside and x0 < -1e8: x0 = lx
+			if (inside or xx + 0.5 > REGION_RECT.end.x + 0.01) and x0 > -1e8:
+				_seg(Vector2(x0, zl), Vector2(lx, zl), 0.3, 8.0); x0 = -1e9
+			xx += 0.5
 
 ## Perron invisible (B-02) : là où le seuil de la porte domine le terrain de plus de 0,25 m (chapelle, sur sa butte),
 ## une rampe de collision permet d'entrer, comme dans jeu3d où le héros suit la hauteur sans contrôle de pente.

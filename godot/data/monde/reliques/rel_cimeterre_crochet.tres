@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "rel_cimeterre_crochet"
+display_name = "Cimeterre Crochet d'Arkhan"
+kind = "weapon"
+slot = "weapon"
+style = "sabre"
+rarity = 5
+rank = "A"
+price = 0
+base_damage = 24.0
+attack_speed = 1.15
+attack_range = 34.0
+critical_chance = 0.08
+critical_damage = 1.6
+stackable = false
+unique = true
+description = "Le crochet de la lame attire les cibles légères au corps à corps."
+lore = "La lame du chef de la Guilde du Crochet Rouge. Son crochet a arraché plus de bourses que de vies, dit-on au camp d'Arkhan."
+extra = {
+"acquisition": "Q-CRIM-02",
+"relic": true,
+"tradeRules": "bound",
+"category": "Sabre courbe", "combatStyle": "sabre", "passiveEffects": ["hook_pull"]
+}

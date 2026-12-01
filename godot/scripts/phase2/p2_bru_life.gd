@@ -29,6 +29,7 @@ func setup(world: BrumevalWorld) -> void:
 	if specials.has("bibliotheque"): bookcase_home = specials.bibliotheque.position
 	for cs in v4.col_root.get_children():
 		if cs.has_meta("kind") and cs.get_meta("kind") == "bibliothèque": bookcase_seg = cs
+	_relocate_outside()
 	_setup_animals()
 	prev_h = w.day.h
 	apply_evolution()
@@ -187,6 +188,25 @@ func _update_critters(dt: float) -> void:
 		c.draw(w.cam.yaw)
 
 # ------------------------------------------------------------------ objets, secrets, évolution
+## Objets du village pilote posés hors de la région jouable ou sur une case bloquée (panneau d'entrée au sud, souche du
+## renard à l'est, dans une collision du monde du jeu) :
+## déplacés sur la case atteignable la plus proche dans la région, avec un modèle visible (CHOIX 49). Les objets de la
+## maison abandonnée restent à leur place (la maison est jouable).
+var relocated := {}
+func _relocate_outside() -> void:
+	for it in v4.D.interact:
+		var lx := float(it.x); var lz := float(it.z)
+		if v4.in_v4(lx, lz) or (v4.in_region(lx, lz) and v4.blocked(lx, lz, 0.3) == ""): continue
+		var ok := func(x: float, z: float) -> bool: return v4.in_region(x, z) and v4.blocked(x, z, 0.4) == ""
+		var q: Vector2 = v4.nearest_reachable(lx, lz, 10.0, ok)
+		if q == Vector2.INF: continue
+		relocated[str(it.id)] = [Vector2(lx, lz), q]
+		it.x = q.x; it.z = q.y
+		if str(it.id) == "panneau" and not P1Mats.headless():
+			var n := Node3D.new(); n.name = "PanneauBrumeval"; v4.add_child(n); n.position = Vector3(q.x + 0.9, v4.walk_h(q.x + 0.9, q.y), q.y)
+			n.add_child(P1Mats.box(Vector3(0.12, 1.8, 0.12), P1Mats.flat(Color(0.4, 0.28, 0.18)), Vector3(0, 0.9, 0)))
+			n.add_child(P1Mats.box(Vector3(1.1, 0.5, 0.06), P1Mats.flat(Color(0.55, 0.41, 0.26)), Vector3(0, 1.55, 0)))
+
 ## nearestAction de brumevalLife.js (hors PNJ) : chat (1,3 m), objets (rayon propre, intérieur requis), portes.
 func nearest_action() -> Dictionary:
 	var P := _hero_local(); var best := {}; var bd := 1e9

@@ -1,0 +1,5 @@
+capture p5_tableau_des_primes
+tableau : Écus Noirs : 0
+capture p5_tableau_ouvert
+repaire : ["Un bandit avoue : Varn, le Sergent Déchu se cache à « La Souche Rouge », vers le sud (Marais de Grisebrume)."]
+après : ["Faction découverte : Garde des Routes", "Prime payée : 600 or, Égide du Sergent Déchu, 1 Écu Noir"] écus 1

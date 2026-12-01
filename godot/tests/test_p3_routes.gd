@@ -58,3 +58,25 @@ func test_monde_poteaux_carte_et_guide():
 	W.quest.step = P2IntroQuest.DONE; W.road_guide = true
 	W.hero.global_position = Vector3(92, W.ground_y(92, 8) + 0.3, 8); await wait_physics_frames(4)
 	assert_string_contains("\n".join(W.hud._lines), "Route la plus proche", "option d'assistance : direction de la route")
+	assert_eq(W.milestones.size(), 1, "une borne : la Grande Route Royale au sud de Brumeval")
+	W.hero.global_position = Vector3(48, W.ground_y(48, 73.0) + 0.3, 73.0); await wait_physics_frames(70)
+	assert_eq(W.current_route, "grande_route_royale"); assert_string_contains("\n".join(W.hud._lines), "Tu es sur la Grande Route Royale.")
+
+# P3-b : routes nommées du prompt V2 posées sur les chemins de jeu3d
+func test_routes_nommees():
+	var NR := NamedRoutes.new().setup(RM, RN)
+	assert_eq(NR.built.size(), 5)
+	for id in ["grande_route_royale", "route_caravanes_arkhan", "voie_des_metaux", "voie_du_sel", "souterrains"]: assert_true(NR.built.has(id), id)
+	var g: Dictionary = NR.built.grande_route_royale
+	assert_true("forest" in g.regions and "cote" in g.regions and "plaines" in g.regions, "Côte des Épaves, Brumeval, Plaines d'Or")
+	assert_eq(g.offroad, 0.0, "entièrement sur les chemins de jeu3d")
+	assert_true("grande_route_royale" in NR.routes_at(Vector2(48, 80)), "la route du marais au sud de Brumeval fait partie de la Grande Route Royale")
+	assert_eq(NR.routes_at(Vector2(20, 20)), [], "cimetière : aucune route nommée")
+	for b in NR.built.values():
+		assert_eq(b.regions[0], b.stops[0]); assert_eq(b.regions[-1], b.stops[-1])
+		for i in b.regions.size() - 1: assert_ne(b.regions[i], b.regions[i + 1])
+	assert_gt(NR.gaps().size(), 0, "écarts avec le code signalés")
+
+func test_passages_relient_les_chemins():
+	assert_gt(RN.passage_links.size(), 0)
+	assert_true(RN.connected(Vector2(48, 66), Vector2(40, 173)), "Brumeval → Port-Épave par le marais")

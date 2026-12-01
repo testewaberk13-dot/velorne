@@ -524,6 +524,8 @@ func interact() -> bool:
 			narr.do_action(a); return true
 		if not a.is_empty() and (n == null or float(a.d) < n.global_position.distance_to(hero.global_position)):
 			bru_life.do_action(a); return true
+	if near_board() and (n == null or bounty.board.global_position.distance_to(hero.global_position) < n.global_position.distance_to(hero.global_position)):
+		bounty.open_board(); return true
 	if n == null:
 		var d := near_closed_door()
 		if d.is_empty(): return false
@@ -691,7 +693,7 @@ func save_extra() -> Dictionary:
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
 		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
-		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate()},
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}},
 		"inv": inventory.duplicate(),
 		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
@@ -719,6 +721,7 @@ func load_extra(d: Dictionary) -> void:
 		narr.sync_places(); narr.sync_npcs()
 	if d.has("inv"): inventory = (d.inv as Dictionary).duplicate()
 	if F.has("rep") and F.rep is Dictionary: factions.rep = (F.rep as Dictionary).duplicate()   # P4 : G.flags.rep
+	if bounty and F.has("crim") and F.crim is Dictionary: bounty.from_dict(F.crim)          # P5 : primes et Écus Noirs
 	if bru_life:
 		if bru.found.has("bibliotheque"): bru_life.bookcase_target = 1.0; bru_life.bookcase_open = 1.0
 		bru_life.apply_evolution()
@@ -886,20 +889,46 @@ func _on_weather(st: String) -> void:
 # ------------------------------------------------------------------ dangers de la route et factions (P4)
 var hazards: TravelHazardManager
 var factions := Factions.new()
+var bounty: BountyHuntSystem
+const BOARD_RANGE := 2.2
+
+## Tableau des primes (P5) près du poste du garde, au bord de la route du sud (CHOIX 50).
+func _bounty_board() -> void:
+	var q := v4.nearest_free(4.2 - 0.0, 12.0)
+	var n := Node3D.new(); n.name = "TableauDesPrimes"; v4.add_child(n); n.position = Vector3(q.x, v4.walk_h(q.x, q.y), q.y)
+	var wood := P1Mats.flat(Color(0.4, 0.28, 0.18))
+	n.add_child(P1Mats.box(Vector3(0.12, 2.0, 0.12), wood, Vector3(-0.7, 1.0, 0))); n.add_child(P1Mats.box(Vector3(0.12, 2.0, 0.12), wood, Vector3(0.7, 1.0, 0)))
+	n.add_child(P1Mats.box(Vector3(1.7, 1.0, 0.08), P1Mats.flat(Color(0.58, 0.44, 0.28)), Vector3(0, 1.45, 0)))
+	for i in 3: n.add_child(P1Mats.box(Vector3(0.34, 0.44, 0.02), P1Mats.flat(Color(0.92, 0.88, 0.76)), Vector3(-0.5 + i * 0.5, 1.45, 0.05)))
+	if not P1Mats.headless():
+		var l := Label3D.new(); l.text = "Primes"; l.font_size = 40; l.pixel_size = 0.005; l.outline_size = 6; l.position = Vector3(0, 2.15, 0); l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; n.add_child(l)
+	bounty.board = n
+
+func near_board() -> bool:
+	return bounty != null and bounty.board != null and bounty.board.global_position.distance_to(hero.global_position) < BOARD_RANGE
 
 func _setup_hazards() -> void:
 	factions.toast.connect(func(t: String, _c: Color): hero.message.emit(t))
 	hazards = TravelHazardManager.new(); add_child(hazards); hazards.setup(self)
+	bounty = BountyHuntSystem.new(); add_child(bounty); bounty.setup(self)
+	hazards.ambush_cleared.connect(bounty.on_ambush_cleared)
+	_bounty_board()
 
 # ------------------------------------------------------------------ routes (P3)
 var roads: RoadNetwork
 var signposts: Array = []
+var named_routes: NamedRoutes
+var milestones: Array = []
+var current_route := ""
+var _route_t := 0.0
 var road_guide := false          # option d'assistance : indique la route la plus proche quand on s'en éloigne
 var _guide_t := 0.0
 
 func _setup_roads() -> void:
 	roads = RoadNetwork.new().load_data(regions)
-	world_map.roads = roads
+	named_routes = NamedRoutes.new().setup(regions, roads)
+	world_map.roads = roads; world_map.named = named_routes
+	_route_milestones()
 	var area := Rect2(0, 0, 96, 72)
 	for j in roads.junctions(area):
 		var c: Vector2 = roads.pts[j]
@@ -932,7 +961,37 @@ func _signpost(c: Vector2, signs: Array) -> Node3D:
 	n.set_meta("signs", signs)
 	return n
 
+## Borne d'une route nommée là où elle quitte la région construite (au sud de Brumeval, près du poste du garde pour la
+## Grande Route Royale), au bord du chemin.
+func _route_milestones() -> void:
+	for id in named_routes.built:
+		var b: Dictionary = named_routes.built[id]
+		for leg in b.legs:
+			if not leg.road: continue
+			var path: PackedVector2Array = leg.path; var best := -1
+			for i in range(1, path.size() - 1):
+				if regions.region_at(path[i]) == "forest" and (regions.region_at(path[i + 1]) != "forest" or regions.region_at(path[i - 1]) != "forest"): best = i
+			if best < 0: continue
+			var q := path[best]
+			var dir := (path[best + 1] - path[best - 1]).normalized(); var side := Vector2(-dir.y, dir.x)
+			var p := q + side * 2.2 - dir * 1.5
+			var n := Node3D.new(); n.name = "Borne_" + id; add_child(n); n.global_position = Vector3(p.x, ground_y(p.x, p.y), p.y)
+			n.add_child(P1Mats.box(Vector3(0.45, 0.9, 0.3), P1Mats.flat(Color(0.62, 0.6, 0.55)), Vector3(0, 0.45, 0)))
+			var l := Label3D.new(); l.text = str(b.name); l.font_size = 34; l.pixel_size = 0.005; l.outline_size = 6
+			l.billboard = BaseMaterial3D.BILLBOARD_ENABLED; l.position = Vector3(0, 1.25, 0); n.add_child(l)
+			n.set_meta("route", id); milestones.append(n)
+			break
+
 func _process_roads(dt: float) -> void:
+	if named_routes:
+		_route_t -= dt
+		if _route_t <= 0.0:
+			_route_t = 1.0
+			var on: Array = named_routes.routes_at(Vector2(hero.global_position.x, hero.global_position.z))
+			var r: String = on[0] if not on.is_empty() else ""
+			if r != current_route:
+				current_route = r
+				if r != "": hero.message.emit("Tu es sur la " + str(named_routes.built[r].name) + ".")
 	if not road_guide or roads == null: return
 	_guide_t -= dt
 	if _guide_t > 0.0: return

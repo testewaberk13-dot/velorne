@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "rel_harpon_abysses"
+display_name = "Harpon des Abysses Côtières"
+kind = "weapon"
+slot = "weapon"
+style = "lance"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 32.0
+attack_speed = 1.0
+attack_range = 60.0
+critical_chance = 0.08
+critical_damage = 1.6
+stackable = false
+unique = true
+description = "Lance de jet à grappin ; arme principale sous l'eau (P11-O)."
+lore = "Le harpon du capitaine des Maraudeurs de l'Écume, taillé dans l'os d'un monstre des récifs."
+extra = {
+"acquisition": "Q-CRIM-04",
+"relic": true,
+"tradeRules": "bound",
+"category": "Harpon", "combatStyle": "lance", "passiveEffects": ["grapple", "underwater_main"]
+}

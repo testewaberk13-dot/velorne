@@ -269,3 +269,18 @@ func mode_p4() -> void:
 	for e in d.wave: e.target.hp = 0.0; e.target.dead = true
 	await frames(10); W.hazards._check(); await frames(5)
 	print("après : ", W.hud._lines.slice(-3)); await shot("p4_caravane_sauvee")
+func mode_p5() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(11.0)
+	var bp: Vector3 = W.bounty.board.global_position
+	W.hero.global_position = bp + Vector3(0.6, 0.3, 2.2); await frames(10)
+	await free_cam(bp + Vector3(2.2, 2.0, 4.0), bp + Vector3(0, 1.3, 0)); await shot("p5_tableau_des_primes")
+	W.cam.make_current() if W.cam.has_method("make_current") else null
+	W.bounty.open_board(); await frames(5); print("tableau : ", W.ui.last_text.substr(0, 300)); await shot("p5_tableau_ouvert")
+	W.ui.choose(0); W.bounty.on_ambush_cleared("chene_rouge"); W.bounty.on_ambush_cleared("chene_rouge")
+	print("repaire : ", W.hud._lines.slice(-1))
+	W.hero.global_position = Vector3(60, W.ground_y(60, 22) + 0.3, 22); await frames(10)
+	var c := W.bounty.spawn_chief("Q-CRIM-01", Vector2(57, 25)); await frames(30)
+	await free_cam(c.global_position + Vector3(3.5, 3.0, 4.5), c.global_position + Vector3(0, 0.8, 0)); await shot("p5_chef_varn")
+	c.target.hp = 0.0; c.target.dead = true; await frames(5)
+	W.bounty.claim("Q-CRIM-01"); W.bounty.open_board(); await frames(5); await shot("p5_prime_touchee")
+	print("après : ", W.hud._lines.slice(-2), " écus ", W.bounty.black_coins)

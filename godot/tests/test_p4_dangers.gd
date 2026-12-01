@@ -90,3 +90,55 @@ func test_reputation_sauvegardee():
 	var d = JSON.parse_string(FileAccess.get_file_as_string(PATH)); assert_eq(int(d.flags.rep.garde), 40, "G.flags.rep, comme jeu3d")
 	W.factions.rep = {}; W.save_sys.load_save()
 	assert_eq(int(W.factions.rep.get("garde", 0)), 40)
+
+# P4-b : factions criminelles (prompt V2)
+func test_factions_criminelles_par_lieu():
+	assert_eq(CriminalFactions.LIST.size(), 5)
+	assert_eq(CriminalFactions.at("marais", ["grande_route_royale"], false), ["chene_rouge"], "Frères du Chêne Rouge : Grande Route Royale")
+	assert_eq(CriminalFactions.at("desert", [], false), ["crochet_rouge"])
+	assert_eq(CriminalFactions.at("monts", [], false), ["scorie_noir"])
+	assert_eq(CriminalFactions.at("cote", [], false), [], "faux fanaux : seulement la nuit")
+	assert_eq(CriminalFactions.at("cote", [], true), ["ecume"])
+	assert_eq(CriminalFactions.at("fjord", [], false), ["banquise"]); assert_eq(CriminalFactions.at("neige", [], false), ["banquise"])
+	assert_eq(CriminalFactions.at("forest", [], false), [], "aucune bande dans la forêt hors de la Grande Route Royale")
+
+func test_pas_d_embuscade_dans_la_zone_sure():
+	await _go(48, 70)   # Grande Route Royale, dans la zone du garde
+	assert_false(W.hazards.dynamic_event("embuscade"))
+
+func test_embuscade_signalee_puis_repoussee():
+	await _go(20, 30); W.cam.yaw = 0.0
+	var H := W.hazards
+	assert_true(H.start_ambush("chene_rouge"))
+	assert_string_contains(_log(), "Un tronc couché barre la route")
+	assert_false(H.ambush.sprung, "le leurre d'abord : aucune attaque sans signal")
+	assert_eq(H.ambush.gang.size(), 0)
+	var lp: Vector2 = H.ambush.at
+	assert_gt(lp.distance_to(Vector2(W.hero.global_position.x, W.hero.global_position.z)), 5.0)
+	H.t += H.SPRING_DELAY + 0.1; H._check()
+	assert_true(H.ambush.sprung); assert_eq(H.ambush.gang.size(), 3)
+	assert_string_contains(_log(), "Les Frères du Chêne Rouge surgissent")
+	for e in H.ambush.gang:
+		assert_false(W.in_safe_zone(e.global_position))
+		assert_true(W.v4.reachable(e.global_position.x - W.v4.OX, e.global_position.z - W.v4.OZ))
+	var gold0: int = W.hero.gold
+	for e in H.ambush.gang: e.target.hp = 0.0; e.target.dead = true
+	await wait_physics_frames(2); gold0 = W.hero.gold; H._check()
+	assert_true(H.ambush.cleared); assert_eq(W.hero.gold - gold0, CriminalFactions.REWARD_GOLD)
+	assert_eq(int(W.factions.rep.get("garde", 0)), CriminalFactions.REWARD_REP)
+	H.t = float(H.ambush.until) + 1.0; H._check(); await wait_physics_frames(2)
+	assert_true(H.ambush.is_empty(), "le tronc est retiré après l'embuscade")
+
+func test_toutes_les_ruses_ont_un_leurre():
+	await _go(20, 30)
+	for fid in CriminalFactions.LIST:
+		var H := W.hazards; H.ambush = {}
+		assert_true(H.start_ambush(fid), fid)
+		assert_not_null(H.ambush.lure); assert_true(is_instance_valid(H.ambush.lure))
+		H.ambush.lure.queue_free(); H.ambush = {}
+
+func test_assistance_sans_embuscade_de_faction():
+	W.hazards.assist_no_ambush = true
+	await _go(20, 30)
+	for i in 5: W.hazards.dynamic_event()
+	assert_true(W.hazards.ambush.is_empty())
