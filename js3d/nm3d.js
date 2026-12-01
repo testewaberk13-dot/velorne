@@ -14,6 +14,7 @@
 import { THREE, scene, camera, MOBILE } from '../assets/demo/v4/core.js';
 import { groundH } from './world3d.js';
 import { MAGIC3D } from './magic3d.js';
+import { batchify, unbatch } from './batch3d.js';
 
 const T = 32, m = v => v / T, TAU = Math.PI * 2, LOD = MOBILE ? 0.6 : 1, SEG = MOBILE ? 10 : 16;
 const R = (a, b) => a + Math.random() * (b - a);
@@ -61,8 +62,8 @@ const aimYaw = (P) => -(P.aim ?? 0) + Math.PI / 2; // +Z du groupe vers la visé
 function place(o, face) { const P = P0(); const [x, y, z] = ppos(); o.g.position.set(x, y, z); o.g.rotation.y = face === 'aim' ? aimYaw(P) : camYaw(x, z); return [x, y, z]; }
 let lastAtk = 0; const pulse = () => Math.max(0, 1 - (performance.now() - lastAtk) / 320);
 const now = () => performance.now() / 1000;
-function spawn(o) { scene.add(o.g); o.t = 0; o.k = 0; LIVE.push(o); return o; }
-function kill(o) { scene.remove(o.g); }
+function spawn(o) { scene.add(o.g); batchify(o.g); o.t = 0; o.k = 0; LIVE.push(o); return o; } // P7 : pièces identiques regroupées (batch3d.js)
+function kill(o) { unbatch(o.g); scene.remove(o.g); }
 
 // ================================================================ 1. OROCHI : huit cous dans le dos
 function buildOrochi(big) {

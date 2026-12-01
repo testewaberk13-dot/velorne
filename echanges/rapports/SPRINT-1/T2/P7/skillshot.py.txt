@@ -1,0 +1,26 @@
+# Captures d'une compétence à 0,7 s et 1,6 s après lancement (comparaison visuelle avant / après P7).
+import asyncio,os,json
+import common; common.ROOT=os.environ["ROOT"]
+from common import *
+import measure_js
+PORT=int(os.environ.get("PORT","9251")); serve(PORT)
+KEYS=os.environ["ONLY"].split(","); OUT=os.environ["SHOT"]
+async def main():
+    async with async_playwright() as p:
+        b,pg,errs=await boot(p,PORT,vp={'width':800,'height':450})
+        await pg.evaluate("()=>{SET.gfx='haute';}"); await pg.evaluate(measure_js.JS_SETUP); await pg.evaluate("__tp('mines')"); await pg.wait_for_timeout(4000)
+        await pg.evaluate("()=>{window.__HX=G.player.x; window.__HY=G.player.y; V3D.setHour(12); setInterval(()=>{ if(G.mode==='play'){ G.paused=false; G.dlg=null; document.querySelectorAll('.ov.show,.panel.show').forEach(e=>e.classList.remove('show')); } },40); }")
+        info={}
+        for key in KEYS:
+            f,s=key.split(':')
+            await pg.evaluate("""([f,s])=>{ const P=G.player; P.mastery=P.mastery||{}; P.magic=f; P.mastery[f]=5000; try{rebuildPlayer(P);}catch(e){} G.enemies.length=0; G.mfx.length=0; G.parts.length=0; G.fx.length=0; G.projs.length=0;
+              P.x=__HX; P.y=__HY; P.hp=P.st8.maxhp=99999; P.st8.maxmp=99999; P.mp=99999; P.state='idle'; P.cd={}; P.aim=0;
+              if(window.NM&&NM.META&&NM.META[f]){ P.nmForm=null; P.nmGuards=[]; try{ nmSet(P,f,NM.META[f].max) }catch(e){} }
+              for(const o of [[50,0],[62,16],[58,-18],[84,6]]){ const e=spawnEnemy('slime',P.x+o[0],P.y+o[1]); e.def=Object.assign({},e.def,{spd:0,dmg:0}); e.hp=e.maxhp=99999; e.aggro=false; }
+              if(s==='ULT'){ P.ultSel='C10'; P.ult=100; castUlt(P,0,0,0); } else { P.eqM={s1:s}; equipM(P,'s1',s); castSkill(P,'s1',0,0,0,'s1'); } }""",[f,s])
+            for t,ms in [("a",700),("b",900)]:
+                await pg.wait_for_timeout(ms); await pg.screenshot(path=f"{OUT}{f}_{s}_{t}.png")
+            info[key]=await pg.evaluate("()=>window.V3D&&V3D.BATCH?Object.assign({},V3D.BATCH):null")
+            await pg.wait_for_timeout(2500)
+        print(json.dumps(info), errs[:5]); await b.close()
+asyncio.run(main())

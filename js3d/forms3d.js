@@ -8,6 +8,7 @@
 // =====================================================================
 import { THREE, scene, MOBILE } from '../assets/demo/v4/core.js';
 import { groundH } from './world3d.js';
+import { batchify, unbatch } from './batch3d.js';
 
 const T = 32, m = v => v / T, R = (a, b) => a + Math.random() * (b - a), TAU = Math.PI * 2;
 const colOf = f => (typeof MAGIC_DATA !== 'undefined' && MAGIC_DATA[f] && MAGIC_DATA[f].col) || '#ffffff';
@@ -42,9 +43,9 @@ const GEO = {
 // ---------- moteur des formes ----------
 function add(o) {
   if (FORMS.length >= MAXF) { const old = FORMS.shift(); dispose(old); }
-  scene.add(o.g); o.age = 0; FORMS.push(o); return o;
+  scene.add(o.g); batchify(o.g); o.age = 0; FORMS.push(o); return o; // P7 : pièces identiques regroupées (batch3d.js)
 }
-function dispose(o) { scene.remove(o.g); o.g.traverse(n => { if (n.material) n.material.dispose(); }); }
+function dispose(o) { unbatch(o.g); scene.remove(o.g); o.g.traverse(n => { if (n.material) n.material.dispose(); }); }
 const fade = (t, a = 0.12, b = 0.75) => t < a ? t / a : t > b ? Math.max(0, 1 - (t - b) / (1 - b)) : 1;
 function setOp(g, k) { g.traverse(n => { if (n.material) { if (n.material.userData.op == null) n.material.userData.op = n.material.opacity; n.material.opacity = n.material.userData.op * k; } }); }
 const gy = (x, z) => groundH(x, z);
