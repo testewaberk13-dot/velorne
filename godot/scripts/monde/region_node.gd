@@ -184,9 +184,12 @@ func populate(rng: RandomNumberGenerator) -> void:
 			e.hero = w.hero; e.respawn_s = 1e9; w.bridge.register_enemy(e)
 			var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, w.hero, {"kind": "slam", "color": "rouge", "windup_k": 2.0, "detect": 14.0})
 			ai.aggro.safe_zone = w.in_safe_zone; boss = e; break
+	var placed_npc: Array[Vector2] = []
 	for n in R.npcs:
-		var q := nearest_reachable(float(n.x), float(n.y), 4.0)
+		# jeu3d empile parfois plusieurs PNJ sur la même case (Arène des Plaines d'Or, désert) : on les écarte d'au moins 1,5 m
+		var q := nearest_reachable(float(n.x), float(n.y), 6.0, func(px, pz): return placed_npc.all(func(o: Vector2): return o.distance_to(Vector2(px, pz)) >= 1.5))
 		if q == Vector2.INF: q = Vector2(n.x, n.y)
+		placed_npc.append(q)
 		var npc := P2Npc.new()
 		npc.setup({"name": n.name, "role": "region"}, Vector3(q.x, height(q.x, q.y), q.y), "%s_%s" % [rid, str(n.name).to_snake_case().left(24)], str(n.look) + "_walk")
 		npc.set_meta("region", rid); npc.set_meta("talk", _npc_talk.bind(npc, n))

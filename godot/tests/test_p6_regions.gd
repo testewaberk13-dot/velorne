@@ -47,3 +47,19 @@ func test_dechargement_loin():
 	W.streamer.load_region("desert"); await wait_physics_frames(2)
 	W.hero.global_position = Vector3(20, W.ground_y(20, 50) + 0.3, 50); await wait_physics_frames(40)
 	assert_false(W.streamer.loaded.has("desert"), "déchargé à plus de 70 m")
+
+## jeu3d empile des PNJ sur la même case (désert, Plaines d'Or) : ils sont écartés d'au moins 1,5 m.
+func test_pnj_de_region_jamais_empiles():
+	W.streamer.enabled = false
+	var total := 0
+	for id in W.regions.regions_database:
+		if id == "forest": continue
+		var r := W.streamer.load_region(id)
+		if r == null: continue
+		for i in r.npcs.size():
+			for j in range(i + 1, r.npcs.size()):
+				var d: float = r.npcs[i].global_position.distance_to(r.npcs[j].global_position)
+				assert_gte(d, 1.4, "%s : %s / %s à %.2f m" % [id, r.npcs[i].name, r.npcs[j].name, d])
+				total += 1
+		W.streamer.unload_region(id)
+	assert_gt(total, 20, "paires de PNJ comparées : %d" % total)
