@@ -1,0 +1,270 @@
+{
+ "arc": 16,
+ "titre": "Le Monde des Dragons",
+ "quetes": [
+  {
+   "id": "a16_seuil",
+   "titre": "Le premier regard",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 6,
+     "texte": "Franchir le seuil",
+     "dialogue": "a16_regard"
+    }
+   ],
+   "note": "Monde des Dragons non construit comme région : séquence au seuil (à construire)",
+   "arc": 16,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a16_clans",
+   "titre": "Les trois clans",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "harpie_tempete"
+     ],
+     "n": 3,
+     "texte": "Défendre un sanctuaire et ses couvées",
+     "apparition": {
+      "at": [
+       18,
+       300
+      ],
+      "kind": "harpie_tempete"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Écouter les dragons du silence",
+     "dialogue": "a16_silence"
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Écouter les dragons de mémoire",
+     "dialogue": "a16_memoire"
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Écouter les dragons de la révélation",
+     "dialogue": "a16_revelation"
+    }
+   ],
+   "arc": 16,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     },
+     {
+      "quest": "a16_seuil",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a16_creature",
+   "titre": "La créature du passage ancien",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "choice",
+     "cible": "odran",
+     "cle": "a16_creature",
+     "question": "Une créature ancienne garde un passage. Les dragons pensent qu'elle maintient un équilibre.",
+     "options": [
+      [
+       "La détourner",
+       "detourner",
+       "Le passage s'ouvre ailleurs."
+      ],
+      [
+       "L'apaiser",
+       "apaiser",
+       "Elle se couche. Les dragons s'inclinent."
+      ],
+      [
+       "La combattre",
+       "combattre",
+       "Elle tombe. Le passage s'ouvre, l'équilibre vacille."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "arc": 16,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     },
+     {
+      "quest": "a16_clans",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a16_memoires",
+   "titre": "Mémoires d'Aether, de Nyx et de la Couronne",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Confronter les archives sur Aether et Nyx",
+     "dialogue": "a16_aether_nyx"
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Comparer les représentations de la Couronne",
+     "dialogue": "a16_couronne"
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Classer les témoignages des porteurs de sceaux",
+     "dialogue": "a16_gardiens"
+    }
+   ],
+   "arc": 16,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     },
+     {
+      "quest": "a16_creature",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a16_lieu",
+   "titre": "Le lieu de mémoire",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Débattre avec les compagnons",
+     "dialogue": "a16_division"
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Entrer dans le lieu de mémoire",
+     "dialogue": "a16_lieu"
+    }
+   ],
+   "arc": 16,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     },
+     {
+      "quest": "a16_memoires",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc16_termine"
+    },
+    {
+     "log": "Arc 16 terminé : Le Monde des Dragons.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 16 terminé — Le Monde des Dragons"
+    }
+   ]
+  }
+ ]
+}

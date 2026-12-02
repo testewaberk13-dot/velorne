@@ -1,0 +1,586 @@
+{
+ "arc": 15,
+ "titre": "Les trois lumières et les cinq épreuves",
+ "quetes": [
+  {
+   "id": "q062",
+   "titre": "Les trois lumières",
+   "niveau": 56,
+   "donneur": [
+    "selyne"
+   ],
+   "offre": "J'ai vu trois lumières. Une sous la glace, à <b>Glaçâme</b>. Une dans le sang du sable, au <b>Sable Rouge</b>. Une parmi des étoiles qui ne sont pas les nôtres, dans la <b>Forêt Astrale</b>. Va les voir. Ne me demande pas pourquoi : je ne sais pas encore.",
+   "contexte": "Selyne a eu une vision : trois lumières, dans trois lieux lointains, qu'il faut aller voir avant qu'elles ne s'éteignent.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      212,
+      50
+     ],
+     "r": 4.0,
+     "texte": "Glaçâme, le lac gelé des Pics de Givrenuit",
+     "trouve": "Sous la glace, une lueur dorée pulse lentement, comme un cœur endormi.",
+     "lieu": "Glaçâme"
+    },
+    {
+     "type": "go",
+     "at": [
+      150,
+      62
+     ],
+     "r": 4.0,
+     "texte": "Le Sable Rouge, au sud du désert d'Arkhan",
+     "trouve": "Une lueur rouge sort du sable à chaque coucher de soleil, toujours au même endroit.",
+     "lieu": "Sable Rouge"
+    },
+    {
+     "type": "go",
+     "at": [
+      278,
+      152
+     ],
+     "r": 4.0,
+     "texte": "La Forêt Astrale, au nord-est de la Forêt de Cristal",
+     "trouve": "Une étoile du ciel étranger brille plus fort que les autres, et clignote quand tu la regardes.",
+     "lieu": "La Forêt Astrale"
+    },
+    {
+     "type": "talk",
+     "cible": "selyne",
+     "texte": "Revenir voir Selyne",
+     "dit": "Trois lumières… et deux autres que je n'avais pas vues : les âmes du marais et le volcan qui dort. Cinq. Ce sont les cinq épreuves du seuil des dragons. Quand le Sans-Nom sera vaincu… ou avant, si tu es pressé… un vieux maître viendra te chercher. Il s'appelle Odran."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 3000,
+      "xp": 8000,
+      "items": [
+       [
+        "eclat_exception",
+        1
+       ]
+      ],
+      "rel": [
+       "selyne",
+       80
+      ],
+      "rep": [
+       "voile",
+       150
+      ]
+     }
+    },
+    {
+     "log": "Selyne annonce Maître Odran.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Prépare les Épreuves légendaires (après la victoire sur Malvorak).",
+   "source": "jeu3d MISSIONS.q062",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a15_odran",
+   "titre": "L'arrivée de Maître Odran",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Rencontrer Maître Odran à Brumeval",
+     "dialogue": "a15_odran"
+    }
+   ],
+   "arc": 15,
+   "runtime": "narr",
+   "niveau": 78,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q062",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q067",
+   "titre": "L'épreuve du givre",
+   "niveau": 80,
+   "donneur": [
+    "odran"
+   ],
+   "offre": "Selyne t'a parlé de moi. Bien. Cinq épreuves, cinq gardiens légendaires. Le premier dort sous la glace de <b>Glaçâme</b>. Réveille-le, et survis.",
+   "contexte": "Maître Odran garde les cinq épreuves qui ouvrent le seuil du Monde des Dragons.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "gardien_givre"
+     ],
+     "n": 1,
+     "texte": "Vaincre le Gardien de Glaçâme",
+     "apparition": {
+      "at": [
+       212,
+       50
+      ],
+      "kind": "gardien_givre"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Un sur cinq. Le plus facile. Ne te réjouis pas trop vite."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 10000,
+      "xp": 30000,
+      "items": [
+       [
+        "larme_dragon",
+        1
+       ]
+      ],
+      "rep": [
+       "voile",
+       150
+      ]
+     }
+    },
+    {
+     "log": "La lumière de Glaçâme s'éteint doucement.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Épreuve suivante.",
+   "source": "jeu3d MISSIONS.q067",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "a15_odran",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q068",
+   "titre": "L'épreuve des sables",
+   "niveau": 82,
+   "donneur": [
+    "odran"
+   ],
+   "offre": "Le sable rouge a bu une armée. Son gardien en est fait. Va au <b>Sable Rouge</b>.",
+   "contexte": "La deuxième épreuve se trouve au Sable Rouge.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "gardien_sable"
+     ],
+     "n": 1,
+     "texte": "Vaincre le Gardien du Sable Rouge",
+     "apparition": {
+      "at": [
+       150,
+       62
+      ],
+      "kind": "gardien_sable"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Deux. Tu sens le sable dans tes dents ? Il y restera."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 11000,
+      "xp": 33000,
+      "items": [
+       [
+        "larme_dragon",
+        1
+       ]
+      ],
+      "rep": [
+       "pacte",
+       150
+      ]
+     }
+    },
+    {
+     "log": "Le sable redevient doré par endroits.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Épreuve suivante.",
+   "source": "jeu3d MISSIONS.q068",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q067",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q069",
+   "titre": "L'épreuve des âmes",
+   "niveau": 84,
+   "donneur": [
+    "odran"
+   ],
+   "offre": "Les âmes du marais ont un gardien. Il les retient. Libère-les : va au <b>Marais des Âmes</b>.",
+   "contexte": "La troisième épreuve se trouve au Marais des Âmes.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "gardien_ames"
+     ],
+     "n": 1,
+     "texte": "Vaincre le Gardien des Âmes",
+     "apparition": {
+      "at": [
+       12,
+       134
+      ],
+      "kind": "gardien_ames"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Les feux du marais se sont envolés. Mère Odile pleure, paraît-il. De joie."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 12000,
+      "xp": 36000,
+      "items": [
+       [
+        "larme_dragon",
+        1
+       ]
+      ],
+      "rep": [
+       "vivant",
+       150
+      ],
+      "ws": "ames_liberees"
+     }
+    },
+    {
+     "log": "Les âmes du marais sont libres.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Épreuve suivante.",
+   "source": "jeu3d MISSIONS.q069",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q068",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q070",
+   "titre": "L'épreuve du volcan",
+   "niveau": 86,
+   "donneur": [
+    "odran"
+   ],
+   "offre": "Le volcan dort parce que son gardien le retient. Réveille le gardien sans réveiller le volcan. Va au <b>Volcan Endormi</b>.",
+   "contexte": "La quatrième épreuve se trouve au Volcan Endormi.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "gardien_volcan"
+     ],
+     "n": 1,
+     "texte": "Vaincre le Gardien du Volcan",
+     "apparition": {
+      "at": [
+       274,
+       222
+      ],
+      "kind": "gardien_volcan"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Le volcan dort toujours. Bien joué. Haldor t'enverra une caisse de fer, j'imagine."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 13000,
+      "xp": 39000,
+      "items": [
+       [
+        "larme_dragon",
+        1
+       ]
+      ],
+      "rep": [
+       "artisans",
+       150
+      ]
+     }
+    },
+    {
+     "log": "Le volcan reste endormi.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Épreuve suivante.",
+   "source": "jeu3d MISSIONS.q070",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q069",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q071",
+   "titre": "L'épreuve des astres",
+   "niveau": 88,
+   "donneur": [
+    "odran"
+   ],
+   "offre": "Le dernier gardien vient d'un autre ciel. Il ne connaît pas nos règles. Va dans la <b>Forêt Astrale</b>.",
+   "contexte": "La cinquième épreuve se trouve dans la Forêt Astrale.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "gardien_astral"
+     ],
+     "n": 1,
+     "texte": "Vaincre le Gardien des Astres",
+     "apparition": {
+      "at": [
+       278,
+       152
+      ],
+      "kind": "gardien_astral"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Cinq. Tu as fait ce que personne n'a fait depuis l'Éclipse. Le seuil t'attend, au sommet des Hurlevents."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 14000,
+      "xp": 42000,
+      "items": [
+       [
+        "larme_dragon",
+        1
+       ]
+      ],
+      "rep": [
+       "cartographes",
+       150
+      ]
+     }
+    },
+    {
+     "log": "Les étoiles étrangères pâlissent.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Le seuil du Monde des Dragons s'ouvre.",
+   "source": "jeu3d MISSIONS.q071",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q070",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q072",
+   "titre": "Le seuil des dragons",
+   "niveau": 90,
+   "donneur": [
+    "odran"
+   ],
+   "offre": "Monte au <b>seuil du Monde des Dragons</b>. Ce qui garde l'arche est plus vieux que l'Éclipse, plus vieux que la Couronne. Si tu gagnes, le monde des dragons s'ouvrira à toi. Si tu perds… eh bien, tu ne perdras pas.",
+   "contexte": "Les cinq épreuves sont surmontées. Le seuil du Monde des Dragons attend son gardien ultime.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 4.0,
+     "texte": "Atteindre le seuil du Monde des Dragons",
+     "dialogue": "a15_gardien"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "dragon_seuil"
+     ],
+     "n": 1,
+     "texte": "Affronter le gardien ultime du seuil",
+     "apparition": {
+      "at": [
+       12,
+       294
+      ],
+      "kind": "dragon_seuil"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Je t'ai conduit jusqu'ici. Je ne peux pas choisir ce que tu feras de ce que tu vas apprendre."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 30000,
+      "xp": 80000,
+      "items": [
+       [
+        "larme_dragon",
+        3
+       ],
+       [
+        "coeur_eveil",
+        1
+       ]
+      ],
+      "rep": [
+       "voile",
+       400
+      ],
+      "ws": "seuil_ouvert"
+     }
+    },
+    {
+     "log": "L'arche reste ouverte.",
+     "kind": "histoire"
+    },
+    {
+     "set": "arc15_termine"
+    },
+    {
+     "log": "Arc 15 terminé : Les trois lumières et les cinq épreuves.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 15 terminé — Les trois lumières et les cinq épreuves"
+    }
+   ],
+   "consequence": "Titre « le Légendaire ». Le Monde des Dragons reste à explorer (suite).",
+   "source": "jeu3d MISSIONS.q072",
+   "arc": 15,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q071",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  }
+ ]
+}

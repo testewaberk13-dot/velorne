@@ -1,0 +1,168 @@
+{
+ "arc": 13,
+ "titre": "La Citadelle de Malvorak",
+ "dialogues": [
+  {
+   "id": "a13_edran",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Rapporte les faits. Ne les arrange pas pour en faire un récit héroïque. La Citadelle mérite mieux qu'une légende."
+    }
+   },
+   "fonction": "Bible 13.02."
+  },
+  {
+   "id": "a13_kaelor",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Kaelor, chevalier repenti",
+     "texte": "Je vous guiderai jusqu'aux abords. Je ne demanderai pas pardon pour ce que j'ai fait.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Kaelor, chevalier repenti",
+     "texte": "Je peux expliquer pourquoi j'ai obéi. Je ne peux pas prétendre que cela efface ce que j'ai fait."
+    }
+   },
+   "fonction": "Bible 13.03 et réplique repère. Dans le jeu, Kaelor est « libéré à sa chute » : sa fiche suit désormais la Bible (CHOIX n° 96)."
+  },
+  {
+   "id": "a13_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": false,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Les preuves des sceaux et de la Couronne mènent toutes à la Citadelle.",
+     "choix": [
+      {
+       "label": "Je pars.",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "a13_depart"
+        }
+       ]
+      },
+      {
+       "label": "Pas encore.",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a13_aldaran",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Esprit d'Aldaran",
+     "texte": "Un royaume ne se juge pas seulement à ce qu'il a bâti, mais à ceux qu'il a laissés derrière ses murs.",
+     "choix": [
+      {
+       "label": "Qu'est-il arrivé à la Citadelle ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Esprit d'Aldaran",
+     "texte": "J'ai pris des décisions pendant une crise. Certaines conséquences m'ont échappé. Je ne me présente ni comme un saint, ni comme un tyran. Juge mes actes un par un."
+    }
+   },
+   "fonction": "Réplique repère d'Aldaran (bible) et 13.26-13.30 : souvenirs limités."
+  },
+  {
+   "id": "a13_oui",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Malvorak",
+     "texte": "Je n'étais… que le premier… à dire oui…",
+     "choix": [
+      {
+       "label": "Oui à quoi ? À qui ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Malvorak",
+     "texte": "…",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Kaelor, chevalier repenti",
+     "texte": "Nous avons gagné. Et la seule question qui compte vient de commencer."
+    }
+   },
+   "fonction": "Citation source (jeu3d BOSS_LINKS.boss_malvorak, reprise par la Bible) ; l'auteur de la proposition reste non nommé (Bible 13.47)."
+  },
+  {
+   "id": "a13_rapport",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Que me rapportes-tu ? Je n'effacerai pas les contradictions pour faire une version plus facile à raconter.",
+     "choix": [
+      {
+       "label": "Les récits bruts",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a13_rapport",
+         "v": "recits"
+        }
+       ]
+      },
+      {
+       "label": "Une chronologie prudente",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a13_rapport",
+         "v": "chronologie"
+        }
+       ]
+      },
+      {
+       "label": "Un dossier critique",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a13_rapport",
+         "v": "critique"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 13.51-13.55."
+  }
+ ],
+ "noms": {}
+}

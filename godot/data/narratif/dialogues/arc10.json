@@ -1,0 +1,71 @@
+{
+ "arc": 10,
+ "titre": "La jungle ne pardonne pas l'orgueil",
+ "dialogues": [
+  {
+   "id": "a10_vaelys",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Je ne ferme pas cette route pour te défier. Je la ferme parce que je sais ce qu'elle coûte à ceux qui y tombent."
+    }
+   }
+  },
+  {
+   "id": "a10_thalwen",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Thalwen, druide de la canopée",
+     "texte": "Soigner ne veut pas dire promettre que tout disparaîtra. Ça veut dire donner au corps une chance de continuer."
+    }
+   }
+  },
+  {
+   "id": "a10_rhogar",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Rhogar l'herboriste",
+     "texte": "Un piège ne choisit pas sa victime. Celui qui le pose doit répondre de ce qu'il ne contrôle plus."
+    }
+   },
+   "fonction": "Rhogar est herboriste dans le jeu ; il mène les patrouilles dans la Bible (CHOIX n° 94)."
+  },
+  {
+   "id": "a10_conseil",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Zones protégées, couloirs de patrouille. Ce sont les habitants qui décident, pas toi, pas moi.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Thalwen, druide de la canopée",
+     "texte": "Voici les plantes à ne pas confondre avec celles des plaines.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Merci. La jungle n'est pas sans danger pour autant."
+    }
+   },
+   "fonction": "Bible 10.51-10.59."
+  }
+ ],
+ "noms": {}
+}

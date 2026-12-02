@@ -13,6 +13,7 @@ func talk(n: P2Npc) -> void:
 	n.face(w.hero.global_position)
 	# N1 : la saga parle en premier quand une étape de quête ou une scène narrative vise ce PNJ
 	if w.saga and w.saga.talk_scene(n): return
+	if n.has_meta("talk") and w.saga and w.saga.talk_late(n): return   # N2 : PNJ des régions (offres et répliques de la saga)
 	if n.has_meta("talk"): (n.get_meta("talk") as Callable).call(); return   # P4 : voyageurs et caravaniers des routes
 	var q: P2IntroQuest = w.quest
 	if not n.vdef.is_empty():

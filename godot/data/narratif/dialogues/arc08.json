@@ -1,0 +1,92 @@
+{
+ "arc": 8,
+ "titre": "L'or n'efface pas les dettes",
+ "dialogues": [
+  {
+   "id": "a8_samir",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Samir, intendant des Blés",
+     "texte": "Un chiffre faux peut ruiner une famille aussi sûrement qu'une lame. Alors on vérifie avant d'accuser."
+    }
+   }
+  },
+  {
+   "id": "a8_iseria",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Iséria, oracle des défis",
+     "texte": "Tu peux gagner le duel et perdre le respect des gens. Ici, on regarde aussi ce que tu fais quand l'arbitre détourne les yeux."
+    }
+   }
+  },
+  {
+   "id": "a8_rhovan",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Rhovan, marchand des routes",
+     "texte": "Une prime se compte en pièces. Une décision, elle, se compte parfois en saisons."
+    }
+   }
+  },
+  {
+   "id": "a8_registre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Samir, intendant des Blés",
+     "texte": "Registre commun, reçus individuels, ou contrôle tournant des convois. Aucune solution n'est parfaite.",
+     "choix": [
+      {
+       "label": "Un registre commun",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a8_registre",
+         "v": "commun"
+        }
+       ]
+      },
+      {
+       "label": "Des reçus individuels",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a8_registre",
+         "v": "recus"
+        }
+       ]
+      },
+      {
+       "label": "Un contrôle tournant",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a8_registre",
+         "v": "tournant"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 8.51-8.55 : les habitants décident ; le joueur expose les preuves."
+  }
+ ],
+ "noms": {}
+}

@@ -1,0 +1,44 @@
+{
+ "arc": 15,
+ "titre": "Les trois lumières et les cinq épreuves",
+ "dialogues": [
+  {
+   "id": "a15_odran",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Kaelen, Maître Ren, et les autres ont fait leur travail. Je ne prends la place de personne.",
+     "choix": [
+      {
+       "label": "Pourquoi n'être pas venu plus tôt ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Parce que les épreuves ne servent à rien avant d'avoir vu le monde. Les épreuves ne sont pas là pour faire de toi un maître des autres. Elles doivent t'apprendre à te gouverner toi-même."
+    }
+   },
+   "fonction": "Bible 15.21-15.25 et réplique repère d'Odran."
+  },
+  {
+   "id": "a15_gardien",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un gardien",
+     "texte": "Tu as trouvé le passage. Il te reste à comprendre pourquoi tu voulais le franchir."
+    }
+   }
+  }
+ ],
+ "noms": {}
+}

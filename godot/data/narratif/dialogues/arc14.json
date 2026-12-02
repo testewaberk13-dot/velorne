@@ -1,0 +1,157 @@
+{
+ "arc": 14,
+ "titre": "Le Pacte des peuples libres",
+ "dialogues": [
+  {
+   "id": "a14_convocation",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Les régions qui ont accepté de partager leurs témoignages peuvent se rencontrer. Tu ne seras ni souverain, ni chef de coalition. Témoin, et intermédiaire.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Édran, archiviste",
+     "texte": "Si nous supprimons les contradictions, nous ne sauvons pas l'histoire. Nous fabriquons un mensonge plus propre."
+    }
+   },
+   "fonction": "Bible 14.01-14.05 et réplique repère d'Édran."
+  },
+  {
+   "id": "a14_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": false,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Il est temps de réunir les peuples.",
+     "choix": [
+      {
+       "label": "J'y vais.",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "a14_convocation"
+        }
+       ]
+      },
+      {
+       "label": "Plus tard.",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a14_termes",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Une représentante",
+     "texte": "Tous les fragments doivent être centralisés. Sinon, la prochaine catastrophe nous trouvera divisés.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un représentant",
+     "texte": "Je ne confierai pas une relique à une autorité unique. Plus jamais.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Le rival",
+     "texte": "Moi, je soutiens une mesure plus dure. Tu appelles cela justice parce que tu n'as pas reçu la même blessure.",
+     "choix": [
+      {
+       "label": "Proposer des observateurs régionaux et des copies réparties",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a14_termes",
+         "v": "reparti"
+        }
+       ]
+      },
+      {
+       "label": "Soutenir la centralisation",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a14_termes",
+         "v": "central"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 14.06-14.15 ; réplique repère du rival (bible)."
+  },
+  {
+   "id": "a14_morwen",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Morwen, veilleuse du Voile",
+     "texte": "Une borne n'est pas une frontière à conquérir. C'est parfois le dernier avertissement avant qu'on perde quelqu'un."
+    }
+   }
+  },
+  {
+   "id": "a14_vaelor",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Vaelor le Déchu",
+     "texte": "Il m'a promis de me rendre mon nom…",
+     "choix": [
+      {
+       "label": "Qui ? Qui t'a promis ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Vaelor le Déchu",
+     "texte": "…"
+    }
+   },
+   "fonction": "Citation source (jeu3d BOSS_LINKS.boss_ombres) ; aucune identité révélée (Bible 14.38)."
+  },
+  {
+   "id": "a14_lumieres",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Selyne, la vieille voyante",
+     "texte": "Trois lumières. Dans la glace. Dans le sang du sable. Parmi des étoiles qui ne sont pas les nôtres.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Selyne, la vieille voyante",
+     "texte": "Ne me crois pas. Va voir. Les lumières ne donnent pas les réponses : elles montrent où commencer à regarder."
+    }
+   },
+   "fonction": "Bible 14.56-14.57 ; vision source jeu3d Q062."
+  }
+ ],
+ "noms": {}
+}

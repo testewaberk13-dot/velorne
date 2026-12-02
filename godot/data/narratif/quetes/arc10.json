@@ -1,0 +1,466 @@
+{
+ "arc": 10,
+ "titre": "La jungle ne pardonne pas l'orgueil",
+ "quetes": [
+  {
+   "id": "a10_cueilleurs",
+   "titre": "Les cueilleurs absents",
+   "donneur": [
+    "Vaëlys, éclaireuse de Sangvert"
+   ],
+   "offre": "Un groupe de cueilleurs n'est pas rentré. Suis leurs rubans. Et respecte mes sentiers fermés.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Écouter Vaëlys",
+     "dialogue": "a10_vaelys"
+    },
+    {
+     "type": "go",
+     "at": [
+      30,
+      230
+     ],
+     "r": 4.0,
+     "texte": "Suivre les rubans des cueilleurs",
+     "trouve": "Un panier renversé, des plantes encore fraîches. Une voix répond depuis une plateforme.",
+     "lieu": "Suivre les rubans des cueilleurs"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "serpent_jungle"
+     ],
+     "n": 3,
+     "texte": "Dégager l'accès à la plateforme",
+     "apparition": {
+      "at": [
+       28,
+       232
+      ],
+      "kind": "serpent_jungle"
+     }
+    }
+   ],
+   "source": "Bible 10.06-10.15",
+   "arc": 10,
+   "runtime": "narr",
+   "niveau": 38,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q033",
+   "titre": "Le chant des panthères",
+   "donneur": [
+    "Vaëlys, éclaireuse de Sangvert"
+   ],
+   "offre": "Les panthères d'ombre ont perdu la raison. Apaise-en <b>5</b> (de force).",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "panthere"
+     ],
+     "n": 5,
+     "texte": "Les panthères d'ombre ont perdu la raison. Apaise-en <b>5</b> (de force).",
+     "apparition": {
+      "at": [
+       70,
+       265
+      ],
+      "kind": "panthere"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1200,
+      "xp": 1800,
+      "items": [
+       [
+        "potion",
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q033",
+   "arc": 10,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "q035",
+   "titre": "La clochette du nid",
+   "niveau": 38,
+   "donneur": [
+    "Rhogar l'herboriste"
+   ],
+   "offre": "Regarde cette bête : une marque de collier sur le cou. Quelqu'un les a apprivoisées, puis abandonnées. Cherche le <b>nid des panthères</b>, au sud-est de la jungle, et l'<b>idole aux yeux de jade</b>. Puis parle à <b>Vaëlys</b>.",
+   "contexte": "Les panthères d'ombre de Sangvert attaquent sans raison. Rhogar pense qu'elles n'ont pas toujours été sauvages.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      76,
+      272
+     ],
+     "r": 4.0,
+     "texte": "Trouver le nid des panthères, au sud-est de la jungle",
+     "trouve": "Le collier à clochette porte une inscription : « Pour Sylva, qui reviendra ».",
+     "lieu": "Le nid des panthères"
+    },
+    {
+     "type": "go",
+     "at": [
+      22,
+      232
+     ],
+     "r": 4.0,
+     "texte": "Examiner l'idole aux yeux de jade",
+     "trouve": "Sous les écailles glissées dans les orbites, une clochette identique, bouchée à la cire noire.",
+     "lieu": "L'idole aux yeux de jade"
+    },
+    {
+     "type": "talk",
+     "cible": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Interroger Vaëlys, au camp de Sangvert",
+     "dit": "Sylva… une gardienne du Vivant, partie il y a des années. Les panthères l'attendent encore. Quelqu'un a bouché leur clochette : sans son tintement, elles ne reconnaissent plus personne. On peut peut-être les apaiser."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1600,
+      "xp": 4400,
+      "items": [
+       [
+        "potion",
+        3
+       ]
+      ],
+      "rel": [
+       "Rhogar l'herboriste",
+       60
+      ],
+      "rep": [
+       "vivant",
+       120
+      ]
+     }
+    },
+    {
+     "log": "Vaëlys propose de tenter d'apaiser les panthères.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Ouvre « Celle qui attend ».",
+   "source": "jeu3d MISSIONS.q035",
+   "arc": 10,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     },
+     {
+      "quest": "a10_cueilleurs",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a10_plantes",
+   "titre": "Thalwen et les plantes",
+   "donneur": [
+    "Thalwen, druide de la canopée"
+   ],
+   "offre": "Trois espèces, à reconnaître par ce qu'on voit. Laisse une part sur place pour la repousse.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      55,
+      250
+     ],
+     "r": 4.0,
+     "texte": "Récolter les plantes saines"
+    },
+    {
+     "type": "talk",
+     "cible": "Thalwen, druide de la canopée",
+     "texte": "Rapporter la récolte à Thalwen",
+     "dialogue": "a10_thalwen"
+    }
+   ],
+   "source": "Bible 10.21-10.25",
+   "arc": 10,
+   "runtime": "narr",
+   "niveau": 39,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     },
+     {
+      "quest": "q035",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q036",
+   "titre": "Celle qui attend",
+   "niveau": 39,
+   "donneur": [
+    "Vaëlys, éclaireuse de Sangvert"
+   ],
+   "offre": "J'ai gratté la cire : la clochette tinte de nouveau. Apporte-moi <b>3 herbes médicinales</b> pour l'encens, puis va au <b>nid</b> et fais-la tinter. Si j'ai raison, elles viendront à toi — sans griffes.",
+   "contexte": "Une clochette nettoyée et des herbes apaisantes pourraient rendre aux panthères leur calme, sans combat.",
+   "etapes": [
+    {
+     "type": "wait",
+     "quand": {
+      "fact": "item_gte",
+      "arg": [
+       "herbe",
+       3
+      ]
+     },
+     "texte": "Réunir 3 herbes médicinales pour l'encens"
+    },
+    {
+     "type": "go",
+     "at": [
+      76,
+      272
+     ],
+     "r": 4.0,
+     "texte": "Retourner au nid et faire tinter la clochette",
+     "trouve": "La clochette tinte. Un long silence… puis une panthère sort des fougères, s'approche, et pose sa tête contre ta main.",
+     "lieu": "Le nid des panthères"
+    },
+    {
+     "type": "talk",
+     "cible": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Revenir voir Vaëlys",
+     "dit": "Elles se sont couchées autour du nid, comme avant. Tu viens de faire ce que les Gardiens du Vivant cherchaient depuis des années. Sylva serait fière."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2400,
+      "xp": 6000,
+      "items": [
+       [
+        "eclat_exception",
+        1
+       ]
+      ],
+      "rel": [
+       "Vaëlys, éclaireuse de Sangvert",
+       80
+      ],
+      "rep": [
+       "vivant",
+       200
+      ],
+      "ws": "pantheres_apaisees"
+     }
+    },
+    {
+     "log": "Les panthères redeviennent paisibles autour du nid.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Fin de l'arc « Créatures et liens » (première partie).",
+   "source": "jeu3d MISSIONS.q036",
+   "arc": 10,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     },
+     {
+      "quest": "a10_plantes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a10_pieges",
+   "titre": "Le piège qui n'aurait pas dû être là",
+   "donneur": [
+    "Rhogar l'herboriste"
+   ],
+   "offre": "Des pièges près d'un passage des habitants. Le chasseur blessé dit qu'il n'a pas posé ceux-là.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      45,
+      270
+     ],
+     "r": 4.0,
+     "texte": "Désamorcer la ligne de pièges",
+     "trouve": "Plusieurs pièges ont été déplacés après la crue. La piste de leur auteur reste incomplète.",
+     "lieu": "Désamorcer la ligne de pièges"
+    },
+    {
+     "type": "talk",
+     "cible": "Rhogar l'herboriste",
+     "texte": "Rapporter à Rhogar",
+     "dialogue": "a10_rhogar"
+    },
+    {
+     "type": "go",
+     "at": [
+      20,
+      260
+     ],
+     "r": 4.0,
+     "texte": "Explorer les ruines sous les racines",
+     "trouve": "Une inscription fragmentaire évoque « un passage » et « une veille ». Le sujet de la phrase manque. Thalwen refuse de deviner.",
+     "lieu": "Explorer les ruines sous les racines"
+    }
+   ],
+   "source": "Bible 10.36-10.50",
+   "arc": 10,
+   "runtime": "narr",
+   "niveau": 40,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     },
+     {
+      "quest": "q036",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q034",
+   "titre": "La reine-serpent",
+   "donneur": [
+    "Vaëlys, éclaireuse de Sangvert"
+   ],
+   "offre": "<b>Ssyrath</b> règne sur le sud-ouest de la jungle. Les Gardiens du Vivant veulent qu'on l'arrête.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_jungle"
+     ],
+     "n": 1,
+     "texte": "<b>Ssyrath</b> règne sur le sud-ouest de la jungle. Les Gardiens du Vivant veulent qu'on l'arrête."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2600,
+      "xp": 4300,
+      "items": [
+       [
+        "mithril",
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q034",
+   "arc": 10,
+   "runtime": "narr",
+   "niveau": 40,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     },
+     {
+      "quest": "a10_pieges",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a10_conseil",
+   "titre": "Le conseil vert",
+   "donneur": [
+    "Vaëlys, éclaireuse de Sangvert"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Vaëlys, éclaireuse de Sangvert",
+     "texte": "Assister au conseil vert",
+     "dialogue": "a10_conseil"
+    }
+   ],
+   "arc": 10,
+   "runtime": "narr",
+   "niveau": 41,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc09_termine"
+     },
+     {
+      "quest": "q034",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc10_termine"
+    },
+    {
+     "log": "Arc 10 terminé : La jungle ne pardonne pas l'orgueil.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 10 terminé — La jungle ne pardonne pas l'orgueil"
+    }
+   ]
+  }
+ ]
+}

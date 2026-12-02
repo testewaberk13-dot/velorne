@@ -80,3 +80,6 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 
 ## N1 — Socle narratif (02/12/2026)
 - Branche `godot/n01-socle-narratif` : moteur narratif piloté par données, arc 1 jouable (scènes de la Bible, Q057, Q058, Q061, Q064, Q059, Q060, A1-FIN), structure des 17 arcs dans `narratif/`. Suite complète : 371/371. Rapport : `echanges/rapports/NARRATIF/N1_SOCLE_NARRATIF_ARC01.md`.
+
+## N2 — Arcs 2 à 17 (02/12/2026)
+- Même branche : arcs 2-17 construits dans le moteur narratif (123 quêtes, 89 dialogues, 3 événements), saga jouable par le moteur jusqu'à la conclusion. Suite complète : 376/376. Rapport : `echanges/rapports/NARRATIF/N2_ARCS_02_17.md`. Testé en automatique seulement, pas en main.

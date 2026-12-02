@@ -1,0 +1,512 @@
+{
+ "arc": 8,
+ "titre": "L'or n'efface pas les dettes",
+ "quetes": [
+  {
+   "id": "a8_comptes",
+   "titre": "Samir et les comptes",
+   "donneur": [
+    "Samir, intendant des Blés"
+   ],
+   "offre": "Les stocks annoncés et les stocks livrés ne correspondent pas. Compare les reçus avec les ballots.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      150,
+      175
+     ],
+     "r": 4.0,
+     "texte": "Inspecter le convoi arrêté",
+     "trouve": "Roues brisées, sacs éventrés. Rien ne prouve à lui seul une attaque organisée.",
+     "lieu": "Inspecter le convoi arrêté"
+    },
+    {
+     "type": "talk",
+     "cible": "Samir, intendant des Blés",
+     "texte": "Rapporter à Samir",
+     "dialogue": "a8_samir"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Une erreur de pesée corrigée publiquement ; un second écart reste inexpliqué.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible 8.01-8.10",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 31,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a8_familles",
+   "titre": "Nahlia et les familles",
+   "donneur": [
+    "Nahlia la marchande"
+   ],
+   "offre": "Des médicaments et des pièces agricoles pour un relais isolé, avant la tempête. Les familles ne sont pas un décor : elles ont besoin de ça.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      110,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Livrer le relais isolé",
+     "trouve": "Les familles prennent les colis. La gratitude est mesurée, individuelle.",
+     "lieu": "Livrer le relais isolé"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_dore"
+     ],
+     "n": 3,
+     "texte": "Protéger la route du retour",
+     "apparition": {
+      "at": [
+       115,
+       195
+      ],
+      "kind": "loup_dore"
+     }
+    }
+   ],
+   "source": "Bible 8.11-8.15",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 31,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     },
+     {
+      "quest": "a8_comptes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a8_relais",
+   "titre": "Odo et le relais fermé",
+   "donneur": [
+    "Odo, éleveur des Plaines"
+   ],
+   "offre": "Mon relais est barré depuis les vols de nuit. Trouve ce qui se passe.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      144,
+      152
+     ],
+     "r": 4.0,
+     "texte": "Relever les traces autour des écuries",
+     "trouve": "Une partie des pertes vient d'animaux attirés par les réserves. Une autre a été déplacée par un employé qui voulait éviter une saisie injuste.",
+     "lieu": "Relever les traces autour des écuries"
+    },
+    {
+     "type": "choice",
+     "cible": "Odo, éleveur des Plaines",
+     "cle": "a8_employe",
+     "question": "L'employé a caché des biens pour éviter une saisie. Ce n'est pas un vol pour s'enrichir.",
+     "options": [
+      [
+       "Le défendre devant Odo",
+       "defendre",
+       "Le relais rouvre avec un inventaire partagé."
+      ],
+      [
+       "Laisser Odo trancher",
+       "odo",
+       "Odo le garde, sous surveillance."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 8.16-8.20",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 32,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     },
+     {
+      "quest": "a8_familles",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q025",
+   "titre": "Routes sûres",
+   "donneur": [
+    "Samir, intendant des Blés"
+   ],
+   "offre": "Les brigands rançonnent nos convois. Élimines-en <b>8</b>.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 8,
+     "texte": "Les brigands rançonnent nos convois. Élimines-en <b>8</b>.",
+     "apparition": {
+      "at": [
+       160,
+       190
+      ],
+      "kind": "brigand"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 800,
+      "xp": 1200,
+      "items": [
+       [
+        "potion",
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q025",
+   "arc": 8,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a8_tournoi",
+   "titre": "Le tournoi d'Iséria",
+   "donneur": [
+    "Iséria, oracle des défis"
+   ],
+   "offre": "Précision, déplacement, duel contrôlé. Les règles sont affichées. Tu peux perdre sans que rien ne s'arrête.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Iséria, oracle des défis",
+     "texte": "S'inscrire auprès d'Iséria",
+     "dialogue": "a8_iseria"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 3,
+     "texte": "Remporter les manches (adversaires d'entraînement)",
+     "apparition": {
+      "at": [
+       150,
+       182
+      ],
+      "kind": "brigand"
+     }
+    }
+   ],
+   "source": "Bible 8.26-8.30",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 32,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a8_carte",
+   "titre": "Theryn et la piste falsifiée",
+   "donneur": [
+    "Theryn, maître de l'Arène"
+   ],
+   "offre": "Cette carte accuse un groupe de voyageurs. Compare l'encre et les dates avant de me croire.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Samir, intendant des Blés",
+     "texte": "Comparer la carte aux reçus de Samir",
+     "dit": "Les reçus disent autre chose. Cette annotation a été ajoutée après les faits."
+    },
+    {
+     "type": "talk",
+     "cible": "Theryn, maître de l'Arène",
+     "texte": "Revenir voir Theryn",
+     "dit": "J'ai vu ce que j'ai vu. Les conclusions d'un autre, je ne les signe pas."
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Une carte falsifiée pour détourner les soupçons. L'auteur reste inconnu.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible 8.31-8.35",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 33,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     },
+     {
+      "quest": "a8_relais",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a8_bete",
+   "titre": "La bête des herbes hautes",
+   "donneur": [
+    "Rhovan, marchand des routes"
+   ],
+   "offre": "Une grande bête suit les troupeaux. Mon contrat : protéger les éleveurs, éviter les civils, rapporter une preuve.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "loup_dore"
+     ],
+     "n": 1,
+     "texte": "Affronter la bête des herbes hautes (forme provisoire)",
+     "apparition": {
+      "at": [
+       170,
+       160
+      ],
+      "kind": "loup_dore"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Rhovan, marchand des routes",
+     "texte": "Revenir voir Rhovan",
+     "dialogue": "a8_rhovan"
+    }
+   ],
+   "source": "Bible 8.36-8.40 (PROPOSITION de monstre)",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 33,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "q026",
+   "titre": "La couronne de paille",
+   "donneur": [
+    "Samir, intendant des Blés"
+   ],
+   "offre": "<b>Bralok</b>, qui se dit roi des brigands, campe au sud-est des plaines. Mets fin à son règne.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_plaines"
+     ],
+     "n": 1,
+     "texte": "<b>Bralok</b>, qui se dit roi des brigands, campe au sud-est des plaines. Mets fin à son règne."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1900,
+      "xp": 3100,
+      "items": [
+       [
+        "mithril",
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q026",
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 34,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     },
+     {
+      "quest": "a8_carte",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q031",
+   "titre": "La route du sel",
+   "niveau": 34,
+   "donneur": [
+    "Kharim le caravanier"
+   ],
+   "offre": "Il manque un sac sur cinq à chaque convoi. Pas de pillards, pas de traces. Va au <b>puits de sel</b>, puis au <b>moulin brûlé</b> des Plaines d'Or, et demande à <b>Samir</b> ce qui arrive à ses convois. Moi, je ne quitte pas mes chameaux.",
+   "contexte": "Le sel de l'oasis, le blé des plaines et le fer des monts voyagent sur la même route. Depuis peu, les convois arrivent incomplets.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      120,
+      232
+     ],
+     "r": 4.0,
+     "texte": "Examiner le puits de sel de l'oasis",
+     "trouve": "Des traces de roues récentes, et un jeton de bois gravé « Péage — 1 sac ».",
+     "lieu": "Le puits de sel"
+    },
+    {
+     "type": "go",
+     "at": [
+      120,
+      160
+     ],
+     "r": 4.0,
+     "texte": "Examiner le moulin brûlé des Plaines d'Or",
+     "trouve": "Un autre jeton, identique, cloué sous la couronne de paille de Bralok.",
+     "lieu": "Le moulin brûlé"
+    },
+    {
+     "type": "talk",
+     "cible": "Samir, intendant des Blés",
+     "texte": "Interroger Samir, au Hameau des Blés",
+     "dit": "Ces jetons ? Nos convoyeurs en reçoivent au <b>col des Monts de Fer</b>. Un certain « Collecteur » y a dressé une barrière. Il prétend agir au nom de Haldor. Je n'y crois pas une seconde."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2000,
+      "xp": 5200,
+      "items": [
+       [
+        "potion",
+        4
+       ]
+      ],
+      "rel": [
+       "Kharim le caravanier",
+       60
+      ],
+      "rep": [
+       "garde",
+       100
+      ]
+     }
+    },
+    {
+     "log": "La piste mène au col des Monts de Fer.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Haldor propose « Le péage de fer ».",
+   "source": "jeu3d MISSIONS.q031",
+   "arc": 8,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a8_registre",
+   "titre": "Le choix du registre",
+   "donneur": [
+    "Samir, intendant des Blés"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Samir, intendant des Blés",
+     "texte": "Présenter les preuves au conseil",
+     "dialogue": "a8_registre"
+    }
+   ],
+   "arc": 8,
+   "runtime": "narr",
+   "niveau": 34,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc07_termine"
+     },
+     {
+      "quest": "q026",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc08_termine"
+    },
+    {
+     "log": "Arc 8 terminé : L'or n'efface pas les dettes.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 8 terminé — L'or n'efface pas les dettes"
+    }
+   ]
+  }
+ ]
+}

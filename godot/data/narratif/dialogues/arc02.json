@@ -1,0 +1,213 @@
+{
+ "arc": 2,
+ "titre": "Les sables qui se souviennent",
+ "dialogues": [
+  {
+   "id": "a2_paquet",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Ce ne sont que des copies. L'original reste ici : un registre ne voyage pas, il témoigne.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Édran, archiviste",
+     "texte": "Compare les pages avec ce que tu verras là-bas. Jamais interprétées trop vite. Promets-le-moi.",
+     "choix": [
+      {
+       "label": "Promis.",
+       "va": "n2"
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Édran, archiviste",
+     "texte": "Alors va. Et écris-moi ce que tu as vu, pas ce que tu as entendu dire."
+    }
+   },
+   "fonction": "Bible 2.03 — Le paquet d'Édran.",
+   "fin_effets": [
+    {
+     "set": "a2_paquet_edran"
+    }
+   ]
+  },
+  {
+   "id": "a2_nadir",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Nadir, chef caravanier",
+     "texte": "Je connais le désert. Ça ne veut pas dire que je le commande. Si je te dis de t'arrêter, regarde d'abord le sol.",
+     "choix": [
+      {
+       "label": "Combien de jours jusqu'à Arkhan ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Nadir, chef caravanier",
+     "texte": "Autant que le vent voudra. Je ne promets pas d'arriver vite. Je promets d'arriver."
+    }
+   },
+   "fonction": "Bible 2.07 — Nadir, le guide ; réplique repère (bible)."
+  },
+  {
+   "id": "a2_route_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": false,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Édran, archiviste",
+     "texte": "Tu pars vers Arkhan ? Attends. J'ai préparé quelque chose pour toi.",
+     "choix": [
+      {
+       "label": "Je t'écoute.",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "a2_route"
+        }
+       ]
+      },
+      {
+       "label": "Plus tard.",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a2_zaira_eau",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Zaïra la marchande",
+     "texte": "Une outre vide, c'est un problème. Une règle injuste, c'est un problème qui se répète. Aide-moi à éviter les deux."
+    }
+   },
+   "fonction": "Bible, réplique repère de Zaïra."
+  },
+  {
+   "id": "a2_hakim",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Hakim le forgeron",
+     "texte": "Je peux te dire comment elle a été gravée. Je ne peux pas te dire qui l'a tenue. Ce sont deux questions différentes."
+    }
+   }
+  },
+  {
+   "id": "a2_oraz",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Oraz, dresseur de bêtes",
+     "texte": "Tu as des fragments. Ne les transforme pas en verdict parce que tu veux une réponse."
+    }
+   }
+  },
+  {
+   "id": "a2_nadir_blesse",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Nadir, chef caravanier",
+     "texte": "Ce n'est rien. J'ai couvert un enfant, c'est tout.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Nadir, chef caravanier",
+     "texte": "J'ai déjà mal conduit une expédition. Je ne cherche pas à me faire pardonner. J'ai appris à reconnaître mes limites. Aujourd'hui, elles saignent un peu."
+    }
+   },
+   "fonction": "Bible 2.22 et 2.59 — l'erreur de Nadir, sa blessure."
+  },
+  {
+   "id": "a2_reserves",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Zaïra la marchande",
+     "texte": "Gouverner une ressource rare, c'est souvent choisir qui sera déçu. Ne fais pas de moi un mentor infaillible : je me trompe aussi.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Tarek, garde caravanier",
+     "texte": "Une caravane de matériel a été vue vers les cols de Givrenuit. Même caisses. Même silence.",
+     "choix": [
+      {
+       "label": "Alors c'est là que je vais.",
+       "va": "n2"
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Tarek, garde caravanier",
+     "texte": "Prends une copie des relevés. L'original reste à Arkhan : ce sont leurs archives, pas les nôtres."
+    }
+   },
+   "fonction": "Bible 2.61 à 2.66 — réserves communes, départ, route vers Givrenuit."
+  },
+  {
+   "id": "a2_zaira_choix_zaira",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "Zaïra la marchande"
+   ],
+   "quand": {
+    "choice": "a2_eau",
+    "is": "zaira"
+   },
+   "priorite": 5,
+   "lignes": [
+    "Chaque gorgée est notée. Personne ne m'aime pour ça. Personne ne meurt de soif non plus."
+   ]
+  },
+  {
+   "id": "a2_nadir_apres",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "Nadir, chef caravanier"
+   ],
+   "quand": {
+    "flag": "arc02_termine"
+   },
+   "priorite": 5,
+   "lignes": [
+    "La route est longue jusqu'aux cols. Regarde le sol avant de regarder l'horizon."
+   ]
+  }
+ ],
+ "noms": {}
+}

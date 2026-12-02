@@ -1,0 +1,384 @@
+{
+ "arc": 11,
+ "titre": "Les mirages ont une mémoire",
+ "quetes": [
+  {
+   "id": "a11_canal",
+   "titre": "Ilyane et la source",
+   "donneur": [
+    "Ilyane, gardienne de l'oasis"
+   ],
+   "offre": "Le débit du canal a baissé. Suis l'eau jusqu'à la vanne.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      150,
+      235
+     ],
+     "r": 4.0,
+     "texte": "Dégager la vanne ensablée",
+     "trouve": "La vanne a été manipulée récemment. Rien ne dit par qui.",
+     "lieu": "Dégager la vanne ensablée"
+    },
+    {
+     "type": "talk",
+     "cible": "Ilyane, gardienne de l'oasis",
+     "texte": "Rapporter à Ilyane",
+     "dialogue": "a11_ilyane"
+    }
+   ],
+   "source": "Bible 11.06-11.10",
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 42,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a11_routes",
+   "titre": "Kharim et les routes mouvantes",
+   "donneur": [
+    "Kharim le caravanier"
+   ],
+   "offre": "Un cairn renversé, avant la nuit. Après, le vent aura tout effacé.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      170,
+      255
+     ],
+     "r": 4.0,
+     "texte": "Retrouver le cairn renversé"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "scorpion_mirage"
+     ],
+     "n": 3,
+     "texte": "Traverser la tempête de sable",
+     "apparition": {
+      "at": [
+       168,
+       252
+      ],
+      "kind": "scorpion_mirage"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Kharim le caravanier",
+     "texte": "Revenir voir Kharim",
+     "dialogue": "a11_kharim"
+    }
+   ],
+   "source": "Bible 11.11-11.15",
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 42,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     },
+     {
+      "quest": "a11_canal",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q027",
+   "titre": "Le sel et le sable",
+   "donneur": [
+    "Ilyane, gardienne de l'oasis"
+   ],
+   "offre": "Les scorpions des mirages attaquent la route du sel. Élimines-en <b>8</b>.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "scorpion_mirage"
+     ],
+     "n": 8,
+     "texte": "Les scorpions des mirages attaquent la route du sel. Élimines-en <b>8</b>.",
+     "apparition": {
+      "at": [
+       125,
+       235
+      ],
+      "kind": "scorpion_mirage"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1300,
+      "xp": 2000,
+      "items": [
+       [
+        "potion",
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q027",
+   "arc": 11,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a11_jarres",
+   "titre": "Les réserves disparues",
+   "donneur": [
+    "Ilyane, gardienne de l'oasis"
+   ],
+   "offre": "Des jarres ont disparu du dépôt. Les habitants accusent déjà les voyageurs.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      120,
+      232
+     ],
+     "r": 4.0,
+     "texte": "Inspecter le dépôt près du puits de sel",
+     "trouve": "Un tuyau fissuré a vidé une partie des réserves. Seules quelques jarres ont été déplacées, cachées par peur de la pénurie.",
+     "lieu": "Le puits de sel"
+    },
+    {
+     "type": "choice",
+     "cible": "Ilyane, gardienne de l'oasis",
+     "cle": "a11_jarres",
+     "question": "La personne qui a caché les jarres avait peur. Comment l'annoncer ?",
+     "options": [
+      [
+       "En privé",
+       "prive",
+       "Elle rend les jarres. La méfiance baisse un peu."
+      ],
+      [
+       "Devant le conseil",
+       "conseil",
+       "Elle avoue publiquement. Personne ne l'humilie ; personne n'oublie."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 11.16-11.20",
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 43,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     },
+     {
+      "quest": "a11_routes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a11_mirage",
+   "titre": "Le mirage au bassin",
+   "donneur": [
+    "Ilyane, gardienne de l'oasis"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      142,
+      240
+     ],
+     "r": 4.0,
+     "texte": "Observer le bassin au coucher du soleil",
+     "dialogue": "a11_mirage"
+    }
+   ],
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 43,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a11_cartes",
+   "titre": "La chambre des cartes",
+   "donneur": [
+    "Kharim le caravanier"
+   ],
+   "offre": "Le caravansérail silencieux garde des cartes. Relève-les, ne les emporte pas toutes.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      110,
+      270
+     ],
+     "r": 4.0,
+     "texte": "Entrer dans le caravansérail",
+     "trouve": "Une route a été volontairement omise d'une carte publique. Sur une autre, un symbole ressemble à un cercle brisé : ressemblance notée, origine non conclue.",
+     "lieu": "Entrer dans le caravansérail"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "momie_ancienne"
+     ],
+     "n": 3,
+     "texte": "Repousser ce qui hante le caravansérail",
+     "apparition": {
+      "at": [
+       112,
+       268
+      ],
+      "kind": "momie_ancienne"
+     }
+    }
+   ],
+   "source": "Bible 11.26-11.30, 11.41-11.45",
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 44,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     },
+     {
+      "quest": "a11_jarres",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q028",
+   "titre": "Le djinn qui ment",
+   "donneur": [
+    "Ilyane, gardienne de l'oasis"
+   ],
+   "offre": "<b>Azhar</b> fait boire aux voyageurs l'eau de ses mirages. Il se cache au sud-est de l'oasis.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_oasis"
+     ],
+     "n": 1,
+     "texte": "<b>Azhar</b> fait boire aux voyageurs l'eau de ses mirages. Il se cache au sud-est de l'oasis."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2800,
+      "xp": 4700,
+      "items": [
+       [
+        "eclat_exception",
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q028",
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 44,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     },
+     {
+      "quest": "a11_cartes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a11_conseil",
+   "titre": "La confrontation du conseil",
+   "donneur": [
+    "Ilyane, gardienne de l'oasis"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Ilyane, gardienne de l'oasis",
+     "texte": "Présenter les preuves au conseil",
+     "dialogue": "a11_conseil"
+    }
+   ],
+   "arc": 11,
+   "runtime": "narr",
+   "niveau": 45,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc10_termine"
+     },
+     {
+      "quest": "q028",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc11_termine"
+    },
+    {
+     "log": "Arc 11 terminé : Les mirages ont une mémoire.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 11 terminé — Les mirages ont une mémoire"
+    }
+   ]
+  }
+ ]
+}

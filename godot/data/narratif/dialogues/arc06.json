@@ -1,0 +1,99 @@
+{
+ "arc": 6,
+ "titre": "Les épaves n'ont pas oublié",
+ "dialogues": [
+  {
+   "id": "a6_nymea",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Nyméa, capitaine du port",
+     "texte": "En mer, la bravoure ne remplace pas une corde bien nouée."
+    }
+   }
+  },
+  {
+   "id": "a6_neria",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Néria, voyageuse",
+     "texte": "J'ai caché une route, pas vendu des vies. Tu peux me reprocher le silence. Ne m'invente pas un crime pour rendre ton enquête plus simple.",
+     "choix": [
+      {
+       "label": "Je te crois. Tu as protégé un témoin.",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a6_neria",
+         "v": "confiance"
+        },
+        {
+         "rel": "neria",
+         "d": 1
+        }
+       ]
+      },
+      {
+       "label": "Tu aurais dû le dire.",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a6_neria",
+         "v": "reproche"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a6_neria_promesse",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "Néria, voyageuse"
+   ],
+   "quand": {
+    "choice": "promesse_neria",
+    "is": "ne_pas_mentir"
+   },
+   "priorite": 4,
+   "lignes": [
+    "Tu m'avais promis de ne pas mentir, à Brumeval. Je n'ai pas oublié. Moi non plus, je ne te mens pas."
+   ]
+  },
+  {
+   "id": "a6_seraphel",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Corven le marin",
+     "texte": "Une note de route, coincée dans une boîte vide marquée du cercle brisé. Elle parle de Séraphel. Et d'une île noire, au sud-est.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Sira la charpentière",
+     "texte": "Voici la carte des courants. Plusieurs routes mènent à l'Archipel des Sirènes. Une seule est sûre en cette saison.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Nyméa, capitaine du port",
+     "texte": "Les routes de secours seront publiques. Les itinéraires commerciaux, non. Tu peux me le reprocher."
+    }
+   },
+   "fonction": "Bible 6.40-6.47 ; l'île noire et Séraphel restent conformes à l'indice du jeu (« le dernier gardien d'Aether désigne l'île noire au sud-est »)."
+  }
+ ],
+ "noms": {}
+}

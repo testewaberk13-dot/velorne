@@ -1,0 +1,690 @@
+{
+ "arc": 2,
+ "titre": "Les sables qui se souviennent",
+ "quetes": [
+  {
+   "id": "a2_route",
+   "titre": "La route d'Arkhan",
+   "donneur": [
+    "edran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "edran",
+     "texte": "Recevoir le paquet d'Édran",
+     "dialogue": "a2_paquet"
+    },
+    {
+     "type": "go",
+     "at": [
+      113,
+      38
+     ],
+     "r": 6,
+     "texte": "Rejoindre la caravane de Nadir, au camp d'Arkhan",
+     "dialogue": "a2_nadir"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "La caravane de Nadir accepte de te guider. Rien n'est promis, sauf d'arriver.",
+     "kind": "histoire"
+    }
+   ],
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 6,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     }
+    ]
+   },
+   "principale": true,
+   "dialogue_offre": "a2_route_offre"
+  },
+  {
+   "id": "a2_outres",
+   "titre": "Les outres perdues",
+   "donneur": [
+    "Nadir, chef caravanier"
+   ],
+   "offre": "Des pillards ont crevé nos outres et emporté le reste près de la caravane ensablée. Sans eau, personne ne repart. Ramène ce que tu peux.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "pillard"
+     ],
+     "n": 3,
+     "texte": "Chasser les pillards de la caravane ensablée",
+     "apparition": {
+      "at": [
+       132,
+       30
+      ],
+      "kind": "pillard"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      132,
+      30
+     ],
+     "r": 4.0,
+     "texte": "Récupérer les trois outres dispersées",
+     "trouve": "Des jarres brisées, des ossements de chameaux, un drapeau aux couleurs d'Arkhan à moitié enterré. Les pillards ne laissent jamais rien de valeur.",
+     "lieu": "La caravane ensablée"
+    },
+    {
+     "type": "talk",
+     "cible": "Zaïra la marchande",
+     "texte": "Rapporter les outres à Zaïra",
+     "dialogue": "a2_zaira_eau"
+    },
+    {
+     "type": "choice",
+     "cible": "Zaïra la marchande",
+     "cle": "a2_eau",
+     "question": "Trois outres. À qui vont-elles ?",
+     "options": [
+      [
+       "À la caravane de Nadir",
+       "caravane",
+       "Les voyageurs boiront ce soir. Les habitants s'en souviendront aussi."
+      ],
+      [
+       "Aux habitants du camp",
+       "habitants",
+       "Les familles ont soif depuis trois jours. La caravane devra rationner."
+      ],
+      [
+       "À Zaïra, pour une distribution contrôlée",
+       "zaira",
+       "« Une règle, pas un cadeau. » Zaïra note chaque gorgée."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 120,
+      "xp": 300
+     }
+    }
+   ],
+   "source": "Bible A2-01 (mission) ; récompense : PROPOSITION",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 7,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "a2_route",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a2_borne",
+   "titre": "La borne renversée",
+   "donneur": [
+    "Tarek, garde caravanier"
+   ],
+   "offre": "Une borne de la route a été retournée. Le vent ne retourne pas une pierre de ce poids. Va voir.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      124,
+      41
+     ],
+     "r": 4.0,
+     "texte": "Examiner la borne renversée",
+     "trouve": "La borne a été déplacée avec des outils : les marques sont nettes. Dessous, une petite plaque porte un motif incomplet : un cercle brisé.",
+     "lieu": "Examiner la borne renversée"
+    },
+    {
+     "type": "talk",
+     "cible": "Hakim le forgeron",
+     "texte": "Montrer la plaque à Hakim",
+     "dialogue": "a2_hakim"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "indice_plaque_borne"
+    },
+    {
+     "log": "Une plaque au cercle brisé sous la borne d'Arkhan. Le motif rappelle Brumeval ; rien ne prouve une même main.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A2-02",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 7,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "a2_outres",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a2_puits",
+   "titre": "Le fond du puits et la salle des jarres",
+   "donneur": [
+    "Nadir, chef caravanier"
+   ],
+   "offre": "Le puits du sud a le fond humide mais on ne l'atteint plus. Il nous faut savoir pourquoi l'eau baisse.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      142,
+      50
+     ],
+     "r": 4.0,
+     "texte": "Descendre au fond du puits asséché",
+     "trouve": "Un coffret de mesures et des outils rouillés : le niveau de l'eau a baissé peu à peu, des années durant. Rien n'en dit la cause.",
+     "lieu": "Descendre au fond du puits asséché"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "serpent_sable"
+     ],
+     "n": 4,
+     "texte": "Traverser la réserve souterraine (salle des jarres)",
+     "apparition": {
+      "at": [
+       160,
+       24
+      ],
+      "kind": "serpent_sable"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Nadir, chef caravanier",
+     "cle": "a2_butin",
+     "question": "Dans la réserve, un objet rare porte encore le nom de son propriétaire. Qu'en fais-tu ?",
+     "options": [
+      [
+       "Le garder",
+       "garder",
+       "Nadir ne dit rien. Il le note, pourtant."
+      ],
+      [
+       "Le remettre à la communauté",
+       "communaute",
+       "Zaïra le place dans la réserve commune."
+      ],
+      [
+       "Le rendre à son propriétaire",
+       "proprietaire",
+       "Une vieille caravanière le serre contre elle sans un mot."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 150,
+      "xp": 350
+     }
+    }
+   ],
+   "source": "Bible A2-03 et A2-04",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 8,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "a2_borne",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a2_bete",
+   "titre": "La bête des dunes rouges",
+   "donneur": [
+    "Oraz, dresseur de bêtes"
+   ],
+   "offre": "Une bête des dunes rouges suit les caravanes et change de profondeur dès qu'on la frappe. Je veux savoir ce qu'elle est avant qu'on la tue.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "guerrier_sable"
+     ],
+     "n": 1,
+     "texte": "Affronter la bête des dunes rouges (forme provisoire : modèle à créer)",
+     "apparition": {
+      "at": [
+       150,
+       60
+      ],
+      "kind": "guerrier_sable"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Oraz, dresseur de bêtes",
+     "cle": "a2_bete",
+     "question": "La bête est tombée. Les voyageurs veulent ses plaques ; d'autres disent qu'elle gardait son territoire.",
+     "options": [
+      [
+       "Prélever les plaques pour l'équipement",
+       "plaques",
+       "Hakim saura en faire quelque chose."
+      ],
+      [
+       "Laisser le corps aux dunes",
+       "laisser",
+       "Oraz hoche la tête : « Le désert reprendra ce qui est à lui. »"
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "xp": 400
+     }
+    }
+   ],
+   "source": "Bible A2-05 (chasse facultative) ; la créature est une PROPOSITION de la Bible, représentée par un ennemi existant",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 9,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a2_itineraires",
+   "titre": "Les trois itinéraires",
+   "donneur": [
+    "Zaïra la marchande"
+   ],
+   "offre": "Plusieurs convois ont disparu, sur des routes différentes. Je ne te parle pas de malédiction : je te demande une enquête qu'on puisse vérifier.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      132,
+      30
+     ],
+     "r": 4.0,
+     "texte": "Première route : la caravane ensablée",
+     "trouve": "Des caisses de fouille, vides. Les traces partent vers le nord.",
+     "lieu": "Première route : la caravane ensablée"
+    },
+    {
+     "type": "go",
+     "at": [
+      170,
+      12
+     ],
+     "r": 4.0,
+     "texte": "Deuxième route : la piste du nord",
+     "trouve": "Un campement de prospecteurs vide, outils rangés. Le départ semble organisé : aucune trace de lutte.",
+     "lieu": "Deuxième route : la piste du nord"
+    },
+    {
+     "type": "go",
+     "at": [
+      108,
+      60
+     ],
+     "r": 4.0,
+     "texte": "Troisième route : les relevés du sud",
+     "trouve": "Des relevés topographiques : on cherchait un accès sous les dunes. Une page manque, arrachée proprement.",
+     "lieu": "Troisième route : les relevés du sud"
+    },
+    {
+     "type": "talk",
+     "cible": "Oraz, dresseur de bêtes",
+     "texte": "Confronter Oraz",
+     "dialogue": "a2_oraz"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "a2_point_commun"
+    },
+    {
+     "log": "Les convois disparus transportaient tous du matériel de fouille.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A2-06",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 9,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "a2_puits",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a2_chambre",
+   "titre": "La chambre enfouie",
+   "donneur": [
+    "Tarek, garde caravanier"
+   ],
+   "offre": "J'ai retrouvé la page manquante dans un abri de patrouille. Quelqu'un l'avait cachée pour la protéger. Elle montre un ancien ouvrage sous les dunes.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      170,
+      45
+     ],
+     "r": 4.0,
+     "texte": "Descendre dans la chambre enfouie",
+     "trouve": "Des outils de relevé, une fresque trop érodée pour dire qui elle montre, et sur une pièce rapportée, un cercle brisé. Tu fais copier la fresque plutôt que de l'emporter.",
+     "lieu": "Descendre dans la chambre enfouie"
+    },
+    {
+     "type": "choice",
+     "cible": "Tarek, garde caravanier",
+     "cle": "a2_masque",
+     "question": "Une silhouette masquée arrache la plaque et s'enfuit par les toits du relais. Que fais-tu ?",
+     "options": [
+      [
+       "Poursuivre",
+       "poursuivre",
+       "Elle t'échappe. Tu gardes un lambeau de cape grise."
+      ],
+      [
+       "Protéger le témoin",
+       "temoin",
+       "Le témoin est sauf. Il a vu une main gantée, rien de plus."
+      ],
+      [
+       "Sécuriser la plaque restante",
+       "plaque",
+       "La moitié de la plaque est sauvée. L'autre est partie."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Quelqu'un a voulu récupérer un relevé précis. Rien ne prouve un chef unique.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A2-07 ; l'adversaire masqué reste non identifié (Bible 2.55)",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 10,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "a2_itineraires",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "saga_desert",
+   "titre": "Le sceau de Désert d'Arkhan",
+   "niveau": 10,
+   "donneur": [
+    "Nadir, chef caravanier"
+   ],
+   "offre": "Le <b>Sultan Zahrak</b> règne sur les dunes depuis qu'un étranger lui a offert un sceau noir. Il pille chaque caravane. Son palais est au cœur du désert, à l'est de l'oasis.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_sultan"
+     ],
+     "n": 1,
+     "texte": "Vaincre le sultan Zahrak, au palais en ruines"
+    },
+    {
+     "type": "talk",
+     "cible": "Nadir, chef caravanier",
+     "texte": "Revenir auprès de Nadir",
+     "dialogue": "a2_nadir_blesse"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Zahrak est tombé ! Les caravanes pourront enfin passer. Voici ta part du butin.",
+     "kind": "histoire"
+    },
+    {
+     "set": "sceau_desert_brise"
+    }
+   ],
+   "source": "jeu3d SAGA.desert",
+   "arc": 2,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "a2_chambre",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q063",
+   "titre": "Les dettes de Bérick",
+   "niveau": 12,
+   "donneur": [
+    "Bérick, marchand ambulant"
+   ],
+   "offre": "Les pillards de la dune sont revenus. Je leur dois 500 pièces depuis que les gobelins m'ont ruiné. Ils attendent leur argent à l'<b>ouest du camp</b>. Je ne te demande pas de payer… je te demande juste de venir avec moi.",
+   "contexte": "Bérick doit de l'argent à une bande de pillards du désert depuis sa faillite. Ils sont venus le menacer au camp d'Arkhan.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "pillard"
+     ],
+     "n": 3,
+     "texte": "Affronter les pillards près de la caravane ensablée",
+     "apparition": {
+      "at": [
+       128,
+       50
+      ],
+      "kind": "pillard"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "berick2",
+     "cle": "dette",
+     "question": "Les pillards sont partis, mais leur chef reviendra. Bérick se gratte la tête. « Il reste la dette… Qu'est-ce qu'on fait ? »",
+     "options": [
+      [
+       "Payer la dette à sa place (500 or)",
+       "payer",
+       "Tu déposes 500 pièces au relais des caravanes, au nom des pillards. Bérick ne dit rien pendant un long moment. Puis : « Je te rembourserai. Un jour. Peut-être. »"
+      ],
+      [
+       "Lui conseiller de vendre le médaillon",
+       "vendre",
+       "Bérick secoue la tête. « Jamais. » Il préfère travailler deux saisons pour Nadir. Il s'en sortira, à sa façon."
+      ],
+      [
+       "Laisser les pillards en paix : ils ont eu leur leçon",
+       "lecon",
+       "Bérick rit nerveusement. « Leur leçon, oui… Espérons qu'ils l'aient comprise. » Les pillards ne reviennent plus. Pour l'instant."
+      ]
+     ],
+     "texte": "Revenir voir Bérick"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 400,
+      "xp": 1400,
+      "rel": [
+       "berick2",
+       40
+      ],
+      "choice": {
+       "payer": {
+        "gold": -500,
+        "rel": [
+         "berick2",
+         120
+        ],
+        "rep": [
+         "pacte",
+         120
+        ]
+       },
+       "vendre": {
+        "rel": [
+         "berick2",
+         20
+        ]
+       },
+       "lecon": {
+        "rep": [
+         "garde",
+         80
+        ]
+       }
+      }
+     }
+    },
+    {
+     "log": "La dette de Bérick est réglée, d'une façon ou d'une autre.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Bérick se souviendra de ta décision.",
+   "source": "jeu3d MISSIONS.q063",
+   "arc": 2,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "q058",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a2_reserves",
+   "titre": "Les réserves communes",
+   "donneur": [
+    "Zaïra la marchande"
+   ],
+   "offre": "La réserve d'urgence doit être organisée. Ta décision sur l'eau compte encore.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Zaïra la marchande",
+     "texte": "Organiser la réserve commune avec Zaïra",
+     "dialogue": "a2_reserves"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Arkhan n'a pas livré de réponse cosmique : il t'a appris à enquêter, négocier, voyager.",
+     "kind": "histoire"
+    },
+    {
+     "set": "arc02_termine"
+    },
+    {
+     "log": "Arc 2 terminé : Les sables qui se souviennent.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 2 terminé — Les sables qui se souviennent"
+    }
+   ],
+   "source": "Bible A2-08",
+   "arc": 2,
+   "runtime": "narr",
+   "niveau": 10,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc01_termine"
+     },
+     {
+      "quest": "saga_desert",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  }
+ ]
+}

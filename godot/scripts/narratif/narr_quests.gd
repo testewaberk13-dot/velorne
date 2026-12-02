@@ -95,11 +95,20 @@ func complete(id: String) -> void:
 func _enter_step(id: String) -> void:
 	var s := cur_step(id)
 	if s.is_empty(): return
-	if str(s.get("type", "")) in ["flag", "wait"] and _cond_met(s): advance(id)
+	if str(s.get("type", "")) in ["flag", "wait", "kill"] and _cond_met(s): advance(id)
 
+## Étapes validées par l'état : drapeau, condition, ou boss unique déjà vaincu (drapeau « tue_<id> » posé par le monde).
 func _cond_met(s: Dictionary) -> bool:
-	if str(s.type) == "flag": return state.has_flag(str(s.cible))
-	return logic.check(s.get("quand"))
+	match str(s.type):
+		"flag": return state.has_flag(str(s.cible))
+		"wait": return logic.check(s.get("quand"))
+		"kill":
+			if int(s.get("n", 1)) > 1: return false
+			var t: Array = s.cible if s.cible is Array else [str(s.cible)]
+			for k in t:
+				if str(k).begins_with("boss_") and state.has_flag("tue_" + str(k)): return true
+			return false
+	return false
 
 func poll() -> void:
 	if _polling: return
@@ -107,7 +116,7 @@ func poll() -> void:
 	for id in order:
 		if state.is_active(id):
 			var s := cur_step(id)
-			if not s.is_empty() and str(s.get("type", "")) in ["flag", "wait"] and _cond_met(s): advance(id)
+			if not s.is_empty() and str(s.get("type", "")) in ["flag", "wait", "kill"] and _cond_met(s): advance(id)
 	_polling = false
 
 ## Événement du monde : type (talk, go, inspect, kill, collect), argument (pnj, lieu, type d'ennemi, objet), nombre.

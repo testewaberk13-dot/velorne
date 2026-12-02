@@ -1,0 +1,6 @@
+---- Totals ----
+Scripts           49
+Tests             376
+  Passing         376
+Asserts           33267
+Time              917.875s

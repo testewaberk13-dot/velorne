@@ -1,0 +1,458 @@
+{
+ "arc": 14,
+ "titre": "Le Pacte des peuples libres",
+ "quetes": [
+  {
+   "id": "a14_convocation",
+   "titre": "La convocation",
+   "donneur": [
+    "edran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "edran",
+     "texte": "Écouter Édran",
+     "dialogue": "a14_convocation"
+    },
+    {
+     "type": "go",
+     "at": [
+      140,
+      318
+     ],
+     "r": 8,
+     "texte": "Accompagner le convoi de documents jusqu'à la Vallée des Ombres",
+     "trouve": "Les représentants arrivent avec des demandes contradictoires : sécurité, archives, réparations, contrôle des sceaux.",
+     "lieu": "Accompagner le convoi de documents jusqu'à la Vallée des Ombres"
+    }
+   ],
+   "source": "Bible 14.01-14.05",
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 52,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     }
+    ]
+   },
+   "principale": true,
+   "dialogue_offre": "a14_offre"
+  },
+  {
+   "id": "a14_termes",
+   "titre": "Les termes du Pacte",
+   "donneur": [
+    "Morwen, veilleuse du Voile"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Morwen, veilleuse du Voile",
+     "texte": "Assister aux premières discussions",
+     "dialogue": "a14_termes"
+    }
+   ],
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 52,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     },
+     {
+      "quest": "a14_convocation",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a14_sauvetage",
+   "titre": "La mission de sauvetage",
+   "donneur": [
+    "Morwen, veilleuse du Voile"
+   ],
+   "offre": "Une expédition civile a disparu près de la Vallée. Une balise, et au loin un porteur de fragment.",
+   "etapes": [
+    {
+     "type": "choice",
+     "cible": "Morwen, veilleuse du Voile",
+     "cle": "a14_sauvetage",
+     "question": "Deux pistes. Laquelle suis-tu ?",
+     "options": [
+      [
+       "Les survivants de la balise",
+       "survivants",
+       "Les civils sont sauvés. Le porteur s'échappe."
+      ],
+      [
+       "Le porteur du fragment",
+       "porteur",
+       "Une équipe de secours secondaire part vers la balise. Tous ne rentrent pas."
+      ]
+     ],
+     "texte": "Décider"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "ombre_errante"
+     ],
+     "n": 4,
+     "texte": "Tenir la position pendant l'évacuation",
+     "apparition": {
+      "at": [
+       160,
+       330
+      ],
+      "kind": "ombre_errante"
+     }
+    }
+   ],
+   "source": "Bible 14.16-14.20",
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 53,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     },
+     {
+      "quest": "a14_termes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q049",
+   "titre": "Ce qui marche dans l'ombre",
+   "donneur": [
+    "Morwen, veilleuse du Voile"
+   ],
+   "offre": "Les ombres errantes gagnent du terrain. Dissipe-en <b>8</b>.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "ombre_errante"
+     ],
+     "n": 8,
+     "texte": "Les ombres errantes gagnent du terrain. Dissipe-en <b>8</b>.",
+     "apparition": {
+      "at": [
+       150,
+       340
+      ],
+      "kind": "ombre_errante"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1900,
+      "xp": 2900,
+      "items": [
+       [
+        "cristal_magique",
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q049",
+   "arc": 14,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a14_trahison",
+   "titre": "La trahison révélée",
+   "donneur": [
+    "Morwen, veilleuse du Voile"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Morwen, veilleuse du Voile",
+     "texte": "Écouter les preuves",
+     "dit": "Un membre de la coalition a transmis l'itinéraire de l'expédition pour éviter une guerre plus vaste. Il a exposé des civils."
+    },
+    {
+     "type": "choice",
+     "cible": "Morwen, veilleuse du Voile",
+     "cle": "a14_revanche",
+     "question": "Un proche d'une victime veut retrouver le traître avant qu'il ne quitte la région.",
+     "options": [
+      [
+       "Protéger le suspect pour un procès",
+       "proces",
+       "Le suspect sera jugé. Certains ne te le pardonnent pas."
+      ],
+      [
+       "Refuser une exécution sommaire et se retirer",
+       "refus",
+       "Tu ne prends part à rien. La colère reste dans la vallée."
+      ],
+      [
+       "Poursuivre la vengeance",
+       "vengeance",
+       "Tu rattrapes le traître. Ce que tu fais ensuite te suivra longtemps."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 14.21-14.30",
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 53,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     },
+     {
+      "quest": "a14_sauvetage",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a14_vaelor",
+   "titre": "Vaelor et le nom perdu",
+   "donneur": [
+    "Morwen, veilleuse du Voile"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Morwen, veilleuse du Voile",
+     "texte": "Demander audience à Morwen",
+     "dialogue": "a14_morwen"
+    },
+    {
+     "type": "go",
+     "at": [
+      120,
+      300
+     ],
+     "r": 4.0,
+     "texte": "Approcher la borne du Voile",
+     "trouve": "Une borne noire marque la limite que les Veilleurs du Voile ne franchissent jamais seuls. Des noms y sont gravés : ceux qui l'ont franchie quand même.",
+     "lieu": "La borne du Voile"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "boss_ombres"
+     ],
+     "n": 1,
+     "texte": "Affronter Vaelor le Déchu"
+    },
+    {
+     "type": "go",
+     "at": [
+      176,
+      344
+     ],
+     "r": 8,
+     "texte": "Recueillir les dernières paroles de Vaelor",
+     "dialogue": "a14_vaelor"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "nom_promis_entendu"
+    }
+   ],
+   "source": "Bible 14.31-14.40 ; jeu3d Q050",
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 54,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     },
+     {
+      "quest": "a14_trahison",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q010",
+   "titre": "Le géant qui commande au vent",
+   "donneur": [
+    "Ysold, gardienne du refuge"
+   ],
+   "offre": "<b>Skald</b>, géant des vents, attise les tempêtes depuis le sud-ouest. Fais-le taire.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_hurlevents"
+     ],
+     "n": 1,
+     "texte": "<b>Skald</b>, géant des vents, attise les tempêtes depuis le sud-ouest. Fais-le taire."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 3600,
+      "xp": 6000,
+      "items": [
+       [
+        "mithril",
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q010",
+   "arc": 14,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a14_attaque",
+   "titre": "L'attaque sur le Pacte",
+   "donneur": [
+    "Morwen, veilleuse du Voile"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "chevalier_dechu"
+     ],
+     "n": 4,
+     "texte": "Défendre le point de ravitaillement",
+     "apparition": {
+      "at": [
+       135,
+       320
+      ],
+      "kind": "chevalier_dechu"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Morwen, veilleuse du Voile",
+     "cle": "a14_pacte",
+     "question": "Le Pacte peut être signé par les régions qui l'acceptent. Une clause interdit qu'un seul membre s'approprie tous les fragments.",
+     "options": [
+      [
+       "Signer en témoin itinérant",
+       "temoin",
+       "Tu reçois un rôle de témoin, pas un commandement."
+      ],
+      [
+       "Rester en dehors",
+       "dehors",
+       "Le Pacte est signé sans toi. Il tient quand même, fragile."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 14.41-14.55",
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 55,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     },
+     {
+      "quest": "a14_vaelor",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a14_lumieres",
+   "titre": "La route des trois lumières",
+   "donneur": [
+    "selyne"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "selyne",
+     "texte": "Écouter la vision de Selyne",
+     "dialogue": "a14_lumieres"
+    }
+   ],
+   "arc": 14,
+   "runtime": "narr",
+   "niveau": 55,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc13_termine"
+     },
+     {
+      "quest": "a14_attaque",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc14_termine"
+    },
+    {
+     "log": "Arc 14 terminé : Le Pacte des peuples libres.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 14 terminé — Le Pacte des peuples libres"
+    }
+   ]
+  }
+ ]
+}

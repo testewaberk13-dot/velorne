@@ -1,0 +1,279 @@
+{
+ "arc": 16,
+ "titre": "Le Monde des Dragons",
+ "dialogues": [
+  {
+   "id": "a16_regard",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Au-delà du seuil : un territoire vaste, habité, organisé. Des routes aériennes, des nids, des lieux de rassemblement.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Je reconnais certains signes. Je n'ai jamais parcouru tout ce monde.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Un dragon archiviste",
+     "texte": "Annonce ta présence. Ne touche pas aux pierres marquées. Tiens-toi loin des nids. Ce droit de passage est révocable."
+    }
+   },
+   "fonction": "Bible 16.01-16.10."
+  },
+  {
+   "id": "a16_silence",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un dragon du silence",
+     "texte": "Nous ne parlerons pas du passé. Certaines archives sont dangereuses.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un dragon du silence",
+     "texte": "Tu as défendu nos couvées. Nous partagerons une partie de nos récits. Pas les plus sensibles."
+    }
+   },
+   "fonction": "Bible 16.11-16.15."
+  },
+  {
+   "id": "a16_memoire",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un dragon archiviste",
+     "texte": "Nous avons vécu plus longtemps que vos royaumes. Cela ne signifie pas que nous avons tout compris.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un dragon archiviste",
+     "texte": "Plusieurs chants racontent le même événement. Ils ne s'accordent pas sur les intentions des puissances anciennes.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Un dragon archiviste",
+     "texte": "Il manque une partie de ce texte. Nous savons qu'elle manque. Nous ne savons pas pourquoi."
+    }
+   },
+   "fonction": "Réplique repère du dragon archiviste (bible) et 16.16-16.20."
+  },
+  {
+   "id": "a16_revelation",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un dragon de la révélation",
+     "texte": "Le silence nous a coûté des proches. Il est une autre forme de domination. Il faut tout révéler.",
+     "choix": [
+      {
+       "label": "Une diffusion progressive, avec les limites de chaque document",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_diffusion",
+         "v": "progressive"
+        }
+       ]
+      },
+      {
+       "label": "Tout révéler maintenant",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_diffusion",
+         "v": "totale"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 16.21-16.25."
+  },
+  {
+   "id": "a16_aether_nyx",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un dragon archiviste",
+     "texte": "« Azhar — prisonnier d'Aether, libéré par Nyx. » Prisonnier… ce mot décrit-il une condamnation, ou une fonction ?",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un dragon archiviste",
+     "texte": "Certains d'entre nous ont été protégés par ce qu'on attribue à Aether. D'autres en ont souffert.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Un dragon",
+     "texte": "Un souffle de Nyx sous un village ne prouve pas une intention. Ta brume de Brumeval ne prouve rien d'autre qu'un souffle.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Narration",
+     "texte": "Le journal garde les deux lectures. Aucune n'est encore choisie."
+    }
+   },
+   "fonction": "Bible 16.31-16.40 ; lampe d'Azhar (jeu3d)."
+  },
+  {
+   "id": "a16_couronne",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un dragon archiviste",
+     "texte": "Symbole, instrument, mémoire, ou autre chose : nous ne nous accordons pas sur la Couronne d'Aube.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Un fragment réagit à certaines vibrations. Cela ne prouve pas qu'il contrôle les sceaux.",
+     "choix": [
+      {
+       "label": "Ne pas assembler les fragments sans comprendre les risques",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_fragments",
+         "v": "attendre"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 16.41-16.45."
+  },
+  {
+   "id": "a16_gardiens",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un dragon archiviste",
+     "texte": "Les archives parlent des Quatre Gardiens des Sceaux noirs. Et des Veilleurs. Ce ne sont pas les mêmes mots.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Sceau reçu, porté, fondu, cousu, riveté, conservé dans la cire : Zahrak, Kragh, Mère Grisebrume, Ignaroth et d'autres. Tu prépares un dossier de comparaison.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Un dragon archiviste",
+     "texte": "Une partie des archives est perdue. Je ne comblerai pas les lacunes par intuition."
+    }
+   },
+   "fonction": "Bible 16.46-16.50."
+  },
+  {
+   "id": "a16_division",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un compagnon",
+     "texte": "Si toutes nos certitudes tombent aujourd'hui, promets-moi au moins de ne pas remplacer les anciennes par de nouvelles sans preuve.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Je t'ai préparé à traverser les épreuves. Pas à choisir à ta place.",
+     "choix": [
+      {
+       "label": "Détruire les sceaux",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_sceaux",
+         "v": "detruire"
+        }
+       ]
+      },
+      {
+       "label": "Les conserver",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_sceaux",
+         "v": "conserver"
+        }
+       ]
+      },
+      {
+       "label": "Les étudier",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_sceaux",
+         "v": "etudier"
+        }
+       ]
+      },
+      {
+       "label": "Les répartir",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_sceaux",
+         "v": "repartir"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Réplique repère d'un compagnon (bible) ; 16.51-16.55."
+  },
+  {
+   "id": "a16_lieu",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Le lieu de mémoire. La fresque des deux puissances qui tendent les mains au-dessus d'un monde en formation, la même qu'au Temple Enfoui.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Les chants, les inscriptions et les témoignages se répondent, et se contredisent. Une vérité complète est proche.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Le lieu s'arrête avant l'explication décisive."
+    }
+   },
+   "fonction": "Bible 16.56-16.60."
+  }
+ ],
+ "noms": {}
+}

@@ -1,0 +1,377 @@
+{
+ "arc": 7,
+ "titre": "Les voix sous les vagues",
+ "quetes": [
+  {
+   "id": "a7_traversee",
+   "titre": "La traversée",
+   "donneur": [
+    "Sira la charpentière"
+   ],
+   "offre": "Le navire est prêt, avec ce que tu as choisi d'emporter. En route pour l'archipel.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      40,
+      392
+     ],
+     "r": 8,
+     "texte": "Accoster à l'archipel",
+     "dialogue": "a7_chant"
+    },
+    {
+     "type": "talk",
+     "cible": "Vess, cheffe de l'archipel",
+     "texte": "Se présenter à Vess",
+     "dialogue": "a7_vess"
+    }
+   ],
+   "source": "Bible 7.01-7.15",
+   "arc": 7,
+   "runtime": "narr",
+   "niveau": 27,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a7_courants",
+   "titre": "Les règles de mer et le bateau immobilisé",
+   "donneur": [
+    "Neroth le pêcheur de perles"
+   ],
+   "offre": "Avant d'explorer, apprends les courants. Puis va aider le petit bateau coincé sur la langue de roche.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Neroth le pêcheur de perles",
+     "texte": "Écouter Neroth sur les courants",
+     "dialogue": "a7_neroth"
+    },
+    {
+     "type": "go",
+     "at": [
+      33,
+      384
+     ],
+     "r": 4.0,
+     "texte": "Ancrer une corde et libérer la cabine du bateau immobilisé",
+     "trouve": "La coque tient. Les blessés ne se relèvent pas d'un coup : il faut les escorter.",
+     "lieu": "Ancrer une corde et libérer la cabine du bateau immobilisé"
+    }
+   ],
+   "source": "Bible 7.16-7.25",
+   "arc": 7,
+   "runtime": "narr",
+   "niveau": 27,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     },
+     {
+      "quest": "a7_traversee",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q021",
+   "titre": "Les corsaires des sirènes",
+   "donneur": [
+    "Vess, cheffe de l'archipel"
+   ],
+   "offre": "Des corsaires pillent les îles. Élimines-en <b>3</b> (prends la Raie pour rejoindre leurs îles).",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "corsaire"
+     ],
+     "n": 3,
+     "texte": "Des corsaires pillent les îles. Élimines-en <b>3</b> (prends la Raie pour rejoindre leurs îles).",
+     "apparition": {
+      "at": [
+       47,
+       388
+      ],
+      "kind": "corsaire"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2400,
+      "xp": 3600,
+      "items": [
+       [
+        "potion",
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q021",
+   "arc": 7,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a7_grotte",
+   "titre": "La grotte des marées",
+   "donneur": [
+    "Neroth le pêcheur de perles"
+   ],
+   "offre": "La grotte ne s'ouvre qu'à marée basse. Quelque chose de lourd passe par là.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      30,
+      424
+     ],
+     "r": 4.0,
+     "texte": "Entrer dans la grotte par les récifs Corailnoir",
+     "trouve": "Des griffes sur la roche. Une caisse de matériel des pêcheurs. Un bruit profond fait vibrer l'eau : personne n'y entend une voix.",
+     "lieu": "Entrer dans la grotte par les récifs Corailnoir"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "crabe_geant"
+     ],
+     "n": 2,
+     "texte": "Repousser ce qui garde la grotte",
+     "apparition": {
+      "at": [
+       31,
+       428
+      ],
+      "kind": "crabe_geant"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Neroth le pêcheur de perles",
+     "texte": "Ramener les pêcheurs",
+     "dialogue": "a7_rescape"
+    }
+   ],
+   "source": "Bible 7.26-7.35",
+   "arc": 7,
+   "runtime": "narr",
+   "niveau": 28,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     },
+     {
+      "quest": "a7_courants",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q024",
+   "titre": "Le chant de la conque",
+   "niveau": 56,
+   "donneur": [
+    "Vess, cheffe de l'archipel"
+   ],
+   "offre": "« Quelque chose qui chante »… La <b>conque de Nérissa</b>. Elle chante encore, alors que sa reine est morte. Ce n'était pas Nérissa qui chantait : c'était ce qu'on avait caché dedans. Va l'écouter. Et sois prêt.",
+   "contexte": "Nérissa chantait pour attirer les marins. Depuis sa chute, la grande conque continue de chanter seule.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      50,
+      400
+     ],
+     "r": 4.0,
+     "texte": "Écouter la conque de Nérissa",
+     "trouve": "Le chant se tord. Une forme d'écume se dresse, une couronne fendue sur le front…",
+     "lieu": "La conque de Nérissa"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "echo_maree"
+     ],
+     "n": 1,
+     "texte": "Vaincre l'Écho de la marée",
+     "apparition": {
+      "at": [
+       50,
+       400
+      ],
+      "kind": "echo_maree"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Vess, cheffe de l'archipel",
+     "texte": "Revenir voir Vess",
+     "dit": "Le silence… Pour la première fois, la mer ne chante plus. Les peuples de la mer te doivent leurs marins. Je préviendrai Nyméa et Maelor : la Ligue des Navigateurs n'oubliera pas."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 5000,
+      "xp": 11000,
+      "items": [
+       [
+        "eclat_exception",
+        1
+       ],
+       [
+        "mithril",
+        2
+       ]
+      ],
+      "rel": [
+       "Vess, cheffe de l'archipel",
+       80
+      ],
+      "rep": [
+       "navigateurs",
+       200
+      ],
+      "ws": "mer_silencieuse"
+     }
+    },
+    {
+     "log": "La mer se tait.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Fin de l'arc « Peuples de la mer » ; répliques des ports.",
+   "source": "jeu3d MISSIONS.q024",
+   "arc": 7,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "q022",
+   "titre": "Le chant de Nérissa",
+   "donneur": [
+    "Vess, cheffe de l'archipel"
+   ],
+   "offre": "<b>Nérissa</b>, reine des sirènes, attire les marins sur l'île du sud-est. Brise son chant.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_archipel"
+     ],
+     "n": 1,
+     "texte": "<b>Nérissa</b>, reine des sirènes, attire les marins sur l'île du sud-est. Brise son chant."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 5000,
+      "xp": 8200,
+      "items": [
+       [
+        "mithril",
+        5
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q022",
+   "arc": 7,
+   "runtime": "narr",
+   "niveau": 29,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     },
+     {
+      "quest": "a7_grotte",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a7_conseil",
+   "titre": "Le conseil des îles",
+   "donneur": [
+    "Vess, cheffe de l'archipel"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Vess, cheffe de l'archipel",
+     "texte": "Assister au conseil des îles",
+     "dialogue": "a7_conseil"
+    }
+   ],
+   "arc": 7,
+   "runtime": "narr",
+   "niveau": 30,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc06_termine"
+     },
+     {
+      "quest": "q022",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc07_termine"
+    },
+    {
+     "log": "Arc 7 terminé : Les voix sous les vagues.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 7 terminé — Les voix sous les vagues"
+    }
+   ]
+  }
+ ]
+}

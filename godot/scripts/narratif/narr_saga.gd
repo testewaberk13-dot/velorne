@@ -50,6 +50,8 @@ func _fact(n: String, arg):
 		"main_accepted": return w.main_quest_accepted
 		"item": return int(w.inventory.get(str(arg), 0))
 		"arc": return current_arc()
+		"item_gte": return int(w.inventory.get(str(arg[0]), 0)) >= int(arg[1])
+		"jamais": return false
 		"places_count_gte": return w.narr != null and w.narr.N.disc.size() >= int(arg)
 	return null
 
@@ -140,14 +142,25 @@ func on_place_read(place_id: String) -> void:
 ## Ennemi vaincu (signal du pont de combat) : étapes « kill ».
 func on_enemy_killed(e) -> void:
 	if e == null or e.get("data") == null: return
-	quests.notify("kill", str(e.data.id))
+	var k := str(e.data.id)
+	if k.begins_with("boss_"): state.set_flag("tue_" + k)   # un boss vaincu le reste pour la saga
+	quests.notify("kill", k)
 
 ## Étapes « visit » : le héros arrive près d'un lieu de lore (positions de P2Narr, coordonnées locales du village).
 func _check_visits() -> void:
 	if w.narr == null or w.ui.is_open: return
 	var P := Vector2(w.hero.global_position.x - w.v4.OX, w.hero.global_position.z - w.v4.OZ)
+	var hp := w.hero.global_position
 	for qid in quests.active_ids():
 		var st := quests.cur_step(qid)
+		if str(st.get("type", "")) == "go" and st.has("at"):
+			if Vector2(hp.x, hp.z).distance_to(Vector2(float(st.at[0]), float(st.at[1]))) > float(st.get("r", 4.0)): continue
+			if str(st.get("dialogue", "")) != "" and dialogues.defs.has(str(st.dialogue)):
+				dialogues.run(str(st.dialogue), _present, func(): quests.advance(qid))
+			elif str(st.get("trouve", "")) != "":
+				w.ui.show_dialog(str(st.get("lieu", st.get("texte", ""))), str(st.trouve), [["Continuer", func(): quests.advance(qid)]])
+			else: quests.advance(qid)
+			return
 		if str(st.get("type", "")) != "visit" or not w.narr.PLACE.has(str(st.cible)): continue
 		if (w.narr.PLACE[str(st.cible)].pos as Vector2).distance_to(P) > 3.0: continue
 		var pid := str(st.cible); w.narr.discover(pid)
@@ -156,6 +169,42 @@ func _check_visits() -> void:
 		else:
 			w.ui.show_dialog(str(w.narr.PLACE[pid].data.n), w.narr.place_text(pid) + (("<br><br><i>%s</i>" % st.trouve) if str(st.get("trouve", "")) != "" else ""), [["Continuer", func(): quests.advance(qid)]])
 		return
+
+## Étapes « kill » avec « apparition » : les ennemis de mission apparaissent quand le héros approche (à moins de 16 m),
+## dans la région chargée qui contient le point (comme missionSpawns de jeu3d).
+var spawned := {}
+func _spawn_mission_enemies() -> void:
+	var hp := w.hero.global_position
+	for qid in quests.active_ids():
+		var st := quests.cur_step(qid)
+		if str(st.get("type", "")) != "kill" or not st.has("apparition"): continue
+		var ap: Dictionary = st.apparition
+		var at := Vector2(float(ap.at[0]), float(ap.at[1]))
+		if Vector2(hp.x, hp.z).distance_to(at) > 16.0: continue
+		var alive: Array = (spawned.get(qid, []) as Array).filter(func(e): return is_instance_valid(e) and e.is_alive())
+		var need := int(st.get("n", 1)) - int(state.quests[qid].get("n", 0))
+		if alive.size() >= need: continue
+		var path := "res://data/res/ennemis/%s.tres" % str(ap.kind)
+		if not ResourceLoader.exists(path): continue
+		var rn = null
+		if w.streamer:
+			for rid in w.streamer.loaded:
+				var r = w.streamer.loaded[rid]
+				if r.covers(at.x, at.y): rn = r
+		for i in range(alive.size(), need):
+			var a := float(i) / maxf(1.0, need) * TAU
+			var q := at + Vector2(cos(a), sin(a)) * 2.0
+			var y := w.ground_y(q.x, q.y)
+			if rn != null:
+				var qq: Vector2 = rn.nearest_reachable(q.x, q.y, 6.0)
+				if qq != Vector2.INF: q = qq
+				y = rn.height(q.x, q.y)
+			var e := P1Enemy.new(); e.name = "Saga_%s_%d" % [ap.kind, i]; w.add_child(e)
+			e.setup(load(path), Vector3(q.x, y + 0.05, q.y), Color(0.75, 0.6, 0.9), false); e.hero = w.hero; e.respawn_s = 1e9
+			w.bridge.register_enemy(e)
+			var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, w.hero, {"kind": "melee", "color": "jaune", "detect": 14.0})
+			alive.append(e)
+		spawned[qid] = alive
 
 ## PNJ que la saga doit placer elle-même (absents des anciens systèmes), visibles selon leur condition.
 var placed := {}
@@ -182,8 +231,8 @@ func _process(dt: float) -> void:
 	if _scan_t > 0.0 or w.hero == null: return
 	_scan_t = 0.25
 	var p := w.hero.global_position
-	quests.check_position(p.x, p.z)
 	_check_visits()
+	_spawn_mission_enemies()
 	_sync_placed()
 	if not w.ui.is_open: director.scan(p.x, p.z)
 
