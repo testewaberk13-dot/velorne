@@ -19,3 +19,10 @@
   - 024 Tharz ul, le Briseur des cieux.
 - **Validé :** difficulté ULTIME ; mécaniques radicalement différentes ; une quête secondaire obligatoire chacun pour une étape ultérieure ; une conséquence concrète à la défaite ; aucun boss existant remplacé ; une difficulté fondée sur la maîtrise et l'observation.
 - **Non canonique** (à vérifier avec la Bible) : les lieux envisagés (Cendrefeu, Archipel des Sirènes, Îles flottantes d'Aether). La proposition d'intégration et les contradictions relevées sont dans `narratif/DRAGONS_LEGENDAIRES.md`.
+
+### Complément du créateur — 02/12/2026 (après-midi)
+- La première rencontre avec un dragon est une **négociation** avec un grand dragon. Il confie la mission de ramener à la raison **ses trois frères devenus fous** : Varkharys, Néragor et Tharz'ul. La mission se fait **plus tard** dans l'histoire.
+- **Vaincus**, les frères **se retirent et remercient** le héros.
+- **Validé :** pour atteindre le seuil, Néragor doit avoir été vaincu.
+- **Orthographe** laissée au choix de Claude : « Tharz'ul ».
+- Placement définitif et combats : à revoir plus tard.

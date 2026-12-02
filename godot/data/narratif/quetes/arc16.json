@@ -42,7 +42,7 @@
    ],
    "offre": "",
    "source": "Décision créateur 02/12 (boss boss_tharzul) ; textes PROPOSITION",
-   "description": "Tharz ul, le Briseur des cieux menace les Îles flottantes d'Aether. Sa défaite débloque les routes aériennes vers les clans. Difficulté ultime.",
+   "description": "Tharz'ul, le Briseur des cieux menace les Îles flottantes d'Aether. Sa défaite débloque les routes aériennes vers les clans. Difficulté ultime.",
    "dragon": "tharzul",
    "etapes": [
     {
@@ -52,7 +52,7 @@
       397
      ],
      "r": 6.0,
-     "texte": "Observer le territoire de Tharz ul",
+     "texte": "Observer le territoire de Tharz'ul",
      "dialogue": "dr_tharzul_obs"
     },
     {
@@ -61,7 +61,7 @@
       "boss_tharzul"
      ],
      "n": 1,
-     "texte": "Affronter Tharz ul, le Briseur des cieux",
+     "texte": "Affronter Tharz'ul, le Briseur des cieux",
      "apparition": {
       "at": [
        147,
@@ -92,12 +92,12 @@
      "set": "dragon_tharzul_vaincu"
     },
     {
-     "log": "Tharz ul, le Briseur des cieux vaincu.",
+     "log": "Tharz'ul, le Briseur des cieux vaincu.",
      "kind": "histoire"
     },
     {
      "do": "message",
-     "arg": "Tharz ul vaincu — Tharz ul remonte au-dessus des nuages. Le vent d'Aether retombe ; les routes aériennes se rouvrent."
+     "arg": "Tharz'ul vaincu — Tharz'ul se pose enfin. « Le ciel s'est tu. Je t'en remercie, et mes frères aussi. » Il remonte au-dessus des nuages ; le vent d'Aether retombe et les routes aériennes se rouvrent."
     }
    ],
    "arc": 16,
@@ -111,6 +111,9 @@
      {
       "quest": "a16_seuil",
       "st": "done"
+     },
+     {
+      "flag": "freres_mission"
      }
     ]
    },

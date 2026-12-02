@@ -1,8 +1,22 @@
 # Les trois dragons légendaires — boss 022 à 024
 
 **Source :** décision du créateur du 02/12/2026 (ajout majeur). Le registre des boss passe de 21 à 24.
-**Statut :** l'ajout, la difficulté ultime, l'intégration à l'histoire et les quêtes obligatoires sont **validés** par le créateur.
+**Statut :** sont **validés** par le créateur :
+- l'ajout, la difficulté ultime, l'intégration à l'histoire et les quêtes obligatoires ;
+- (02/12, 2ᵉ message) la négociation avec le Grand Dragon, les trois frères devenus fous, leur retrait avec remerciement ;
+- la condition « Néragor vaincu » pour le seuil.
 Tout le reste est une **PROPOSITION** à relire : lieux exacts, chronologie, textes, attaques, chiffres, conséquences.
+
+## Le Grand Dragon et ses trois frères (décision du créateur, 02/12)
+- **La première rencontre avec un dragon est une négociation.** Arc 15, juste après l'arrivée de Maître Odran : quête `a15_grand_dragon`, « La parole du Grand Dragon ».
+- **Le déroulé :**
+  - Odran prévient : un dragon très ancien attend sur les hauteurs de Hurlevents, devant le seuil encore fermé ;
+  - le Grand Dragon ne vient pas se battre : il raconte que trois de ses frères ont perdu la raison ;
+  - il demande de les ramener à la raison, pas de les tuer ;
+  - ce n'est pas pour tout de suite : Odran reconnaîtra le moment venu.
+- **La mission :** elle est consignée (drapeau `freres_mission`). Les trois quêtes des frères s'ouvrent plus tard dans l'histoire, voir le tableau ci-dessous.
+- **La fin de chaque combat :** le frère vaincu reprend ses esprits, se retire et remercie. Aucun n'est tué.
+- **Le Grand Dragon n'a pas de nom propre :** aucun ne m'a été donné, et je n'en invente pas.
 
 ## Résumé
 
@@ -10,7 +24,7 @@ Tout le reste est une **PROPOSITION** à relire : lieux exacts, chronologie, tex
 |---|---|---|---|---|---|---|
 | 022 | Varkharys, le Dévoreur de soleils | Cratère de Cendrefeu (160, 95) | `dr_varkharys` | épreuve des âmes (`q069`) | épreuve du volcan (`q070`) | moins de cendres à Cendrefeu |
 | 023 | Néragor, le Fléau des abysses | Archipel des Sirènes (33, 388) | `dr_neragor` | épreuve des astres (`q071`) | seuil des dragons (`q072`) | plus de tempêtes dans l'Archipel |
-| 024 | Tharz ul, le Briseur des cieux | Îles flottantes d'Aether (147, 384) | `dr_tharzul` | premier regard (`a16_seuil`) | les trois clans (`a16_clans`) | le vent d'Aether retombe |
+| 024 | Tharz'ul, le Briseur des cieux | Îles flottantes d'Aether (147, 384) | `dr_tharzul` | premier regard (`a16_seuil`) | les trois clans (`a16_clans`) | le vent d'Aether retombe |
 
 Les trois quêtes sont données par Maître Odran (il connaît les signes des dragons, Bible 16.04).
 Chaque quête suit le même schéma : observer le territoire, affronter le dragon, constater le changement, revenir voir Odran.
@@ -50,7 +64,7 @@ Règles communes (règle 6 du créateur) :
 - **Phase 3 :** **Tourbillon** qui attire le héros vers une zone dangereuse ; il faut marcher à contre-courant.
 - **Ce que le combat demande :** attendre qu'il remonte, se placer dans le creux des vagues, garder ses forces pour sortir du tourbillon.
 
-### 024 — Tharz ul (cieux, garde ses distances)
+### 024 — Tharz'ul (cieux, garde ses distances)
 - **Statistiques :** 175 000 PV, 270 dégâts. Faiblesse : terre. Résiste à la foudre (90 %) et au vent (50 %).
 - **Phase 1 :**
   - éclairs en chaîne, qui visent là où le héros va ;
@@ -63,13 +77,13 @@ Règles communes (règle 6 du créateur) :
 - **Phase 3 :** un vent tournant pousse le héros.
 - **Ce que le combat demande :** retenir où la foudre est tombée, rester en mouvement, se servir du vent.
 
-## Vérification avec la Bible scénaristique — points à trancher
-1. **Bible 16.05.** La première rencontre avec un dragon se termine par une *négociation* et non par un combat obligatoire. Avec cet ajout, la première rencontre devient Varkharys, un combat obligatoire dès l'arc 15. Le jeu avait déjà le « Dragon du seuil » (jeu3d) avant l'arc 16. **Contradiction signalée : à trancher.**
-2. **Bible 16.02 et 16.08.** Les dragons ne sont pas des « ennemis interchangeables » et ils jugent la façon dont le groupe a traité les créatures. J'ai écrit la défaite comme un **retrait** : le dragon se retire, il n'est pas tué. **À valider.**
-3. **Bible 15.50.** Le seuil s'ouvre quand les cinq épreuves sont validées. J'ajoute une condition : Néragor vaincu, car la route du seuil longe l'Archipel. **À valider.**
-4. **Bible 16.24.** Une tempête perturbe les routes aériennes. C'est ce qui relie Tharz ul au blocage de « Les trois clans » : cohérent.
-5. **Bible arc 16 :** « les noms et lignées de dragons ne sont pas fixés sans source ». Les trois noms viennent maintenant du créateur : compatible. Aucune lignée ni aucun lien avec les clans n'a été inventé.
-6. **Mystères (Aether, Nyx…) :** rien n'est révélé. « Aether » n'apparaît que comme nom de région.
+## Vérification avec la Bible scénaristique
+1. **Bible 16.05 (première rencontre = négociation) : réglé.** La négociation avec le Grand Dragon précède tout combat contre un dragon (vérifié par un test).
+2. **Bible 16.02 et 16.08 : réglé.** Les frères ne meurent pas, ils se retirent et remercient.
+3. **Bible 15.50 : validé.** Le seuil demande aussi que Néragor ait été vaincu.
+4. **Bible 16.24 :** la tempête qui coupe les routes aériennes, c'est Tharz'ul. Cohérent.
+5. **Noms :** donnés par le créateur. Le nom « Tharz'ul » prend une apostrophe (choix laissé à Claude). Aucune lignée ni aucun lien avec les clans n'est inventé.
+6. **Reste ouvert :** le « Dragon du seuil » de jeu3d (`q072`) est toujours un combat, après la négociation. Faut-il le garder tel quel ou en faire autre chose ?
 
 ## Pas encore fait
 - **Modèle 3D :** les dragons utilisent le corps provisoire des ennemis (capsule).

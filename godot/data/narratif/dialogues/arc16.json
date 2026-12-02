@@ -283,7 +283,7 @@
    "noeuds": {
     "debut": {
      "qui": "Maître Odran",
-     "texte": "Les dragons ont accordé le passage. Mais la tempête de Tharz ul coupe les routes aériennes vers les clans.",
+     "texte": "Le dernier frère. Les dragons ont accordé le passage, mais la tempête de Tharz'ul coupe les routes aériennes vers les clans.",
      "choix": [
       {
        "label": "Où le trouver ?",
@@ -312,7 +312,7 @@
      ]
     }
    },
-   "fonction": "PROPOSITION — quête obligatoire du dragon Tharz ul (décision créateur 02/12)."
+   "fonction": "PROPOSITION — quête obligatoire du dragon Tharz'ul (décision créateur 02/12)."
   },
   {
    "id": "dr_tharzul_obs",
@@ -337,10 +337,10 @@
    "noeuds": {
     "debut": {
      "qui": "Narration",
-     "texte": "Tharz ul remonte au-dessus des nuages. Le vent d'Aether retombe ; les routes aériennes se rouvrent."
+     "texte": "Tharz'ul se pose enfin. « Le ciel s'est tu. Je t'en remercie, et mes frères aussi. » Il remonte au-dessus des nuages ; le vent d'Aether retombe et les routes aériennes se rouvrent."
     }
    },
-   "fonction": "PROPOSITION — conséquence de la défaite (règle 4)."
+   "fonction": "Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude."
   }
  ],
  "noms": {}

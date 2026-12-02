@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("ext_1")
 id = "boss_tharzul"
-display_name = "Tharz ul, le Briseur des cieux"
+display_name = "Tharz'ul, le Briseur des cieux"
 hp = 175000
 damage = 270
 speed = 80.0
@@ -35,5 +35,5 @@ extra = {
 "fly": 1.0,
 "heavy": 1.0,
 "proposition": "Statistiques, faiblesses et attaques : PROPOSITION (décision créateur 02/12 : trois dragons, difficulté ultime)",
-"short": "Tharz ul"
+"short": "Tharz'ul"
 }

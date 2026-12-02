@@ -92,7 +92,7 @@ func test_neragor_plongee_et_tourbillon():
 	e.target.dead = true; await wait_physics_frames(3)
 	assert_eq(W.hero.env_push, Vector3.ZERO, "relâché à la défaite")
 
-## Tharz ul : rester immobile attire un éclair annoncé ; bouger l'évite.
+## Tharz'ul : rester immobile attire un éclair annoncé ; bouger l'évite.
 func test_tharzul_charge_statique():
 	var e := _spawn("boss_tharzul"); var ai: DragonAI = e.ai
 	ai.phase = 2; ai.state = DragonAI.S.CHASE; ai._cd = 99.0
@@ -115,7 +115,9 @@ func test_integration_saga_monde():
 	B.day.auto = false; B.quest.step = P2IntroQuest.DONE
 	var sg := B.saga
 	for f in ["arc14_termine"]: sg.state.set_flag(f)
-	for id in ["q062", "a15_odran", "q067", "q068", "q069"]: sg.state.set_quest(id, NarrState.DONE)
+	for id in ["q062", "a15_odran", "a15_grand_dragon", "q067", "q068", "q069"]: sg.state.set_quest(id, NarrState.DONE)
+	assert_false(sg.quests.available("dr_varkharys"), "pas de quête des frères sans la parole du Grand Dragon")
+	sg.state.set_flag("freres_mission")
 	assert_false(sg.quests.available("q070"), "épreuve du volcan verrouillée tant que Varkharys n'est pas vaincu")
 	assert_true(sg.quests.available("dr_varkharys"), "quête du dragon proposée")
 	assert_true("dr_varkharys" in sg.quests.offers_for(["odran"]), "proposée par Maître Odran")
@@ -147,3 +149,27 @@ func test_integration_saga_monde():
 	B.regions.regions_database.volcan.weather = {"cendres": 5, "clair": 2}
 	sg.applied_consequences.clear(); sg.from_dict(saved)
 	assert_eq(JSON.stringify(B.regions.regions_database.volcan.weather), JSON.stringify({"clair": 4.0, "cendres": 1.0}))
+
+## Créateur 02/12 : la première rencontre draconique est une négociation ; le Grand Dragon confie ses trois frères.
+func test_premiere_rencontre_negociation():
+	var st := NarrState.new()
+	var lg := NarrLogic.new(st, func(_n, _a): return null)
+	var q := NarrQuests.new(st, lg); q.load_dir("narr")
+	var d := NarrDialogues.new(st, lg); d.load_dir()
+	# aucune quête n'affronte un dragon avant la négociation
+	var idx := q.order.find("a15_grand_dragon")
+	assert_gt(idx, -1, "quête de la négociation présente")
+	for i in idx:
+		for s in q.defs[q.order[i]].etapes:
+			if s.type == "kill": for k in s.cible: assert_false(str(k).contains("dragon") or str(k) in ["boss_varkharys", "boss_neragor", "boss_tharzul"], "%s : pas de dragon combattu avant la négociation" % q.order[i])
+	for k in ["dr_varkharys", "dr_neragor", "dr_tharzul"]: assert_gt(q.order.find(k), idx, k + " vient après la négociation")
+	# la négociation se termine sans combat, sur la mission confiée
+	var seen := []
+	d.run("a15_grand_dragon", func(who, txt, o): seen.append(str(who)); (o[0][1] as Callable).call())
+	assert_true(st.has_flag("freres_mission"), "mission des trois frères confiée")
+	assert_true("Le Grand Dragon" in seen)
+	# vaincus, les frères se retirent et remercient
+	for k in ["varkharys", "neragor", "tharzul"]:
+		var txt := JSON.stringify(d.defs["dr_%s_fin" % k])
+		assert_true(txt.contains("Merci") or txt.contains("remercie"), k + " remercie")
+		assert_true(txt.contains("retire") or txt.contains("redescend") or txt.contains("remonte"), k + " se retire")

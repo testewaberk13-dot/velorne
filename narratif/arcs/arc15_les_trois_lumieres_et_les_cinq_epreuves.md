@@ -23,6 +23,14 @@ Donneur : odran · niveau conseillé : 78 · source : —
 
 1. Parler : [odran] Rencontrer Maître Odran à Brumeval
 
+### `a15_grand_dragon` — La parole du Grand Dragon
+
+Donneur : odran · niveau conseillé : 78 · source : Décision du créateur 02/12 : première rencontre draconique = négociation (Bible 16.05 adaptée)
+
+1. Parler : [odran] Écouter Maître Odran
+2. Se rendre : Rencontrer le Grand Dragon sur les hauteurs de Hurlevents — point (18, 300)
+3. Parler : [odran] Rapporter la rencontre à Maître Odran
+
 ### `q067` — L'épreuve du givre
 
 Donneur : odran · niveau conseillé : 80 · source : jeu3d MISSIONS.q067
@@ -91,12 +99,14 @@ Donneur : odran · niveau conseillé : 90 · source : jeu3d MISSIONS.q072
 ## Dialogues
 
 - `a15_odran` [bible] — Bible 15.21-15.25 et réplique repère d'Odran. (unique)
+- `a15_appel` [claude] — Idée du créateur (02/12) ; texte claude. (unique)
+- `a15_grand_dragon` [claude] — Idée du créateur (02/12) : négociation, mission différée d'arrêter les trois frères ; texte claude, à relire. (unique)
 - `dr_varkharys_offre` [claude] — PROPOSITION — quête obligatoire du dragon Varkharys (décision créateur 02/12). (unique)
 - `dr_varkharys_obs` [claude] — PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation). (unique)
-- `dr_varkharys_fin` [claude] — PROPOSITION — conséquence de la défaite (règle 4). (unique)
+- `dr_varkharys_fin` [claude] — Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude. (unique)
 - `dr_neragor_offre` [claude] — PROPOSITION — quête obligatoire du dragon Néragor (décision créateur 02/12). (unique)
 - `dr_neragor_obs` [claude] — PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation). (unique)
-- `dr_neragor_fin` [claude] — PROPOSITION — conséquence de la défaite (règle 4). (unique)
+- `dr_neragor_fin` [claude] — Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude. (unique)
 - `a15_gardien` [bible] —  (unique)
 
-Dialogues par origine : bible 2, claude 6
+Dialogues par origine : bible 2, claude 8

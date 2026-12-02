@@ -44,3 +44,9 @@ Décision du créateur : boss 022 à 024, difficulté ultime, intégrés à l'hi
 - Défaite = retrait du dragon, et non sa mort ?
 - Chronologie et verrous proposés (n° 108).
 - Orthographe « Tharz ul » ou « Tharz'ul ».
+
+## Complément N3b — Négociation avec le Grand Dragon (02/12, après-midi)
+- Décision du créateur : la première rencontre avec un dragon est une négociation. Le Grand Dragon confie ses trois frères devenus fous. Vaincus, ils se retirent et remercient. Le seuil exige Néragor vaincu (validé). Le nom devient « Tharz'ul ».
+- Nouvelle quête `a15_grand_dragon` (arc 15, après l'arrivée d'Odran, hauteurs de Hurlevents). Les quêtes des frères demandent la mission (`freres_mission`). Les textes de fin ont été réécrits (retrait et remerciement).
+- Nouveau test `test_premiere_rencontre_negociation` : aucun dragon n'est combattu avant la négociation, la mission est confiée, les frères remercient et se retirent.
+- Suite complète : **384/384, 33 607 assertions, 1 171 s**.

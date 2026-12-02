@@ -4,7 +4,7 @@
 ##                        piqué depuis le ciel en phase 3.
 ##   Néragor (abysses)  : plongée (il encaisse moins sous l'eau, jamais invincible) puis surgit sous le héros ;
 ##                        vagues en anneau à franchir ; tourbillon qui attire en phase 3.
-##   Tharz ul (cieux)   : garde ses distances ; éclairs en chaîne ; la foudre tombée laisse des paratonnerres ;
+##   Tharz'ul (cieux)   : garde ses distances ; éclairs en chaîne ; la foudre tombée laisse des paratonnerres ;
 ##                        « Jugement » : seuls les paratonnerres protègent ; charge statique si l'on reste immobile ;
 ##                        vent tournant en phase 3.
 ## Équité (règle 6 du créateur) : toute attaque est annoncée au moins TELEGRAPH_MIN secondes à l'avance,
@@ -33,7 +33,7 @@ const PROFILES := {
 		"patterns": {1: ["morsure", "jet", "queue", "morsure", "jet"],
 			2: ["plongee", "maree", "morsure", "jet", "queue"],
 			3: ["tourbillon", "plongee", "maree", "jet", "tourbillon", "queue"]}},
-	"tharzul": {"nom": "Tharz ul", "keep": 10.0, "speed": 1.2,
+	"tharzul": {"nom": "Tharz'ul", "keep": 10.0, "speed": 1.2,
 		"patterns": {1: ["eclairs", "souffle", "eclairs", "piqure", "souffle"],
 			2: ["eclairs", "jugement", "souffle", "eclairs", "piqure"],
 			3: ["eclairs", "jugement", "souffle", "eclairs", "jugement", "piqure"]}},
@@ -58,7 +58,7 @@ var dmg := 100.0
 var attacks_log: Array[String] = []
 var telegraphs: Array[Dictionary] = []   # {attaque, delai}
 var safe_spots: Array[Vector3] = []      # abris de la dernière attaque de zone (ombres ou paratonnerres)
-var rods: Array[Dictionary] = []         # Tharz ul : paratonnerres {pos, t}
+var rods: Array[Dictionary] = []         # Tharz'ul : paratonnerres {pos, t}
 var submerged := false
 var _res_backup := {}
 var _still_t := 0.0
@@ -237,7 +237,7 @@ func _begin(to: Vector3) -> void:
 				if snap.is_valid(): p = snap.call(p)
 				rods.append({"pos": p, "t": 14.0}); safe_spots.append(p)
 			_area_except(2.8, 3.0, 1.2, "jugement")
-			hero.message.emit("Le Jugement de Tharz ul : rejoins un paratonnerre !")
+			hero.message.emit("Le Jugement de Tharz'ul : rejoins un paratonnerre !")
 		"piqure":
 			telegraphs.append({"attaque": "piqure", "delai": 1.0})
 
@@ -340,7 +340,7 @@ func _attack_step(to: Vector3, dist: float, _dt: float) -> Vector3:
 			if _t >= 2.6: _surface()
 			end = 2.8
 		"piqure":
-			# Tharz ul plonge sur le héros puis reprend de l'altitude
+			# Tharz'ul plonge sur le héros puis reprend de l'altitude
 			if _t < 1.0: return Vector3.ZERO
 			if _t < 1.5:
 				if not _done and dist < 2.0:

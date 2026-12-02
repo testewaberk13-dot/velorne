@@ -163,32 +163,33 @@ def arc14():
 # Décision du créateur (02/12/2026) : boss 022-024, difficulté ULTIME, chacun avec une quête secondaire
 # obligatoire pour une étape ultérieure, défaite avec conséquence. Lieux « envisagés » (non canoniques) ;
 # chronologie, textes et conséquences ci-dessous : PROPOSITION (auteur claude).
+# Créateur 02/12 (2e message) : ce sont les trois frères du Grand Dragon, devenus fous ; vaincus, ils se retirent et remercient.
 DRAGONS = {
     "varkharys": dict(boss="boss_varkharys", nom="Varkharys, le Dévoreur de soleils", court="Varkharys", titre="Le Dévoreur de soleils",
         lieu="le Cratère de Cendrefeu", at=(160, 95), obs=(150, 100), niveau=86, debloque="l'épreuve du volcan",
-        offre=[("Maître Odran", "Le volcan ne dormira pas tant que Varkharys boira le soleil au-dessus de Cendrefeu. L'épreuve du volcan attendra."),
+        offre=[("Maître Odran", "Le moment est venu pour le premier des frères. Varkharys boit le soleil au-dessus de Cendrefeu ; tant qu'il n'aura pas repris ses esprits, le volcan ne dormira pas."),
                ("Joueur", "Comment l'approcher ?"),
                ("Maître Odran", "Regarde avant de frapper. Quand il appelle le zénith, seules les ombres te garderont. Ce n'est pas la force qui le vaincra : c'est l'attention.")],
         obs_txt="Les roches portent des traces noires en cercle : des ombres figées, là où d'autres se sont abrités. La lumière tombe d'en haut, par vagues.",
-        fin="Varkharys se retire dans le cratère. La chaleur retombe ; les cendres se raréfient sur Cendrefeu.",
+        fin="Varkharys secoue la tête, comme au sortir d'un long rêve. « Le soleil ne me brûle plus les yeux. Merci. Dis à mon frère que je suis revenu. » Il se retire dans le cratère ; les cendres se raréfient sur Cendrefeu.",
         odran="Le volcan se calme. L'épreuve peut avoir lieu. Souviens-toi de ce que tu as appris sous ce soleil.",
         effets=[{"set": "dragon_varkharys_vaincu"}]),
     "neragor": dict(boss="boss_neragor", nom="Néragor, le Fléau des abysses", court="Néragor", titre="Le Fléau des abysses",
         lieu="l'Archipel des Sirènes", at=(33, 388), obs=(45, 402), niveau=89, debloque="la route du seuil des dragons",
-        offre=[("Maître Odran", "La route du seuil longe les eaux de l'Archipel. Tant que Néragor soulève les abysses, personne n'y passe."),
+        offre=[("Maître Odran", "Le deuxième frère. La route du seuil longe les eaux de l'Archipel, et tant que Néragor soulève les abysses, personne n'y passe."),
                ("Joueur", "Que dois-je savoir ?"),
                ("Maître Odran", "Il plonge, et sous l'eau il ne craint presque rien. Attends qu'il remonte. Et quand la mer tourne, ne lutte pas contre elle de front : marche de côté.")],
         obs_txt="Les vagues arrivent en anneaux réguliers, avec un creux entre chacune. Les épaves échouées montrent par où l'eau tire.",
-        fin="Néragor redescend dans les profondeurs. Les eaux de l'Archipel se calment ; les tempêtes s'espacent.",
+        fin="Néragor reste un long moment à la surface, immobile. « J'entendais la mer hurler. C'était moi. Merci. » Il redescend dans les profondeurs ; les tempêtes de l'Archipel s'espacent.",
         odran="La route du seuil est ouverte. Tu as vu ce que les profondeurs gardent ; garde-le aussi.",
         effets=[{"set": "dragon_neragor_vaincu"}]),
-    "tharzul": dict(boss="boss_tharzul", nom="Tharz ul, le Briseur des cieux", court="Tharz ul", titre="Le Briseur des cieux",
+    "tharzul": dict(boss="boss_tharzul", nom="Tharz'ul, le Briseur des cieux", court="Tharz'ul", titre="Le Briseur des cieux",
         lieu="les Îles flottantes d'Aether", at=(147, 384), obs=(143, 397), niveau=90, debloque="les routes aériennes vers les clans",
-        offre=[("Maître Odran", "Les dragons ont accordé le passage. Mais la tempête de Tharz ul coupe les routes aériennes vers les clans."),
+        offre=[("Maître Odran", "Le dernier frère. Les dragons ont accordé le passage, mais la tempête de Tharz'ul coupe les routes aériennes vers les clans."),
                ("Joueur", "Où le trouver ?"),
                ("Maître Odran", "Au-dessus des îles d'Aether. Ne reste jamais immobile sous son ciel. Et regarde où tombe la foudre : ce qu'elle frappe une fois, elle le cherche encore.")],
         obs_txt="Des pierres noircies se dressent là où la foudre est tombée, encore chargées. Le vent tourne, il ne souffle jamais deux fois du même côté.",
-        fin="Tharz ul remonte au-dessus des nuages. Le vent d'Aether retombe ; les routes aériennes se rouvrent.",
+        fin="Tharz'ul se pose enfin. « Le ciel s'est tu. Je t'en remercie, et mes frères aussi. » Il remonte au-dessus des nuages ; le vent d'Aether retombe et les routes aériennes se rouvrent.",
         odran="Les clans t'attendent. Ils sauront ce que tu as fait là-haut ; ils jugent les actes, pas les récits.",
         effets=[{"set": "dragon_tharzul_vaincu"}]),
 }
@@ -199,7 +200,7 @@ def dragon_quest(A, k, after):
     A.dlg("dr_%s_offre" % k, D["offre"] + [{"choix": [("J'irai", [{"quest_start": "dr_%s" % k}]), ("Pas encore", [])]}],
           fonction="PROPOSITION — quête obligatoire du dragon %s (décision créateur 02/12)." % D["court"])
     A.dlg("dr_%s_obs" % k, [("Narration", D["obs_txt"])], fonction="PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation).")
-    A.dlg("dr_%s_fin" % k, [("Narration", D["fin"])], fonction="PROPOSITION — conséquence de la défaite (règle 4).")
+    A.dlg("dr_%s_fin" % k, [("Narration", D["fin"])], fonction="Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude.")
     return A.quest({"id": "dr_%s" % k, "titre": D["titre"], "donneur": ["odran"], "offre": "", "source": "Décision créateur 02/12 (boss %s) ; textes PROPOSITION" % D["boss"],
                     "description": "%s menace %s. Sa défaite débloque %s. Difficulté ultime." % (D["nom"], D["lieu"], D["debloque"]),
                     "dragon": k,
@@ -208,7 +209,7 @@ def dragon_quest(A, k, after):
                                go(*D["at"], "Constater ce qui change", dialogue="dr_%s_fin" % k, r=10.0),
                                talk("odran", dit=D["odran"], texte="Revenir voir Maître Odran")],
                     "fin_effets": D["effets"] + [{"log": "%s vaincu." % D["nom"], "kind": "histoire"}, {"do": "message", "arg": "%s vaincu — %s" % (D["court"], D["fin"])}]},
-                   dialogue_offre="dr_%s_offre" % k, principale=False, niveau=D["niveau"], extra_dispo=[{"quest": after, "st": "done"}])
+                   dialogue_offre="dr_%s_offre" % k, principale=False, niveau=D["niveau"], extra_dispo=[{"quest": after, "st": "done"}, {"flag": "freres_mission"}])
 
 
 def arc15():
@@ -220,6 +221,32 @@ def arc15():
         ("Maître Odran", "Parce que les épreuves ne servent à rien avant d'avoir vu le monde. Les épreuves ne sont pas là pour faire de toi un maître des autres. Elles doivent t'apprendre à te gouverner toi-même.")],
         auteur="bible", fonction="Bible 15.21-15.25 et réplique repère d'Odran.")
     A.quest({"id": "a15_odran", "titre": "L'arrivée de Maître Odran", "donneur": ["odran"], "offre": "", "etapes": [talk("odran", dialogue="a15_odran", texte="Rencontrer Maître Odran à Brumeval")]}, niveau=78)
+    # Décision du créateur (02/12) : la première rencontre avec un dragon est une négociation. Le Grand Dragon
+    # demande de ramener à la raison ses trois frères devenus fous (Varkharys, Néragor, Tharz'ul) — plus tard.
+    A.dlg("a15_appel", [("Maître Odran", "Quelque chose t'attend sur les hauteurs de Hurlevents, devant le seuil encore fermé. Il a demandé à te voir, toi."),
+                        ("Joueur", "Qui ?"),
+                        ("Maître Odran", "Un dragon. Le plus ancien que j'aie jamais vu. Ne tire pas ton arme. Annonce-toi, et écoute.")],
+          fonction="Idée du créateur (02/12) ; texte claude.")
+    A.dlg("a15_grand_dragon", [
+        ("Narration", "Une ombre immense se pose sur la crête. Le vent tombe d'un coup. Le dragon ne rugit pas : il attend."),
+        ("Le Grand Dragon", "Tu t'es annoncé. C'est plus que beaucoup de ceux de ton espèce. Je ne suis pas venu me battre."),
+        ("Joueur", "Alors pourquoi êtes-vous venu ?"),
+        ("Joueur", "Que voulez-vous de moi ?"),
+        ("Le Grand Dragon", "Trois de mes frères ont perdu la raison. Varkharys boit le soleil au-dessus de Cendrefeu. Néragor soulève les abysses de l'Archipel. Tharz'ul brise le ciel d'Aether."),
+        ("Le Grand Dragon", "Ce ne sont pas des bêtes. Ce sont mes frères. Je ne te demande pas de les tuer : je te demande de les ramener à la raison."),
+        ("Joueur", "Pourquoi ne le faites-vous pas vous-même ?"),
+        ("Joueur", "Est-ce seulement possible ?"),
+        ("Le Grand Dragon", "Contre l'un des nôtres, ma colère ne ferait qu'ajouter une tempête à la leur. Toi, tu peux les forcer à s'arrêter assez longtemps pour qu'ils se souviennent de qui ils sont."),
+        ("Le Grand Dragon", "Pas aujourd'hui. Tu n'es pas prêt, et ils ne le sont pas non plus. Le moment viendra, et Odran le reconnaîtra."),
+        {"choix": [("Je ramènerai vos frères à la raison", [{"set": "freres_mission"}, {"choose": "a15_grand_dragon", "v": "promesse"}]),
+                   ("J'essaierai, sans rien promettre", [{"set": "freres_mission"}, {"choose": "a15_grand_dragon", "v": "prudence"}])]}],
+        fonction="Idée du créateur (02/12) : négociation, mission différée d'arrêter les trois frères ; texte claude, à relire.")
+    A.quest({"id": "a15_grand_dragon", "titre": "La parole du Grand Dragon", "donneur": ["odran"], "offre": "",
+             "source": "Décision du créateur 02/12 : première rencontre draconique = négociation (Bible 16.05 adaptée)",
+             "etapes": [talk("odran", dialogue="a15_appel", texte="Écouter Maître Odran"),
+                        go(18, 300, "Rencontrer le Grand Dragon sur les hauteurs de Hurlevents", dialogue="a15_grand_dragon", r=6.0),
+                        talk("odran", dit="Il t'a confié ses frères. Ce n'est pas un ordre, c'est une confiance. Nous saurons quand le moment sera venu.", texte="Rapporter la rencontre à Maître Odran")],
+             "fin_effets": [{"log": "Le Grand Dragon a demandé de ramener à la raison ses trois frères devenus fous.", "kind": "histoire"}]}, niveau=78)
     for qid, at in (("q067", (212, 50)), ("q068", (150, 62)), ("q069", (12, 134)), ("q070", (274, 222)), ("q071", (278, 152))):
         # DRAGONS (créateur 02/12) : Varkharys doit être vaincu avant l'épreuve du volcan
         A.quest(src_mission(qid, ["odran"], kill_at={0: at}), extra_dispo=[{"quest": "dr_varkharys", "st": "done"}] if qid == "q070" else None)

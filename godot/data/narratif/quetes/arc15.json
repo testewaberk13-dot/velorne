@@ -124,6 +124,60 @@
    "principale": true
   },
   {
+   "id": "a15_grand_dragon",
+   "titre": "La parole du Grand Dragon",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "source": "Décision du créateur 02/12 : première rencontre draconique = négociation (Bible 16.05 adaptée)",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Écouter Maître Odran",
+     "dialogue": "a15_appel"
+    },
+    {
+     "type": "go",
+     "at": [
+      18,
+      300
+     ],
+     "r": 6.0,
+     "texte": "Rencontrer le Grand Dragon sur les hauteurs de Hurlevents",
+     "dialogue": "a15_grand_dragon"
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Rapporter la rencontre à Maître Odran",
+     "dit": "Il t'a confié ses frères. Ce n'est pas un ordre, c'est une confiance. Nous saurons quand le moment sera venu."
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Le Grand Dragon a demandé de ramener à la raison ses trois frères devenus fous.",
+     "kind": "histoire"
+    }
+   ],
+   "arc": 15,
+   "runtime": "narr",
+   "niveau": 78,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "a15_odran",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
    "id": "q067",
    "titre": "L'épreuve du givre",
    "niveau": 80,
@@ -188,7 +242,7 @@
       "flag": "arc14_termine"
      },
      {
-      "quest": "a15_odran",
+      "quest": "a15_grand_dragon",
       "st": "done"
      }
     ]
@@ -403,7 +457,7 @@
     },
     {
      "do": "message",
-     "arg": "Varkharys vaincu — Varkharys se retire dans le cratère. La chaleur retombe ; les cendres se raréfient sur Cendrefeu."
+     "arg": "Varkharys vaincu — Varkharys secoue la tête, comme au sortir d'un long rêve. « Le soleil ne me brûle plus les yeux. Merci. Dis à mon frère que je suis revenu. » Il se retire dans le cratère ; les cendres se raréfient sur Cendrefeu."
     }
    ],
    "arc": 15,
@@ -417,6 +471,9 @@
      {
       "quest": "q069",
       "st": "done"
+     },
+     {
+      "flag": "freres_mission"
      }
     ]
    },
@@ -634,7 +691,7 @@
     },
     {
      "do": "message",
-     "arg": "Néragor vaincu — Néragor redescend dans les profondeurs. Les eaux de l'Archipel se calment ; les tempêtes s'espacent."
+     "arg": "Néragor vaincu — Néragor reste un long moment à la surface, immobile. « J'entendais la mer hurler. C'était moi. Merci. » Il redescend dans les profondeurs ; les tempêtes de l'Archipel s'espacent."
     }
    ],
    "arc": 15,
@@ -648,6 +705,9 @@
      {
       "quest": "q071",
       "st": "done"
+     },
+     {
+      "flag": "freres_mission"
      }
     ]
    },
