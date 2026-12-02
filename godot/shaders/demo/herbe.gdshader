@@ -11,10 +11,10 @@ void vertex() {
 }
 void fragment() {
 	// brins : bandes verticales effilées
-	float x = UV.x * 9.0; float blade = abs(fract(x) - 0.5) * 2.0;
+	float x = UV.x * 16.0; float blade = abs(fract(x) - 0.5) * 2.0;
 	float h = texture(n_fine, vec2(floor(x) * 0.137, 0.3)).r;
 	float t = 1.0 - UV.y;
-	float alpha = step(blade, (1.0 - t / max(h, 0.25)) * 0.9);
+	float alpha = step(blade, (1.0 - t / max(h, 0.3)) * 0.45);
 	if (alpha < 0.5) discard;
 	ALBEDO = mix(col_a, col_b, t * 0.8 + h * 0.3);
 	ROUGHNESS = 0.9; BACKLIGHT = vec3(0.15, 0.18, 0.05);
