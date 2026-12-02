@@ -61,7 +61,8 @@ func test_saga_complete_jusqua_la_conclusion():
 		guard += 1
 		var started := false
 		for id in q.order:
-			if q.available(id) and bool(q.defs[id].get("principale", true)): q.start(id); started = true; break
+			# principales, plus les quêtes des dragons légendaires (secondaires mais obligatoires)
+			if q.available(id) and (bool(q.defs[id].get("principale", true)) or str(id).begins_with("dr_")): q.start(id); started = true; break
 		var act := q.active_ids()
 		if act.is_empty():
 			if not started: break

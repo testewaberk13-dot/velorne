@@ -268,5 +268,62 @@
    },
    "source": "NNPC.odran de jeu3d ; présence après l'arc 14 (Bible 15.21 : arrivée tardive)"
   }
- ]
+ ],
+ "consequences_monde": [
+  {
+   "quand": {
+    "flag": "dragon_varkharys_vaincu"
+   },
+   "region": "volcan",
+   "meteo": {
+    "clair": 4,
+    "cendres": 1
+   },
+   "note": "PROPOSITION : la défaite de Varkharys calme Cendrefeu (moins de cendres)"
+  },
+  {
+   "quand": {
+    "flag": "dragon_neragor_vaincu"
+   },
+   "region": "archipel",
+   "meteo": {
+    "clair": 6,
+    "pluie": 2
+   },
+   "note": "PROPOSITION : plus de tempêtes dans l'Archipel après Néragor"
+  },
+  {
+   "quand": {
+    "flag": "dragon_tharzul_vaincu"
+   },
+   "region": "aether",
+   "meteo": {
+    "clair": 1
+   },
+   "note": "PROPOSITION : le vent d'Aether retombe après Tharz ul"
+  }
+ ],
+ "dragons_legendaires": {
+  "source": "Décision du créateur, 02/12/2026 : boss 022-024, difficulté ultime, quête secondaire obligatoire, défaite avec conséquence ; lieux envisagés non canoniques",
+  "liste": [
+   {
+    "n": 22,
+    "id": "boss_varkharys",
+    "quete": "dr_varkharys",
+    "debloque": "q070"
+   },
+   {
+    "n": 23,
+    "id": "boss_neragor",
+    "quete": "dr_neragor",
+    "debloque": "q072"
+   },
+   {
+    "n": 24,
+    "id": "boss_tharzul",
+    "quete": "dr_tharzul",
+    "debloque": "a16_clans"
+   }
+  ]
+ }
 }

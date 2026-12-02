@@ -35,6 +35,89 @@
    "principale": true
   },
   {
+   "id": "dr_tharzul",
+   "titre": "Le Briseur des cieux",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "source": "Décision créateur 02/12 (boss boss_tharzul) ; textes PROPOSITION",
+   "description": "Tharz ul, le Briseur des cieux menace les Îles flottantes d'Aether. Sa défaite débloque les routes aériennes vers les clans. Difficulté ultime.",
+   "dragon": "tharzul",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      143,
+      397
+     ],
+     "r": 6.0,
+     "texte": "Observer le territoire de Tharz ul",
+     "dialogue": "dr_tharzul_obs"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "boss_tharzul"
+     ],
+     "n": 1,
+     "texte": "Affronter Tharz ul, le Briseur des cieux",
+     "apparition": {
+      "at": [
+       147,
+       384
+      ],
+      "kind": "boss_tharzul"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      147,
+      384
+     ],
+     "r": 10.0,
+     "texte": "Constater ce qui change",
+     "dialogue": "dr_tharzul_fin"
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Les clans t'attendent. Ils sauront ce que tu as fait là-haut ; ils jugent les actes, pas les récits."
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "dragon_tharzul_vaincu"
+    },
+    {
+     "log": "Tharz ul, le Briseur des cieux vaincu.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Tharz ul vaincu — Tharz ul remonte au-dessus des nuages. Le vent d'Aether retombe ; les routes aériennes se rouvrent."
+    }
+   ],
+   "arc": 16,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     },
+     {
+      "quest": "a16_seuil",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": false,
+   "dialogue_offre": "dr_tharzul_offre"
+  },
+  {
    "id": "a16_clans",
    "titre": "Les trois clans",
    "donneur": [
@@ -98,6 +181,10 @@
      },
      {
       "quest": "a16_seuil",
+      "st": "done"
+     },
+     {
+      "quest": "dr_tharzul",
       "st": "done"
      }
     ]

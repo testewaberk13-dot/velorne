@@ -1,0 +1,7 @@
+Scripts           50
+Tests             383
+  Passing         381
+  Failing         2
+Asserts           33521
+Time              1184.392s
+Les 2 échecs : test_converted_resources comptait 954 .tres et 122 ennemis ; les 3 dragons portent ces nombres à 957 et 125. Test mis à jour puis relancé seul : 11/11.

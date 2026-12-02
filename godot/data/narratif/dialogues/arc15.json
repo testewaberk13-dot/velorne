@@ -27,6 +27,142 @@
    "fonction": "Bible 15.21-15.25 et réplique repère d'Odran."
   },
   {
+   "id": "dr_varkharys_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Le volcan ne dormira pas tant que Varkharys boira le soleil au-dessus de Cendrefeu. L'épreuve du volcan attendra.",
+     "choix": [
+      {
+       "label": "Comment l'approcher ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Regarde avant de frapper. Quand il appelle le zénith, seules les ombres te garderont. Ce n'est pas la force qui le vaincra : c'est l'attention.",
+     "choix": [
+      {
+       "label": "J'irai",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "dr_varkharys"
+        }
+       ]
+      },
+      {
+       "label": "Pas encore",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   },
+   "fonction": "PROPOSITION — quête obligatoire du dragon Varkharys (décision créateur 02/12)."
+  },
+  {
+   "id": "dr_varkharys_obs",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les roches portent des traces noires en cercle : des ombres figées, là où d'autres se sont abrités. La lumière tombe d'en haut, par vagues."
+    }
+   },
+   "fonction": "PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation)."
+  },
+  {
+   "id": "dr_varkharys_fin",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Varkharys se retire dans le cratère. La chaleur retombe ; les cendres se raréfient sur Cendrefeu."
+    }
+   },
+   "fonction": "PROPOSITION — conséquence de la défaite (règle 4)."
+  },
+  {
+   "id": "dr_neragor_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "La route du seuil longe les eaux de l'Archipel. Tant que Néragor soulève les abysses, personne n'y passe.",
+     "choix": [
+      {
+       "label": "Que dois-je savoir ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Il plonge, et sous l'eau il ne craint presque rien. Attends qu'il remonte. Et quand la mer tourne, ne lutte pas contre elle de front : marche de côté.",
+     "choix": [
+      {
+       "label": "J'irai",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "dr_neragor"
+        }
+       ]
+      },
+      {
+       "label": "Pas encore",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   },
+   "fonction": "PROPOSITION — quête obligatoire du dragon Néragor (décision créateur 02/12)."
+  },
+  {
+   "id": "dr_neragor_obs",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les vagues arrivent en anneaux réguliers, avec un creux entre chacune. Les épaves échouées montrent par où l'eau tire."
+    }
+   },
+   "fonction": "PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation)."
+  },
+  {
+   "id": "dr_neragor_fin",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Néragor redescend dans les profondeurs. Les eaux de l'Archipel se calment ; les tempêtes s'espacent."
+    }
+   },
+   "fonction": "PROPOSITION — conséquence de la défaite (règle 4)."
+  },
+  {
    "id": "a15_gardien",
    "auteur": "bible",
    "pnj": [],

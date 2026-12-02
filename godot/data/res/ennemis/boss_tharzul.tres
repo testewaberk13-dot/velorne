@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_tharzul"
+display_name = "Tharz ul, le Briseur des cieux"
+hp = 175000
+damage = 270
+speed = 80.0
+xp = 100000
+gold_min = 9000
+gold_max = 11000
+element = "foudre"
+ai = "dragon"
+resistances = {
+"foudre": 0.9,
+"vent": 0.5,
+"terre": -0.4
+}
+is_boss = true
+is_elite = false
+scale = 2.6
+attack_range = 80.0
+attack_cooldown_s = 1.6
+windup_s = 1.0
+radius = 34.0
+source_look = "demon_brute"
+region = "aether"
+extra = {
+"boss_n": 24,
+"difficulte": "ultime",
+"dragon": "tharzul",
+"fly": 1.0,
+"heavy": 1.0,
+"proposition": "Statistiques, faiblesses et attaques : PROPOSITION (décision créateur 02/12 : trois dragons, difficulté ultime)",
+"short": "Tharz ul"
+}

@@ -83,3 +83,6 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 
 ## N2 — Arcs 2 à 17 (02/12/2026)
 - Même branche : arcs 2-17 construits dans le moteur narratif (123 quêtes, 89 dialogues, 3 événements), saga jouable par le moteur jusqu'à la conclusion. Suite complète : 376/376. Rapport : `echanges/rapports/NARRATIF/N2_ARCS_02_17.md`. Testé en automatique seulement, pas en main.
+
+## N3 — Dragons légendaires (02/12/2026)
+- Boss 022 Varkharys, 023 Néragor, 024 Tharz ul : IA dédiée (3 comportements distincts, difficulté ultime), quêtes obligatoires intégrées aux arcs 15-16, conséquences sur le monde. Textes et chronologie : PROPOSITION. Testé en automatique seulement. Rapport : `echanges/rapports/NARRATIF/N3_DRAGONS_LEGENDAIRES.md`.

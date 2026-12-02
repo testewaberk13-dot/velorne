@@ -11,3 +11,11 @@
 - **Q4 (boss) :** appliqué selon la règle de préservation. Les boss du jeu sont intégrés à leur arc à côté des chasses de la Bible (`CHOIX_A_VALIDER` n° 93).
 - **Toujours ouvertes**, sans blocage du travail : Q5, Q7 (raccord des Veilleurs et du Sans-Nom, n° 97), Q8 à Q18.
 - **La structure en trois mouvements (P1 du fichier 05) est abandonnée** au profit de l'ordre de la Bible. Les motifs P2 à P6 restent utilisés comme échos.
+
+## Décision du créateur — 02/12/2026 : les trois dragons légendaires
+- **Validé :** ajout au registre des boss, qui passe de 21 à 24 :
+  - 022 Varkharys, le Dévoreur de soleils ;
+  - 023 Néragor, le Fléau des abysses ;
+  - 024 Tharz ul, le Briseur des cieux.
+- **Validé :** difficulté ULTIME ; mécaniques radicalement différentes ; une quête secondaire obligatoire chacun pour une étape ultérieure ; une conséquence concrète à la défaite ; aucun boss existant remplacé ; une difficulté fondée sur la maîtrise et l'observation.
+- **Non canonique** (à vérifier avec la Bible) : les lieux envisagés (Cendrefeu, Archipel des Sirènes, Îles flottantes d'Aether). La proposition d'intégration et les contradictions relevées sont dans `narratif/DRAGONS_LEGENDAIRES.md`.

@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_neragor"
+display_name = "Néragor, le Fléau des abysses"
+hp = 165000
+damage = 250
+speed = 58.0
+xp = 95000
+gold_min = 8500
+gold_max = 10500
+element = "eau"
+ai = "dragon"
+resistances = {
+"eau": 0.9,
+"glace": 0.5,
+"foudre": -0.4
+}
+is_boss = true
+is_elite = false
+scale = 2.6
+attack_range = 80.0
+attack_cooldown_s = 1.6
+windup_s = 1.0
+radius = 34.0
+source_look = "demon_brute"
+region = "archipel"
+extra = {
+"boss_n": 23,
+"difficulte": "ultime",
+"dragon": "neragor",
+"fly": 0.0,
+"heavy": 1.0,
+"proposition": "Statistiques, faiblesses et attaques : PROPOSITION (décision créateur 02/12 : trois dragons, difficulté ultime)",
+"short": "Néragor"
+}

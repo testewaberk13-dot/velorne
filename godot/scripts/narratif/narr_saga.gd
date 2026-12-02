@@ -32,6 +32,9 @@ func setup(world: BrumevalWorld) -> void:
 	var s = JSON.parse_string(FileAccess.get_file_as_string(SAGA))
 	arcs = s.get("arcs", []) if s is Dictionary else []
 	if s is Dictionary: _place_npcs(s.get("pnj_a_placer", []))
+	if s is Dictionary: consequences = s.get("consequences_monde", [])
+	state.changed.connect(func(_k = null, _v = null): apply_world_consequences())
+	apply_world_consequences()
 	if w.bridge and w.bridge.has_signal("enemy_killed"): w.bridge.enemy_killed.connect(on_enemy_killed)
 	if not P1Mats.headless():
 		var cl := CanvasLayer.new(); cl.layer = 20; add_child(cl)
@@ -191,6 +194,7 @@ func _spawn_mission_enemies() -> void:
 			for rid in w.streamer.loaded:
 				var r = w.streamer.loaded[rid]
 				if r.covers(at.x, at.y): rn = r
+		if rn == null and (load(path) as EnemyData).ai == "dragon": continue   # dragon : attendre que sa région soit chargée
 		for i in range(alive.size(), need):
 			var a := float(i) / maxf(1.0, need) * TAU
 			var q := at + Vector2(cos(a), sin(a)) * 2.0
@@ -202,7 +206,14 @@ func _spawn_mission_enemies() -> void:
 			var e := P1Enemy.new(); e.name = "Saga_%s_%d" % [ap.kind, i]; w.add_child(e)
 			e.setup(load(path), Vector3(q.x, y + 0.05, q.y), Color(0.75, 0.6, 0.9), false); e.hero = w.hero; e.respawn_s = 1e9
 			w.bridge.register_enemy(e)
-			var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, w.hero, {"kind": "melee", "color": "jaune", "detect": 14.0})
+			if (e.data as EnemyData).ai == "dragon":
+				# dragons légendaires (boss 022-024) : IA dédiée ; les abris se posent sur un sol atteignable
+				var dai := DragonAI.new(); dai.name = "DragonIA"; e.add_child(dai); dai.setup(e, w.hero, w)
+				if rn != null: dai.snap = func(v: Vector3) -> Vector3:
+					var g: Vector2 = rn.nearest_reachable(v.x, v.z, 4.0)
+					return v if g == Vector2.INF else Vector3(g.x, rn.height(g.x, g.y), g.y)
+			else:
+				var ai := EnemyAI.new(); ai.name = "IA"; e.add_child(ai); ai.setup(e, w.hero, {"kind": "melee", "color": "jaune", "detect": 14.0})
 			alive.append(e)
 		spawned[qid] = alive
 
@@ -236,12 +247,26 @@ func _process(dt: float) -> void:
 	_sync_placed()
 	if not w.ui.is_open: director.scan(p.x, p.z)
 
+# ------------------------------------------------------------------ conséquences sur le monde
+## saga.json « consequences_monde » : [{quand, region, meteo}] — ex. la défaite d'un dragon légendaire calme la météo de sa région.
+var consequences: Array = []
+var applied_consequences := {}
+func apply_world_consequences() -> void:
+	if w == null or w.get("regions") == null: return
+	for c in consequences:
+		var key := "%s/%s" % [c.get("region", ""), JSON.stringify(c.get("quand", {}))]
+		if applied_consequences.has(key) or not logic.check(c.get("quand", {})): continue
+		var db: Dictionary = w.regions.regions_database
+		if db.has(str(c.region)) and c.has("meteo"): db[str(c.region)].weather = (c.meteo as Dictionary).duplicate()
+		applied_consequences[key] = true
+
 # ------------------------------------------------------------------ sauvegarde (flags.saga)
 func to_dict() -> Dictionary: return state.to_dict()
 func from_dict(d: Dictionary) -> void:
 	if d.is_empty(): return
 	state.from_dict(d)
 	_sync_placed()
+	apply_world_consequences()
 
 func journal_bbcode() -> String:
 	var L := ["[b]Saga — Arc %d : %s[/b]" % [current_arc(), arc_title(current_arc())]]

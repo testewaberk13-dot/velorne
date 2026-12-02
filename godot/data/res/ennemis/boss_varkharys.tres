@@ -1,0 +1,39 @@
+[gd_resource type="Resource" script_class="EnemyData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/enemy_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "boss_varkharys"
+display_name = "Varkharys, le Dévoreur de soleils"
+hp = 150000
+damage = 260
+speed = 70.0
+xp = 90000
+gold_min = 8000
+gold_max = 10000
+element = "feu"
+ai = "dragon"
+resistances = {
+"feu": 0.9,
+"lumiere": 0.5,
+"glace": -0.4
+}
+is_boss = true
+is_elite = false
+scale = 2.6
+attack_range = 80.0
+attack_cooldown_s = 1.6
+windup_s = 1.0
+radius = 34.0
+source_look = "demon_brute"
+region = "volcan"
+extra = {
+"boss_n": 22,
+"difficulte": "ultime",
+"dragon": "varkharys",
+"fly": 0.0,
+"heavy": 1.0,
+"proposition": "Statistiques, faiblesses et attaques : PROPOSITION (décision créateur 02/12 : trois dragons, difficulté ultime)",
+"short": "Varkharys"
+}

@@ -28,6 +28,9 @@
 | 16 | Le Monde des Dragons | Monde des Dragons | Des mémoires contradictoires réunies | La vérité est proche, mais pas encore dite |
 | 17 | Le Premier Souffle | Tout Vélorne, retour à Brumeval | Le choix du monde | — (conclusion définitive, aucun arc 18) |
 
+## Les trois dragons légendaires (décision du créateur, 02/12)
+- Boss 022 Varkharys (arc 15, débloque l'épreuve du volcan), 023 Néragor (arc 15, débloque le seuil) et 024 Tharz ul (arc 16, débloque les trois clans). Quêtes secondaires obligatoires données par Maître Odran. Détail et points à trancher : `DRAGONS_LEGENDAIRES.md` (PROPOSITION).
+
 ## Les arcs en détail
 
 Pour chaque arc :

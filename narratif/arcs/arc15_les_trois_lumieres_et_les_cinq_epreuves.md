@@ -44,6 +44,17 @@ Donneur : odran · niveau conseillé : 84 · source : jeu3d MISSIONS.q069
 1. Vaincre : Vaincre le Gardien des Âmes — 1 × gardien_ames (apparition gardien_ames)
 2. Parler : [odran] Revenir voir Maître Odran
 
+### `dr_varkharys` — Le Dévoreur de soleils *(secondaire)*
+
+Donneur : odran · niveau conseillé : 86 · source : Décision créateur 02/12 (boss boss_varkharys) ; textes PROPOSITION
+
+Varkharys, le Dévoreur de soleils menace le Cratère de Cendrefeu. Sa défaite débloque l'épreuve du volcan. Difficulté ultime.
+
+1. Se rendre : Observer le territoire de Varkharys — point (150, 100)
+2. Vaincre : Affronter Varkharys, le Dévoreur de soleils — 1 × boss_varkharys (apparition boss_varkharys)
+3. Se rendre : Constater ce qui change — point (160, 95)
+4. Parler : [odran] Revenir voir Maître Odran
+
 ### `q070` — L'épreuve du volcan
 
 Donneur : odran · niveau conseillé : 86 · source : jeu3d MISSIONS.q070
@@ -58,6 +69,17 @@ Donneur : odran · niveau conseillé : 88 · source : jeu3d MISSIONS.q071
 1. Vaincre : Vaincre le Gardien des Astres — 1 × gardien_astral (apparition gardien_astral)
 2. Parler : [odran] Revenir voir Maître Odran
 
+### `dr_neragor` — Le Fléau des abysses *(secondaire)*
+
+Donneur : odran · niveau conseillé : 89 · source : Décision créateur 02/12 (boss boss_neragor) ; textes PROPOSITION
+
+Néragor, le Fléau des abysses menace l'Archipel des Sirènes. Sa défaite débloque la route du seuil des dragons. Difficulté ultime.
+
+1. Se rendre : Observer le territoire de Néragor — point (45, 402)
+2. Vaincre : Affronter Néragor, le Fléau des abysses — 1 × boss_neragor (apparition boss_neragor)
+3. Se rendre : Constater ce qui change — point (33, 388)
+4. Parler : [odran] Revenir voir Maître Odran
+
 ### `q072` — Le seuil des dragons
 
 Donneur : odran · niveau conseillé : 90 · source : jeu3d MISSIONS.q072
@@ -69,6 +91,12 @@ Donneur : odran · niveau conseillé : 90 · source : jeu3d MISSIONS.q072
 ## Dialogues
 
 - `a15_odran` [bible] — Bible 15.21-15.25 et réplique repère d'Odran. (unique)
+- `dr_varkharys_offre` [claude] — PROPOSITION — quête obligatoire du dragon Varkharys (décision créateur 02/12). (unique)
+- `dr_varkharys_obs` [claude] — PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation). (unique)
+- `dr_varkharys_fin` [claude] — PROPOSITION — conséquence de la défaite (règle 4). (unique)
+- `dr_neragor_offre` [claude] — PROPOSITION — quête obligatoire du dragon Néragor (décision créateur 02/12). (unique)
+- `dr_neragor_obs` [claude] — PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation). (unique)
+- `dr_neragor_fin` [claude] — PROPOSITION — conséquence de la défaite (règle 4). (unique)
 - `a15_gardien` [bible] —  (unique)
 
-Dialogues par origine : bible 2
+Dialogues par origine : bible 2, claude 6

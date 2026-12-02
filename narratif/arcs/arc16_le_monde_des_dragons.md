@@ -14,6 +14,17 @@ Donneur : odran · niveau conseillé : 90 · source : —
 
 1. Se rendre : Franchir le seuil — point (12, 294)
 
+### `dr_tharzul` — Le Briseur des cieux *(secondaire)*
+
+Donneur : odran · niveau conseillé : 90 · source : Décision créateur 02/12 (boss boss_tharzul) ; textes PROPOSITION
+
+Tharz ul, le Briseur des cieux menace les Îles flottantes d'Aether. Sa défaite débloque les routes aériennes vers les clans. Difficulté ultime.
+
+1. Se rendre : Observer le territoire de Tharz ul — point (143, 397)
+2. Vaincre : Affronter Tharz ul, le Briseur des cieux — 1 × boss_tharzul (apparition boss_tharzul)
+3. Se rendre : Constater ce qui change — point (147, 384)
+4. Parler : [odran] Revenir voir Maître Odran
+
 ### `a16_clans` — Les trois clans
 
 Donneur : odran · niveau conseillé : 90 · source : —
@@ -55,5 +66,8 @@ Donneur : odran · niveau conseillé : 90 · source : —
 - `a16_gardiens` [claude] — Bible 16.46-16.50. (unique)
 - `a16_division` [bible] — Réplique repère d'un compagnon (bible) ; 16.51-16.55. (unique)
 - `a16_lieu` [claude] — Bible 16.56-16.60. (unique)
+- `dr_tharzul_offre` [claude] — PROPOSITION — quête obligatoire du dragon Tharz ul (décision créateur 02/12). (unique)
+- `dr_tharzul_obs` [claude] — PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation). (unique)
+- `dr_tharzul_fin` [claude] — PROPOSITION — conséquence de la défaite (règle 4). (unique)
 
-Dialogues par origine : bible 2, claude 7
+Dialogues par origine : bible 2, claude 10

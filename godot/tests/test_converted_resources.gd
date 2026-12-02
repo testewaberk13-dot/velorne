@@ -27,7 +27,7 @@ func _load_dir(sub: String) -> Array:
 func test_tout_se_charge_et_tout_est_valide():
 	var t0 := Time.get_ticks_msec()
 	var files := _files(RES)
-	assert_eq(files.size(), 954, "954 fichiers .tres")
+	assert_eq(files.size(), 957, "954 fichiers .tres convertis + 3 dragons légendaires (N3)")
 	var invalides := []
 	for p in files:
 		var r = ResourceLoader.load(p, "", ResourceLoader.CACHE_MODE_IGNORE)
@@ -39,7 +39,8 @@ func test_tout_se_charge_et_tout_est_valide():
 	gut.p("Chargement des 954 ressources : %d ms" % (Time.get_ticks_msec() - t0))
 
 func test_nombres_par_type():
-	var attendu := {"competences": 402, "familles": 39, "ennemis": 122, "quetes/missions": 44, "quetes/secondaires": 42,
+	var attendu := {"competences": 402, "familles": 39, "ennemis": 125,   # 122 convertis + 3 dragons légendaires (N3)
+		 "quetes/missions": 44, "quetes/secondaires": 42,
 		"objets": 156, "pnj": 96, "zones": 26, "races": 5, "styles": 7, "synergies": 14, "regles": 1}
 	for sub in attendu: assert_eq(_files(RES + sub).size(), attendu[sub], sub)
 

@@ -341,6 +341,89 @@
    "principale": true
   },
   {
+   "id": "dr_varkharys",
+   "titre": "Le Dévoreur de soleils",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "source": "Décision créateur 02/12 (boss boss_varkharys) ; textes PROPOSITION",
+   "description": "Varkharys, le Dévoreur de soleils menace le Cratère de Cendrefeu. Sa défaite débloque l'épreuve du volcan. Difficulté ultime.",
+   "dragon": "varkharys",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      150,
+      100
+     ],
+     "r": 6.0,
+     "texte": "Observer le territoire de Varkharys",
+     "dialogue": "dr_varkharys_obs"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "boss_varkharys"
+     ],
+     "n": 1,
+     "texte": "Affronter Varkharys, le Dévoreur de soleils",
+     "apparition": {
+      "at": [
+       160,
+       95
+      ],
+      "kind": "boss_varkharys"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      160,
+      95
+     ],
+     "r": 10.0,
+     "texte": "Constater ce qui change",
+     "dialogue": "dr_varkharys_fin"
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "Le volcan se calme. L'épreuve peut avoir lieu. Souviens-toi de ce que tu as appris sous ce soleil."
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "dragon_varkharys_vaincu"
+    },
+    {
+     "log": "Varkharys, le Dévoreur de soleils vaincu.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Varkharys vaincu — Varkharys se retire dans le cratère. La chaleur retombe ; les cendres se raréfient sur Cendrefeu."
+    }
+   ],
+   "arc": 15,
+   "runtime": "narr",
+   "niveau": 86,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q069",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": false,
+   "dialogue_offre": "dr_varkharys_offre"
+  },
+  {
    "id": "q070",
    "titre": "L'épreuve du volcan",
    "niveau": 86,
@@ -406,6 +489,10 @@
      },
      {
       "quest": "q069",
+      "st": "done"
+     },
+     {
+      "quest": "dr_varkharys",
       "st": "done"
      }
     ]
@@ -483,6 +570,89 @@
     ]
    },
    "principale": true
+  },
+  {
+   "id": "dr_neragor",
+   "titre": "Le Fléau des abysses",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "source": "Décision créateur 02/12 (boss boss_neragor) ; textes PROPOSITION",
+   "description": "Néragor, le Fléau des abysses menace l'Archipel des Sirènes. Sa défaite débloque la route du seuil des dragons. Difficulté ultime.",
+   "dragon": "neragor",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      45,
+      402
+     ],
+     "r": 6.0,
+     "texte": "Observer le territoire de Néragor",
+     "dialogue": "dr_neragor_obs"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "boss_neragor"
+     ],
+     "n": 1,
+     "texte": "Affronter Néragor, le Fléau des abysses",
+     "apparition": {
+      "at": [
+       33,
+       388
+      ],
+      "kind": "boss_neragor"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      33,
+      388
+     ],
+     "r": 10.0,
+     "texte": "Constater ce qui change",
+     "dialogue": "dr_neragor_fin"
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Revenir voir Maître Odran",
+     "dit": "La route du seuil est ouverte. Tu as vu ce que les profondeurs gardent ; garde-le aussi."
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "dragon_neragor_vaincu"
+    },
+    {
+     "log": "Néragor, le Fléau des abysses vaincu.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Néragor vaincu — Néragor redescend dans les profondeurs. Les eaux de l'Archipel se calment ; les tempêtes s'espacent."
+    }
+   ],
+   "arc": 15,
+   "runtime": "narr",
+   "niveau": 89,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc14_termine"
+     },
+     {
+      "quest": "q071",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": false,
+   "dialogue_offre": "dr_neragor_offre"
   },
   {
    "id": "q072",
@@ -576,6 +746,10 @@
      },
      {
       "quest": "q071",
+      "st": "done"
+     },
+     {
+      "quest": "dr_neragor",
       "st": "done"
      }
     ]

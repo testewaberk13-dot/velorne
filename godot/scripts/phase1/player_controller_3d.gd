@@ -35,6 +35,7 @@ var terrain_speed := 1.0   # P11-M : vitesse selon le terrain (eau peu profonde,
 var buff_speed := 1.0      # P8 : hâte des compétences de renforcement (+20 %)
 var swim := false          # P11-O : nage sous l'eau (pas de gravité, haut et bas, vitesse réduite, inertie douce)
 var damage_taken_mult := 1.0   # P8 : bouclier des compétences de renforcement (0,7)
+var env_push := Vector3.ZERO   # dragons légendaires : courant ou vent subi (toujours plus faible que la marche)
 var spawn_point := Vector3(0, 0.1, 8)
 var visual: Node3D
 ## Tactile : visée et garde maintenues par les boutons.
@@ -281,7 +282,9 @@ func _physics_process(dt: float) -> void:
 		var down := input_enabled and Input.is_action_pressed("p1_descend")
 		velocity.y = levitation.vertical_velocity(dt, up, down)
 	elif not is_on_floor(): velocity.y -= gravity * dt
+	velocity.x += env_push.x; velocity.z += env_push.z
 	move_and_slide()
+	velocity.x -= env_push.x; velocity.z -= env_push.z
 	if levitation: levitation.physics_update()
 	# orientation : vers la cible verrouillée ou la visée, sinon vers le déplacement
 	if lock.current or cam.aiming:
