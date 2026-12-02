@@ -1,0 +1,37 @@
+[remap]
+
+importer="texture"
+type="CompressedTexture2D"
+uid="uid://dx2ueu3q7aqr4"
+path="res://.godot/imported/preview_Image_2.jpg-a7df41719f58604d41e17e4c82303504.ctex"
+metadata={
+"vram_texture": false
+}
+generator_parameters={
+"md5": "2d626911d644ae2981f219edbb44ff88"
+}
+
+[deps]
+
+source_file="res://assets/externes/creatures/grab3d/files/grab3d/chinese-dragon/preview_Image_2.jpg"
+dest_files=["res://.godot/imported/preview_Image_2.jpg-a7df41719f58604d41e17e4c82303504.ctex"]
+
+[params]
+
+compress/mode=0
+compress/high_quality=false
+compress/lossy_quality=0.7
+compress/hdr_compression=1
+compress/normal_map=0
+compress/channel_pack=0
+mipmaps/generate=true
+mipmaps/limit=-1
+roughness/mode=0
+roughness/src_normal=""
+process/fix_alpha_border=true
+process/premult_alpha=false
+process/normal_map_invert_y=false
+process/hdr_as_srgb=false
+process/hdr_clamp_exposure=false
+process/size_limit=0
+detect_3d/compress_to=1

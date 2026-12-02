@@ -16,11 +16,14 @@ var grass_mat: ShaderMaterial
 var cam: Camera3D
 var fires: Array[OmniLight3D] = []
 var _t := 0.0
+var galerie := false   # mode galerie : sol, ciel et lumière seulement
 const HK := 0.8   # relief (doit suivre height_k du shader du sol)
 
 func _ready() -> void:
 	rng.seed = 6661
-	_noises(); _env(); _ground(); _trees(); _rocks(); _grass(); _ruins(); _fires(); _figures(); _dragon(); _dust()
+	_noises(); _env(); _ground()
+	if galerie: return
+	_trees(); _rocks(); _grass(); _ruins(); _fires(); _figures(); _dragon(); _dust()
 	cam = Camera3D.new(); cam.fov = 58; cam.far = 400; add_child(cam); cam.current = true
 	shot(0)
 

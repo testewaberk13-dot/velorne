@@ -1,1 +1,4 @@
 __pycache__/
+
+# ressources externes non versionnées (retéléchargeables : tools/assets/installer_assets.py --bibliotheque)
+godot/assets/bibliotheque/
