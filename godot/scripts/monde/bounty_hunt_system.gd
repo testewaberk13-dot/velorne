@@ -13,9 +13,9 @@ const CLUES_NEEDED := 2
 const CHIEF_HP_MULT := 6.0
 const LAIR_RADIUS := 40.0
 const BOUNTIES := {
-	"Q-CRIM-01": {"faction": "chene_rouge", "chief": "Varn, le Sergent Déchu", "lvl": 12, "gold": 600, "relic": "rel_egide_sergent",
+	"Q-CRIM-01": {"faction": "chene_rouge", "chief": "Aldous, le Sergent Déchu", "lvl": 12, "gold": 600, "relic": "rel_egide_sergent",
 		"lair": "La Souche Rouge", "region": "marais", "at": Vector2(46, 108),
-		"poster": "Recherché : Varn, dit le Sergent Déchu. Chef des Frères du Chêne Rouge, qui couchent des troncs sur la Grande Route Royale."},
+		"poster": "Recherché : Aldous, dit le Sergent Déchu. Chef des Frères du Chêne Rouge, qui couchent des troncs sur la Grande Route Royale."},
 	"Q-CRIM-02": {"faction": "crochet_rouge", "chief": "Rashid au Crochet", "lvl": 22, "gold": 1200, "relic": "rel_cimeterre_crochet",
 		"lair": "Le campement des dunes", "region": "desert", "at": Vector2(132, 46),
 		"poster": "Recherché : Rashid au Crochet. La Guilde du Crochet Rouge attire les caravanes dans de faux campements du Désert d'Arkhan."},
@@ -139,6 +139,7 @@ func open_board() -> void:
 		if b.state == "chef_vaincu": opts.append(["Toucher la prime %s" % id, func(): claim(id)])
 	for r in EXCHANGE:
 		if int(w.inventory.get(r, 0)) == 0 and black_coins >= int(EXCHANGE[r]): opts.append(["Échanger %d Écu(s) Noir(s) : %s" % [int(EXCHANGE[r]), relic(r).display_name], func(): exchange(r)])
+	if w.get("hidden") and not w.hidden.recovered.is_empty(): opts.append(["Gardien des objets précieux (armes cachées perdues)", func(): w.hidden.recover_lost()])
 	opts.append(["Fermer", null])
 	w.ui.show_dialog("Tableau des primes de Brumeval", h, opts)
 

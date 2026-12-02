@@ -9,6 +9,8 @@ const DIR := "res://data/regions/"
 const WATER_COLORS := {"def": Color(0.16, 0.36, 0.46, 0.85), "murky": Color(0.2, 0.26, 0.14, 0.88), "lava": Color(1.0, 0.36, 0.08, 0.95),
 	"dark": Color(0.12, 0.07, 0.2, 0.88), "ice": Color(0.45, 0.62, 0.72, 0.85)}
 static var _kit_meshes := {}
+## P8 : distance d'affichage des décors selon la qualité (performance / standard / qualité).
+const VIS_RANGE := {"performance": 80.0, "standard": 140.0, "qualite": 220.0}
 
 var rid := ""
 var R: Dictionary
@@ -103,7 +105,7 @@ func _visuals() -> void:
 			var e: Array = g.xf[i]
 			mm.set_instance_transform(i, Transform3D(Basis(Vector3(e[0], e[1], e[2]), Vector3(e[3], e[4], e[5]), Vector3(e[6], e[7], e[8])), Vector3(e[9], e[10], e[11])))
 			if g.colors: var c: Array = g.cols[i]; mm.set_instance_color(i, Color(c[0], c[1], c[2]))
-		var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.visibility_range_end = 140.0; add_child(mmi); instances += g.xf.size()
+		var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.visibility_range_end = VIS_RANGE.get(w.quality if w and w.get("quality") else "standard", 140.0); add_child(mmi); instances += g.xf.size()
 	# eau : carreaux de 1 m sur les cases T_WATER, à la hauteur de l'eau de world3d.js (shader non porté : matériau simple)
 	var col: Color = WATER_COLORS.get(str(R.water_kind), WATER_COLORS.def)
 	var wm := StandardMaterial3D.new(); wm.albedo_color = col; wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; wm.roughness = 0.4
@@ -200,6 +202,11 @@ func _npc_talk(npc: P2Npc, n: Dictionary) -> void:
 	var where: String = str(R.name)
 	if str(n.name).begins_with("Gobo") and w.swamp: w.swamp.open_shop(); return
 	if w.has_method("region_quest_talk") and w.region_quest_talk(str(n.name)): return
+	if w.get("hidden"):   # P9 : indice d'arme cachée (rumeur), jamais de marqueur
+		for wid in w.hidden.sources:
+			var src: HiddenWeaponSource = w.hidden.sources[wid]
+			if str(n.name) in src.hint_sources:
+				w.hidden.hear_hint(wid); w.ui.show_dialog(str(n.name), src.hint_text, [["Merci", null]]); return
 	w.ui.show_dialog(str(n.name), "Bienvenue à %s, voyageur." % (R.travel.n if R.travel else where), [["Au revoir", null]])
 
 func unload() -> void:

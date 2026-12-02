@@ -43,6 +43,7 @@ static func hit_hero(hero: PlayerController3D, attack: Dictionary) -> Dictionary
 		out.dmg = dmg
 		if attack.has("status"): hero.status.apply(attack.status, attack.get("status_s", 2.0))
 	if out.dmg > 0.0:
+		out.dmg *= hero.damage_taken_mult   # P8 : bouclier des compétences de renforcement (−30 %)
 		hero.health.damage(out.dmg)
 		hero.hit_react(attack.get("from", hero.global_position))
 	hero.on_hit_result(out, color)

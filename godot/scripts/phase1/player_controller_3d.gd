@@ -32,6 +32,8 @@ var guarding := false
 var attack_cd := 0.0
 var input_enabled := true
 var terrain_speed := 1.0   # P11-M : vitesse selon le terrain (eau peu profonde, boue)
+var buff_speed := 1.0      # P8 : hâte des compétences de renforcement (+20 %)
+var damage_taken_mult := 1.0   # P8 : bouclier des compétences de renforcement (0,7)
 var spawn_point := Vector3(0, 0.1, 8)
 var visual: Node3D
 ## Tactile : visée et garde maintenues par les boutons.
@@ -253,7 +255,7 @@ func _physics_process(dt: float) -> void:
 	var dir := _move_input()
 	var sprint := input_enabled and Input.is_action_pressed("p1_sprint") and not guarding and dir != Vector3.ZERO and is_on_floor()
 	if sprint: sprint = stamina_c.drain(Gauges.StaminaComponent.COST_SPRINT, dt)
-	var spd := (sprint_speed if sprint else walk_speed) * (0.45 if guarding or cam.aiming else 1.0) * status.speed_mult() * terrain_speed
+	var spd := (sprint_speed if sprint else walk_speed) * (0.45 if guarding or cam.aiming else 1.0) * status.speed_mult() * terrain_speed * buff_speed
 	if levitation and levitation.active():
 		var m := status.speed_mult()
 		if status.has("eau"): m /= 0.6   # on survole l'eau sans être ralenti

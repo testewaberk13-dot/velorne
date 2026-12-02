@@ -76,6 +76,9 @@ func physics_step(dt: float) -> void:
 		if not e.target.dead: e.target.pos = _v2(e.global_position)
 	world.step(dt)
 	if caster.has_buff("regen", world.time) and hero.get("health"): hero.health.heal(hero.health.max_value * 0.02 * dt)
+	if hero.get("buff_speed") != null:
+		hero.buff_speed = 1.2 if caster.has_buff("haste", world.time) else 1.0
+		hero.damage_taken_mult = 0.7 if caster.has_buff("shield", world.time) else 1.0
 	for e in enemies:
 		if e.target.kb != Vector2.ZERO: e.add_knockback(e.target.kb); e.target.kb = Vector2.ZERO
 		e.step(dt)

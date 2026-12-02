@@ -42,7 +42,7 @@ func test_traque_complete():
 	W.hero.global_position = BH.board.global_position + Vector3(0, 0, 1.2); await wait_physics_frames(3)
 	assert_true(W.near_board())
 	assert_true(W.interact(), "le tableau s'ouvre"); assert_true(W.ui.is_open)
-	assert_string_contains(W.ui.last_text, "Varn, le Sergent Déchu")
+	assert_string_contains(W.ui.last_text, "Aldous, le Sergent Déchu")
 	W.ui.choose(0)   # « Accepter Q-CRIM-01 »
 	assert_eq(BH.bounties["Q-CRIM-01"].state, "acceptee")
 	BH.on_ambush_cleared("chene_rouge"); assert_eq(int(BH.bounties["Q-CRIM-01"].clues), 1)

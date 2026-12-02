@@ -312,3 +312,16 @@ func mode_p7() -> void:
 		await free_cam(W.hero.global_position + Vector3(4.5, 3.5, 3.0), W.hero.global_position + Vector3(0, 0.8, -1.5))
 		await frames(4); await shot("p7_%s" % pair[0])
 		for k in 30: await physics_frame
+func _fps(label: String, n := 90) -> void:
+	await frames(20)
+	var t0 := Time.get_ticks_usec(); for i in n: await process_frame
+	var ms := (Time.get_ticks_usec() - t0) / 1000.0 / n
+	print("mesure %s : %.1f ms par image (%.1f images/s), régions chargées %s" % [label, ms, 1000.0 / ms, W.streamer.loaded.keys()])
+func mode_p8() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(12.0)
+	for q in ["performance", "standard", "qualite"]:
+		P1Quality.apply(W, q)
+		W.hero.global_position = Vector3(48, W.ground_y(48, 62) + 0.3, 62); await _fps("%s, place de Brumeval" % q)
+		W.hero.global_position = Vector3(48, W.ground_y(48, 86) + 0.3, 86); await frames(40); await _fps("%s, Vasebourg (marais)" % q)
+		W.hero.global_position = Vector3(90, W.ground_y(90, 34) + 0.3, 34); await frames(40); await _fps("%s, lisière forêt-désert" % q)
+	await shot("p8_qualite_lisiere")

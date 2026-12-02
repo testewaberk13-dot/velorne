@@ -46,7 +46,7 @@ func setup(world: Phase1World) -> void:
 	_boss_box.visible = false
 	_reticle = Label.new(); _reticle.text = "+"; _reticle.set_anchors_preset(Control.PRESET_CENTER); _reticle.add_theme_font_size_override("font_size", 28)
 	_reticle.position = Vector2(-8, -20); root.add_child(_reticle)
-	log_line("Phase 1 — Feu : 1 à 0 = sorts, E = sort choisi, molette = choisir, Tab = verrouiller, clic droit = viser, U = ultime (test)")
+	log_line("1 à 0 = compétences, E = compétence choisie, molette = choisir, Tab = verrouiller, clic droit = viser, M = carte")
 
 func log_line(s: String) -> void:
 	_lines.append(s)
