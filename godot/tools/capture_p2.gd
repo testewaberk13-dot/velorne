@@ -325,3 +325,30 @@ func mode_p8() -> void:
 		W.hero.global_position = Vector3(48, W.ground_y(48, 86) + 0.3, 86); await frames(40); await _fps("%s, Vasebourg (marais)" % q)
 		W.hero.global_position = Vector3(90, W.ground_y(90, 34) + 0.3, 34); await frames(40); await _fps("%s, lisière forêt-désert" % q)
 	await shot("p8_qualite_lisiere")
+func mode_p10() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false; W.day.set_hour(12.0); W.streamer.enabled = false
+	for id in ["mines", "cote", "monts"]: W.streamer.load_region(id)
+	W.mine_mgr.enter("mines"); await frames(20)
+	var m := W.mine_mgr.mine("mines"); var c: Vector3 = m.rooms[Vector3i(0, 0, 0)].center
+	await free_cam(c + Vector3(4, 3.2, 4), c + Vector3(-2, 0.5, -2)); await shot("p10_refuge_mine")
+	var c2: Vector3 = m.rooms[Vector3i(1, 1, 1)].center
+	W.hero.global_position = c2 + Vector3(0, 0.5, 0); await frames(10)
+	await free_cam(c2 + Vector3(3, 3, 4), c2 + Vector3(0, 1.5, 4)); await shot("p10_paroi_fissuree")
+	W.mine_mgr.leave(); await frames(10)
+	# océan : bateau au port, plongée au Cimetière des Coques, Roi des Récifs
+	var d: Dictionary = W.docks[0]
+	W.ocean.spawn_boat(d.water); W.ocean.on_boat = true; W.hero.collision_mask = 1; await frames(10)
+	var bp: Vector3 = W.ocean.boat.global_position
+	await free_cam(bp + Vector3(6, 4, 7), bp); await shot("p11o_bateau_port")
+	W.ocean.enter_water(d.water); W.ocean.dive("cimetiere_coques"); W.hero.swim = true; await frames(10)
+	var vol: Node3D = W.ocean.site_nodes.cimetiere_coques
+	W.alpha_mgr.spawn_at("roi_recifs", vol.global_position + Vector3(0, 0.2, 12), vol)
+	W.hero.global_position = vol.global_position + Vector3(0, 6, 4); W.ocean.underwater_step(0.1, false); W._apply_underwater_env(); await frames(15)
+	var rr: PackAlpha = W.alpha_mgr.alphas.roi_recifs; print("roi des récifs : ", rr.node.global_position, " héros ", W.hero.global_position)
+	await free_cam(W.hero.global_position + Vector3(5, 3, -4), vol.global_position + Vector3(0, 1, 12)); await shot("p11o_sous_l_eau_roi_des_recifs")
+	print("profondeur %.1f m, air %.0f s, état %s" % [W.ocean.depth, W.ocean.air, OceanSystem.STATE_NAMES[W.ocean.state]])
+	W.ocean.surface(); W.hero.swim = false; W._apply_underwater_env(); await frames(5)
+	var g: PackAlpha = W.alpha_mgr.alphas.get("gorrak")
+	if g and g.node:
+		W.hero.global_position = g.node.global_position + Vector3(8, 0.5, 8); await frames(10)
+		await free_cam(g.node.global_position + Vector3(9, 6, 9), g.node.global_position); await shot("p12_gorrak_et_sa_meute")

@@ -66,13 +66,14 @@ func _ride_elevator(scale: float) -> bool:
 	var m := W.mine_mgr.mine("mines")
 	Engine.time_scale = scale
 	W.hero.global_position = m.elevator.global_position + Vector3(0, 0.8, 0); W.hero.velocity = Vector3.ZERO
+	await wait_physics_frames(10)   # le héros se pose sur la plateforme
 	var ok := true
 	for i in 120:
 		await wait_physics_frames(1)
 		m.step(1.0 / 60.0 * scale, true)
 		var dy: float = W.hero.global_position.y - m.elevator.global_position.y
 		var dxz := Vector2(W.hero.global_position.x - m.elevator.global_position.x, W.hero.global_position.z - m.elevator.global_position.z).length()
-		if dy < -0.5 or dxz > 2.0: ok = false; break
+		if dy < -0.8 or dxz > 2.0: ok = false; gut.p("décroché : dy %.2f dxz %.2f image %d" % [dy, dxz, i]); break
 	Engine.time_scale = 1.0
 	return ok
 

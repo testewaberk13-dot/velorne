@@ -47,6 +47,10 @@ func _populate(m: MineLevel) -> void:
 	# armes cachées dans la salle secrète (paroi fissurée ou énigme de leviers)
 	if M.hidden != "" and w.get("hidden"):
 		w.hidden.place_spot_at(M.hidden, m.rooms[Vector3i(1, 2, 1)].center)
+	# alpha ou chef au fond (salle d'alpha) : Chef Taupe-Fer (Mithral, P12) ; Garrik (Monts de Fer, prime Q-CRIM-03)
+	var bottom: Vector3 = m.rooms[Vector3i(3, 2, 2)].center + Vector3(0, 0.2, 0)
+	if m.mine_id == "mines" and w.get("alpha_mgr"): w.alpha_mgr.spawn_at("taupe_fer", bottom, m)
+	if m.mine_id == "monts" and w.get("bounty") and w.bounty.bounties["Q-CRIM-03"].state == "repaire": w.bounty.spawn_chief("Q-CRIM-03", Vector2(bottom.x, bottom.z))
 	# portail de sortie dans le refuge
 	var ex := Node3D.new(); ex.name = "SortieMine"; m.add_child(ex); ex.global_position = m.rooms[Vector3i(0, 0, 0)].center + Vector3(-3.5, 0, -3.5)
 	portals[m.mine_id]["exit"] = ex

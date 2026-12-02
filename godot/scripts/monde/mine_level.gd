@@ -160,9 +160,10 @@ func _systems() -> void:
 			props[e.name] = {"node": e, "broken": false, "repaired": false}
 	# ascenseur (niveau 0 → 1) : plateforme animée, collision stable
 	var a: Vector3 = rooms[Vector3i(3, 0, 0)].center
-	elevator = AnimatableBody3D.new(); elevator.name = "Ascenseur"; elevator.sync_to_physics = true; add_child(elevator)
+	elevator = AnimatableBody3D.new(); elevator.name = "Ascenseur"; elevator.sync_to_physics = true
+	elevator.position = a + Vector3(3.5, -0.2, -3.5) - position   # posé avant l'entrée dans l'arbre (sinon lu à 0 jusqu'au pas physique)
+	add_child(elevator)
 	var es := CollisionShape3D.new(); var eb := BoxShape3D.new(); eb.size = Vector3(3, 0.4, 3); es.shape = eb; elevator.add_child(es)
-	elevator.global_position = a + Vector3(3.5, -0.2, -3.5)
 	# wagon sur rails (signature des Monts de Fer ; présent dans les trois mines)
 	wagon = Node3D.new(); wagon.name = "Wagon"; add_child(wagon); wagon.global_position = rooms[Vector3i(1, 0, 0)].center
 
@@ -218,7 +219,11 @@ func step(dt: float, in_mine: bool) -> void:
 		var y := elevator.global_position.y + elevator_dir * 2.0 * dt
 		if y > top: y = top; elevator_dir = -1.0
 		if y < bot: y = bot; elevator_dir = 1.0
+		# le héros posé sur la plateforme suit son déplacement (stable à toute vitesse de temps, x1 comme x10)
+		var hp: Vector3 = w.hero.global_position; var e0 := elevator.global_position
+		var on := absf(hp.x - e0.x) < 1.6 and absf(hp.z - e0.z) < 1.6 and hp.y - e0.y > -0.3 and hp.y - e0.y < 1.6
 		elevator.global_position.y = y
+		if on: w.hero.global_position.y = maxf(hp.y + (y - e0.y), y + 0.2)
 	if rails_on and wagon: wagon.global_position.x = rooms[Vector3i(1, 0, 0)].center.x + sin(Time.get_ticks_msec() * 0.0005) * 10.0
 	if not rockfall.is_empty():
 		rockfall.t = float(rockfall.t) - dt

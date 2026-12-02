@@ -55,6 +55,7 @@ func test_voyageur_et_rumeur():
 	assert_false(is_instance_valid(n), "le voyageur repart après 110 s")
 
 func test_caravane_defendue():
+	W.hazards.enabled = false   # le test appelle _check lui-même (sinon l'ordre des images peut payer avant la mesure)
 	await _go(20, 30)
 	var gold0: int = W.hero.gold
 	assert_true(W.hazards.dynamic_event("caravane"))
@@ -107,6 +108,7 @@ func test_pas_d_embuscade_dans_la_zone_sure():
 	assert_false(W.hazards.dynamic_event("embuscade"))
 
 func test_embuscade_signalee_puis_repoussee():
+	W.hazards.enabled = false   # le test appelle _check lui-même
 	await _go(20, 30); W.cam.yaw = 0.0
 	var H := W.hazards
 	assert_true(H.start_ambush("chene_rouge"))

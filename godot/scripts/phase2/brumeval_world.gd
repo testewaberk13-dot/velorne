@@ -507,6 +507,12 @@ func _after_ready() -> void:
 		streamer.region_loaded.connect(_on_region_loaded)
 		mine_mgr = MineManager.new(); add_child(mine_mgr); mine_mgr.setup(self)
 		streamer.region_loaded.connect(mine_mgr.on_region_loaded)
+		ocean = OceanSystem.new(); add_child(ocean); ocean.setup(self)
+		alpha_mgr = AlphaManager.new(); add_child(alpha_mgr); alpha_mgr.setup(self)
+		streamer.region_loaded.connect(alpha_mgr.on_region_loaded)
+		streamer.region_loaded.connect(_on_sea_region)
+		relics = RelicEffects.new(); add_child(relics); relics.setup(self)
+		alpha_mgr.spawn_surface("cerf_cendre", null)
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -514,6 +520,8 @@ func _unhandled_input(ev: InputEvent) -> void:
 	if ev.is_action_pressed("p1_interact") and not ui.is_open: interact()
 	elif ev.is_action_pressed("p1_journal"): qhud.toggle_journal()
 	elif ev.is_action_pressed("p1_carte") and world_map: world_map.toggle()
+	elif ev.is_action_pressed("p1_retour") and ocean and ocean.site != "": ocean.surface(); hero.swim = false
+	elif ev.is_action_pressed("p1_retour") and ocean and ocean.on_boat: ocean.on_boat = false; hero.collision_mask = 1 | 2 | 4; hero.global_position = ocean.last_port
 	elif ev.is_action_pressed("p1_retour") and swamp: swamp.return_to_safe()
 
 func nearest_npc() -> P2Npc:
@@ -540,6 +548,7 @@ func interact() -> bool:
 			bru_life.do_action(a); return true
 	if swamp and swamp.action(): return true
 	if mine_mgr and mine_mgr.action(): return true
+	if _ocean_action(): return true
 	if hidden and hidden.near_spot() != "":
 		var hid := hidden.near_spot()
 		if not hidden.try_take(hid) and not hidden.recovered.has(hid): hero.message.emit("Quelque chose brille, hors d'atteinte pour l'instant…")
@@ -720,7 +729,7 @@ func save_extra() -> Dictionary:
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
 		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
-		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "hidden": hidden.to_dict() if hidden else {}, "mines": mine_mgr.to_dict() if mine_mgr else {}, "alphas": alphas_dead.duplicate(), "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "hidden": hidden.to_dict() if hidden else {}, "mines": mine_mgr.to_dict() if mine_mgr else {}, "ocean": ocean.to_dict() if ocean else {}, "alphas": alphas_dead.duplicate(), "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
 		"inv": inventory.duplicate(),
 		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
@@ -752,6 +761,7 @@ func load_extra(d: Dictionary) -> void:
 	if rquests and F.has("rquests") and F.rquests is Dictionary: rquests.from_dict(F.rquests)
 	if hidden and F.has("hidden") and F.hidden is Dictionary: hidden.from_dict(F.hidden)   # P9 : armes cachées récupérées
 	if mine_mgr and F.has("mines") and F.mines is Dictionary: mine_mgr.from_dict(F.mines)   # P10
+	if ocean and F.has("ocean") and F.ocean is Dictionary and not (F.ocean as Dictionary).is_empty(): ocean.from_dict(F.ocean); hero.swim = ocean.site != ""   # P11-O
 	if F.has("alphas") and F.alphas is Dictionary: alphas_dead = (F.alphas as Dictionary).duplicate()   # P12
 	if F.has("swamp") and F.swamp is Dictionary and not (F.swamp as Dictionary).is_empty():   # P11-M : marée, passerelle
 		set_meta("swamp_save", F.swamp)
@@ -929,6 +939,85 @@ var rquests: RegionQuests
 var hidden: HiddenWeaponSystem
 var alphas_dead := {}
 var mine_mgr: MineManager
+var ocean: OceanSystem
+var alpha_mgr: AlphaManager
+var relics: RelicEffects
+var docks: Array = []          # P11-O : pontons des ports {pos, region}
+var dive_marks: Dictionary = {} # site → Node3D (bulles en surface)
+
+## P11-O : régions maritimes — ponton et bateau au port, bulles au-dessus des sites de plongée (sur l'eau de jeu3d).
+func _on_sea_region(id: String, r: RegionNode) -> void:
+	if not (id in ["cote", "fjord", "archipel"]): return
+	var tr = r.R.travel
+	var port := Vector2(tr.x, tr.y) if tr else r.rect.get_center()
+	var best := Vector2.INF; var bd := INF
+	for k in r.wat.size():
+		if r.wat[k] != 1: continue
+		var p := Vector2(r.x0 + (k % r.nx) * r.step, r.z0 + (k / r.nx) * r.step)
+		if r.covers(p.x, p.y) and p.distance_to(port) < bd: bd = p.distance_to(port); best = p
+	if best != Vector2.INF:
+		var land := r.nearest_reachable(best.x, best.y, 8.0)
+		docks.append({"water": best, "land": land if land != Vector2.INF else port, "region": id})
+		if ocean.boat == null: ocean.spawn_boat(best)
+	for sid in OceanSystem.SITES:
+		var S: Dictionary = OceanSystem.SITES[sid]
+		if S.region != id or dive_marks.has(sid): continue
+		var e: Vector2 = ocean.entry(sid); var be := e; var bde := INF
+		for k in r.wat.size():
+			if r.wat[k] != 1: continue
+			var p := Vector2(r.x0 + (k % r.nx) * r.step, r.z0 + (k / r.nx) * r.step)
+			if r.covers(p.x, p.y) and p.distance_to(e) < bde: bde = p.distance_to(e); be = p
+		ocean.entries[sid] = be   # entrée posée sur l'eau la plus proche (CHOIX 81)
+		var m := Node3D.new(); m.name = "Bulles_" + sid; add_child(m); m.global_position = Vector3(be.x, OceanSurface.BASE_Y, be.y)
+		m.add_child(P1Mats.sphere(0.3, P1Mats.glow(Color(0.85, 0.95, 1.0), 1.0, 0.5), Vector3(0, 0.1, 0)))
+		dive_marks[sid] = m
+
+func _ocean_action() -> bool:
+	if ocean == null: return false
+	var hp := Vector2(hero.global_position.x, hero.global_position.z)
+	if ocean.site != "":
+		var rw: Node3D = ocean.site_nodes[ocean.site].get_meta("reward_node")
+		if is_instance_valid(rw) and rw.global_position.distance_to(hero.global_position) < 2.5: return ocean.take_reward(ocean.site)
+		return false
+	for sid in dive_marks:
+		if hp.distance_to(ocean.entry(sid)) < 4.0 and (ocean.on_boat or ocean.state == OceanSystem.Swim.SURFACE_SWIM):
+			if ocean.dive(sid): hero.swim = true; hero.collision_mask = 1 | 2 | 4; return true
+	for d in docks:
+		if not ocean.on_boat and hp.distance_to(d.land) < 3.0:
+			ocean.spawn_boat(d.water); ocean.on_boat = true; hero.collision_mask = 1
+			hero.message.emit("Tu embarques. Avancer : poussée ; gauche/droite : gouvernail. Retour arrière : dernier port."); return true
+		if ocean.on_boat and hp.distance_to(d.water) < 4.0:
+			ocean.on_boat = false; hero.collision_mask = 1 | 2 | 4
+			hero.global_position = Vector3(d.land.x, ground_y(d.land.x, d.land.y) + 0.3, d.land.y); ocean.last_port = hero.global_position; return true
+	return false
+
+func _process_ocean(dt: float) -> void:
+	if ocean == null: return
+	ocean.t += dt
+	if ocean.on_boat and ocean.boat:
+		var th := Input.get_action_strength("p1_forward") - Input.get_action_strength("p1_back") if InputMap.has_action("p1_back") else Input.get_action_strength("p1_forward")
+		var ru := (Input.get_action_strength("p1_right") - Input.get_action_strength("p1_left")) if InputMap.has_action("p1_left") else 0.0
+		ocean.boat_step(dt, th, -ru)
+		ocean.marine_event_due(dt)
+	elif ocean.site != "":
+		ocean.underwater_step(dt, hero.velocity.length() > 2.0)
+		if ocean.site == "": hero.swim = false
+	_apply_underwater_env()
+
+## O-3 : brouillard et teinte sous l'eau (repli : brouillard seul, qui fonctionne avec tous les moteurs de rendu).
+func _apply_underwater_env() -> void:
+	var A := ocean.ambience()
+	var env: Environment = null
+	for c in get_children(): if c is WorldEnvironment: env = c.environment
+	if env == null: return
+	if A.fog:
+		if day: day.underwater = true
+		env.fog_enabled = true; env.fog_light_color = A.fog_color; env.fog_density = A.fog_density
+		env.adjustment_enabled = true; env.adjustment_saturation = A.saturation
+		set_meta("underwater", true)
+	elif has_meta("underwater"):
+		remove_meta("underwater"); env.adjustment_saturation = 1.0
+		if day: day.underwater = false; day.set_hour(day.h)
 
 ## P9 : présentoirs des armes cachées de la région (les armes des mines et des sites sous-marins sont dans leurs volumes).
 func _on_region_loaded(id: String, r: RegionNode) -> void:
@@ -1076,6 +1165,8 @@ func _process_regions(dt: float) -> void:
 	if swamp: swamp.step(dt)
 	if rquests: rquests.step(dt)
 	if mine_mgr: mine_mgr.step(dt)
+	_process_ocean(dt)
+	if alpha_mgr: alpha_mgr.step(dt)
 	if zone_banner and _banner_t > 0.0:
 		_banner_t -= dt
 		if _banner_t <= 0.0: zone_banner.visible = false

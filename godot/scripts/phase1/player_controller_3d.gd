@@ -33,6 +33,7 @@ var attack_cd := 0.0
 var input_enabled := true
 var terrain_speed := 1.0   # P11-M : vitesse selon le terrain (eau peu profonde, boue)
 var buff_speed := 1.0      # P8 : hâte des compétences de renforcement (+20 %)
+var swim := false          # P11-O : nage sous l'eau (pas de gravité, haut et bas, vitesse réduite, inertie douce)
 var damage_taken_mult := 1.0   # P8 : bouclier des compétences de renforcement (0,7)
 var spawn_point := Vector3(0, 0.1, 8)
 var visual: Node3D
@@ -271,7 +272,11 @@ func _physics_process(dt: float) -> void:
 	if _react_t > 0.0: hv = _react_dir * 4.0
 	if hitstop > 0.0: hv = Vector3.ZERO
 	velocity.x = hv.x; velocity.z = hv.z
-	if levitation and levitation.active():
+	if swim:
+		var su := input_enabled and Input.is_action_pressed("p1_jump"); var sd := input_enabled and Input.is_action_pressed("p1_descend")
+		velocity.x *= 0.6; velocity.z *= 0.6
+		velocity.y = move_toward(velocity.y, 2.5 if su else (-2.5 if sd else -0.2), 6.0 * dt)
+	elif levitation and levitation.active():
 		var up := input_enabled and Input.is_action_pressed("p1_jump")
 		var down := input_enabled and Input.is_action_pressed("p1_descend")
 		velocity.y = levitation.vertical_velocity(dt, up, down)
