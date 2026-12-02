@@ -11,11 +11,15 @@ func _init(world: BrumevalWorld) -> void:
 
 func talk(n: P2Npc) -> void:
 	n.face(w.hero.global_position)
+	# N1 : la saga parle en premier quand une étape de quête ou une scène narrative vise ce PNJ
+	if w.saga and w.saga.talk_scene(n): return
 	if n.has_meta("talk"): (n.get_meta("talk") as Callable).call(); return   # P4 : voyageurs et caravaniers des routes
 	var q: P2IntroQuest = w.quest
 	if not n.vdef.is_empty():
 		n.talking = true
 		if not w.ui.closed.is_connected(_end_talk.bind(n)): w.ui.closed.connect(_end_talk.bind(n), CONNECT_ONE_SHOT)
+	# N1 : offres de quêtes et répliques d'état de la saga, si l'ancien moteur n'a ni étape ni offre pour ce PNJ
+	if w.saga and not (w.narr and w.narr.has_offer_or_step(n)) and w.saga.talk_late(n): return
 	# B-05 : étape de mission, mission à proposer, personnage de l'arc (narrNpcTalk / interact de jeu3d)
 	if w.narr:
 		var fb := Callable()

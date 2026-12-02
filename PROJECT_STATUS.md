@@ -76,3 +76,7 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - P2 à P5 (architecture, routes, dangers et factions, traques), puis P6 à P12 (20 régions, Marais, 39 familles de magie, finitions, armes cachées, mines, océan, alphas) : **programmés et testés**, 359/359 tests GUT sur le dernier commit.
 - Rapport final : `echanges/rapports/GODOT/RAPPORT_FINAL_P6_A_P12.md`. Choix à valider : `CHOIX_A_VALIDER.md` (n° 30 à 89).
 - **En attente** : validation du créateur, Magic Spin « style Youtopia » à spécifier, tests sur GPU et téléphone. Rien n'est fusionné dans main.
+
+
+## N1 — Socle narratif (02/12/2026)
+- Branche `godot/n01-socle-narratif` : moteur narratif piloté par données, arc 1 jouable (scènes de la Bible, Q057, Q058, Q061, Q064, Q059, Q060, A1-FIN), structure des 17 arcs dans `narratif/`. Suite complète : 371/371. Rapport : `echanges/rapports/NARRATIF/N1_SOCLE_NARRATIF_ARC01.md`.

@@ -25,7 +25,7 @@ func setup(world: BrumevalWorld) -> void:
 	sync_places()
 
 # ------------------------------------------------------------------ conditions (traduites des fonctions de jeu3d)
-func narrDone(id: String) -> bool: return N.m.has(id) and int(N.m[id].st) == 2
+func narrDone(id: String) -> bool: return (N.m.has(id) and int(N.m[id].st) == 2) or (w != null and w.saga != null and w.saga.state.is_done(id))   # N1 : quêtes jouées par le moteur de la saga
 func narrStep(id: String) -> int: return int(N.m[id].step) if N.m.has(id) and int(N.m[id].st) == 1 else -1
 func narrClue(k: String) -> bool: return N.clue.has(k)
 func narrWs(k: String) -> bool: return N.ws.has(k)
@@ -276,8 +276,11 @@ func read_place(id: String) -> void:
 	var hit := step_hit("read", id)
 	if hit.is_empty(): hit = step_hit("visit", id)
 	var extra := ("<br><br><i>%s</i>" % hit.step.found) if not hit.is_empty() and hit.step.has("found") else ""
+	if extra == "" and w.saga: extra = w.saga.place_extra(id)   # N1 : étape « examiner » d'une quête de la saga
 	var p: Dictionary = PLACE[id].data
-	w.ui.show_dialog(str(p.n), place_text(id) + extra, [["Continuer", func(): if not hit.is_empty(): advance(hit.id)]])
+	w.ui.show_dialog(str(p.n), place_text(id) + extra, [["Continuer", func():
+		if not hit.is_empty(): advance(hit.id)
+		elif w.saga: w.saga.on_place_read(id)]])
 
 func has_offer_or_step(n: P2Npc) -> bool:
 	if not step_hit("talk", n).is_empty() or not step_hit("choice", n).is_empty(): return true

@@ -1,0 +1,60 @@
+* test_other_summon_stays_active
+* test_slot_cooldowns_are_independent
+* test_free_slot_usable_during_other_cooldown
+* test_kill_empty_or_invalid_slot
+* test_non_positive_tick_ignored
+* test_slot_ready_signal_emitted_once
+[1m11/11 passed.
+[0m[4m
+res://tests/test_web_touch.gd
+[0m* test_joystick_right_holds_d
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_joystick_diagonal_holds_two_keys
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_joystick_release_releases_keys
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_small_joystick_movement_ignored
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_button_hit_zones
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_buttons_cover_required_actions
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_touch_button_drives_arena
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[33m    -- Awaiting 2 idle frame(s) -- 
+[0m[M03] Chasseur invoque dans le slot 1.
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_menu_opens_arenas
+[M03] Un ennemi apparait.
+[M03] Arene M-03 prete. Choisis une invocation (Tab ou 1-3), invoque (F), attaque (Espace).
+[M03] Un ennemi apparait.
+[M03] Arène M-04 prête. Tab/1-3 choisir, F invoquer, Espace attaquer, R recommencer.
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m* test_menu_opens_m05_with_side_layout
+[M03] Un ennemi apparaît.
+[M03] Arène M-05 prête : 3 invocations, énergie, capacités (C / V).
+[33m    -- Awaiting 1 idle frame(s) -- 
+[0m[1m9/9 passed.
+[0m
+[33m==============================================
+[0m[33m= Run Summary
+[0m[33m==============================================
+[0m
+---- Totals ----
+Deprecated        12
+Scripts           48
+Tests             371
+  Passing         371
+Asserts           32199
+Time              902.047s
+[32m---- All tests passed! ----
+[0m
+WARNING: ObjectDB instances leaked at exit (run with --verbose for details).
+     at: cleanup (core/object/object.cpp:2284)
+ERROR: 7 resources still in use at exit (run with --verbose for details).
+   at: clear (core/io/resource.cpp:604)

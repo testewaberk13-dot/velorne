@@ -427,6 +427,7 @@ var bru := {"found": {}, "items": {}, "flags": {}, "story": {}, "repair": 0, "re
 var villagers: P2Villagers
 var bru_life: P2BruLife
 var narr: P2Narr
+var saga: NarrSaga   # N1 : moteur narratif de la saga (17 arcs)
 var inventory := {}         # objets du héros (herbes, potions, récompenses de mission)
 ## Habitants du jeu qui SONT des habitants du village pilote (js3d/brumevalLife.js MERGE) : ils suivent la routine.
 const INTRO_MERGE := {"borin": "borin", "maelle": "maelys"}
@@ -498,6 +499,7 @@ func _after_ready() -> void:
 		day = P2DayNight.new(); add_child(day); day.setup(self); day.hour_changed.connect(_on_hour); _on_hour(day.h)
 		bru_life = P2BruLife.new(); add_child(bru_life); bru_life.setup(self)
 		narr = P2Narr.new(); add_child(narr); narr.setup(self)
+		saga = NarrSaga.new(); add_child(saga); saga.setup(self)
 		_setup_regions()
 		_setup_roads()
 		_setup_hazards()
@@ -729,7 +731,7 @@ func save_extra() -> Dictionary:
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
 		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
-		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "hidden": hidden.to_dict() if hidden else {}, "mines": mine_mgr.to_dict() if mine_mgr else {}, "ocean": ocean.to_dict() if ocean else {}, "alphas": alphas_dead.duplicate(), "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "hidden": hidden.to_dict() if hidden else {}, "mines": mine_mgr.to_dict() if mine_mgr else {}, "ocean": ocean.to_dict() if ocean else {}, "alphas": alphas_dead.duplicate(), "saga": saga.to_dict() if saga else {}, "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
 		"inv": inventory.duplicate(),
 		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
@@ -763,6 +765,7 @@ func load_extra(d: Dictionary) -> void:
 	if mine_mgr and F.has("mines") and F.mines is Dictionary: mine_mgr.from_dict(F.mines)   # P10
 	if ocean and F.has("ocean") and F.ocean is Dictionary and not (F.ocean as Dictionary).is_empty(): ocean.from_dict(F.ocean); hero.swim = ocean.site != ""   # P11-O
 	if F.has("alphas") and F.alphas is Dictionary: alphas_dead = (F.alphas as Dictionary).duplicate()   # P12
+	if saga and F.has("saga") and F.saga is Dictionary: saga.from_dict(F.saga)   # N1
 	if F.has("swamp") and F.swamp is Dictionary and not (F.swamp as Dictionary).is_empty():   # P11-M : marée, passerelle
 		set_meta("swamp_save", F.swamp)
 		if swamp: swamp.from_dict(F.swamp)

@@ -5,6 +5,7 @@ extends Node
 
 signal damage_event(ev: Dictionary)
 signal cast_result(skill_id: String, err: String)
+signal enemy_killed(e: P1Enemy)   # N1 : étapes « vaincre » de la saga
 
 ## Régénération du mana : assurée par le ManaComponent du héros (P1-05). mp_regen est relayé pour les tests.
 var mp_regen: float:
@@ -47,7 +48,9 @@ func set_family(id: String) -> void:
 func register_enemy(e: P1Enemy) -> void:
 	var t := CombatTarget.from_enemy(e.data, _v2(e.global_position))
 	e.target = world.add_target(t); _by_id[t.id] = e; enemies.append(e)
-	e.died.connect(func(en): if hero and hero.has_method("reward"): hero.reward(en))
+	e.died.connect(func(en):
+		if hero and hero.has_method("reward"): hero.reward(en)
+		enemy_killed.emit(en))
 
 ## P6 : retire un ennemi (région déchargée) ; sa cible est marquée morte sans récompense.
 func unregister_enemy(e: P1Enemy) -> void:

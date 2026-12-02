@@ -41,6 +41,7 @@ func journal_bbcode() -> String:
 		s += "%s %s\n" % [mark, txt]
 	s += "\n[font_size=13]Récompense (paramètre de test) : +%d XP, +%d or.[/font_size]" % [P2IntroQuest.REWARD_XP, P2IntroQuest.REWARD_GOLD]
 	if w.main_quest_accepted: s += "\n\n[b]Le chef de guerre[/b]\n▶ Vaincre Grakhul au nord de la forêt (phase suivante)"
+	if w.saga: s += "\n\n" + w.saga.journal_bbcode()   # N1
 	if w.narr: s += "\n\n" + w.narr.journal_bbcode()
 	if w.bru_life: s += "\n\n" + w.bru_life.journal_bbcode()
 	return s

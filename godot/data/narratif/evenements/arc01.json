@@ -1,0 +1,13 @@
+{
+ "arc": 1,
+ "evenements": [
+  {"id": "a1_ev_matin", "source": "Bible, arc 1, scène E", "unique": true,
+   "quand": {"fact": "narr_done", "arg": "q008"},
+   "declencheur": {"type": "zone", "at": [48, 58], "r": 14},
+   "sequence": [{"fondu": 1.0}, {"message": "Le matin après le cercle"}, {"dialogue": "a1_scene_e"}]},
+  {"id": "a1_ev_mariage", "source": "Bible, arc 1, scène F ; jeu3d Q057", "unique": true,
+   "quand": {"quest": "q057", "st": "done"},
+   "declencheur": {"type": "etat"},
+   "sequence": [{"fondu": 1.2}, {"message": "Au Chêne des serments"}, {"dialogue": "a1_scene_f"}]}
+ ]
+}
