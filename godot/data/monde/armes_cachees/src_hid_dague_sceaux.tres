@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_dague_sceaux"
+region_id = "lave"
+location_id = "salle_secrete"
+access_type = "PUZZLE"
+required_ability = ""
+hint_sources = Array[String](["Iska, gardienne des cavernes", "inscription : trois leviers"])
+hint_text = "Iska : une salle secrète s'ouvre quand on abaisse les trois leviers dans l'ordre des sceaux brisés."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(120, 480)

@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "hid_dague_sceaux"
+display_name = "Dague des Sceaux Brisés"
+kind = "weapon"
+slot = "weapon"
+style = "dagues"
+rarity = 6
+rank = "A"
+price = 0
+base_damage = 20.0
+attack_speed = 1.6
+attack_range = 26.0
+critical_chance = 0.1
+critical_damage = 1.7
+stackable = false
+unique = true
+description = "Frappes rapides ; chaque cinquième coup brise une résistance élémentaire."
+lore = "Taillée dans l'éclat d'un des sceaux noirs."
+extra = {
+"acquisition": "Arme cachée : salle_secrete (lave)",
+"hidden": true,
+"tradeRules": "bound",
+"combatStyle": "dagues"
+}

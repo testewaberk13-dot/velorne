@@ -289,7 +289,7 @@ func from_dict(d: Dictionary) -> void:
 ## Boutique de Gobo le passeur (PNJ de Vasebourg dans jeu3d).
 func open_shop() -> void:
 	var opts: Array = []
-	for it in SHOP:
+	for it in HiddenWeaponSystem.filter_items(SHOP.keys()):
 		opts.append(["%s (%d or)" % [it.capitalize(), SHOP[it]], func(): buy(it)])
 	opts.append(["Au revoir", null])
 	w.ui.show_dialog("Gobo le passeur", "Bottes, sels contre les sangsues, perches, lanternes, planches… Tout ce qu'il faut pour le marais.", opts)

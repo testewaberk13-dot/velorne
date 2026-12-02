@@ -12,6 +12,7 @@ var loaded := {}       # id → RegionNode
 var _t := 0.0
 var rng := RandomNumberGenerator.new()
 var enabled := true
+signal region_loaded(id: String, r: RegionNode)
 
 func setup(world) -> void:
 	w = world; name = "Regions"; rng.seed = 9061
@@ -43,6 +44,7 @@ func load_region(id: String) -> RegionNode:
 	if not (id in w.regions.built): w.regions.built.append(id)
 	w.v4.set_region_open(id, true)
 	r.set_meta("load_ms", Time.get_ticks_msec() - t0)
+	region_loaded.emit(id, r)
 	if id == "marais":
 		w.swamp = SwampSystem.new(); r.add_child(w.swamp); w.swamp.setup(w, r)
 		if w.has_meta("swamp_save"): w.swamp.from_dict(w.get_meta("swamp_save"))

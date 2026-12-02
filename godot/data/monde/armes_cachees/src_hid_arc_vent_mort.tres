@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_arc_vent_mort"
+region_id = "hurlevents"
+location_id = "sommet"
+access_type = "STORM"
+required_ability = ""
+hint_sources = Array[String](["Eirik le colporteur", "inscription au refuge"])
+hint_text = "Eirik : au sommet de Hurlevents, quand la tempête hurle, un arc se montre entre les rafales."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(0, 0)

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_lame_maree"
+region_id = "cote"
+location_id = "la_breche"
+access_type = "DIVE"
+required_ability = "plongee"
+hint_sources = Array[String](["Corven le marin", "épave visible depuis la surface"])
+hint_text = "Corven jure avoir vu briller une lame au fond de la Brèche, là où le courant tire vers le large."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(30, 206)

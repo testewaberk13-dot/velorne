@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_faux_marais"
+region_id = "marais"
+location_id = "ile_engloutie"
+access_type = "NIGHT_TIDE"
+required_ability = ""
+hint_sources = Array[String](["Brin l'alchimiste", "quête « Ce que garde l'île engloutie »"])
+hint_text = "Brin : une île sort des eaux à marée basse, la nuit ; une faux y dort."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(0, 0)

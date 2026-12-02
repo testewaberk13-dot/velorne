@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "hid_lame_maree"
+display_name = "Lame de Marée Noire"
+kind = "weapon"
+slot = "weapon"
+style = "sabre"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 30.0
+attack_speed = 1.2
+attack_range = 34.0
+critical_chance = 0.1
+critical_damage = 1.7
+stackable = false
+unique = true
+description = "Les coups laissent un sillage d'eau noire qui ralentit ; plus forte sous l'eau."
+lore = "Forgée pour un capitaine qui refusa de quitter son navire. La Brèche l'a gardée."
+extra = {
+"acquisition": "Arme cachée : la_breche (cote)",
+"hidden": true,
+"tradeRules": "bound",
+"combatStyle": "sabre"
+}

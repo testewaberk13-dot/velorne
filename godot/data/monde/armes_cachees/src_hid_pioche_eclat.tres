@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_pioche_eclat"
+region_id = "mines"
+location_id = "filon_scelle"
+access_type = "WALL_BREAK"
+required_ability = "brise_paroi"
+hint_sources = Array[String](["Brann, contremaître des mines", "inscription : « Ici dort le filon que nul ne doit rouvrir »"])
+hint_text = "Brann parle d'un filon scellé derrière une paroi fissurée, au fond de la mine."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(30, 490)

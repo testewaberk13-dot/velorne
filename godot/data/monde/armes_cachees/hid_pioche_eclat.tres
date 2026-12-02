@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "hid_pioche_eclat"
+display_name = "Pioche-Éclat de Mithral"
+kind = "weapon"
+slot = "weapon"
+style = "masse"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 36.0
+attack_speed = 0.85
+attack_range = 32.0
+critical_chance = 0.1
+critical_damage = 1.7
+stackable = false
+unique = true
+description = "Brise les parois et les cristaux ; les coups chargés libèrent des éclats de mithral."
+lore = "La pioche du premier contremaître, scellée avec le filon le jour où la mine a chanté trop fort."
+extra = {
+"acquisition": "Arme cachée : filon_scelle (mines)",
+"hidden": true,
+"tradeRules": "bound",
+"combatStyle": "masse"
+}

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_lance_gardienne"
+region_id = "monts"
+location_id = "taniere_alpha"
+access_type = "BOSS_GUARD"
+required_ability = ""
+hint_sources = Array[String](["Dorgan le forgeron", "rumeur des mineurs"])
+hint_text = "Dorgan : Gorrak le Hurle-Pierre dort sur une lance qu'il n'a jamais su utiliser."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(0, 0)

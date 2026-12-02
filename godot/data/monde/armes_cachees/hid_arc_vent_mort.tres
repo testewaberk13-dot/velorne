@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "hid_arc_vent_mort"
+display_name = "Arc du Vent Mort"
+kind = "weapon"
+slot = "weapon"
+style = "arc"
+rarity = 6
+rank = "S"
+price = 0
+base_damage = 26.0
+attack_speed = 1.1
+attack_range = 280.0
+critical_chance = 0.1
+critical_damage = 1.7
+stackable = false
+unique = true
+description = "Les flèches portent le vent : elles traversent et repoussent."
+lore = "Le vent qui tua son archer ne l'a jamais lâché."
+extra = {
+"acquisition": "Arme cachée : sommet (hurlevents)",
+"hidden": true,
+"tradeRules": "bound",
+"combatStyle": "arc"
+}

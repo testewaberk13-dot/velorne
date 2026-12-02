@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="HiddenWeaponSource" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/monde/hidden_weapon_source.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+weapon_id = "hid_egide_palais"
+region_id = "archipel"
+location_id = "palais_englouti"
+access_type = "LIGHT_PUZZLE"
+required_ability = "plongee"
+hint_sources = Array[String](["Neroth le pêcheur de perles", "reflets sous la surface"])
+hint_text = "Neroth : au Palais Englouti, il faut renvoyer la lumière de miroir en miroir pour ouvrir la salle du trône."
+exclude_from_loot = true
+one_per_world = true
+position = Vector2(60, 400)

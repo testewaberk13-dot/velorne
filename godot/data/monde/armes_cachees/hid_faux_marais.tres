@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="ItemData" load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/data/item_data.gd" id="ext_1"]
+
+[resource]
+script = ExtResource("ext_1")
+id = "hid_faux_marais"
+display_name = "Faux du Marais Oublié"
+kind = "weapon"
+slot = "weapon"
+style = "faux"
+rarity = 6
+rank = "A"
+price = 0
+base_damage = 28.0
+attack_speed = 1.0
+attack_range = 40.0
+critical_chance = 0.1
+critical_damage = 1.7
+stackable = false
+unique = true
+description = "Fauche en arc large ; les ennemis touchés s'enlisent un instant."
+lore = "La faux du dernier passeur de Grisebrume, engloutie avec son île."
+extra = {
+"acquisition": "Arme cachée : ile_engloutie (marais)",
+"hidden": true,
+"tradeRules": "bound",
+"combatStyle": "faux"
+}
