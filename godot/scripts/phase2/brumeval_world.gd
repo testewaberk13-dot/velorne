@@ -503,6 +503,10 @@ func _after_ready() -> void:
 		_setup_hazards()
 		streamer = RegionStreamer.new(); add_child(streamer); streamer.setup(self)
 		rquests = RegionQuests.new(); add_child(rquests); rquests.setup(self)
+		hidden = HiddenWeaponSystem.new(); add_child(hidden); hidden.setup(self)
+		streamer.region_loaded.connect(_on_region_loaded)
+		mine_mgr = MineManager.new(); add_child(mine_mgr); mine_mgr.setup(self)
+		streamer.region_loaded.connect(mine_mgr.on_region_loaded)
 	_update_markers()
 
 func _unhandled_input(ev: InputEvent) -> void:
@@ -535,6 +539,13 @@ func interact() -> bool:
 		if not a.is_empty() and (n == null or float(a.d) < n.global_position.distance_to(hero.global_position)):
 			bru_life.do_action(a); return true
 	if swamp and swamp.action(): return true
+	if mine_mgr and mine_mgr.action(): return true
+	if hidden and hidden.near_spot() != "":
+		var hid := hidden.near_spot()
+		if not hidden.try_take(hid) and not hidden.recovered.has(hid): hero.message.emit("Quelque chose brille, hors d'atteinte pour l'instant…")
+		return true
+	var chn := near_chest()
+	if chn: open_chest(chn); return true
 	if near_board() and (n == null or bounty.board.global_position.distance_to(hero.global_position) < n.global_position.distance_to(hero.global_position)):
 		bounty.open_board(); return true
 	if n == null:
@@ -650,6 +661,7 @@ func in_safe_zone(p: Vector3) -> bool:
 	if not legacy_2d:
 		if village.grow(0.5).has_point(Vector2(p.x, p.z)): return true
 		# P6 : zones sûres des autres régions (safeZoneAt de jeu3d : villages, camps, refuges)
+		if mine_mgr and mine_mgr.in_refuge(p): return true   # P10 : refuge à l'entrée de chaque mine
 		return regions != null and not regions.safe_zone_at(Vector2(p.x, p.z)).is_empty()
 	return SAFE_RECT.has_point(Vector2(p.x, p.z))
 
@@ -708,7 +720,7 @@ func save_extra() -> Dictionary:
 		"intro_quest": quest.to_dict(),
 		"day_h": day.h if day else 9.5,
 		# B-06 : état du village pilote (G.flags.bru) et des missions (G.flags.narr), comme jeu3d ; objets du héros
-		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
+		"flags": {"bru": bru.duplicate(true), "narr": narr.N.duplicate(true) if narr else {}, "rep": factions.rep.duplicate(), "crim": bounty.to_dict() if bounty else {}, "rquests": rquests.to_dict() if rquests else {}, "hidden": hidden.to_dict() if hidden else {}, "mines": mine_mgr.to_dict() if mine_mgr else {}, "alphas": alphas_dead.duplicate(), "swamp": swamp.to_dict() if swamp else (get_meta("swamp_save") if has_meta("swamp_save") else {})},
 		"inv": inventory.duplicate(),
 		"bru_godot": {"wi_renard": bru_life.critter("renard").o.get("wi", 0) if bru_life and bru_life.critter("renard") else 0},
 	}
@@ -738,6 +750,9 @@ func load_extra(d: Dictionary) -> void:
 	if F.has("rep") and F.rep is Dictionary: factions.rep = (F.rep as Dictionary).duplicate()   # P4 : G.flags.rep
 	if bounty and F.has("crim") and F.crim is Dictionary: bounty.from_dict(F.crim)          # P5 : primes et Écus Noirs
 	if rquests and F.has("rquests") and F.rquests is Dictionary: rquests.from_dict(F.rquests)
+	if hidden and F.has("hidden") and F.hidden is Dictionary: hidden.from_dict(F.hidden)   # P9 : armes cachées récupérées
+	if mine_mgr and F.has("mines") and F.mines is Dictionary: mine_mgr.from_dict(F.mines)   # P10
+	if F.has("alphas") and F.alphas is Dictionary: alphas_dead = (F.alphas as Dictionary).duplicate()   # P12
 	if F.has("swamp") and F.swamp is Dictionary and not (F.swamp as Dictionary).is_empty():   # P11-M : marée, passerelle
 		set_meta("swamp_save", F.swamp)
 		if swamp: swamp.from_dict(F.swamp)
@@ -911,6 +926,34 @@ var hazards: TravelHazardManager
 var streamer: RegionStreamer
 var swamp: SwampSystem
 var rquests: RegionQuests
+var hidden: HiddenWeaponSystem
+var alphas_dead := {}
+var mine_mgr: MineManager
+
+## P9 : présentoirs des armes cachées de la région (les armes des mines et des sites sous-marins sont dans leurs volumes).
+func _on_region_loaded(id: String, r: RegionNode) -> void:
+	for wid in hidden.sources:
+		var src: HiddenWeaponSource = hidden.sources[wid]
+		if src.region_id == id and src.access_type in ["NIGHT_TIDE", "STORM"]: hidden.place_spot(wid)
+
+## P9 : coffres des régions (contenu de jeu3d, armes cachées toujours exclues).
+func open_chest(ch: Node3D) -> Array:
+	if ch.get_meta("opened"): return []
+	ch.set_meta("opened", true)
+	var items: Array = HiddenWeaponSystem.filter_items(ch.get_meta("items"))
+	for it in items:
+		var s := str(it)
+		if s.begins_with("gold:"): hero.gold += int(s.split(":")[1])
+		else: inventory[s] = int(inventory.get(s, 0)) + 1
+	hero.message.emit("Coffre : " + ", ".join(items.map(func(i): return str(i))))
+	return items
+
+func near_chest() -> Node3D:
+	if streamer == null: return null
+	for id in streamer.loaded:
+		for ch in (streamer.loaded[id] as RegionNode).chests:
+			if not ch.get_meta("opened") and ch.global_position.distance_to(hero.global_position) < 1.8: return ch
+	return null
 
 func region_quest_talk(npc_name: String) -> bool: return rquests != null and rquests.talk(npc_name)
 var factions := Factions.new()
@@ -1032,6 +1075,7 @@ func _process_regions(dt: float) -> void:
 	_process_roads(dt)
 	if swamp: swamp.step(dt)
 	if rquests: rquests.step(dt)
+	if mine_mgr: mine_mgr.step(dt)
 	if zone_banner and _banner_t > 0.0:
 		_banner_t -= dt
 		if _banner_t <= 0.0: zone_banner.visible = false
