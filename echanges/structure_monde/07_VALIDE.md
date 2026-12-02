@@ -26,3 +26,5 @@
 - **Validé :** pour atteindre le seuil, Néragor doit avoir été vaincu.
 - **Orthographe** laissée au choix de Claude : « Tharz'ul ».
 - Placement définitif et combats : à revoir plus tard.
+- Le combat contre le « Dragon du seuil » (q072) reste tel quel.
+- Le nom du Grand Dragon est laissé à Claude : **Ysgarath, l'Ancien des cimes**.

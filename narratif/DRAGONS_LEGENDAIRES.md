@@ -8,7 +8,7 @@
 Tout le reste est une **PROPOSITION** à relire : lieux exacts, chronologie, textes, attaques, chiffres, conséquences.
 
 ## Le Grand Dragon et ses trois frères (décision du créateur, 02/12)
-- **La première rencontre avec un dragon est une négociation.** Arc 15, juste après l'arrivée de Maître Odran : quête `a15_grand_dragon`, « La parole du Grand Dragon ».
+- **La première rencontre avec un dragon est une négociation.** Arc 15, juste après l'arrivée de Maître Odran : quête `a15_grand_dragon`, « La parole d'Ysgarath ».
 - **Le déroulé :**
   - Odran prévient : un dragon très ancien attend sur les hauteurs de Hurlevents, devant le seuil encore fermé ;
   - le Grand Dragon ne vient pas se battre : il raconte que trois de ses frères ont perdu la raison ;
@@ -16,7 +16,7 @@ Tout le reste est une **PROPOSITION** à relire : lieux exacts, chronologie, tex
   - ce n'est pas pour tout de suite : Odran reconnaîtra le moment venu.
 - **La mission :** elle est consignée (drapeau `freres_mission`). Les trois quêtes des frères s'ouvrent plus tard dans l'histoire, voir le tableau ci-dessous.
 - **La fin de chaque combat :** le frère vaincu reprend ses esprits, se retire et remercie. Aucun n'est tué.
-- **Le Grand Dragon n'a pas de nom propre :** aucun ne m'a été donné, et je n'en invente pas.
+- **Nom du Grand Dragon : Ysgarath, l'Ancien des cimes.** Le créateur m'a demandé de l'inventer (02/12). J'ai vérifié qu'il n'existe nulle part ailleurs dans le jeu ni dans la Bible.
 
 ## Résumé
 
@@ -83,7 +83,7 @@ Règles communes (règle 6 du créateur) :
 3. **Bible 15.50 : validé.** Le seuil demande aussi que Néragor ait été vaincu.
 4. **Bible 16.24 :** la tempête qui coupe les routes aériennes, c'est Tharz'ul. Cohérent.
 5. **Noms :** donnés par le créateur. Le nom « Tharz'ul » prend une apostrophe (choix laissé à Claude). Aucune lignée ni aucun lien avec les clans n'est inventé.
-6. **Reste ouvert :** le « Dragon du seuil » de jeu3d (`q072`) est toujours un combat, après la négociation. Faut-il le garder tel quel ou en faire autre chose ?
+6. **Le « Dragon du seuil »** de jeu3d (`q072`) reste un combat, après la négociation. Décision du créateur (02/12).
 
 ## Pas encore fait
 - **Modèle 3D :** les dragons utilisent le corps provisoire des ennemis (capsule).

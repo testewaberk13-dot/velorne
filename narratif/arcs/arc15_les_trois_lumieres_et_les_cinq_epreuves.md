@@ -23,12 +23,12 @@ Donneur : odran · niveau conseillé : 78 · source : —
 
 1. Parler : [odran] Rencontrer Maître Odran à Brumeval
 
-### `a15_grand_dragon` — La parole du Grand Dragon
+### `a15_grand_dragon` — La parole d'Ysgarath
 
 Donneur : odran · niveau conseillé : 78 · source : Décision du créateur 02/12 : première rencontre draconique = négociation (Bible 16.05 adaptée)
 
 1. Parler : [odran] Écouter Maître Odran
-2. Se rendre : Rencontrer le Grand Dragon sur les hauteurs de Hurlevents — point (18, 300)
+2. Se rendre : Rencontrer Ysgarath, le Grand Dragon, sur les hauteurs de Hurlevents — point (18, 300)
 3. Parler : [odran] Rapporter la rencontre à Maître Odran
 
 ### `q067` — L'épreuve du givre

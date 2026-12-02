@@ -222,31 +222,32 @@ def arc15():
         auteur="bible", fonction="Bible 15.21-15.25 et réplique repère d'Odran.")
     A.quest({"id": "a15_odran", "titre": "L'arrivée de Maître Odran", "donneur": ["odran"], "offre": "", "etapes": [talk("odran", dialogue="a15_odran", texte="Rencontrer Maître Odran à Brumeval")]}, niveau=78)
     # Décision du créateur (02/12) : la première rencontre avec un dragon est une négociation. Le Grand Dragon
-    # demande de ramener à la raison ses trois frères devenus fous (Varkharys, Néragor, Tharz'ul) — plus tard.
+    # (nommé Ysgarath par Claude à la demande du créateur, 02/12) demande de ramener à la raison ses trois frères devenus fous (Varkharys, Néragor, Tharz'ul) — plus tard.
     A.dlg("a15_appel", [("Maître Odran", "Quelque chose t'attend sur les hauteurs de Hurlevents, devant le seuil encore fermé. Il a demandé à te voir, toi."),
                         ("Joueur", "Qui ?"),
                         ("Maître Odran", "Un dragon. Le plus ancien que j'aie jamais vu. Ne tire pas ton arme. Annonce-toi, et écoute.")],
           fonction="Idée du créateur (02/12) ; texte claude.")
     A.dlg("a15_grand_dragon", [
         ("Narration", "Une ombre immense se pose sur la crête. Le vent tombe d'un coup. Le dragon ne rugit pas : il attend."),
-        ("Le Grand Dragon", "Tu t'es annoncé. C'est plus que beaucoup de ceux de ton espèce. Je ne suis pas venu me battre."),
+        ("Ysgarath, l'Ancien des cimes", "On m'appelle Ysgarath. Les hommes des cimes disaient l'Ancien, quand ils osaient encore monter jusqu'ici."),
+        ("Ysgarath, l'Ancien des cimes", "Tu t'es annoncé. C'est plus que beaucoup de ceux de ton espèce. Je ne suis pas venu me battre."),
         ("Joueur", "Alors pourquoi êtes-vous venu ?"),
         ("Joueur", "Que voulez-vous de moi ?"),
-        ("Le Grand Dragon", "Trois de mes frères ont perdu la raison. Varkharys boit le soleil au-dessus de Cendrefeu. Néragor soulève les abysses de l'Archipel. Tharz'ul brise le ciel d'Aether."),
-        ("Le Grand Dragon", "Ce ne sont pas des bêtes. Ce sont mes frères. Je ne te demande pas de les tuer : je te demande de les ramener à la raison."),
+        ("Ysgarath, l'Ancien des cimes", "Trois de mes frères ont perdu la raison. Varkharys boit le soleil au-dessus de Cendrefeu. Néragor soulève les abysses de l'Archipel. Tharz'ul brise le ciel d'Aether."),
+        ("Ysgarath, l'Ancien des cimes", "Ce ne sont pas des bêtes. Ce sont mes frères. Je ne te demande pas de les tuer : je te demande de les ramener à la raison."),
         ("Joueur", "Pourquoi ne le faites-vous pas vous-même ?"),
         ("Joueur", "Est-ce seulement possible ?"),
-        ("Le Grand Dragon", "Contre l'un des nôtres, ma colère ne ferait qu'ajouter une tempête à la leur. Toi, tu peux les forcer à s'arrêter assez longtemps pour qu'ils se souviennent de qui ils sont."),
-        ("Le Grand Dragon", "Pas aujourd'hui. Tu n'es pas prêt, et ils ne le sont pas non plus. Le moment viendra, et Odran le reconnaîtra."),
+        ("Ysgarath, l'Ancien des cimes", "Contre l'un des nôtres, ma colère ne ferait qu'ajouter une tempête à la leur. Toi, tu peux les forcer à s'arrêter assez longtemps pour qu'ils se souviennent de qui ils sont."),
+        ("Ysgarath, l'Ancien des cimes", "Pas aujourd'hui. Tu n'es pas prêt, et ils ne le sont pas non plus. Le moment viendra, et Odran le reconnaîtra."),
         {"choix": [("Je ramènerai vos frères à la raison", [{"set": "freres_mission"}, {"choose": "a15_grand_dragon", "v": "promesse"}]),
                    ("J'essaierai, sans rien promettre", [{"set": "freres_mission"}, {"choose": "a15_grand_dragon", "v": "prudence"}])]}],
         fonction="Idée du créateur (02/12) : négociation, mission différée d'arrêter les trois frères ; texte claude, à relire.")
-    A.quest({"id": "a15_grand_dragon", "titre": "La parole du Grand Dragon", "donneur": ["odran"], "offre": "",
+    A.quest({"id": "a15_grand_dragon", "titre": "La parole d'Ysgarath", "donneur": ["odran"], "offre": "",
              "source": "Décision du créateur 02/12 : première rencontre draconique = négociation (Bible 16.05 adaptée)",
              "etapes": [talk("odran", dialogue="a15_appel", texte="Écouter Maître Odran"),
-                        go(18, 300, "Rencontrer le Grand Dragon sur les hauteurs de Hurlevents", dialogue="a15_grand_dragon", r=6.0),
+                        go(18, 300, "Rencontrer Ysgarath, le Grand Dragon, sur les hauteurs de Hurlevents", dialogue="a15_grand_dragon", r=6.0),
                         talk("odran", dit="Il t'a confié ses frères. Ce n'est pas un ordre, c'est une confiance. Nous saurons quand le moment sera venu.", texte="Rapporter la rencontre à Maître Odran")],
-             "fin_effets": [{"log": "Le Grand Dragon a demandé de ramener à la raison ses trois frères devenus fous.", "kind": "histoire"}]}, niveau=78)
+             "fin_effets": [{"log": "Ysgarath, le Grand Dragon, a demandé de ramener à la raison ses trois frères devenus fous.", "kind": "histoire"}]}, niveau=78)
     for qid, at in (("q067", (212, 50)), ("q068", (150, 62)), ("q069", (12, 134)), ("q070", (274, 222)), ("q071", (278, 152))):
         # DRAGONS (créateur 02/12) : Varkharys doit être vaincu avant l'épreuve du volcan
         A.quest(src_mission(qid, ["odran"], kill_at={0: at}), extra_dispo=[{"quest": "dr_varkharys", "st": "done"}] if qid == "q070" else None)

@@ -125,7 +125,7 @@
   },
   {
    "id": "a15_grand_dragon",
-   "titre": "La parole du Grand Dragon",
+   "titre": "La parole d'Ysgarath",
    "donneur": [
     "odran"
    ],
@@ -145,7 +145,7 @@
       300
      ],
      "r": 6.0,
-     "texte": "Rencontrer le Grand Dragon sur les hauteurs de Hurlevents",
+     "texte": "Rencontrer Ysgarath, le Grand Dragon, sur les hauteurs de Hurlevents",
      "dialogue": "a15_grand_dragon"
     },
     {
@@ -157,7 +157,7 @@
    ],
    "fin_effets": [
     {
-     "log": "Le Grand Dragon a demandé de ramener à la raison ses trois frères devenus fous.",
+     "log": "Ysgarath, le Grand Dragon, a demandé de ramener à la raison ses trois frères devenus fous.",
      "kind": "histoire"
     }
    ],

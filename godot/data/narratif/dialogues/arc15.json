@@ -63,45 +63,50 @@
      "suite": "n1"
     },
     "n1": {
-     "qui": "Le Grand Dragon",
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "On m'appelle Ysgarath. Les hommes des cimes disaient l'Ancien, quand ils osaient encore monter jusqu'ici.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Ysgarath, l'Ancien des cimes",
      "texte": "Tu t'es annoncé. C'est plus que beaucoup de ceux de ton espèce. Je ne suis pas venu me battre.",
      "choix": [
       {
        "label": "Alors pourquoi êtes-vous venu ?",
-       "va": "n2"
+       "va": "n3"
       },
       {
        "label": "Que voulez-vous de moi ?",
-       "va": "n2"
+       "va": "n3"
       }
      ]
     },
-    "n2": {
-     "qui": "Le Grand Dragon",
-     "texte": "Trois de mes frères ont perdu la raison. Varkharys boit le soleil au-dessus de Cendrefeu. Néragor soulève les abysses de l'Archipel. Tharz'ul brise le ciel d'Aether.",
-     "suite": "n3"
-    },
     "n3": {
-     "qui": "Le Grand Dragon",
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Trois de mes frères ont perdu la raison. Varkharys boit le soleil au-dessus de Cendrefeu. Néragor soulève les abysses de l'Archipel. Tharz'ul brise le ciel d'Aether.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Ysgarath, l'Ancien des cimes",
      "texte": "Ce ne sont pas des bêtes. Ce sont mes frères. Je ne te demande pas de les tuer : je te demande de les ramener à la raison.",
      "choix": [
       {
        "label": "Pourquoi ne le faites-vous pas vous-même ?",
-       "va": "n4"
+       "va": "n5"
       },
       {
        "label": "Est-ce seulement possible ?",
-       "va": "n4"
+       "va": "n5"
       }
      ]
     },
-    "n4": {
-     "qui": "Le Grand Dragon",
-     "texte": "Contre l'un des nôtres, ma colère ne ferait qu'ajouter une tempête à la leur. Toi, tu peux les forcer à s'arrêter assez longtemps pour qu'ils se souviennent de qui ils sont.",
-     "suite": "n5"
-    },
     "n5": {
-     "qui": "Le Grand Dragon",
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Contre l'un des nôtres, ma colère ne ferait qu'ajouter une tempête à la leur. Toi, tu peux les forcer à s'arrêter assez longtemps pour qu'ils se souviennent de qui ils sont.",
+     "suite": "n6"
+    },
+    "n6": {
+     "qui": "Ysgarath, l'Ancien des cimes",
      "texte": "Pas aujourd'hui. Tu n'es pas prêt, et ils ne le sont pas non plus. Le moment viendra, et Odran le reconnaîtra.",
      "choix": [
       {

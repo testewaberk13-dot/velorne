@@ -167,7 +167,7 @@ func test_premiere_rencontre_negociation():
 	var seen := []
 	d.run("a15_grand_dragon", func(who, txt, o): seen.append(str(who)); (o[0][1] as Callable).call())
 	assert_true(st.has_flag("freres_mission"), "mission des trois frères confiée")
-	assert_true("Le Grand Dragon" in seen)
+	assert_true("Ysgarath, l'Ancien des cimes" in seen, "Ysgarath parle")
 	# vaincus, les frères se retirent et remercient
 	for k in ["varkharys", "neragor", "tharzul"]:
 		var txt := JSON.stringify(d.defs["dr_%s_fin" % k])
