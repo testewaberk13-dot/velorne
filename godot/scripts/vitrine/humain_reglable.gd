@@ -13,11 +13,15 @@ const TEINTS := [Color(0.93, 0.78, 0.68), Color(0.82, 0.64, 0.52), Color(0.68, 0
 const CHEVEUX := [Color(0.1, 0.07, 0.05), Color(0.28, 0.17, 0.09), Color(0.55, 0.38, 0.2), Color(0.75, 0.62, 0.42), Color(0.6, 0.6, 0.6), Color(0.35, 0.08, 0.05)]
 const YEUX := [Color(0.3, 0.22, 0.12), Color(0.25, 0.4, 0.5), Color(0.3, 0.45, 0.3), Color(0.4, 0.42, 0.45), Color(0.55, 0.42, 0.2)]
 const TENUES := {
-	"voyageur": {"tunique": Color(0.2, 0.22, 0.24), "manches": Color(0.2, 0.22, 0.24), "pantalon": Color(0.16, 0.13, 0.1), "bottes": Color(0.12, 0.08, 0.05), "gants": Color(0.14, 0.1, 0.07)},
-	"chevalier": {"tunique": Color(0.45, 0.46, 0.5), "manches": Color(0.4, 0.4, 0.44), "pantalon": Color(0.2, 0.2, 0.22), "bottes": Color(0.25, 0.25, 0.28), "gants": Color(0.35, 0.35, 0.38)},
-	"mage": {"tunique": Color(0.12, 0.1, 0.22), "manches": Color(0.12, 0.1, 0.22), "pantalon": Color(0.1, 0.08, 0.14), "bottes": Color(0.1, 0.07, 0.06), "gants": Color(0.1, 0.07, 0.06)},
-	"rodeur": {"tunique": Color(0.18, 0.24, 0.14), "manches": Color(0.15, 0.13, 0.1), "pantalon": Color(0.14, 0.12, 0.09), "bottes": Color(0.11, 0.08, 0.05), "gants": Color(0.11, 0.08, 0.05)},
+	# vêtements MakeHuman CC0 ajustés au corps (couleurs sombres, ambiance dark fantasy)
+	"voyageur": {"habit_shirt": Color(0.42, 0.38, 0.31), "habit_jacket": Color(0.3, 0.2, 0.12), "habit_jeans": Color(0.2, 0.17, 0.13), "habit_boots": Color(0.22, 0.14, 0.08)},
+	"chevalier": {"habit_shirt": Color(0.3, 0.3, 0.33), "habit_jacket": Color(0.42, 0.43, 0.46), "habit_jeans": Color(0.16, 0.16, 0.18), "habit_boots": Color(0.18, 0.18, 0.2)},
+	"mage": {"habit_shirt": Color(0.3, 0.27, 0.22), "habit_trenchcoat": Color(0.12, 0.1, 0.2), "habit_jeans": Color(0.1, 0.09, 0.12), "habit_boots": Color(0.12, 0.08, 0.06)},
+	"rodeur": {"habit_hoodie": Color(0.16, 0.2, 0.12), "habit_jeans": Color(0.17, 0.14, 0.1), "habit_boots": Color(0.2, 0.13, 0.08)},
 }
+const COIFFURES := ["short02", "short04", "bob01", "bob02", "long01", "ponytail01", "braid01", "afro01", "aucune"]
+const ANCIENNES := ["tunique", "manches", "pantalon", "bottes", "gants", "collant", "cheveux", "cils"]   # vêtements en formes de la v1, masqués
+
 
 ## Personnage choisi à l'écran de création (gardé entre les scènes).
 static var choisi := {}
@@ -29,6 +33,9 @@ var couleur_cheveux := CHEVEUX[0]
 var couleur_yeux := YEUX[1]
 var tenue := "voyageur"
 var cheveux_visibles := true
+var coiffure := "short02"
+var elements := {}   # nom → MeshInstance3D (vêtements, coiffures, sourcils, cils)
+var _infos := {}
 var modele: Node3D
 var squelette: Skeleton3D
 var corps: MeshInstance3D
@@ -40,7 +47,10 @@ var _mats := {}
 func _ready() -> void:
 	modele = (load(GLB) as PackedScene).instantiate(); add_child(modele)
 	squelette = modele.find_children("*", "Skeleton3D", true, false)[0]
-	corps = modele.find_children("*", "MeshInstance3D", true, false)[0]
+	for mi in modele.find_children("*", "MeshInstance3D", true, false):
+		if mi.name == "Corps": corps = mi
+		else: elements[str(mi.name)] = mi
+	if corps == null: corps = modele.find_children("*", "MeshInstance3D", true, false)[0]
 	var aps := modele.find_children("*", "AnimationPlayer", true, false)
 	if not aps.is_empty():
 		anim = aps[0]
@@ -49,6 +59,10 @@ func _ready() -> void:
 	meta = JSON.parse_string(FileAccess.get_file_as_string(META))
 	for i in corps.mesh.get_blend_shape_count(): _formes[str(corps.mesh.get_blend_shape_name(i))] = i
 	if corps.skin: corps.skin = corps.skin.duplicate()
+	for t in meta.get("tenues", []): _infos[t.id] = t
+	for n in elements:
+		var mi: MeshInstance3D = elements[n]
+		if mi.skin: mi.skin = mi.skin.duplicate()
 	_materiaux()
 	appliquer()
 	if _anim_attente != "": jouer(_anim_attente)
@@ -81,7 +95,23 @@ func _materiaux() -> void:
 		_mats[v] = m
 	for i in corps.mesh.get_surface_count():
 		var nom := str(corps.mesh.surface_get_material(i).resource_name) if corps.mesh.surface_get_material(i) else ""
-		if _mats.has(nom): corps.set_surface_override_material(i, _mats[nom])
+		if nom in ANCIENNES: corps.set_surface_override_material(i, _invisible())
+		elif _mats.has(nom): corps.set_surface_override_material(i, _mats[nom])
+	var T := "res://assets/humain/tenues/"
+	if ResourceLoader.exists(T + "peau_couleur.jpg"):
+		peau.set_shader_parameter("tex_peau", load(T + "peau_couleur.jpg")); peau.set_shader_parameter("tex_normale", load(T + "peau_normale.jpg"))
+		peau.set_shader_parameter("avec_texture", true)
+	for n in elements:
+		var inf: Dictionary = _infos.get(n, {})
+		var m := StandardMaterial3D.new(); m.roughness = 0.85; m.cull_mode = BaseMaterial3D.CULL_DISABLED
+		var tx: Dictionary = inf.get("textures", {})
+		if tx.has("couleur"): m.albedo_texture = load(T + tx.couleur)
+		if tx.has("normale"): m.normal_enabled = true; m.normal_texture = load(T + tx.normale)
+		if inf.get("alpha", false):
+			m.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA_SCISSOR; m.alpha_scissor_threshold = 0.4; m.alpha_antialiasing_mode = BaseMaterial3D.ALPHA_ANTIALIASING_ALPHA_TO_COVERAGE
+			m.roughness = 0.6; m.specular_mode = BaseMaterial3D.SPECULAR_SCHLICK_GGX
+		_mats["el_" + n] = m
+		(elements[n] as MeshInstance3D).material_override = m
 
 ## Poids des formes selon la logique « macro » de MakeHuman (adulte : âge de 25 à 90 ans).
 func poids_formes() -> Dictionary:
@@ -113,23 +143,43 @@ func appliquer() -> void:
 	if corps == null: return   # pas encore prêt : _ready() appliquera les réglages
 	var w := poids_formes()
 	for k in _formes: corps.set_blend_shape_value(_formes[k], w.get(k, 0.0))
+	for n in elements:
+		var mi: MeshInstance3D = elements[n]
+		for i in mi.mesh.get_blend_shape_count(): mi.set_blend_shape_value(i, w.get(str(mi.mesh.get_blend_shape_name(i)), 0.0))
 	_recaler(w)
 	_mats.peau.set_shader_parameter("teint", Vector3(teint.r, teint.g, teint.b))
 	_mats.peau.set_shader_parameter("levres", Vector3(teint.r * 0.75, teint.g * 0.45, teint.b * 0.45))
 	_mats.cheveux.set_shader_parameter("couleur", Vector3(couleur_cheveux.r, couleur_cheveux.g, couleur_cheveux.b))
 	_mats.yeux.set_shader_parameter("iris", Vector3(couleur_yeux.r, couleur_yeux.g, couleur_yeux.b))
-	var t: Dictionary = TENUES[tenue]
-	for v in t:
-		var m: StandardMaterial3D = _mats[v]
-		# les textures sont claires : on renforce la teinte pour garder des couleurs sombres et sales
-		m.albedo_color = (t[v] as Color) * 1.6
-		var armure: bool = tenue == "chevalier" and v in ["tunique", "manches", "gants", "bottes"]
-		m.metallic = 0.75 if armure else 0.0; m.roughness = 0.45 if armure else (0.9 if v in ["tunique", "manches", "pantalon"] else 0.55)
-	(_mats.collant as StandardMaterial3D).albedo_color = t.pantalon
-	for i in corps.mesh.get_surface_count():
-		var m := corps.mesh.surface_get_material(i); var nom := str(m.resource_name) if m else ""
-		if nom == "cheveux": corps.set_surface_override_material(i, _mats.cheveux if cheveux_visibles else _invisible())
-		if nom == "collant": corps.set_surface_override_material(i, _invisible())
+	_habiller()
+
+## Montre les vêtements de la tenue, la coiffure, et rentre la peau cachée sous les vêtements.
+func _habiller() -> void:
+	var t: Dictionary = TENUES.get(tenue, TENUES.voyageur)
+	var visibles := {}
+	for n in t: visibles[n] = t[n]
+	# sous-vêtements selon le genre (ils restent sous les habits)
+	if r.genre >= 0.5: visibles["habit_briefs"] = Color(0.2, 0.18, 0.16)
+	else: visibles["habit_panties"] = Color(0.2, 0.18, 0.16); visibles["habit_bra"] = Color(0.2, 0.18, 0.16)
+	var zones := 0
+	for n in elements:
+		var mi: MeshInstance3D = elements[n]; var inf: Dictionary = _infos.get(n, {}); var gain: float = inf.get("gain", 1.0)
+		var m: StandardMaterial3D = _mats.get("el_" + n)
+		if n.begins_with("habit_"):
+			mi.visible = visibles.has(n)
+			if mi.visible:
+				m.albedo_color = (visibles[n] as Color) * gain * 0.75
+				var armure: bool = tenue == "chevalier" and n == "habit_jacket"
+				m.metallic = 0.7 if armure else 0.0; m.roughness = 0.4 if armure else 0.85
+				for z in inf.get("cache_zones", []): zones |= int(meta.zones.get(z, 0))
+		elif n.begins_with("cheveux_"):
+			mi.visible = cheveux_visibles and n == "cheveux_" + coiffure
+			if m: m.albedo_color = couleur_cheveux * gain * 0.7
+		elif n == "sourcils":
+			if m: m.albedo_color = couleur_cheveux * gain * 0.8
+		elif n == "cils":
+			if m: m.albedo_color = Color(0.06, 0.045, 0.035) * gain
+	_mats.peau.set_shader_parameter("zones_cachees", zones)
 
 var _inv: StandardMaterial3D
 func _invisible() -> Material:
@@ -158,10 +208,14 @@ func _recaler(w: Dictionary) -> void:
 		var loc: Vector3 = tete[b] - (tete[p] if p else Vector3.ZERO)
 		squelette.set_bone_rest(bi, Transform3D(Basis(), loc))
 		squelette.set_bone_pose_position(bi, loc)
-	if corps.skin:
-		for i in corps.skin.get_bind_count():
-			var nom: String = corps.skin.get_bind_name(i); var b: String = nom if nom != "" else squelette.get_bone_name(corps.skin.get_bind_bone(i))
-			if tete.has(b): corps.skin.set_bind_pose(i, Transform3D(Basis(), -tete[b]))
+	var peaux: Array[Skin] = []
+	if corps.skin: peaux.append(corps.skin)
+	for n in elements:
+		if (elements[n] as MeshInstance3D).skin: peaux.append((elements[n] as MeshInstance3D).skin)
+	for sk in peaux:
+		for i in sk.get_bind_count():
+			var nom: String = sk.get_bind_name(i); var b: String = nom if nom != "" else squelette.get_bone_name(sk.get_bind_bone(i))
+			if tete.has(b): sk.set_bind_pose(i, Transform3D(Basis(), -tete[b]))
 	_hanche = tete["Hips"]
 	_pieds = {}
 	for b in ["LeftFoot", "RightFoot", "LeftToeBase", "RightToeBase"]:
@@ -194,11 +248,11 @@ func jouer(nom: String, vitesse := 1.0, fondu := 0.2) -> void:
 	anim.speed_scale = vitesse
 
 func exporter() -> Dictionary:
-	return {"r": r.duplicate(), "visage": visage.duplicate(), "teint": teint, "cheveux": couleur_cheveux, "yeux": couleur_yeux, "tenue": tenue, "cheveux_visibles": cheveux_visibles}
+	return {"r": r.duplicate(), "visage": visage.duplicate(), "teint": teint, "cheveux": couleur_cheveux, "yeux": couleur_yeux, "tenue": tenue, "cheveux_visibles": cheveux_visibles, "coiffure": coiffure}
 
 func importer(d: Dictionary) -> void:
 	if d.is_empty(): return
-	r = d.r.duplicate(); visage = d.visage.duplicate(); teint = d.teint; couleur_cheveux = d.cheveux; couleur_yeux = d.yeux; tenue = d.tenue; cheveux_visibles = d.cheveux_visibles
+	r = d.r.duplicate(); visage = d.visage.duplicate(); teint = d.teint; couleur_cheveux = d.cheveux; couleur_yeux = d.yeux; tenue = d.tenue; cheveux_visibles = d.cheveux_visibles; coiffure = d.get("coiffure", coiffure)
 	appliquer()
 
 func hasard() -> void:
@@ -207,4 +261,5 @@ func hasard() -> void:
 	for k in VISAGE: visage[k] = rng.randf_range(-0.6, 0.6)
 	teint = TEINTS[rng.randi() % TEINTS.size()]; couleur_cheveux = CHEVEUX[rng.randi() % CHEVEUX.size()]; couleur_yeux = YEUX[rng.randi() % YEUX.size()]
 	tenue = TENUES.keys()[rng.randi() % TENUES.size()]
+	coiffure = COIFFURES[rng.randi() % (COIFFURES.size() - 1)]; cheveux_visibles = true
 	appliquer()

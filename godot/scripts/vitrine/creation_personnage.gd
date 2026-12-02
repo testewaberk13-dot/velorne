@@ -85,7 +85,11 @@ func _interface() -> void:
 	_nuancier(v, HumainReglable.YEUX, func(c): h.couleur_yeux = c; h.appliquer())
 	_section(v, "Cheveux")
 	_nuancier(v, HumainReglable.CHEVEUX, func(c): h.couleur_cheveux = c; h.cheveux_visibles = true; h.appliquer())
-	var rase := Button.new(); rase.text = "Crâne rasé / cheveux"; rase.pressed.connect(func(): h.cheveux_visibles = not h.cheveux_visibles; h.appliquer()); v.add_child(rase)
+	var noms_c := {"short02": "Court", "short04": "Très court", "bob01": "Carré", "bob02": "Carré court", "long01": "Longs", "ponytail01": "Queue", "braid01": "Tresse", "afro01": "Afro", "aucune": "Rasé"}
+	var grille := GridContainer.new(); grille.columns = 3; v.add_child(grille)
+	for c in HumainReglable.COIFFURES:
+		var bc := Button.new(); bc.text = noms_c.get(c, c)
+		bc.pressed.connect(func(): h.coiffure = c; h.cheveux_visibles = c != "aucune"; h.appliquer()); grille.add_child(bc)
 	_section(v, "Tenue")
 	var ht := HBoxContainer.new(); v.add_child(ht)
 	for t in HumainReglable.TENUES:

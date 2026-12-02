@@ -235,6 +235,16 @@ def construire():
         offs[vn] = (sel, ep)
     # ---- primitives (sommets dupliqués aux coutures d'UV)
     g = GLB()
+    # ---- vêtements, coiffures, sourcils et cils CC0 (ajustés par rattachement aux triangles du corps)
+    import tenues_cc0
+    Va = V.copy()
+    for gg in ("female", "male"):
+        for rel, w in [("macrodetails/universal-%s-young-averagemuscle-averageweight.target.gz" % gg, 0.5)] + \
+                      [("macrodetails/%s-%s-young.target.gz" % (e, gg), 0.5 / 3) for e in ("african", "asian", "caucasian")]:
+            for i, v in lire_cible(os.path.join(MPFB, "targets", rel)).items(): Va[i] += w * np.array(v)
+    Vavg = Va * ECHELLE; Vavg[:, 1] -= Vavg[sorted(groupes["body"]), 1].min()
+    tenues, zones, zones_bits = tenues_cc0.ajouter(g, Vm, Vavg, Dm, formes, J, WW, ordre, sorted(groupes["body"]),
+                                                   os.path.join(OUT, "tenues"), FLOAT, U16, U32)
     prims_out = []
     for vn in VETEMENTS: parties[vn] = ["body"]
     for mat_nom, gs in parties.items():
@@ -276,10 +286,13 @@ def construire():
         Nn /= np.maximum(1e-9, np.linalg.norm(Nn, axis=1, keepdims=True)); Nn = Nn.astype(np.float32)
         attrs = {"POSITION": g.acc(P, FLOAT, "VEC3", 34962, True), "NORMAL": g.acc(Nn, FLOAT, "VEC3", 34962), "TEXCOORD_0": g.acc(UV, FLOAT, "VEC2", 34962),
                  "JOINTS_0": g.acc(J[vidx], U16, "VEC4", 34962), "WEIGHTS_0": g.acc(WW[vidx], FLOAT, "VEC4", 34962)}
+        if mat_nom == "peau":   # zones du corps (bits) : la peau cachée sous un vêtement est rentrée par le shader
+            attrs["TEXCOORD_1"] = g.acc(np.stack([zones[vidx], np.zeros(len(vidx))], axis=1).astype(np.float32), FLOAT, "VEC2", 34962)
         targets = [{"POSITION": g.acc(Dm[k][vidx].astype(np.float32), FLOAT, "VEC3", 34962, True)} for k in range(len(formes))]
         g.j["materials"].append({"name": mat_nom, "pbrMetallicRoughness": {"baseColorFactor": [0.8, 0.65, 0.55, 1.0], "metallicFactor": 0.0, "roughnessFactor": 0.6},
                                  "doubleSided": mat_nom in ("cils", "cheveux")})
         prims_out.append({"attributes": attrs, "indices": g.acc(T, U32, "SCALAR", 34963), "material": len(g.j["materials"]) - 1, "targets": targets})
+    i_corps = len(g.j["meshes"])
     g.j["meshes"].append({"name": "Humain", "primitives": prims_out, "weights": [0.0] * len(formes), "extras": {"targetNames": [f[0] for f in formes]}})
     # ---- nœuds : squelette (rotations de repos identité) + maillage
     noeud = {}
@@ -293,8 +306,9 @@ def construire():
     for i, b in enumerate(ordre):
         m = np.eye(4); m[:3, 3] = -tete[b]; ibm[i] = m.T.reshape(-1)   # colonnes
     g.j["skins"].append({"joints": [noeud[b] for b in ordre], "inverseBindMatrices": g.acc(ibm, FLOAT, "MAT4"), "skeleton": noeud["Hips"]})
-    racine = len(g.j["nodes"]); g.j["nodes"].append({"name": "Humain", "children": [noeud["Hips"], racine + 1]})
-    g.j["nodes"].append({"name": "Corps", "mesh": 0, "skin": 0})
+    racine = len(g.j["nodes"]); g.j["nodes"].append({"name": "Humain", "children": [noeud["Hips"]] + list(range(racine + 1, racine + 2 + len(tenues)))})
+    g.j["nodes"].append({"name": "Corps", "mesh": i_corps, "skin": 0})
+    for t in tenues: g.j["nodes"].append({"name": t["id"], "mesh": t["mesh"], "skin": 0})
     g.j["scenes"][0]["nodes"] = [racine]
     # ---- animations (motion capture CMU)
     anims = [("marche", "002/02_01.bvh", None), ("course", "009/09_01.bvh", None),
@@ -308,7 +322,8 @@ def construire():
     g.ecrire(os.path.join(OUT, "humain.glb"))
     # ---- méta : articulations pour recaler le squelette après réglage, et liste des formes
     meta = {"formes": [f[0] for f in formes], "os": ordre, "parent": {b: rig[b]["parent"] for b in ordre},
-            "tete": {b: [int(i) for i in tete_idx[b]] for b in ordre}, "echelle": ECHELLE}
+            "tete": {b: [int(i) for i in tete_idx[b]] for b in ordre}, "echelle": ECHELLE,
+            "tenues": [{k: v for k, v in t.items() if k != "mesh"} for t in tenues], "zones": zones_bits}
     ids = sorted({i for b in ordre for i in tete_idx[b]})
     meta["articulations"] = {"indices": ids, "base": Vm[ids].round(5).tolist(),
                              "ecarts": {formes[k][0]: Dm[k][ids].round(5).tolist() for k in range(len(formes)) if np.abs(Dm[k][ids]).max() > 1e-6}}
