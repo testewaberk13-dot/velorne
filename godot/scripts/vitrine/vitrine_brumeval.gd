@@ -225,7 +225,7 @@ func _foret() -> void:
 	var morts: Array[ArrayMesh] = []
 	for i in 6: morts.append(_arbre_mort_mesh(rng.randf_range(9.0, 15.0)))
 	var n := 0; var essais := 0
-	while n < 330 and essais < 4000:
+	while n < 520 and essais < 6000:
 		essais += 1
 		var p := Vector2(rng.randf_range(-92, 92), rng.randf_range(-92, 92))
 		if not _libre(p, 6.0): continue
@@ -383,16 +383,16 @@ func _heros() -> void:
 	heros.attaque.connect(_on_attaque); heros.touche.connect(func(_d): hud.coup())
 
 func _aldric() -> void:
+	# garde Aldric : vrai personnage humain (MakeHuman), en tenue de chevalier, au repos
 	aldric = Node3D.new(); aldric.name = "Aldric"; add_child(aldric)
 	var p := CAMP + Vector2(-2.2, -1.6); aldric.position = Vector3(p.x, hauteur(p.x, p.y), p.y)
-	var armure: Material = mats.metal; var drap := _mat_pbr("Fabric061", Color(0.35, 0.12, 0.1), 3.0)
-	var parts := [[Vector3(0, 0.42, 0), Vector3(0.36, 0.84, 0.26), mats.cuir], [Vector3(0, 1.15, 0), Vector3(0.5, 0.7, 0.32), armure], [Vector3(0, 0.95, 0.02), Vector3(0.52, 0.45, 0.34), drap],
-		[Vector3(0.33, 1.15, 0), Vector3(0.14, 0.62, 0.14), armure], [Vector3(-0.33, 1.15, 0), Vector3(0.14, 0.62, 0.14), armure]]
-	for pt in parts:
-		var mi := MeshInstance3D.new(); var bm := BoxMesh.new(); bm.size = pt[1]; mi.mesh = bm; mi.material_override = pt[2]; mi.position = pt[0]; aldric.add_child(mi)
-	var tete := MeshInstance3D.new(); var sm := SphereMesh.new(); sm.radius = 0.16; sm.height = 0.34; tete.mesh = sm; tete.material_override = armure; tete.position.y = 1.68; aldric.add_child(tete)
-	var lance := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.025; cm.bottom_radius = 0.03; cm.height = 2.4; lance.mesh = cm; lance.material_override = mats.bois; lance.position = Vector3(0.45, 1.2, 0); aldric.add_child(lance)
-	aldric.rotation.y = PI * 0.75
+	var hm := HumainReglable.new(); hm.name = "Humain"; aldric.add_child(hm)
+	hm.r = {"genre": 1.0, "age": 0.72, "muscle": 0.7, "poids": 0.62, "taille": 0.6, "africain": 0.0, "asiatique": 0.0, "europeen": 1.0}
+	hm.visage = {"machoire": 0.5, "tete_age": 0.4, "nez_bosse": 0.4}
+	hm.tenue = "chevalier"; hm.couleur_cheveux = HumainReglable.CHEVEUX[4]; hm.teint = HumainReglable.TEINTS[1]
+	hm.jouer("repos")
+	var lance := MeshInstance3D.new(); var cm := CylinderMesh.new(); cm.top_radius = 0.025; cm.bottom_radius = 0.03; cm.height = 2.4; lance.mesh = cm; lance.material_override = mats.bois; lance.position = Vector3(0.5, 1.2, 0.1); aldric.add_child(lance)
+	aldric.rotation.y = PI * 0.75 + PI
 
 func _loup() -> void:
 	var path := "res://assets/externes/creatures/vitrine/werewolf.glb"
