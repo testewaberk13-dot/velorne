@@ -84,23 +84,23 @@ ROLE_UTIL = {
     "stable2": "Écurie : monture régionale.",
 }
 ROLE_TONE = {  # PROPOSITION de ton, d'après le sprite et le rôle
-    "npc_elder": "voix âgée, posée, mémoire longue (proposition)",
-    "npc_smith": "voix rude, concrète, vocabulaire d'atelier (proposition)",
-    "npc_merchant": "bavard, chaleureux, parle de prix et de routes (proposition)",
-    "npc_mage": "mesurée, savante, un peu mystérieuse (proposition)",
-    "npc_guard": "direct, vigilant, phrases courtes (proposition)",
-    "npc_artisan": "pragmatique, fier de son travail (proposition)",
-    "npc_alchemist": "curieux, précis sur les ingrédients, humour sec (proposition)",
-    "npc_runemaster": "solennel, parle en formules et en symboles (proposition)",
-    "npc_relic": "passionné, parle d'histoires d'objets (proposition)",
-    "npc_archmage": "autorité calme, pédagogue (proposition)",
-    "npc_m_epee": "discipline, exigeante (proposition)",
-    "npc_m_katana": "économe de mots, exigeant (proposition)",
-    "npc_m_arc": "calme, concentré, nature (proposition)",
-    "npc_m_faux": "sombre, philosophe de la mort (proposition)",
-    "npc_m_bouclier": "stoïque, protecteur (proposition)",
-    "npc_m_dagues": "ironique, chuchoté, ombre (proposition)",
-    "npc_m_lance": "patient, rusé (proposition)",
+    "npc_elder": "voix âgée, posée, mémoire longue",
+    "npc_smith": "voix rude, concrète, vocabulaire d'atelier",
+    "npc_merchant": "bavard, chaleureux, parle de prix et de routes",
+    "npc_mage": "mesurée, savante, un peu mystérieuse",
+    "npc_guard": "direct, vigilant, phrases courtes",
+    "npc_artisan": "pragmatique, fier de son travail",
+    "npc_alchemist": "curieux, précis sur les ingrédients, humour sec",
+    "npc_runemaster": "solennel, parle en formules et en symboles",
+    "npc_relic": "passionné, parle d'histoires d'objets",
+    "npc_archmage": "autorité calme, pédagogue",
+    "npc_m_epee": "discipline, exigeante",
+    "npc_m_katana": "économe de mots, exigeant",
+    "npc_m_arc": "calme, concentré, nature",
+    "npc_m_faux": "sombre, philosophe de la mort",
+    "npc_m_bouclier": "stoïque, protecteur",
+    "npc_m_dagues": "ironique, chuchoté, ombre",
+    "npc_m_lance": "patient, rusé",
 }
 
 LOOK_DESC = {
@@ -190,6 +190,13 @@ def ctx_for(rec):
     for c in CTX:
         if c["who"] in ks: out.append(c)
     return out
+
+def txt_of(v):
+    """Texte d'une ligne contextuelle : chaîne, ou fonction jeu3d qui renvoie une chaîne (on en extrait la phrase)."""
+    if isinstance(v, dict) and "__fn__" in v:
+        m = re.search(r"=>\s*'((?:[^'\\]|\\.)*)'", v["__fn__"]) or re.search(r'=>\s*"((?:[^"\\]|\\.)*)"', v["__fn__"])
+        return (m.group(1).replace("\\'", "'") if m else "(texte calculé par le jeu : " + fn(v, 120) + ")")
+    return str(v)
 
 def side_for(rec):
     n = rec["raw"]; key = n.get("saga") or n.get("key")
@@ -356,7 +363,16 @@ def pnj_card(rec):
         if "when" in d: w(f"- **Présence conditionnelle** : `{fn(d['when'])}`")
     if rec["name"] in NEWN:
         d = NEWN[rec["name"]]; bio = d.get("bio"); act = d.get("act")
-        if act: w(f"- ✅ **Action du cahier** : type `{act['type']}` — « {act.get('label', '')} » — récompense {json.dumps(act.get('reward', {}), ensure_ascii=False)}" + (f" ; échanges {json.dumps(act['offers'], ensure_ascii=False)}" if act.get('offers') else "") + (f" ; livraison {json.dumps(act['items'], ensure_ascii=False)}" if act.get('items') else "") + (f" ; chasse {act.get('n')} cibles" if act['type'] == 'hunt' else ""))
+        if act:
+            extra = ""
+            if act.get("offers"): extra += f" ; échanges {json.dumps(act['offers'], ensure_ascii=False)}"
+            if act.get("items"): extra += f" ; livraison {json.dumps(act['items'], ensure_ascii=False)}"
+            if act["type"] == "hunt": extra += f" ; chasse {act.get('n')} cibles"
+            if act["type"] == "collect": extra += f" ; paliers {act.get('steps')} {act.get('unit', '')}"
+            rw = act.get("reward")
+            rwt = json.dumps(rw, ensure_ascii=False) if isinstance(rw, dict) and "__fn__" not in rw else "calculée par le jeu selon le palier"
+            w(f"- ✅ **Action du cahier** : type `{act['type']}`" + (f" — « {act['label']} »" if act.get("label") else "") + f" — récompense {rwt}{extra}")
+        if d.get("roam"): w(f"- ✅ **Itinérant** : change de lieu chaque jour parmi {', '.join(d['roam'])} (zone de départ : {d.get('zone')}).")
     if n.get("style") and n["style"] in MAS:
         d = MAS[n["style"]]; hello = d.get("hello")
         w(f"- ✅ **Enseigne** : style `{n['style']}` — niveau requis {d['lvl']} — lieu : {d['place']}")
@@ -375,7 +391,7 @@ def pnj_card(rec):
         if s.get("done"): w(f"- ✅ **Fin de saga** : {clean(s['done'])}")
         w(f"  - Boss `{s['boss']}` — niveau {s['lvl']} — lieu : {s['where']} — butin {s['gold']} or"); have.append("saga")
     for c in ctx_for(rec):
-        w(f"- ✅ **Ligne contextuelle** (condition `{fn(c['when'])}`) : « {clean(c['txt'])} »"); have.append("contexte")
+        w(f"- ✅ **Ligne contextuelle** (condition `{fn(c['when'])}`) : « {clean(txt_of(c['txt']))} »"); have.append("contexte")
     for mid, m in missions_for(rec):
         w(f"- ✅ **Mission donnée {mid.upper()}** — {m['n']} (arc {m['arc']}, niveau {m['lvl']}) : {clean(m['ctx'])}")
         w(f"  - Déclencheur : {clean(m['trig'])}")
@@ -388,7 +404,9 @@ def pnj_card(rec):
         if k == rec["name"] or k.split(",")[0] == rec["name"].split(",")[0]: mk = v
     if mk and mk in VIE_N:
         v = VIE_N[mk]
-        w(f"- ✅ **Habitant du village (routine)** : « {v['name']} {v['title']} » — domicile `{v['home']}` — feuille `{v['sheet']}` — emploi du temps : " + " ; ".join(f"{int(h) if h == int(h) else h} h {a} ({act})" for h, a, act in [e[:3] for e in v["sched"]]))
+        if v["sheet"] != rec["look"] + "_walk":
+            w(f"- ⚠️ **Deux apparences** : sa fiche de PNJ du monde utilise `{rec['look']}`, mais sa version « habitant du village » utilise `{v['sheet']}`. Voir 11.4.")
+        w(f"- ✅ **Habitant du village (routine)** : « {v['name']} {v['title']} » — domicile `{v['home'] or '—'}` — feuille `{v['sheet']}` — emploi du temps : " + " ; ".join(f"{int(h) if h == int(h) else h} h {a} ({act})" for h, a, act in [e[:3] for e in v["sched"]]))
     if mk and mk in TALK:
         w(f"- ✅ **Répliques déjà portées dans Godot** (`p2_bru_talk.gd`, reprises de jeu3d ; elles changent selon l'heure et les secrets trouvés ; chaque réplique est précédée d'un « Bonjour ! », « Bonsoir. » ou « Bonne journée. » selon l'heure) :")
         for t in TALK[mk]: w(f"  - « {t} »")
@@ -443,7 +461,7 @@ for v in VIE["npcs"]:
     w(f"- **PNG** : `{v['sheet']}` — `godot/data/brumeval_v4/vie/{v['sheet']}.png`")
     sp = f"godot/data/brumeval_v4/vie/{v['sheet']}.png"
     if os.path.exists(sp): used_in_index.add(sp)
-    w(f"- **Emplacement** : village de Brumeval — domicile `{v['home']}`")
+    w(f"- **Emplacement** : village de Brumeval — domicile `{v['home'] or '— (aucun : il patrouille)'}`")
     w("- ✅ **Emploi du temps** : " + " ; ".join(f"{int(h) if h == int(h) else h} h {a} ({act})" for h, a, act in [e[:3] for e in v["sched"]]))
     if v["id"] in TALK:
         w("- ✅ **Répliques déjà portées dans Godot** (`p2_bru_talk.gd`) :")
@@ -565,7 +583,7 @@ w("|---|---|---:|---|---|---|")
 ANI_USE = {"poule": "poulailler / places", "mouton": "enclos / pâtures", "cheval": "écurie (lien avec les montures)", "canard": "étang, fontaine", "oiseau": "ciel du village", "chat": "ruelles, auberge", "chien": "ruelles, gardes", "renard": "lisière de la forêt"}
 for k, d in VIE["animals"].items():
     p = f"godot/data/brumeval_v4/vie/animal_{k}.png"; used_in_index.add(p)
-    w(f"| `{p}` | {k} | {d['n']} | {d['w']}×{d['h']} | Brumeval ({ANI_USE.get(k, '')}) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |")
+    w(f"| `{p}` | {k} | {d['n']} | {d['w']}×{d['h']} | Brumeval ({ANI_USE.get(k, '')}) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |")
 w()
 
 # ---- 7. équipements
@@ -716,7 +734,11 @@ w()
 w("### 11.4 Incohérences relevées et leur traitement")
 w()
 w("- ✅ **Corrigé** — PNJ empilés sur la même case dans jeu3d : Oraz et Tarek (désert, 144,5 / 36,5) ; Rhovan, Iséria et Theryn (Plaines d'Or, 144,5 / 180,5). Godot les écarte désormais d'au moins 1,5 m à la pose (`RegionNode`), test `test_pnj_de_region_jamais_empiles` (échoue sans la correction, réussit avec). Les données brutes de jeu3d restent intactes.")
-w("- 🟡 **Pas encore placés dans Godot** — Eolan (barde) et Althéa (collectionneuse) partagent la case (49,5 / 60,5) à Brumeval dans jeu3d ; les PNJ « cahier » de la forêt ne sont pas encore posés dans Godot. La même règle d'écart devra s'appliquer à leur pose.")
+w("- 🟡 **Pas encore placés dans Godot** — Eolan (barde, itinérant : il change de village chaque jour) et Althéa (collectionneuse) ont la même case de départ (49,5 / 60,5) à Brumeval dans jeu3d ; les PNJ « cahier » de la forêt ne sont pas encore posés dans Godot. La même règle d'écart devra s'appliquer à leur pose.")
+mism = [(k, v) for k, v in MERGE.items() if v in VIE_N and next((r for r in NPCS if r["name"] == k), None) and VIE_N[v]["sheet"] != next(r for r in NPCS if r["name"] == k)["look"] + "_walk"]
+for k, v in mism:
+    r = next(r for r in NPCS if r["name"] == k)
+    w(f"- ⚠️ **Deux apparences pour {k}** : `{r['look']}` (PNJ du monde) contre `{VIE_N[v]['sheet']}` (habitant du village). Dans Godot, le village affiche la seconde. À trancher par le créateur (visuel) : je n'ai rien changé.")
 w("- ✅ **Pas une erreur** — « Bérick, marchand ambulant » et « Néria » apparaissent deux fois : ce sont deux états du même personnage (avant et après sa quête : Q005 pour Bérick, voyage pour Néria), un seul visible à la fois.")
 w("- ✅ **Pas une erreur** — Hugues, Gwenna et Frère Anselme sont des habitants du village présents dans Godot (voir plus haut), absents seulement de la liste des 96 PNJ de jeu3d.")
 w("- ✍️ **Reste à écrire (contenu, pas incohérence)** — la plupart des régions hors Brumeval n'ont que des noms et un « Bienvenue » générique ; les PNJ « cahier » (Thalwen, Griv, Oraz, Tarek, Sareth, Amon, Veyra, Kaelor, Eolan, Rhovan, Iséria, Theryn, Althéa, Varkos, Elyndra) ont une action et une biographie, mais pas de dialogue d'ouverture/de clôture.")

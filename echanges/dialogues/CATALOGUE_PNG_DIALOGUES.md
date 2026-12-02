@@ -113,119 +113,119 @@ Chaque « look » est un archétype visuel. Voici pour chacun : ses fichiers PNG
 - **Fichiers PNG** : `assets/looks/npc_alchemist.png` (1024×50), `assets/demo/npc_alchemist_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_alchemist_walk.png` (576×512)
 - **Représente** : Alchimiste/herboriste. Potions, plantes.
 - **Porté par 6 PNJ** : Eldrin l'alchimiste (Forêt de Sylvemousse / Brumeval) ; Brin l'alchimiste (Marais de Grisebrume) ; Rhogar l'herboriste (Jungle Sangvert) ; Nyra la purificatrice (Terres Corrompues) ; Liora, herboriste (Forêt de Sylvemousse / Brumeval) ; Miri, jeune cueilleuse (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 curieux, précis sur les ingrédients, humour sec (proposition)
+- **Ton de voix** : 🟡 curieux, précis sur les ingrédients, humour sec
 
 ### `npc_archmage`
 
 - **Fichiers PNG** : `assets/looks/npc_archmage.png` (1024×172), `assets/demo/npc_archmage_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_archmage_walk.png` (576×512)
 - **Représente** : Maître Mage (robe longue, autorité).
 - **Porté par 2 PNJ** : Orvael, Maître Mage (Forêt de Sylvemousse / Brumeval) ; Maître Odran (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 autorité calme, pédagogue (proposition)
+- **Ton de voix** : 🟡 autorité calme, pédagogue
 
 ### `npc_artisan`
 
 - **Fichiers PNG** : `assets/looks/npc_artisan.png` (1024×50), `assets/demo/npc_artisan_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_artisan_walk.png` (576×512)
 - **Représente** : Artisan. Fabrication, troc.
 - **Porté par 2 PNJ** : Maëlys l'artisane (Forêt de Sylvemousse / Brumeval) ; Griv, gobelin repenti (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 pragmatique, fier de son travail (proposition)
+- **Ton de voix** : 🟡 pragmatique, fier de son travail
 
 ### `npc_elder`
 
 - **Fichiers PNG** : `assets/looks/npc_elder.png` (1024×49), `assets/demo/npc_elder_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_elder_walk.png` (576×512)
 - **Représente** : Vieillard/ancien (robe sobre, barbe). Donneurs de quêtes et mémoire du lieu.
 - **Porté par 3 PNJ** : Ancien Théobald (Forêt de Sylvemousse / Brumeval) ; Esprit d'Aldaran (Citadelle de Malvorak) ; Eryndor, elfe des premiers âges (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 voix âgée, posée, mémoire longue (proposition)
+- **Ton de voix** : 🟡 voix âgée, posée, mémoire longue
 
 ### `npc_guard`
 
 - **Fichiers PNG** : `assets/looks/npc_guard.png` (1024×220), `assets/demo/npc_guard_walk.png` (576×256), `assets/demo/npc_guard_slash.png` (512×256), `godot/data/brumeval_v4/vie/npc_guard_walk.png` (576×512), `godot/data/brumeval_v4/vie/npc_guard_slash.png` (512×512)
 - **Représente** : Garde en armure légère. Chefs de refuge, gardes, saga.
 - **Porté par 21 PNJ** : Garde Aldric (Forêt de Sylvemousse / Brumeval) ; Rowan, chasseur de primes (Forêt de Sylvemousse / Brumeval) ; Nadir, chef caravanier (Désert d'Arkhan) ; Orélia, veilleuse des cimes (Pics de Givrenuit) ; Mère Odile, guérisseuse (Marais de Grisebrume) ; Kaïra, gardienne de la forge (Cratère de Cendrefeu) ; Nyméa, capitaine du port (Côte des Épaves) ; Samir, intendant des Blés (Plaines d'Or) ; Vaëlys, éclaireuse de Sangvert (Jungle Sangvert) ; Ilyane, gardienne de l'oasis (Oasis des Mirages) ; Haldor, seigneur de la forteresse (Monts de Fer) ; Ysold, gardienne du refuge (Hurlevents) ; Maelor, maître du port (Fjord des Baleines) ; Vess, cheffe de l'archipel (Archipel des Sirènes) ; Luthen, dresseur de griffons (Îles flottantes d'Aether) ; Drazek, chef du dernier bastion (Terres Corrompues) ; Iska, gardienne des cavernes (Cavernes de Lave) ; Odo, éleveur des Plaines (Plaines d'Or) ; Oraz, dresseur de bêtes (Désert d'Arkhan) ; Tarek, garde caravanier (Désert d'Arkhan) ; Kaelor, chevalier repenti (Citadelle de Malvorak)
-- **Ton de voix** : 🟡 direct, vigilant, phrases courtes (proposition)
+- **Ton de voix** : 🟡 direct, vigilant, phrases courtes
 
 ### `npc_m_arc`
 
 - **Fichiers PNG** : `assets/looks/npc_m_arc.png` (1024×227), `assets/demo/npc_m_arc_walk.png` (1152×512), `godot/data/brumeval_v4/vie/npc_m_arc_walk.png` (1152×512)
 - **Représente** : Maître d'armes — style arc (aussi éclaireurs et chasseurs).
 - **Porté par 3 PNJ** : Sylwen la chasseuse (Forêt de Sylvemousse / Brumeval) ; Orlan, cartographe (Forêt de Sylvemousse / Brumeval) ; Kaël, chasseur (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 calme, concentré, nature (proposition)
+- **Ton de voix** : 🟡 calme, concentré, nature
 
 ### `npc_m_bouclier`
 
 - **Fichiers PNG** : `assets/looks/npc_m_bouclier.png` (1024×155), `assets/demo/npc_m_bouclier_walk.png` (576×256), `assets/demo/npc_m_bouclier_slash.png` (384×256)
 - **Représente** : Maître d'armes — style bouclier.
 - **Porté par 1 PNJ** : Gardien Bram (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 stoïque, protecteur (proposition)
+- **Ton de voix** : 🟡 stoïque, protecteur
 
 ### `npc_m_dagues`
 
 - **Fichiers PNG** : `assets/looks/npc_m_dagues.png` (1024×99)
 - **Représente** : Maître d'armes — style dagues.
 - **Porté par 2 PNJ** : Vesh l'Ombre (Forêt de Sylvemousse / Brumeval) ; Veyra, chasseuse de démons (Vallée des Ombres)
-- **Ton de voix** : 🟡 ironique, chuchoté, ombre (proposition)
+- **Ton de voix** : 🟡 ironique, chuchoté, ombre
 
 ### `npc_m_epee`
 
 - **Fichiers PNG** : `assets/looks/npc_m_epee.png` (1024×156), `assets/demo/npc_m_epee_walk.png` (576×256), `assets/demo/npc_m_epee_slash.png` (768×512), `godot/data/brumeval_v4/vie/npc_m_epee_walk.png` (576×512), `godot/data/brumeval_v4/vie/npc_m_epee_slash.png` (768×512)
 - **Représente** : Maître d'armes — style épée.
 - **Porté par 2 PNJ** : Kaelen, maîtresse d'armes (Forêt de Sylvemousse / Brumeval) ; Theryn, maître de l'Arène (Plaines d'Or)
-- **Ton de voix** : 🟡 discipline, exigeante (proposition)
+- **Ton de voix** : 🟡 discipline, exigeante
 
 ### `npc_m_faux`
 
 - **Fichiers PNG** : `assets/looks/npc_m_faux.png` (1024×158)
 - **Représente** : Maître d'armes — style faux.
 - **Porté par 1 PNJ** : Morvane le faucheur (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 sombre, philosophe de la mort (proposition)
+- **Ton de voix** : 🟡 sombre, philosophe de la mort
 
 ### `npc_m_katana`
 
 - **Fichiers PNG** : `assets/looks/npc_m_katana.png` (1024×178)
 - **Représente** : Maître d'armes — style katana.
 - **Porté par 1 PNJ** : Maître Ren (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 économe de mots, exigeant (proposition)
+- **Ton de voix** : 🟡 économe de mots, exigeant
 
 ### `npc_m_lance`
 
 - **Fichiers PNG** : `assets/looks/npc_m_lance.png` (1024×372), `assets/demo/npc_m_lance_walk.png` (1152×512), `assets/demo/npc_m_lance_slash.png` (1536×768)
 - **Représente** : Maître d'armes — style lance.
 - **Porté par 1 PNJ** : Tarik des marais (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 patient, rusé (proposition)
+- **Ton de voix** : 🟡 patient, rusé
 
 ### `npc_mage`
 
 - **Fichiers PNG** : `assets/looks/npc_mage.png` (1024×115), `assets/demo/npc_mage_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_mage_walk.png` (576×512)
 - **Représente** : Mage/érudit. Magie, savoirs.
 - **Porté par 9 PNJ** : Isolde la mage (Forêt de Sylvemousse / Brumeval) ; Sœur Brume (Pics de Givrenuit) ; Aelion, archéologue (Forêt de Cristal) ; Morwen, veilleuse du Voile (Vallée des Ombres) ; Eshara, archéologue d'Aether (Îles flottantes d'Aether) ; Orvann, archéologue du temple (Temple Enfoui) ; Selyne, la vieille voyante (Forêt de Sylvemousse / Brumeval) ; Iséria, oracle des défis (Plaines d'Or) ; Elyndra, gardienne des maîtrises (Forêt de Cristal)
-- **Ton de voix** : 🟡 mesurée, savante, un peu mystérieuse (proposition)
+- **Ton de voix** : 🟡 mesurée, savante, un peu mystérieuse
 
 ### `npc_merchant`
 
 - **Fichiers PNG** : `assets/looks/npc_merchant.png` (1024×50), `assets/demo/npc_merchant_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_merchant_walk.png` (576×512)
 - **Représente** : Marchand/colporteur. Boutiques et voyageurs.
 - **Porté par 21 PNJ** : Maëlle la marchande (Forêt de Sylvemousse / Brumeval) ; Zaïra la marchande (Désert d'Arkhan) ; Tavik le colporteur (Pics de Givrenuit) ; Gobo le passeur (Marais de Grisebrume) ; Pyra la marchande (Cratère de Cendrefeu) ; Corven le marin (Côte des Épaves) ; Nahlia la marchande (Plaines d'Or) ; Miriel, gardienne des éclats (Forêt de Cristal) ; Kharim le caravanier (Oasis des Mirages) ; Freya la marchande (Monts de Fer) ; Eirik le colporteur (Hurlevents) ; Selka la receleuse (Vallée des Ombres) ; Olyss la baleinière (Fjord des Baleines) ; Neroth le pêcheur de perles (Archipel des Sirènes) ; Caldris le marchand d'éclats (Îles flottantes d'Aether) ; Varn le marchand de minerai (Mines de Mithral) ; Nymor le copiste (Temple Enfoui) ; Bérick, marchand ambulant (Forêt de Sylvemousse / Brumeval) ; Bérick, marchand ambulant (Désert d'Arkhan) ; Eolan, barde itinérant (Forêt de Sylvemousse / Brumeval) ; Rhovan, marchand des routes (Plaines d'Or)
-- **Ton de voix** : 🟡 bavard, chaleureux, parle de prix et de routes (proposition)
+- **Ton de voix** : 🟡 bavard, chaleureux, parle de prix et de routes
 
 ### `npc_relic`
 
 - **Fichiers PNG** : `assets/looks/npc_relic.png` (1024×49), `assets/demo/npc_relic_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_relic_walk.png` (576×512)
 - **Représente** : Spécialiste des reliques / archéologue. Histoires d'objets.
 - **Porté par 6 PNJ** : Séraphine, spécialiste des reliques (Forêt de Sylvemousse / Brumeval) ; Néria, fille du fossoyeur (Forêt de Sylvemousse / Brumeval) ; Néria, voyageuse (Côte des Épaves) ; Yrsa, dresseuse de lynx (Pics de Givrenuit) ; Sareth, archéologue d'Aether (Îles flottantes d'Aether) ; Althéa, collectionneuse (Forêt de Sylvemousse / Brumeval)
-- **Ton de voix** : 🟡 passionné, parle d'histoires d'objets (proposition)
+- **Ton de voix** : 🟡 passionné, parle d'histoires d'objets
 
 ### `npc_runemaster`
 
 - **Fichiers PNG** : `assets/looks/npc_runemaster.png` (1024×115), `assets/demo/npc_runemaster_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_runemaster_walk.png` (576×512)
 - **Représente** : Maître runique / archiviste / prêtre. Runes, archives, rites.
 - **Porté par 5 PNJ** : Thalor, maître runique (Forêt de Sylvemousse / Brumeval) ; Ember, maître runique (Cratère de Cendrefeu) ; Édran, archiviste (Forêt de Sylvemousse / Brumeval) ; Thalwen, druide de la canopée (Jungle Sangvert) ; Amon, prêtre déchu (Terres Corrompues)
-- **Ton de voix** : 🟡 solennel, parle en formules et en symboles (proposition)
+- **Ton de voix** : 🟡 solennel, parle en formules et en symboles
 
 ### `npc_smith`
 
 - **Fichiers PNG** : `assets/looks/npc_smith.png` (1024×49), `assets/demo/npc_smith_walk.png` (576×256), `godot/data/brumeval_v4/vie/npc_smith_walk.png` (576×512)
 - **Représente** : Forgeron (tablier). Forge, bûcherons.
 - **Porté par 10 PNJ** : Borin le forgeron (Forêt de Sylvemousse / Brumeval) ; Hakim le forgeron (Désert d'Arkhan) ; Dorn, maître de forge (Cratère de Cendrefeu) ; Sira la charpentière (Côte des Épaves) ; Dorgan le forgeron (Monts de Fer) ; Délian le charpentier (Fjord des Baleines) ; Brann, contremaître des mines (Mines de Mithral) ; Ulrik Braisefer, forgeron du magma (Cavernes de Lave) ; Torven, bûcheron (Forêt de Sylvemousse / Brumeval) ; Varkos, forge des légendes (Cavernes de Lave)
-- **Ton de voix** : 🟡 voix rude, concrète, vocabulaire d'atelier (proposition)
+- **Ton de voix** : 🟡 voix rude, concrète, vocabulaire d'atelier
 
 ### `orc_chief`
 
@@ -289,7 +289,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Ligne contextuelle** (condition `() => typeof sagaDone === 'function' && sagaDone()`) : « Les enfants jouent aux héros dans la rue. Devine qui ils imitent. »
 - ✅ **Ligne contextuelle** (condition `() => typeof sagaDone === 'function' && sagaDone() && !narrDone('q067')`) : « Un vieil homme est arrivé au village et dit t'attendre. Maître Odran, qu'il s'appelle. Personne ne l'a vu entrer. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix âgée, posée, mémoire longue (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix âgée, posée, mémoire longue
 
 #### Borin le forgeron
 
@@ -303,7 +303,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - « Je forge des fers pour l'écurie et des clous pour Torven. Les épées, c'est pour les gens pressés. »
   - « Laisse-moi manger en paix, j'ai tapé le fer toute la journée. »
 - ✍️ **À écrire** : textes de service (ouverture, succès, refus, adieux) ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Maëlle la marchande
 
@@ -318,7 +318,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - « Si tu passes par la ferme, dis à Gaspard que j'attends ses œufs. »
   - «  Je ferme bientôt. Reviens demain matin. »
 - ✍️ **À écrire** : textes de service (ouverture, succès, refus, adieux) ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Isolde la mage
 
@@ -326,7 +326,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `mage` — Mage/érudit : lore magique et conseils de sorts.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Village de Brumeval » — tuile (51.2, 45.5)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Garde Aldric
 
@@ -337,7 +337,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Ligne contextuelle** (condition `() => narrDone('q008')`) : « Pour la première fois depuis mon enfance, je vois le cimetière depuis la porte. Plus de brume. C'est toi qu'on doit remercier, paraît-il. »
 - ✅ **Ligne contextuelle** (condition `() => narrWs('seuil_ouvert')`) : « On dit que tu as ouvert la porte du Monde des Dragons. Moi, je garde toujours la porte de Brumeval. Chacun sa porte. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Maëlys l'artisane
 
@@ -349,7 +349,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Édran t'a conseillé d'aller voir Maëlys.
   - Proposition (déjà écrite) : « Mes lanternes sont les meilleures de la région, et pourtant elles s'éteignent. Toutes. Chaque nuit. Va regarder celles des **portes du village** — nord, ouest et le chemin de l'est. Dis-moi ce que tu vois. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : pragmatique, fier de son travail (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : pragmatique, fier de son travail
 
 #### Eldrin l'alchimiste
 
@@ -358,7 +358,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Village de Brumeval » — tuile (32.5, 59.5)
 - ✅ **Ligne contextuelle** (condition `() => narrWs('source')`) : « L'eau de la source est redevenue pure. Liora et moi n'étions pas d'accord sur grand-chose, mais là-dessus, si. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec
 
 #### Thalor, maître runique
 
@@ -366,7 +366,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `runique` — Maître runique : runes et enchâssements. Dialogue : explication des runes, coût, avertissements.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Village de Brumeval » — tuile (43.0, 62.8)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles
 
 #### Séraphine, spécialiste des reliques
 
@@ -376,7 +376,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Ligne contextuelle** (condition `() => narrDone('q006') && G.quests.roi >= 5`) : « « Le souffle est resté »… J'ai apaisé le corps du roi avec toi, sans comprendre que son dernier souffle hantait encore le cimetière. Les reliques ne disent pas tout. »
 - ✅ **Ligne contextuelle** (condition `() => NS().ws.choix_medaillon === 'relique'`) : « Ce médaillon n'est pas un bijou : c'est une clé d'Aether. Je n'ai pas encore trouvé la serrure. Mais je la trouverai. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets
 
 #### Orvael, Maître Mage
 
@@ -384,7 +384,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `archmage` — Maître Mage : magie, affinités, rituel d'éveil. Dialogue : éveil de la magie, familles, conseils de progression.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Village de Brumeval » — tuile (66.5, 58.5)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : autorité calme, pédagogue (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : autorité calme, pédagogue
 
 #### Kaelen, maîtresse d'armes
 
@@ -394,7 +394,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `epee` — niveau requis 1 — lieu : au terrain d'entraînement, à l'ouest du village
 - ✅ **Salutation** : « L'épée est le premier langage du combattant : garde, frappe, déplacement. Tout le reste en découle. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : discipline, exigeante (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : discipline, exigeante
 
 #### Maître Ren
 
@@ -404,7 +404,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `katana` — niveau requis 3 — lieu : à l'orée du camp gobelin, à l'est de la forêt
 - ✅ **Salutation** : « Le sabre ne pardonne aucune hésitation. Un seul geste, parfait, vaut mieux que dix coups maladroits. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : économe de mots, exigeant (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : économe de mots, exigeant
 
 #### Sylwen la chasseuse
 
@@ -414,7 +414,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `arc` — niveau requis 2 — lieu : près de l'étang, à l'ouest de la forêt
 - ✅ **Salutation** : « Respire, vise, relâche. La flèche part avant que l'ennemi ne sache qu'il est vu. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : calme, concentré, nature (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : calme, concentré, nature
 
 #### Morvane le faucheur
 
@@ -424,7 +424,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `faux` — niveau requis 4 — lieu : à l'entrée du cimetière oublié, au nord-ouest
 - ✅ **Salutation** : « La faux moissonne large. Celui qui la maîtrise ne se bat jamais contre un seul ennemi. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : sombre, philosophe de la mort (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : sombre, philosophe de la mort
 
 #### Gardien Bram
 
@@ -434,7 +434,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `bouclier` — niveau requis 2 — lieu : à la porte nord du village
 - ✅ **Salutation** : « Un bouclier n'est pas une protection : c'est une arme qui refuse de céder. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : stoïque, protecteur (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : stoïque, protecteur
 
 #### Vesh l'Ombre
 
@@ -444,7 +444,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `dagues` — niveau requis 3 — lieu : dans les ruelles à l'est du village
 - ✅ **Salutation** : « Vite, bas, invisible. Les dagues frappent là où l'ennemi ne regarde pas. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : ironique, chuchoté, ombre (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : ironique, chuchoté, ombre
 
 #### Tarik des marais
 
@@ -454,7 +454,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Enseigne** : style `lance` — niveau requis 3 — lieu : au sud-est du village
 - ✅ **Salutation** : « La lance garde la distance. Celui qui l'approche s'empale sur sa propre impatience. »
 - ✍️ **À écrire** : texte de leçon, fin d'apprentissage ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : patient, rusé (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : patient, rusé
 
 #### Rowan, chasseur de primes
 
@@ -465,7 +465,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Archers du cimetière : Des archers squelettes tirent sur les voyageurs, à l'ouest. Détruis-en **6**. (récompense 160 or, 100 XP)
 - ✅ **Quête secondaire** — Crocs de bêtes : Rapporte-moi **4 crocs de bête** (loups, chacals, serpents) : un artisan en a besoin. (récompense 140 or, 80 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Édran, archiviste
 
@@ -483,6 +483,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Mission donnée Q060** — Les voix de Vélorne (arc a8, niveau 22) : Édran veut écrire la chronique de la chute des quatre gardiens, avec les mots de ceux qui les ont vus tomber.
   - Déclencheur : Édran a rempli son encrier.
   - Proposition (déjà écrite) : « Une chronique n'a de valeur que si les témoins parlent. Va recueillir les paroles de **Nadir** (désert), **Mère Odile** (marais), **Orélia** (cimes) et **Kaïra** (cratère). Je mettrai tout dans le registre. »
+- ⚠️ **Deux apparences** : sa fiche de PNJ du monde utilise `npc_runemaster`, mais sa version « habitant du village » utilise `npc_elder_walk`. Voir 11.4.
 - ✅ **Habitant du village (routine)** : « Édran l'archiviste » — domicile `edran` — feuille `npc_elder_walk` — emploi du temps : 0 h edran_lit (sleep) ; 7 h edran_bureau (work) ; 11 h banc_chene (sit) ; 13 h aub_t1 (sit) ; 14.5 h edran_bureau (work) ; 17 h fontaine_0 (chat) ; 19 h aub_t1 (sit) ; 21.5 h edran_lit (sleep)
 - ✅ **Répliques déjà portées dans Godot** (`p2_bru_talk.gd`, reprises de jeu3d ; elles changent selon l'heure et les secrets trouvés ; chaque réplique est précédée d'un « Bonjour ! », « Bonsoir. » ou « Bonne journée. » selon l'heure) :
   - « Tu as trouvé le registre… Alors tu sais. »
@@ -493,7 +494,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - «  Les jours se ressemblent à Brumeval, et c'est très bien ainsi. »
   - « Mes livres ? Je les range selon le soleil. Une vieille manie. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles
 
 #### Torven, bûcheron
 
@@ -508,6 +509,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Mission donnée Q003** — Ce que Torven a vu (arc a1, niveau 4) : Torven, le bûcheron, a cessé de travailler du jour au lendemain. Il refuse d'expliquer pourquoi.
   - Déclencheur : Son nom figure sur une page du registre. Il accepte de parler à quelqu'un qui n'est pas du village.
   - Proposition (déjà écrite) : « Tu veux savoir ? Bien. Il y a un mois, je coupais près de la **souche noire**, entre l'étang et le vieux cimetière. Un homme est sorti de la brume. Il n'avait pas de visage. Il a tracé quelque chose sur l'arbre, puis il m'a regardé — sans yeux, tu comprends ? Je ne retournerai pas là-bas. Toi, peut-être. »
+- ⚠️ **Deux apparences** : sa fiche de PNJ du monde utilise `npc_smith`, mais sa version « habitant du village » utilise `npc_artisan_walk`. Voir 11.4.
 - ✅ **Habitant du village (routine)** : « Torven le bûcheron » — domicile `auberge` — feuille `npc_artisan_walk` — emploi du temps : 0 h aub_lit (sleep) ; 7 h torven_etabli (work) ; 12 h aub_feu (sit) ; 13 h torven_etabli (work) ; 17 h place_e (chat) ; 18 h aub_feu (sit) ; 21.5 h aub_lit (sleep)
 - ✅ **Répliques déjà portées dans Godot** (`p2_bru_talk.gd`, reprises de jeu3d ; elles changent selon l'heure et les secrets trouvés ; chaque réplique est précédée d'un « Bonjour ! », « Bonsoir. » ou « Bonne journée. » selon l'heure) :
   - « … C'est l'écriture d'Aldwin. »
@@ -519,7 +521,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - « La maison abandonnée ? … Je n'aime pas en parler. »
   - «  Une chope au coin du feu, voilà ce qu'il me faut. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Liora, herboriste
 
@@ -546,7 +548,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - « Torven passe ses journées à l'établi devant chez moi. Il dit que c'est pour la lumière…  »
   - «  Belle journée pour cueillir. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec
 
 #### Bérick, marchand ambulant
 
@@ -562,7 +564,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Bérick fait les cent pas à la sortie sud du village.
   - Proposition (déjà écrite) : « Les gobelins du **camp de l'est** ont pris mon coffre. Tout ce que j'ai. Rapporte-le-moi et je te donnerai une part. Il est frappé d'un « B. », tu ne peux pas le manquer. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Néria, fille du fossoyeur
 
@@ -581,7 +583,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Néria a les yeux cernés.
   - Proposition (déjà écrite) : « Chaque nuit, je le vois près du **cercle de la brume**. Il me fait signe. Je n'ose pas y aller seule. Viens avec moi… enfin, vas-y d'abord. Lis la **stèle de l'Éclipse** en passant : c'est là qu'il priait. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets
 
 #### Orlan, cartographe
 
@@ -599,7 +601,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Orlan déroule un parchemin presque vide.
   - Proposition (déjà écrite) : « Une carte de tout Vélorne. Le rêve de tous les Cartographes de l'Aube. Moi, je ne peux plus voyager. Toi, si. Découvre **30 lieux** à travers le monde et reviens me les raconter. Je les dessinerai. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : calme, concentré, nature (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : calme, concentré, nature
 
 #### Selyne, la vieille voyante
 
@@ -617,7 +619,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Selyne te retient par la manche.
   - Proposition (déjà écrite) : « J'ai vu trois lumières. Une sous la glace, à **Glaçâme**. Une dans le sang du sable, au **Sable Rouge**. Une parmi des étoiles qui ne sont pas les nôtres, dans la **Forêt Astrale**. Va les voir. Ne me demande pas pourquoi : je ne sais pas encore. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Kaël, chasseur
 
@@ -633,7 +635,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Kaël est arrivé à Brumeval après la fin de la brume.
   - Proposition (déjà écrite) : « On raconte que c'est toi qui as chassé la brume. Moi, je chasse les loups-garous qui rôdent encore à l'ouest de la forêt. Abats-en **trois** avec moi, et on verra si on chasse bien ensemble. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : calme, concentré, nature (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : calme, concentré, nature
 
 #### Maître Odran
 
@@ -664,7 +666,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Odran t'accompagne jusqu'au pied des Hurlevents.
   - Proposition (déjà écrite) : « Monte au **seuil du Monde des Dragons**. Ce qui garde l'arche est plus vieux que l'Éclipse, plus vieux que la Couronne. Si tu gagnes, le monde des dragons s'ouvrira à toi. Si tu perds… eh bien, tu ne perdras pas. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : autorité calme, pédagogue (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : autorité calme, pédagogue
 
 #### Miri, jeune cueilleuse
 
@@ -674,47 +676,48 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `deliver` — « Herbes du jour » — récompense {"gold": 60, "items": [["potion", 2]], "rel": 6, "rep": ["vivant", 6]} ; livraison [["herbe", 5]]
 - ✅ **Biographie** : Petite-fille de Liora, vive et bavarde. Elle connaît chaque talus de Sylvemousse et rêve de devenir herboriste.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec
 
 #### Griv, gobelin repenti
 
 - **PNG** : `npc_artisan` — `assets/looks/npc_artisan.png`, `assets/demo/npc_artisan_walk.png`, `godot/data/brumeval_v4/vie/npc_artisan_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Forêt de Sylvemousse » — tuile (62.5, 30.5)
-- ✅ **Action du cahier** : type `trade` — « Troc » — récompense {} ; échanges [[["croc", 3], ["cuir", 1]], [["essence_spectrale", 2], ["cristal_magique", 1]], [["fer", 4], ["acier", 1]], [["gelee", 3], ["herbe", 2]]]
+- ✅ **Action du cahier** : type `trade` — « Troc » — récompense calculée par le jeu selon le palier ; échanges [[["croc", 3], ["cuir", 1]], [["essence_spectrale", 2], ["cristal_magique", 1]], [["fer", 4], ["acier", 1]], [["gelee", 3], ["herbe", 2]]]
 - ✅ **Biographie** : Ancien pillard du camp gobelin. Il a déserté après la chute de Grakhul et vit de troc à la lisière.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : pragmatique, fier de son travail (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : pragmatique, fier de son travail
 
 #### Eryndor, elfe des premiers âges
 
 - **PNG** : `npc_elder` — `assets/looks/npc_elder.png`, `assets/demo/npc_elder_walk.png`, `godot/data/brumeval_v4/vie/npc_elder_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Forêt de Sylvemousse » — tuile (24.5, 28.5)
-- ✅ **Action du cahier** : type `collect` — « Mémoire du monde » — récompense {"__fn__": "k => ({ gold: 150 * k, items: [['chronique', 1]], rep: ['archives', 30] })"}
+- ✅ **Action du cahier** : type `collect` — « Mémoire du monde » — récompense calculée par le jeu selon le palier ; paliers [4, 8, 12, 16, 20] régions découvertes
 - ✅ **Biographie** : Il a vu la Couronne d'Aube briller. Il récompense ceux qui apprennent le monde, région après région.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix âgée, posée, mémoire longue (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix âgée, posée, mémoire longue
 
 #### Eolan, barde itinérant
 
 - **PNG** : `npc_merchant` — `assets/looks/npc_merchant.png`, `assets/demo/npc_merchant_walk.png`, `godot/data/brumeval_v4/vie/npc_merchant_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Village de Brumeval » — tuile (49.5, 60.5)
-- ✅ **Action du cahier** : type `rumor` — « Rumeurs » — récompense {}
+- ✅ **Action du cahier** : type `rumor` — « Rumeurs » — récompense calculée par le jeu selon le palier
+- ✅ **Itinérant** : change de lieu chaque jour parmi village, plaines, oasis, cote, fjord (zone de départ : village).
 - ✅ **Biographie** : Il chante ce qu'il a vu et vend ses rumeurs. Il change de village chaque jour.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Althéa, collectionneuse
 
 - **PNG** : `npc_relic` — `assets/looks/npc_relic.png`, `assets/demo/npc_relic_walk.png`, `godot/data/brumeval_v4/vie/npc_relic_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Forêt de Sylvemousse / Brumeval — zone « Village de Brumeval » — tuile (49.5, 60.5)
-- ✅ **Action du cahier** : type `collect` — « Cabinet de curiosités » — récompense {"__fn__": "k => ({ gold: 300 * k, items: [['cristal_magique', 2 * k]], rep: ['artisans', 30] })"}
+- ✅ **Action du cahier** : type `collect` — « Cabinet de curiosités » — récompense calculée par le jeu selon le palier ; paliers [20, 40, 70, 100, 150] objets et recettes collectionnés
 - ✅ **Biographie** : Elle tient un cabinet de curiosités et récompense les collections complètes.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets
 
 ### Région : Désert d'Arkhan
 
@@ -742,7 +745,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Pillards des dunes : Les pillards attaquent nos caravanes. Élimines-en **6**. (récompense 280 or, 180 XP)
 - ✅ **Quête secondaire** — Écailles de drake : Les guerriers des sables portent des écailles précieuses. Rapporte-m'en **3**. (récompense 340 or, 200 XP)
 - ✍️ **À écrire** : réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Zaïra la marchande
 
@@ -750,7 +753,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Désert d'Arkhan — zone « Désert d'Arkhan » — tuile (110.0, 36.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Hakim le forgeron
 
@@ -758,7 +761,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `smith` — Forgeron : forge, amélioration d'armes et d'armures. Dialogue : accueil atelier, explication des améliorations, échec/réussite.
 - **Emplacement** : Désert d'Arkhan — zone « Désert d'Arkhan » — tuile (116.0, 35.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Bérick, marchand ambulant
 
@@ -778,17 +781,17 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Bérick a un œil au beurre noir.
   - Proposition (déjà écrite) : « Les pillards de la dune sont revenus. Je leur dois 500 pièces depuis que les gobelins m'ont ruiné. Ils attendent leur argent à l'**ouest du camp**. Je ne te demande pas de payer… je te demande juste de venir avec moi. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Oraz, dresseur de bêtes
 
 - **PNG** : `npc_guard` — `assets/looks/npc_guard.png`, `assets/demo/npc_guard_walk.png`, `assets/demo/npc_guard_slash.png`, `godot/data/brumeval_v4/vie/npc_guard_walk.png`, `godot/data/brumeval_v4/vie/npc_guard_slash.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Désert d'Arkhan — zone « Désert d'Arkhan » — tuile (144.5, 36.5)
-- ✅ **Action du cahier** : type `collect` — « Bestiaire des caravanes » — récompense {"__fn__": "k => ({ gold: 200 * k, items: [['ecaille_drake', 2 * k]], rep: ['garde', 25] })"}
+- ✅ **Action du cahier** : type `collect` — « Bestiaire des caravanes » — récompense calculée par le jeu selon le palier ; paliers [10, 20, 35, 50, 70] créatures au codex
 - ✅ **Biographie** : Il tient la ménagerie des caravanes. Il note chaque espèce affrontée et paie bien les chasseurs qui nourrissent son bestiaire.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Tarek, garde caravanier
 
@@ -798,7 +801,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `hunt` — « Route sûre » — récompense {"gold": 300, "rel": 8, "rep": ["garde", 25]} ; chasse 12 cibles
 - ✅ **Biographie** : Il escorte les caravanes d'Arkhan. Taciturne, il ne fait confiance qu'à ceux qui ont tenu une route avec lui.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 ### Région : Pics de Givrenuit
 
@@ -830,7 +833,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — La meute blanche : Les loups des neiges attaquent le village. Abats-en **6**. (récompense 560 or, 340 XP)
 - ✅ **Quête secondaire** — Archers gelés : Des squelettes gelés tirent depuis le brouillard. Détruis-en **5**. (récompense 600 or, 360 XP)
 - ✍️ **À écrire** : réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Tavik le colporteur
 
@@ -839,7 +842,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Emplacement** : Pics de Givrenuit — zone « Pics de Givrenuit » — tuile (207.0, 38.2)
 - ✅ **Ligne contextuelle** (condition `() => narrWs('cimes_apaisees')`) : « Le vent du sommet s'est calmé d'un coup. Les éclaireurs disent qu'on voit maintenant jusqu'à la mer. Toi, tu sais pourquoi, hein ? »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Sœur Brume
 
@@ -847,7 +850,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `mage` — Mage/érudit : lore magique et conseils de sorts.
 - **Emplacement** : Pics de Givrenuit — zone « Pics de Givrenuit » — tuile (214.0, 37.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Yrsa, dresseuse de lynx
 
@@ -855,7 +858,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `stable2` — Écurie : monture régionale.
 - **Emplacement** : Pics de Givrenuit — zone « Pics de Givrenuit » — tuile (206.5, 60.5)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets
 
 ### Région : Marais de Grisebrume
 
@@ -883,7 +886,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Gelées toxiques : Les gelées empoisonnent l'eau du village. Détruis-en **6**. (récompense 380 or, 240 XP)
 - ✅ **Quête secondaire** — Cristaux magiques : Je prépare un remède : il me faut **3 cristaux magiques** (ombres du marais). (récompense 440 or, 260 XP)
 - ✍️ **À écrire** : réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Brin l'alchimiste
 
@@ -891,7 +894,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `alchimie` — Alchimiste : potions et transmutations. Dialogue : recettes, mise en garde sur les ingrédients.
 - **Emplacement** : Marais de Grisebrume — zone « Marais de Grisebrume » — tuile (45.0, 88.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec
 
 #### Gobo le passeur
 
@@ -899,7 +902,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Marais de Grisebrume — zone « Marais de Grisebrume » — tuile (52.0, 88.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Région : Cratère de Cendrefeu
 
@@ -926,7 +929,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Salamandres : Les salamandres rongent nos conduites de lave. Élimines-en **5**. (récompense 760 or, 450 XP)
 - ✅ **Quête secondaire** — Cendres pures : La forge manque de cendres. Rapporte-moi **5 cendres**. (récompense 820 or, 480 XP)
 - ✍️ **À écrire** : réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Dorn, maître de forge
 
@@ -934,7 +937,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `smith` — Forgeron : forge, amélioration d'armes et d'armures. Dialogue : accueil atelier, explication des améliorations, échec/réussite.
 - **Emplacement** : Cratère de Cendrefeu — zone « Cratère de Cendrefeu » — tuile (115.0, 108.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Pyra la marchande
 
@@ -942,7 +945,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Cratère de Cendrefeu — zone « Cratère de Cendrefeu » — tuile (109.0, 108.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Ember, maître runique
 
@@ -950,7 +953,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `runique` — Maître runique : runes et enchâssements. Dialogue : explication des runes, coût, avertissements.
 - **Emplacement** : Cratère de Cendrefeu — zone « Cratère de Cendrefeu » — tuile (118.0, 105.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles
 
 ### Région : Citadelle de Malvorak
 
@@ -971,7 +974,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Boss `boss_malvorak` — niveau 22 — lieu : au fond de la citadelle — butin 0 or
 - ✅ **Quête secondaire** — Chevaliers déchus : Les chevaliers démons étaient mes soldats. Libère-les : détruis-en **4**. (récompense 1300 or, 800 XP)
 - ✍️ **À écrire** : réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix âgée, posée, mémoire longue (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix âgée, posée, mémoire longue
 
 #### Kaelor, chevalier repenti
 
@@ -981,7 +984,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `arena` — « Échos du Sceau Noir » — récompense {"gold": 2500, "items": [["mithril", 4], ["cendres", 4]], "rep": ["voile", 60]}
 - ✅ **Biographie** : Ancien chevalier de Malvorak, libéré à sa chute. Il veut affronter les échos de ses anciens maîtres pour se racheter.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 ### Région : Côte des Épaves
 
@@ -1010,7 +1013,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q017 — Les noyés de la baie : Les pirates noyés remontent des épaves la nuit. Renvoie-en **6** au fond. (récompense 600 or, 900 XP)
 - ✅ **Quête secondaire** — Q018 — Le capitaine qui ne meurt pas : Le **Capitaine Morne** commande les noyés depuis l'épave à l'est du port. Libère la baie. (récompense 1500 or, 2500 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Corven le marin
 
@@ -1019,7 +1022,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Emplacement** : Côte des Épaves — zone « Côte des Épaves » — tuile (37.0, 172.2)
 - ✅ **Ligne contextuelle** (condition `() => narrWs('mer_silencieuse')`) : « On dit que la mer ne chante plus du côté des Sirènes. Les vieux marins pleurent de soulagement. Les jeunes s'ennuient déjà. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Sira la charpentière
 
@@ -1027,7 +1030,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `smith` — Forgeron : forge, amélioration d'armes et d'armures. Dialogue : accueil atelier, explication des améliorations, échec/réussite.
 - **Emplacement** : Côte des Épaves — zone « Côte des Épaves » — tuile (44.0, 172.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Néria, voyageuse
 
@@ -1040,7 +1043,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - « La mer ! Elle est encore plus grande que dans les livres d'Édran. »
   - « J'ai écrit à Édran. Il m'a répondu par trois pages de corrections. »
 - ✍️ **À écrire** : réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets
 
 ### Région : Plaines d'Or
 
@@ -1064,7 +1067,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q025 — Routes sûres : Les brigands rançonnent nos convois. Élimines-en **8**. (récompense 800 or, 1200 XP)
 - ✅ **Quête secondaire** — Q026 — La couronne de paille : **Bralok**, qui se dit roi des brigands, campe au sud-est des plaines. Mets fin à son règne. (récompense 1900 or, 3100 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Nahlia la marchande
 
@@ -1072,7 +1075,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Plaines d'Or — zone « Plaines d'Or » — tuile (137.0, 168.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Odo, éleveur des Plaines
 
@@ -1080,27 +1083,28 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `stable2` — Écurie : monture régionale.
 - **Emplacement** : Plaines d'Or — zone « Plaines d'Or » — tuile (144.5, 154.5)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Rhovan, marchand des routes
 
 - **PNG** : `npc_merchant` — `assets/looks/npc_merchant.png`, `assets/demo/npc_merchant_walk.png`, `godot/data/brumeval_v4/vie/npc_merchant_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Plaines d'Or — zone « Plaines d'Or » — tuile (144.5, 180.5)
-- ✅ **Action du cahier** : type `rotshop` — « Étal du jour » — récompense {}
+- ✅ **Action du cahier** : type `rotshop` — « Étal du jour » — récompense calculée par le jeu selon le palier
+- ✅ **Itinérant** : change de lieu chaque jour parmi plaines, desert, monts, cote, village (zone de départ : plaines).
 - ✅ **Biographie** : Il apporte des marchandises qu'on ne trouve nulle part ailleurs. Son étal change chaque jour, comme son village.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Iséria, oracle des défis
 
 - **PNG** : `npc_mage` — `assets/looks/npc_mage.png`, `assets/demo/npc_mage_walk.png`, `godot/data/brumeval_v4/vie/npc_mage_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Plaines d'Or — zone « Plaines d'Or » — tuile (144.5, 180.5)
-- ✅ **Action du cahier** : type `challenges` — « Défis du jour » — récompense {}
+- ✅ **Action du cahier** : type `challenges` — « Défis du jour » — récompense calculée par le jeu selon le palier
 - ✅ **Biographie** : Elle lit dans les étoiles trois épreuves par jour pour qui veut se dépasser.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Theryn, maître de l'Arène
 
@@ -1110,7 +1114,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `arena` — « Arène des Échos » — récompense {"gold": 4000, "items": [["mithril", 6]], "rep": ["garde", 60]}
 - ✅ **Biographie** : Il a bâti l'Arène des Échos après la chute de Malvorak : on y affronte le souvenir des grands boss.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : discipline, exigeante (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : discipline, exigeante
 
 ### Région : Forêt de Cristal
 
@@ -1134,7 +1138,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q041 — Éclats chantants : Les golems de cristal portent des éclats anciens. Brise **5** golems pour mes recherches. (récompense 1000 or, 1500 XP)
 - ✅ **Quête secondaire** — Q042 — Le cœur de la forêt : **Lumenor**, colosse né de la Couronne brisée, garde l'est de la forêt. Je dois savoir ce qu'il protège. (récompense 2300 or, 3800 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Miriel, gardienne des éclats
 
@@ -1142,17 +1146,17 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Forêt de Cristal — zone « Forêt de Cristal » — tuile (211.0, 181.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Elyndra, gardienne des maîtrises
 
 - **PNG** : `npc_mage` — `assets/looks/npc_mage.png`, `assets/demo/npc_mage_walk.png`, `godot/data/brumeval_v4/vie/npc_mage_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Forêt de Cristal — zone « Forêt de Cristal » — tuile (240.5, 180.5)
-- ✅ **Action du cahier** : type `collect` — « Consécrations » — récompense {"__fn__": "k => ({ gold: 600 * k, items: [['fragment_runique', 3 * k]], rep: ['archives', 40] })"}
+- ✅ **Action du cahier** : type `collect` — « Consécrations » — récompense calculée par le jeu selon le palier ; paliers [1, 2, 3, 5, 8] maîtrises complètes (magie niveau 10 ou style accompli)
 - ✅ **Biographie** : Elle consacre ceux qui ont poussé une magie ou une arme jusqu'au bout.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 ### Région : Jungle Sangvert
 
@@ -1180,7 +1184,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q033 — Le chant des panthères : Les panthères d'ombre ont perdu la raison. Apaise-en **5** (de force). (récompense 1200 or, 1800 XP)
 - ✅ **Quête secondaire** — Q034 — La reine-serpent : **Ssyrath** règne sur le sud-ouest de la jungle. Les Gardiens du Vivant veulent qu'on l'arrête. (récompense 2600 or, 4300 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Rhogar l'herboriste
 
@@ -1192,7 +1196,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Rhogar soigne une panthère blessée attachée à sa cabane.
   - Proposition (déjà écrite) : « Regarde cette bête : une marque de collier sur le cou. Quelqu'un les a apprivoisées, puis abandonnées. Cherche le **nid des panthères**, au sud-est de la jungle, et l'**idole aux yeux de jade**. Puis parle à **Vaëlys**. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec
 
 #### Thalwen, druide de la canopée
 
@@ -1202,7 +1206,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `hunt` — « Esprits de la canopée » — récompense {"gold": 240, "items": [["bois_ancien", 4]], "rel": 8, "rep": ["vivant", 20]} ; chasse 10 cibles
 - ✅ **Biographie** : Vieux druide qui parle aux arbres de la jungle. Il ne quitte jamais la canopée, dont il surveille les esprits troublés.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles
 
 ### Région : Oasis des Mirages
 
@@ -1224,19 +1228,19 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q027 — Le sel et le sable : Les scorpions des mirages attaquent la route du sel. Élimines-en **8**. (récompense 1300 or, 2000 XP)
 - ✅ **Quête secondaire** — Q028 — Le djinn qui ment : **Azhar** fait boire aux voyageurs l'eau de ses mirages. Il se cache au sud-est de l'oasis. (récompense 2800 or, 4700 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Kharim le caravanier
 
 - **PNG** : `npc_merchant` — `assets/looks/npc_merchant.png`, `assets/demo/npc_merchant_walk.png`, `godot/data/brumeval_v4/vie/npc_merchant_walk.png`
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Oasis des Mirages — zone « Oasis des Mirages » — tuile (136.0, 246.0)
-- ✅ **Ligne contextuelle** (condition `() => narrDone('q032')`) : « {'__fn__': "() => 'Les convois arrivent complets. Cinq sacs sur cinq ! Je n\\'avais pas compté jusqu\\'à cinq depuis des mois.'"} »
+- ✅ **Ligne contextuelle** (condition `() => narrDone('q032')`) : « Les convois arrivent complets. Cinq sacs sur cinq ! Je n'avais pas compté jusqu'à cinq depuis des mois. »
 - ✅ **Mission donnée Q031** — La route du sel (arc a4, niveau 34) : Le sel de l'oasis, le blé des plaines et le fer des monts voyagent sur la même route. Depuis peu, les convois arrivent incomplets.
   - Déclencheur : Kharim compte ses sacs de sel pour la troisième fois.
   - Proposition (déjà écrite) : « Il manque un sac sur cinq à chaque convoi. Pas de pillards, pas de traces. Va au **puits de sel**, puis au **moulin brûlé** des Plaines d'Or, et demande à **Samir** ce qui arrive à ses convois. Moi, je ne quitte pas mes chameaux. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Région : Monts de Fer
 
@@ -1263,7 +1267,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q029 — Les cols gardés : Les harpies empêchent les mineurs de passer. Abats-en **8**. (récompense 1500 or, 2300 XP)
 - ✅ **Quête secondaire** — Q030 — Le roi de fer : **Gorvak**, golem-roi, s'est réveillé au fond des forges du sud-est. Arrête-le avant qu'il ne forge une armée. (récompense 3200 or, 5300 XP)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Dorgan le forgeron
 
@@ -1271,7 +1275,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `smith` — Forgeron : forge, amélioration d'armes et d'armures. Dialogue : accueil atelier, explication des améliorations, échec/réussite.
 - **Emplacement** : Monts de Fer — zone « Monts de Fer » — tuile (239.0, 246.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Freya la marchande
 
@@ -1279,7 +1283,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Monts de Fer — zone « Monts de Fer » — tuile (233.0, 246.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Région : Hurlevents
 
@@ -1309,7 +1313,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q009 — Les cols hurlants : Les loups des hurlevents rôdent autour du refuge. Chasse-en **8**. (récompense 1700 or, 2600 XP)
 - ✅ **Quête secondaire** — Q010 — Le géant qui commande au vent : **Skald**, géant des vents, attise les tempêtes depuis le sud-ouest. Fais-le taire. (récompense 3600 or, 6000 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Eirik le colporteur
 
@@ -1320,7 +1324,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Eirik a dû rebrousser chemin trois fois.
   - Proposition (déjà écrite) : « Les loups ont pris le **refuge abandonné**. Je ne leur veux pas de mal, mais je dois passer. Va voir, écoute la **harpe du vent** en chemin — Ysold dit qu'elle parle aux bêtes — et décide. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Région : Vallée des Ombres
 
@@ -1354,7 +1358,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q049 — Ce qui marche dans l'ombre : Les ombres errantes gagnent du terrain. Dissipe-en **8**. (récompense 1900 or, 2900 XP)
 - ✅ **Quête secondaire** — Q050 — Le chevalier qui a trahi l'Aube : **Vaelor le Déchu** sert désormais Nyx, au sud-est de la vallée. Les Veilleurs du Voile demandent sa fin. (récompense 4000 or, 6700 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Selka la receleuse
 
@@ -1363,7 +1367,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Emplacement** : Vallée des Ombres — zone « Vallée des Ombres » — tuile (136.0, 317.0)
 - ✅ **Ligne contextuelle** (condition `() => narrWs('voile_apaise')`) : « Les Veilleurs du Voile sourient. C'est mauvais pour mes affaires : les gens heureux achètent moins de talismans. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Veyra, chasseuse de démons
 
@@ -1373,7 +1377,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `elite` — « Élites corrompues » — récompense {"gold": 900, "items": [["mithril", 2]], "rep": ["voile", 40]}
 - ✅ **Biographie** : Elle traque les créatures nées de la corruption. Ses contrats font surgir les élites tapies dans l'ombre.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : ironique, chuchoté, ombre (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : ironique, chuchoté, ombre
 
 ### Région : Fjord des Baleines
 
@@ -1397,7 +1401,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q019 — Le chant des baleines : Les serpents des mers effraient les baleines. Chasse-en **6**. (récompense 2100 or, 3200 XP)
 - ✅ **Quête secondaire** — Q020 — Le roi des pillards : **Hrafn** rançonne les baleiniers depuis le sud-est du fjord. Rends le port à Maelor. (récompense 4500 or, 7500 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Olyss la baleinière
 
@@ -1409,7 +1413,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Olyss contemple une baleine échouée, sans son harpon.
   - Proposition (déjà écrite) : « Je chasse les baleines, oui. Mais je ne les laisse pas mourir sur le sable. Elles fuient quelque chose. Va voir le **squelette de baleine** sur la grève, puis la **Mer Intérieure**, au bout du fjord : c'est là qu'elles devraient être. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Délian le charpentier
 
@@ -1417,7 +1421,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `smith` — Forgeron : forge, amélioration d'armes et d'armures. Dialogue : accueil atelier, explication des améliorations, échec/réussite.
 - **Emplacement** : Fjord des Baleines — zone « Fjord des Baleines » — tuile (240.0, 319.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 ### Région : Archipel des Sirènes
 
@@ -1444,7 +1448,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q021 — Les corsaires des sirènes : Des corsaires pillent les îles. Élimines-en **3** (prends la Raie pour rejoindre leurs îles). (récompense 2400 or, 3600 XP)
 - ✅ **Quête secondaire** — Q022 — Le chant de Nérissa : **Nérissa**, reine des sirènes, attire les marins sur l'île du sud-est. Brise son chant. (récompense 5000 or, 8200 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Neroth le pêcheur de perles
 
@@ -1453,7 +1457,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Emplacement** : Archipel des Sirènes — zone « Archipel des Sirènes » — tuile (37.0, 389.0)
 - ✅ **Ligne contextuelle** (condition `() => narrWs('mer_silencieuse')`) : « Je plonge de nouveau sans boucher mes oreilles. Les perles sont plus belles quand on entend son propre cœur. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Région : Îles flottantes d'Aether
 
@@ -1486,7 +1490,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q043 — Les gardiens endormis : Les gardiens d'Aether se sont réveillés hostiles. Apaises-en **3**. (récompense 2600 or, 3900 XP)
 - ✅ **Quête secondaire** — Q044 — Le dernier gardien : **Séraphel** garde l'île la plus haute, au sud-est. Il faudra un griffon pour l'atteindre. (récompense 5500 or, 9000 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Luthen, dresseur de griffons
 
@@ -1498,7 +1502,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Luthen veille un griffon couché dans la paille.
   - Proposition (déjà écrite) : « Regarde ses ailes : elles sont grises, comme vidées. Il revient de l'**Île du Néant**. Rapporte-moi **5 herbes médicinales** pour l'onguent, puis va voir ce qu'il y a là-bas — mais seulement à dos de griffon. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Caldris le marchand d'éclats
 
@@ -1506,7 +1510,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Îles flottantes d'Aether — zone « Îles flottantes d'Aether » — tuile (136.0, 389.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 #### Sareth, archéologue d'Aether
 
@@ -1516,7 +1520,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `deliver` — « Fragments d'Aether » — récompense {"gold": 500, "items": [["chronique", 1]], "rel": 8, "rep": ["archives", 30]} ; livraison [["fragment_runique", 3]]
 - ✅ **Biographie** : Elle dresse l'inventaire des ruines flottantes et achète les fragments runiques qu'elle relie en chroniques.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : passionné, parle d'histoires d'objets
 
 ### Région : Terres Corrompues
 
@@ -1546,7 +1550,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q051 — Purifier le sol : Les cultistes de Nyx entretiennent la corruption. Élimines-en **8**. (récompense 2800 or, 4200 XP)
 - ✅ **Quête secondaire** — Q052 — Le rejeton de Nyx : **Nyrathos**, né de la corruption, grandit au sud-est des Terres. Tue-le avant qu'il ne devienne un second Malvorak. (récompense 6000 or, 10000 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Nyra la purificatrice
 
@@ -1558,7 +1562,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
   - Déclencheur : Nyra revient de sa mesure hebdomadaire, le visage fermé.
   - Proposition (déjà écrite) : « Le cercle de l'**arbre qui saigne** a encore grandi. Les cultistes y récoltent la sève. Va voir, chasse-les, et rapporte à **Drazek** ce qu'ils disent. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : curieux, précis sur les ingrédients, humour sec
 
 #### Amon, prêtre déchu
 
@@ -1568,7 +1572,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Action du cahier** : type `deliver` — « Purification » — récompense {"gold": 350, "buff": true, "rel": 8, "rep": ["voile", 25]} ; livraison [["essence_spectrale", 4]]
 - ✅ **Biographie** : Ancien prêtre du Voile, rongé par une marque de Nyx. Il purifie ce qu'il peut pour racheter ce qu'il a laissé faire.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : solennel, parle en formules et en symboles
 
 ### Région : Mines de Mithral
 
@@ -1591,7 +1595,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q045 — Les mineurs maudits : Une malédiction a frappé les mineurs disparus. Libère **8** mineurs maudits. (récompense 3000 or, 4500 XP)
 - ✅ **Quête secondaire** — Q046 — Le roi sous la montagne : **Durgrim**, roi des mines, garde le filon le plus pur au sud-ouest. Il ne laissera passer personne. (récompense 6500 or, 10800 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Varn le marchand de minerai
 
@@ -1599,7 +1603,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Mines de Mithral — zone « Mines de Mithral » — tuile (37.0, 461.2)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Région : Cavernes de Lave
 
@@ -1629,7 +1633,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q065 — Épreuve du magma : Première épreuve légendaire : abats **6** élémentaires de magma. (récompense 3200 or, 4800 XP)
 - ✅ **Quête secondaire** — Q066 — Le cœur de la montagne : **Pyrrhos**, cœur de magma, bat au sud-est des cavernes. Éteins-le. (récompense 7000 or, 11500 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : direct, vigilant, phrases courtes
 
 #### Ulrik Braisefer, forgeron du magma
 
@@ -1638,17 +1642,17 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Emplacement** : Cavernes de Lave — zone « Cavernes de Lave » — tuile (143.0, 461.2)
 - ✅ **Ligne contextuelle** (condition `() => narrDone('q015')`) : « Le cœur bat de nouveau au bon rythme. Ma forge aussi. Le métal coule comme il faut. »
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 #### Varkos, forge des légendes
 
 - **PNG** : `npc_smith` — `assets/looks/npc_smith.png`, `assets/demo/npc_smith_walk.png`, `godot/data/brumeval_v4/vie/npc_smith_walk.png`
 - **Rôle** : `cahier` — PNJ du cahier des charges : action dédiée (livraison, chasse, troc…) + bio.
 - **Emplacement** : Cavernes de Lave — zone « Cavernes de Lave » — tuile (144.5, 468.5)
-- ✅ **Action du cahier** : type `legend` — « Forge des légendes » — récompense {}
+- ✅ **Action du cahier** : type `legend` — « Forge des légendes » — récompense calculée par le jeu selon le palier
 - ✅ **Biographie** : Forgeron millénaire réveillé par la chute de Malvorak. Il pousse une arme au-delà de ses limites, une seule fois.
 - ✍️ **À écrire** : 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : voix rude, concrète, vocabulaire d'atelier
 
 ### Région : Temple Enfoui
 
@@ -1679,7 +1683,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - ✅ **Quête secondaire** — Q047 — Les gardiens du seuil : Les gardiens du temple empêchent les fouilles. Écarte-en **8**. (récompense 3400 or, 5100 XP)
 - ✅ **Quête secondaire** — Q048 — L'Oracle enfoui : Au sud-est du temple, **l'Oracle** connaît la vérité sur Aether et Nyx. Il faudra le vaincre pour l'entendre. (récompense 7500 or, 12500 XP)
 - ✍️ **À écrire** : 3 répliques de repos ; réaction après la mort du boss régional ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : mesurée, savante, un peu mystérieuse
 
 #### Nymor le copiste
 
@@ -1687,7 +1691,7 @@ Avant chaque série de fiches, le **dossier de région** rassemble le lore exist
 - **Rôle** : `shop` — Marchand : ouvre la boutique (achat/vente). Dialogue : accueil, négociation, refus faute d'or, adieux.
 - **Emplacement** : Temple Enfoui — zone « Temple Enfoui » — tuile (233.0, 463.0)
 - ✍️ **À écrire** : accueil + biographie (rien n'existe) ; textes de service (ouverture, succès, refus, adieux) ; 3 répliques de repos ; réactions jour/nuit et réputation.
-- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes (proposition)
+- 🟡 **Ton de voix (PROPOSITION)** : bavard, chaleureux, parle de prix et de routes
 
 ### Habitants du village absents de la liste de PNJ du monde
 
@@ -1696,7 +1700,7 @@ Trois habitants du village existent dans Godot (données de vie `vie.json` et r�
 #### Hugues — le garde
 
 - **PNG** : `npc_guard_walk` — `godot/data/brumeval_v4/vie/npc_guard_walk.png`
-- **Emplacement** : village de Brumeval — domicile `None`
+- **Emplacement** : village de Brumeval — domicile `— (aucun : il patrouille)`
 - ✅ **Emploi du temps** : 0 h pont (guard) ; 6 h place_n (work) ; 7 h place_n (patrol) ; 12 h aub_t4 (sit) ; 13 h place_n (patrol) ; 19 h fontaine_2 (chat) ; 20.5 h pont (guard)
 - ✅ **Répliques déjà portées dans Godot** (`p2_bru_talk.gd`) :
   - « Halte… ah, ce n'est que toi. Je surveille le pont. »
@@ -2057,14 +2061,14 @@ Cinq alphas (Gorrak, Mère Grisebrume, Chef Taupe-Fer, Grand Cerf Cendré, Roi d
 
 | PNG | Animal | Variantes | Taille (px) | Où | Utilité pour les dialogues |
 |---|---|---:|---|---|---|
-| `godot/data/brumeval_v4/vie/animal_poule.png` | poule | 3 | 16×16 | Brumeval (poulailler / places) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_mouton.png` | mouton | 3 | 24×16 | Brumeval (enclos / pâtures) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_cheval.png` | cheval | 2 | 28×20 | Brumeval (écurie (lien avec les montures)) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_canard.png` | canard | 2 | 14×10 | Brumeval (étang, fontaine) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_oiseau.png` | oiseau | 3 | 8×8 | Brumeval (ciel du village) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_chat.png` | chat | 4 | 16×12 | Brumeval (ruelles, auberge) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_chien.png` | chien | 3 | 20×14 | Brumeval (ruelles, gardes) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
-| `godot/data/brumeval_v4/vie/animal_renard.png` | renard | 3 | 22×14 | Brumeval (lisière de la forêt) | Ambiance : remarque d'un PNJ, quête de dressage (Oraz), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_poule.png` | poule | 3 | 16×16 | Brumeval (poulailler / places) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_mouton.png` | mouton | 3 | 24×16 | Brumeval (enclos / pâtures) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_cheval.png` | cheval | 2 | 28×20 | Brumeval (écurie (lien avec les montures)) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_canard.png` | canard | 2 | 14×10 | Brumeval (étang, fontaine) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_oiseau.png` | oiseau | 3 | 8×8 | Brumeval (ciel du village) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_chat.png` | chat | 4 | 16×12 | Brumeval (ruelles, auberge) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_chien.png` | chien | 3 | 20×14 | Brumeval (ruelles, gardes) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
+| `godot/data/brumeval_v4/vie/animal_renard.png` | renard | 3 | 22×14 | Brumeval (lisière de la forêt) | Ambiance : remarque d'un PNJ (Oraz tient la ménagerie des caravanes), nom d'animal à inventer 🟡 |
 
 ## 7. Équipements et apparence (`assets/items/`)
 
@@ -2408,7 +2412,9 @@ Ces PNG sont extraits des modèles `.glb` (bâtiments, sol, décors, objets). Il
 ### 11.4 Incohérences relevées et leur traitement
 
 - ✅ **Corrigé** — PNJ empilés sur la même case dans jeu3d : Oraz et Tarek (désert, 144,5 / 36,5) ; Rhovan, Iséria et Theryn (Plaines d'Or, 144,5 / 180,5). Godot les écarte désormais d'au moins 1,5 m à la pose (`RegionNode`), test `test_pnj_de_region_jamais_empiles` (échoue sans la correction, réussit avec). Les données brutes de jeu3d restent intactes.
-- 🟡 **Pas encore placés dans Godot** — Eolan (barde) et Althéa (collectionneuse) partagent la case (49,5 / 60,5) à Brumeval dans jeu3d ; les PNJ « cahier » de la forêt ne sont pas encore posés dans Godot. La même règle d'écart devra s'appliquer à leur pose.
+- 🟡 **Pas encore placés dans Godot** — Eolan (barde, itinérant : il change de village chaque jour) et Althéa (collectionneuse) ont la même case de départ (49,5 / 60,5) à Brumeval dans jeu3d ; les PNJ « cahier » de la forêt ne sont pas encore posés dans Godot. La même règle d'écart devra s'appliquer à leur pose.
+- ⚠️ **Deux apparences pour Édran, archiviste** : `npc_runemaster` (PNJ du monde) contre `npc_elder_walk` (habitant du village). Dans Godot, le village affiche la seconde. À trancher par le créateur (visuel) : je n'ai rien changé.
+- ⚠️ **Deux apparences pour Torven, bûcheron** : `npc_smith` (PNJ du monde) contre `npc_artisan_walk` (habitant du village). Dans Godot, le village affiche la seconde. À trancher par le créateur (visuel) : je n'ai rien changé.
 - ✅ **Pas une erreur** — « Bérick, marchand ambulant » et « Néria » apparaissent deux fois : ce sont deux états du même personnage (avant et après sa quête : Q005 pour Bérick, voyage pour Néria), un seul visible à la fois.
 - ✅ **Pas une erreur** — Hugues, Gwenna et Frère Anselme sont des habitants du village présents dans Godot (voir plus haut), absents seulement de la liste des 96 PNJ de jeu3d.
 - ✍️ **Reste à écrire (contenu, pas incohérence)** — la plupart des régions hors Brumeval n'ont que des noms et un « Bienvenue » générique ; les PNJ « cahier » (Thalwen, Griv, Oraz, Tarek, Sareth, Amon, Veyra, Kaelor, Eolan, Rhovan, Iséria, Theryn, Althéa, Varkos, Elyndra) ont une action et une biographie, mais pas de dialogue d'ouverture/de clôture.
