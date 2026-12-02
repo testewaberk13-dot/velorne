@@ -71,3 +71,8 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 - Phase 2 (`1da1028`) validée par le créateur. Reconstruction fidèle de Brumeval v4 par-dessus, tâches B-01 à B-06 : terrain et 12 bâtiments du village pilote exportés de jeu3d, 6 intérieurs, jour/nuit, 8 habitants à routines, 25 animaux, 7 secrets, arc Q001-Q008, monde du jeu autour du village, sauvegarde `flags.bru` / `flags.narr`.
 - **Testé** : 266/266 tests GUT, pilotes en rendu réel. Rapport : `echanges/rapports/GODOT/PHASE_1B/RAPPORT_PHASE_1B_FINAL.md`. Choix à valider : `CHOIX_A_VALIDER.md`.
 - **En attente** : validation du créateur ; rien n'est fusionné dans main.
+
+## Mise à jour du 02/12/2026 — Phases P2 à P12 (branches `godot/p2-architecture` … `godot/p12-alphas`)
+- P2 à P5 (architecture, routes, dangers et factions, traques), puis P6 à P12 (20 régions, Marais, 39 familles de magie, finitions, armes cachées, mines, océan, alphas) : **programmés et testés**, 359/359 tests GUT sur le dernier commit.
+- Rapport final : `echanges/rapports/GODOT/RAPPORT_FINAL_P6_A_P12.md`. Choix à valider : `CHOIX_A_VALIDER.md` (n° 30 à 89).
+- **En attente** : validation du créateur, Magic Spin « style Youtopia » à spécifier, tests sur GPU et téléphone. Rien n'est fusionné dans main.
