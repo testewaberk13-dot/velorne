@@ -86,7 +86,7 @@ Règles communes (règle 6 du créateur) :
 6. **Le « Dragon du seuil »** de jeu3d (`q072`) reste un combat, après la négociation. Décision du créateur (02/12).
 
 ## Pas encore fait
-- **Modèle 3D :** les dragons utilisent le corps provisoire des ennemis (capsule).
+- **Modèle 3D :** pas de vrai modèle. Depuis N4, les dragons ont une silhouette de dragon en primitives (`DragonModel`).
 - **Arènes :** pas d'arènes dédiées. Les dragons apparaissent sur un terrain existant, vérifié atteignable à pied.
 - **Récompenses :** pas de récompense propre pour l'instant, hormis l'XP et l'or des données.
 - **Équilibrage :** les chiffres sont à régler en jouant. Rien n'a été essayé en main.

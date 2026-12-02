@@ -8,11 +8,12 @@ func before_each():
 	RM = RegionManager.new(); add_child_autofree(RM)
 
 func test_donnees_du_monde_lues_dans_jeu3d():
-	assert_eq(RM.regions_database.size(), 21, "21 grandes régions dans le code de jeu3d")
+	var jeu3d := RM.regions_database.keys().filter(func(id): return not RM.regions_database[id].get("hors_carte", false))
+	assert_eq(jeu3d.size(), 21, "21 grandes régions dans le code de jeu3d (+ régions propres à Godot hors carte, N4)")
 	assert_eq(RM.D.zones.size(), 26, "26 entrées de zones (21 régions + 5 sous-zones)")
 	assert_eq(RM.D.safe_zones.size(), 20); assert_eq(RM.D.bosses.size(), 21); assert_eq(RM.D.travel.size(), 21)
 	assert_eq(RM.D.passages.size(), 28)
-	for id in RM.regions_database: assert_gt(RM.regions_database[id].boss.size(), 0, "boss dans " + id)
+	for id in jeu3d: assert_gt(RM.regions_database[id].boss.size(), 0, "boss dans " + id)
 
 func test_zone_at_comme_jeu3d():
 	assert_eq(RM.region_at(Vector2(48, 66)), "forest")

@@ -185,12 +185,13 @@ DRAGONS = {
         effets=[{"set": "dragon_neragor_vaincu"}]),
     "tharzul": dict(boss="boss_tharzul", nom="Tharz'ul, le Briseur des cieux", court="Tharz'ul", titre="Le Briseur des cieux",
         lieu="les Îles flottantes d'Aether", at=(147, 384), obs=(143, 397), niveau=90, debloque="les routes aériennes vers les clans",
-        offre=[("Maître Odran", "Le dernier frère. Les dragons ont accordé le passage, mais la tempête de Tharz'ul coupe les routes aériennes vers les clans."),
+        offre=[("Ysgarath, l'Ancien des cimes", "Mon dernier frère. Tant que Tharz'ul brise le ciel d'Aether, les routes aériennes vers les clans restent coupées."),
                ("Joueur", "Où le trouver ?"),
-               ("Maître Odran", "Au-dessus des îles d'Aether. Ne reste jamais immobile sous son ciel. Et regarde où tombe la foudre : ce qu'elle frappe une fois, elle le cherche encore.")],
+               ("Ysgarath, l'Ancien des cimes", "Au-dessus des îles d'Aether. Ne reste jamais immobile sous son ciel. Et regarde où tombe la foudre : ce qu'elle frappe une fois, elle le cherche encore.")],
+        donneur=["Ysgarath, l'Ancien des cimes"], retour="Ysgarath, l'Ancien des cimes",
         obs_txt="Des pierres noircies se dressent là où la foudre est tombée, encore chargées. Le vent tourne, il ne souffle jamais deux fois du même côté.",
         fin="Tharz'ul se pose enfin. « Le ciel s'est tu. Je t'en remercie, et mes frères aussi. » Il remonte au-dessus des nuages ; le vent d'Aether retombe et les routes aériennes se rouvrent.",
-        odran="Les clans t'attendent. Ils sauront ce que tu as fait là-haut ; ils jugent les actes, pas les récits.",
+        odran="Mes trois frères sont revenus. Je te dois ce que mon espèce ne doit presque jamais : de la gratitude. Les clans t'attendent ; ils jugent les actes, pas les récits.",
         effets=[{"set": "dragon_tharzul_vaincu"}]),
 }
 
@@ -201,13 +202,13 @@ def dragon_quest(A, k, after):
           fonction="PROPOSITION — quête obligatoire du dragon %s (décision créateur 02/12)." % D["court"])
     A.dlg("dr_%s_obs" % k, [("Narration", D["obs_txt"])], fonction="PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation).")
     A.dlg("dr_%s_fin" % k, [("Narration", D["fin"])], fonction="Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude.")
-    return A.quest({"id": "dr_%s" % k, "titre": D["titre"], "donneur": ["odran"], "offre": "", "source": "Décision créateur 02/12 (boss %s) ; textes PROPOSITION" % D["boss"],
+    return A.quest({"id": "dr_%s" % k, "titre": D["titre"], "donneur": D.get("donneur", ["odran"]), "offre": "", "source": "Décision créateur 02/12 (boss %s) ; textes PROPOSITION" % D["boss"],
                     "description": "%s menace %s. Sa défaite débloque %s. Difficulté ultime." % (D["nom"], D["lieu"], D["debloque"]),
                     "dragon": k,
                     "etapes": [go(*D["obs"], "Observer le territoire de %s" % D["court"], dialogue="dr_%s_obs" % k, r=6.0),
                                kill([D["boss"]], 1, "Affronter %s" % D["nom"], at=D["at"]),
                                go(*D["at"], "Constater ce qui change", dialogue="dr_%s_fin" % k, r=10.0),
-                               talk("odran", dit=D["odran"], texte="Revenir voir Maître Odran")],
+                               talk(D.get("retour", "odran"), dit=D["odran"], texte="Revenir voir %s" % ("Ysgarath" if D.get("retour") else "Maître Odran"))],
                     "fin_effets": D["effets"] + [{"log": "%s vaincu." % D["nom"], "kind": "histoire"}, {"do": "message", "arg": "%s vaincu — %s" % (D["court"], D["fin"])}]},
                    dialogue_offre="dr_%s_offre" % k, principale=False, niveau=D["niveau"], extra_dispo=[{"quest": after, "st": "done"}, {"flag": "freres_mission"}])
 
@@ -268,8 +269,7 @@ def arc16():
     S = (12, 294)
     D = "Un dragon archiviste"
     A.dlg("a16_regard", [("Narration", "Au-delà du seuil : un territoire vaste, habité, organisé. Des routes aériennes, des nids, des lieux de rassemblement."),
-                         ("Maître Odran", "Je reconnais certains signes. Je n'ai jamais parcouru tout ce monde."),
-                         (D, "Annonce ta présence. Ne touche pas aux pierres marquées. Tiens-toi loin des nids. Ce droit de passage est révocable.")], fonction="Bible 16.01-16.10.")
+                         ("Maître Odran", "Je reconnais certains signes. Je n'ai jamais parcouru tout ce monde.")], fonction="Bible 16.01-16.04.")
     A.dlg("a16_silence", [("Un dragon du silence", "Nous ne parlerons pas du passé. Certaines archives sont dangereuses."),
                           ("Un dragon du silence", "Tu as défendu nos couvées. Nous partagerons une partie de nos récits. Pas les plus sensibles.")], fonction="Bible 16.11-16.15.")
     A.dlg("a16_memoire", [(D, "Nous avons vécu plus longtemps que vos royaumes. Cela ne signifie pas que nous avons tout compris."),
@@ -294,21 +294,40 @@ def arc16():
     A.dlg("a16_lieu", [("Narration", "Le lieu de mémoire. La fresque des deux puissances qui tendent les mains au-dessus d'un monde en formation, la même qu'au Temple Enfoui."),
                        ("Narration", "Les chants, les inscriptions et les témoignages se répondent, et se contredisent. Une vérité complète est proche."),
                        ("Narration", "Le lieu s'arrête avant l'explication décisive.")], fonction="Bible 16.56-16.60.")
-    A.quest({"id": "a16_seuil", "titre": "Le premier regard", "donneur": ["odran"], "offre": "", "etapes": [go(*S, "Franchir le seuil", dialogue="a16_regard", r=6)], "note": "Monde des Dragons non construit comme région : séquence au seuil (à construire)"}, niveau=90)
+    # N4 : l'arc se joue dans la région « Monde des Dragons » (au-delà du portail du seuil de Hurlevents).
+    Y = "Ysgarath, l'Ancien des cimes"
+    GT, SIL, ARC, REV = "Gardien du territoire", "Un dragon du silence", "Un dragon archiviste", "Un dragon de la révélation"
+    L = dict(arrivee=(-212, 295), pierres=(-236, 281), nids=(-286, 267), chants=(-252, 263), aire=(-254, 326), passage=(-309, 298), memoire=(-298, 329))
+    A.dlg("a16_ysgarath", [(Y, "Tu es venu jusqu'ici. Deux de mes frères ont repris leurs esprits : je l'ai senti, comme on sent revenir une saison."),
+                           (Y, "Le troisième brise encore le ciel d'Aether. Mais d'abord, apprends nos lois. Ici, on ne te jugera pas sur tes paroles.")],
+          fonction="N4 : retour d'Ysgarath dans le Monde des Dragons ; texte claude.")
+    A.dlg("a16_regles", [(GT, "Annonce ta présence. Ne touche pas aux pierres marquées. Tiens-toi loin des nids."),
+                         ("Joueur", "Je suis venu avec Maître Odran, à l'invitation d'Ysgarath."),
+                         (GT, "Ce droit de passage est limité, et révocable si tes actes contredisent tes engagements.")],
+          fonction="Bible 16.06-16.10 (lois du territoire) ; texte claude.")
+    A.dlg("a16_creature_choix", [("Narration", "Dans la gorge, une créature ancienne dort en travers du passage. Ses périodes de repos, ses marques de territoire : tout indique qu'elle est là depuis toujours."),
+                                 (ARC, "Nous ne l'avons jamais tuée. Elle maintient peut-être un équilibre que nous ne comprenons pas."),
+                                 {"choix": [("La détourner", [{"choose": "a16_creature", "v": "detourner"}]), ("L'apaiser", [{"choose": "a16_creature", "v": "apaiser"}]), ("La combattre", [{"choose": "a16_creature", "v": "combattre"}])]}],
+          fonction="Bible 16.26-16.30 ; mêmes trois issues qu'avant (clé a16_creature).")
+    DON = ["odran", Y]
+    A.quest({"id": "a16_seuil", "titre": "Le premier regard", "donneur": DON, "offre": "", "etapes": [
+        go(*L["arrivee"], "Franchir le seuil (portail de Hurlevents)", dialogue="a16_regard", r=6),
+        talk(Y, dialogue="a16_ysgarath", texte="Retrouver Ysgarath"),
+        talk(GT, dialogue="a16_regles", texte="Apprendre les lois du territoire auprès du Gardien")]}, niveau=90)
     dragon_quest(A, "tharzul", after="a16_seuil")
-    A.quest({"id": "a16_clans", "titre": "Les trois clans", "donneur": ["odran"], "offre": "", "etapes": [
-        kill(["harpie_tempete"], 3, "Défendre un sanctuaire et ses couvées", at=(18, 300)),
-        go(*S, "Écouter les dragons du silence", dialogue="a16_silence", r=8),
-        go(*S, "Écouter les dragons de mémoire", dialogue="a16_memoire", r=8),
-        go(*S, "Écouter les dragons de la révélation", dialogue="a16_revelation", r=8)]}, niveau=90, extra_dispo=[{"quest": "dr_tharzul", "st": "done"}])
-    A.quest({"id": "a16_creature", "titre": "La créature du passage ancien", "donneur": ["odran"], "offre": "", "etapes": [
-        choice("odran", "a16_creature", "Une créature ancienne garde un passage. Les dragons pensent qu'elle maintient un équilibre.", [["La détourner", "detourner", "Le passage s'ouvre ailleurs."], ["L'apaiser", "apaiser", "Elle se couche. Les dragons s'inclinent."], ["La combattre", "combattre", "Elle tombe. Le passage s'ouvre, l'équilibre vacille."]])]}, niveau=90)
-    A.quest({"id": "a16_memoires", "titre": "Mémoires d'Aether, de Nyx et de la Couronne", "donneur": ["odran"], "offre": "", "etapes": [
-        go(*S, "Confronter les archives sur Aether et Nyx", dialogue="a16_aether_nyx", r=8),
-        go(*S, "Comparer les représentations de la Couronne", dialogue="a16_couronne", r=8),
-        go(*S, "Classer les témoignages des porteurs de sceaux", dialogue="a16_gardiens", r=8)]}, niveau=90)
-    A.finale({"id": "a16_lieu", "titre": "Le lieu de mémoire", "donneur": ["odran"], "offre": "", "etapes": [
-        go(*S, "Débattre avec les compagnons", dialogue="a16_division", r=8), go(*S, "Entrer dans le lieu de mémoire", dialogue="a16_lieu", r=8)]}, niveau=90)
+    A.quest({"id": "a16_clans", "titre": "Les trois clans", "donneur": DON, "offre": "", "etapes": [
+        kill(["harpie_tempete"], 3, "Défendre les nids du clan du silence", at=L["nids"]),
+        talk(SIL, dialogue="a16_silence", texte="Écouter les dragons du silence"),
+        talk(ARC, dialogue="a16_memoire", texte="Écouter les dragons de mémoire, dans la Salle des chants"),
+        talk(REV, dialogue="a16_revelation", texte="Écouter les dragons de la révélation, sur leur aire")]}, niveau=90, extra_dispo=[{"quest": "dr_tharzul", "st": "done"}])
+    A.quest({"id": "a16_creature", "titre": "La créature du passage ancien", "donneur": DON, "offre": "", "etapes": [
+        go(*L["passage"], "Observer la créature du passage ancien", dialogue="a16_creature_choix", r=5)]}, niveau=90)
+    A.quest({"id": "a16_memoires", "titre": "Mémoires d'Aether, de Nyx et de la Couronne", "donneur": DON, "offre": "", "etapes": [
+        talk(ARC, dialogue="a16_aether_nyx", texte="Confronter les archives sur Aether et Nyx"),
+        go(*L["pierres"], "Comparer les représentations de la Couronne, près des pierres marquées", dialogue="a16_couronne", r=6),
+        talk(SIL, dialogue="a16_gardiens", texte="Classer les témoignages des porteurs de sceaux avec le clan du silence")]}, niveau=90)
+    A.finale({"id": "a16_lieu", "titre": "Le lieu de mémoire", "donneur": DON, "offre": "", "etapes": [
+        go(*L["aire"], "Débattre avec les compagnons", dialogue="a16_division", r=6), go(*L["memoire"], "Entrer dans le lieu de mémoire", dialogue="a16_lieu", r=6)]}, niveau=90)
     return A
 
 

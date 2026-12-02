@@ -6,22 +6,34 @@
    "id": "a16_seuil",
    "titre": "Le premier regard",
    "donneur": [
-    "odran"
+    "odran",
+    "Ysgarath, l'Ancien des cimes"
    ],
    "offre": "",
    "etapes": [
     {
      "type": "go",
      "at": [
-      12,
-      294
+      -212,
+      295
      ],
      "r": 6,
-     "texte": "Franchir le seuil",
+     "texte": "Franchir le seuil (portail de Hurlevents)",
      "dialogue": "a16_regard"
+    },
+    {
+     "type": "talk",
+     "cible": "Ysgarath, l'Ancien des cimes",
+     "texte": "Retrouver Ysgarath",
+     "dialogue": "a16_ysgarath"
+    },
+    {
+     "type": "talk",
+     "cible": "Gardien du territoire",
+     "texte": "Apprendre les lois du territoire auprès du Gardien",
+     "dialogue": "a16_regles"
     }
    ],
-   "note": "Monde des Dragons non construit comme région : séquence au seuil (à construire)",
    "arc": 16,
    "runtime": "narr",
    "niveau": 90,
@@ -38,7 +50,7 @@
    "id": "dr_tharzul",
    "titre": "Le Briseur des cieux",
    "donneur": [
-    "odran"
+    "Ysgarath, l'Ancien des cimes"
    ],
    "offre": "",
    "source": "Décision créateur 02/12 (boss boss_tharzul) ; textes PROPOSITION",
@@ -82,9 +94,9 @@
     },
     {
      "type": "talk",
-     "cible": "odran",
-     "texte": "Revenir voir Maître Odran",
-     "dit": "Les clans t'attendent. Ils sauront ce que tu as fait là-haut ; ils jugent les actes, pas les récits."
+     "cible": "Ysgarath, l'Ancien des cimes",
+     "texte": "Revenir voir Ysgarath",
+     "dit": "Mes trois frères sont revenus. Je te dois ce que mon espèce ne doit presque jamais : de la gratitude. Les clans t'attendent ; ils jugent les actes, pas les récits."
     }
    ],
    "fin_effets": [
@@ -124,7 +136,8 @@
    "id": "a16_clans",
    "titre": "Les trois clans",
    "donneur": [
-    "odran"
+    "odran",
+    "Ysgarath, l'Ancien des cimes"
    ],
    "offre": "",
    "etapes": [
@@ -134,43 +147,31 @@
       "harpie_tempete"
      ],
      "n": 3,
-     "texte": "Défendre un sanctuaire et ses couvées",
+     "texte": "Défendre les nids du clan du silence",
      "apparition": {
       "at": [
-       18,
-       300
+       -286,
+       267
       ],
       "kind": "harpie_tempete"
      }
     },
     {
-     "type": "go",
-     "at": [
-      12,
-      294
-     ],
-     "r": 8,
+     "type": "talk",
+     "cible": "Un dragon du silence",
      "texte": "Écouter les dragons du silence",
      "dialogue": "a16_silence"
     },
     {
-     "type": "go",
-     "at": [
-      12,
-      294
-     ],
-     "r": 8,
-     "texte": "Écouter les dragons de mémoire",
+     "type": "talk",
+     "cible": "Un dragon archiviste",
+     "texte": "Écouter les dragons de mémoire, dans la Salle des chants",
      "dialogue": "a16_memoire"
     },
     {
-     "type": "go",
-     "at": [
-      12,
-      294
-     ],
-     "r": 8,
-     "texte": "Écouter les dragons de la révélation",
+     "type": "talk",
+     "cible": "Un dragon de la révélation",
+     "texte": "Écouter les dragons de la révélation, sur leur aire",
      "dialogue": "a16_revelation"
     }
    ],
@@ -198,33 +199,20 @@
    "id": "a16_creature",
    "titre": "La créature du passage ancien",
    "donneur": [
-    "odran"
+    "odran",
+    "Ysgarath, l'Ancien des cimes"
    ],
    "offre": "",
    "etapes": [
     {
-     "type": "choice",
-     "cible": "odran",
-     "cle": "a16_creature",
-     "question": "Une créature ancienne garde un passage. Les dragons pensent qu'elle maintient un équilibre.",
-     "options": [
-      [
-       "La détourner",
-       "detourner",
-       "Le passage s'ouvre ailleurs."
-      ],
-      [
-       "L'apaiser",
-       "apaiser",
-       "Elle se couche. Les dragons s'inclinent."
-      ],
-      [
-       "La combattre",
-       "combattre",
-       "Elle tombe. Le passage s'ouvre, l'équilibre vacille."
-      ]
+     "type": "go",
+     "at": [
+      -309,
+      298
      ],
-     "texte": "Décider"
+     "r": 5,
+     "texte": "Observer la créature du passage ancien",
+     "dialogue": "a16_creature_choix"
     }
    ],
    "arc": 16,
@@ -247,38 +235,31 @@
    "id": "a16_memoires",
    "titre": "Mémoires d'Aether, de Nyx et de la Couronne",
    "donneur": [
-    "odran"
+    "odran",
+    "Ysgarath, l'Ancien des cimes"
    ],
    "offre": "",
    "etapes": [
     {
-     "type": "go",
-     "at": [
-      12,
-      294
-     ],
-     "r": 8,
+     "type": "talk",
+     "cible": "Un dragon archiviste",
      "texte": "Confronter les archives sur Aether et Nyx",
      "dialogue": "a16_aether_nyx"
     },
     {
      "type": "go",
      "at": [
-      12,
-      294
+      -236,
+      281
      ],
-     "r": 8,
-     "texte": "Comparer les représentations de la Couronne",
+     "r": 6,
+     "texte": "Comparer les représentations de la Couronne, près des pierres marquées",
      "dialogue": "a16_couronne"
     },
     {
-     "type": "go",
-     "at": [
-      12,
-      294
-     ],
-     "r": 8,
-     "texte": "Classer les témoignages des porteurs de sceaux",
+     "type": "talk",
+     "cible": "Un dragon du silence",
+     "texte": "Classer les témoignages des porteurs de sceaux avec le clan du silence",
      "dialogue": "a16_gardiens"
     }
    ],
@@ -302,27 +283,28 @@
    "id": "a16_lieu",
    "titre": "Le lieu de mémoire",
    "donneur": [
-    "odran"
+    "odran",
+    "Ysgarath, l'Ancien des cimes"
    ],
    "offre": "",
    "etapes": [
     {
      "type": "go",
      "at": [
-      12,
-      294
+      -254,
+      326
      ],
-     "r": 8,
+     "r": 6,
      "texte": "Débattre avec les compagnons",
      "dialogue": "a16_division"
     },
     {
      "type": "go",
      "at": [
-      12,
-      294
+      -298,
+      329
      ],
-     "r": 8,
+     "r": 6,
      "texte": "Entrer dans le lieu de mémoire",
      "dialogue": "a16_lieu"
     }

@@ -12,7 +12,7 @@ func test_vingt_regions_chargeables():
 	W.streamer.enabled = false
 	var n := 0
 	for id in W.regions.regions_database:
-		if id == "forest": continue
+		if id == "forest" or W.regions.regions_database[id].get("hors_carte", false): continue   # régions propres à Godot : test_n04
 		assert_true(RegionNode.available(id), id)
 		var r := W.streamer.load_region(id)
 		assert_not_null(r, id); if r == null: continue

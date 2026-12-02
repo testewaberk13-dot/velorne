@@ -229,7 +229,7 @@
    "sortie": {
     "flag": "arc16_termine"
    },
-   "etat": "construit (N2) — données arc16"
+   "etat": "construit (N2) — région Monde des Dragons (N4)"
   },
   {
    "n": 17,
@@ -325,5 +325,43 @@
     "debloque": "a16_clans"
    }
   ]
- }
+ },
+ "portails": [
+  {
+   "id": "seuil_aller",
+   "nom": "Seuil du Monde des Dragons",
+   "region": "hurlevents",
+   "at": [
+    12,
+    294
+   ],
+   "r": 2.2,
+   "region_vers": "dragons",
+   "vers": [
+    -211,
+    295
+   ],
+   "quand": {
+    "flag": "arc15_termine"
+   },
+   "message": "Tu franchis le seuil. L'air change ; au loin, des ailes immenses découpent le ciel."
+  },
+  {
+   "id": "seuil_retour",
+   "nom": "Seuil du Monde des Dragons (retour)",
+   "region": "dragons",
+   "at": [
+    -205,
+    295
+   ],
+   "r": 1.8,
+   "region_vers": "hurlevents",
+   "vers": [
+    17,
+    294
+   ],
+   "quand": {},
+   "message": "Tu repasses le seuil. Le vent de Hurlevents te frappe au visage."
+  }
+ ]
 }

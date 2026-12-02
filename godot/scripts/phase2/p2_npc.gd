@@ -43,6 +43,13 @@ func setup(n: Dictionary, at: Vector3, k: String, look := "", extra := {}) -> vo
 	if look != "" and ResourceLoader.exists(P2Figure.DIR + look + ".png"):
 		figure = P2Figure.new(); figure.setup(look, extra); add_child(figure); add_child(marker)
 		_labels(); return
+	if role == "dragon":
+		var dc: Array = n.get("dragon", [0.4, 0.35, 0.45]); var ts := float(n.get("taille", 1.0))
+		var dm := DragonModel.new().build(Color(dc[0], dc[1], dc[2]), ts); add_child(dm)
+		marker.position.y = 3.6 * ts; add_child(marker); _labels()
+		if label: label.position.y = 3.3 * ts
+		if bubble: bubble.position.y = 3.8 * ts
+		return
 	var col: Color = COLORS.get(role, Color(0.5, 0.45, 0.4))
 	var c := CapsuleMesh.new(); c.radius = 0.32; c.height = 1.15
 	add_child(P1Mats.mesh(c, P1Mats.flat(col, 0.7, 0.3), Vector3(0, 0.85, 0)))

@@ -352,3 +352,18 @@ func mode_p10() -> void:
 	if g and g.node:
 		W.hero.global_position = g.node.global_position + Vector3(8, 0.5, 8); await frames(10)
 		await free_cam(g.node.global_position + Vector3(9, 6, 9), g.node.global_position); await shot("p12_gorrak_et_sa_meute")
+## N4 : Monde des Dragons (portail du seuil, lieux, dragons).
+func mode_dragons() -> void:
+	W.quest.step = P2IntroQuest.DONE; W.day.auto = false
+	W.saga.state.set_flag("arc15_termine")
+	W.streamer.enabled = false
+	W.streamer.load_region("hurlevents")
+	await view(Vector3(18, 1.5, 296), -PI / 2, -0.3, 7.0); await shot("n4_01_portail_du_seuil_hurlevents")
+	W.saga.use_portal(W.saga.portals[0]); await frames(40)
+	var R: RegionNode = W.streamer.loaded["dragons"]
+	for s in [["n4_02_arrivee_ysgarath", Vector3(-214, 0, 300), PI * 0.5, -0.3, 9.0], ["n4_03_vue_haute", Vector3(-240, 0, 295), PI * 0.5, -0.75, 26.0],
+			["n4_04_nids_clan_du_silence", Vector3(-280, 0, 274), PI * 0.8, -0.4, 12.0], ["n4_05_salle_des_chants", Vector3(-252, 0, 272), 0.0, -0.4, 10.0],
+			["n4_06_aire_de_la_revelation", Vector3(-254, 0, 318), PI, -0.45, 14.0], ["n4_07_lieu_de_memoire", Vector3(-298, 0, 336), PI, -0.35, 10.0],
+			["n4_08_passage_ancien", Vector3(-300, 0, 298), PI * 0.5, -0.35, 9.0]]:
+		var p: Vector3 = s[1]; p.y = R.height(p.x, p.z) + 0.3
+		await view(p, s[2], s[3], s[4]); await shot(s[0])

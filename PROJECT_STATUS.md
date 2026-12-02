@@ -86,3 +86,6 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 
 ## N3 — Dragons légendaires (02/12/2026)
 - Boss 022 Varkharys, 023 Néragor, 024 Tharz'ul : IA dédiée (3 comportements distincts, difficulté ultime), quêtes obligatoires intégrées aux arcs 15-16, conséquences sur le monde. Textes et chronologie : PROPOSITION. Testé en automatique seulement. Rapport : `echanges/rapports/NARRATIF/N3_DRAGONS_LEGENDAIRES.md`.
+
+## N4 — Monde des Dragons (02/12/2026)
+- Région de l'arc 16 construite hors de la grille de jeu3d : portail depuis le seuil de Hurlevents, lieux de la Bible, dragons qui parlent (dont Ysgarath), arc 16 joué sur place. Formes simples. Testé en automatique et capturé en rendu réel, pas joué en main. Rapport : `echanges/rapports/NARRATIF/N4_MONDE_DES_DRAGONS.md`.

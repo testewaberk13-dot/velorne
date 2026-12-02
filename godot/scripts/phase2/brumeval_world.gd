@@ -887,7 +887,7 @@ var weather_rain: GPUParticles3D
 
 func _setup_regions() -> void:
 	regions = RegionManager.new(); add_child(regions)
-	regions.extra_safe = [{"id": "brumeval_garde", "n": "Brumeval", "rect": village}]   # décision 4
+	regions.extra_safe.append({"id": "brumeval_garde", "n": "Brumeval", "rect": village})   # décision 4 (N4 : ajout, sans effacer les refuges propres à Godot)
 	regions.built = ["forest"]
 	regions.zone_changed.connect(_on_zone)
 	regions.safe_zone_state_changed.connect(_on_safe)

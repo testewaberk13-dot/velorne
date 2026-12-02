@@ -84,6 +84,7 @@ func nearest_reachable(x: float, z: float, max_r: float, ok := Callable()) -> Ve
 	return Vector2.INF
 
 func _visuals() -> void:
+	if R.get("procedural", false): _visuals_procedural(); _water(); return
 	for f in ["sol", "objets"]:
 		var n: Node3D = (load(DIR + rid + "/%s.glb" % f) as PackedScene).instantiate(); n.name = f; add_child(n)
 	if _kit_meshes.is_empty():
@@ -106,6 +107,9 @@ func _visuals() -> void:
 			mm.set_instance_transform(i, Transform3D(Basis(Vector3(e[0], e[1], e[2]), Vector3(e[3], e[4], e[5]), Vector3(e[6], e[7], e[8])), Vector3(e[9], e[10], e[11])))
 			if g.colors: var c: Array = g.cols[i]; mm.set_instance_color(i, Color(c[0], c[1], c[2]))
 		var mmi := MultiMeshInstance3D.new(); mmi.multimesh = mm; mmi.visibility_range_end = VIS_RANGE.get(w.quality if w and w.get("quality") else "standard", 140.0); add_child(mmi); instances += g.xf.size()
+	_water()
+
+func _water() -> void:
 	# eau : carreaux de 1 m sur les cases T_WATER, à la hauteur de l'eau de world3d.js (shader non porté : matériau simple)
 	var col: Color = WATER_COLORS.get(str(R.water_kind), WATER_COLORS.def)
 	var wm := StandardMaterial3D.new(); wm.albedo_color = col; wm.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA; wm.roughness = 0.4
@@ -123,6 +127,36 @@ func _visuals() -> void:
 		j += 2
 	if nq > 0:
 		var mi := MeshInstance3D.new(); mi.mesh = st.commit(); mi.material_override = wm; mi.name = "Eau_" + str(R.water_kind); add_child(mi)
+
+## Régions propres à Godot (sans export jeu3d, ex. Monde des Dragons) : sol maillé depuis le relief, teinté par zones,
+## décors en primitives (DragonDecor), dragons perchés ou en vol (DragonModel).
+const GROUND_K := 0.32   # l'éclairage de Brumeval est réglé pour les textures sombres de jeu3d
+func _visuals_procedural() -> void:
+	var base := Color(R.sol_couleur[0], R.sol_couleur[1], R.sol_couleur[2]); var moss := Color(R.mousse_couleur[0], R.mousse_couleur[1], R.mousse_couleur[2])
+	var st := SurfaceTool.new(); st.begin(Mesh.PRIMITIVE_TRIANGLES)
+	var k := 2   # un sommet sur deux (1 m)
+	var j := 0
+	while j < nz - k:
+		var i := 0
+		while i < nx - k:
+			for q in [[i, j], [i + k, j], [i + k, j + k], [i, j], [i + k, j + k], [i, j + k]]:
+				var x: float = x0 + q[0] * step; var z: float = z0 + q[1] * step
+				st.set_color(_ground_col(x, z, base, moss) * Color(GROUND_K, GROUND_K, GROUND_K, 1.0)); st.add_vertex(Vector3(x, H[q[1] * nx + q[0]], z))
+			i += k
+		j += k
+	st.generate_normals()
+	var mat := StandardMaterial3D.new(); mat.vertex_color_use_as_albedo = true; mat.vertex_color_is_srgb = true; mat.roughness = 0.95
+	var mi := MeshInstance3D.new(); mi.name = "sol"; mi.mesh = st.commit(); mi.material_override = mat; add_child(mi)
+	var deco := DragonDecor.new(); deco.name = "objets"; add_child(deco); instances = deco.build(R.get("decor", []), self)
+
+func _ground_col(x: float, z: float, base: Color, moss: Color) -> Color:
+	var n := sin(x * 0.37 + z * 0.21) * 0.5 + sin(x * 0.13 - z * 0.29) * 0.5
+	var c := base.lerp(moss, clampf(0.45 + n * 0.5, 0.0, 1.0) * 0.6)
+	for t in R.get("teintes", []):
+		var d := Vector2(x - float(t.x), z - float(t.z)).length()
+		if d < float(t.r): c = c.lerp(Color(t.col[0], t.col[1], t.col[2]), (1.0 - d / float(t.r)) * 0.8)
+	if blk[_cell(x, z)] == 1: c = c.darkened(0.25)
+	return c
 
 func _collisions() -> void:
 	var body := StaticBody3D.new(); body.name = "Sol"; body.collision_layer = 1; body.collision_mask = 0
@@ -191,7 +225,10 @@ func populate(rng: RandomNumberGenerator) -> void:
 		if q == Vector2.INF: q = Vector2(n.x, n.y)
 		placed_npc.append(q)
 		var npc := P2Npc.new()
-		npc.setup({"name": n.name, "role": "region"}, Vector3(q.x, height(q.x, q.y), q.y), "%s_%s" % [rid, str(n.name).to_snake_case().left(24)], str(n.look) + "_walk")
+		if n.has("dragon"):   # PNJ dragon (Monde des Dragons) : silhouette de dragon, pas de figurine
+			npc.setup({"name": n.name, "role": "dragon", "dragon": n.dragon, "taille": n.get("taille", 1.0)}, Vector3(q.x, height(q.x, q.y), q.y), "%s_%s" % [rid, str(n.name).to_snake_case().left(24)])
+		else:
+			npc.setup({"name": n.name, "role": "region"}, Vector3(q.x, height(q.x, q.y), q.y), "%s_%s" % [rid, str(n.name).to_snake_case().left(24)], str(n.look) + "_walk")
 		npc.set_meta("region", rid); npc.set_meta("talk", _npc_talk.bind(npc, n))
 		add_child(npc); w.npcs.append(npc); npcs.append(npc)
 	for c in R.chests:

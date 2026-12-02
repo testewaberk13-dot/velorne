@@ -14,6 +14,8 @@ signal weather_changed(state: String)
 signal transition_requested(passage: Dictionary, target: String)
 
 const DATA := "res://data/monde/regions.json"
+const DATA_GODOT := "res://data/monde/regions_godot.json"
+var godot_zones: Array = []   # zones propres à Godot (après celles de jeu3d dans zone_at)
 var D: Dictionary
 var regions_database := {}      # id → {id, name, rect, boss, safe_zones, travel, passages, weather}
 var routes := {}                # graphe : id de région → [{to, passage}]
@@ -50,6 +52,15 @@ func load_data() -> void:
 		if not D.regions.has(z.id) or regions_database.has(z.id): continue
 		regions_database[z.id] = {"id": z.id, "name": z.name, "rect": Rect2(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0), "music": z.music, "dark": z.dark,
 			"boss": [], "safe_zones": [], "travel": [], "passages": [], "weather": WEATHER.get(z.id, {"clair": 1})}
+	# régions propres à Godot (Monde des Dragons) : hors de la grille de jeu3d, ajoutées après les 21 régions
+	var G = JSON.parse_string(FileAccess.get_file_as_string(DATA_GODOT)) if FileAccess.file_exists(DATA_GODOT) else {}
+	if G is Dictionary:
+		for z in G.get("zones", []):
+			regions_database[z.id] = {"id": z.id, "name": z.name, "rect": Rect2(z.x0, z.y0, z.x1 - z.x0, z.y1 - z.y0), "music": z.music, "dark": z.dark,
+				"boss": [], "safe_zones": [], "travel": [], "passages": [], "weather": z.get("meteo", {"clair": 1}), "hors_carte": true}
+			godot_zones.append(z)
+		for sz in G.get("safe", []):
+			extra_safe.append({"id": sz.id, "n": sz.n, "rect": Rect2(sz.rect[0], sz.rect[1], sz.rect[2] - sz.rect[0], sz.rect[3] - sz.rect[1])})
 	for b in D.bosses:
 		var r := region_at(Vector2(b.x, b.y)); if r != "": regions_database[r].boss.append(b)
 	for s in D.safe_zones:
@@ -72,6 +83,8 @@ func region_at(p: Vector2) -> String:
 ## zoneAt de jeu3d : première zone de la liste qui contient le point (sous-zones avant les grandes régions).
 func zone_at(p: Vector2) -> Dictionary:
 	for z in D.zones:
+		if p.x >= float(z.x0) and p.x < float(z.x1) and p.y >= float(z.y0) and p.y < float(z.y1): return z
+	for z in godot_zones:
 		if p.x >= float(z.x0) and p.x < float(z.x1) and p.y >= float(z.y0) and p.y < float(z.y1): return z
 	return {}
 

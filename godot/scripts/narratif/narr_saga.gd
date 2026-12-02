@@ -33,6 +33,7 @@ func setup(world: BrumevalWorld) -> void:
 	arcs = s.get("arcs", []) if s is Dictionary else []
 	if s is Dictionary: _place_npcs(s.get("pnj_a_placer", []))
 	if s is Dictionary: consequences = s.get("consequences_monde", [])
+	if s is Dictionary: portals = s.get("portails", [])
 	state.changed.connect(func(_k = null, _v = null): apply_world_consequences())
 	apply_world_consequences()
 	if w.bridge and w.bridge.has_signal("enemy_killed"): w.bridge.enemy_killed.connect(on_enemy_killed)
@@ -209,6 +210,10 @@ func _spawn_mission_enemies() -> void:
 			if (e.data as EnemyData).ai == "dragon":
 				# dragons légendaires (boss 022-024) : IA dédiée ; les abris se posent sur un sol atteignable
 				var dai := DragonAI.new(); dai.name = "DragonIA"; e.add_child(dai); dai.setup(e, w.hero, w)
+				# silhouette de dragon à la place du corps provisoire (capsule)
+				for c in e.get_children(): if c is MeshInstance3D: c.visible = false
+				var dc := {"varkharys": Color(0.75, 0.35, 0.12), "neragor": Color(0.12, 0.3, 0.45), "tharzul": Color(0.4, 0.42, 0.7)}
+				e.add_child(DragonModel.new().build(dc.get(dai.kind, Color(0.4, 0.3, 0.4)), 1.4, dai.kind == "tharzul"))
 				if rn != null: dai.snap = func(v: Vector3) -> Vector3:
 					var g: Vector2 = rn.nearest_reachable(v.x, v.z, 4.0)
 					return v if g == Vector2.INF else Vector3(g.x, rn.height(g.x, g.y), g.y)
@@ -242,10 +247,47 @@ func _process(dt: float) -> void:
 	if _scan_t > 0.0 or w.hero == null: return
 	_scan_t = 0.25
 	var p := w.hero.global_position
+	_check_portals()
 	_check_visits()
 	_spawn_mission_enemies()
 	_sync_placed()
 	if not w.ui.is_open: director.scan(p.x, p.z)
+
+# ------------------------------------------------------------------ portails (seuil du Monde des Dragons)
+## saga.json « portails » : [{id, nom, region, at, r, region_vers, vers, quand, message}] — passage vers une région hors carte.
+var portals: Array = []
+var _portal_nodes := {}
+var _portal_cd := 0.0
+func _check_portals() -> void:
+	if w.streamer == null: return
+	_portal_cd = maxf(0.0, _portal_cd - 0.25)
+	var hp := w.hero.global_position
+	for p in portals:
+		var on: bool = w.streamer.loaded.has(str(p.region)) and logic.check(p.get("quand", {}))
+		var vis = _portal_nodes.get(p.id)
+		if on and (vis == null or not is_instance_valid(vis)):
+			var R0: RegionNode = w.streamer.loaded[str(p.region)]
+			var n := Node3D.new(); n.name = "Portail_" + str(p.id); R0.add_child(n)
+			n.global_position = Vector3(float(p.at[0]), R0.height(float(p.at[0]), float(p.at[1])), float(p.at[1]))
+			var ring := P1Mats.cyl(float(p.r), 0.04, P1Mats.glow(Color(0.55, 0.75, 1.0), 2.0, 0.5), Vector3(0, 0.05, 0)); n.add_child(ring)
+			n.add_child(P1Mats.cyl(0.25, 3.2, P1Mats.glow(Color(0.7, 0.85, 1.0), 2.5, 0.6), Vector3(-float(p.r), 1.6, 0)))
+			n.add_child(P1Mats.cyl(0.25, 3.2, P1Mats.glow(Color(0.7, 0.85, 1.0), 2.5, 0.6), Vector3(float(p.r), 1.6, 0)))
+			_portal_nodes[p.id] = n
+		elif not on and vis != null and is_instance_valid(vis): vis.queue_free(); _portal_nodes.erase(p.id)
+		if on and _portal_cd <= 0.0 and Vector2(hp.x, hp.z).distance_to(Vector2(float(p.at[0]), float(p.at[1]))) <= float(p.r):
+			use_portal(p); return
+
+func use_portal(p: Dictionary) -> bool:
+	var R2: RegionNode = w.streamer.load_region(str(p.region_vers))
+	if R2 == null: return false
+	var g: Vector2 = R2.nearest_reachable(float(p.vers[0]), float(p.vers[1]), 8.0)
+	if g == Vector2.INF: g = Vector2(float(p.vers[0]), float(p.vers[1]))
+	w.hero.global_position = Vector3(g.x, R2.height(g.x, g.y) + 0.3, g.y); w.hero.velocity = Vector3.ZERO
+	_portal_cd = 2.0
+	if str(p.get("message", "")) != "": w.hero.message.emit(str(p.message))
+	state.set_flag("portail_" + str(p.id))
+	if _fade: _do_fade(0.6)
+	return true
 
 # ------------------------------------------------------------------ conséquences sur le monde
 ## saga.json « consequences_monde » : [{quand, region, meteo}] — ex. la défaite d'un dragon légendaire calme la météo de sa région.

@@ -33,6 +33,7 @@ func _draw_map() -> void:
 	var k := _scale(); var font := ThemeDB.fallback_font
 	for id in rm.regions_database:
 		var r: Dictionary = rm.regions_database[id]; var rect: Rect2 = r.rect
+		if r.get("hors_carte", false): continue   # Monde des Dragons : au-delà du seuil, pas sur la carte du monde
 		var col := Color(0.25, 0.32, 0.25, 0.9) if id != rm.current_region_id else Color(0.35, 0.5, 0.3, 0.95)
 		view.draw_rect(Rect2(rect.position * k, rect.size * k), col, true)
 		view.draw_rect(Rect2(rect.position * k, rect.size * k), Color(0.1, 0.1, 0.1), false, 1.0)

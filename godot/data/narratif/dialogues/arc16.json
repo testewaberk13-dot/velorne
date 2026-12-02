@@ -16,15 +16,10 @@
     },
     "n1": {
      "qui": "Maître Odran",
-     "texte": "Je reconnais certains signes. Je n'ai jamais parcouru tout ce monde.",
-     "suite": "n2"
-    },
-    "n2": {
-     "qui": "Un dragon archiviste",
-     "texte": "Annonce ta présence. Ne touche pas aux pierres marquées. Tiens-toi loin des nids. Ce droit de passage est révocable."
+     "texte": "Je reconnais certains signes. Je n'ai jamais parcouru tout ce monde."
     }
    },
-   "fonction": "Bible 16.01-16.10."
+   "fonction": "Bible 16.01-16.04."
   },
   {
    "id": "a16_silence",
@@ -275,6 +270,100 @@
    "fonction": "Bible 16.56-16.60."
   },
   {
+   "id": "a16_ysgarath",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Tu es venu jusqu'ici. Deux de mes frères ont repris leurs esprits : je l'ai senti, comme on sent revenir une saison.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Le troisième brise encore le ciel d'Aether. Mais d'abord, apprends nos lois. Ici, on ne te jugera pas sur tes paroles."
+    }
+   },
+   "fonction": "N4 : retour d'Ysgarath dans le Monde des Dragons ; texte claude."
+  },
+  {
+   "id": "a16_regles",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Gardien du territoire",
+     "texte": "Annonce ta présence. Ne touche pas aux pierres marquées. Tiens-toi loin des nids.",
+     "choix": [
+      {
+       "label": "Je suis venu avec Maître Odran, à l'invitation d'Ysgarath.",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Gardien du territoire",
+     "texte": "Ce droit de passage est limité, et révocable si tes actes contredisent tes engagements."
+    }
+   },
+   "fonction": "Bible 16.06-16.10 (lois du territoire) ; texte claude."
+  },
+  {
+   "id": "a16_creature_choix",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Dans la gorge, une créature ancienne dort en travers du passage. Ses périodes de repos, ses marques de territoire : tout indique qu'elle est là depuis toujours.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un dragon archiviste",
+     "texte": "Nous ne l'avons jamais tuée. Elle maintient peut-être un équilibre que nous ne comprenons pas.",
+     "choix": [
+      {
+       "label": "La détourner",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_creature",
+         "v": "detourner"
+        }
+       ]
+      },
+      {
+       "label": "L'apaiser",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_creature",
+         "v": "apaiser"
+        }
+       ]
+      },
+      {
+       "label": "La combattre",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a16_creature",
+         "v": "combattre"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 16.26-16.30 ; mêmes trois issues qu'avant (clé a16_creature)."
+  },
+  {
    "id": "dr_tharzul_offre",
    "auteur": "claude",
    "pnj": [],
@@ -282,8 +371,8 @@
    "priorite": 0,
    "noeuds": {
     "debut": {
-     "qui": "Maître Odran",
-     "texte": "Le dernier frère. Les dragons ont accordé le passage, mais la tempête de Tharz'ul coupe les routes aériennes vers les clans.",
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Mon dernier frère. Tant que Tharz'ul brise le ciel d'Aether, les routes aériennes vers les clans restent coupées.",
      "choix": [
       {
        "label": "Où le trouver ?",
@@ -292,7 +381,7 @@
      ]
     },
     "n1": {
-     "qui": "Maître Odran",
+     "qui": "Ysgarath, l'Ancien des cimes",
      "texte": "Au-dessus des îles d'Aether. Ne reste jamais immobile sous son ciel. Et regarde où tombe la foudre : ce qu'elle frappe une fois, elle le cherche encore.",
      "choix": [
       {
