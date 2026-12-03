@@ -18,7 +18,7 @@ TETE = {"Head", "Neck", "Neck1"}
 ELEMENTS = [
     ("sourcils", "base_body.glb#Eyebrows", "visage", TETE), ("cils", "base_body.glb#Eyelashes", "visage", TETE),
 ] + [("cheveux_" + h, "hair_%s.glb" % h, "cheveux", TETE) for h in ("short02", "short04", "bob01", "bob02", "long01", "ponytail01", "braid01", "afro01")] \
-  + [("habit_" + c, "clothing_%s.glb" % c, "habit", None) for c in ("shirt", "tshirt", "hoodie", "jacket", "trenchcoat", "dress", "jeans", "skirt", "shorts", "boots", "shoes", "briefs", "panties", "bra")]
+# vêtements modernes du pack (chemise, jean, sweat…) retirés à la demande du créateur (univers médiéval, 03/12)
 
 
 def _charger(p):

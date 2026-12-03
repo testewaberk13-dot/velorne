@@ -13,14 +13,15 @@ const TEINTS := [Color(0.93, 0.78, 0.68), Color(0.82, 0.64, 0.52), Color(0.68, 0
 const CHEVEUX := [Color(0.1, 0.07, 0.05), Color(0.28, 0.17, 0.09), Color(0.55, 0.38, 0.2), Color(0.75, 0.62, 0.42), Color(0.6, 0.6, 0.6), Color(0.35, 0.08, 0.05)]
 const YEUX := [Color(0.3, 0.22, 0.12), Color(0.25, 0.4, 0.5), Color(0.3, 0.45, 0.3), Color(0.4, 0.42, 0.45), Color(0.55, 0.42, 0.2)]
 const TENUES := {
-	# vêtements MakeHuman CC0 ajustés au corps (couleurs sombres, ambiance dark fantasy)
-	"voyageur": {"habit_shirt": Color(0.42, 0.38, 0.31), "habit_jacket": Color(0.3, 0.2, 0.12), "habit_jeans": Color(0.2, 0.17, 0.13), "habit_boots": Color(0.22, 0.14, 0.08)},
-	"chevalier": {"habit_shirt": Color(0.3, 0.3, 0.33), "habit_jacket": Color(0.42, 0.43, 0.46), "habit_jeans": Color(0.16, 0.16, 0.18), "habit_boots": Color(0.18, 0.18, 0.2)},
-	"mage": {"habit_shirt": Color(0.3, 0.27, 0.22), "habit_trenchcoat": Color(0.12, 0.1, 0.2), "habit_jeans": Color(0.1, 0.09, 0.12), "habit_boots": Color(0.12, 0.08, 0.06)},
-	"rodeur": {"habit_hoodie": Color(0.16, 0.2, 0.12), "habit_jeans": Color(0.17, 0.14, 0.1), "habit_boots": Color(0.2, 0.13, 0.08)},
+	# vêtements médiévaux du personnage (tunique, manches, pantalon, bottes, gants) ; les vêtements modernes CC0 ont été retirés (créateur, 03/12)
+	"voyageur": {"tunique": Color(0.2, 0.22, 0.24), "manches": Color(0.2, 0.22, 0.24), "pantalon": Color(0.16, 0.13, 0.1), "bottes": Color(0.12, 0.08, 0.05), "gants": Color(0.14, 0.1, 0.07)},
+	"chevalier": {"tunique": Color(0.45, 0.46, 0.5), "manches": Color(0.4, 0.4, 0.44), "pantalon": Color(0.2, 0.2, 0.22), "bottes": Color(0.25, 0.25, 0.28), "gants": Color(0.35, 0.35, 0.38)},
+	"mage": {"tunique": Color(0.12, 0.1, 0.22), "manches": Color(0.12, 0.1, 0.22), "pantalon": Color(0.1, 0.08, 0.14), "bottes": Color(0.1, 0.07, 0.06), "gants": Color(0.1, 0.07, 0.06)},
+	"rodeur": {"tunique": Color(0.18, 0.24, 0.14), "manches": Color(0.15, 0.13, 0.1), "pantalon": Color(0.14, 0.12, 0.09), "bottes": Color(0.11, 0.08, 0.05), "gants": Color(0.11, 0.08, 0.05)},
 }
+
 const COIFFURES := ["short02", "short04", "bob01", "bob02", "long01", "ponytail01", "braid01", "afro01", "aucune"]
-const ANCIENNES := ["tunique", "manches", "pantalon", "bottes", "gants", "collant", "cheveux", "cils"]   # vêtements en formes de la v1, masqués
+const ANCIENNES := ["collant", "cheveux", "cils"]   # calotte et cils de la v1, remplacés par les coiffures, sourcils et cils CC0
 
 
 ## Personnage choisi à l'écran de création (gardé entre les scènes).
@@ -156,11 +157,12 @@ func appliquer() -> void:
 ## Montre les vêtements de la tenue, la coiffure, et rentre la peau cachée sous les vêtements.
 func _habiller() -> void:
 	var t: Dictionary = TENUES.get(tenue, TENUES.voyageur)
+	for v in t:
+		var mv: StandardMaterial3D = _mats[v]
+		mv.albedo_color = (t[v] as Color) * 1.6   # textures claires : teinte renforcée, couleurs sombres et sales
+		var arm: bool = tenue == "chevalier" and v in ["tunique", "manches", "gants", "bottes"]
+		mv.metallic = 0.75 if arm else 0.0; mv.roughness = 0.45 if arm else (0.9 if v in ["tunique", "manches", "pantalon"] else 0.55)
 	var visibles := {}
-	for n in t: visibles[n] = t[n]
-	# sous-vêtements selon le genre (ils restent sous les habits)
-	if r.genre >= 0.5: visibles["habit_briefs"] = Color(0.2, 0.18, 0.16)
-	else: visibles["habit_panties"] = Color(0.2, 0.18, 0.16); visibles["habit_bra"] = Color(0.2, 0.18, 0.16)
 	var zones := 0
 	for n in elements:
 		var mi: MeshInstance3D = elements[n]; var inf: Dictionary = _infos.get(n, {}); var gain: float = inf.get("gain", 1.0)
