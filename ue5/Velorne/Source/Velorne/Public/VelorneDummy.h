@@ -26,10 +26,18 @@ public:
 	FString DisplayNameText() const { return DisplayName; }
 	/** Décalage vertical de l'étiquette (évite que les noms se chevauchent). */
 	float LabelOffset = 0.f;
+	/** Réapparition après la mort (secondes ; négatif = jamais). */
+	float RespawnSeconds = 3.f;
 
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	/** Appelé pour chaque coup reçu (arme ou sort). */
+	virtual void OnTookDamage(double Damage) {}
+	/** Appelé à la mort, puis à la réapparition. */
+	virtual void OnDied() {}
+	virtual void OnRespawned() {}
+	float DeadTime = -1.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "Velorne")
 	UStaticMeshComponent* Body;

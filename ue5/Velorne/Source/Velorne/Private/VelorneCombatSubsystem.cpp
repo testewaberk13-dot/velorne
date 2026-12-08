@@ -154,6 +154,14 @@ void UVelorneCombatSubsystem::SetTargetHp(int32 Target, double Hp, double MaxHp)
 	T.MaxHp = MaxHp; T.Hp = Hp; T.Dead = Hp <= 0.0;
 }
 
+void UVelorneCombatSubsystem::GetTargetStatus(int32 Target, double& Stun, double& Root, double& Slow) const
+{
+	Stun = Root = Slow = 0.0;
+	if (Target < 0 || Target >= static_cast<int32>(State->World.Targets.size())) return;
+	const velorne::CombatTarget& T = State->World.Targets[Target];
+	Stun = T.Stun; Root = T.RootT; Slow = T.SlowT;
+}
+
 FString UVelorneCombatSubsystem::GetStyleId() const { return UTF8_TO_TCHAR(State->Weapons.Current.c_str()); }
 float UVelorneCombatSubsystem::GetUlt() const { return static_cast<float>(State->World.Caster.Ult); }
 float UVelorneCombatSubsystem::DodgeCostMult() const { return State->Weapons.Styles.empty() ? 1.f : static_cast<float>(State->Weapons.DodgeCostMult()); }

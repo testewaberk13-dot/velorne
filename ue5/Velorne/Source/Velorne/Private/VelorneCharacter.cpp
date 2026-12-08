@@ -2,6 +2,7 @@
 #include "VelorneCombatSubsystem.h"
 #include "VelorneDummy.h"
 #include "VelorneBossActor.h"
+#include "VelorneEnemy.h"
 #include "VelorneSpin.h"
 #include "VelorneAppearance.h"
 #include "Misc/DateTime.h"
@@ -165,7 +166,19 @@ void AVelorneCharacter::SpawnTrainingDummies()
 			if (Boss) { Boss->BossFile = Files[b]; Boss->LabelOffset = b * 70.f; if (b == 1) Boss->EnemyId = TEXT("boss_orc_chief"); Boss->FinishSpawning(At); }
 		}
 	}
-	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It) if (!It->IsA<AVelorneBoss>()) return;   // mannequins déjà présents
+	// Camp d'essai de créatures sauvages (profils WILD_PROFILES de Brumeval), derrière le héros, s'il n'y en a pas déjà
+	if (!TActorIterator<AVelorneEnemy>(GetWorld()))
+	{
+		const TCHAR* Wild[] = {TEXT("slime"), TEXT("bee"), TEXT("goblin_rogue"), TEXT("orc_warrior"), TEXT("dark_mage"), TEXT("lizard_spearman")};
+		for (int32 i = 0; i < 6; ++i)
+		{
+			const float A = i * PI / 3.f;
+			const FVector At = GetActorLocation() - GetActorForwardVector() * 2200.f + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 500.f;
+			AVelorneEnemy* E = GetWorld()->SpawnActorDeferred<AVelorneEnemy>(AVelorneEnemy::StaticClass(), FTransform(At));
+			if (E) { E->EnemyId = Wild[i]; E->LabelOffset = (i % 2) * 40.f; E->FinishSpawning(FTransform(At)); }
+		}
+	}
+	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It) if (!It->IsA<AVelorneBoss>() && !It->IsA<AVelorneEnemy>()) return;   // mannequins déjà présents
 	const FVector Fwd = GetActorForwardVector(); const FVector Right = GetActorRightVector();
 	const TCHAR* Ids[] = {TEXT("wolf_brute"), TEXT("boss_cote"), TEXT("wolf_brute")};
 	for (int32 i = 0; i < 3; ++i)

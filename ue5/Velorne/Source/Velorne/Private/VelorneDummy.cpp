@@ -54,7 +54,7 @@ void AVelorneDummy::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	if (!Combat || CombatIndex == INDEX_NONE) return;
-	for (double D : Combat->TakeNewDamage(CombatIndex)) Numbers.Add(TPair<double, float>(D, 1.2f));
+	for (double D : Combat->TakeNewDamage(CombatIndex)) { Numbers.Add(TPair<double, float>(D, 1.2f)); OnTookDamage(D); }
 	const FVector Top = GetActorLocation() + FVector(0, 0, 210 + LabelOffset);
 	const FString Label = Combat->IsDead(CombatIndex)
 		? FString::Printf(TEXT("%s — vaincu"), *DisplayName)
@@ -68,13 +68,27 @@ void AVelorneDummy::Tick(float DeltaSeconds)
 	}
 	if (Combat->IsDead(CombatIndex))
 	{
-		Body->SetVisibility(false);
-		Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		if (!bRewarded)
+		if (DeadTime < 0.f)
 		{
-			bRewarded = true;
-			if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
-				Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+			DeadTime = 0.f;
+			Body->SetVisibility(false);
+			Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+			if (!bRewarded)
+			{
+				bRewarded = true;
+				if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+					Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+			}
+			OnDied();
+		}
+		DeadTime += DeltaSeconds;
+		if (RespawnSeconds >= 0.f && DeadTime >= RespawnSeconds)
+		{
+			DeadTime = -1.f; bRewarded = false;
+			Combat->SetTargetHp(CombatIndex, Combat->GetMaxHp(CombatIndex), Combat->GetMaxHp(CombatIndex));
+			Body->SetVisibility(true);
+			Body->SetCollisionProfileName(TEXT("BlockAllDynamic"));
+			OnRespawned();
 		}
 	}
 }
