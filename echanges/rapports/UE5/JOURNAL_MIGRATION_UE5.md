@@ -49,3 +49,11 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 - **Installé sur le PC :** projet complet copié dans `Documents\Unreal Projects\vélrone\Velorne` (146 fichiers, dont le personnage). Unreal 5.0.3 trouvé dans `C:\Users\moham\Epic Games\UE_5.0`.
 - **Première tentative de compilation :** échec « Platform Win64 is not a valid platform » (Visual Studio absent). Le créateur installe Visual Studio 2022 (Développement de jeux en C++, MSVC v143, SDK Windows 11 22621). Scripts `.bat` corrigés (fins de ligne Windows, chemin d'Unreal dans le dossier personnel).
 - **Programmé et testé hors Unreal :** VAE-11 (Œil du Vide) et Grakhul (9 patterns). Toutes les suites passent : 6 215 + 894 + 2 911 + 701 + 3 400 + 155 + 117.
+
+## 08/12/2026 (nuit) — Tous les boss écrits en données
+
+- Programmé et testé (noyau C++, hors Unreal) : les 24 boss du dossier PvE v1.2 ont leur fichier de patterns (`Content/Data/boss/`). Vaelor et Grakhul à la main ; les 22 autres via `ue5/outils_dev/boss_dsl.py` (lots A à E).
+- Nouvelles fonctions du cadre : ancres de volume (boss, joueur, prédiction, point fixe), leurres, visée prédictive, téléportation vers des points d'arène.
+- `test_tous_boss` ajouté à `lancer.sh` : 2 693 vérifications, 0 échec. Toute la suite passe.
+- Pas encore compilé dans Unreal (Visual Studio en cours d'installation chez le créateur). Pas testé en jeu. Seuls Vaelor et Grakhul apparaissent dans la carte d'essai.
+- Reste propre à chaque boss : mécaniques d'arène, adds et jauges, listés dans le champ `_non_programme` de chaque fichier. Choix n° 140 à 143.

@@ -1,0 +1,631 @@
+{
+ "id": "021_oracle",
+ "nom": "L'Oracle enfoui",
+ "ennemi": "boss_temple",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E4). Boss central : mystères intouchables, aucune révélation dans les données. Combat seulement : aucune donnée de l'Arc 17.",
+ "_non_programme": [
+  "module Trois voix (cavités Soleil, Croissant, Cercle) : la voix est notée dans le nom du temps ; rendu des cavités à faire côté Unreal",
+  "ORA-04 mémoire décalée (position passée du joueur), ORA-05 fil de lumière, ORA-11 trois motifs annoncés : approchés ; affichage des glyphes à faire"
+ ],
+ "pv_max": 4600,
+ "min_lecture": 0.45,
+ "grace": 1.4,
+ "budget_pression": 3,
+ "respiration": 1.8,
+ "distance_ideale": 5.0,
+ "vitesse": 1.2,
+ "rotation": 100,
+ "seuil_interruption": 150,
+ "duree_transition": 2.4,
+ "seuils": [
+  0.75,
+  0.42
+ ],
+ "patterns": [
+  {
+   "id": "ORA-01",
+   "nom": "Voix du Soleil, rayon axial",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "soleil_rayon",
+     "anticipation": 1.0,
+     "actif": 0.5,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        -8,
+        0
+       ],
+       "rotation": 0
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 4
+  },
+  {
+   "id": "ORA-02",
+   "nom": "Voix du Soleil, pilier tombant",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "soleil_pilier",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3
+  },
+  {
+   "id": "ORA-03",
+   "nom": "Voix du Soleil, vague de fondation",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "soleil_vague",
+     "anticipation": 0.9,
+     "actif": 1.2,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 3,
+       "rayon_int": 2,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "anneau",
+       "rayon": 5.5,
+       "rayon_int": 4.5,
+       "debut": 0.4,
+       "fin": 0.7
+      },
+      {
+       "forme": "anneau",
+       "rayon": 8,
+       "rayon_int": 7,
+       "debut": 0.8,
+       "fin": 1.1
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "ORA-04",
+   "nom": "Voix du Croissant, mémoire décalée",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "croissant_memoire",
+     "anticipation": 0.8,
+     "actif": 1.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "debut": 1.0,
+       "fin": 1.4
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 5
+  },
+  {
+   "id": "ORA-05",
+   "nom": "Voix du Croissant, double témoignage",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "croissant_temoins",
+     "anticipation": 0.7,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur",
+       "dx": 2,
+       "mensonge": true
+      }
+     ]
+    },
+    {
+     "nom": "croissant_vrai",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 0.9,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7
+  },
+  {
+   "id": "ORA-06",
+   "nom": "Voix du Croissant, silence de mesure",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "croissant_trois_flashs",
+     "anticipation": 1.0,
+     "actif": 0.9,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": []
+    },
+    {
+     "nom": "croissant_depart",
+     "anticipation": 0.45,
+     "actif": 0.3,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 60
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7
+  },
+  {
+   "id": "ORA-07",
+   "nom": "Voix du Cercle, rupture d'anneau",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "cercle_rupture",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 120,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 180
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "ORA-08",
+   "nom": "Voix du Cercle, décalage de plateforme",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "cercle_decalage",
+     "anticipation": 0.7,
+     "actif": 1.2,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": []
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 12,
+   "pression": 0.4
+  },
+  {
+   "id": "ORA-09",
+   "nom": "Voix du Cercle, fracture radiale",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "cercle_fractures",
+     "anticipation": 0.9,
+     "actif": 1.0,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 1.0,
+       "ancre": "point",
+       "point": [
+        7,
+        0
+       ],
+       "rotation": 180,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 1.0,
+       "ancre": "point",
+       "point": [
+        0,
+        7
+       ],
+       "rotation": -90,
+       "debut": 0.35,
+       "fin": 0.65
+      },
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 1.0,
+       "ancre": "point",
+       "point": [
+        -7,
+        0
+       ],
+       "rotation": 0,
+       "debut": 0.7,
+       "fin": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "ORA-10",
+   "nom": "Les trois voix, séquence gravée",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "soleil",
+     "anticipation": 0.8,
+     "actif": 0.4,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        -8,
+        0
+       ],
+       "rotation": 0
+      }
+     ]
+    },
+    {
+     "nom": "croissant",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur"
+      }
+     ]
+    },
+    {
+     "nom": "cercle",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 1.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 120,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 180
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 12,
+   "pression": 2.5
+  },
+  {
+   "id": "ORA-11",
+   "nom": "Futur borné",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "trois_glyphes",
+     "anticipation": 1.2,
+     "actif": 0.3,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": []
+    },
+    {
+     "nom": "motif_un",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4,
+       "ancre": "joueur"
+      }
+     ]
+    },
+    {
+     "nom": "motif_deux",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        0,
+        -8
+       ],
+       "rotation": 90
+      }
+     ]
+    },
+    {
+     "nom": "motif_trois",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 1.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 120,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  },
+  {
+   "id": "ORA-12",
+   "nom": "La galerie des noms",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "noms",
+     "anticipation": 0.9,
+     "actif": 0.6,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 2.0,
+       "ancre": "point",
+       "point": [
+        -5,
+        -6
+       ],
+       "rotation": 0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 8
+  },
+  {
+   "id": "ORA-13",
+   "nom": "Sanctuaire condamné",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "deux_anneaux",
+     "anticipation": 0.9,
+     "actif": 1.0,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 3.5,
+       "rayon_int": 2,
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "anneau",
+       "rayon": 8,
+       "rayon_int": 6.5,
+       "debut": 0.6,
+       "fin": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "ORA-14",
+   "nom": "L'avenir dévoré",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "rayon",
+     "anticipation": 0.8,
+     "actif": 0.4,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        -8,
+        0
+       ],
+       "rotation": 0
+      }
+     ]
+    },
+    {
+     "nom": "silence",
+     "anticipation": 0.8,
+     "actif": 0.5,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 60
+      }
+     ]
+    },
+    {
+     "nom": "rupture",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 120,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 180
+      }
+     ]
+    },
+    {
+     "nom": "pause",
+     "anticipation": 0.4,
+     "actif": 2.0,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": []
+    }
+   ],
+   "poids": 1,
+   "cooldown": 18,
+   "pression": 3
+  }
+ ]
+}

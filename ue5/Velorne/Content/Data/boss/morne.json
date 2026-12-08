@@ -1,0 +1,340 @@
+{
+ "id": "007_morne",
+ "nom": "Capitaine Morne, le noyé",
+ "ennemi": "boss_cote",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, B1). Noms, codes, phases et télégraphes conformes au dossier.",
+ "_non_programme": [
+  "roulis du pont, trous de planches, marée : mécaniques d'arène à brancher côté Unreal",
+  "noyés appelés (MOR-06, MOR-07) : l'appel est un temps interruptible sans attaque ; l'apparition du renfort reste à faire"
+ ],
+ "pv_max": 2900,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.5,
+ "distance_ideale": 3.2,
+ "vitesse": 3.0,
+ "rotation": 170,
+ "seuil_interruption": 80,
+ "duree_transition": 2.0,
+ "seuils": [
+  0.65
+ ],
+ "patterns": [
+  {
+   "id": "MOR-01",
+   "nom": "Taille du gaillard",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "taille",
+     "anticipation": 0.6,
+     "actif": 0.25,
+     "recuperation": 0.8,
+     "suivi": 110,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 140
+      }
+     ]
+    }
+   ],
+   "poids": 3,
+   "cooldown": 1,
+   "dist_min": 1.2,
+   "dist_max": 3.6,
+   "angle_max": 90
+  },
+  {
+   "id": "MOR-02",
+   "nom": "Estoc du bosco",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "estoc",
+     "anticipation": 0.5,
+     "actif": 0.15,
+     "recuperation": 0.9,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 3.6,
+       "largeur": 0.6
+      }
+     ],
+     "avance": 0.8
+    }
+   ],
+   "poids": 2,
+   "cooldown": 2.5,
+   "dist_min": 1.8,
+   "dist_max": 4.5
+  },
+  {
+   "id": "MOR-03",
+   "nom": "Coup de bastingage",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "bastingage",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.8,
+     "suivi": 70,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_min": 2
+  },
+  {
+   "id": "MOR-04",
+   "nom": "Crochet de cordage",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "grappin",
+     "anticipation": 0.7,
+     "actif": 0.3,
+     "recuperation": 0.9,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.5
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6,
+   "dist_min": 5
+  },
+  {
+   "id": "MOR-05",
+   "nom": "Vague de travers",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "vague",
+     "anticipation": 0.9,
+     "actif": 0.8,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 12,
+       "largeur": 3.0,
+       "ancre": "joueur",
+       "dx": -6,
+       "rotation": 90
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10,
+   "pression": 1.2
+  },
+  {
+   "id": "MOR-06",
+   "nom": "Ordre : remontez",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "ordre",
+     "anticipation": 0.7,
+     "actif": 0.5,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [],
+     "interruptible": true
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14,
+   "pression": 0.5
+  },
+  {
+   "id": "MOR-07",
+   "nom": "Ordre : tenez le pont",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "tenez",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": []
+    },
+    {
+     "nom": "frappe",
+     "anticipation": 0.5,
+     "actif": 0.25,
+     "recuperation": 0.9,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 130
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10,
+   "prerequis": [
+    "MOR-06"
+   ]
+  },
+  {
+   "id": "MOR-08",
+   "nom": "Pont rompu",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "trois_craquements",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "debut": 0.0,
+       "fin": 0.3
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 12,
+   "prerequis": [
+    "MOR-03"
+   ]
+  },
+  {
+   "id": "MOR-09",
+   "nom": "La marée monte",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "maree",
+     "anticipation": 1.0,
+     "actif": 0.4,
+     "recuperation": 0.2,
+     "suivi": 0,
+     "volumes": []
+    },
+    {
+     "nom": "combo",
+     "anticipation": 0.45,
+     "actif": 0.2,
+     "recuperation": 0.9,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.8,
+       "angle": 120
+      }
+     ]
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14
+  },
+  {
+   "id": "MOR-10",
+   "nom": "Le capitaine ne coule pas",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "coup",
+     "anticipation": 0.55,
+     "actif": 0.25,
+     "recuperation": 0.2,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 140
+      }
+     ]
+    },
+    {
+     "nom": "vague",
+     "anticipation": 0.7,
+     "actif": 0.6,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 12,
+       "largeur": 3.0,
+       "ancre": "joueur",
+       "dx": -6,
+       "rotation": 90
+      }
+     ]
+    },
+    {
+     "nom": "ordre_bref",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 1.6,
+     "suivi": 0,
+     "volumes": [],
+     "interruptible": true
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  }
+ ]
+}

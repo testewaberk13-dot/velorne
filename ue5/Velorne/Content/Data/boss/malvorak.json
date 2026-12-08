@@ -1,0 +1,499 @@
+{
+ "id": "006_malvorak",
+ "nom": "Malvorak",
+ "ennemi": "boss_malvorak",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E5 ; fiche v0.2 et addendum v0.3). Boss central : mystères intouchables, aucune révélation dans les données. Phrase de mort conservée exactement : « Je n'étais… que le premier… à dire oui… ».",
+ "_non_programme": [
+  "Lecture du souverain (mémoire longue des habitudes, contre-mesures bornées, geste de lecture visible) : module à programmer ; ici, MAL-05 et MAL-09 sont joués sans adaptation",
+  "MAL-11 Ordre de dispersion : réservé au multijoueur, non inclus en solo"
+ ],
+ "pv_max": 4500,
+ "min_lecture": 0.4,
+ "grace": 1.4,
+ "budget_pression": 3.5,
+ "respiration": 1.6,
+ "distance_ideale": 3.5,
+ "vitesse": 3.0,
+ "rotation": 160,
+ "seuil_interruption": 150,
+ "duree_transition": 2.4,
+ "seuils": [
+  0.75,
+  0.5,
+  0.25
+ ],
+ "patterns": [
+  {
+   "id": "MAL-01",
+   "nom": "Pas du Régent",
+   "phases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "pas",
+     "anticipation": 0.55,
+     "actif": 0.25,
+     "recuperation": 0.8,
+     "suivi": 110,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.2,
+       "angle": 120
+      }
+     ],
+     "avance": 1.0
+    }
+   ],
+   "poids": 3,
+   "cooldown": 1,
+   "dist_min": 2,
+   "dist_max": 4.5
+  },
+  {
+   "id": "MAL-02",
+   "nom": "Ligne de Sentence",
+   "phases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "sentence",
+     "anticipation": 0.75,
+     "actif": 0.4,
+     "recuperation": 0.9,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 12,
+       "largeur": 1.2
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 4,
+   "dist_min": 3,
+   "angle_max": 45
+  },
+  {
+   "id": "MAL-03",
+   "nom": "Verdict Croisé",
+   "phases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "premier",
+     "anticipation": 0.55,
+     "actif": 0.2,
+     "recuperation": 0.2,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 4,
+       "largeur": 1.0,
+       "rotation": -30
+      }
+     ]
+    },
+    {
+     "nom": "second",
+     "anticipation": 0.45,
+     "actif": 0.2,
+     "recuperation": 0.9,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 4,
+       "largeur": 1.0,
+       "rotation": 30
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_max": 4
+  },
+  {
+   "id": "MAL-04",
+   "nom": "Décret de Repli",
+   "phases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "decret",
+     "anticipation": 0.55,
+     "actif": 0.25,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_max": 2.5
+  },
+  {
+   "id": "MAL-05",
+   "nom": "Prise de Flanc",
+   "phases": [
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "pivot",
+     "anticipation": 0.5,
+     "actif": 0.25,
+     "recuperation": 0.8,
+     "suivi": 240,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.6,
+       "angle": 110
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_max": 3.5,
+   "angle_min": 60
+  },
+  {
+   "id": "MAL-06",
+   "nom": "Rupture de Cadence",
+   "phases": [
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "arret",
+     "anticipation": 0.9,
+     "actif": 0.25,
+     "recuperation": 1.0,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 120
+      }
+     ],
+     "interruptible": true
+    }
+   ],
+   "poids": 1,
+   "cooldown": 12,
+   "dist_max": 4
+  },
+  {
+   "id": "MAL-07",
+   "nom": "Point de Ralliement",
+   "phases": [
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "ralliement",
+     "anticipation": 0.9,
+     "actif": 0.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.6,
+       "ancre": "joueur",
+       "dx": 1.5
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "MAL-08",
+   "nom": "Contre-Ordre",
+   "phases": [
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "haut_annonce",
+     "anticipation": 0.5,
+     "actif": 0.15,
+     "recuperation": 0.1,
+     "suivi": 90,
+     "volumes": []
+    },
+    {
+     "nom": "bas",
+     "anticipation": 0.4,
+     "actif": 0.2,
+     "recuperation": 0.9,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.6,
+       "angle": 130
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6,
+   "dist_max": 3
+  },
+  {
+   "id": "MAL-09",
+   "nom": "Lecture de l'Esquive",
+   "phases": [
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "geste_de_lecture",
+     "anticipation": 0.7,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 140,
+     "volumes": []
+    },
+    {
+     "nom": "frappe_lue",
+     "anticipation": 0.4,
+     "actif": 0.2,
+     "recuperation": 1.0,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 90,
+       "rotation": 35
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7,
+   "dist_max": 4
+  },
+  {
+   "id": "MAL-10",
+   "nom": "Fermeture des Distances",
+   "phases": [
+    1,
+    2,
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "charge",
+     "anticipation": 0.8,
+     "actif": 0.6,
+     "recuperation": 1.1,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.4,
+       "largeur": 1.6,
+       "suit_boss": true
+      }
+     ],
+     "avance": 7,
+     "arret_obstacle": true,
+     "recup_obstacle": 1.5
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6,
+   "dist_min": 6
+  },
+  {
+   "id": "MAL-12",
+   "nom": "Marche des Trois Axes",
+   "phases": [
+    3,
+    4
+   ],
+   "temps": [
+    {
+     "nom": "axe",
+     "anticipation": 0.9,
+     "actif": 1.2,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        -8,
+        0
+       ],
+       "rotation": 0,
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        0,
+        -8
+       ],
+       "rotation": 90,
+       "debut": 0.5,
+       "fin": 0.9
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "MAL-13",
+   "nom": "Plan de Bataille",
+   "phases": [
+    4
+   ],
+   "temps": [
+    {
+     "nom": "plan",
+     "anticipation": 0.9,
+     "actif": 0.8,
+     "recuperation": 0.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 12,
+       "largeur": 1.2
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.4,
+       "ancre": "joueur",
+       "debut": 0.4,
+       "fin": 0.8
+      }
+     ]
+    },
+    {
+     "nom": "execution",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 1.4,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.2,
+       "angle": 120
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 12,
+   "pression": 2.5
+  },
+  {
+   "id": "MAL-14",
+   "nom": "Le Premier Oui",
+   "phases": [
+    4
+   ],
+   "temps": [
+    {
+     "nom": "premier_temps",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 0.3,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0
+      }
+     ]
+    },
+    {
+     "nom": "deuxieme_temps",
+     "anticipation": 0.8,
+     "actif": 0.4,
+     "recuperation": 0.3,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 6.0,
+       "rayon_int": 4.0
+      }
+     ]
+    },
+    {
+     "nom": "troisieme_temps",
+     "anticipation": 1.0,
+     "actif": 0.5,
+     "recuperation": 2.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 2.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 40,
+   "pression": 3
+  }
+ ]
+}

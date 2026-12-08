@@ -1,0 +1,405 @@
+{
+ "id": "DR-02_neragor",
+ "nom": "Néragor, le Fléau des abysses",
+ "ennemi": "boss_neragor",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, D2). Règle commune des dragons : annonce d'au moins 0,9 s (min_lecture). Phases à 66 et 33 % (décision du 08/12/2026).",
+ "_non_programme": [
+  "trois profondeurs et jauge de pression du joueur (P01 recentré), cavités de décompression : à brancher côté Unreal",
+  "plongée : 30 % des dégâts encaissés (règle commune) à appliquer dans le pont Unreal ; courants et tourbillon : forces à brancher"
+ ],
+ "pv_max": 165000,
+ "distance_ideale": 6.0,
+ "vitesse": 3.6,
+ "rotation": 120,
+ "min_lecture": 0.9,
+ "grace": 1.5,
+ "budget_pression": 3,
+ "respiration": 1.8,
+ "seuil_interruption": 200,
+ "duree_transition": 2.5,
+ "seuils": [
+  0.66,
+  0.33
+ ],
+ "points_arene": [
+  [
+   7,
+   -6
+  ],
+  [
+   -7,
+   6
+  ],
+  [
+   0,
+   8
+  ]
+ ],
+ "patterns": [
+  {
+   "id": "DR-02-P01",
+   "nom": "Pression des profondeurs",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "grondement",
+     "anticipation": 1.0,
+     "actif": 1.2,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 4.0,
+       "ancre": "joueur",
+       "debut": 0.8,
+       "fin": 1.2
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8
+  },
+  {
+   "id": "DR-02-P02",
+   "nom": "Courants contraires",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "courants",
+     "anticipation": 1.0,
+     "actif": 1.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 2.0,
+       "ancre": "joueur",
+       "dx": -8,
+       "dy": 2.5
+      },
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 2.0,
+       "ancre": "joueur",
+       "dx": 8,
+       "dy": -2.5,
+       "rotation": 180
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6
+  },
+  {
+   "id": "DR-02-P03",
+   "nom": "Morsure abyssale",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "morsure",
+     "anticipation": 0.9,
+     "actif": 0.4,
+     "recuperation": 1.3,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 2.4,
+       "suit_boss": true
+      }
+     ],
+     "avance": 7
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 2.5,
+   "angle_max": 45
+  },
+  {
+   "id": "DR-02-P04",
+   "nom": "Fouet de queue",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "queue",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 5,
+       "angle": 220,
+       "rotation": 180
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_max": 6,
+   "angle_min": 80
+  },
+  {
+   "id": "DR-02-P05",
+   "nom": "Voile des profondeurs",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "plongee",
+     "anticipation": 0.9,
+     "actif": 1.2,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 0
+    },
+    {
+     "nom": "surgissement",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8
+  },
+  {
+   "id": "DR-02-P06",
+   "nom": "Puits de pression",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "tourbillon",
+     "anticipation": 1.0,
+     "actif": 2.0,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.0,
+       "debut": 1.2,
+       "fin": 2.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "DR-02-P07",
+   "nom": "Éperons de fond",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "eperons",
+     "anticipation": 0.9,
+     "actif": 0.9,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 3,
+       "largeur": 1.2,
+       "ancre": "joueur",
+       "dx": -3,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "ligne",
+       "longueur": 3,
+       "largeur": 1.2,
+       "ancre": "joueur",
+       "debut": 0.3,
+       "fin": 0.6
+      },
+      {
+       "forme": "ligne",
+       "longueur": 3,
+       "largeur": 1.2,
+       "ancre": "joueur",
+       "dx": 3,
+       "debut": 0.6,
+       "fin": 0.9
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 5
+  },
+  {
+   "id": "DR-02-P08",
+   "nom": "Chasse verticale",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "colonne",
+     "anticipation": 1.0,
+     "actif": 0.4,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "DR-02-P09",
+   "nom": "Noyade du silence",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "silence",
+     "anticipation": 1.0,
+     "actif": 1.0,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 1
+    },
+    {
+     "nom": "remontee",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 1.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 2.4,
+       "suit_boss": true
+      }
+     ],
+     "avance": 8
+    }
+   ],
+   "poids": 1,
+   "cooldown": 12
+  },
+  {
+   "id": "DR-02-P10",
+   "nom": "Fléau des abysses",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "courant",
+     "anticipation": 0.9,
+     "actif": 1.0,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 16,
+       "largeur": 2.0,
+       "ancre": "joueur",
+       "dx": -8
+      }
+     ]
+    },
+    {
+     "nom": "voile",
+     "anticipation": 0.9,
+     "actif": 0.8,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 2
+    },
+    {
+     "nom": "morsure",
+     "anticipation": 0.9,
+     "actif": 0.4,
+     "recuperation": 0.2,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 2.4,
+       "suit_boss": true
+      }
+     ],
+     "avance": 6
+    },
+    {
+     "nom": "pression",
+     "anticipation": 0.9,
+     "actif": 0.6,
+     "recuperation": 2.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 4.0,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 18,
+   "pression": 3
+  }
+ ]
+}

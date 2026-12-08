@@ -95,6 +95,8 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 			t.ArretObstacle = tj.Has("arret_obstacle") && tj.Get("arret_obstacle").Truthy();
 			t.RecupObstacle = Num(tj, "recup_obstacle", 0);
 			t.Branche = tj.Has("branche") ? tj.Get("branche").Str() : "";
+			t.ViserPrediction = tj.Has("viser_prediction") && tj.Get("viser_prediction").Truthy();
+			t.Teleport = tj.Has("teleport") ? static_cast<int>(tj.Get("teleport").ToInt()) : -1;
 			for (const auto& vj : tj.Get("volumes").Items()) {
 				VolumeDef v;
 				if (!LireForme(vj.Get("forme").Str(), v.Type)) return echec(p.Id + " : forme inconnue " + vj.Get("forme").Str());
@@ -102,6 +104,11 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 				v.Rayon = Num(vj, "rayon", 0); v.RayonInt = Num(vj, "rayon_int", 0); v.Decalage = Num(vj, "decalage", 0);
 				v.Debut = Num(vj, "debut", 0); v.Fin = Num(vj, "fin", t.Actif);
 				v.SuitBoss = vj.Has("suit_boss") && vj.Get("suit_boss").Truthy();
+				if (vj.Has("ancre")) v.Ancre = vj.Get("ancre").Str();
+				if (v.Ancre != "boss" && v.Ancre != "joueur" && v.Ancre != "prediction" && v.Ancre != "point") return echec(p.Id + " : ancre inconnue " + v.Ancre);
+				if (vj.Has("point")) v.Point = Vec2{vj.Get("point")[0].ToFloat(), vj.Get("point")[1].ToFloat()};
+				v.Dx = Num(vj, "dx", 0); v.Dy = Num(vj, "dy", 0); v.Rotation = Num(vj, "rotation", 0);
+				v.Mensonge = vj.Has("mensonge") && vj.Get("mensonge").Truthy();
 				t.Volumes.push_back(v);
 			}
 			p.Temps.push_back(t);
@@ -132,6 +139,9 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 		}
 	}
 	RayonBorne = Num(j, "rayon_borne", RayonBorne);
+	HorizonPrediction = Num(j, "horizon_prediction", HorizonPrediction); DistancePredictionMax = Num(j, "distance_prediction_max", DistancePredictionMax);
+	PointsArene.clear();
+	for (const auto& pt : j.Get("points_arene").Items()) PointsArene.push_back(Vec2{pt[0].ToFloat(), pt[1].ToFloat()});
 	if (j.Has("garde_frontale")) {
 		const Json& g = j.Get("garde_frontale");
 		Garde.Active = true; Garde.Angle = Num(g, "angle", Garde.Angle); Garde.Seuil = Num(g, "seuil_contre", Garde.Seuil);
@@ -152,6 +162,8 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 		Auxiliaires.push_back(a);
 	}
 	if (Patterns.empty()) return echec("aucun pattern");
+	for (const auto& p : Patterns) for (const auto& t : p.Temps)
+		if (t.Teleport >= static_cast<int>(PointsArene.size())) return echec(p.Id + " : point de téléportation absent");
 	if (Garde.Active && !Garde.PatternContre.empty() && !Trouver(Garde.PatternContre)) return echec("pattern de contre inconnu " + Garde.PatternContre);
 	return true;
 }
@@ -234,6 +246,13 @@ void Cerveau::InfligerAuBoss(double degats) {
 	}
 }
 
+Vec2 Cerveau::Prediction(const VueJoueur& j) const {
+	// Lecture de fuite (dossier PvE v1.2, A3.2) : dernière vitesse observable, horizon court, distance plafonnée.
+	Vec2 d = j.Vel * Def.HorizonPrediction;
+	if (d.Length() > Def.DistancePredictionMax) d = d.Normalized() * Def.DistancePredictionMax;
+	return j.Pos + d;
+}
+
 void Cerveau::Tourner(const Vec2& cible, double degParS) {
 	const Vec2 voulu = (cible - Pos).Normalized();
 	if (voulu.Length() <= 0) return;
@@ -298,7 +317,12 @@ void Cerveau::OuvrirVolumes(const VueJoueur& j) {
 	for (const auto& vd : t.Volumes) {
 		VolumeActif v;
 		v.Def = vd; v.Pattern = Courant->Id; v.Source = "boss";
-		v.Origine = Pos; v.Direction = Dir;
+		v.Direction = Tourne(Dir, Rad(vd.Rotation)).Normalized();
+		if (vd.Ancre == "joueur") v.Origine = PosJoueurAnticipation;
+		else if (vd.Ancre == "prediction") v.Origine = Prediction(j);
+		else if (vd.Ancre == "point") v.Origine = vd.Point;
+		else v.Origine = Pos;
+		v.Origine = v.Origine + Dir * vd.Dx + Vec2{-Dir.Y, Dir.X} * vd.Dy;
 		v.Debut = DebutActif + vd.Debut; v.Fin = DebutActif + vd.Fin;
 		Actifs.push_back(v);
 		if (ombreActive || Courant->Mode == "duel_volonte") {
@@ -386,6 +410,7 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 	// Collisions (une touche par volume et par cible) puis retrait des volumes expirés
 	for (auto& v : Actifs) {
 		if (T + 1e-9 < v.Debut || T > v.Fin + 1e-9) continue;
+		if (v.Def.Mensonge) continue;   // télégraphe mensonger : rien ne touche
 		if (!v.ToucheJoueur && Contient(v, j.Pos, j.Rayon)) {
 			v.ToucheJoueur = true; Noter("touche_joueur", v.Pattern);
 			if (SurToucheJoueur) SurToucheJoueur(v);
@@ -432,9 +457,11 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 	}
 	case Etat::Anticipation: {
 		const TempsDef& t = Courant->Temps[IndexTemps];
-		Tourner(j.Pos, t.Suivi);
+		if (std::fabs(T - (FinEtat - t.Anticipation) - Pas) < 1e-9) PosJoueurAnticipation = j.Pos;   // premier pas : position marquée au sol
+		Tourner(t.ViserPrediction ? Prediction(j) : j.Pos, t.Suivi);
 		if (T >= FinEtat) {
 			E = Etat::Actif; DebutActif = T; FinEtat = T + t.Actif;
+			if (t.Teleport >= 0) { Pos = Def.PointsArene[static_cast<size_t>(t.Teleport)]; Dir = (j.Pos - Pos).Normalized(); Noter("teleport", Courant->Id); }
 			OuvrirVolumes(j);
 		}
 		break;

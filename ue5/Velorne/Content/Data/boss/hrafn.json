@@ -1,0 +1,353 @@
+{
+ "id": "015_hrafn",
+ "nom": "Hrafn, roi des pillards du fjord",
+ "ennemi": "boss_fjord",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, C3). Noms, codes, phases et télégraphes conformes au dossier (refontes validées le 08/12/2026).",
+ "_non_programme": [
+  "glace du fjord (Hrafn tombe à l'eau sur une plaque fissurée) et hache qui coule : mécaniques d'arène à brancher",
+  "pavois planté et pillard / ours : temps sans attaque et zones ; acteurs à faire côté Unreal"
+ ],
+ "pv_max": 3100,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.5,
+ "distance_ideale": 3.2,
+ "vitesse": 3.0,
+ "rotation": 160,
+ "seuil_interruption": 90,
+ "duree_transition": 2.0,
+ "seuils": [
+  0.7,
+  0.35
+ ],
+ "patterns": [
+  {
+   "id": "015-P01",
+   "nom": "Hache du chef",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "hache",
+     "anticipation": 0.6,
+     "actif": 0.2,
+     "recuperation": 1.1,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 110
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 1.2,
+   "dist_max": 3.6
+  },
+  {
+   "id": "015-P02",
+   "nom": "Balayage de grève",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "balayage",
+     "anticipation": 0.5,
+     "actif": 0.25,
+     "recuperation": 0.7,
+     "suivi": 110,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.6,
+       "angle": 150
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 2,
+   "dist_max": 2.8
+  },
+  {
+   "id": "015-P03",
+   "nom": "Charge de brise-coque",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "charge",
+     "anticipation": 0.75,
+     "actif": 0.5,
+     "recuperation": 1.1,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.3,
+       "largeur": 1.4,
+       "suit_boss": true
+      }
+     ],
+     "avance": 5.0,
+     "arret_obstacle": true,
+     "recup_obstacle": 2.0
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 5,
+   "dist_min": 3,
+   "dist_max": 8,
+   "angle_max": 40
+  },
+  {
+   "id": "015-P04",
+   "nom": "Hache de jet",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "lancer",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.4,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 0.6
+      }
+     ]
+    },
+    {
+     "nom": "rappel",
+     "anticipation": 0.5,
+     "actif": 0.4,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 0.8,
+       "rotation": 180,
+       "dx": 10
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6,
+   "dist_min": 3
+  },
+  {
+   "id": "015-P05",
+   "nom": "Garde du pavois",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "pavois_plante",
+     "anticipation": 0.5,
+     "actif": 1.6,
+     "recuperation": 0.3,
+     "suivi": 0,
+     "volumes": [],
+     "garde": true
+    },
+    {
+     "nom": "harpon",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.8,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 11,
+       "largeur": 0.6
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 9
+  },
+  {
+   "id": "015-P06",
+   "nom": "Rugissement du roi",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "rugissement",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [],
+     "interruptible": true
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14,
+   "pression": 0.5
+  },
+  {
+   "id": "015-P07",
+   "nom": "Ours des glaces",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "sifflet",
+     "anticipation": 0.6,
+     "actif": 0.8,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 12,
+       "largeur": 1.6,
+       "ancre": "joueur",
+       "dx": -8
+      }
+     ]
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 12
+  },
+  {
+   "id": "015-P08",
+   "nom": "Glace rompue",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "frappe_glace",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.8,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "015-P09",
+   "nom": "Ancre de harpon",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "harpon",
+     "anticipation": 0.65,
+     "actif": 0.3,
+     "recuperation": 1.0,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 11,
+       "largeur": 0.6
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 5,
+   "dist_min": 4
+  },
+  {
+   "id": "015-P10",
+   "nom": "Silence du fjord",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "hache",
+     "anticipation": 0.55,
+     "actif": 0.2,
+     "recuperation": 0.15,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 110
+      }
+     ]
+    },
+    {
+     "nom": "balayage",
+     "anticipation": 0.4,
+     "actif": 0.25,
+     "recuperation": 0.15,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.6,
+       "angle": 150
+      }
+     ]
+    },
+    {
+     "nom": "hache_de_jet",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 1.6,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 0.6
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 12,
+   "pression": 3
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+{
+ "id": "013_skald",
+ "nom": "Skald, géant des vents",
+ "ennemi": "boss_hurlevents",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, C2). Noms, codes, phases et télégraphes conformes au dossier (refontes validées le 08/12/2026).",
+ "_non_programme": [
+  "rose des vents (direction dominante, ombres de vent derrière les abris, déviation des projectiles) : à brancher côté Unreal",
+  "loups et géant des rocs : temps d'appel sans attaque ; la chute du roc est modélisée comme une zone"
+ ],
+ "pv_max": 3300,
+ "min_lecture": 0.4,
+ "grace": 1.3,
+ "budget_pression": 3,
+ "respiration": 1.7,
+ "distance_ideale": 4.0,
+ "vitesse": 2.2,
+ "rotation": 120,
+ "seuil_interruption": 110,
+ "duree_transition": 2.2,
+ "seuils": [
+  0.7,
+  0.35
+ ],
+ "patterns": [
+  {
+   "id": "013-P01",
+   "nom": "Frappe de bourrasque",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "bourrasque",
+     "anticipation": 0.7,
+     "actif": 0.4,
+     "recuperation": 0.8,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 1.6
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 1.5,
+   "dist_min": 2,
+   "angle_max": 40
+  },
+  {
+   "id": "013-P02",
+   "nom": "Balayage des hautes herbes",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "revers",
+     "anticipation": 0.65,
+     "actif": 0.3,
+     "recuperation": 0.8,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.6,
+       "angle": 150
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 2,
+   "dist_max": 4,
+   "angle_max": 130
+  },
+  {
+   "id": "013-P03",
+   "nom": "Pression atmosphérique",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "trois_temps",
+     "anticipation": 1.0,
+     "actif": 0.3,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7
+  },
+  {
+   "id": "013-P04",
+   "nom": "Couloir traversant",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "couloir",
+     "anticipation": 1.2,
+     "actif": 0.8,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 18,
+       "largeur": 3.0,
+       "ancre": "joueur",
+       "dx": -9
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9,
+   "pression": 1.2
+  },
+  {
+   "id": "013-P05",
+   "nom": "Harpe des rafales",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "trois_notes",
+     "anticipation": 0.8,
+     "actif": 1.2,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 8,
+       "angle": 60,
+       "rotation": -50,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "cone",
+       "longueur": 8,
+       "angle": 60,
+       "debut": 0.4,
+       "fin": 0.7
+      },
+      {
+       "forme": "cone",
+       "longueur": 8,
+       "angle": 60,
+       "rotation": 50,
+       "debut": 0.8,
+       "fin": 1.1
+      }
+     ],
+     "interruptible": true
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7,
+   "dist_min": 2.5,
+   "dist_max": 8,
+   "angle_max": 60
+  },
+  {
+   "id": "013-P06",
+   "nom": "Appel des Hurlevents",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "appel",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [],
+     "interruptible": true
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14,
+   "pression": 0.5
+  },
+  {
+   "id": "013-P07",
+   "nom": "Chute du roc",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "lancer",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.0,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7
+  },
+  {
+   "id": "013-P08",
+   "nom": "Vortex de plateau",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "rotation",
+     "anticipation": 0.8,
+     "actif": 2.0,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "debut": 0.6,
+       "fin": 2.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9,
+   "dist_min": 4
+  },
+  {
+   "id": "013-P09",
+   "nom": "Dernier souffle",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "aspiration",
+     "anticipation": 1.2,
+     "actif": 0.5,
+     "recuperation": 1.8,
+     "suivi": 40,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 70
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 14,
+   "pression": 2
+  },
+  {
+   "id": "013-P10",
+   "nom": "Ciel en rotation",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "couloir",
+     "anticipation": 0.8,
+     "actif": 0.6,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 18,
+       "largeur": 3.0,
+       "ancre": "joueur",
+       "dx": -9
+      }
+     ]
+    },
+    {
+     "nom": "pressions",
+     "anticipation": 0.6,
+     "actif": 0.8,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur",
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur",
+       "dx": 2,
+       "debut": 0.5,
+       "fin": 0.8
+      }
+     ]
+    },
+    {
+     "nom": "bourrasque",
+     "anticipation": 0.5,
+     "actif": 0.4,
+     "recuperation": 1.6,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 1.6
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  }
+ ]
+}

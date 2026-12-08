@@ -1,0 +1,336 @@
+{
+ "id": "005_ignaroth",
+ "nom": "Ignaroth, gardien de braise",
+ "ennemi": "boss_volcan",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, A5). Noms, codes, phases et télégraphes conformes au dossier.",
+ "_non_programme": [
+  "pression de l'atelier (IGN-R) et états des pièces : la jauge sera une mécanique d'arène côté Unreal",
+  "ébauches animées : apparition non programmée (zones de frappe seulement)"
+ ],
+ "pv_max": 2800,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.6,
+ "distance_ideale": 3.5,
+ "vitesse": 2.4,
+ "rotation": 150,
+ "duree_transition": 2.0,
+ "seuils": [
+  0.65
+ ],
+ "patterns": [
+  {
+   "id": "IGN-01",
+   "nom": "Le Coup d'essai",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "essai",
+     "anticipation": 0.6,
+     "actif": 0.2,
+     "recuperation": 1.3,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 5,
+       "largeur": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3
+  },
+  {
+   "id": "IGN-02",
+   "nom": "La Prise aux pinces",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "pinces",
+     "anticipation": 0.6,
+     "actif": 0.8,
+     "recuperation": 0.7,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 1.0,
+       "debut": 0.0,
+       "fin": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_min": 2.5
+  },
+  {
+   "id": "IGN-03",
+   "nom": "Le Fil de braise",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "balayage",
+     "anticipation": 0.65,
+     "actif": 0.25,
+     "recuperation": 0.9,
+     "suivi": 110,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.4,
+       "angle": 140
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_min": 1.5,
+   "dist_max": 4,
+   "interdit_apres": [
+    "IGN-08"
+   ]
+  },
+  {
+   "id": "IGN-04",
+   "nom": "La Trempe brutale",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "trempe",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.8,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 4.0,
+       "angle": 60
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "IGN-05",
+   "nom": "Le Rail de forge",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "levier",
+     "anticipation": 0.8,
+     "actif": 0.9,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 1.4,
+       "ancre": "point",
+       "point": [
+        -7,
+        2
+       ],
+       "rotation": 0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9,
+   "pression": 1.2
+  },
+  {
+   "id": "IGN-06",
+   "nom": "La Parade de l'artisan",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "garde",
+     "anticipation": 0.4,
+     "actif": 1.0,
+     "recuperation": 0.0,
+     "suivi": 60,
+     "volumes": [],
+     "garde": true
+    },
+    {
+     "nom": "riposte",
+     "anticipation": 0.35,
+     "actif": 0.15,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.0,
+       "angle": 90
+      }
+     ],
+     "si_touche": true
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6,
+   "pression": 0.5,
+   "dist_max": 3
+  },
+  {
+   "id": "IGN-07",
+   "nom": "Les Ébauches animées",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "finition",
+     "anticipation": 0.7,
+     "actif": 0.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.5,
+       "ancre": "joueur",
+       "debut": 1.2,
+       "fin": 1.6
+      }
+     ]
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14,
+   "dist_min": 4
+  },
+  {
+   "id": "IGN-08",
+   "nom": "La Pression du soufflet",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "soufflet",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.2,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 6,
+       "angle": 40
+      }
+     ]
+    },
+    {
+     "nom": "marteau",
+     "anticipation": 0.45,
+     "actif": 0.2,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "dx": -1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6,
+   "dist_min": 2,
+   "dist_max": 6,
+   "interdit_apres": [
+    "IGN-03"
+   ]
+  },
+  {
+   "id": "IGN-09",
+   "nom": "Le Cœur en fusion",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "noyau",
+     "anticipation": 0.8,
+     "actif": 1.8,
+     "recuperation": 2.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "point",
+       "point": [
+        -4,
+        0
+       ],
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "point",
+       "point": [
+        4,
+        3
+       ],
+       "debut": 0.6,
+       "fin": 1.0
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "point",
+       "point": [
+        4,
+        -3
+       ],
+       "debut": 1.2,
+       "fin": 1.6
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 18,
+   "pression": 3
+  }
+ ]
+}

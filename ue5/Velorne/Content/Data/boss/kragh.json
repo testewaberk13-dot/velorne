@@ -1,0 +1,321 @@
+{
+ "id": "003_kragh",
+ "nom": "Kragh l'Alpha blanc",
+ "ennemi": "boss_neige",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, A3). Noms, codes, phases et télégraphes conformes au dossier.",
+ "_non_programme": [
+  "glace : récupérations rallongées non branchées sur le sol de l'arène",
+  "rebond unique de KRG-04 non programmé"
+ ],
+ "pv_max": 2600,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.3,
+ "distance_ideale": 3.5,
+ "vitesse": 5.0,
+ "rotation": 260,
+ "horizon_prediction": 0.6,
+ "distance_prediction_max": 4.0,
+ "duree_transition": 2.2,
+ "seuils": [
+  0.6
+ ],
+ "patterns": [
+  {
+   "id": "KRG-01",
+   "nom": "Morsure d'arrêt",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "morsure",
+     "anticipation": 0.45,
+     "actif": 0.15,
+     "recuperation": 0.6,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 2.0,
+       "angle": 50
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 1.5,
+   "dist_max": 2.4,
+   "angle_max": 40
+  },
+  {
+   "id": "KRG-02",
+   "nom": "Balayage des griffes",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "griffes",
+     "anticipation": 0.5,
+     "actif": 0.2,
+     "recuperation": 0.7,
+     "suivi": 120,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.4,
+       "angle": 120
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 2,
+   "dist_max": 2.6,
+   "angle_max": 110
+  },
+  {
+   "id": "KRG-03",
+   "nom": "Charge du blizzard",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "charge",
+     "anticipation": 0.85,
+     "actif": 0.7,
+     "recuperation": 1.3,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.4,
+       "largeur": 1.6,
+       "suit_boss": true
+      }
+     ],
+     "avance": 8.0,
+     "viser_prediction": true,
+     "arret_obstacle": true,
+     "recup_obstacle": 1.0
+    }
+   ],
+   "poids": 2,
+   "cooldown": 5,
+   "dist_min": 5.5,
+   "angle_max": 60
+  },
+  {
+   "id": "KRG-04",
+   "nom": "Bond du prédateur",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "bond",
+     "anticipation": 0.7,
+     "actif": 0.35,
+     "recuperation": 1.1,
+     "suivi": 160,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.8,
+       "ancre": "prediction"
+      }
+     ],
+     "viser_prediction": true
+    }
+   ],
+   "poids": 2,
+   "cooldown": 4,
+   "dist_min": 2.5,
+   "dist_max": 7
+  },
+  {
+   "id": "KRG-05",
+   "nom": "Revers de queue",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "queue",
+     "anticipation": 0.45,
+     "actif": 0.2,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.6,
+       "angle": 170,
+       "rotation": 180
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 2,
+   "dist_max": 3,
+   "angle_min": 110
+  },
+  {
+   "id": "KRG-06",
+   "nom": "Feinte de retraite",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "recul",
+     "anticipation": 0.4,
+     "actif": 0.5,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "avance": -2.0
+    },
+    {
+     "nom": "bond_morsure",
+     "anticipation": 0.4,
+     "actif": 0.2,
+     "recuperation": 1.2,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 2.2,
+       "angle": 60
+      }
+     ],
+     "avance": 2.2
+    }
+   ],
+   "poids": 1,
+   "cooldown": 8,
+   "dist_max": 3,
+   "prerequis": [
+    "KRG-01"
+   ]
+  },
+  {
+   "id": "KRG-07",
+   "nom": "Hurlement de territoire",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "hurlement",
+     "anticipation": 0.9,
+     "actif": 0.4,
+     "recuperation": 1.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 4.0
+      }
+     ]
+    }
+   ],
+   "poids": 0.6,
+   "cooldown": 20,
+   "dist_min": 5
+  },
+  {
+   "id": "KRG-08",
+   "nom": "Dérapage des crocs",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "derapage",
+     "anticipation": 0.55,
+     "actif": 0.35,
+     "recuperation": 0.8,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 2.2,
+       "angle": 60,
+       "suit_boss": true
+      }
+     ],
+     "avance": 3.0,
+     "viser_prediction": true
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_min": 2.5,
+   "dist_max": 6,
+   "angle_max": 120
+  },
+  {
+   "id": "KRG-09",
+   "nom": "Chasse de l'Alpha",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "cercle",
+     "anticipation": 0.4,
+     "actif": 1.2,
+     "recuperation": 0.2,
+     "suivi": 0,
+     "volumes": []
+    },
+    {
+     "nom": "charge_courte",
+     "anticipation": 0.55,
+     "actif": 0.4,
+     "recuperation": 0.1,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.4,
+       "largeur": 1.6,
+       "suit_boss": true
+      }
+     ],
+     "avance": 4.0,
+     "viser_prediction": true
+    },
+    {
+     "nom": "morsure_finale",
+     "anticipation": 0.4,
+     "actif": 0.15,
+     "recuperation": 1.6,
+     "suivi": 120,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 2.0,
+       "angle": 60
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 14,
+   "pression": 3
+  }
+ ]
+}

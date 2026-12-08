@@ -1,0 +1,386 @@
+{
+ "id": "010_ssyrath",
+ "nom": "Ssyrath, reine-serpent",
+ "ennemi": "boss_jungle",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, B4). Noms, codes, phases et télégraphes conformes au dossier.",
+ "_non_programme": [
+  "corps posé (mur franchissable) et dégâts réduits sur le corps : à brancher côté Unreal",
+  "SSY-02 Regard de la reine : le test du regard (orientation caméra) se fait côté Unreal ; ici, zone en cône depuis la tête"
+ ],
+ "pv_max": 2800,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.4,
+ "distance_ideale": 3.4,
+ "vitesse": 3.6,
+ "rotation": 200,
+ "seuil_interruption": 80,
+ "duree_transition": 2.0,
+ "seuils": [
+  0.6
+ ],
+ "points_arene": [
+  [
+   7,
+   -5
+  ],
+  [
+   -7,
+   5
+  ]
+ ],
+ "patterns": [
+  {
+   "id": "SSY-01",
+   "nom": "Morsure éclair",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "morsure",
+     "anticipation": 0.45,
+     "actif": 0.15,
+     "recuperation": 0.8,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 3.2,
+       "largeur": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 3,
+   "cooldown": 1,
+   "dist_max": 3.8,
+   "angle_max": 50
+  },
+  {
+   "id": "SSY-02",
+   "nom": "Regard de la reine",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "trois_pulsations",
+     "anticipation": 0.6,
+     "actif": 0.9,
+     "recuperation": 0.2,
+     "suivi": 90,
+     "volumes": [],
+     "interruptible": true
+    },
+    {
+     "nom": "eclair_du_regard",
+     "anticipation": 0.4,
+     "actif": 0.2,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 40
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7,
+   "dist_min": 2.5,
+   "dist_max": 8,
+   "angle_max": 40
+  },
+  {
+   "id": "SSY-03",
+   "nom": "Balayage de queue",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "queue",
+     "anticipation": 0.55,
+     "actif": 0.25,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.4,
+       "angle": 200,
+       "rotation": 180
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 2,
+   "dist_max": 3.8,
+   "angle_min": 90
+  },
+  {
+   "id": "SSY-04",
+   "nom": "Frappe verticale",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "dressee",
+     "anticipation": 0.8,
+     "actif": 0.2,
+     "recuperation": 1.4,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "decalage": 3.0
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_min": 2,
+   "dist_max": 5
+  },
+  {
+   "id": "SSY-05",
+   "nom": "Anneau de constriction",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "enroulement",
+     "anticipation": 0.6,
+     "actif": 1.0,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": []
+    },
+    {
+     "nom": "serrage",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 2.6,
+       "rayon_int": 1.0,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9
+  },
+  {
+   "id": "SSY-06",
+   "nom": "Jet de venin",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "gorge_gonflee",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.7,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.8
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.2,
+       "decalage": 6,
+       "debut": 0.3,
+       "fin": 2.3
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_min": 3.5
+  },
+  {
+   "id": "SSY-07",
+   "nom": "Éventail toxique",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "eventail",
+     "anticipation": 0.6,
+     "actif": 0.9,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 8,
+       "largeur": 0.7,
+       "rotation": -30,
+       "debut": 0.0,
+       "fin": 0.2
+      },
+      {
+       "forme": "ligne",
+       "longueur": 8,
+       "largeur": 0.7,
+       "debut": 0.35,
+       "fin": 0.55
+      },
+      {
+       "forme": "ligne",
+       "longueur": 8,
+       "largeur": 0.7,
+       "rotation": 30,
+       "debut": 0.7,
+       "fin": 0.9
+      }
+     ],
+     "interruptible": true
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6,
+   "dist_min": 2.5,
+   "dist_max": 7,
+   "angle_max": 60
+  },
+  {
+   "id": "SSY-08",
+   "nom": "Retrait sous les feuilles",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "retrait",
+     "anticipation": 0.4,
+     "actif": 1.2,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 0
+    },
+    {
+     "nom": "embuscade",
+     "anticipation": 0.45,
+     "actif": 0.15,
+     "recuperation": 0.9,
+     "suivi": 140,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 3.4,
+       "largeur": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9
+  },
+  {
+   "id": "SSY-09",
+   "nom": "Marquage territorial",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "racines",
+     "anticipation": 0.7,
+     "actif": 0.3,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4,
+       "ancre": "joueur",
+       "dx": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "SSY-10",
+   "nom": "La reine défend son territoire",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "queue",
+     "anticipation": 0.55,
+     "actif": 0.25,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.4,
+       "angle": 200,
+       "rotation": 180
+      }
+     ]
+    },
+    {
+     "nom": "retrait",
+     "anticipation": 0.4,
+     "actif": 1.0,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 1
+    },
+    {
+     "nom": "venin",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 1.8,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  }
+ ]
+}

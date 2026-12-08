@@ -2,5 +2,7 @@ test_regles
 test_narratif
 test_magies
 test_armes
-references_godot.json
 test_apparence
+test_boss
+test_grakhul
+test_tous_boss

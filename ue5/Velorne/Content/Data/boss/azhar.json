@@ -1,0 +1,391 @@
+{
+ "id": "011_azhar",
+ "nom": "Azhar, djinn des mirages",
+ "ennemi": "boss_oasis",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, B5). Noms, codes, phases et télégraphes conformes au dossier. Noms v1.2 (refonte des doublons validée le 08/12/2026).",
+ "_non_programme": [
+  "lampe véridique (direction de la flamme) et puits de sel : rendu et interaction à faire côté Unreal ; les mensonges sont des volumes sans dégâts"
+ ],
+ "pv_max": 2700,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.5,
+ "distance_ideale": 5.0,
+ "vitesse": 2.6,
+ "rotation": 180,
+ "seuil_interruption": 80,
+ "duree_transition": 2.0,
+ "seuils": [
+  0.65
+ ],
+ "points_arene": [
+  [
+   8,
+   0
+  ],
+  [
+   -8,
+   0
+  ],
+  [
+   0,
+   8
+  ],
+  [
+   0,
+   -8
+  ],
+  [
+   6,
+   6
+  ]
+ ],
+ "patterns": [
+  {
+   "id": "AZH-01",
+   "nom": "Souffle de la lampe",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "souffle",
+     "anticipation": 0.55,
+     "actif": 0.4,
+     "recuperation": 0.7,
+     "suivi": 110,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 40
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 1.5,
+   "dist_min": 2.5
+  },
+  {
+   "id": "AZH-02",
+   "nom": "Parole double",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "premiere",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 0.2,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.7,
+       "rotation": -15
+      }
+     ]
+    },
+    {
+     "nom": "seconde",
+     "anticipation": 0.4,
+     "actif": 0.3,
+     "recuperation": 0.7,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.7,
+       "rotation": 15
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_min": 2.5,
+   "prerequis": [
+    "AZH-01"
+   ]
+  },
+  {
+   "id": "AZH-03",
+   "nom": "Retour à la lampe",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "tourbillon",
+     "anticipation": 0.6,
+     "actif": 0.2,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 0
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 5,
+   "pression": 0.4,
+   "dist_max": 3
+  },
+  {
+   "id": "AZH-04",
+   "nom": "Le scorpion qu'il raconte",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "recit",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 4,
+       "largeur": 0.8,
+       "ancre": "joueur",
+       "dx": -3
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "dist_min": 4
+  },
+  {
+   "id": "AZH-05",
+   "nom": "Rideau de sel",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "rideau",
+     "anticipation": 0.4,
+     "actif": 1.4,
+     "recuperation": 0.3,
+     "suivi": 0,
+     "volumes": []
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 12,
+   "pression": 0.3
+  },
+  {
+   "id": "AZH-06",
+   "nom": "Sillon menteur",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "sillons",
+     "anticipation": 0.6,
+     "actif": 0.4,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 6,
+       "largeur": 0.8,
+       "ancre": "joueur",
+       "dx": -3
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4
+  },
+  {
+   "id": "AZH-07",
+   "nom": "L'eau qu'il offre",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "points_d_eau",
+     "anticipation": 0.7,
+     "actif": 0.5,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 6,
+       "angle": 60,
+       "ancre": "joueur",
+       "dx": -3
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 7
+  },
+  {
+   "id": "AZH-08",
+   "nom": "Jugement de la lampe",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "charge",
+     "anticipation": 0.9,
+     "actif": 0.4,
+     "recuperation": 1.3,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 45
+      }
+     ],
+     "interruptible": true
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7,
+   "dist_min": 3.5
+  },
+  {
+   "id": "AZH-09",
+   "nom": "Les témoins de sable",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "temoins",
+     "anticipation": 0.6,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 40,
+       "mensonge": true,
+       "dy": 4
+      },
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 40,
+       "mensonge": true,
+       "dy": -4
+      }
+     ]
+    },
+    {
+     "nom": "vrai_souffle",
+     "anticipation": 0.45,
+     "actif": 0.4,
+     "recuperation": 0.8,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 7,
+       "angle": 40
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9
+  },
+  {
+   "id": "AZH-10",
+   "nom": "Le désert sans horizon",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "reapparition",
+     "anticipation": 0.5,
+     "actif": 0.2,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 2
+    },
+    {
+     "nom": "parole",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.7,
+       "rotation": -15
+      },
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 0.7,
+       "rotation": 15,
+       "mensonge": true
+      }
+     ]
+    },
+    {
+     "nom": "eau",
+     "anticipation": 0.6,
+     "actif": 0.5,
+     "recuperation": 1.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 6,
+       "angle": 60,
+       "ancre": "joueur",
+       "dx": -3
+      },
+      {
+       "forme": "cone",
+       "longueur": 6,
+       "angle": 60,
+       "ancre": "joueur",
+       "dx": -3,
+       "rotation": 90,
+       "mensonge": true
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  }
+ ]
+}

@@ -1,0 +1,348 @@
+{
+ "id": "002_zahrak",
+ "nom": "Sultan Zahrak",
+ "ennemi": "boss_sultan",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, A2). Noms, codes, phases et télégraphes conformes au dossier.",
+ "_non_programme": [
+  "écart du Sultan : approché par la distance idéale et les conditions de distance de ZAH-04 / ZAH-08",
+  "mirages et voile : volumes sans dégâts ou absence de volume ; le rendu des leurres est à faire côté Unreal",
+  "vent : direction fixe pour l'instant"
+ ],
+ "pv_max": 2600,
+ "min_lecture": 0.35,
+ "grace": 1.2,
+ "budget_pression": 3,
+ "respiration": 1.4,
+ "distance_ideale": 3.2,
+ "vitesse": 3.4,
+ "rotation": 200,
+ "duree_transition": 1.8,
+ "seuils": [
+  0.65
+ ],
+ "patterns": [
+  {
+   "id": "ZAH-01",
+   "nom": "Croissant de dune",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "croissant",
+     "anticipation": 0.5,
+     "actif": 0.2,
+     "recuperation": 0.7,
+     "suivi": 130,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 130
+      }
+     ]
+    }
+   ],
+   "poids": 3,
+   "cooldown": 1,
+   "dist_min": 1.8,
+   "dist_max": 4.2,
+   "angle_max": 90
+  },
+  {
+   "id": "ZAH-02",
+   "nom": "Double entaille des caravanes",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "premiere",
+     "anticipation": 0.5,
+     "actif": 0.2,
+     "recuperation": 0.25,
+     "suivi": 120,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.8,
+       "angle": 120,
+       "rotation": -20
+      }
+     ]
+    },
+    {
+     "nom": "pivot_seconde",
+     "anticipation": 0.4,
+     "actif": 0.2,
+     "recuperation": 0.8,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.8,
+       "angle": 120,
+       "rotation": 20
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_max": 3.6,
+   "angle_max": 90
+  },
+  {
+   "id": "ZAH-03",
+   "nom": "Pas du mirage",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "pas_oblique",
+     "anticipation": 0.35,
+     "actif": 0.3,
+     "recuperation": 0.2,
+     "suivi": 0,
+     "volumes": [],
+     "avance": 2.2
+    },
+    {
+     "nom": "coupe_courte",
+     "anticipation": 0.35,
+     "actif": 0.15,
+     "recuperation": 0.6,
+     "suivi": 120,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 2.0,
+       "angle": 90
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4,
+   "pression": 0.8
+  },
+  {
+   "id": "ZAH-04",
+   "nom": "Piqûre du scorpion",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "estoc_bas",
+     "anticipation": 0.45,
+     "actif": 0.15,
+     "recuperation": 1.2,
+     "suivi": 100,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 3.2,
+       "largeur": 0.6
+      }
+     ],
+     "avance": 0.8
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_max": 2.2
+  },
+  {
+   "id": "ZAH-05",
+   "nom": "Voile de sable",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "voile",
+     "anticipation": 0.4,
+     "actif": 1.4,
+     "recuperation": 0.3,
+     "suivi": 0,
+     "volumes": []
+    }
+   ],
+   "poids": 1,
+   "cooldown": 12,
+   "pression": 0.3,
+   "prerequis": [
+    "ZAH-03"
+   ]
+  },
+  {
+   "id": "ZAH-06",
+   "nom": "Lame enfouie",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "arrachement",
+     "anticipation": 0.7,
+     "actif": 0.25,
+     "recuperation": 1.0,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 4.5,
+       "angle": 50
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 5,
+   "dist_min": 2,
+   "dist_max": 5,
+   "angle_max": 60,
+   "interdit_apres": [
+    "ZAH-03"
+   ]
+  },
+  {
+   "id": "ZAH-07",
+   "nom": "Faux horizon",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "double",
+     "anticipation": 0.5,
+     "actif": 0.2,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 130,
+       "mensonge": true,
+       "dy": 2.5
+      }
+     ]
+    },
+    {
+     "nom": "coupe_reelle",
+     "anticipation": 0.4,
+     "actif": 0.2,
+     "recuperation": 0.8,
+     "suivi": 90,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.0,
+       "angle": 130
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 7,
+   "prerequis": [
+    "ZAH-03"
+   ]
+  },
+  {
+   "id": "ZAH-08",
+   "nom": "Sentence du Sultan",
+   "phases": [
+    1,
+    2
+   ],
+   "temps": [
+    {
+     "nom": "sabre_leve",
+     "anticipation": 0.8,
+     "actif": 0.25,
+     "recuperation": 1.4,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.6,
+       "angle": 110
+      }
+     ],
+     "avance": 2.0,
+     "interruptible": true
+    }
+   ],
+   "poids": 2,
+   "cooldown": 5,
+   "dist_min": 4.5,
+   "interdit_apres": [
+    "ZAH-06"
+   ]
+  },
+  {
+   "id": "ZAH-09",
+   "nom": "Le désert reprend son dû",
+   "phases": [
+    2
+   ],
+   "temps": [
+    {
+     "nom": "silence_du_vent",
+     "anticipation": 0.9,
+     "actif": 1.8,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 1.0,
+       "ancre": "joueur",
+       "dx": -7,
+       "debut": 0.0,
+       "fin": 0.6
+      },
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 1.0,
+       "ancre": "joueur",
+       "dx": -7,
+       "dy": 2.5,
+       "debut": 0.9,
+       "fin": 1.5
+      }
+     ]
+    },
+    {
+     "nom": "sentence",
+     "anticipation": 0.5,
+     "actif": 0.25,
+     "recuperation": 1.6,
+     "suivi": 80,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 3.6,
+       "angle": 110
+      }
+     ],
+     "avance": 2.0
+    }
+   ],
+   "poids": 1,
+   "cooldown": 18,
+   "pression": 3
+  }
+ ]
+}

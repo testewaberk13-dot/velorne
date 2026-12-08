@@ -20,6 +20,11 @@ struct VolumeDef {
 	double Longueur = 0, Largeur = 0, Angle = 0, Rayon = 0, RayonInt = 0, Decalage = 0;
 	double Debut = 0, Fin = 0;        // relatifs au début du temps actif ; Fin peut dépasser l'actif (zone persistante)
 	bool SuitBoss = false;            // le volume suit le corps du boss pendant l'actif (charge, poussée)
+	std::string Ancre = "boss";       // "boss", "joueur" (position au début de l'anticipation), "prediction" (Kragh), "point"
+	Vec2 Point;                       // ancre "point" : position fixe dans l'arène
+	double Dx = 0, Dy = 0;            // décalage dans le repère du boss (avant, gauche) après l'ancre
+	double Rotation = 0;              // rotation de la direction (degrés), pour les éventails et les croix
+	bool Mensonge = false;            // télégraphe mensonger (Azhar) : visible, sans dégâts
 };
 
 struct TempsDef {
@@ -34,6 +39,8 @@ struct TempsDef {
 	bool ArretObstacle = false;        // une charge s'arrête sur un obstacle de l'arène
 	double RecupObstacle = 0;          // récupération ajoutée quand la charge heurte un obstacle
 	std::string Branche;               // temps d'une branche (feinte) : une seule branche est jouée
+	bool ViserPrediction = false;      // l'anticipation vise la position prédite du joueur (Kragh)
+	int Teleport = -1;                 // au début de l'actif, le boss réapparaît au point d'arène indiqué (Azhar)
 	std::vector<VolumeDef> Volumes;
 };
 
@@ -77,6 +84,8 @@ struct BossDef {
 		std::vector<int> PhasesContre; std::string PatternContre;
 	} Garde;
 	double RayonBorne = 0.6;
+	double HorizonPrediction = 0.6, DistancePredictionMax = 4.0;   // lecture de fuite (Kragh)
+	std::vector<Vec2> PointsArene;   // points fixes de l'arène (téléportations, ancres)
 	bool Load(const Json& j, std::string* erreur);   // vérifie aussi les règles d'équité
 	const PatternDef* Trouver(const std::string& id) const;
 };
@@ -92,7 +101,7 @@ struct VolumeActif {
 
 struct Evenement { double T; std::string Type, Pattern; };
 
-struct VueJoueur { Vec2 Pos; double Rayon = 0.4; bool SeReleve = false; };
+struct VueJoueur { Vec2 Pos; Vec2 Vel; double Rayon = 0.4; bool SeReleve = false; };   // Vel : vitesse observable (m/s)
 
 bool Contient(const VolumeActif& v, const Vec2& p, double rayon);
 
@@ -154,7 +163,8 @@ private:
 	double RayonObstacle = 0.5;
 	bool GardeFermee() const;
 	void Lancer(const PatternDef* p, const VueJoueur& j);
-	Vec2 PosJoueurAuChoix;
+	Vec2 PosJoueurAuChoix, PosJoueurAnticipation;
+	Vec2 Prediction(const VueJoueur& j) const;
 	std::vector<std::string> Derniers;       // mémoire des trois derniers patterns
 	std::vector<std::string> Vus;
 	std::vector<std::pair<std::string, double>> Recharges;

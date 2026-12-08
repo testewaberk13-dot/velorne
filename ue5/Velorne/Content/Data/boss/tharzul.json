@@ -1,0 +1,447 @@
+{
+ "id": "DR-03_tharzul",
+ "nom": "Tharz'ul, le Briseur des cieux",
+ "ennemi": "boss_tharzul",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, D3). Règle commune des dragons : annonce d'au moins 0,9 s (min_lecture). Phases à 66 et 33 % (décision du 08/12/2026). Graphie Tharz'ul (décision du 08/12/2026).",
+ "_non_programme": [
+  "paratonnerres (protection, cible de P09), charge statique du joueur immobile, plateformes chargées, nuée basse : mécaniques d'arène à brancher côté Unreal",
+  "vent tournant de la phase III : force à brancher, jamais vers le vide"
+ ],
+ "pv_max": 175000,
+ "distance_ideale": 7.0,
+ "vitesse": 4.0,
+ "rotation": 120,
+ "min_lecture": 0.9,
+ "grace": 1.5,
+ "budget_pression": 3,
+ "respiration": 1.8,
+ "seuil_interruption": 200,
+ "duree_transition": 2.5,
+ "seuils": [
+  0.66,
+  0.33
+ ],
+ "points_arene": [
+  [
+   8,
+   6
+  ]
+ ],
+ "patterns": [
+  {
+   "id": "DR-03-P01",
+   "nom": "Foudre de poursuite",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "marques",
+     "anticipation": 1.0,
+     "actif": 1.0,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "dx": 1.5,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "dy": -1.8,
+       "debut": 0.35,
+       "fin": 0.65
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "dy": 1.8,
+       "debut": 0.7,
+       "fin": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 3
+  },
+  {
+   "id": "DR-03-P02",
+   "nom": "Nuée basse",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "nuage",
+     "anticipation": 1.0,
+     "actif": 2.5,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "joueur",
+       "debut": 1.8,
+       "fin": 2.1
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8
+  },
+  {
+   "id": "DR-03-P03",
+   "nom": "Charge des nuées",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "passage_haut",
+     "anticipation": 1.0,
+     "actif": 0.5,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": 9
+    },
+    {
+     "nom": "passage_bas",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 0.1,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": -9
+    },
+    {
+     "nom": "passage_haut_final",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 1.4,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": 9
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8,
+   "dist_min": 5
+  },
+  {
+   "id": "DR-03-P04",
+   "nom": "Orage suspendu",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "plateformes",
+     "anticipation": 1.0,
+     "actif": 1.0,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "point",
+       "point": [
+        6,
+        4
+       ],
+       "debut": 0.6,
+       "fin": 1.0
+      },
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "point",
+       "point": [
+        -6,
+        -4
+       ],
+       "debut": 0.6,
+       "fin": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9
+  },
+  {
+   "id": "DR-03-P05",
+   "nom": "Serres du tonnerre",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "serre",
+     "anticipation": 1.0,
+     "actif": 0.3,
+     "recuperation": 1.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.0,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4
+  },
+  {
+   "id": "DR-03-P06",
+   "nom": "Éclair en chaîne",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "chaine",
+     "anticipation": 1.0,
+     "actif": 1.0,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 1.0,
+       "ancre": "point",
+       "point": [
+        6,
+        4
+       ],
+       "rotation": 180,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "ligne",
+       "longueur": 10,
+       "largeur": 1.0,
+       "ancre": "point",
+       "point": [
+        -4,
+        4
+       ],
+       "rotation": -90,
+       "debut": 0.4,
+       "fin": 0.7
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6
+  },
+  {
+   "id": "DR-03-P07",
+   "nom": "Anneau de cisaillement",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "anneau",
+     "anticipation": 1.1,
+     "actif": 1.0,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 9,
+       "rayon_int": 6.5,
+       "debut": 0.4,
+       "fin": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "DR-03-P08",
+   "nom": "Plongeon de nuage",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "disparition",
+     "anticipation": 0.9,
+     "actif": 1.0,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 0
+    },
+    {
+     "nom": "sortie",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 1.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": 9
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8
+  },
+  {
+   "id": "DR-03-P09",
+   "nom": "Cœur d'orage",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "boule",
+     "anticipation": 1.0,
+     "actif": 1.2,
+     "recuperation": 2.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "joueur",
+       "dx": 1.0,
+       "debut": 0.8,
+       "fin": 1.2
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 14,
+   "pression": 2
+  },
+  {
+   "id": "DR-03-P10",
+   "nom": "Briseur des cieux",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "marques",
+     "anticipation": 0.9,
+     "actif": 1.0,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.6,
+       "ancre": "joueur",
+       "dx": 2,
+       "debut": 0.4,
+       "fin": 0.7
+      }
+     ]
+    },
+    {
+     "nom": "nuee",
+     "anticipation": 0.9,
+     "actif": 1.2,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "joueur",
+       "debut": 0.8,
+       "fin": 1.1
+      }
+     ]
+    },
+    {
+     "nom": "charge",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 2.0,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": 9
+    }
+   ],
+   "poids": 1,
+   "cooldown": 18,
+   "pression": 3
+  }
+ ]
+}

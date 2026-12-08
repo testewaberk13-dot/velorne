@@ -1,0 +1,520 @@
+{
+ "id": "017_seraphel",
+ "nom": "Séraphel, gardien des îles d'Aether",
+ "ennemi": "boss_aether",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E2). Boss central : mystères intouchables, aucune révélation dans les données.",
+ "_non_programme": [
+  "cadran (aiguille qui annonce l'étape suivante), trois hauteurs de plateformes, passerelles et pendule : géométrie d'arène à brancher ; les secteurs sont modélisés en cônes depuis le centre",
+  "gardien d'Aether et golem rempart : temps interruptibles et zones ; acteurs à faire côté Unreal"
+ ],
+ "pv_max": 4200,
+ "min_lecture": 0.4,
+ "grace": 1.4,
+ "budget_pression": 3,
+ "respiration": 1.7,
+ "distance_ideale": 4.5,
+ "vitesse": 3.0,
+ "rotation": 150,
+ "seuil_interruption": 140,
+ "duree_transition": 2.4,
+ "seuils": [
+  0.7,
+  0.36
+ ],
+ "patterns": [
+  {
+   "id": "SER-01",
+   "nom": "Descente du gardien",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "descente",
+     "anticipation": 0.8,
+     "actif": 0.3,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur"
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3
+  },
+  {
+   "id": "SER-02",
+   "nom": "Pendule du cadran",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "pendule",
+     "anticipation": 0.9,
+     "actif": 2.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 9,
+       "angle": 40,
+       "ancre": "point",
+       "point": [
+        0,
+        9
+       ],
+       "rotation": -90,
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "arc",
+       "longueur": 9,
+       "angle": 40,
+       "ancre": "point",
+       "point": [
+        0,
+        9
+       ],
+       "rotation": -90,
+       "debut": 1.2,
+       "fin": 1.6
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8
+  },
+  {
+   "id": "SER-03",
+   "nom": "Aiguille inversée",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "secteurs",
+     "anticipation": 0.8,
+     "actif": 1.5,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 90,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 0,
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 90,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": -90,
+       "debut": 0.5,
+       "fin": 0.9
+      },
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 90,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 180,
+       "debut": 1.0,
+       "fin": 1.4
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6
+  },
+  {
+   "id": "SER-04",
+   "nom": "Passerelle orbitale",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "pivot",
+     "anticipation": 0.6,
+     "actif": 1.2,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": []
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 12,
+   "pression": 0.4
+  },
+  {
+   "id": "SER-05",
+   "nom": "Gardien éveillé",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "ancre",
+     "anticipation": 0.7,
+     "actif": 1.0,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [],
+     "interruptible": true
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14,
+   "pression": 0.5
+  },
+  {
+   "id": "SER-06",
+   "nom": "Golem céleste, rempart",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "rempart",
+     "anticipation": 0.7,
+     "actif": 1.5,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 6,
+       "largeur": 1.0,
+       "ancre": "joueur",
+       "dx": -3,
+       "rotation": 90
+      }
+     ]
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 12
+  },
+  {
+   "id": "SER-07",
+   "nom": "Trois hauteurs",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "haute",
+     "anticipation": 0.7,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "point",
+       "point": [
+        6,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "mediane",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "basse",
+     "anticipation": 0.5,
+     "actif": 0.3,
+     "recuperation": 1.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 3.0,
+       "ancre": "point",
+       "point": [
+        -6,
+        0
+       ]
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 8
+  },
+  {
+   "id": "SER-08",
+   "nom": "Horloge arrêtée",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "arret",
+     "anticipation": 1.0,
+     "actif": 0.5,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 90,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 45
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9
+  },
+  {
+   "id": "SER-09",
+   "nom": "Chute des dalles",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "dalles",
+     "anticipation": 0.9,
+     "actif": 0.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.8,
+       "ancre": "joueur",
+       "dx": 1
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.8,
+       "ancre": "joueur",
+       "dx": -2,
+       "dy": 2
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 8
+  },
+  {
+   "id": "SER-10",
+   "nom": "Ordre des quatre ancres",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "ancres",
+     "anticipation": 0.8,
+     "actif": 1.6,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 2.4,
+       "rayon_int": 1.2,
+       "ancre": "point",
+       "point": [
+        6,
+        6
+       ],
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "anneau",
+       "rayon": 2.4,
+       "rayon_int": 1.2,
+       "ancre": "point",
+       "point": [
+        -6,
+        6
+       ],
+       "debut": 0.4,
+       "fin": 0.7
+      },
+      {
+       "forme": "anneau",
+       "rayon": 2.4,
+       "rayon_int": 1.2,
+       "ancre": "point",
+       "point": [
+        -6,
+        -6
+       ],
+       "debut": 0.8,
+       "fin": 1.1
+      },
+      {
+       "forme": "anneau",
+       "rayon": 2.4,
+       "rayon_int": 1.2,
+       "ancre": "point",
+       "point": [
+        6,
+        -6
+       ],
+       "debut": 1.2,
+       "fin": 1.5
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "SER-11",
+   "nom": "Garde céleste",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "bouclier",
+     "anticipation": 0.5,
+     "actif": 1.6,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [],
+     "garde": true
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 12,
+   "pression": 0.4
+  },
+  {
+   "id": "SER-12",
+   "nom": "Dernière veille",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "descente",
+     "anticipation": 0.7,
+     "actif": 0.3,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.2,
+       "ancre": "joueur"
+      }
+     ]
+    },
+    {
+     "nom": "aiguille",
+     "anticipation": 0.6,
+     "actif": 0.5,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 9,
+       "angle": 90,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "rotation": 90
+      }
+     ]
+    },
+    {
+     "nom": "ancre",
+     "anticipation": 0.6,
+     "actif": 0.6,
+     "recuperation": 2.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 2.4,
+       "rayon_int": 1.2,
+       "ancre": "point",
+       "point": [
+        6,
+        6
+       ]
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  }
+ ]
+}

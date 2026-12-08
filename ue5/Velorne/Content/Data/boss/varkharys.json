@@ -1,0 +1,405 @@
+{
+ "id": "DR-01_varkharys",
+ "nom": "Varkharys, le Dévoreur de soleils",
+ "ennemi": "boss_varkharys",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, D1). Règle commune des dragons : annonce d'au moins 0,9 s (min_lecture). Phases à 66 et 33 % (décision du 08/12/2026).",
+ "_non_programme": [
+  "soleil captif (ombres mobiles des piliers qui protègent de la lumière) et sol brûlant persistant : à brancher côté Unreal",
+  "moments de lucidité de la phase III : respirations normales pour l'instant"
+ ],
+ "pv_max": 150000,
+ "distance_ideale": 6.0,
+ "vitesse": 4.0,
+ "rotation": 120,
+ "min_lecture": 0.9,
+ "grace": 1.5,
+ "budget_pression": 3,
+ "respiration": 1.8,
+ "seuil_interruption": 200,
+ "duree_transition": 2.5,
+ "seuils": [
+  0.66,
+  0.33
+ ],
+ "patterns": [
+  {
+   "id": "DR-01-P01",
+   "nom": "Souffle solaire",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "gorge",
+     "anticipation": 1.0,
+     "actif": 0.6,
+     "recuperation": 1.0,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 10,
+       "angle": 60
+      }
+     ]
+    }
+   ],
+   "poids": 2.5,
+   "cooldown": 3,
+   "angle_max": 60
+  },
+  {
+   "id": "DR-01-P02",
+   "nom": "Plongée du zénith",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "ombre",
+     "anticipation": 1.1,
+     "actif": 0.5,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": 10
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6,
+   "dist_min": 6
+  },
+  {
+   "id": "DR-01-P03",
+   "nom": "Ailes de fournaise",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "membranes",
+     "anticipation": 0.9,
+     "actif": 0.3,
+     "recuperation": 0.9,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "arc",
+       "longueur": 4.0,
+       "angle": 80,
+       "rotation": 90
+      },
+      {
+       "forme": "arc",
+       "longueur": 4.0,
+       "angle": 80,
+       "rotation": -90
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3,
+   "dist_max": 5,
+   "angle_min": 40
+  },
+  {
+   "id": "DR-01-P04",
+   "nom": "Éclipse ardente",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "foyers",
+     "anticipation": 1.0,
+     "actif": 1.6,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.6,
+       "ancre": "joueur",
+       "dx": 2,
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.6,
+       "ancre": "joueur",
+       "dy": -2.5,
+       "debut": 0.6,
+       "fin": 1.0
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.6,
+       "ancre": "joueur",
+       "dy": 2.5,
+       "debut": 1.2,
+       "fin": 1.6
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7
+  },
+  {
+   "id": "DR-01-P05",
+   "nom": "Griffe du levant",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "vol_bas",
+     "anticipation": 0.9,
+     "actif": 0.6,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true,
+       "dy": 1.5
+      }
+     ],
+     "avance": 9
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 5,
+   "dist_min": 4
+  },
+  {
+   "id": "DR-01-P06",
+   "nom": "Pluie de braises",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "braises",
+     "anticipation": 0.9,
+     "actif": 1.0,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.4,
+       "ancre": "joueur",
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.4,
+       "ancre": "joueur",
+       "dx": 2.5,
+       "debut": 0.3,
+       "fin": 0.6
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.4,
+       "ancre": "joueur",
+       "dy": 2.5,
+       "debut": 0.6,
+       "fin": 0.9
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 4
+  },
+  {
+   "id": "DR-01-P07",
+   "nom": "Rayon du zénith",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "rayon",
+     "anticipation": 1.0,
+     "actif": 1.2,
+     "recuperation": 1.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 1.2,
+       "rotation": -40,
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 1.2,
+       "debut": 0.4,
+       "fin": 0.8
+      },
+      {
+       "forme": "ligne",
+       "longueur": 14,
+       "largeur": 1.2,
+       "rotation": 40,
+       "debut": 0.8,
+       "fin": 1.2
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6,
+   "angle_max": 60
+  },
+  {
+   "id": "DR-01-P08",
+   "nom": "Cercle de chaleur",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "anneau",
+     "anticipation": 1.1,
+     "actif": 1.0,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 9,
+       "rayon_int": 6.5,
+       "debut": 0.4,
+       "fin": 1.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "DR-01-P09",
+   "nom": "Cœur solaire",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "plaques",
+     "anticipation": 1.0,
+     "actif": 0.5,
+     "recuperation": 2.4,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 8.0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 14,
+   "pression": 2
+  },
+  {
+   "id": "DR-01-P10",
+   "nom": "Dernier zénith",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "souffle",
+     "anticipation": 1.0,
+     "actif": 0.6,
+     "recuperation": 0.2,
+     "suivi": 60,
+     "volumes": [
+      {
+       "forme": "cone",
+       "longueur": 10,
+       "angle": 60
+      }
+     ]
+    },
+    {
+     "nom": "pique",
+     "anticipation": 0.9,
+     "actif": 0.5,
+     "recuperation": 0.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 1.6,
+       "largeur": 3.0,
+       "suit_boss": true
+      }
+     ],
+     "avance": 9
+    },
+    {
+     "nom": "eclipse",
+     "anticipation": 0.9,
+     "actif": 1.2,
+     "recuperation": 2.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.6,
+       "ancre": "joueur",
+       "debut": 0.0,
+       "fin": 0.4
+      },
+      {
+       "forme": "cercle",
+       "rayon": 2.6,
+       "ancre": "joueur",
+       "dx": 2.5,
+       "debut": 0.7,
+       "fin": 1.1
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 18,
+   "pression": 3
+  }
+ ]
+}

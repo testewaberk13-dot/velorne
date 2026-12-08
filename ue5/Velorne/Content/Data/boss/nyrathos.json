@@ -1,0 +1,494 @@
+{
+ "id": "018_nyrathos",
+ "nom": "Nyrathos, rejeton de Nyx",
+ "ennemi": "boss_corrompues",
+ "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E3). Boss central : mystères intouchables, aucune révélation dans les données.",
+ "_non_programme": [
+  "module Foyers (foyers qui grandissent par paliers, plafonds, zone saine garantie, nœuds destructibles) : à programmer ; les foyers sont modélisés comme points fixes",
+  "cultistes et horreur : zones et temps interruptibles ; acteurs à faire côté Unreal"
+ ],
+ "pv_max": 4300,
+ "min_lecture": 0.4,
+ "grace": 1.4,
+ "budget_pression": 3,
+ "respiration": 1.7,
+ "distance_ideale": 4.0,
+ "vitesse": 2.4,
+ "rotation": 130,
+ "seuil_interruption": 140,
+ "duree_transition": 2.4,
+ "seuils": [
+  0.7,
+  0.38
+ ],
+ "points_arene": [
+  [
+   3,
+   -6
+  ]
+ ],
+ "patterns": [
+  {
+   "id": "NYR-01",
+   "nom": "Racine chercheuse",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "racine",
+     "anticipation": 0.7,
+     "actif": 0.4,
+     "recuperation": 0.7,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 9,
+       "largeur": 1.0,
+       "ancre": "point",
+       "point": [
+        -6,
+        -4
+       ],
+       "rotation": 30
+      }
+     ]
+    }
+   ],
+   "poids": 2,
+   "cooldown": 3
+  },
+  {
+   "id": "NYR-02",
+   "nom": "Pulsation du sceau",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "pulsation",
+     "anticipation": 0.8,
+     "actif": 1.2,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 3,
+       "rayon_int": 2,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "anneau",
+       "rayon": 5,
+       "rayon_int": 4,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "debut": 0.4,
+       "fin": 0.7
+      },
+      {
+       "forme": "anneau",
+       "rayon": 7,
+       "rayon_int": 6,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ],
+       "debut": 0.8,
+       "fin": 1.1
+      }
+     ]
+    }
+   ],
+   "poids": 1.5,
+   "cooldown": 6
+  },
+  {
+   "id": "NYR-03",
+   "nom": "Terre affamée",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "fissure",
+     "anticipation": 0.7,
+     "actif": 1.4,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4,
+       "ancre": "joueur",
+       "debut": 0.3,
+       "fin": 1.4
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 7
+  },
+  {
+   "id": "NYR-04",
+   "nom": "Racines en arche",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "arche",
+     "anticipation": 0.7,
+     "actif": 0.8,
+     "recuperation": 0.8,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 5,
+       "largeur": 1.0,
+       "ancre": "joueur",
+       "dx": -2.5,
+       "dy": 1.2,
+       "debut": 0.0,
+       "fin": 0.3
+      },
+      {
+       "forme": "ligne",
+       "longueur": 5,
+       "largeur": 1.0,
+       "ancre": "joueur",
+       "dx": -2.5,
+       "dy": -1.2,
+       "debut": 0.5,
+       "fin": 0.8
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 5
+  },
+  {
+   "id": "NYR-05",
+   "nom": "Sève noire",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "seve",
+     "anticipation": 0.8,
+     "actif": 1.0,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 1.3,
+       "ancre": "joueur",
+       "dx": 1.5,
+       "debut": 0.0,
+       "fin": 2.0
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.3,
+       "ancre": "joueur",
+       "dy": 2,
+       "debut": 0.3,
+       "fin": 2.3
+      },
+      {
+       "forme": "cercle",
+       "rayon": 1.3,
+       "ancre": "joueur",
+       "dy": -2,
+       "debut": 0.6,
+       "fin": 2.6
+      }
+     ]
+    }
+   ],
+   "poids": 1.2,
+   "cooldown": 6,
+   "dist_min": 3
+  },
+  {
+   "id": "NYR-06",
+   "nom": "Cultistes du bastion",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "canalisation",
+     "anticipation": 0.7,
+     "actif": 1.4,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": [],
+     "interruptible": true
+    }
+   ],
+   "poids": 0.8,
+   "cooldown": 14,
+   "pression": 0.5
+  },
+  {
+   "id": "NYR-07",
+   "nom": "Horreur corrompue",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "rugissement",
+     "anticipation": 0.8,
+     "actif": 0.6,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 8,
+       "largeur": 1.6,
+       "ancre": "joueur",
+       "dx": -7
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 10
+  },
+  {
+   "id": "NYR-08",
+   "nom": "Nœud de corruption",
+   "phases": [
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "condensation",
+     "anticipation": 0.6,
+     "actif": 1.6,
+     "recuperation": 0.4,
+     "suivi": 0,
+     "volumes": []
+    }
+   ],
+   "poids": 0.7,
+   "cooldown": 14,
+   "pression": 0.3
+  },
+  {
+   "id": "NYR-09",
+   "nom": "Cercle qui s'agrandit",
+   "phases": [
+    1,
+    2,
+    3
+   ],
+   "temps": [
+    {
+     "nom": "paliers",
+     "anticipation": 0.8,
+     "actif": 1.2,
+     "recuperation": 0.6,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.0,
+       "ancre": "point",
+       "point": [
+        5,
+        5
+       ],
+       "debut": 0.0,
+       "fin": 1.2
+      },
+      {
+       "forme": "cercle",
+       "rayon": 3.2,
+       "ancre": "point",
+       "point": [
+        5,
+        5
+       ],
+       "debut": 0.6,
+       "fin": 1.2
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 8
+  },
+  {
+   "id": "NYR-10",
+   "nom": "Noyau sous la terre",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "enfoncement",
+     "anticipation": 0.7,
+     "actif": 1.0,
+     "recuperation": 0.0,
+     "suivi": 0,
+     "volumes": [],
+     "teleport": 0
+    },
+    {
+     "nom": "sortie",
+     "anticipation": 0.8,
+     "actif": 0.3,
+     "recuperation": 1.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "cercle",
+       "rayon": 2.4
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 9
+  },
+  {
+   "id": "NYR-11",
+   "nom": "Graine noire",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "contractions",
+     "anticipation": 0.9,
+     "actif": 1.2,
+     "recuperation": 2.2,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 0.9,
+       "ancre": "point",
+       "point": [
+        7,
+        0
+       ],
+       "rotation": 180
+      },
+      {
+       "forme": "ligne",
+       "longueur": 7,
+       "largeur": 0.9,
+       "ancre": "point",
+       "point": [
+        -7,
+        0
+       ],
+       "rotation": 0
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 14,
+   "pression": 2
+  },
+  {
+   "id": "NYR-12",
+   "nom": "La terre se souvient",
+   "phases": [
+    3
+   ],
+   "temps": [
+    {
+     "nom": "pulsation",
+     "anticipation": 0.7,
+     "actif": 0.8,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "anneau",
+       "rayon": 4,
+       "rayon_int": 3,
+       "ancre": "point",
+       "point": [
+        0,
+        0
+       ]
+      }
+     ]
+    },
+    {
+     "nom": "arche",
+     "anticipation": 0.6,
+     "actif": 0.6,
+     "recuperation": 0.1,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 5,
+       "largeur": 1.0,
+       "ancre": "joueur",
+       "dx": -2.5
+      }
+     ]
+    },
+    {
+     "nom": "horreur",
+     "anticipation": 0.6,
+     "actif": 0.5,
+     "recuperation": 2.0,
+     "suivi": 0,
+     "volumes": [
+      {
+       "forme": "ligne",
+       "longueur": 8,
+       "largeur": 1.6,
+       "ancre": "joueur",
+       "dx": -7
+      }
+     ]
+    }
+   ],
+   "poids": 1,
+   "cooldown": 16,
+   "pression": 3
+  }
+ ]
+}
