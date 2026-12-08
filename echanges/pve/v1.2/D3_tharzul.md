@@ -2,7 +2,7 @@
 
 **Graphie :** « Tharz'ul » (document des dragons, apostrophe choisie le 2 décembre). Les fiches v0.2 écrivent « Tharzul ». Le code DR-03 est conservé. **À harmoniser.**
 
-**Langage de combat :** la **mémoire de la foudre**. Là où la foudre est tombée, elle laisse un paratonnerre, qui protège pendant un temps. Le joueur qui reste immobile attire la foudre. Tharz'ul ne vise jamais là où le joueur va : il frappe là où le joueur **était** et là où il **reste**.
+**Langage de combat :** la **mémoire de la foudre**. Là où la foudre est tombée, elle laisse un paratonnerre, qui protège pendant un temps. Le joueur qui reste immobile attire la foudre. Tharz'ul ne vise jamais là où le joueur va (prédiction réservée à Kragh), ni là où il était (positions passées réservées à l'Oracle enfoui, ORA-04). Il frappe **là où le joueur reste**, et autour de lui.
 
 **Introduction (PROPOSITION v1.2) :** sur l'île noire au-dessus des nuages, le vent d'Aether hurle. La tempête qui coupe les routes aériennes (Bible 16.24), c'est lui. Un éclair frappe un pont naturel et y laisse une tige lumineuse qui grésille : un paratonnerre. Tharz'ul sort des nuages, se pose sur un piton et rugit vers le ciel, encore et encore, sans raison visible. Sa folie.
 
@@ -18,16 +18,16 @@ Implémentation : des acteurs `Paratonnerre` avec une durée de vie et un rayon 
 ## Patterns
 
 ### DR-03-P01 — Foudre de poursuite
-1. **Identité :** trois marques au sol, frappées dans l'ordre, **sur le chemin que le joueur vient de parcourir**.
+1. **Identité :** trois marques au sol autour du joueur, frappées dans l'ordre.
 2. **Déclenchement :** joueur en mouvement.
-3. **Comportement :** trois marques sont posées sur les dernières positions du joueur, puis frappées dans l'ordre (v0.2 : les marques restent jusqu'à l'impact).
+3. **Comportement :** trois marques sont posées autour de la position du joueur au moment de l'annonce, puis frappées dans l'ordre (v0.2 : les marques restent jusqu'à l'impact).
 4. **Télégraphie :** les marques au sol. Annonce bleue.
 5. **Zone :** trois cercles.
 6. **Conséquences :** dégâts élevés. Chaque impact laisse un paratonnerre.
 7. **Contre-jeu :** continuer en courbe, sans revenir sur une marque (v0.2).
-8. **Variantes :** ce pattern remplace l'idée d'éclairs « qui visent là où le héros va », réservée à Kragh (D0.4).
+8. **Variantes :** il remplace l'idée d'éclairs « qui visent là où le héros va », réservée à Kragh (D0.4). Les impacts laissent trois paratonnerres : le joueur sait où il sera protégé ensuite.
 9. **Enchaînements :** premier temps de P10.
-10. **Implémentation UE5 :** historique des positions du joueur (trace courte, sans prédiction). Volumes `point_differe`.
+10. **Implémentation UE5 :** trois volumes `point_differe` posés à l'annonce, sans prédiction ni historique.
 
 ### DR-03-P02 — Rafale de rupture
 1. **Identité :** un battement d'ailes et un couloir de vent latéral.
@@ -147,5 +147,5 @@ Implémentation : des acteurs `Paratonnerre` avec une durée de vie et un rayon 
 
 **À ARBITRER :**
 - la graphie du nom ;
-- la foudre sur les positions passées ;
+- les marques de P01 qui deviennent des paratonnerres ;
 - la brèche de P07 placée sur le dernier paratonnerre.
