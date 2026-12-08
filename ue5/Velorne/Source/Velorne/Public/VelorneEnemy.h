@@ -18,6 +18,12 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Velorne") FString ProfileKind;
 	/** Rayon de la zone sûre autour d'un point (village) : aucune poursuite dedans. */
 	TFunction<bool(const FVector&)> SafeZone;
+	/** En alerte ou en combat (le calme n'est pas revenu). */
+	bool IsAlerted() const { return Brain.St != velorne::EnemyBrain::S::Patrol && Brain.St != velorne::EnemyBrain::S::Dead; }
+	/** Nom affiché à la place de celui de la fiche (chef de traque). */
+	FString NameOverride;
+	/** Multiplicateur des PV de la fiche (chef de traque : × 6). */
+	float HpMult = 1.f;
 
 protected:
 	virtual void BeginPlay() override;

@@ -26,6 +26,8 @@ public:
 	/** Visible et joignable (un habitant endormi chez lui ne l'est pas). */
 	bool bShown = true;
 	void Talk();
+	/** Action propre (tableau des primes, voyageur…) à la place de la conversation de la saga. */
+	TFunction<void()> OnTalk;
 	/** Routine d'un habitant (vie.json) : à partir de l'heure H, rejoindre le point (cm) et y faire l'action (sleep, work, sit, chat). */
 	struct FSched { float Hour; FVector2D Target; FString Action; };
 	TArray<FSched> Schedule;

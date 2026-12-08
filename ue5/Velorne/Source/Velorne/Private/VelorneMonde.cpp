@@ -10,6 +10,9 @@
 #include "EngineUtils.h"
 #include "Engine/GameInstance.h"
 #include "VelorneNarrativeSubsystem.h"
+#include "VelorneEnemy.h"
+#include "VelorneNpc.h"
+#include "VelorneCharacter.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -95,6 +98,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	UpdateDay(DeltaSeconds);
+	UpdateRoads(DeltaSeconds);
 	Timer -= DeltaSeconds;
 	if (Timer > 0.f || !HasWorldData()) return;
 	Timer = 0.5f;
@@ -129,4 +133,183 @@ void AVelorneMonde::UpdateDay(float DeltaSeconds)
 		L->SetIntensity(bDay ? 2.5f + 6.f * FMath::Sin(Day * PI) : 0.35f);
 		L->SetLightColor(bDay ? FLinearColor(1.f, 0.93f, 0.85f) : FLinearColor(0.55f, 0.65f, 1.f));
 	}
+}
+
+// ---------------------------------------------------------------- routes : dangers, embuscades, traques (P4)
+
+void AVelorneMonde::Toast(const FString& Text)
+{
+	if (AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) H->AddMessage(Text, 4.f);
+}
+
+AVelorneEnemy* AVelorneMonde::SpawnFoe(const FString& Kind, const FVector& At, const FString& Name, float HpMult)
+{
+	float Z = At.Z; GroundZ(At, Z);
+	const FTransform T(FVector(At.X, At.Y, Z + 100.f));
+	AVelorneEnemy* E = GetWorld()->SpawnActorDeferred<AVelorneEnemy>(AVelorneEnemy::StaticClass(), T);
+	if (!E) return nullptr;
+	E->EnemyId = Kind; E->RespawnSeconds = -1.f; E->NameOverride = Name; E->HpMult = HpMult;
+	E->FinishSpawning(T);
+	return E;
+}
+
+void AVelorneMonde::SpawnBoard()
+{
+	if (Board || !RegionActorAt(FVector(5220.f, 7000.f, 0.f))) return;   // tableau des primes de Brumeval (4,2 ; 12 en local)
+	float Z = 0.f; GroundZ(FVector(5220.f, 7000.f, 0.f), Z);
+	const FTransform T(FVector(5220.f, 7000.f, Z + 75.f));
+	AVelorneNpc* N = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), T);
+	if (!N) return;
+	N->NpcName = TEXT("Tableau des primes"); N->Role = TEXT("shop");
+	N->OnTalk = [this]() { OpenBountyBoard(); };
+	N->FinishSpawning(T);
+	Board = N;
+}
+
+void AVelorneMonde::OpenBountyBoard()
+{
+	UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!S) return;
+	TArray<TPair<FString, TFunction<void()>>> Opts;
+	FString Txt = FString::Printf(TEXT("Écus Noirs : %d"), Bounties.BlackCoins);
+	for (const velorne::Bounty& B : velorne::BountyList())
+	{
+		const FString Id = UTF8_TO_TCHAR(B.Id.c_str()); const FString Chief = UTF8_TO_TCHAR(B.Chief.c_str());
+		const std::string St = Bounties.S[B.Id].State;
+		if (St == "affiche") Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("%s (niv. %d, %d or)"), *Chief, B.Lvl, B.Gold), [this, S, Id, B]() {
+			S->ShowDialog(TEXT("Prime"), UTF8_TO_TCHAR(B.Poster.c_str()), {TPair<FString, TFunction<void()>>(TEXT("Accepter"), [this, Id]() { if (Bounties.Accept(TCHAR_TO_UTF8(*Id))) Toast(TEXT("Prime acceptée")); }), TPair<FString, TFunction<void()>>(TEXT("Plus tard"), nullptr)}); }));
+		else if (St == "chef_vaincu") Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("Réclamer : %s"), *Chief), [this, Id]() {
+			int32 Gold = 0; std::string Relic;
+			if (!Bounties.Claim(TCHAR_TO_UTF8(*Id), Gold, Relic)) return;
+			if (AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) H->Reward(0, Gold);
+			if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) N->Give(UTF8_TO_TCHAR(Relic.c_str()));
+			const std::string M = Factions.Gain("garde", 100); if (!M.empty()) Toast(UTF8_TO_TCHAR(M.c_str()));
+			Toast(FString::Printf(TEXT("Prime payée : %d or, 1 Écu Noir"), Gold)); }));
+		else Txt += FString::Printf(TEXT("\n%s : %s"), *Chief, St == "acceptee" ? *FString::Printf(TEXT("traque en cours (%d/2 indices)"), Bounties.S[B.Id].Clues) : (St == "repaire" ? TEXT("repaire connu") : TEXT("prime touchée")));
+	}
+	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Fermer"), nullptr));
+	S->ShowDialog(TEXT("Tableau des primes"), Txt, Opts);
+}
+
+void AVelorneMonde::UpdateRoads(float DeltaSeconds)
+{
+	SpawnBoard();
+	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!Hero) return;
+	const FVector P = Hero->GetActorLocation();
+	const velorne::RegionRect* R = Index.At(P.X / 100.0, P.Y / 100.0);
+	const std::string Rid = R ? R->Id : "";
+	const bool bSafe = Rid.empty() || Rid == "brumeval" || AVelorneRegionActor::InSafeZone(P.X / 100.0, P.Y / 100.0);
+	bool bCalm = true;
+	for (TActorIterator<AVelorneEnemy> It(GetWorld()); It; ++It) if (It->IsAlerted() && FVector::Dist(It->GetActorLocation(), P) < 1312.f) { bCalm = false; break; }
+	const bool bNight = Hour < 6.f || Hour >= 20.f;
+	// repaire d'un chef de traque à portée : il apparaît
+	const std::string Lair = Bounties.LairNear(velorne::Vec2{P.X / 100.0, P.Y / 100.0});
+	if (!Lair.empty())
+		if (const velorne::Bounty* B = velorne::Bounties::Find(Lair))
+			for (const velorne::CriminalFaction& F : velorne::CriminalList())
+				if (F.Id == B->Faction)
+				{
+					AVelorneEnemy* C = SpawnFoe(UTF8_TO_TCHAR(F.Enemy.c_str()), FVector(B->At.X * 100.0, B->At.Y * 100.0, P.Z), FString::Printf(TEXT("%s (niv. %d)"), UTF8_TO_TCHAR(B->Chief.c_str()), B->Lvl), velorne::Bounties::ChiefHpMult);
+					Chiefs.Add(UTF8_TO_TCHAR(Lair.c_str()), C);
+					Toast(FString::Printf(TEXT("%s est là. %s"), UTF8_TO_TCHAR(B->Chief.c_str()), UTF8_TO_TCHAR(F.Name.c_str())));
+				}
+	for (auto It = Chiefs.CreateIterator(); It; ++It)
+		if (!It->Value.IsValid() || Cast<AVelorneDummy>(It->Value.Get())->DeadTime >= 0.f)
+		{
+			Bounties.ChiefDown(TCHAR_TO_UTF8(*It->Key));
+			Toast(TEXT("Chef vaincu. Retourne au tableau des primes de Brumeval."));
+			if (It->Value.IsValid()) It->Value->SetLifeSpan(5.f);
+			It.RemoveCurrent();
+		}
+	// événement en cours
+	if (Ev.Kind != velorne::RoadEvent::K::None)
+	{
+		Ev.T += DeltaSeconds;
+		auto AllDown = [this]() { for (const auto& F : Ev.Foes) if (F.IsValid() && Cast<AVelorneDummy>(F.Get())->DeadTime < 0.f) return false; return true; };
+		bool bEnd = false;
+		if (Ev.Kind == velorne::RoadEvent::K::Traveler) bEnd = Ev.T > 110.f;
+		else if (Ev.Kind == velorne::RoadEvent::K::Ambush && !Ev.bSprung && (Ev.T >= 4.f || FVector::Dist(P, Ev.At) < 600.f))
+		{
+			Ev.bSprung = true;
+			for (const velorne::CriminalFaction& F : velorne::CriminalList())
+				if (F.Id == TCHAR_TO_UTF8(*Ev.Faction))
+				{
+					Toast(UTF8_TO_TCHAR(F.Spring.c_str()));
+					for (int32 k = 0; k < F.Gang; ++k) { const float A = k * 2.f * PI / F.Gang; Ev.Foes.Add(SpawnFoe(UTF8_TO_TCHAR(F.Enemy.c_str()), P + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 600.f)); }
+				}
+		}
+		else if (Ev.Foes.Num() > 0 && AllDown())
+		{
+			AVelorneCharacter* H = Cast<AVelorneCharacter>(Hero);
+			if (Ev.Kind == velorne::RoadEvent::K::Caravan)
+			{
+				const int32 Gold = 20 + (H ? H->GetHeroState().Level() : 1) * 6;
+				if (H) H->Reward(0, Gold);
+				Toast(TEXT("Le caravanier est sauf. Merci, voyageur !"));
+				const std::string M = Factions.Gain("garde", 25); if (!M.empty()) Toast(UTF8_TO_TCHAR(M.c_str()));
+			}
+			else
+			{
+				if (H) H->Reward(0, 40);
+				const std::string M = Factions.Gain("garde", 30); if (!M.empty()) Toast(UTF8_TO_TCHAR(M.c_str()));
+				const std::string C = Bounties.AmbushCleared(TCHAR_TO_UTF8(*Ev.Faction), velorne::Vec2{P.X / 100.0, P.Y / 100.0});
+				if (!C.empty()) Toast(UTF8_TO_TCHAR(C.c_str()));
+			}
+			bEnd = true;
+		}
+		if (Ev.T > 300.f) bEnd = true;   // abandonné (le héros est parti)
+		if (bEnd)
+		{
+			if (Ev.Npc.IsValid()) Ev.Npc->Destroy();
+			for (const auto& F : Ev.Foes) if (F.IsValid()) F->SetLifeSpan(5.f);
+			Ev = FEvent(); Events.Done(Rng);
+		}
+		return;
+	}
+	const velorne::RoadEvent E = Events.Step(DeltaSeconds, Rng, bSafe, bCalm, velorne::CriminalsAt(Rid, {}, bNight));
+	if (E.Kind == velorne::RoadEvent::K::None) return;
+	Ev.Kind = E.Kind; Ev.Faction = UTF8_TO_TCHAR(E.Faction.c_str()); Ev.At = P + Hero->GetActorForwardVector() * 1200.f;
+	if (E.Kind == velorne::RoadEvent::K::Ambush)
+	{
+		for (const velorne::CriminalFaction& F : velorne::CriminalList()) if (F.Id == E.Faction) Toast(UTF8_TO_TCHAR(F.Lure.c_str()));
+		return;
+	}
+	// voyageur ou caravanier : un PNJ sur la route devant le héros
+	static const TCHAR* Names[] = {TEXT("Une colporteuse"), TEXT("Un pèlerin"), TEXT("Une éclaireuse"), TEXT("Un vieux berger"), TEXT("Un messager"), TEXT("Une chasseuse"), TEXT("Un ménestrel"), TEXT("Une marchande de sel")};
+	float Z = P.Z; GroundZ(Ev.At, Z);
+	const FTransform T(FVector(Ev.At.X, Ev.At.Y, Z + 75.f));
+	AVelorneNpc* N = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), T);
+	if (!N) { Ev = FEvent(); Events.Done(Rng); return; }
+	const bool bCaravan = E.Kind == velorne::RoadEvent::K::Caravan;
+	N->NpcName = bCaravan ? TEXT("Caravanier") : Names[static_cast<int32>(Rng.Next01() * 8) % 8];
+	const FString Where = UTF8_TO_TCHAR(R ? R->Name.c_str() : "");
+	N->OnTalk = [this, bCaravan, Where]() {
+		if (UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
+			S->ShowDialog(bCaravan ? TEXT("Caravanier") : TEXT("Voyageur"), bCaravan ? TEXT("À l'aide ! Des bêtes nous attaquent !") : FString::Printf(TEXT("La route est longue à travers %s. On dit que des ruines oubliées se cachent plus loin, hors des chemins."), *Where), {TPair<FString, TFunction<void()>>(TEXT("Au revoir"), nullptr)});
+	};
+	N->FinishSpawning(T); Ev.Npc = N;
+	if (bCaravan)
+	{
+		Toast(TEXT("Un caravanier est attaqué ! Défends-le."));
+		// trois créatures de la région (points d'apparition) autour du caravanier
+		FString Kind = TEXT("wolf_brute");
+		if (AVelorneRegionActor* RA = RegionActorAt(P)) if (RA->GetData() && !RA->GetData()->Spawns.empty()) for (const velorne::RegionSpawn& Sp : RA->GetData()->Spawns) if (!Sp.Boss) { Kind = UTF8_TO_TCHAR(Sp.Kind.c_str()); break; }
+		for (int32 k = 0; k < 3; ++k) { const float A = k * 2.f * PI / 3.f; Ev.Foes.Add(SpawnFoe(Kind, Ev.At + FVector(FMath::Cos(A), FMath::Sin(A), 0.f) * 400.f)); }
+	}
+}
+
+velorne::Json AVelorneMonde::SaveSystems() const
+{
+	velorne::Json J = velorne::Json::MakeObject();
+	velorne::Json F = velorne::Json::MakeObject(); for (const auto& KV : Factions.Rep) F.Set(KV.first, KV.second);
+	J.Set("factions", F); J.Set("primes", Bounties.ToJson());
+	return J;
+}
+
+void AVelorneMonde::LoadSystems(const velorne::Json& J)
+{
+	Factions.Rep.clear();
+	for (const auto& KV : J.Get("factions").Members()) Factions.Rep[KV.first] = static_cast<int>(KV.second.ToInt());
+	if (J.Has("primes")) Bounties.FromJson(J.Get("primes"));
 }

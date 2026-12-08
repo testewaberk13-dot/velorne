@@ -24,6 +24,7 @@ public:
 	double BaseDamage = 10.0;
 	int32 XpReward = 0, GoldMin = 0, GoldMax = 0;
 	FString DisplayNameText() const { return DisplayName; }
+	void SetDisplayName(const FString& N) { DisplayName = N; }
 	/** Décalage vertical de l'étiquette (évite que les noms se chevauchent). */
 	float LabelOffset = 0.f;
 	/** Réapparition après la mort (secondes ; négatif = jamais). */

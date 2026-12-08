@@ -60,6 +60,10 @@ void AVelorneEnemy::BeginPlay()
 	Brain.OnShoot = [this](Vec2 From, Vec2 Dir) { Hazards.Shoot(From, Dir, Brain.Stats.Damage, Brain.Prof.Color); };
 	Brain.OnSlam = [this](Vec2 At, double R, double Delay) { Hazards.Area(At, R, Delay, Brain.Stats.Damage * 1.4, Brain.Prof.Color); };
 	SetActorLocation(FVector(Home.X, Home.Y, GroundZ(Home) + HalfHeight));
+	if (HpMult != 1.f)
+		if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+			Combat->SetTargetHp(CombatIndex, Combat->GetMaxHp(CombatIndex) * HpMult, Combat->GetMaxHp(CombatIndex) * HpMult);
+	if (!NameOverride.IsEmpty()) SetDisplayName(NameOverride);
 }
 
 void AVelorneEnemy::OnTookDamage(double Damage)

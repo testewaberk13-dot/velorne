@@ -642,7 +642,7 @@ bool AVelorneCharacter::SaveGame()
 	S.SelectedSpell = SelectedSlot;
 	S.Date = TCHAR_TO_UTF8(*FDateTime::Now().ToString(TEXT("%Y-%m-%d %H:%M:%S")));
 	S.Extra = SaveExtra;
-	if (Monde) S.Extra.Set("heure", static_cast<double>(Monde->Hour));
+	if (Monde) { S.Extra.Set("heure", static_cast<double>(Monde->Hour)); S.Extra.Set("monde", Monde->SaveSystems()); }
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -667,6 +667,7 @@ bool AVelorneCharacter::LoadGame()
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
+	if (Monde && S.Extra.Has("monde")) Monde->LoadSystems(S.Extra.Get("monde"));
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		if (S.Extra.Has("narr")) N->LoadFromString(UTF8_TO_TCHAR(S.Extra.Get("narr").Dump().c_str()));

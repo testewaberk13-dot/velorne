@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "VelorneRegion.h"
+#include "VelorneRoutes.h"
+#include "VelorneRandom.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -33,6 +35,13 @@ public:
 	/** Charge tout de suite les régions autour d'un point (téléportation, voyage). */
 	void LoadAround(const FVector& At);
 
+	// ---- systèmes de la route (P4) : factions, dangers de voyage, embuscades, traques
+	velorne::Factions Factions;
+	velorne::Bounties Bounties;
+	void OpenBountyBoard();
+	velorne::Json SaveSystems() const;
+	void LoadSystems(const velorne::Json& J);
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
@@ -45,6 +54,16 @@ private:
 	UPROPERTY() TMap<FString, AVelorneRegionActor*> Loaded;
 	TArray<FTravel> TravelPoints;
 	float Timer = 0.f;
+	void UpdateRoads(float DeltaSeconds);
+	void SpawnBoard();
+	class AVelorneEnemy* SpawnFoe(const FString& Kind, const FVector& At, const FString& Name = FString(), float HpMult = 1.f);
+	void Toast(const FString& Text);
+	velorne::RoadEvents Events;
+	velorne::XorShiftRandom Rng{12345};
+	struct FEvent { velorne::RoadEvent::K Kind = velorne::RoadEvent::K::None; FString Faction; TArray<TWeakObjectPtr<AActor>> Foes; TWeakObjectPtr<AActor> Npc; float T = 0.f; bool bSprung = false; FVector At; };
+	FEvent Ev;
+	TMap<FString, TWeakObjectPtr<AActor>> Chiefs;
+	UPROPERTY() AActor* Board = nullptr;
 	void UpdateDay(float DeltaSeconds);
 	UPROPERTY() class ADirectionalLight* Sun = nullptr;
 public:
