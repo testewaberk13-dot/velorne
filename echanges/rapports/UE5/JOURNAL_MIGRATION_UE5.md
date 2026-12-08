@@ -57,3 +57,16 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 - `test_tous_boss` ajouté à `lancer.sh` : 2 693 vérifications, 0 échec. Toute la suite passe.
 - Pas encore compilé dans Unreal (Visual Studio en cours d'installation chez le créateur). Pas testé en jeu. Seuls Vaelor et Grakhul apparaissent dans la carte d'essai.
 - Reste propre à chaque boss : mécaniques d'arène, adds et jauges, listés dans le champ `_non_programme` de chaque fichier. Choix n° 140 à 143.
+
+## 09/12/2026 — Migration complète : blocs 1 à 6 programmés (non compilés)
+
+Programmé (code écrit, **pas encore compilé ni testé dans Unreal**, à la demande du créateur : tout tester à la fin) :
+- Bloc 1, héros : vie, endurance, états, esquive, garde et parade, mort et reprise, lévitation, verrouillage, flèches, interface, sauvegarde (n° 149 à 151).
+- Bloc 2, ennemis : IA de combat, télégraphes, projectiles et zones, réapparition ; les 24 boss lisent leur ennemi dans leur fiche (n° 152).
+- Bloc 3, monde : 21 régions chargées autour du héros, objets en instances, collisions, eau, créatures, boss, PNJ, coffres ; conversations ; voyage rapide (n° 153 à 156).
+- Bloc 4, Brumeval : village v4 et monde autour, murs, rivière, PNJ de l'introduction, habitants à routine, jour et nuit (n° 157, 158).
+- Bloc 5, route : factions, dangers de voyage, embuscades, traques et tableau des primes (n° 159) ; armes cachées (n° 161).
+- Bloc 6, invocations (n° 160).
+- Copié sur le PC : `Downloads\VelorneUE` (code, données, archives du monde). Un seul script : `Outils\installer_tout.bat` (décompression, compilation, tests, import du monde).
+
+Pas encore porté : océan, marais, mines, alphas de meute, routes nommées et carte du monde, Monde des Dragons (région procédurale), reliques et leurs effets, intérieurs et secrets de Brumeval, quête d'introduction propre à Brumeval, création de personnage et personnage animé importé, effets visuels des magies, sons et musique, systèmes jamais programmés même sous Godot (inventaire complet, équipement, fabrication, économie, compagnons).
