@@ -35,7 +35,7 @@ La v0.2 décrit déjà, pour chaque pattern : fonction, télégraphe, exécution
 | MAL-05 Prise de Flanc | Joueur qui tourne autour de lui | Côté choisi selon l'esquive dominante (adaptatif) | Pivot borné + `arc` |
 | MAL-06 Rupture de Cadence | Joueur qui attaque toujours au même temps | Arrêt très visible (v0.2), une fois par mouvement | Sous-temps `arret` |
 | MAL-07 Point de Ralliement | Milieu de cycle | Zone placée hors de la position favorite du joueur | `cercle` différé |
-| MAL-08 Contre-Ordre | Garde frontale répétée | Haut annoncé, puis bas : le contraire de Hrafn P04, où le haut est toujours faux | Deux sous-temps |
+| MAL-08 Contre-Ordre | Garde frontale répétée | Haut annoncé, puis bas, uniquement en réponse à une garde frontale répétée | Deux sous-temps |
 | MAL-09 Lecture de l'Esquive | Esquive dominante détectée | **Signature :** le geste de lecture précède toujours | Branche sur la sortie de `LectureSouverain` |
 | MAL-10 Fermeture des Distances | Distance dominante « loin » | Trajectoire droite au sol (v0.2), figée | Charge figée |
 | MAL-11 Ordre de Dispersion | Groupe empilé (si multijoueur) | Inactif en solo | Deux zones séparées |
@@ -43,7 +43,7 @@ La v0.2 décrit déjà, pour chaque pattern : fonction, télégraphe, exécution
 | MAL-13 Plan de Bataille | Mouvement III | Ligne et point affichés ensemble (v0.2) | Séquence composée |
 | MAL-14 Le Premier Oui | Mouvement IV, une fois | Aucune : trois temps fixes (v0.2) | Séquence de trois volumes fixes |
 
-**Note anti-doublon :** MAL-08 (haut, puis bas) et la Feinte du roi de Hrafn (haut faux, bas vrai) se ressemblent. La différence proposée : chez Malvorak, MAL-08 n'apparaît **qu'en réponse à une garde frontale répétée** (déclenchement adaptatif). Chez Hrafn, c'est une feinte fixe, apprise une fois. **À ARBITRER.**
+**Note anti-doublon :** l'ancienne Feinte du roi de Hrafn, qui ressemblait à MAL-08, a été remplacée par la Hache de jet (décision du créateur du 8 décembre 2026). MAL-08 reste propre à Malvorak.
 
 ## E5.3 Structure (v0.2 conservée)
 

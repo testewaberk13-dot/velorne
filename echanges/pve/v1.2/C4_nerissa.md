@@ -4,7 +4,7 @@
 
 **Langage de combat :** le chant, les échos et les marées. Le chant est une **grammaire** : chaque motif de notes annonce un type d'attaque. Les échos sont des **réflexions** du chant sur les falaises de l'amphithéâtre. Les marées changent les terrasses praticables.
 
-**Problème relevé, doublon avec Vaelor (014) et Azhar (011) — À ARBITRER :** P03 « Écho leurre » faisait rejouer une attaque connue, avec retard, par une silhouette. C'est le principe de l'Ombre en retard de Vaelor (VAE-06) et des Témoins de sable d'Azhar.
+**Problème relevé, doublon avec Vaelor (014) et Azhar (011) — VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée :** P03 « Écho leurre » faisait rejouer une attaque connue, avec retard, par une silhouette. C'est le principe de l'Ombre en retard de Vaelor (VAE-06) et des Témoins de sable d'Azhar.
 
 **Proposition :** chez Nérissa, l'écho n'a **pas de corps**. C'est le **son qui rebondit** sur une paroi de l'amphithéâtre et revient d'un point de réflexion visible. Il rejoue donc **ses attaques de chant** (cônes, anneaux), jamais ses attaques physiques. Vaelor garde le double qui rejoue les coups d'épée, Azhar garde les témoins de sable.
 
@@ -69,7 +69,7 @@ Implémentation : une table `motif → pattern`. Des niches `Niche_Echo_*` avec 
 
 **Note anti-doublon :** la cloche de Grisebrume est un **anneau unique, au troisième battement**. Lumenor a une **réaction en chaîne de cristaux**. Nérissa a **plusieurs anneaux successifs**, limités par l'eau.
 
-### 016-P03 — Écho leurre *(recentré, À ARBITRER)*
+### 016-P03 — Écho leurre *(recentré, validé le 8 décembre)*
 
 1. **Identité :** le chant revient d'une falaise, comme si une autre sirène chantait.
 2. **Déclenchement :** après une attaque de chant, quand une niche est disponible.

@@ -133,19 +133,20 @@ Sa phrase de mort reste exactement : « Il m'a promis de me rendre mon nom... »
 9. **Enchaînements :** pendant une respiration de l'ombre.
 10. **Implémentation UE5 :** volume `ligne` entre deux ancres.
 
-### VAE-10 — Duel de volonté, invitation *(précisé, À ARBITRER)*
-1. **Identité :** le chevalier abaisse sa lame et offre l'ouverture d'un duel d'honneur.
-2. **Déclenchement :** au plus une fois par phase, après une respiration.
-3. **Comportement :** lame abaissée. Si le joueur attaque tout de suite, il pare. S'il attend, Vaelor engage (v1.0).
-4. **Télégraphie :** **le salut**, lame verticale devant le visage (vu à l'introduction).
-5. **Zone :** la riposte de la parade, ou l'engagement.
-6. **Conséquences :** dégâts élevés.
-7. **Contre-jeu :** feinter puis punir la parade, ou esquiver l'engagement (v1.0). Deux réponses valides (v1.0).
-8. **Variantes :** **différence avec la Fausse reddition de Bralok :**
-   - Bralok **ment** (mains levées, pied ancré, couteau) ;
-   - Vaelor **propose** (salut). Il n'attaque jamais pendant le salut lui-même, seulement après.
+### VAE-10 — Duel de volonté *(nouveau ; remplace l'« invitation », qui doublait BRA-08)*
+
+**DÉCISION DU CRÉATEUR, 8 décembre 2026 :** mécanique en double remplacée par une création nouvelle. L'ancien texte reste dans la partie II, pour l'historique.
+
+1. **Identité :** Vaelor salue, et son ombre va se placer **derrière le joueur**. Le joueur se retrouve pris entre le maître et son écho.
+2. **Déclenchement :** phase II et III (l'ombre doit exister), au plus une fois par phase.
+3. **Comportement :** salut, puis l'ombre glisse jusqu'à la borne située derrière le joueur. Vaelor porte un estoc de face, que l'ombre rejoue après son retard fixe… depuis l'arrière.
+4. **Télégraphie :** le salut (lame verticale devant le visage), puis l'ombre visible pendant tout son déplacement jusqu'à la borne, qui s'éclaire.
+5. **Zone :** l'estoc de face, puis le même estoc depuis la borne : deux lignes sur le même axe, en sens opposés.
+6. **Conséquences :** dégâts élevés pour chaque estoc.
+7. **Contre-jeu :** **sortir de l'axe** entre Vaelor et la borne. Mieux encore : esquiver le premier estoc **sans quitter l'axe vers l'avant**. L'écho de l'ombre **traverse alors Vaelor lui-même**, qui chancelle. C'est la plus grande fenêtre de punition du combat.
+8. **Variantes :** c'est le seul pattern où l'écho peut blesser son maître. La règle du duel s'en trouve retournée.
 9. **Enchaînements :** fin de séquence.
-10. **Implémentation UE5 :** sous-temps `salut` sans volume, puis une branche selon le comportement du joueur.
+10. **Implémentation UE5 :** `OmbreRetard` en mode `cible_borne`. Les volumes de l'écho touchent le boss si le drapeau `touche_maitre=true` (exclusif à VAE-10).
 
 ### VAE-11 — Œil du Vide
 1. **Identité :** un Œil du Vide s'ouvre en périphérie et projette une ligne sombre.
@@ -173,8 +174,8 @@ Sa phrase de mort reste exactement : « Il m'a promis de me rendre mon nom... »
 
 ## Structure (v1.0 conservée, précisée)
 
-- **I, le nom porté (100–72 %) :** VAE-01 à VAE-05 et VAE-10. Pas d'ombre offensive (v1.0).
-- **II, l'ombre qui répond (72–38 %) :** VAE-06, 07, 09, 11. Le point fixe de l'ombre est annoncé à la transition.
+- **I, le nom porté (100–72 %) :** VAE-01 à VAE-05. Pas d'ombre offensive (v1.0).
+- **II, l'ombre qui répond (72–38 %) :** VAE-06, 07, 09, 10, 11. Le point fixe de l'ombre est annoncé à la transition.
 - **III, le serment brisé (38–0 %) :** VAE-08 et VAE-12. Une respiration après chaque séquence complète (v1.0).
 - **Transitions :** il recule jusqu'à une borne et pose la main sur le nom gravé. Rien n'est dit sur ce nom.
 - **Fin :** sa phrase exacte. Son sort dépend des conditions de quête (v1.0), rien n'est décidé ici.

@@ -43,9 +43,10 @@ Le canon dit que chaque frère, vaincu, reprend ses esprits. La v1.2 propose de 
 - **Phase III : des moments de lucidité.** Après une séquence complète, le dragon s'arrête, secoue la tête, et regarde le joueur sans attaquer, quelques instants. Ce sont les **respirations** de la phase III : la difficulté ultime garde des répits, et ils racontent l'histoire.
 - **Fin du combat :** il n'y a pas de mort. Le dragon se pose, et ses yeux changent (la lueur de folie s'éteint). Une ligne de remerciement est à écrire par le créateur ou par la narration : **aucun texte n'est proposé ici**. Puis il s'envole.
 
-## D0.4 Doublons relevés dans les fiches v0.2 (À ARBITRER)
+## D0.4 Doublons relevés dans les fiches v0.2 (VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée)
 
 - DR-02-P01 « Pression des profondeurs » (des cercles qui se contractent en trois temps autour du joueur) reproduit Skald 013-P03 « Pression atmosphérique ». Proposition : chez Néragor, la pression dépend de la **profondeur de l'anneau**, et non de cercles autour du joueur.
 - DR-03-P07 « Anneau de cisaillement » (anneau avec une brèche stable) reproduit DR-01-P08 « Cercle de chaleur » (anneau avec une brèche). Proposition : chez Tharz'ul, la brèche s'ouvre **sur un paratonnerre**, donc sa place change.
-- DR-01-P09 et DR-03-P09 ont le même déroulé : plaques qui s'écartent, impulsion, noyau exposé. Proposition : même structure, mais une **réponse différente**. Pour Varkharys, se mettre dans une ombre ; pour Tharz'ul, se tenir près d'un paratonnerre.
+- DR-01-P09 et DR-03-P09 avaient le même déroulé. DR-03-P09 est **remplacé** par un nouveau déroulé : la boule de foudre qui fait exploser le paratonnerre le plus proche du joueur.
+- DR-03-P02 « Rafale de rupture » doublait le couloir de vent de Skald. Il est **remplacé** par la Nuée basse, qui accélère la charge statique.
 - Le document des dragons prête à Tharz'ul des « éclairs qui visent là où le héros va ». C'est la lecture de fuite, réservée à Kragh. Proposition : chez Tharz'ul, la foudre frappe **autour** du héros au moment de l'annonce (DR-03-P01) ou là où il **reste immobile** (charge statique). Frapper les positions passées est déjà la mécanique de l'Oracle enfoui (ORA-04, v1.0), donc écarté.

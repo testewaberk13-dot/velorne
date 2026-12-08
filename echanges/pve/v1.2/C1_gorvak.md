@@ -4,7 +4,7 @@
 
 **Langage de combat :** une forge vivante au cœur qui surchauffe. **Gorvak est la forge** : il se fabrique lui-même pendant le combat (plaques d'armure, rivets, ouvriers qui le réparent). Sa propre chaleur finit par le trahir.
 
-**Frontière avec Ignaroth (005), problème relevé — À ARBITRER :** trois patterns de Gorvak v0.2 reprenaient des mécaniques d'Ignaroth :
+**Frontière avec Ignaroth (005), doublon — VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée :** trois patterns de Gorvak v0.2 reprenaient des mécaniques d'Ignaroth :
 - P06, presse sur rail, proche de IGN-05 ;
 - P07, moule qui produit un ouvrier, proche de IGN-07 ;
 - P09, trois pulsations, proche de IGN-09.
@@ -111,7 +111,7 @@ Implémentation : une jauge `chaleur_coeur` bornée, avec des seuils. Des zones 
 9. **Enchaînements :** après P02.
 10. **Implémentation UE5 :** trois sous-temps de rivet, interruptibles. Zone de dos nue pendant le pattern.
 
-### 012-P06 — Presse des anciens *(fonctionnement recentré, À ARBITRER)*
+### 012-P06 — Presse des anciens *(fonctionnement recentré, validé le 8 décembre)*
 
 1. **Identité :** la grande presse fixe de la forge, où Gorvak vient se recompacter. C'est une occasion pour le joueur.
 2. **Déclenchement :** au moins deux zones d'armure nues.
@@ -124,7 +124,7 @@ Implémentation : une jauge `chaleur_coeur` bornée, avec des seuils. Des zones 
 9. **Enchaînements :** fin de séquence.
 10. **Implémentation UE5 :** acteur `Presse` fixe, avec le levier frappable. Événement `presse_sabotee`.
 
-### 012-P07 — Moule actif *(fonctionnement recentré, À ARBITRER)*
+### 012-P07 — Moule actif *(fonctionnement recentré, validé le 8 décembre)*
 
 1. **Identité :** un moule en forme de cœur s'allume et coule un ouvrier de fer. L'ouvrier ne vient pas combattre : il vient **réparer** son roi.
 2. **Déclenchement :** une plaque est au sol et aucun ouvrier n'est actif.
@@ -150,7 +150,7 @@ Implémentation : une jauge `chaleur_coeur` bornée, avec des seuils. Des zones 
 9. **Enchaînements :** fin de séquence.
 10. **Implémentation UE5 :** liste de points différés en anneau, avec des trous déclarés.
 
-### 012-P09 — Surchauffe du noyau *(fonctionnement recentré, À ARBITRER)*
+### 012-P09 — Surchauffe du noyau *(fonctionnement recentré, validé le 8 décembre)*
 
 1. **Identité :** le colosse ne supporte plus sa chaleur. Ses soupapes sifflent, des plaques sautent, et le cœur se montre.
 2. **Déclenchement :** la jauge de chaleur est au maximum (C1.2).

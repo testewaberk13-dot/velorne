@@ -34,17 +34,20 @@ Séraphel n'est pas omniscient. Son indice final désigne **une direction**, pas
 9. **Enchaînements :** premier temps de SER-12.
 10. **Implémentation UE5 :** trajectoire figée et volume `cercle`.
 
-### SER-02 — Onde de parvis
-1. **Identité :** une frappe au sol et une onde qui suit une ligne du dallage.
-2. **Déclenchement :** joueur aligné avec une ligne du dallage.
-3. **Comportement :** onde rectiligne sur une ligne du sol (v1.0).
-4. **Télégraphie :** les lignes du sol annoncent exactement l'axe (v1.0).
-5. **Zone :** ligne.
-6. **Conséquences :** dégâts moyens.
-7. **Contre-jeu :** se placer entre deux lignes, ou sauter (v1.0).
-8. **Variantes :** **note anti-doublon :** elle est proche de MOR-03 (onde qui suit les planches). Proposition : chez Séraphel, l'onde **change de plateforme** en passant par les passerelles. Un joueur sur une autre hauteur peut donc être touché, si une passerelle relie les deux.
-9. **Enchaînements :** fin de séquence.
-10. **Implémentation UE5 :** propagation sur la ligne. Elle continue sur une passerelle connectée.
+### SER-02 — Pendule du cadran *(nouveau ; remplace « Onde de parvis », qui doublait MOR-03)*
+
+**DÉCISION DU CRÉATEUR, 8 décembre 2026 :** mécanique en double remplacée par une création nouvelle. L'ancien texte reste dans la partie II, pour l'historique.
+
+1. **Identité :** le grand pendule de l'horloge arrêtée se libère et balaie le parvis à période constante.
+2. **Déclenchement :** phase I et au-delà, quand Séraphel est en vol, hors du contact.
+3. **Comportement :** le pendule se lève, puis balaie un arc qui traverse deux plateformes, aller et retour, pendant un nombre fixe d'oscillations. Ensuite il s'arrête.
+4. **Télégraphie :** le pendule qui remonte et l'arc dessiné à l'avance sur le dallage. Un tic-tac régulier donne la période, et l'aiguille inversée avance d'un cran avant la libération.
+5. **Zone :** l'arc du pendule, à hauteur du torse.
+6. **Conséquences :** dégâts élevés et forte poussée, jamais hors de l'arène.
+7. **Contre-jeu :** compter la période et traverser juste après un passage, se tenir hors de l'arc, ou changer de hauteur.
+8. **Variantes :** en phase III, la période raccourcit, mais elle reste constante pendant tout le balayage.
+9. **Enchaînements :** pendant le pendule, Séraphel ne fait que SER-07 ou une respiration. Jamais deux attaques de zone en même temps.
+10. **Implémentation UE5 :** acteur pendule avec une oscillation déterministe (période dans le JSON) et un volume `capsule` attaché à la lentille.
 
 ### SER-03 — Aiguille inversée
 1. **Identité :** le cadran tourne d'un cran, et trois secteurs s'allument dans l'ordre de l'impulsion.

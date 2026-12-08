@@ -2,19 +2,27 @@
 
 ## Z.1 Décisions qui attendent le créateur
 
-### Doublons relevés dans les fiches existantes (le plus important)
+### Doublons — DÉCIDÉ par le créateur le 8 décembre 2026
 
-| Boss | Problème | Proposition |
+Consigne du créateur : « ceux qui utilisent les mêmes mécaniques, change-les toi-même, crée-en des nouvelles ». Toutes les mécaniques en double sont remplacées. L'ancien texte reste dans la partie II, pour l'historique.
+
+| Boss | Ancien doublon | Remplacé par |
 |---|---|---|
-| 011 Azhar | 8 noms de patterns identiques à ceux de Zahrak | Nouveaux noms et identité « le djinn qui ment » (lot B) |
-| 012 Gorvak | P06, P07 et P09 reprennent IGN-05, 07 et 09 | Il est la forge, et le joueur le pousse à surchauffer (lot C) |
-| 015 Hrafn | P05 reprend GRK-09, et P03, P04 sont proches de GRK-06, 07 | Le raid et la glace, le pavois planté (lot C) |
-| 016 Nérissa | P03 reprend l'ombre de Vaelor et les témoins d'Azhar | Écho sonore sans corps, niches qu'on peut briser (lot C) |
-| 020 Pyrrhos | P10 a le même nom que IGN-09 | « La dernière systole » (lot C) |
-| DR-02 Néragor | P01 reprend Skald P03 | Pression liée à la profondeur (lot D) |
-| DR-03 Tharz'ul | P07 reprend DR-01 P08 | Brèche sur le dernier paratonnerre (lot D) |
-| 014 Vaelor | VAE-10 est proche de BRA-08 | Le salut d'honneur contre le mensonge (lot E) |
-| 021 Oracle | ORA-11 reprend l'adaptation de Malvorak, ORA-05 l'indice de Zahrak | « Futur borné » qui annonce l'avenir, fil de lumière (lot E) |
+| 011 Azhar | 8 noms et principes de Zahrak | Nouveaux noms, « le djinn qui ment » (mensonge et lampe) |
+| 012 Gorvak | P06, P07, P09 d'Ignaroth | Presse sabotable, ouvrier réparateur, surchauffe depuis son corps |
+| 015 Hrafn | P05 (GRK-09), P03 (GRK-06) | Pavois planté, charge qui brise la glace |
+| 015 Hrafn | P04 Feinte du roi (GRK-07, MAL-08) | **Nouveau : Hache de jet**, qu'on peut faire couler |
+| 016 Nérissa | P03 (ombre de Vaelor) | Écho sonore sans corps, niches qu'on peut briser |
+| 020 Pyrrhos | Nom de P10 (IGN-09) | « La dernière systole » |
+| 010 Ssyrath | SSY-02 Double morsure (ZAH-02) | **Nouveau : Regard de la reine**, il faut détourner les yeux |
+| 017 Séraphel | SER-02 Onde de parvis (MOR-03) | **Nouveau : Pendule du cadran** |
+| 014 Vaelor | VAE-10 invitation (BRA-08) | **Nouveau : Duel de volonté**, où l'écho peut blesser son maître |
+| DR-02 Néragor | P01 (Skald P03) | Pression liée à la profondeur |
+| DR-03 Tharz'ul | P02 Rafale (couloir de Skald) | **Nouveau : Nuée basse** |
+| DR-03 Tharz'ul | P07 (anneau de DR-01) | Brèche sur le dernier paratonnerre |
+| DR-03 Tharz'ul | P09 (même déroulé que DR-01) | **Nouveau : boule de foudre** qui fait exploser un paratonnerre |
+| 021 Oracle | ORA-11 (adaptation de Malvorak), ORA-05 (ombre de Zahrak) | Futur annoncé, fil de lumière |
+| 009 Lumenor | Veines (celles de Durgrim) | Résonance de cristal en cristal |
 
 ### Mécaniques transverses nouvelles (une par boss, toutes PROPOSITION v1.2)
 
@@ -79,6 +87,11 @@
 | Cadran qui annonce l'étape suivante | Séraphel |
 | Foyers qui grandissent et se reproduisent | Nyrathos |
 | Positions passées du joueur, et trois voix | Oracle enfoui |
+| Orientation du regard du joueur | Ssyrath |
+| Pendule à période constante | Séraphel |
+| Arme lancée, puis rappelée par une corde | Hrafn |
+| Écho qui peut blesser son maître | Vaelor |
+| Abri qui devient la cible | Tharz'ul |
 
 ## Z.3 Ce qui est fait, et ce qui ne l'est pas
 
@@ -96,6 +109,7 @@
 
 - **v1.1, 2 décembre 2026 :** dossier consolidé (parties I à III).
 - **v1.2, 8 décembre 2026 :**
+  - **décision du créateur :** toutes les mécaniques en double sont remplacées. Six créations nouvelles : Hache de jet, Regard de la reine, Pendule du cadran, Duel de volonté, Nuée basse, boule de foudre ;
   - ajout de la partie IV, lots A à E ;
   - parties I à III conservées à l'identique (vérification automatique : 3 610 paragraphes sur 3 610, dans l'ordre, et les 10 tableaux) ;
   - passage de la technique à Unreal Engine 5 ;

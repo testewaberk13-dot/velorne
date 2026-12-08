@@ -2,7 +2,7 @@
 
 **Base :** fiche v0.2. Les dix codes 020-P01 à P10 sont conservés.
 
-**Problème relevé — À ARBITRER :** 020-P10 s'appelle « Le cœur en fusion », exactement comme IGN-09 d'Ignaroth. Nom proposé : **« La dernière systole »**. Le code est conservé.
+**Doublon de nom — VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée :** 020-P10 s'appelle « Le cœur en fusion », exactement comme IGN-09 d'Ignaroth. Nouveau nom : **« La dernière systole »**. Le code est conservé.
 
 **Langage de combat :** un **tempo** et un **flux**.
 - **Le tempo :** le cœur de Pyrrhos bat, et toute la caldeira bat avec lui. Les coulées, les geysers et les ondes partent sur ses battements.

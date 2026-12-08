@@ -32,7 +32,7 @@ Aucun pattern n'est retiré ni renommé. Ce lot est **séparé des boss régiona
 - **Malvorak :** sa mémoire longue reste exclusive. Les autres boss qui « observent » (Hrafn, Kragh) ont été limités dans les lots C et A.
 - **Vaelor :**
   - l'Ombre en retard (VAE-06) reste exclusive : l'écho de Nérissa a été recentré sur le son (lot C), et les témoins d'Azhar sur le mensonge (lot B) ;
-  - **VAE-10 « Duel de volonté, invitation »** ressemble à la Fausse reddition de Bralok (BRA-08). La différence est fixée plus bas, **À ARBITRER**.
+  - **VAE-10** ressemblait à la Fausse reddition de Bralok (BRA-08). Il est **remplacé** par une création nouvelle, le Duel de volonté où l'écho peut blesser son maître (VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée).
 - **Séraphel :** les plateformes et la hauteur lui sont propres. Morne a deux niveaux de pont, mais pas de cadran ni de bascule.
 - **Nyrathos :** son réseau de racines doit rester distinct des veines de Durgrim. Distinction proposée : Durgrim **propage** ses attaques dans un réseau fixe. Les foyers de Nyrathos **grandissent** et se **reproduisent**.
 - **Oracle :** la « Voix du Croissant, mémoire décalée » (ORA-04) rejoue une attaque passée. La distinction avec Vaelor est fixée plus bas.

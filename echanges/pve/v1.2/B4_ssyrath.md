@@ -38,20 +38,20 @@ Implémentation : une chaîne de segments (spline) qui suit la tête avec un ret
 9. **Enchaînements :** peut précéder SSY-03.
 10. **Implémentation UE5 :** volume `ligne` sur l'os `Head`.
 
-### SSY-02 — Double morsure
+### SSY-02 — Regard de la reine *(nouveau ; remplace « Double morsure », qui doublait ZAH-02)*
 
-1. **Identité :** deux morsures. La seconde vient **d'un autre angle**, car le cou se replie sur le côté.
-2. **Déclenchement :** joueur qui a esquivé une première morsure.
-3. **Comportement :** morsure, léger retrait latéral du cou, seconde morsure vers la position du joueur au moment du retrait (v0.2).
-4. **Télégraphie :** le retrait latéral du cou montre le nouvel angle.
-5. **Zone :** deux lignes courtes d'angles différents.
-6. **Conséquences :** dégâts moyens.
-7. **Contre-jeu :** seconde lecture et seconde esquive (v0.2), de préférence vers le corps, que le cou ne peut pas viser.
-8. **Variantes :** aucun suivi automatique (v0.2).
-9. **Enchaînements :** fin de séquence.
-10. **Implémentation UE5 :** deux sous-temps actifs, réorientation unique au retrait.
+**DÉCISION DU CRÉATEUR, 8 décembre 2026 :** mécanique en double remplacée par une création nouvelle. L'ancien texte reste dans la partie II, pour l'historique.
 
-**Note anti-doublon :** la Double entaille de Zahrak se lit au **pied qui pivote**. Celle-ci se lit au **cou qui se replie**, et la zone sûre est différente (contre le corps).
+1. **Identité :** la reine se dresse, fixe le joueur, et ses yeux se mettent à luire. Il ne faut pas soutenir son regard.
+2. **Déclenchement :** joueur face à sa tête, à moyenne portée, depuis un moment.
+3. **Comportement :** elle se dresse et ouvre le capuchon. Ses yeux luisent en trois pulsations, puis un éclair de regard part au troisième temps.
+4. **Télégraphie :** le capuchon qui s'ouvre, des yeux qui pulsent et un sifflement modulé. Une icône d'œil s'affiche en option d'accessibilité.
+5. **Zone :** aucune zone au sol. Elle touche le joueur qui **fait face** à sa tête (angle de caméra et du personnage) au troisième temps, avec une ligne de vue dégagée.
+6. **Conséquences :** un ralentissement bref et une vision voilée. Ni immobilisation, ni dégâts directs.
+7. **Contre-jeu :** se retourner ou détourner la caméra au troisième temps, briser la ligne de vue derrière une racine, ou frapper sa tête pendant les pulsations (cela interrompt le regard).
+8. **Variantes :** depuis le couvert (SSY-08), seuls les yeux sont visibles, et le pattern reste identique.
+9. **Enchaînements :** elle peut précéder SSY-04 : le joueur qui a détourné le regard doit vite retrouver l'ombre au sol.
+10. **Implémentation UE5 :** test au troisième temps (orientation du personnage et de la caméra par rapport à la tête, ligne de vue). Statut `voile_ralenti`. **Aucun autre boss** n'utilise l'orientation du regard.
 
 ### SSY-03 — Balayage de queue
 
@@ -166,7 +166,7 @@ Implémentation : une chaîne de segments (spline) qui suit la tête avec un ret
 | Combinaison | Chaîne | Ce qu'elle teste | Fenêtre de punition |
 |---|---|---|---|
 | La riposte | SSY-01 → SSY-03 | Ne pas rester sur le côté | Tête basse |
-| Le cou | SSY-02 | Esquiver vers le corps | Après la seconde morsure |
+| Le regard | SSY-02 | Détourner les yeux | Tête frappée pendant les pulsations |
 | Le piège | SSY-05 | Sauter le corps | Tête près de l'ouverture |
 | Le couvert | SSY-08 → embuscade | Suivre les feuilles | Après l'embuscade |
 | Le territoire | SSY-10 | Lire la branche | Repos final |

@@ -2,9 +2,9 @@
 
 **Base :** fiche v0.2. Ses codes AZH-01 à AZH-10 et ses mécaniques de base (lampe, vrai corps, eau illusoire, doubles) sont conservés.
 
-**Problème relevé — À ARBITRER :** huit patterns d'Azhar portent exactement les noms de patterns de Zahrak (ZAH-01 à ZAH-08), et plusieurs ont le même principe : courbe de sable, double coupe, pas de mirage, estoc de scorpion, voile, lame du sol, faux horizon, sentence. La consigne du créateur interdit de donner les mêmes mécaniques à plusieurs boss sous des noms différents. *A fortiori*, c'est aussi interdit sous les **mêmes** noms.
+**Doublon avec Zahrak — VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée :** huit patterns d'Azhar portent exactement les noms de patterns de Zahrak (ZAH-01 à ZAH-08), et plusieurs ont le même principe : courbe de sable, double coupe, pas de mirage, estoc de scorpion, voile, lame du sol, faux horizon, sentence. La consigne du créateur interdit de donner les mêmes mécaniques à plusieurs boss sous des noms différents. *A fortiori*, c'est aussi interdit sous les **mêmes** noms.
 
-**Proposition :** garder les codes AZH-xx, remplacer les huit noms en double et recentrer chaque pattern sur l'identité propre d'Azhar. Le texte v0.2 reste dans la partie II du dossier (historique conservé) ; rien n'est effacé. **Cette refonte attend l'accord du créateur.**
+**Proposition :** garder les codes AZH-xx, remplacer les huit noms en double et recentrer chaque pattern sur l'identité propre d'Azhar. Le texte v0.2 reste dans la partie II du dossier (historique conservé) ; rien n'est effacé. **Refonte validée par le créateur le 8 décembre 2026.**
 
 | Code | Nom v0.2 (doublon de Zahrak) | Nom proposé v1.2 |
 |---|---|---|

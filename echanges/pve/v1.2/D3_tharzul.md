@@ -8,7 +8,7 @@
 
 ## Mécanique signature : paratonnerres et charge statique (document des dragons, développé en v1.2, À ARBITRER)
 
-- **Paratonnerres :** chaque foudre tombée laisse un paratonnerre temporaire (14 s dans le document des dragons, valeur à régler). Il est visible et grésille. Près de lui, le joueur est protégé du **Jugement** (P06 variante) et de l'impulsion du **Cœur d'orage** (P09).
+- **Paratonnerres :** chaque foudre tombée laisse un paratonnerre temporaire (14 s dans le document des dragons, valeur à régler). Il est visible et grésille. Près de lui, le joueur est protégé du **Jugement** (P06 variante). Attention : le **Cœur d'orage** (P09) vise justement le paratonnerre le plus proche du joueur.
 - **Charge statique :** un joueur immobile plus de 2 s (valeur du document des dragons, à régler) se charge. Des étincelles montent sur son personnage, puis un éclair annoncé tombe sur lui.
 - **Conséquence :** le joueur doit **bouger, mais pas n'importe où**. Il se déplace d'un paratonnerre à l'autre, en évitant les marques de foudre encore actives.
 - **Le vent tournant** (phase 3 du document des dragons) pousse le joueur, toujours moins fort que la marche, et jamais dans le vide (v0.2).
@@ -29,17 +29,20 @@ Implémentation : des acteurs `Paratonnerre` avec une durée de vie et un rayon 
 9. **Enchaînements :** premier temps de P10.
 10. **Implémentation UE5 :** trois volumes `point_differe` posés à l'annonce, sans prédiction ni historique.
 
-### DR-03-P02 — Rafale de rupture
-1. **Identité :** un battement d'ailes et un couloir de vent latéral.
-2. **Déclenchement :** joueur sur un pont naturel.
-3. **Comportement :** couloir de vent latéral (v0.2).
-4. **Télégraphie :** les nuages et les herbes montrent le sens (v0.2).
-5. **Zone :** bande de force.
-6. **Conséquences :** poussée, jamais dans le vide (v0.2).
-7. **Contre-jeu :** traverser en diagonale, ou s'ancrer derrière un pilier (v0.2).
-8. **Variantes :** **note anti-doublon :** il est proche du Couloir traversant de Skald. La différence tient au fait qu'ici, le vent pousse vers les paratonnerres et les marques de foudre. La position finale du joueur décide s'il sera protégé ou foudroyé.
+### DR-03-P02 — Nuée basse *(nouveau ; remplace « Rafale de rupture », qui doublait le couloir de vent de Skald)*
+
+**DÉCISION DU CRÉATEUR, 8 décembre 2026 :** mécanique en double remplacée par une création nouvelle. L'ancien texte reste dans la partie II, pour l'historique.
+
+1. **Identité :** un nuage d'orage descend et se pose sur une plateforme.
+2. **Déclenchement :** joueur sur une plateforme, phase I et au-delà.
+3. **Comportement :** le nuage descend sur la plateforme du joueur ou sur une plateforme voisine, et reste un moment.
+4. **Télégraphie :** l'ombre du nuage s'étend sur la plateforme, puis des grondements internes.
+5. **Zone :** la plateforme recouverte.
+6. **Conséquences :** dans le nuage, la visibilité baisse et la **charge statique monte deux fois plus vite**. Ni dégâts ni poussée.
+7. **Contre-jeu :** quitter la plateforme par un pont, ou se tenir près d'un paratonnerre dans le nuage (la charge ne monte pas près de lui).
+8. **Variantes :** en phase III, le nuage se déplace lentement d'une plateforme à l'autre, sur un trajet tracé dans le ciel.
 9. **Enchaînements :** deuxième temps de P10.
-10. **Implémentation UE5 :** volume de force. Les bords de plateforme ont une butée.
+10. **Implémentation UE5 :** volume de nuage avec un multiplicateur de `charge_statique` et un brouillard local qui laisse toujours visibles les télégraphes.
 
 ### DR-03-P03 — Charge des nuées
 1. **Identité :** trois passages aériens, haut, bas, haut.
@@ -113,20 +116,23 @@ Implémentation : des acteurs `Paratonnerre` avec une durée de vie et un rayon 
 9. **Enchaînements :** pendant le vent tournant, en phase III.
 10. **Implémentation UE5 :** trajectoire figée.
 
-### DR-03-P09 — Cœur d'orage
-1. **Identité :** les lignes électriques convergent vers le torse, une impulsion radiale, puis l'exposition.
-2. **Déclenchement :** après P10.
-3. **Comportement :** convergence, impulsion, exposition (v0.2).
-4. **Télégraphie :** les arcs qui convergent.
-5. **Zone :** impulsion radiale.
-6. **Conséquences :** dégâts très élevés, sauf près d'un paratonnerre.
-7. **Contre-jeu :** **se tenir près d'un paratonnerre**, puis frapper pendant l'extinction des arcs (v0.2).
-8. **Variantes :** sa réponse propre est le paratonnerre (D0.4).
+### DR-03-P09 — Cœur d'orage *(nouveau déroulé ; l'ancien était identique à celui de DR-01-P09)*
+
+**DÉCISION DU CRÉATEUR, 8 décembre 2026 :** mécanique en double remplacée par une création nouvelle. L'ancien texte reste dans la partie II, pour l'historique.
+
+1. **Identité :** il crache une boule de foudre lente, qui choisit un paratonnerre et le fait exploser. L'abri devient le danger.
+2. **Déclenchement :** après P10, avec au moins deux paratonnerres actifs.
+3. **Comportement :** les arcs convergent vers son torse, il crache la boule, et celle-ci file vers le **paratonnerre le plus proche du joueur**, qu'elle fait exploser. Son torse reste exposé ensuite.
+4. **Télégraphie :** le paratonnerre visé devient rouge au moment du crachat, et la boule suit une trajectoire lente et visible.
+5. **Zone :** un cercle autour du paratonnerre visé.
+6. **Conséquences :** dégâts très élevés près du paratonnerre visé, qui disparaît.
+7. **Contre-jeu :** quitter le paratonnerre rouge pour un **autre**, puis frapper le torse exposé.
+8. **Variantes :** s'il ne reste qu'un paratonnerre, la boule va vers lui et l'arène garde une zone sûre éloignée.
 9. **Enchaînements :** grande fenêtre de punition.
-10. **Implémentation UE5 :** volume `cercle` avec exclusion des rayons des paratonnerres, puis point faible exposé.
+10. **Implémentation UE5 :** projectile lent dont la cible est choisie au crachat (le paratonnerre le plus proche du joueur à cet instant), puis volume `cercle` et retrait du paratonnerre.
 
 ### DR-03-P10 — Briseur des cieux
-1. **Identité :** trois marques de foudre, une rafale, puis la charge des nuées.
+1. **Identité :** trois marques de foudre, une nuée basse, puis la charge des nuées.
 2. **Déclenchement :** phase III.
 3. **Comportement :** P01, P02, puis P03 (v0.2).
 4. **Télégraphie :** ordre fixe.

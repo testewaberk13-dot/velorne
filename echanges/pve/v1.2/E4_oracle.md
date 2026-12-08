@@ -4,7 +4,7 @@
 
 **Langage de combat :** **les trois voix** (Soleil, Croissant, Cercle brisé). Chaque voix a sa règle de réponse, et le joueur doit décoder laquelle parle (v1.0). Sa signature est la **prévision bornée** : des motifs préparés à partir de **séquences prédéfinies**, jamais d'une lecture des touches (v1.0).
 
-**Problèmes relevés, À ARBITRER :**
+**Doublons — VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée :**
 1. **ORA-11 « Futur borné »** observe une habitude répétée du joueur et choisit une contre-mesure. C'est **l'identité exclusive de Malvorak** (mémoire longue d'habitudes). Proposition : recentrer ORA-11 sur ce que dit l'identité v1.0 de l'Oracle, à savoir des séquences prédéfinies. L'Oracle **montre l'avenir du combat** : il annonce à l'avance ses trois prochains motifs. Il n'observe pas le joueur.
 2. **ORA-05 « Double témoignage »** distingue la vraie silhouette par son **ombre**. C'est l'indice déjà utilisé par Zahrak (ZAH-07). Proposition : chez l'Oracle, la vraie silhouette est **reliée par un fil de lumière à la cavité de la voix qui parle**.
 
@@ -141,7 +141,7 @@
 9. **Enchaînements :** aucun.
 10. **Implémentation UE5 :** module `TroisVoix`.
 
-### ORA-11 — Futur borné *(recentré, À ARBITRER)*
+### ORA-11 — Futur borné *(recentré, validé le 8 décembre)*
 1. **Identité :** l'Oracle **donne l'avenir**. Il montre au-dessus des cavités les trois motifs qu'il va jouer.
 2. **Déclenchement :** phase III, au début de chaque grand cycle.
 3. **Comportement :** trois glyphes (un par motif) apparaissent dans l'ordre, puis l'Oracle joue exactement ces trois motifs.

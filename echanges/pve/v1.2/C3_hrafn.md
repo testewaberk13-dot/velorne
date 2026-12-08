@@ -4,9 +4,9 @@
 
 **Langage de combat :** le **raid**. Hrafn frappe, se replie derrière une épave, revient au harpon. Il est lourd, et la glace du fjord est son point faible : le joueur peut **l'attirer sur la glace fissurée**.
 
-**Problème relevé, doublons avec Grakhul — À ARBITRER :**
+**Doublons avec Grakhul — VALIDÉ par le créateur le 8 décembre 2026, refonte appliquée :**
 - 015-P05 « Garde du pavois » (trois pas, puis coup de bouclier) reproduit presque exactement GRK-09 « Dernière poussée » (deux pas, puis coup de bouclier) ;
-- P03 (charge) et P04 (feinte haute/basse) sont aussi proches de GRK-06 et GRK-07.
+- P03 (charge) était proche de GRK-06, recentrée sur la glace. P04 (feinte haute/basse) doublait GRK-07 et MAL-08 : il est **remplacé** par une création nouvelle, la Hache de jet.
 
 La v1.2 recentre ces trois patterns sur le raid et la glace. Les noms sont conservés.
 
@@ -69,20 +69,25 @@ Implémentation : des acteurs `PlaqueGlace` avec un seuil de poids. Une détecti
 9. **Enchaînements :** fin de séquence.
 10. **Implémentation UE5 :** trajectoire figée au `Commit`. Test d'arrêt sur `PlaqueGlace`.
 
-### 015-P04 — Feinte du roi
+### 015-P04 — Hache de jet *(nouveau ; remplace « Feinte du roi », qui doublait GRK-07 et MAL-08)*
 
-1. **Identité :** la hache levée haut… qui frappe bas.
-2. **Déclenchement :** joueur qui garde ou qui esquive tôt.
-3. **Comportement :** amorce haute, annulation, attaque basse (v0.2).
-4. **Télégraphie :** sa main libre descend (v0.2).
-5. **Zone :** arc bas.
-6. **Conséquences :** dégâts moyens.
-7. **Contre-jeu :** attendre la main libre et sauter l'attaque basse.
-8. **Variantes :** différente de GRK-07 : il n'y a **pas d'embranchement**. Le haut est toujours faux et le bas toujours vrai. C'est une feinte apprise une fois pour toutes, pas une lecture à chaque fois.
-9. **Enchaînements :** troisième temps de P10.
-10. **Implémentation UE5 :** deux sous-temps (amorce sans volume, frappe avec volume `arc` bas).
+**DÉCISION DU CRÉATEUR, 8 décembre 2026 :** mécanique en double remplacée par une création nouvelle. L'ancien texte reste dans la partie II, pour l'historique.
 
-### 015-P05 — Garde du pavois *(recentré, À ARBITRER)*
+1. **Identité :** le roi pillard lance sa hache, puis la rappelle par la corde du harpon.
+2. **Déclenchement :** joueur à moyenne distance, derrière un obstacle ou en train de fuir.
+3. **Comportement :** il lance la hache. Elle se plante dans l'épave, la glace ou le sol. Hrafn se bat ensuite au pavois et au poing, jusqu'à ce qu'il tire la corde : la hache revient **en ligne droite** de son point d'impact jusqu'à sa main.
+4. **Télégraphie :** le bras armé ramené loin derrière la tête au lancer. Au rappel, la corde se tend entre lui et la hache et vibre.
+5. **Zone :** le lancer suit une ligne. Au retour, la ligne relie la hache à Hrafn, et sa position au moment du rappel compte.
+6. **Conséquences :** dégâts élevés à l'aller comme au retour. **Sans hache, il est moins dangereux et plus lent.**
+7. **Contre-jeu :**
+   - esquiver le lancer ;
+   - ne jamais se tenir entre Hrafn et sa hache ;
+   - si la hache est plantée dans une plaque de glace, **briser cette plaque** : la hache coule, Hrafn est désarmé longtemps et ne fait plus que des coups de pavois.
+8. **Variantes :** si la corde est coupée, il doit aller chercher sa hache à pied, ce qui ouvre une longue fenêtre.
+9. **Enchaînements :** le rappel peut l'entraîner lui-même sur une plaque fissurée (lien avec C3.2).
+10. **Implémentation UE5 :** acteur `Hache` (états `en_main`, `plantee`, `coulee`), corde frappable, volume `ligne` dynamique au rappel, figé au moment de la tension.
+
+### 015-P05 — Garde du pavois *(recentré, validé le 8 décembre)*
 
 1. **Identité :** le pavois planté dans la grève comme un rempart de raid, derrière lequel le roi recharge son harpon.
 2. **Déclenchement :** joueur à distance, ou Hrafn blessé dans le cycle.
@@ -149,13 +154,13 @@ Implémentation : des acteurs `PlaqueGlace` avec un seuil de poids. Une détecti
 
 ### 015-P10 — Silence du fjord
 
-1. **Identité :** il cesse les appels et se bat seul : deux coups, puis la feinte.
+1. **Identité :** il cesse les appels et se bat seul : deux coups, puis la hache lancée.
 2. **Déclenchement :** phase 3.
 3. **Comportement :** deux attaques personnelles, puis une feinte (v0.2).
 4. **Télégraphie :** il jette son pavois.
-5. **Zone :** P01, P02, puis P04.
+5. **Zone :** P01, P02, puis P04 (Hache de jet).
 6. **Conséquences :** celles des éléments.
-7. **Contre-jeu :** attendre le vrai coup de la feinte (v0.2).
+7. **Contre-jeu :** esquiver les deux coups, puis ne pas rester entre Hrafn et sa hache au rappel.
 8. **Variantes :** sans pavois, il se repose davantage sur la charge, donc sur la glace.
 9. **Enchaînements :** fin.
 10. **Implémentation UE5 :** séquence composée.
@@ -170,7 +175,7 @@ Implémentation : des acteurs `PlaqueGlace` avec un seuil de poids. Une détecti
 |---|---|---|---|
 | Le leurre | P08 → P03 | L'attirer sur la glace | Hrafn à l'eau |
 | Le rempart | P06 → P05 → P09 | Contourner | Corde coupée |
-| La feinte | P04 | Attendre la main libre | Après l'attaque basse |
+| La hache | P04 + glace | Couler la hache | Hrafn désarmé |
 | L'ours | P07 + glace | Placement | Ours parti |
 
 **Conclusion (PROPOSITION v1.2) :** Hrafn recule dans l'eau jusqu'aux genoux, lâche sa hache et regarde la mer. On n'entend rien. Le coffret vide au cercle brisé est sur lui. **Les baleines ne chantent pas à sa mort**, car la source ne l'établit pas. Leur retour dépend de la quête de la Ligue.
