@@ -12,3 +12,4 @@ g++ $F -o test_magies test_magies.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp 
 g++ $F -o test_armes test_armes.cpp $C/VelorneWeapons.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_armes
 g++ $F -o test_apparence test_apparence.cpp $C/VelorneAppearance.cpp $C/VelorneJson.cpp && ./test_apparence
 g++ $F -o test_boss test_boss.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_boss
+g++ $F -o test_grakhul test_grakhul.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_grakhul

@@ -21,7 +21,7 @@ namespace
 
 	void DrawVolume(UWorld* W, const boss::VolumeActif& V, const FVector& O, float Z, bool bActive)
 	{
-		const FColor C = V.Source == "ombre" ? FColor(120, 60, 200) : FColor::Red;
+		const FColor C = V.Source == "ombre" ? FColor(120, 60, 200) : (V.Source == "auxiliaire" ? FColor(20, 20, 20) : FColor::Red);
 		const FColor Col = bActive ? C : FColor(C.R / 2, C.G / 2, C.B / 2);
 		const Vec2 D = V.Direction.Normalized();
 		const Vec2 Ctr = V.Origine + D * V.Def.Decalage;
@@ -90,12 +90,14 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	AActor::Tick(DeltaSeconds);   // pas l'affichage du mannequin : le boss a le sien
 	if (!Brain) return;
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (Combat && CombatIndex != INDEX_NONE)
-		for (double D : Combat->TakeNewDamage(CombatIndex)) Brain->InfligerAuBoss(D);
-
 	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
+	const Vec2 HeroPos = Hero ? ToArena(Hero->GetActorLocation(), ArenaOrigin) : Vec2{};
+	// coups du héros : la garde frontale (Grakhul) peut les bloquer selon d'où ils viennent
+	if (Combat && CombatIndex != INDEX_NONE)
+		for (double D : Combat->TakeNewDamage(CombatIndex)) Brain->InfligerAuBossDepuis(D, HeroPos);
+
 	boss::VueJoueur View;
-	if (Hero) View.Pos = ToArena(Hero->GetActorLocation(), ArenaOrigin);
+	if (Hero) View.Pos = HeroPos;
 	Brain->Avancer(DeltaSeconds, View);
 
 	const float Z = ArenaOrigin.Z;
@@ -108,8 +110,8 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	for (const boss::VolumeActif& V : Brain->Volumes()) DrawVolume(W, V, ArenaOrigin, Z + 5.f, T >= V.Debut && T <= V.Fin);
 
 	const FString Pattern = Brain->PatternCourant() ? UTF8_TO_TCHAR(Brain->PatternCourant()->Nom.c_str()) : TEXT("—");
-	FString Label = FString::Printf(TEXT("Vaelor  %.0f / %.0f PV  ·  phase %d  ·  %s  ·  %s"),
-		Brain->Pv(), Def->PvMax, Brain->Phase(), UTF8_TO_TCHAR(boss::NomEtat(Brain->EtatCourant())), *Pattern);
+	FString Label = FString::Printf(TEXT("%s  %.0f / %.0f PV  ·  phase %d  ·  %s  ·  %s"),
+		UTF8_TO_TCHAR(Def->Nom.c_str()), Brain->Pv(), Def->PvMax, Brain->Phase(), UTF8_TO_TCHAR(boss::NomEtat(Brain->EtatCourant())), *Pattern);
 	if (W->GetTimeSeconds() - LastHitTime < 1.5f) Label += FString::Printf(TEXT("\nTouché par %s  (coups reçus : %d)"), *LastHit, HitsOnHero);
 	DrawDebugString(W, GetActorLocation() + FVector(0, 0, 240), Label, nullptr, FColor::White, 0.f, true);
 	if (Brain->EtatCourant() == boss::Etat::Mort) Body->SetVisibility(false);

@@ -238,6 +238,51 @@ static void TestGarde() {
 	CHECK(!rip && ign, "VAE-03 : garde non frappée, pas de riposte (v1.0)");
 }
 
+
+// VAE-11 : l'Œil du Vide n'agit que pendant une récupération de Vaelor, jamais en phase 1, et une borne coupe sa ligne.
+static void TestOeilDuVide() {
+	BossDef d = Charger();
+	CHECK(d.Auxiliaires.size() == 1 && d.Auxiliaires[0].Id == "VAE-11", "VAE-11 chargé comme danger auxiliaire");
+	bool horsRecup = false, phase1 = false; int lances = 0;
+	for (uint64_t g = 1; g <= 10; ++g) {
+		XorShiftRandom r(g);
+		Cerveau c(d, r);
+		c.PlacerArene({0, 0}, {{-4, 4}, {-4, -4}}, {{8, 0}, {-8, 0}, {0, 8}, {0, -8}});
+		for (int i = 0; i < 60 * 180; ++i) {
+			VueJoueur j; j.Pos = {3.0 * std::cos(i / 200.0), 3.0 * std::sin(i / 200.0)};
+			c.Avancer(1.0 / 60, j);
+			if (i % 30 == 0) c.InfligerAuBoss(4);
+			for (const auto& v : c.Volumes())
+				if (v.Source == "auxiliaire" && c.Temps() >= v.Debut && c.Temps() <= v.Fin) {
+					if (c.EtatCourant() != Etat::Recuperation) horsRecup = true;
+					if (c.Phase() == 1) phase1 = true;
+				}
+		}
+		for (const auto& e : c.Journal) if (e.Type == "aux_actif") ++lances;
+	}
+	CHECK(lances > 0, "l'Œil du Vide s'ouvre en phase 2 et 3");
+	CHECK(!horsRecup, "l'Œil du Vide n'agit que pendant une récupération de Vaelor (jamais pendant un enchaînement)");
+	CHECK(!phase1, "pas d'Œil du Vide en phase 1");
+
+	// Ligne de vue : œil en (10, 0), borne en (8, 0). Joueur derrière la borne → protégé ; joueur à découvert → touché.
+	auto essai = [&](Vec2 joueur) {
+		BossDef dd = Charger();
+		dd.Auxiliaires[0].Points = {{10, 0}};
+		std::vector<PatternDef> g; for (const auto& p : dd.Patterns) if (p.Id == "VAE-01") g.push_back(p);
+		dd.Patterns = g; dd.Seuils = {0.99, 0.0};
+		FixedRandom r(0.5);
+		Cerveau c(dd, r);
+		c.PlacerArene({0, 0}, {{-4, 4}}, {{8, 0}});
+		c.InfligerAuBoss(dd.PvMax * 0.05);
+		bool touche = false;
+		c.SurToucheJoueur = [&](const VolumeActif& v) { if (v.Source == "auxiliaire") touche = true; };
+		for (int i = 0; i < 60 * 12; ++i) { VueJoueur j; j.Pos = joueur; c.Avancer(1.0 / 60, j); }
+		return touche;
+	};
+	CHECK(!essai({5, 0}), "VAE-11 : joueur caché derrière une borne, la ligne est coupée");
+	CHECK(essai({5, 3}), "VAE-11 : joueur à découvert, la ligne le touche");
+}
+
 int main() {
 	TestFormes();
 	TestChargementEtEquite();
@@ -246,6 +291,7 @@ int main() {
 	TestSuiviFigeEtOmbre();
 	TestDuelVolonte();
 	TestGarde();
+	TestOeilDuVide();
 	std::printf("test_boss : %d vérifications réussies, %d échecs\n", g_ok, g_ko);
 	return g_ko ? 1 : 0;
 }

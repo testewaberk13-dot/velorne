@@ -19,6 +19,7 @@ struct VolumeDef {
 	Forme Type = Forme::Arc;
 	double Longueur = 0, Largeur = 0, Angle = 0, Rayon = 0, RayonInt = 0, Decalage = 0;
 	double Debut = 0, Fin = 0;        // relatifs au début du temps actif ; Fin peut dépasser l'actif (zone persistante)
+	bool SuitBoss = false;            // le volume suit le corps du boss pendant l'actif (charge, poussée)
 };
 
 struct TempsDef {
@@ -30,6 +31,9 @@ struct TempsDef {
 	bool Ombre = true;                 // ce temps est rejoué par l'ombre (si le pattern l'est)
 	bool Garde = false;                // garde : les coups reçus pendant l'actif sont bloqués et notés
 	bool SiTouche = false;             // temps joué seulement si la garde précédente a été frappée (riposte)
+	bool ArretObstacle = false;        // une charge s'arrête sur un obstacle de l'arène
+	double RecupObstacle = 0;          // récupération ajoutée quand la charge heurte un obstacle
+	std::string Branche;               // temps d'une branche (feinte) : une seule branche est jouée
 	std::vector<VolumeDef> Volumes;
 };
 
@@ -38,9 +42,22 @@ struct PatternDef {
 	std::vector<int> Phases;
 	double Poids = 1, Cooldown = 0, Pression = 1;
 	double DistMin = 0, DistMax = 1e9;
+	double AngleMin = 0, AngleMax = 180;     // angle du joueur par rapport à l'avant du boss (degrés)
+	std::vector<std::string> InterditApres;  // ne suit jamais directement ces patterns
+	bool Reactif = false;                    // jamais choisi par le directeur : déclenché par une règle (ex. GRK-08)
 	bool EnregistreOmbre = false;            // l'ombre rejoue ce pattern (patterns d'épée)
 	std::vector<std::string> Prerequis;      // patterns qui doivent avoir été vus dans la tentative
 	std::vector<TempsDef> Temps;
+	bool Autorise(int phase) const;
+};
+
+// Danger auxiliaire à point fixe (ex. VAE-11 Œil du Vide) : ne s'active que pendant la récupération finale d'un pattern.
+struct AuxiliaireDef {
+	std::string Id, Nom;
+	std::vector<int> Phases;
+	std::vector<Vec2> Points;          // points d'apparition fixes de l'arène
+	double Anticipation = 0.6, Actif = 0.25, Cooldown = 6, Longueur = 20, Largeur = 0.6;
+	bool BloqueParBornes = true;       // une borne entre l'œil et le joueur coupe la ligne
 	bool Autorise(int phase) const;
 };
 
@@ -52,6 +69,14 @@ struct BossDef {
 	int PhaseOmbre = 99;                     // phase à partir de laquelle l'ombre rejoue
 	std::vector<double> Seuils;              // fractions de PV qui déclenchent les phases suivantes (décroissantes)
 	std::vector<PatternDef> Patterns;
+	std::vector<AuxiliaireDef> Auxiliaires;
+	// Garde frontale persistante (Grakhul) : bloque les coups venus de face hors des temps actifs ;
+	// au-delà du seuil de coups bloqués, le pattern de contre est joué en priorité.
+	struct GardeFrontale {
+		bool Active = false; double Angle = 120, Seuil = 4, Decroissance = 0.5;
+		std::vector<int> PhasesContre; std::string PatternContre;
+	} Garde;
+	double RayonBorne = 0.6;
 	bool Load(const Json& j, std::string* erreur);   // vérifie aussi les règles d'équité
 	const PatternDef* Trouver(const std::string& id) const;
 };
@@ -78,8 +103,12 @@ class Cerveau {
 public:
 	Cerveau(const BossDef& def, IRandom& hasard);
 	void PlacerArene(Vec2 posBoss, std::vector<Vec2> pointsOmbre, std::vector<Vec2> bornes);
+	void PlacerObstacles(std::vector<Vec2> obstacles, double rayon) { Obstacles = std::move(obstacles); RayonObstacle = rayon; }
 	void Avancer(double dt, const VueJoueur& joueur);   // découpe en pas fixes de 1/60 s
 	void InfligerAuBoss(double degats);
+	// Avec la position de l'attaquant : la garde frontale peut bloquer. Renvoie vrai si le coup est bloqué.
+	bool InfligerAuBossDepuis(double degats, const Vec2& depuis);
+	double CoupsDansGarde() const { return CompteurGarde; }
 
 	// État lisible (debug, rendu, tests)
 	Etat EtatCourant() const { return E; }
@@ -119,12 +148,23 @@ private:
 	double DebutActif = 0;
 	bool VolumesOuverts = false;
 	bool FrappeEnGarde = false;
+	double CompteurGarde = 0;
+	std::string BrancheChoisie;
+	std::vector<Vec2> Obstacles;
+	double RayonObstacle = 0.5;
+	bool GardeFermee() const;
+	void Lancer(const PatternDef* p, const VueJoueur& j);
 	Vec2 PosJoueurAuChoix;
 	std::vector<std::string> Derniers;       // mémoire des trois derniers patterns
 	std::vector<std::string> Vus;
 	std::vector<std::pair<std::string, double>> Recharges;
 	std::vector<Vec2> PointsOmbre, Bornes;
 	std::vector<VolumeActif> Actifs;
+	void LancerAuxiliaire(const VueJoueur& j);
+	void AnnulerAuxiliaires();
+	std::vector<std::pair<std::string, double>> RechargesAux;
+	struct AuxPrevu { VolumeActif V; double A; };
+	std::vector<AuxPrevu> AuxPrevus;
 	struct EchoPrevu { VolumeActif V; double A; };
 	std::vector<EchoPrevu> Echos;
 };

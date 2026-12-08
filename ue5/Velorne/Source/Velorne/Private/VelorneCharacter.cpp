@@ -144,8 +144,15 @@ void AVelorneCharacter::SpawnTrainingDummies()
 	// Prototype de boss (Vaelor, dossier PvE v1.2) : placé loin devant, s'il n'est pas déjà dans la carte.
 	if (!TActorIterator<AVelorneBoss>(GetWorld()))
 	{
-		const FVector BossAt = GetActorLocation() + GetActorForwardVector() * 1800.f;
-		GetWorld()->SpawnActor<AVelorneBoss>(AVelorneBoss::StaticClass(), FTransform(BossAt));
+		// Deux arènes provisoires : Vaelor droit devant, Grakhul sur la gauche (à 25 m l'un de l'autre).
+		const TCHAR* Files[] = {TEXT("vaelor.json"), TEXT("grakhul.json")};
+		const FVector Spots[] = {GetActorForwardVector() * 1800.f, GetActorForwardVector() * 1800.f - GetActorRightVector() * 2500.f};
+		for (int32 b = 0; b < 2; ++b)
+		{
+			const FTransform At(GetActorLocation() + Spots[b]);
+			AVelorneBoss* Boss = GetWorld()->SpawnActorDeferred<AVelorneBoss>(AVelorneBoss::StaticClass(), At);
+			if (Boss) { Boss->BossFile = Files[b]; if (b == 1) Boss->EnemyId = TEXT("boss_orc_chief"); Boss->FinishSpawning(At); }
+		}
 	}
 	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It) if (!It->IsA<AVelorneBoss>()) return;   // mannequins déjà présents
 	const FVector Fwd = GetActorForwardVector(); const FVector Right = GetActorRightVector();

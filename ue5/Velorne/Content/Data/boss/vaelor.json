@@ -1,7 +1,7 @@
 {
   "id": "014_vaelor",
   "nom": "Vaelor le Déchu",
-  "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E1). VAE-06 est le module d'ombre (retard_ombre), VAE-11 (Œil du Vide) n'est pas encore programmé.",
+  "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E1). VAE-06 est le module d'ombre (retard_ombre). VAE-11 (Œil du Vide) est un danger auxiliaire à point fixe.",
   "pv_max": 3000,
   "min_lecture": 0.35,
   "grace": 1.0,
@@ -15,44 +15,399 @@
   "seuil_interruption": 120,
   "duree_chancelle": 1.4,
   "duree_transition": 1.6,
-  "seuils": [0.72, 0.38],
+  "seuils": [
+    0.72,
+    0.38
+  ],
   "patterns": [
-    {"id": "VAE-01", "nom": "Estoc du chevalier", "phases": [1,2,3], "poids": 3, "cooldown": 1.5, "pression": 1, "dist_min": 1.5, "dist_max": 6.5, "ombre": true,
-     "temps": [{"nom": "estoc", "anticipation": 0.6, "actif": 0.2, "recuperation": 0.9, "suivi": 120, "avance": 1.0,
-                "volumes": [{"forme": "ligne", "longueur": 3.5, "largeur": 0.8}]}]},
-    {"id": "VAE-02", "nom": "Taille de retour", "phases": [1,2,3], "poids": 2, "cooldown": 2.5, "pression": 1, "dist_max": 4.0, "ombre": true,
-     "temps": [{"nom": "taille_haute", "anticipation": 0.55, "actif": 0.2, "recuperation": 0.3, "suivi": 140, "ombre": false,
-                "volumes": [{"forme": "arc", "longueur": 2.8, "angle": 140}]},
-               {"nom": "retour", "anticipation": 0.4, "actif": 0.2, "recuperation": 0.9, "suivi": 60,
-                "volumes": [{"forme": "arc", "longueur": 2.8, "angle": 140}]}]},
-    {"id": "VAE-03", "nom": "Garde du déchu", "phases": [1,2,3], "poids": 1.5, "cooldown": 6, "pression": 0.5, "dist_max": 3.5,
-     "temps": [{"nom": "garde", "anticipation": 0.4, "actif": 1.2, "recuperation": 0.0, "suivi": 90, "garde": true, "volumes": []},
-               {"nom": "riposte", "anticipation": 0.35, "actif": 0.15, "recuperation": 0.8, "suivi": 0, "si_touche": true,
-                "volumes": [{"forme": "arc", "longueur": 2.2, "angle": 100}]}]},
-    {"id": "VAE-04", "nom": "Pas sans nom", "phases": [1,2,3], "poids": 1.5, "cooldown": 5, "pression": 1, "dist_max": 4.5, "ombre": true,
-     "temps": [{"nom": "faux_recul", "anticipation": 0.3, "actif": 0.3, "recuperation": 0.1, "suivi": 0, "avance": -1.2, "ombre": false, "volumes": []},
-               {"nom": "diagonale", "anticipation": 0.4, "actif": 0.2, "recuperation": 0.9, "suivi": 90, "avance": 1.4,
-                "volumes": [{"forme": "arc", "longueur": 2.6, "angle": 110}]}]},
-    {"id": "VAE-05", "nom": "Contre de l'épaule", "phases": [1,2,3], "poids": 1, "cooldown": 7, "pression": 0.5, "dist_max": 2.5,
-     "temps": [{"nom": "deviation", "anticipation": 0.35, "actif": 0.8, "recuperation": 0.0, "suivi": 60, "garde": true, "volumes": []},
-               {"nom": "pivot_frappe", "anticipation": 0.35, "actif": 0.15, "recuperation": 0.7, "suivi": 0, "si_touche": true,
-                "volumes": [{"forme": "cercle", "rayon": 1.8}]}]},
-    {"id": "VAE-07", "nom": "Croisement des deux lames", "phases": [2,3], "poids": 2, "cooldown": 4, "pression": 1.5, "dist_max": 5.0, "ombre": true,
-     "temps": [{"nom": "diagonale", "anticipation": 0.6, "actif": 0.2, "recuperation": 1.0, "suivi": 100,
-                "volumes": [{"forme": "ligne", "longueur": 4.0, "largeur": 1.0}]}]},
-    {"id": "VAE-08", "nom": "Serment brisé", "phases": [3], "poids": 1.5, "cooldown": 8, "pression": 1,
-     "temps": [{"nom": "fissure", "anticipation": 0.5, "actif": 0.3, "recuperation": 0.6, "suivi": 180,
-                "volumes": [{"forme": "cone", "longueur": 5.0, "angle": 45, "decalage": 0.5, "debut": 0.8, "fin": 3.5}]}]},
-    {"id": "VAE-09", "nom": "Nom gravé", "phases": [2,3], "poids": 1, "cooldown": 9, "pression": 1,
-     "temps": [{"nom": "onde_bornes", "anticipation": 0.8, "actif": 0.4, "recuperation": 1.0, "suivi": 180,
-                "volumes": [{"forme": "ligne", "longueur": 9.0, "largeur": 1.2}]}]},
-    {"id": "VAE-10", "nom": "Duel de volonté", "phases": [2,3], "mode": "duel_volonte", "poids": 1, "cooldown": 40, "pression": 2, "dist_min": 2.0, "dist_max": 7.0, "prerequis": ["VAE-01"],
-     "temps": [{"nom": "salut", "anticipation": 0.9, "actif": 0.0, "recuperation": 0.0, "suivi": 0, "volumes": []},
-               {"nom": "estoc_de_face", "anticipation": 0.5, "actif": 0.2, "recuperation": 1.2, "suivi": 60,
-                "volumes": [{"forme": "ligne", "longueur": 3.5, "largeur": 0.8}]}]},
-    {"id": "VAE-12", "nom": "Dernière garde", "phases": [3], "poids": 1.5, "cooldown": 7, "pression": 2, "dist_max": 4.0, "ombre": true,
-     "temps": [{"nom": "feinte", "anticipation": 0.45, "actif": 0.15, "recuperation": 0.1, "suivi": 0, "ombre": false, "volumes": []},
-               {"nom": "coupe_reelle", "anticipation": 0.4, "actif": 0.2, "recuperation": 1.3, "suivi": 80,
-                "volumes": [{"forme": "arc", "longueur": 2.8, "angle": 130}]}]}
+    {
+      "id": "VAE-01",
+      "nom": "Estoc du chevalier",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "poids": 3,
+      "cooldown": 1.5,
+      "pression": 1,
+      "dist_min": 1.5,
+      "dist_max": 6.5,
+      "ombre": true,
+      "temps": [
+        {
+          "nom": "estoc",
+          "anticipation": 0.6,
+          "actif": 0.2,
+          "recuperation": 0.9,
+          "suivi": 120,
+          "avance": 1.0,
+          "volumes": [
+            {
+              "forme": "ligne",
+              "longueur": 3.5,
+              "largeur": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-02",
+      "nom": "Taille de retour",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "poids": 2,
+      "cooldown": 2.5,
+      "pression": 1,
+      "dist_max": 4.0,
+      "ombre": true,
+      "temps": [
+        {
+          "nom": "taille_haute",
+          "anticipation": 0.55,
+          "actif": 0.2,
+          "recuperation": 0.3,
+          "suivi": 140,
+          "ombre": false,
+          "volumes": [
+            {
+              "forme": "arc",
+              "longueur": 2.8,
+              "angle": 140
+            }
+          ]
+        },
+        {
+          "nom": "retour",
+          "anticipation": 0.4,
+          "actif": 0.2,
+          "recuperation": 0.9,
+          "suivi": 60,
+          "volumes": [
+            {
+              "forme": "arc",
+              "longueur": 2.8,
+              "angle": 140
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-03",
+      "nom": "Garde du déchu",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "poids": 1.5,
+      "cooldown": 6,
+      "pression": 0.5,
+      "dist_max": 3.5,
+      "temps": [
+        {
+          "nom": "garde",
+          "anticipation": 0.4,
+          "actif": 1.2,
+          "recuperation": 0.0,
+          "suivi": 90,
+          "garde": true,
+          "volumes": []
+        },
+        {
+          "nom": "riposte",
+          "anticipation": 0.35,
+          "actif": 0.15,
+          "recuperation": 0.8,
+          "suivi": 0,
+          "si_touche": true,
+          "volumes": [
+            {
+              "forme": "arc",
+              "longueur": 2.2,
+              "angle": 100
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-04",
+      "nom": "Pas sans nom",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "poids": 1.5,
+      "cooldown": 5,
+      "pression": 1,
+      "dist_max": 4.5,
+      "ombre": true,
+      "temps": [
+        {
+          "nom": "faux_recul",
+          "anticipation": 0.3,
+          "actif": 0.3,
+          "recuperation": 0.1,
+          "suivi": 0,
+          "avance": -1.2,
+          "ombre": false,
+          "volumes": []
+        },
+        {
+          "nom": "diagonale",
+          "anticipation": 0.4,
+          "actif": 0.2,
+          "recuperation": 0.9,
+          "suivi": 90,
+          "avance": 1.4,
+          "volumes": [
+            {
+              "forme": "arc",
+              "longueur": 2.6,
+              "angle": 110
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-05",
+      "nom": "Contre de l'épaule",
+      "phases": [
+        1,
+        2,
+        3
+      ],
+      "poids": 1,
+      "cooldown": 7,
+      "pression": 0.5,
+      "dist_max": 2.5,
+      "temps": [
+        {
+          "nom": "deviation",
+          "anticipation": 0.35,
+          "actif": 0.8,
+          "recuperation": 0.0,
+          "suivi": 60,
+          "garde": true,
+          "volumes": []
+        },
+        {
+          "nom": "pivot_frappe",
+          "anticipation": 0.35,
+          "actif": 0.15,
+          "recuperation": 0.7,
+          "suivi": 0,
+          "si_touche": true,
+          "volumes": [
+            {
+              "forme": "cercle",
+              "rayon": 1.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-07",
+      "nom": "Croisement des deux lames",
+      "phases": [
+        2,
+        3
+      ],
+      "poids": 2,
+      "cooldown": 4,
+      "pression": 1.5,
+      "dist_max": 5.0,
+      "ombre": true,
+      "temps": [
+        {
+          "nom": "diagonale",
+          "anticipation": 0.6,
+          "actif": 0.2,
+          "recuperation": 1.0,
+          "suivi": 100,
+          "volumes": [
+            {
+              "forme": "ligne",
+              "longueur": 4.0,
+              "largeur": 1.0
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-08",
+      "nom": "Serment brisé",
+      "phases": [
+        3
+      ],
+      "poids": 1.5,
+      "cooldown": 8,
+      "pression": 1,
+      "temps": [
+        {
+          "nom": "fissure",
+          "anticipation": 0.5,
+          "actif": 0.3,
+          "recuperation": 0.6,
+          "suivi": 180,
+          "volumes": [
+            {
+              "forme": "cone",
+              "longueur": 5.0,
+              "angle": 45,
+              "decalage": 0.5,
+              "debut": 0.8,
+              "fin": 3.5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-09",
+      "nom": "Nom gravé",
+      "phases": [
+        2,
+        3
+      ],
+      "poids": 1,
+      "cooldown": 9,
+      "pression": 1,
+      "temps": [
+        {
+          "nom": "onde_bornes",
+          "anticipation": 0.8,
+          "actif": 0.4,
+          "recuperation": 1.0,
+          "suivi": 180,
+          "volumes": [
+            {
+              "forme": "ligne",
+              "longueur": 9.0,
+              "largeur": 1.2
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-10",
+      "nom": "Duel de volonté",
+      "phases": [
+        2,
+        3
+      ],
+      "mode": "duel_volonte",
+      "poids": 1,
+      "cooldown": 40,
+      "pression": 2,
+      "dist_min": 2.0,
+      "dist_max": 7.0,
+      "prerequis": [
+        "VAE-01"
+      ],
+      "temps": [
+        {
+          "nom": "salut",
+          "anticipation": 0.9,
+          "actif": 0.0,
+          "recuperation": 0.0,
+          "suivi": 0,
+          "volumes": []
+        },
+        {
+          "nom": "estoc_de_face",
+          "anticipation": 0.5,
+          "actif": 0.2,
+          "recuperation": 1.2,
+          "suivi": 60,
+          "volumes": [
+            {
+              "forme": "ligne",
+              "longueur": 3.5,
+              "largeur": 0.8
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "VAE-12",
+      "nom": "Dernière garde",
+      "phases": [
+        3
+      ],
+      "poids": 1.5,
+      "cooldown": 7,
+      "pression": 2,
+      "dist_max": 4.0,
+      "ombre": true,
+      "temps": [
+        {
+          "nom": "feinte",
+          "anticipation": 0.45,
+          "actif": 0.15,
+          "recuperation": 0.1,
+          "suivi": 0,
+          "ombre": false,
+          "volumes": []
+        },
+        {
+          "nom": "coupe_reelle",
+          "anticipation": 0.4,
+          "actif": 0.2,
+          "recuperation": 1.3,
+          "suivi": 80,
+          "volumes": [
+            {
+              "forme": "arc",
+              "longueur": 2.8,
+              "angle": 130
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "rayon_borne": 0.6,
+  "auxiliaires": [
+    {
+      "id": "VAE-11",
+      "nom": "Œil du Vide",
+      "phases": [
+        2,
+        3
+      ],
+      "points": [
+        [
+          10,
+          6
+        ],
+        [
+          -10,
+          6
+        ],
+        [
+          0,
+          -10
+        ]
+      ],
+      "anticipation": 0.5,
+      "actif": 0.25,
+      "cooldown": 7,
+      "longueur": 22,
+      "largeur": 0.6,
+      "bloque_par_bornes": true
+    }
   ]
 }

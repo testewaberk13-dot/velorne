@@ -127,4 +127,18 @@ bool FVelorneBossVaelorTest::RunTest(const FString& Parameters)
 	return true;
 }
 
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneBossGrakhulTest, "Velorne.Boss.Grakhul",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneBossGrakhulTest::RunTest(const FString& Parameters)
+{
+	velorne::Json J; std::string Err;
+	const FString Path = FPaths::Combine(VelorneFiles::DataDir(), TEXT("boss"), TEXT("grakhul.json"));
+	TestTrue(TEXT("grakhul.json lisible"), VelorneFiles::Read(Path, J));
+	velorne::boss::BossDef Def;
+	TestTrue(TEXT("Grakhul chargé, règles d'équité respectées"), Def.Load(J, &Err));
+	TestEqual(TEXT("9 patterns validés"), static_cast<int32>(Def.Patterns.size()), 9);
+	TestTrue(TEXT("garde frontale persistante"), Def.Garde.Active);
+	return true;
+}
+
 #endif

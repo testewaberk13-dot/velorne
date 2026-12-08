@@ -49,6 +49,10 @@ bool PatternDef::Autorise(int phase) const {
 	return std::find(Phases.begin(), Phases.end(), phase) != Phases.end();
 }
 
+bool AuxiliaireDef::Autorise(int phase) const {
+	return std::find(Phases.begin(), Phases.end(), phase) != Phases.end();
+}
+
 const PatternDef* BossDef::Trouver(const std::string& id) const {
 	for (const auto& p : Patterns) if (p.Id == id) return &p;
 	return nullptr;
@@ -74,8 +78,11 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 		for (const auto& ph : pj.Get("phases").Items()) p.Phases.push_back(static_cast<int>(ph.ToInt()));
 		p.Poids = Num(pj, "poids", 1); p.Cooldown = Num(pj, "cooldown", 0); p.Pression = Num(pj, "pression", 1);
 		p.DistMin = Num(pj, "dist_min", 0); p.DistMax = Num(pj, "dist_max", 1e9);
+		p.AngleMin = Num(pj, "angle_min", 0); p.AngleMax = Num(pj, "angle_max", 180);
+		p.Reactif = pj.Has("reactif") && pj.Get("reactif").Truthy();
 		p.EnregistreOmbre = pj.Has("ombre") && pj.Get("ombre").Truthy();
 		for (const auto& r : pj.Get("prerequis").Items()) p.Prerequis.push_back(r.Str());
+		for (const auto& r : pj.Get("interdit_apres").Items()) p.InterditApres.push_back(r.Str());
 		for (const auto& tj : pj.Get("temps").Items()) {
 			TempsDef t;
 			t.Nom = tj.Get("nom").Str();
@@ -85,12 +92,16 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 			t.Ombre = !tj.Has("ombre") || tj.Get("ombre").Truthy();
 			t.Garde = tj.Has("garde") && tj.Get("garde").Truthy();
 			t.SiTouche = tj.Has("si_touche") && tj.Get("si_touche").Truthy();
+			t.ArretObstacle = tj.Has("arret_obstacle") && tj.Get("arret_obstacle").Truthy();
+			t.RecupObstacle = Num(tj, "recup_obstacle", 0);
+			t.Branche = tj.Has("branche") ? tj.Get("branche").Str() : "";
 			for (const auto& vj : tj.Get("volumes").Items()) {
 				VolumeDef v;
 				if (!LireForme(vj.Get("forme").Str(), v.Type)) return echec(p.Id + " : forme inconnue " + vj.Get("forme").Str());
 				v.Longueur = Num(vj, "longueur", 0); v.Largeur = Num(vj, "largeur", 0); v.Angle = Num(vj, "angle", 0);
 				v.Rayon = Num(vj, "rayon", 0); v.RayonInt = Num(vj, "rayon_int", 0); v.Decalage = Num(vj, "decalage", 0);
 				v.Debut = Num(vj, "debut", 0); v.Fin = Num(vj, "fin", t.Actif);
+				v.SuitBoss = vj.Has("suit_boss") && vj.Get("suit_boss").Truthy();
 				t.Volumes.push_back(v);
 			}
 			p.Temps.push_back(t);
@@ -111,6 +122,7 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 		}
 		(void)aVolume;
 		for (const auto& r : p.Prerequis) if (!Trouver(r)) return echec(p.Id + " : prérequis inconnu " + r);
+		for (const auto& r : p.InterditApres) if (!Trouver(r)) return echec(p.Id + " : interdit_apres inconnu " + r);
 		if (p.EnregistreOmbre) {
 			// L'écho ne doit jamais être actif en même temps que l'original : le retard dépasse la durée de chaque volume.
 			for (const auto& t : p.Temps)
@@ -119,7 +131,28 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 						return echec(p.Id + " : retard de l'ombre plus court qu'un volume (original et écho simultanés)");
 		}
 	}
+	RayonBorne = Num(j, "rayon_borne", RayonBorne);
+	if (j.Has("garde_frontale")) {
+		const Json& g = j.Get("garde_frontale");
+		Garde.Active = true; Garde.Angle = Num(g, "angle", Garde.Angle); Garde.Seuil = Num(g, "seuil_contre", Garde.Seuil);
+		Garde.Decroissance = Num(g, "decroissance", Garde.Decroissance); Garde.PatternContre = g.Get("pattern_contre").Str();
+		for (const auto& ph : g.Get("phases_contre").Items()) Garde.PhasesContre.push_back(static_cast<int>(ph.ToInt()));
+	}
+	Auxiliaires.clear();
+	for (const auto& aj : j.Get("auxiliaires").Items()) {
+		AuxiliaireDef a;
+		a.Id = aj.Get("id").Str(); a.Nom = aj.Get("nom").Str();
+		for (const auto& ph : aj.Get("phases").Items()) a.Phases.push_back(static_cast<int>(ph.ToInt()));
+		for (const auto& pt : aj.Get("points").Items()) a.Points.push_back(Vec2{pt[0].ToFloat(), pt[1].ToFloat()});
+		a.Anticipation = Num(aj, "anticipation", a.Anticipation); a.Actif = Num(aj, "actif", a.Actif);
+		a.Cooldown = Num(aj, "cooldown", a.Cooldown); a.Longueur = Num(aj, "longueur", a.Longueur); a.Largeur = Num(aj, "largeur", a.Largeur);
+		a.BloqueParBornes = !aj.Has("bloque_par_bornes") || aj.Get("bloque_par_bornes").Truthy();
+		if (a.Points.empty()) return echec(a.Id + " : aucun point d'apparition");
+		if (a.Anticipation + 1e-9 < MinLecture) return echec(a.Id + " : anticipation sous le minimum de lecture");
+		Auxiliaires.push_back(a);
+	}
 	if (Patterns.empty()) return echec("aucun pattern");
+	if (Garde.Active && !Garde.PatternContre.empty() && !Trouver(Garde.PatternContre)) return echec("pattern de contre inconnu " + Garde.PatternContre);
 	return true;
 }
 
@@ -170,17 +203,32 @@ void Cerveau::Avancer(double dt, const VueJoueur& joueur) {
 	while (Accu >= Pas - 1e-12) { Accu -= Pas; PasFixe(joueur); }
 }
 
+bool Cerveau::GardeFermee() const {
+	return Def.Garde.Active && (E == Etat::Respiration || E == Etat::Anticipation);
+}
+
+bool Cerveau::InfligerAuBossDepuis(double degats, const Vec2& depuis) {
+	if (GardeFermee() && AngleEntre(Dir, depuis - Pos) <= Def.Garde.Angle * 0.5) {
+		CompteurGarde += 1.0;
+		Noter("bloque_garde");
+		return true;
+	}
+	InfligerAuBoss(degats);
+	return false;
+}
+
 void Cerveau::InfligerAuBoss(double degats) {
 	if (E == Etat::Mort || E == Etat::Transition) return;
 	if (E == Etat::Actif && Courant && Courant->Temps[IndexTemps].Garde) {
 		FrappeEnGarde = true; Noter("garde_frappee", Courant->Id); return;   // coup bloqué par la garde
 	}
 	PvCourants = std::max(0.0, PvCourants - degats);
-	if (PvCourants <= 0) { E = Etat::Mort; Actifs.clear(); Echos.clear(); Noter("mort"); return; }
+	if (PvCourants <= 0) { E = Etat::Mort; Actifs.clear(); Echos.clear(); AuxPrevus.clear(); Noter("mort"); return; }
 	if (E == Etat::Anticipation && Courant && Courant->Temps[IndexTemps].Interruptible) {
 		CumulInterruption += degats;
 		if (CumulInterruption >= Def.SeuilInterruption) {
 			Noter("interrompu", Courant->Id);
+			AnnulerAuxiliaires();
 			E = Etat::Chancelle; FinEtat = T + Def.DureeChancelle; Courant = nullptr;
 		}
 	}
@@ -211,7 +259,10 @@ void Cerveau::Choisir(const VueJoueur& j) {
 	for (const auto& p : Def.Patterns) {
 		if (!p.Autorise(PhaseCourante)) continue;
 		if (!Derniers.empty() && Derniers.back() == p.Id) continue;                  // jamais deux fois de suite
+		if (p.Reactif) continue;
+		if (!Derniers.empty() && std::find(p.InterditApres.begin(), p.InterditApres.end(), Derniers.back()) != p.InterditApres.end()) continue;
 		if (dist < p.DistMin || dist > p.DistMax) continue;
+		{ const double ang = AngleEntre(Dir, j.Pos - Pos); if (ang < p.AngleMin || ang > p.AngleMax) continue; }
 		bool pret = true;
 		for (const auto& r : Recharges) if (r.first == p.Id && r.second > T) pret = false;
 		if (!pret) continue;
@@ -227,8 +278,13 @@ void Cerveau::Choisir(const VueJoueur& j) {
 	double r = Hasard.Next01() * total;
 	const PatternDef* choix = candidats.back().first;
 	for (const auto& c : candidats) { if (r < c.second) { choix = c.first; break; } r -= c.second; }
+	Lancer(choix, j);
+}
+
+void Cerveau::Lancer(const PatternDef* choix, const VueJoueur& j) {
 	Courant = choix;
 	PosJoueurAuChoix = j.Pos;
+	BrancheChoisie.clear();
 	Derniers.push_back(choix->Id); if (Derniers.size() > 3) Derniers.erase(Derniers.begin());
 	if (std::find(Vus.begin(), Vus.end(), choix->Id) == Vus.end()) Vus.push_back(choix->Id);
 	PressionRestante -= choix->Pression;
@@ -273,9 +329,47 @@ void Cerveau::OuvrirVolumes(const VueJoueur& j) {
 	Noter("actif:" + t.Nom, Courant->Id);
 }
 
+void Cerveau::AnnulerAuxiliaires() {
+	AuxPrevus.clear();
+	Actifs.erase(std::remove_if(Actifs.begin(), Actifs.end(), [](const VolumeActif& v) { return v.Source == "auxiliaire"; }), Actifs.end());
+}
+
+void Cerveau::LancerAuxiliaire(const VueJoueur& j) {
+	for (const auto& a : Def.Auxiliaires) {
+		if (!a.Autorise(PhaseCourante)) continue;
+		if (FinEtat - T < a.Anticipation + a.Actif + 2 * Pas) continue;   // il doit finir avant la fin de la récupération
+		bool pret = true;
+		for (const auto& r : RechargesAux) if (r.first == a.Id && r.second > T) pret = false;
+		if (!pret) continue;
+		// point d'apparition fixe le plus éloigné du joueur (visible de loin, jamais collé à lui)
+		const Vec2* p = &a.Points[0];
+		for (const auto& q : a.Points) if (q.DistanceTo(j.Pos) > p->DistanceTo(j.Pos)) p = &q;
+		VolumeActif v;
+		v.Def.Type = Forme::Ligne; v.Def.Largeur = a.Largeur; v.Def.Fin = a.Actif;
+		v.Pattern = a.Id; v.Source = "auxiliaire"; v.Origine = *p;
+		v.Direction = (j.Pos - *p).Normalized();      // visée figée au début du balayage
+		double longueur = a.Longueur;
+		if (a.BloqueParBornes)
+			for (const auto& b : Bornes) {             // la ligne s'arrête sur la première borne rencontrée
+				const Vec2 rel = b - *p;
+				const double along = rel.Dot(v.Direction);
+				if (along > 0 && std::fabs(rel.Cross(v.Direction)) <= Def.RayonBorne && along - Def.RayonBorne < longueur)
+					longueur = std::max(0.0, along - Def.RayonBorne);
+			}
+		v.Def.Longueur = longueur;
+		v.Debut = T + a.Anticipation; v.Fin = v.Debut + a.Actif;
+		AuxPrevus.push_back({v, v.Debut});
+		RechargesAux.erase(std::remove_if(RechargesAux.begin(), RechargesAux.end(), [&](const auto& r) { return r.first == a.Id; }), RechargesAux.end());
+		RechargesAux.push_back({a.Id, T + a.Cooldown});
+		Noter("aux_anticipation", a.Id);
+		return;
+	}
+}
+
 void Cerveau::PasFixe(const VueJoueur& j) {
 	T += Pas;
 	if (E == Etat::Mort) return;
+	if (CompteurGarde > 0) CompteurGarde = std::max(0.0, CompteurGarde - Def.Garde.Decroissance * Pas);
 
 	// Échos de l'ombre : ils deviennent des volumes actifs à leur heure
 	for (size_t i = 0; i < Echos.size();) {
@@ -284,6 +378,11 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 			Actifs.push_back(Echos[i].V); Noter("echo", Echos[i].V.Pattern); Echos.erase(Echos.begin() + i); }
 		else ++i;
 	}
+	for (size_t i = 0; i < AuxPrevus.size();) {
+		if (AuxPrevus[i].A <= T + 1e-9) { Actifs.push_back(AuxPrevus[i].V); Noter("aux_actif", AuxPrevus[i].V.Pattern); AuxPrevus.erase(AuxPrevus.begin() + i); }
+		else ++i;
+	}
+	for (auto& v : Actifs) if (v.Def.SuitBoss && v.Source == "boss" && T <= v.Fin) v.Origine = Pos;
 	// Collisions (une touche par volume et par cible) puis retrait des volumes expirés
 	for (auto& v : Actifs) {
 		if (T + 1e-9 < v.Debut || T > v.Fin + 1e-9) continue;
@@ -294,7 +393,7 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 		if (v.PeutToucherBoss && !v.ToucheBoss && Contient(v, Pos, 0.6)) {
 			v.ToucheBoss = true; Noter("touche_boss", v.Pattern);
 			if (SurToucheBoss) SurToucheBoss(v);
-			if (E != Etat::Mort) { E = Etat::Chancelle; FinEtat = T + Def.DureeChancelle; Courant = nullptr; }
+			if (E != Etat::Mort) { AnnulerAuxiliaires(); E = Etat::Chancelle; FinEtat = T + Def.DureeChancelle; Courant = nullptr; }
 		}
 	}
 	Actifs.erase(std::remove_if(Actifs.begin(), Actifs.end(), [&](const VolumeActif& v) { return T > v.Fin + 1e-9; }), Actifs.end());
@@ -302,6 +401,7 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 	// Changement de phase (pendant une fenêtre sûre : jamais au milieu d'un actif)
 	if (E != Etat::Actif && E != Etat::Transition && PhaseCourante - 1 < static_cast<int>(Def.Seuils.size())
 		&& PvCourants / Def.PvMax <= Def.Seuils[PhaseCourante - 1]) {
+		AnnulerAuxiliaires();
 		++PhaseCourante; E = Etat::Transition; FinEtat = T + Def.DureeTransition; Courant = nullptr;
 		Noter("phase:" + std::to_string(PhaseCourante));
 		return;
@@ -320,6 +420,12 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 			Pos = Pos + vers * (Def.Vitesse * Pas * (dist > Def.DistanceIdeale ? 1.0 : -0.5));
 		}
 		if (T < FinEtat || T < GraceJusqua || j.SeReleve) break;
+		if (Def.Garde.Active && !Def.Garde.PatternContre.empty() && CompteurGarde >= Def.Garde.Seuil
+			&& std::find(Def.Garde.PhasesContre.begin(), Def.Garde.PhasesContre.end(), PhaseCourante) != Def.Garde.PhasesContre.end()) {
+			CompteurGarde = 0;
+			Lancer(Def.Trouver(Def.Garde.PatternContre), j);   // le contre du rempart passe avant la respiration
+			break;
+		}
 		if (PressionRestante <= 0) { PressionRestante = Def.BudgetPression; FinEtat = T + Def.Respiration; Noter("respiration"); break; }
 		Choisir(j);
 		break;
@@ -335,15 +441,44 @@ void Cerveau::PasFixe(const VueJoueur& j) {
 	}
 	case Etat::Actif: {
 		const TempsDef& t = Courant->Temps[IndexTemps];
-		if (t.Actif > 0) Pos = Pos + Dir * (t.Avance * Pas / t.Actif);   // direction figée pendant l'actif
-		if (T >= FinEtat) { E = Etat::Recuperation; FinEtat = T + t.Recuperation; Noter("recuperation:" + t.Nom, Courant->Id); }
+		if (t.Actif > 0 && t.Avance != 0) {
+			const Vec2 suivante = Pos + Dir * (t.Avance * Pas / t.Actif);   // direction figée pendant l'actif
+			bool heurte = false;
+			if (t.ArretObstacle) for (const auto& o : Obstacles) if (suivante.DistanceTo(o) <= RayonObstacle + 0.5) heurte = true;
+			if (heurte) {
+				Noter("obstacle", Courant->Id);
+				E = Etat::Recuperation; FinEtat = T + t.Recuperation + t.RecupObstacle;
+				for (auto& v : Actifs) if (v.Source == "boss" && v.Pattern == Courant->Id) v.Fin = std::min(v.Fin, T);
+				break;
+			}
+			Pos = suivante;
+		}
+		if (T >= FinEtat) {
+			E = Etat::Recuperation; FinEtat = T + t.Recuperation; Noter("recuperation:" + t.Nom, Courant->Id);
+			bool finale = true;   // jamais au milieu d'un enchaînement : seulement la récupération du dernier temps joué
+			for (size_t k = IndexTemps + 1; k < Courant->Temps.size(); ++k) if (!Courant->Temps[k].SiTouche || FrappeEnGarde) finale = false;
+			if (finale) LancerAuxiliaire(j);
+		}
 		break;
 	}
 	case Etat::Recuperation:
 		if (T >= FinEtat) {
 			size_t suivant = IndexTemps + 1;
-			while (suivant < Courant->Temps.size() && Courant->Temps[suivant].SiTouche && !FrappeEnGarde) {
-				Noter("riposte_ignoree", Courant->Id); ++suivant;   // pas d'attaque reçue : pas de riposte
+			for (;;) {
+				if (suivant >= Courant->Temps.size()) break;
+				const TempsDef& ts = Courant->Temps[suivant];
+				if (ts.SiTouche && !FrappeEnGarde) { Noter("riposte_ignoree", Courant->Id); ++suivant; continue; }   // pas d'attaque reçue : pas de riposte
+				if (!ts.Branche.empty()) {
+					if (BrancheChoisie.empty()) {
+						std::vector<std::string> br;
+						for (size_t k = suivant; k < Courant->Temps.size(); ++k)
+							if (!Courant->Temps[k].Branche.empty() && std::find(br.begin(), br.end(), Courant->Temps[k].Branche) == br.end()) br.push_back(Courant->Temps[k].Branche);
+						BrancheChoisie = br[std::min(br.size() - 1, static_cast<size_t>(Hasard.Next01() * br.size()))];
+						Noter("branche:" + BrancheChoisie, Courant->Id);   // l'indice (épaule du bouclier) est joué pendant l'anticipation qui suit
+					}
+					if (ts.Branche != BrancheChoisie) { ++suivant; continue; }
+				}
+				break;
 			}
 			if (suivant < Courant->Temps.size()) { EntrerTemps(suivant); break; }
 			Recharges.erase(std::remove_if(Recharges.begin(), Recharges.end(), [&](const auto& r) { return r.first == Courant->Id; }), Recharges.end());

@@ -32,7 +32,9 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 | Réglages du corps (formes MakeHuman) | porté, testé (hors Unreal) |
 | Personnage animé (FBX + import automatique) | prêt, non importé |
 | Héros, caméra épaule, commandes manette (D-004), ponts Unreal | écrit, non compilé |
-| Cadre des boss (patterns JSON, directeur, ombre à retard) et Vaelor (10 patterns) | programmé, testé hors Unreal (149 vérifications) ; acteur Unreal écrit, non compilé |
+| Cadre des boss (patterns JSON, directeur, ombre à retard, dangers auxiliaires, garde frontale, charges, feintes) | programmé, testé hors Unreal |
+| Vaelor (12/12 : 10 patterns + ombre + Œil du Vide) | programmé, testé hors Unreal (155 vérifications) ; non compilé |
+| Grakhul (9/9 patterns validés) | programmé, testé hors Unreal (117 vérifications) ; non compilé |
 | Tous les autres systèmes du §3 du rapport de Phase 1 | à porter |
 
 ## 08/12/2026 — Boss : cadre commun et Vaelor (prototype vertical, décision D-027)
@@ -41,3 +43,9 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 - **Testé hors Unreal :** `tests_core/test_boss` — 149 vérifications, 0 échec : formes, règles d'équité au chargement, déterminisme, même combat à 30/60/120 images par seconde, jamais deux fois le même pattern, aucun pattern hors phase, pas d'écho avant la phase 2, budget de pression et respirations, pas d'attaque pendant la grâce, aucune rotation pendant l'actif, original et écho jamais simultanés, retard constant, VAE-10 (l'écho frappe Vaelor quand le joueur passe derrière), garde et riposte de VAE-03.
 - **Pas encore :** compilation Unreal (PC non relié), VAE-11, points de vie du héros, animations et modèle de Vaelor, arène dédiée (bornes et point de l'ombre provisoires).
 - **Non-régression :** les 5 autres suites (14 121 vérifications) passent toujours.
+
+## 08/12/2026 (soir) — Vaelor complet, Grakhul, installation sur le PC du créateur
+
+- **Installé sur le PC :** projet complet copié dans `Documents\Unreal Projects\vélrone\Velorne` (146 fichiers, dont le personnage). Unreal 5.0.3 trouvé dans `C:\Users\moham\Epic Games\UE_5.0`.
+- **Première tentative de compilation :** échec « Platform Win64 is not a valid platform » (Visual Studio absent). Le créateur installe Visual Studio 2022 (Développement de jeux en C++, MSVC v143, SDK Windows 11 22621). Scripts `.bat` corrigés (fins de ligne Windows, chemin d'Unreal dans le dossier personnel).
+- **Programmé et testé hors Unreal :** VAE-11 (Œil du Vide) et Grakhul (9 patterns). Toutes les suites passent : 6 215 + 894 + 2 911 + 701 + 3 400 + 155 + 117.
