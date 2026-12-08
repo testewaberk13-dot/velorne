@@ -70,3 +70,7 @@ Programmé (code écrit, **pas encore compilé ni testé dans Unreal**, à la de
 - Copié sur le PC : `Downloads\VelorneUE` (code, données, archives du monde). Un seul script : `Outils\installer_tout.bat` (décompression, compilation, tests, import du monde).
 
 Pas encore porté : océan, marais, mines, alphas de meute, routes nommées et carte du monde, Monde des Dragons (région procédurale), reliques et leurs effets, intérieurs et secrets de Brumeval, quête d'introduction propre à Brumeval, création de personnage et personnage animé importé, effets visuels des magies, sons et musique, systèmes jamais programmés même sous Godot (inventaire complet, équipement, fabrication, économie, compagnons).
+
+## 09/12 (nuit) — premier passage réussi
+- Compilation UE 5.0.3 réussie après 3 corrections (champ `Role` en conflit avec Actor, nom `UE` ambigu, `DeadTime` privé, variable `Hero` en double). 7 tests Unreal : 7 réussis. Import du monde : terminé sans erreur (814 maillages). **Le jeu n'a pas encore été lancé avec le monde.**
+- Ajouté : alphas de meute (Gorrak, Mère Grisebrume, Grand Cerf Cendré) — programmé, noyau testé hors Unreal, non compilé.

@@ -10,6 +10,8 @@
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
+class AVelorneAlphaPack;
+class AVelorneEnemy;
 
 UCLASS()
 class VELORNE_API AVelorneMonde : public AActor
@@ -44,6 +46,9 @@ public:
 	/** Parler à un PNJ cité comme source d'indice d'une arme cachée : la rumeur s'affiche une fois. */
 	void HearHint(const FString& NpcName);
 	TSet<FString> HintsHeard;
+	/** Alphas de meute vaincus (ils ne reviennent pas) ; sauvegardés avec les systèmes du monde. */
+	TSet<FString> AlphasDead;
+	AVelorneEnemy* SpawnFoe(const FString& Kind, const FVector& At, const FString& Name = FString(), float HpMult = 1.f);
 
 protected:
 	virtual void BeginPlay() override;
@@ -61,7 +66,6 @@ private:
 	float Timer = 0.f;
 	void UpdateRoads(float DeltaSeconds);
 	void SpawnBoard();
-	class AVelorneEnemy* SpawnFoe(const FString& Kind, const FVector& At, const FString& Name = FString(), float HpMult = 1.f);
 	void Toast(const FString& Text);
 	velorne::RoadEvents Events;
 	velorne::XorShiftRandom Rng{12345};
@@ -69,6 +73,8 @@ private:
 	FEvent Ev;
 	TMap<FString, TWeakObjectPtr<AActor>> Chiefs;
 	UPROPERTY() AActor* Board = nullptr;
+	UPROPERTY() TMap<FString, AVelorneAlphaPack*> Packs;
+	void PlacePacks(const FString& RegionId, AVelorneRegionActor* A);
 	void UpdateDay(float DeltaSeconds);
 	UPROPERTY() class ADirectionalLight* Sun = nullptr;
 public:

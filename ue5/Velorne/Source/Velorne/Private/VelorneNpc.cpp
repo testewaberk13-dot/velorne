@@ -36,7 +36,7 @@ void AVelorneNpc::BeginPlay()
 	if (UMaterialInterface* M = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial")))
 	{
 		UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(M, this);
-		const FLinearColor C = Look.Contains(TEXT("guard")) ? FLinearColor(0.35f, 0.4f, 0.55f) : (Role == TEXT("shop") ? FLinearColor(0.6f, 0.45f, 0.2f) : (!Saga.IsEmpty() ? FLinearColor(0.55f, 0.25f, 0.6f) : FLinearColor(0.5f, 0.42f, 0.34f)));
+		const FLinearColor C = Look.Contains(TEXT("guard")) ? FLinearColor(0.35f, 0.4f, 0.55f) : (NpcRole == TEXT("shop") ? FLinearColor(0.6f, 0.45f, 0.2f) : (!Saga.IsEmpty() ? FLinearColor(0.55f, 0.25f, 0.6f) : FLinearColor(0.5f, 0.42f, 0.34f)));
 		D->SetVectorParameterValue(TEXT("Color"), C);
 		Body->SetMaterial(0, D);
 		UMaterialInstanceDynamic* H = UMaterialInstanceDynamic::Create(M, this); H->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.85f, 0.7f, 0.55f)); Head->SetMaterial(0, H);

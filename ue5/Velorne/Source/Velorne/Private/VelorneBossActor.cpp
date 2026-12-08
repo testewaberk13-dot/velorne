@@ -127,8 +127,8 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	if (Brain->EtatCourant() == boss::Etat::Mort && !bBossRewarded)
 	{
 		bBossRewarded = true; Body->SetVisibility(false); Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
-		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
-			Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+		if (AVelorneCharacter* HeroChar = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+			HeroChar->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
 		NotifyKill();
 	}
 }

@@ -17,7 +17,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Velorne") FString NpcName;
 	/** Identifiant court (habitants de Brumeval : aldric, borin…) ; vide = dérivé du nom. */
 	UPROPERTY(EditAnywhere, Category = "Velorne") FString NpcKey;
-	UPROPERTY(EditAnywhere, Category = "Velorne") FString Role;
+	UPROPERTY(EditAnywhere, Category = "Velorne") FString NpcRole;
 	UPROPERTY(EditAnywhere, Category = "Velorne") FString Saga;
 	UPROPERTY(EditAnywhere, Category = "Velorne") FString Look;
 	UPROPERTY(EditAnywhere, Category = "Velorne") FString RegionId;

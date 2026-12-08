@@ -68,6 +68,7 @@ void AVelorneEnemy::BeginPlay()
 
 void AVelorneEnemy::OnTookDamage(double Damage)
 {
+	LastDamageTime = GetWorld()->GetTimeSeconds();
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	if (Combat) Brain.OnDamaged(Damage, Combat->GetMaxHp(CombatIndex), Brain.Stats.Boss);
 }

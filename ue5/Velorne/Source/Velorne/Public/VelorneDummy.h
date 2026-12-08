@@ -29,6 +29,8 @@ public:
 	float LabelOffset = 0.f;
 	/** Réapparition après la mort (secondes ; négatif = jamais). */
 	float RespawnSeconds = 3.f;
+	/** Temps écoulé depuis la mort (négatif = vivant). */
+	float DeadTime = -1.f;
 
 protected:
 	virtual void BeginPlay() override;
@@ -39,7 +41,6 @@ protected:
 	virtual void OnDied() {}
 	virtual void OnRespawned() {}
 	void NotifyKill();
-	float DeadTime = -1.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "Velorne")
 	UStaticMeshComponent* Body;

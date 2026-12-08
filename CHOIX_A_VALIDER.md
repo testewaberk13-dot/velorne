@@ -167,3 +167,12 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 | 159 | Technique | Systèmes de la route sous Unreal (bloc 5) : noyau `VelorneRoutes` (9 factions et rangs de réputation, 5 factions criminelles, rythme des dangers de voyage, 5 traques Q-CRIM) ; voyageurs, caravanes attaquées, embuscades annoncées par un leurre, indices, repaires, chefs à PV × 6, tableau des primes à Brumeval ; factions et primes sauvegardées. Sans routes nommées pour l'instant : le Chêne Rouge (Grande Route Royale) ne tend pas encore d'embuscade | À valider |
 | 160 | Technique | Invocations sous Unreal (bloc 6) : noyau `VelorneSummons` (2 emplacements, 60 s d'attente, Chasseur / Bouclier / Mage, énergie 60 → 100, +4/s, +15 par ennemi) ; créatures qui suivent le héros, attaquent, et capacités (B : invoquer, H : capacité). Les ennemis ne visent pas encore les créatures (la provocation ne détourne pas leurs coups) | À valider |
 | 161 | Technique | Armes cachées sous Unreal : les 7 présentoirs sont placés dans leurs régions (données `armes_cachees.json` tirées des fiches Godot), rumeurs données par les PNJ cités ; l'arme gardée par le boss se prend une fois le boss vaincu. Les autres accès (tempête, plongée, marée de nuit, paroi, énigmes) dépendent de systèmes pas encore portés : le présentoir explique ce qui manque | À valider |
+
+## 162 — Alphas de meute (P12) côté Unreal (technique, décidé seul)
+- Règles dans le noyau `VelornePack` (testé : `test_pack`, 17 vérifications) ; acteur `AVelorneAlphaPack` pour le monde. Fichier nommé « AlphaPack » pour éviter le conflit de nom avec le noyau.
+- Placés : Gorrak (Monts de Fer), Mère Grisebrume (Marais), Grand Cerf Cendré (Brumeval). **Pas encore placés** : Chef Taupe-Fer (mines) et Roi des Récifs (sous l'eau) — attendent les mines et l'océan.
+- Les ordres de la meute (encercler, charger) sont traduits en portée de détection : la meute lâche prise en zone sûre. Pas de comportement de groupe plus fin pour l'instant.
+- Alpha vaincu : sauvegardé avec les systèmes du monde (`alphas_vaincus`), ne revient pas ; la meute secondaire est plus faible (0,7 × PV).
+
+## 163 — Blender (décidé par le créateur le 09/12)
+- Le créateur liera Claude à Blender plus tard pour les designs (personnages, décors). En attendant : formes provisoires, aucune dépendance bloquante.

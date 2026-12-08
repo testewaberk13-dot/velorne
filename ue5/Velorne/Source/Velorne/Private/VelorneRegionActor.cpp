@@ -15,7 +15,7 @@ using namespace velorne;
 
 namespace
 {
-	FVector UE(double X, double Y, double Z) { return FVector(X * 100.0, Y * 100.0, Z * 100.0); }
+	FVector UeVec(double X, double Y, double Z) { return FVector(X * 100.0, Y * 100.0, Z * 100.0); }
 	/** Collision des deux côtés : on ajoute chaque triangle dans l'autre sens. */
 	void DoubleSided(TArray<int32>& T)
 	{
@@ -70,7 +70,7 @@ void AVelorneRegionActor::BuildGround(const TMap<FString, FString>& Manifest)
 	const int32 Nx = R.Nx, Nz = R.Nz;
 	V.Reserve(Nx * Nz);
 	for (int32 j = 0; j < Nz; ++j)
-		for (int32 i = 0; i < Nx; ++i) { V.Add(UE(R.X0 + i * R.Step, R.Z0 + j * R.Step, R.H[j * Nx + i])); UV.Add(FVector2D(i * 0.25f, j * 0.25f)); N.Add(FVector::UpVector); }
+		for (int32 i = 0; i < Nx; ++i) { V.Add(UeVec(R.X0 + i * R.Step, R.Z0 + j * R.Step, R.H[j * Nx + i])); UV.Add(FVector2D(i * 0.25f, j * 0.25f)); N.Add(FVector::UpVector); }
 	for (int32 j = 0; j < Nz - 1; ++j)
 		for (int32 i = 0; i < Nx - 1; ++i)
 		{
@@ -124,7 +124,7 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 			M.SetAxis(0, FVector(I.AxisX.X, I.AxisX.Y, I.AxisX.Z));
 			M.SetAxis(1, FVector(I.AxisY.X, I.AxisY.Y, I.AxisY.Z));
 			M.SetAxis(2, FVector(I.AxisZ.X, I.AxisZ.Y, I.AxisZ.Z));
-			M.SetOrigin(UE(I.Origin.X, I.Origin.Y, I.Origin.Z));
+			M.SetOrigin(UeVec(I.Origin.X, I.Origin.Y, I.Origin.Z));
 			Xf.Add(FTransform(M));
 		}
 		H->AddInstances(Xf, false);
@@ -141,7 +141,7 @@ void AVelorneRegionActor::BuildWalls()
 	{
 		const double Cx = (W.XA + W.XB) * 0.5;
 		const double Z = Data->Height(Cx, W.Y) - 0.3;
-		const FVector Mn = UE(W.XA, W.Y - S * 0.5, Z), Mx = UE(W.XB, W.Y + S * 0.5, Z + 3.0);
+		const FVector Mn = UeVec(W.XA, W.Y - S * 0.5, Z), Mx = UeVec(W.XB, W.Y + S * 0.5, Z + 3.0);
 		const int32 b = V.Num();
 		V.Append({FVector(Mn.X, Mn.Y, Mn.Z), FVector(Mx.X, Mn.Y, Mn.Z), FVector(Mx.X, Mx.Y, Mn.Z), FVector(Mn.X, Mx.Y, Mn.Z),
 			FVector(Mn.X, Mn.Y, Mx.Z), FVector(Mx.X, Mn.Y, Mx.Z), FVector(Mx.X, Mx.Y, Mx.Z), FVector(Mn.X, Mx.Y, Mx.Z)});
@@ -190,7 +190,7 @@ void AVelorneRegionActor::BuildWater()
 	for (const auto& P : Tiles)
 	{
 		const int32 b = V.Num();
-		V.Append({UE(P.first - 0.5, P.second - 0.5, Y), UE(P.first + 0.5, P.second - 0.5, Y), UE(P.first + 0.5, P.second + 0.5, Y), UE(P.first - 0.5, P.second + 0.5, Y)});
+		V.Append({UeVec(P.first - 0.5, P.second - 0.5, Y), UeVec(P.first + 0.5, P.second - 0.5, Y), UeVec(P.first + 0.5, P.second + 0.5, Y), UeVec(P.first - 0.5, P.second + 0.5, Y)});
 		N.Append({FVector::UpVector, FVector::UpVector, FVector::UpVector, FVector::UpVector});
 		T.Append({b, b + 2, b + 1, b, b + 3, b + 2});
 	}
@@ -214,7 +214,7 @@ void AVelorneRegionActor::Populate(const TMap<FString, FString>& BossFiles)
 {
 	const RegionData& R = *Data;
 	FRandomStream Rng(GetTypeHash(FString(UTF8_TO_TCHAR(R.Id.c_str()))));
-	auto Place = [&](double X, double Y) { return UE(X, Y, R.Height(X, Y) + 1.0); };
+	auto Place = [&](double X, double Y) { return UeVec(X, Y, R.Height(X, Y) + 1.0); };
 	bool bBoss = false;
 	for (const RegionSpawn& S : R.Spawns)
 	{
@@ -252,7 +252,7 @@ void AVelorneRegionActor::Populate(const TMap<FString, FString>& BossFiles)
 			AVelorneNpc* P = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), At);
 			if (!P) continue;
 			P->NpcName = UTF8_TO_TCHAR(I.Get("nom").Str().c_str()); P->NpcKey = UTF8_TO_TCHAR(I.Get("cle").Str().c_str());
-			P->Role = UTF8_TO_TCHAR(I.Get("role").Str().c_str()); P->Look = UTF8_TO_TCHAR(I.Get("look").Str().c_str()); P->Where = TEXT("Brumeval");
+			P->NpcRole = UTF8_TO_TCHAR(I.Get("role").Str().c_str()); P->Look = UTF8_TO_TCHAR(I.Get("look").Str().c_str()); P->Where = TEXT("Brumeval");
 			P->FinishSpawning(At); Spawned.Add(P);
 		}
 		for (const Json& Hb : Vil.Get("habitants").Items())
@@ -277,7 +277,7 @@ void AVelorneRegionActor::Populate(const TMap<FString, FString>& BossFiles)
 		const FTransform At(Place(N.X, N.Y));
 		AVelorneNpc* P = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), At);
 		if (!P) continue;
-		P->NpcName = UTF8_TO_TCHAR(N.Name.c_str()); P->Role = UTF8_TO_TCHAR(N.Role.c_str()); P->Saga = UTF8_TO_TCHAR(N.Saga.c_str());
+		P->NpcName = UTF8_TO_TCHAR(N.Name.c_str()); P->NpcRole = UTF8_TO_TCHAR(N.Role.c_str()); P->Saga = UTF8_TO_TCHAR(N.Saga.c_str());
 		P->Look = UTF8_TO_TCHAR(N.Look.c_str()); P->RegionId = UTF8_TO_TCHAR(R.Id.c_str());
 		P->FinishSpawning(At); Spawned.Add(P);
 	}

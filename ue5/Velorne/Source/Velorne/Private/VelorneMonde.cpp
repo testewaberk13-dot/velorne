@@ -14,6 +14,7 @@
 #include "VelorneNpc.h"
 #include "VelorneCharacter.h"
 #include "VelorneChest.h"
+#include "VelorneAlphaPack.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -85,6 +86,7 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	A->Build(D, Manifest, BossFiles, CullDistance);
 	Loaded.Add(Id, A);
 	PlaceHiddenWeapons(Id, A);
+	PlacePacks(Id, A);
 	UE_LOG(LogVelorneMonde, Log, TEXT("Région chargée : %s (%d objets)"), *Id, static_cast<int32>(D->InstanceCount()));
 }
 
@@ -163,7 +165,7 @@ void AVelorneMonde::SpawnBoard()
 	const FTransform T(FVector(5220.f, 7000.f, Z + 75.f));
 	AVelorneNpc* N = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), T);
 	if (!N) return;
-	N->NpcName = TEXT("Tableau des primes"); N->Role = TEXT("shop");
+	N->NpcName = TEXT("Tableau des primes"); N->NpcRole = TEXT("shop");
 	N->OnTalk = [this]() { OpenBountyBoard(); };
 	N->FinishSpawning(T);
 	Board = N;
@@ -177,18 +179,47 @@ void AVelorneMonde::OpenBountyBoard()
 	FString Txt = FString::Printf(TEXT("Écus Noirs : %d"), Bounties.BlackCoins);
 	for (const velorne::Bounty& B : velorne::BountyList())
 	{
-		const FString Id = UTF8_TO_TCHAR(B.Id.c_str()); const FString Chief = UTF8_TO_TCHAR(B.Chief.c_str());
+		const FString Id(UTF8_TO_TCHAR(B.Id.c_str()));
+		const FString Chief(UTF8_TO_TCHAR(B.Chief.c_str()));
+		const FString Poster(UTF8_TO_TCHAR(B.Poster.c_str()));
 		const std::string St = Bounties.S[B.Id].State;
-		if (St == "affiche") Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("%s (niv. %d, %d or)"), *Chief, B.Lvl, B.Gold), [this, S, Id, B]() {
-			S->ShowDialog(TEXT("Prime"), UTF8_TO_TCHAR(B.Poster.c_str()), {TPair<FString, TFunction<void()>>(TEXT("Accepter"), [this, Id]() { if (Bounties.Accept(TCHAR_TO_UTF8(*Id))) Toast(TEXT("Prime acceptée")); }), TPair<FString, TFunction<void()>>(TEXT("Plus tard"), nullptr)}); }));
-		else if (St == "chef_vaincu") Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("Réclamer : %s"), *Chief), [this, Id]() {
-			int32 Gold = 0; std::string Relic;
-			if (!Bounties.Claim(TCHAR_TO_UTF8(*Id), Gold, Relic)) return;
-			if (AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0))) H->Reward(0, Gold);
-			if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) N->Give(UTF8_TO_TCHAR(Relic.c_str()));
-			const std::string M = Factions.Gain("garde", 100); if (!M.empty()) Toast(UTF8_TO_TCHAR(M.c_str()));
-			Toast(FString::Printf(TEXT("Prime payée : %d or, 1 Écu Noir"), Gold)); }));
-		else Txt += FString::Printf(TEXT("\n%s : %s"), *Chief, St == "acceptee" ? *FString::Printf(TEXT("traque en cours (%d/2 indices)"), Bounties.S[B.Id].Clues) : (St == "repaire" ? TEXT("repaire connu") : TEXT("prime touchée")));
+		AVelorneMonde* Self = this;
+		if (St == "affiche")
+		{
+			const FString Label = FString::Printf(TEXT("%s (niv. %d, %d or)"), *Chief, B.Lvl, B.Gold);
+			TFunction<void()> Accept = [Self, Id]() { if (Self->Bounties.Accept(std::string(TCHAR_TO_UTF8(*Id)))) Self->Toast(TEXT("Prime acceptée")); };
+			TFunction<void()> Open = [Self, S, Poster, Accept]()
+			{
+				TArray<TPair<FString, TFunction<void()>>> Sub;
+				Sub.Add(TPair<FString, TFunction<void()>>(TEXT("Accepter"), Accept));
+				Sub.Add(TPair<FString, TFunction<void()>>(TEXT("Plus tard"), nullptr));
+				S->ShowDialog(TEXT("Prime"), Poster, Sub);
+			};
+			Opts.Add(TPair<FString, TFunction<void()>>(Label, Open));
+		}
+		else if (St == "chef_vaincu")
+		{
+			const FString Label = FString::Printf(TEXT("Réclamer : %s"), *Chief);
+			TFunction<void()> Claim = [Self, Id]()
+			{
+				int32 Gold = 0; std::string Relic;
+				if (!Self->Bounties.Claim(std::string(TCHAR_TO_UTF8(*Id)), Gold, Relic)) return;
+				if (AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(Self, 0))) H->Reward(0, Gold);
+				if (UVelorneNarrativeSubsystem* N = Self->GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) N->Give(FString(UTF8_TO_TCHAR(Relic.c_str())));
+				const std::string M = Self->Factions.Gain("garde", 100);
+				if (!M.empty()) Self->Toast(FString(UTF8_TO_TCHAR(M.c_str())));
+				Self->Toast(FString::Printf(TEXT("Prime payée : %d or, 1 Écu Noir"), Gold));
+			};
+			Opts.Add(TPair<FString, TFunction<void()>>(Label, Claim));
+		}
+		else
+		{
+			FString Etat;
+			if (St == "acceptee") Etat = FString::Printf(TEXT("traque en cours (%d/2 indices)"), Bounties.S[B.Id].Clues);
+			else if (St == "repaire") Etat = TEXT("repaire connu");
+			else Etat = TEXT("prime touchée");
+			Txt += FString::Printf(TEXT("\n%s : %s"), *Chief, *Etat);
+		}
 	}
 	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Fermer"), nullptr));
 	S->ShowDialog(TEXT("Tableau des primes"), Txt, Opts);
@@ -307,6 +338,8 @@ velorne::Json AVelorneMonde::SaveSystems() const
 	velorne::Json J = velorne::Json::MakeObject();
 	velorne::Json F = velorne::Json::MakeObject(); for (const auto& KV : Factions.Rep) F.Set(KV.first, KV.second);
 	J.Set("factions", F); J.Set("primes", Bounties.ToJson());
+	velorne::Json Al = velorne::Json::MakeArray(); for (const FString& A : AlphasDead) Al.Push(std::string(TCHAR_TO_UTF8(*A)));
+	J.Set("alphas_vaincus", Al);
 	return J;
 }
 
@@ -315,6 +348,7 @@ void AVelorneMonde::LoadSystems(const velorne::Json& J)
 	Factions.Rep.clear();
 	for (const auto& KV : J.Get("factions").Members()) Factions.Rep[KV.first] = static_cast<int>(KV.second.ToInt());
 	if (J.Has("primes")) Bounties.FromJson(J.Get("primes"));
+	AlphasDead.Empty(); for (const velorne::Json& A : J.Get("alphas_vaincus").Items()) AlphasDead.Add(UTF8_TO_TCHAR(A.Str().c_str()));
 }
 
 // ---------------------------------------------------------------- armes cachées (P9) : présentoirs, accès, indices
@@ -342,8 +376,9 @@ void AVelorneMonde::PlaceHiddenWeapons(const FString& Id, AVelorneRegionActor* A
 		const std::string Wid = W.Get("id").Str(), Acc = W.Get("acces").Str(), Nom = W.Get("nom").Str();
 		C->ChestId = UTF8_TO_TCHAR(Wid.c_str()); C->Items.Add(UTF8_TO_TCHAR(Wid.c_str())); C->DisplayLabel = UTF8_TO_TCHAR(Nom.c_str());
 		std::string BossKind; for (const velorne::RegionSpawn& S : D->Spawns) if (S.Boss) BossKind = S.Kind;
-		C->Gate = [this, Acc, BossKind]() -> FString {
+		C->Gate = [this, Acc, BossKind, Wid]() -> FString {
 			const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+			if (N && N->HasFlag(UTF8_TO_TCHAR(("acces_" + Wid).c_str()))) return FString();
 			if (Acc == "BOSS_GUARD") return (N && N->HasFlag(UTF8_TO_TCHAR(("tue_" + BossKind).c_str()))) ? FString() : FString(TEXT("Le gardien de la région veille encore sur cette arme."));
 			if (Acc == "STORM") return FString(TEXT("L'arme ne se laisse saisir qu'au cœur de la tempête (météo : à venir)."));
 			if (Acc == "DIVE") return FString(TEXT("L'arme repose sous l'eau : il faudra savoir plonger (à venir)."));
@@ -366,4 +401,29 @@ void AVelorneMonde::HearHint(const FString& NpcName)
 			if (!HintsHeard.Contains(Id) && (NpcName.StartsWith(Src) || Src.StartsWith(NpcName)))
 			{ HintsHeard.Add(Id); Toast(FString::Printf(TEXT("Rumeur : %s"), UTF8_TO_TCHAR(W.Get("indice").Str().c_str()))); }
 		}
+}
+
+// ---------------------------------------------------------------- alphas de meute (P12)
+
+void AVelorneMonde::PlacePacks(const FString& RegionId, AVelorneRegionActor* A)
+{
+	const velorne::RegionData* D = A ? A->GetData() : nullptr;
+	if (!D) return;
+	for (const velorne::AlphaDef& Def : velorne::AlphaDefs())
+	{
+		const FString Aid = UTF8_TO_TCHAR(Def.Id.c_str());
+		if (UTF8_TO_TCHAR(Def.Region.c_str()) != RegionId || (Packs.Contains(Aid) && IsValid(Packs[Aid]))) continue;
+		double X = Def.NearX, Y = Def.NearY;
+		if (X == 0.0 && Y == 0.0) continue;   // mines et récifs : sites sous terre / sous l'eau, pas encore migrés
+		double Ox = X, Oy = Y;
+		D->NearestReachable(X, Y, 20.0, Ox, Oy, [](double Px, double Py) { return !AVelorneRegionActor::InSafeZone(Px, Py); });
+		const FVector At(Ox * 100.0, Oy * 100.0, (D->Height(Ox, Oy) + 0.5) * 100.0);
+		AVelorneAlphaPack* P = GetWorld()->SpawnActor<AVelorneAlphaPack>(AVelorneAlphaPack::StaticClass(), At, FRotator::ZeroRotator);
+		if (!P) continue;
+		P->Setup(this, Aid, At, 3000.f);
+		P->SpawnPack();
+		A->Adopt(P);
+		for (AActor* E : P->Everything()) A->Adopt(E);
+		Packs.Add(Aid, P);
+	}
 }

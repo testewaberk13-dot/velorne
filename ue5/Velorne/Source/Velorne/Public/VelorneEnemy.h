@@ -24,6 +24,11 @@ public:
 	FString NameOverride;
 	/** Multiplicateur des PV de la fiche (chef de traque : × 6). */
 	float HpMult = 1.f;
+	/** Rayon de détection (m) : la meute désorganisée ne détecte plus qu'à 2 m. */
+	void SetDetect(double Meters) { Brain.Prof.Detect = Meters; }
+	double GetDetect() const { return Brain.Prof.Detect; }
+	/** Vrai si l'ennemi a reçu un coup dans la dernière demi-seconde (interrompt un signal d'alpha). */
+	bool RecentlyHit() const { return GetWorld() && GetWorld()->GetTimeSeconds() - LastDamageTime < 0.5f; }
 
 protected:
 	virtual void BeginPlay() override;
@@ -34,6 +39,7 @@ protected:
 private:
 	velorne::EnemyBrain Brain;
 	velorne::EnemyHazards Hazards;
+	float LastDamageTime = -100.f;
 	FVector Home = FVector::ZeroVector;
 	float HalfHeight = 90.f;
 	float GroundZ(const FVector& At) const;

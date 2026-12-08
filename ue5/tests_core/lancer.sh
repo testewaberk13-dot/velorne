@@ -18,3 +18,4 @@ g++ $F -o test_heros test_heros.cpp $C/VelorneHero.cpp $C/VelorneHeroHit.cpp $C/
 g++ $F -o test_ennemis test_ennemis.cpp $C/VelorneEnemyAI.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_ennemis
 g++ $F -o test_monde test_monde.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_monde
 g++ $F -o test_routes test_routes.cpp $C/VelorneRoutes.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_routes
+g++ $F -o test_pack test_pack.cpp $C/VelornePack.cpp && ./test_pack
