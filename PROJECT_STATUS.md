@@ -89,3 +89,8 @@ Jeu web 3D `jeu3d.html` (Three.js + logique JS de `js/`). Dernier commit de code
 
 ## N4 — Monde des Dragons (02/12/2026)
 - Région de l'arc 16 construite hors de la grille de jeu3d : portail depuis le seuil de Hurlevents, lieux de la Bible, dragons qui parlent (dont Ysgarath), arc 16 joué sur place. Formes simples. Testé en automatique et capturé en rendu réel, pas joué en main. Rapport : `echanges/rapports/NARRATIF/N4_MONDE_DES_DRAGONS.md`.
+
+## Migration vers Unreal Engine 5 (08/12/2026)
+- Décision du créateur : UE5 exclusivement (D-026). Godot devient une référence technique obsolète, conservée.
+- Phase 1 faite : sauvegarde (branche `sauvegarde/avant-ue5`), inventaire, audit et plan (`echanges/rapports/UE5/`). Aucun système encore porté.
+- Bloquant : PC du créateur capable de faire tourner UE5 (non confirmé) ; UE5 absent de l'espace de travail de Claude.
