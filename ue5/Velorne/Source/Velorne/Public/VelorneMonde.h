@@ -41,6 +41,9 @@ public:
 	void OpenBountyBoard();
 	velorne::Json SaveSystems() const;
 	void LoadSystems(const velorne::Json& J);
+	/** Parler à un PNJ cité comme source d'indice d'une arme cachée : la rumeur s'affiche une fois. */
+	void HearHint(const FString& NpcName);
+	TSet<FString> HintsHeard;
 
 protected:
 	virtual void BeginPlay() override;
@@ -48,6 +51,8 @@ protected:
 
 private:
 	void LoadRegion(const FString& Id);
+	void PlaceHiddenWeapons(const FString& Id, class AVelorneRegionActor* A);
+	velorne::Json Hidden;
 	velorne::RegionIndex Index;
 	TMap<FString, FString> Manifest;
 	TMap<FString, FString> BossFiles;

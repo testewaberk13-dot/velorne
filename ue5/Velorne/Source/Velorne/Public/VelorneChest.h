@@ -19,6 +19,9 @@ public:
 	bool IsOpened() const;
 	/** Ouvre le coffre : renvoie le texte du contenu (vide s'il était déjà ouvert). */
 	FString Open();
+	/** Condition d'accès (arme cachée) : renvoie le texte du refus, ou vide si le coffre peut s'ouvrir. */
+	TFunction<FString()> Gate;
+	FString DisplayLabel;
 
 protected:
 	virtual void BeginPlay() override;

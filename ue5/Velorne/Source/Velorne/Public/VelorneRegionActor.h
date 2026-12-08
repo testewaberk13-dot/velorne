@@ -27,6 +27,8 @@ public:
 
 	/** Zone sûre (village de Brumeval) : aucune créature n'y poursuit le héros. */
 	static bool InSafeZone(double X, double Y);
+	/** Un acteur placé par un autre système, détruit avec la région. */
+	void Adopt(AActor* A) { Spawned.Add(A); }
 
 private:
 	void BuildGround(const TMap<FString, FString>& Manifest);

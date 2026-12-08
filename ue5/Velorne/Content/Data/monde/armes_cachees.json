@@ -1,0 +1,128 @@
+[
+ {
+  "id": "hid_arc_vent_mort",
+  "nom": "Arc du Vent Mort",
+  "description": "Les flèches portent le vent : elles traversent et repoussent.",
+  "region": "hurlevents",
+  "lieu": "sommet",
+  "acces": "STORM",
+  "capacite": "",
+  "indices": [
+   "Eirik le colporteur",
+   "inscription au refuge"
+  ],
+  "indice": "Eirik : au sommet de Hurlevents, quand la tempête hurle, un arc se montre entre les rafales.",
+  "xy": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "hid_dague_sceaux",
+  "nom": "Dague des Sceaux Brisés",
+  "description": "Frappes rapides ; chaque cinquième coup brise une résistance élémentaire.",
+  "region": "lave",
+  "lieu": "salle_secrete",
+  "acces": "PUZZLE",
+  "capacite": "",
+  "indices": [
+   "Iska, gardienne des cavernes",
+   "inscription : trois leviers"
+  ],
+  "indice": "Iska : une salle secrète s'ouvre quand on abaisse les trois leviers dans l'ordre des sceaux brisés.",
+  "xy": [
+   120.0,
+   480.0
+  ]
+ },
+ {
+  "id": "hid_egide_palais",
+  "nom": "Égide du Palais Englouti",
+  "description": "Parade qui renvoie les projectiles ; sous l'eau, crée une bulle d'air brève.",
+  "region": "archipel",
+  "lieu": "palais_englouti",
+  "acces": "LIGHT_PUZZLE",
+  "capacite": "plongee",
+  "indices": [
+   "Neroth le pêcheur de perles",
+   "reflets sous la surface"
+  ],
+  "indice": "Neroth : au Palais Englouti, il faut renvoyer la lumière de miroir en miroir pour ouvrir la salle du trône.",
+  "xy": [
+   60.0,
+   400.0
+  ]
+ },
+ {
+  "id": "hid_faux_marais",
+  "nom": "Faux du Marais Oublié",
+  "description": "Fauche en arc large ; les ennemis touchés s'enlisent un instant.",
+  "region": "marais",
+  "lieu": "ile_engloutie",
+  "acces": "NIGHT_TIDE",
+  "capacite": "",
+  "indices": [
+   "Brin l'alchimiste",
+   "quête « Ce que garde l'île engloutie »"
+  ],
+  "indice": "Brin : une île sort des eaux à marée basse, la nuit ; une faux y dort.",
+  "xy": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "hid_lame_maree",
+  "nom": "Lame de Marée Noire",
+  "description": "Les coups laissent un sillage d'eau noire qui ralentit ; plus forte sous l'eau.",
+  "region": "cote",
+  "lieu": "la_breche",
+  "acces": "DIVE",
+  "capacite": "plongee",
+  "indices": [
+   "Corven le marin",
+   "épave visible depuis la surface"
+  ],
+  "indice": "Corven jure avoir vu briller une lame au fond de la Brèche, là où le courant tire vers le large.",
+  "xy": [
+   30.0,
+   206.0
+  ]
+ },
+ {
+  "id": "hid_lance_gardienne",
+  "nom": "Lance-Gardienne",
+  "description": "Allonge et garde : repousse les charges ; les loups la craignent.",
+  "region": "monts",
+  "lieu": "taniere_alpha",
+  "acces": "BOSS_GUARD",
+  "capacite": "",
+  "indices": [
+   "Dorgan le forgeron",
+   "rumeur des mineurs"
+  ],
+  "indice": "Dorgan : Gorrak le Hurle-Pierre dort sur une lance qu'il n'a jamais su utiliser.",
+  "xy": [
+   0.0,
+   0.0
+  ]
+ },
+ {
+  "id": "hid_pioche_eclat",
+  "nom": "Pioche-Éclat de Mithral",
+  "description": "Brise les parois et les cristaux ; les coups chargés libèrent des éclats de mithral.",
+  "region": "mines",
+  "lieu": "filon_scelle",
+  "acces": "WALL_BREAK",
+  "capacite": "brise_paroi",
+  "indices": [
+   "Brann, contremaître des mines",
+   "inscription : « Ici dort le filon que nul ne doit rouvrir »"
+  ],
+  "indice": "Brann parle d'un filon scellé derrière une paroi fissurée, au fond de la mine.",
+  "xy": [
+   30.0,
+   490.0
+  ]
+ }
+]

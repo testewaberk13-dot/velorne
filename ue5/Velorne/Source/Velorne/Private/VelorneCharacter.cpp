@@ -766,7 +766,8 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 	if (AVelorneChest* C = Cast<AVelorneChest>(Best))
 	{
 		const FString Got = C->Open();
-		if (!Got.IsEmpty()) S->ShowDialog(TEXT("Coffre"), FString::Printf(TEXT("Vous trouvez : %s."), *Got), {TPair<FString, TFunction<void()>>(TEXT("Fermer"), nullptr)});
+		if (Got.StartsWith(TEXT("!"))) S->ShowDialog(C->DisplayLabel.IsEmpty() ? TEXT("Coffre") : C->DisplayLabel, Got.Mid(1), {TPair<FString, TFunction<void()>>(TEXT("Fermer"), nullptr)});
+		else if (!Got.IsEmpty()) S->ShowDialog(C->DisplayLabel.IsEmpty() ? TEXT("Coffre") : C->DisplayLabel, FString::Printf(TEXT("Vous trouvez : %s."), *Got), {TPair<FString, TFunction<void()>>(TEXT("Fermer"), nullptr)});
 	}
 }
 

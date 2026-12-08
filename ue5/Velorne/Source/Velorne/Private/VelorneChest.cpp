@@ -38,6 +38,7 @@ FString AVelorneChest::Open()
 {
 	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
 	if (!N || IsOpened()) return FString();
+	if (Gate) { const FString Refus = Gate(); if (!Refus.IsEmpty()) return TEXT("!") + Refus; }
 	N->SetFlag(TEXT("coffre_") + ChestId);   // ouvert une fois pour toutes (sauvegardé avec la saga)
 	TArray<FString> Got;
 	for (const FString& It : Items)

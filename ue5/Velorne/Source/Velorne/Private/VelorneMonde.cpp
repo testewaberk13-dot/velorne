@@ -13,6 +13,7 @@
 #include "VelorneEnemy.h"
 #include "VelorneNpc.h"
 #include "VelorneCharacter.h"
+#include "VelorneChest.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -46,6 +47,7 @@ void AVelorneMonde::BeginPlay()
 	{
 		Json B; if (VelorneFiles::Read(F, B) && B.Has("ennemi")) BossFiles.Add(UTF8_TO_TCHAR(B.Get("ennemi").Str().c_str()), FPaths::GetCleanFilename(F));
 	}
+	{ const FString HP = FPaths::Combine(Dir, TEXT("armes_cachees.json")); if (IFileManager::Get().FileExists(*HP)) VelorneFiles::Read(HP, Hidden); }
 	UE_LOG(LogVelorneMonde, Log, TEXT("Monde : %d régions, %d objets importés, %d boss, %d relais"),
 		static_cast<int32>(Index.Regions.size()), Manifest.Num(), BossFiles.Num(), TravelPoints.Num());
 }
@@ -82,6 +84,7 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	if (!A) return;
 	A->Build(D, Manifest, BossFiles, CullDistance);
 	Loaded.Add(Id, A);
+	PlaceHiddenWeapons(Id, A);
 	UE_LOG(LogVelorneMonde, Log, TEXT("Région chargée : %s (%d objets)"), *Id, static_cast<int32>(D->InstanceCount()));
 }
 
@@ -312,4 +315,55 @@ void AVelorneMonde::LoadSystems(const velorne::Json& J)
 	Factions.Rep.clear();
 	for (const auto& KV : J.Get("factions").Members()) Factions.Rep[KV.first] = static_cast<int>(KV.second.ToInt());
 	if (J.Has("primes")) Bounties.FromJson(J.Get("primes"));
+}
+
+// ---------------------------------------------------------------- armes cachées (P9) : présentoirs, accès, indices
+
+void AVelorneMonde::PlaceHiddenWeapons(const FString& Id, AVelorneRegionActor* A)
+{
+	const velorne::RegionData* D = A ? A->GetData() : nullptr;
+	if (!D) return;
+	for (const velorne::Json& W : Hidden.Items())
+	{
+		if (W.Get("region").Str() != TCHAR_TO_UTF8(*Id)) continue;
+		double X = (D->RectX0 + D->RectX1) * 0.5, Y = (D->RectY0 + D->RectY1) * 0.5;
+		const velorne::Json& XY = W.Get("xy");
+		if (XY.IsArray() && (XY[0].ToFloat() != 0.0 || XY[1].ToFloat() != 0.0)) { X = XY[0].ToFloat(); Y = XY[1].ToFloat(); }
+		else if (W.Get("acces").Str() == "STORM")
+		{   // point atteignable le plus haut de la région
+			double Best = -1e9;
+			for (int32 k = 0; k < static_cast<int32>(D->Reach.size()); ++k)
+				if (D->Reach[k] == 1 && D->H[k] > Best) { Best = D->H[k]; X = D->X0 + (k % D->Nx) * D->Step; Y = D->Z0 + (k / D->Nx) * D->Step; }
+		}
+		double Ox = X, Oy = Y; D->NearestReachable(X, Y, 20.0, Ox, Oy);
+		const FTransform T(FVector(Ox * 100.0, Oy * 100.0, (D->Height(Ox, Oy) + 1.0) * 100.0));
+		AVelorneChest* C = GetWorld()->SpawnActorDeferred<AVelorneChest>(AVelorneChest::StaticClass(), T);
+		if (!C) continue;
+		const std::string Wid = W.Get("id").Str(), Acc = W.Get("acces").Str(), Nom = W.Get("nom").Str();
+		C->ChestId = UTF8_TO_TCHAR(Wid.c_str()); C->Items.Add(UTF8_TO_TCHAR(Wid.c_str())); C->DisplayLabel = UTF8_TO_TCHAR(Nom.c_str());
+		std::string BossKind; for (const velorne::RegionSpawn& S : D->Spawns) if (S.Boss) BossKind = S.Kind;
+		C->Gate = [this, Acc, BossKind]() -> FString {
+			const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+			if (Acc == "BOSS_GUARD") return (N && N->HasFlag(UTF8_TO_TCHAR(("tue_" + BossKind).c_str()))) ? FString() : FString(TEXT("Le gardien de la région veille encore sur cette arme."));
+			if (Acc == "STORM") return FString(TEXT("L'arme ne se laisse saisir qu'au cœur de la tempête (météo : à venir)."));
+			if (Acc == "DIVE") return FString(TEXT("L'arme repose sous l'eau : il faudra savoir plonger (à venir)."));
+			if (Acc == "NIGHT_TIDE") return FString(TEXT("Seule la marée de nuit découvre ce lieu (marais : à venir)."));
+			if (Acc == "WALL_BREAK") return FString(TEXT("Une paroi fissurée barre l'accès (mines : à venir)."));
+			return FString(TEXT("Une énigme garde cette arme (énigmes : à venir)."));
+		};
+		C->FinishSpawning(T);
+		A->Adopt(C);
+	}
+}
+
+void AVelorneMonde::HearHint(const FString& NpcName)
+{
+	for (const velorne::Json& W : Hidden.Items())
+		for (const velorne::Json& H : W.Get("indices").Items())
+		{
+			const FString Src = UTF8_TO_TCHAR(H.Str().c_str());
+			const FString Id = UTF8_TO_TCHAR(W.Get("id").Str().c_str());
+			if (!HintsHeard.Contains(Id) && (NpcName.StartsWith(Src) || Src.StartsWith(NpcName)))
+			{ HintsHeard.Add(Id); Toast(FString::Printf(TEXT("Rumeur : %s"), UTF8_TO_TCHAR(W.Get("indice").Str().c_str()))); }
+		}
 }

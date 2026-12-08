@@ -55,6 +55,7 @@ TArray<FString> AVelorneNpc::Keys() const
 void AVelorneNpc::Talk()
 {
 	if (OnTalk) { OnTalk(); return; }
+	for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) { It->HearHint(NpcName); break; }
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		N->Notify(TEXT("talk"), NpcKey.IsEmpty() ? NpcName : NpcKey);
