@@ -4,6 +4,9 @@
 #include "VelorneSpin.h"
 #include "VelorneCombat.h"
 #include "VelorneRandom.h"
+#include "VelorneBoss.h"
+#include "VelorneJsonFiles.h"
+#include "Misc/Paths.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
 
@@ -104,4 +107,24 @@ bool FVelorneArmesMagiesTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("La boule de feu a touche"), Cw.Targets[0].Hp < 500.0);
 	return true;
 }
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneBossVaelorTest, "Velorne.Boss.Vaelor",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneBossVaelorTest::RunTest(const FString& Parameters)
+{
+	velorne::Json J; std::string Err;
+	const FString Path = FPaths::Combine(VelorneFiles::DataDir(), TEXT("boss"), TEXT("vaelor.json"));
+	TestTrue(TEXT("vaelor.json lisible"), VelorneFiles::Read(Path, J));
+	velorne::boss::BossDef Def;
+	TestTrue(TEXT("Vaelor chargé, règles d'équité respectées"), Def.Load(J, &Err));
+	TestEqual(TEXT("10 patterns programmés"), static_cast<int32>(Def.Patterns.size()), 10);
+	velorne::XorShiftRandom R(42);
+	velorne::boss::Cerveau C(Def, R);
+	C.PlacerArene({0, 0}, {{-4, 4}, {-4, -4}}, {{8, 0}, {-8, 0}});
+	velorne::boss::VueJoueur V; V.Pos = {3, 0};
+	for (int32 i = 0; i < 60 * 30; ++i) C.Avancer(1.0 / 60.0, V);
+	int32 Choix = 0; for (const auto& E : C.Journal) if (E.Type == "choix") ++Choix;
+	TestTrue(TEXT("Vaelor attaque dans Unreal comme dans les tests hors moteur"), Choix > 5);
+	return true;
+}
+
 #endif

@@ -143,10 +143,12 @@ Sa phrase de mort reste exactement : « Il m'a promis de me rendre mon nom... »
 4. **Télégraphie :** le salut (lame verticale devant le visage), puis l'ombre visible pendant tout son déplacement jusqu'à la borne, qui s'éclaire.
 5. **Zone :** l'estoc de face, puis le même estoc depuis la borne : deux lignes sur le même axe, en sens opposés.
 6. **Conséquences :** dégâts élevés pour chaque estoc.
-7. **Contre-jeu :** **sortir de l'axe** entre Vaelor et la borne. Mieux encore : esquiver le premier estoc **sans quitter l'axe vers l'avant**. L'écho de l'ombre **traverse alors Vaelor lui-même**, qui chancelle. C'est la plus grande fenêtre de punition du combat.
+7. **Contre-jeu :** l'écho part de la borne **vers la position du joueur à l'instant où il part**. Deux réponses :
+   - **la meilleure :** esquiver l'estoc **en passant derrière Vaelor**. Vaelor se retrouve entre son ombre et le joueur : l'écho le **traverse**, il chancelle. C'est la plus grande fenêtre de punition du combat (l'écho s'arrête juste après Vaelor, le joueur derrière lui est à l'abri) ;
+   - **la plus simple :** sortir de l'axe sur le côté. L'estoc est évité, mais l'écho vise le joueur : il faut esquiver une seconde fois.
 8. **Variantes :** c'est le seul pattern où l'écho peut blesser son maître. La règle du duel s'en trouve retournée.
 9. **Enchaînements :** fin de séquence.
-10. **Implémentation UE5 :** `OmbreRetard` en mode `cible_borne`. Les volumes de l'écho touchent le boss si le drapeau `touche_maitre=true` (exclusif à VAE-10).
+10. **Implémentation UE5 (programmé et testé hors Unreal, 8 décembre) :** mode `duel_volonte` du noyau `VelorneBoss` : l'ombre prend la borne la plus loin derrière le joueur, l'écho est orienté vers le joueur à son départ, sa longueur s'arrête 1 m après Vaelor, et il peut toucher le boss (`PeutToucherBoss`).
 
 ### VAE-11 — Œil du Vide
 1. **Identité :** un Œil du Vide s'ouvre en périphérie et projette une ligne sombre.

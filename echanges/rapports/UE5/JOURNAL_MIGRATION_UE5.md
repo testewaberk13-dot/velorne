@@ -1,4 +1,4 @@
-# Journal de migration vers Unreal Engine 5 (cumulatif)
+﻿# Journal de migration vers Unreal Engine 5 (cumulatif)
 
 Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fournie) · **incomplet** · **bloqué** · **à porter**.
 
@@ -32,4 +32,12 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 | Réglages du corps (formes MakeHuman) | porté, testé (hors Unreal) |
 | Personnage animé (FBX + import automatique) | prêt, non importé |
 | Héros, caméra épaule, commandes manette (D-004), ponts Unreal | écrit, non compilé |
+| Cadre des boss (patterns JSON, directeur, ombre à retard) et Vaelor (10 patterns) | programmé, testé hors Unreal (149 vérifications) ; acteur Unreal écrit, non compilé |
 | Tous les autres systèmes du §3 du rapport de Phase 1 | à porter |
+
+## 08/12/2026 — Boss : cadre commun et Vaelor (prototype vertical, décision D-027)
+
+- **Programmé :** `Core/VelorneBoss.h/.cpp` (cadre des boss du dossier PvE v1.2, partie IV.1), `Content/Data/boss/vaelor.json`, acteur Unreal `AVelorneBoss` (`VelorneBossActor.h/.cpp`), apparition automatique de Vaelor à 18 m devant le héros, test d'automatisation `Velorne.Boss.Vaelor`.
+- **Testé hors Unreal :** `tests_core/test_boss` — 149 vérifications, 0 échec : formes, règles d'équité au chargement, déterminisme, même combat à 30/60/120 images par seconde, jamais deux fois le même pattern, aucun pattern hors phase, pas d'écho avant la phase 2, budget de pression et respirations, pas d'attaque pendant la grâce, aucune rotation pendant l'actif, original et écho jamais simultanés, retard constant, VAE-10 (l'écho frappe Vaelor quand le joueur passe derrière), garde et riposte de VAE-03.
+- **Pas encore :** compilation Unreal (PC non relié), VAE-11, points de vie du héros, animations et modèle de Vaelor, arène dédiée (bornes et point de l'ombre provisoires).
+- **Non-régression :** les 5 autres suites (14 121 vérifications) passent toujours.

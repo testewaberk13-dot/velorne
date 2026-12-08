@@ -1,0 +1,133 @@
+﻿// Vélorne — cadre commun des boss (dossier PvE v1.2, partie IV.1), indépendant d'Unreal.
+// Patterns pilotés par données JSON, machine d'états Anticipation → Actif → Récupération,
+// directeur avec anti-répétition, budget de pression et respirations, pas fixe (indépendant des images/s),
+// et module « ombre à retard fixe » de Vaelor (OmbreRetard).
+#pragma once
+#include "VelorneCombat.h"
+#include "VelorneJson.h"
+#include "VelorneRandom.h"
+#include <functional>
+#include <string>
+#include <vector>
+
+namespace velorne {
+namespace boss {
+
+enum class Forme { Arc, Cone, Ligne, Cercle, Anneau };
+
+struct VolumeDef {
+	Forme Type = Forme::Arc;
+	double Longueur = 0, Largeur = 0, Angle = 0, Rayon = 0, RayonInt = 0, Decalage = 0;
+	double Debut = 0, Fin = 0;        // relatifs au début du temps actif ; Fin peut dépasser l'actif (zone persistante)
+};
+
+struct TempsDef {
+	std::string Nom;
+	double Anticipation = 0, Actif = 0, Recuperation = 0;
+	double Suivi = 0;                  // rotation max (degrés/s) pendant l'anticipation ; 0 pendant l'actif
+	double Avance = 0;                 // déplacement vers l'avant pendant l'actif (mètres)
+	bool Interruptible = false;
+	bool Ombre = true;                 // ce temps est rejoué par l'ombre (si le pattern l'est)
+	bool Garde = false;                // garde : les coups reçus pendant l'actif sont bloqués et notés
+	bool SiTouche = false;             // temps joué seulement si la garde précédente a été frappée (riposte)
+	std::vector<VolumeDef> Volumes;
+};
+
+struct PatternDef {
+	std::string Id, Nom, Mode = "normal";   // "normal" | "duel_volonte" (VAE-10)
+	std::vector<int> Phases;
+	double Poids = 1, Cooldown = 0, Pression = 1;
+	double DistMin = 0, DistMax = 1e9;
+	bool EnregistreOmbre = false;            // l'ombre rejoue ce pattern (patterns d'épée)
+	std::vector<std::string> Prerequis;      // patterns qui doivent avoir été vus dans la tentative
+	std::vector<TempsDef> Temps;
+	bool Autorise(int phase) const;
+};
+
+struct BossDef {
+	std::string Id, Nom;
+	double PvMax = 1000, MinLecture = 0.35, Grace = 1.0, BudgetPression = 3, Respiration = 1.5;
+	double RetardOmbre = 0, DistanceIdeale = 3, Vitesse = 3, Rotation = 180;
+	double SeuilInterruption = 50, DureeChancelle = 1.2, DureeTransition = 1.5;
+	int PhaseOmbre = 99;                     // phase à partir de laquelle l'ombre rejoue
+	std::vector<double> Seuils;              // fractions de PV qui déclenchent les phases suivantes (décroissantes)
+	std::vector<PatternDef> Patterns;
+	bool Load(const Json& j, std::string* erreur);   // vérifie aussi les règles d'équité
+	const PatternDef* Trouver(const std::string& id) const;
+};
+
+struct VolumeActif {
+	VolumeDef Def;
+	std::string Pattern, Source;             // Source : "boss" ou "ombre"
+	Vec2 Origine, Direction;
+	double Debut = 0, Fin = 0;
+	bool ToucheJoueur = false, ToucheBoss = false, PeutToucherBoss = false;
+	bool ViseJoueur = false;                 // écho de VAE-10 : orienté vers le joueur au moment où il part
+};
+
+struct Evenement { double T; std::string Type, Pattern; };
+
+struct VueJoueur { Vec2 Pos; double Rayon = 0.4; bool SeReleve = false; };
+
+bool Contient(const VolumeActif& v, const Vec2& p, double rayon);
+
+enum class Etat { Respiration, Anticipation, Actif, Recuperation, Chancelle, Transition, Mort };
+const char* NomEtat(Etat e);
+
+class Cerveau {
+public:
+	Cerveau(const BossDef& def, IRandom& hasard);
+	void PlacerArene(Vec2 posBoss, std::vector<Vec2> pointsOmbre, std::vector<Vec2> bornes);
+	void Avancer(double dt, const VueJoueur& joueur);   // découpe en pas fixes de 1/60 s
+	void InfligerAuBoss(double degats);
+
+	// État lisible (debug, rendu, tests)
+	Etat EtatCourant() const { return E; }
+	const PatternDef* PatternCourant() const { return Courant; }
+	const TempsDef* TempsCourant() const { return Courant ? &Courant->Temps[IndexTemps] : nullptr; }
+	int Phase() const { return PhaseCourante; }
+	double Pv() const { return PvCourants; }
+	double Temps() const { return T; }
+	double Pression() const { return PressionRestante; }
+	Vec2 Position() const { return Pos; }
+	Vec2 Direction() const { return Dir; }
+	const std::vector<VolumeActif>& Volumes() const { return Actifs; }
+	std::vector<Evenement> Journal;
+
+	std::function<void(const VolumeActif&)> SurToucheJoueur;
+	std::function<void(const VolumeActif&)> SurToucheBoss;
+
+	static constexpr double Pas = 1.0 / 60.0;
+
+private:
+	void PasFixe(const VueJoueur& j);
+	void Choisir(const VueJoueur& j);
+	void EntrerTemps(size_t i);
+	void OuvrirVolumes(const VueJoueur& j);
+	void Tourner(const Vec2& cible, double degParS);
+	void Noter(const std::string& type, const std::string& pattern = "");
+
+	const BossDef& Def;
+	IRandom& Hasard;
+	double T = 0, Accu = 0, FinEtat = 0, GraceJusqua = 0, CumulInterruption = 0;
+	double PvCourants = 0, PressionRestante = 0;
+	int PhaseCourante = 1;
+	Etat E = Etat::Respiration;
+	Vec2 Pos, Dir{1, 0};
+	const PatternDef* Courant = nullptr;
+	size_t IndexTemps = 0;
+	double DebutActif = 0;
+	bool VolumesOuverts = false;
+	bool FrappeEnGarde = false;
+	Vec2 PosJoueurAuChoix;
+	std::vector<std::string> Derniers;       // mémoire des trois derniers patterns
+	std::vector<std::string> Vus;
+	std::vector<std::pair<std::string, double>> Recharges;
+	std::vector<Vec2> PointsOmbre, Bornes;
+	std::vector<VolumeActif> Actifs;
+	struct EchoPrevu { VolumeActif V; double A; };
+	std::vector<EchoPrevu> Echos;
+};
+
+} // namespace boss
+} // namespace velorne

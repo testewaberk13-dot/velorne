@@ -1,5 +1,6 @@
 #!/bin/sh
 # Compile et lance tous les tests d'équivalence des règles (C++ indépendant d'Unreal) contre les références Godot.
+# Vaelor (test_boss) : tests de propriétés, sans référence Godot.
 # Références : godot/tools/ue5/references_regles.gd, reference_saga.gd, reference_magies.gd, reference_armes.gd.
 set -e
 cd "$(dirname "$0")"
@@ -10,3 +11,4 @@ g++ $F -o test_narratif test_narratif.cpp $C/VelorneJson.cpp $C/VelorneNarrative
 g++ $F -o test_magies test_magies.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_magies
 g++ $F -o test_armes test_armes.cpp $C/VelorneWeapons.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_armes
 g++ $F -o test_apparence test_apparence.cpp $C/VelorneAppearance.cpp $C/VelorneJson.cpp && ./test_apparence
+g++ $F -o test_boss test_boss.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_boss

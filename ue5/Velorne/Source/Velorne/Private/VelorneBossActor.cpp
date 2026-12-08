@@ -1,0 +1,116 @@
+﻿#include "VelorneBossActor.h"
+#include "VelorneCombatSubsystem.h"
+#include "VelorneJsonFiles.h"
+#include "Components/StaticMeshComponent.h"
+#include "DrawDebugHelpers.h"
+#include "Engine/World.h"
+#include "GameFramework/Pawn.h"
+#include "Kismet/GameplayStatics.h"
+#include "Misc/DateTime.h"
+#include "Misc/Paths.h"
+#include "VelorneBoss.h"
+#include "VelorneRandom.h"
+
+using namespace velorne;
+
+namespace
+{
+	// Le noyau travaille en mètres dans le plan du sol, autour du centre de l'arène.
+	Vec2 ToArena(const FVector& L, const FVector& O) { return Vec2{(L.X - O.X) / 100.0, (L.Y - O.Y) / 100.0}; }
+	FVector ToWorld(const Vec2& P, const FVector& O, float Z) { return FVector(O.X + P.X * 100.0, O.Y + P.Y * 100.0, Z); }
+
+	void DrawVolume(UWorld* W, const boss::VolumeActif& V, const FVector& O, float Z, bool bActive)
+	{
+		const FColor C = V.Source == "ombre" ? FColor(120, 60, 200) : FColor::Red;
+		const FColor Col = bActive ? C : FColor(C.R / 2, C.G / 2, C.B / 2);
+		const Vec2 D = V.Direction.Normalized();
+		const Vec2 Ctr = V.Origine + D * V.Def.Decalage;
+		const FVector Center = ToWorld(Ctr, O, Z);
+		const FVector Dir(D.X, D.Y, 0);
+		switch (V.Def.Type)
+		{
+		case boss::Forme::Arc:
+		case boss::Forme::Cone:
+		{
+			const float Half = FMath::DegreesToRadians(V.Def.Angle * 0.5f);
+			DrawDebugCone(W, Center, Dir, V.Def.Longueur * 100.f, Half, 0.01f, 12, Col, false, -1.f, 0, 3.f);
+			break;
+		}
+		case boss::Forme::Ligne:
+		{
+			const FVector Mid = Center + Dir * (V.Def.Longueur * 50.f);
+			DrawDebugBox(W, Mid, FVector(V.Def.Longueur * 50.f, V.Def.Largeur * 50.f, 10.f), FRotationMatrix::MakeFromX(Dir).ToQuat(), Col, false, -1.f, 0, 3.f);
+			break;
+		}
+		case boss::Forme::Cercle:
+			DrawDebugCircle(W, Center, V.Def.Rayon * 100.f, 32, Col, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+			break;
+		case boss::Forme::Anneau:
+			DrawDebugCircle(W, Center, V.Def.Rayon * 100.f, 32, Col, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+			DrawDebugCircle(W, Center, V.Def.RayonInt * 100.f, 32, Col, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+			break;
+		}
+	}
+}
+
+AVelorneBoss::AVelorneBoss()
+{
+	EnemyId = TEXT("boss_ombres");   // ligne « ennemis » existante (Vaelor dans les données du jeu)
+	Body->SetWorldScale3D(FVector(0.8, 0.8, 2.1));
+}
+
+AVelorneBoss::~AVelorneBoss() = default;
+
+void AVelorneBoss::BeginPlay()
+{
+	Super::BeginPlay();   // s'enregistre comme cible du combat : les armes et les sorts du héros le touchent
+	ArenaOrigin = GetActorLocation();
+	Def = MakeUnique<boss::BossDef>();
+	Json J; std::string Err;
+	const FString Path = FPaths::Combine(VelorneFiles::DataDir(), TEXT("boss"), BossFile);
+	if (!VelorneFiles::Read(Path, J) || !Def->Load(J, &Err))
+	{
+		UE_LOG(LogTemp, Error, TEXT("Vélorne : boss %s non chargé : %s"), *BossFile, UTF8_TO_TCHAR(Err.c_str()));
+		Def.Reset();
+		return;
+	}
+	Random = MakeUnique<XorShiftRandom>(static_cast<uint64>(FDateTime::Now().GetTicks()));
+	Brain = MakeUnique<boss::Cerveau>(*Def, *Random);
+	// Arène provisoire : point fixe de l'ombre par phase, et quatre bornes à 8 m.
+	Brain->PlacerArene(Vec2{0, 0}, {Vec2{-4, 4}, Vec2{-4, -4}}, {Vec2{8, 0}, Vec2{-8, 0}, Vec2{0, 8}, Vec2{0, -8}});
+	Brain->SurToucheJoueur = [this](const boss::VolumeActif& V) {
+		++HitsOnHero; LastHit = UTF8_TO_TCHAR(V.Pattern.c_str());
+		if (V.Source == "ombre") LastHit += TEXT(" (ombre)");
+		LastHitTime = GetWorld()->GetTimeSeconds();
+	};
+}
+
+void AVelorneBoss::Tick(float DeltaSeconds)
+{
+	AActor::Tick(DeltaSeconds);   // pas l'affichage du mannequin : le boss a le sien
+	if (!Brain) return;
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (Combat && CombatIndex != INDEX_NONE)
+		for (double D : Combat->TakeNewDamage(CombatIndex)) Brain->InfligerAuBoss(D);
+
+	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
+	boss::VueJoueur View;
+	if (Hero) View.Pos = ToArena(Hero->GetActorLocation(), ArenaOrigin);
+	Brain->Avancer(DeltaSeconds, View);
+
+	const float Z = ArenaOrigin.Z;
+	SetActorLocation(ToWorld(Brain->Position(), ArenaOrigin, Z));
+	const Vec2 Dir = Brain->Direction();
+	SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X)), 0.f));
+
+	UWorld* W = GetWorld();
+	const double T = Brain->Temps();
+	for (const boss::VolumeActif& V : Brain->Volumes()) DrawVolume(W, V, ArenaOrigin, Z + 5.f, T >= V.Debut && T <= V.Fin);
+
+	const FString Pattern = Brain->PatternCourant() ? UTF8_TO_TCHAR(Brain->PatternCourant()->Nom.c_str()) : TEXT("—");
+	FString Label = FString::Printf(TEXT("Vaelor  %.0f / %.0f PV  ·  phase %d  ·  %s  ·  %s"),
+		Brain->Pv(), Def->PvMax, Brain->Phase(), UTF8_TO_TCHAR(boss::NomEtat(Brain->EtatCourant())), *Pattern);
+	if (W->GetTimeSeconds() - LastHitTime < 1.5f) Label += FString::Printf(TEXT("\nTouché par %s  (coups reçus : %d)"), *LastHit, HitsOnHero);
+	DrawDebugString(W, GetActorLocation() + FVector(0, 0, 240), Label, nullptr, FColor::White, 0.f, true);
+	if (Brain->EtatCourant() == boss::Etat::Mort) Body->SetVisibility(false);
+}

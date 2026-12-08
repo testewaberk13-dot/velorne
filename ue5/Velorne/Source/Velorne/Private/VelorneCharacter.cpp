@@ -1,6 +1,7 @@
 ﻿#include "VelorneCharacter.h"
 #include "VelorneCombatSubsystem.h"
 #include "VelorneDummy.h"
+#include "VelorneBossActor.h"
 #include "VelorneSpin.h"
 #include "VelorneAppearance.h"
 #include "Misc/DateTime.h"
@@ -140,7 +141,13 @@ void AVelorneCharacter::UpdateAnimation(float DeltaSeconds)
 
 void AVelorneCharacter::SpawnTrainingDummies()
 {
-	if (TActorIterator<AVelorneDummy>(GetWorld())) return;   // déjà présents dans la carte
+	// Prototype de boss (Vaelor, dossier PvE v1.2) : placé loin devant, s'il n'est pas déjà dans la carte.
+	if (!TActorIterator<AVelorneBoss>(GetWorld()))
+	{
+		const FVector BossAt = GetActorLocation() + GetActorForwardVector() * 1800.f;
+		GetWorld()->SpawnActor<AVelorneBoss>(AVelorneBoss::StaticClass(), FTransform(BossAt));
+	}
+	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It) if (!It->IsA<AVelorneBoss>()) return;   // mannequins déjà présents
 	const FVector Fwd = GetActorForwardVector(); const FVector Right = GetActorRightVector();
 	const TCHAR* Ids[] = {TEXT("wolf_brute"), TEXT("boss_cote"), TEXT("wolf_brute")};
 	for (int32 i = 0; i < 3; ++i)
