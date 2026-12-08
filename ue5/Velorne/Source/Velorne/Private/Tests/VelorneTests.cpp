@@ -1,5 +1,6 @@
 ﻿// Tests d'automatisation Unreal : lancés par Outils/compiler_et_tester.bat (ou Outils > Session Frontend > Automation).
 #include "Misc/AutomationTest.h"
+#include "Engine/GameInstance.h"
 #include "VelorneDataSubsystem.h"
 #include "VelorneSpin.h"
 #include "VelorneCombat.h"
@@ -51,7 +52,9 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneDataTest, "Velorne.Donnees.Chargement",
 	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
 bool FVelorneDataTest::RunTest(const FString& Parameters)
 {
-	UVelorneDataSubsystem* Data = NewObject<UVelorneDataSubsystem>();
+	// Un sous-système de jeu doit appartenir à une instance de jeu (sinon Unreal plante) : on en crée une temporaire.
+	UGameInstance* Instance = NewObject<UGameInstance>(GetTransientPackage());
+	UVelorneDataSubsystem* Data = NewObject<UVelorneDataSubsystem>(Instance);
 	const int32 Total = Data->LoadFromDirectory(UVelorneDataSubsystem::DefaultDirectory());
 	TestEqual(TEXT("402 competences"), Data->CountRows(TEXT("competences")), 402);
 	TestEqual(TEXT("39 familles de magie"), Data->CountRows(TEXT("familles")), 39);
