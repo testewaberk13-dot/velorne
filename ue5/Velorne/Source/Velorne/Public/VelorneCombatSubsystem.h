@@ -54,6 +54,10 @@ public:
 	void SetTargetLocation(int32 Target, const FVector& Location);
 	/** Fixe les PV d'une cible (boss : ses PV viennent de son cerveau). */
 	void SetTargetHp(int32 Target, double Hp, double MaxHp);
+	/** Dégâts directs d'un allié (créature invoquée) sur une cible ; ralentissement facultatif (s). */
+	void DamageFromAlly(int32 Target, double Damage, float SlowSeconds = 0.f);
+	int32 TargetCount() const;
+	FVector TargetLocation(int32 Target) const;
 	/** États d'une cible (étourdie, enracinée, ralentie : secondes restantes). */
 	void GetTargetStatus(int32 Target, double& Stun, double& Root, double& Slow) const;
 	FString GetStyleId() const;

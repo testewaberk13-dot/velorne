@@ -7,6 +7,7 @@
 #include "GameFramework/Character.h"
 #include "InputActionValue.h"
 #include "VelorneHero.h"
+#include "VelorneSummons.h"
 #include "VelorneCharacter.generated.h"
 
 class UCameraComponent;
@@ -64,6 +65,8 @@ public:
 	FString GetRegionName() const;
 	/** Objet le plus proche avec lequel interagir (pour l'invite à l'écran). */
 	FString GetInteractPrompt() const;
+	/** Invocations : deux emplacements, énergie (M-01 à M-05). */
+	velorne::SummonSlots Summons;
 	int32 GetSelectedSlot() const { return SelectedSlot; }
 	bool IsGuarding() const { return Hero.Guarding; }
 	/** Sauvegarde (Saved/velorne_sauvegarde.json, format vel_td_save_v1) ; Extra : données des autres systèmes. */
@@ -120,6 +123,9 @@ private:
 	void InteractKey(const FInputActionValue& Value);
 	void TravelKey(const FInputActionValue& Value);
 	void OpenTravel(int32 Page);
+	void SummonKey(const FInputActionValue& Value);
+	void AbilityKey(const FInputActionValue& Value);
+	void UpdateSummons(float DeltaSeconds);
 	void PlaceAtStart();
 	bool DialogOpen() const;
 	void UpdateHero(float DeltaSeconds);
@@ -157,6 +163,10 @@ private:
 	UPROPERTY() UInputAction* NewGameAction = nullptr;
 	UPROPERTY() UInputAction* InteractAction = nullptr;
 	UPROPERTY() UInputAction* TravelAction = nullptr;
+	UPROPERTY() UInputAction* SummonAction = nullptr;
+	UPROPERTY() UInputAction* AbilityAction = nullptr;
+	UPROPERTY() class AVelorneSummon* Summoned[velorne::SummonSlots::MaxSlots] = {nullptr, nullptr};
+	int32 NextAbilitySlot = 0;
 	UPROPERTY() class AVelorneMonde* Monde = nullptr;
 	int32 SelectedSlot = 1;   // sort de Feu choisi pour R1 (1 à 10)
 

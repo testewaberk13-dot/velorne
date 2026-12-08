@@ -162,6 +162,24 @@ void UVelorneCombatSubsystem::GetTargetStatus(int32 Target, double& Stun, double
 	Stun = T.Stun; Root = T.RootT; Slow = T.SlowT;
 }
 
+void UVelorneCombatSubsystem::DamageFromAlly(int32 Target, double Damage, float SlowSeconds)
+{
+	if (Target < 0 || Target >= static_cast<int32>(State->World.Targets.size())) return;
+	velorne::CombatTarget& T = State->World.Targets[Target];
+	if (T.Dead) return;
+	State->World.Damage(T, Damage, false, velorne::Vec2{0, 0}, 0.0, 0.0, "physique");
+	if (SlowSeconds > 0.f) T.SlowT = FMath::Max<double>(T.SlowT, SlowSeconds);
+}
+
+int32 UVelorneCombatSubsystem::TargetCount() const { return static_cast<int32>(State->World.Targets.size()); }
+
+FVector UVelorneCombatSubsystem::TargetLocation(int32 Target) const
+{
+	if (Target < 0 || Target >= static_cast<int32>(State->World.Targets.size())) return FVector::ZeroVector;
+	const velorne::Vec2 P = State->World.Targets[Target].Pos;
+	return FVector(P.X * 100.0, P.Y * 100.0, 0.0);
+}
+
 FString UVelorneCombatSubsystem::GetStyleId() const { return UTF8_TO_TCHAR(State->Weapons.Current.c_str()); }
 float UVelorneCombatSubsystem::GetUlt() const { return static_cast<float>(State->World.Caster.Ult); }
 float UVelorneCombatSubsystem::DodgeCostMult() const { return State->Weapons.Styles.empty() ? 1.f : static_cast<float>(State->Weapons.DodgeCostMult()); }

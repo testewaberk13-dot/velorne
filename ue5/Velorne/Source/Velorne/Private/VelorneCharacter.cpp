@@ -4,6 +4,7 @@
 #include "VelorneBossActor.h"
 #include "VelorneEnemy.h"
 #include "VelorneMonde.h"
+#include "VelorneSummon.h"
 #include "VelorneNpc.h"
 #include "VelorneChest.h"
 #include "VelorneNarrativeSubsystem.h"
@@ -245,6 +246,8 @@ void AVelorneCharacter::BuildInput()
 	NewGameAction = MakeAction(TEXT("NouvellePartie"), EInputActionValueType::Boolean);
 	InteractAction = MakeAction(TEXT("Interagir"), EInputActionValueType::Boolean);
 	TravelAction = MakeAction(TEXT("Voyager"), EInputActionValueType::Boolean);
+	SummonAction = MakeAction(TEXT("Invoquer"), EInputActionValueType::Boolean);
+	AbilityAction = MakeAction(TEXT("CapaciteInvocation"), EInputActionValueType::Boolean);
 	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
 	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);   // Croix
 	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);    // L3
@@ -262,6 +265,8 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(SpinAction, EKeys::P);
 	Mapping->MapKey(InteractAction, EKeys::G);               Mapping->MapKey(InteractAction, EKeys::Enter); Mapping->MapKey(InteractAction, EKeys::Gamepad_Special_Left);   // Sélection (Godot : p1_interact)
 	Mapping->MapKey(TravelAction, EKeys::M);
+	Mapping->MapKey(SummonAction, EKeys::B);
+	Mapping->MapKey(AbilityAction, EKeys::H);
 	Mapping->MapKey(SaveAction, EKeys::F5);
 	Mapping->MapKey(LoadAction, EKeys::F9);
 	Mapping->MapKey(NewGameAction, EKeys::F8);
@@ -333,6 +338,8 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(NewGameAction, ETriggerEvent::Started, this, &AVelorneCharacter::NewGameKey);
 	In->BindAction(InteractAction, ETriggerEvent::Started, this, &AVelorneCharacter::InteractKey);
 	In->BindAction(TravelAction, ETriggerEvent::Started, this, &AVelorneCharacter::TravelKey);
+	In->BindAction(SummonAction, ETriggerEvent::Started, this, &AVelorneCharacter::SummonKey);
+	In->BindAction(AbilityAction, ETriggerEvent::Started, this, &AVelorneCharacter::AbilityKey);
 }
 
 void AVelorneCharacter::Move(const FInputActionValue& Value)
@@ -361,6 +368,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.f, AttackCooldown - DeltaSeconds);
 	UpdateHero(DeltaSeconds);
+	UpdateSummons(DeltaSeconds);
 	UpdateFlight(DeltaSeconds);
 	UpdateLock(DeltaSeconds);
 	UpdateAnimation(DeltaSeconds);
@@ -491,6 +499,7 @@ void AVelorneCharacter::Reward(int32 Xp, int32 Gold)
 {
 	const int32 Before = Hero.Level();
 	Hero.Reward(Xp, Gold);
+	if (Xp > 0) Summons.OnEnemyKilled();   // +15 d'énergie par ennemi vaincu
 	AddMessage(FString::Printf(TEXT("+%d XP, +%d or"), Xp, Gold), 2.5f);
 	if (Hero.Level() > Before) AddMessage(FString::Printf(TEXT("Niveau %d !"), Hero.Level()), 4.f);
 }
@@ -787,4 +796,62 @@ void AVelorneCharacter::OpenTravel(int32 Page)
 	if (T.Num() > PerPage) Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Autres relais…"), [this, Next]() { OpenTravel(Next); }));
 	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Annuler"), nullptr));
 	S->ShowDialog(TEXT("Voyage"), TEXT("Rejoindre un relais (touches 1 à 9) :"), Opts);
+}
+
+// ---------------------------------------------------------------- invocations (M-01 à M-05)
+
+void AVelorneCharacter::SummonKey(const FInputActionValue&)
+{
+	UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!S || S->IsDialogOpen() || Hero.Dead()) return;
+	TArray<TPair<FString, TFunction<void()>>> Opts;
+	for (const velorne::SummonType& T : velorne::SummonType::All())
+	{
+		const std::string Id = T.Id;
+		Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("%s : %.0f PV, %.0f dégâts, coût %.0f — %s"), UTF8_TO_TCHAR(T.Id.c_str()), T.Hp, T.Damage, T.Cost, UTF8_TO_TCHAR(T.Ability.c_str())), [this, Id]() {
+			std::string Why;
+			const int32 Slot = Summons.Summon(Id, &Why);
+			if (Slot < 0) { AddMessage(FString::Printf(TEXT("Invocation impossible : %s"), UTF8_TO_TCHAR(Why.c_str())), 2.5f); return; }
+			const FTransform At(GetActorLocation() + GetActorRightVector() * (Slot == 0 ? -150.f : 150.f));
+			AVelorneSummon* C = GetWorld()->SpawnActor<AVelorneSummon>(AVelorneSummon::StaticClass(), At);
+			if (C) { C->Setup(*velorne::SummonType::Find(Id), Slot); Summoned[Slot] = C; }
+			AddMessage(FString::Printf(TEXT("%s invoqué (emplacement %d)"), UTF8_TO_TCHAR(Id.c_str()), Slot + 1), 2.f);
+		}));
+	}
+	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Annuler"), nullptr));
+	S->ShowDialog(TEXT("Invocation"), FString::Printf(TEXT("Énergie %.0f / 100 · emplacements : %s, %s"), Summons.Energy,
+		Summons.Active(0) ? UTF8_TO_TCHAR(Summons.Ids[0].c_str()) : (Summons.Cooldowns[0] > 0 ? *FString::Printf(TEXT("attente %.0f s"), Summons.Cooldowns[0]) : TEXT("libre")),
+		Summons.Active(1) ? UTF8_TO_TCHAR(Summons.Ids[1].c_str()) : (Summons.Cooldowns[1] > 0 ? *FString::Printf(TEXT("attente %.0f s"), Summons.Cooldowns[1]) : TEXT("libre"))), Opts);
+}
+
+void AVelorneCharacter::AbilityKey(const FInputActionValue&)
+{
+	// capacité de la créature suivante (alterne entre les deux emplacements)
+	for (int32 k = 0; k < velorne::SummonSlots::MaxSlots; ++k)
+	{
+		const int32 Slot = (NextAbilitySlot + k) % velorne::SummonSlots::MaxSlots;
+		AVelorneSummon* C = Summoned[Slot];
+		if (!C || C->IsDead()) continue;
+		const velorne::SummonType* T = velorne::SummonType::Find(TCHAR_TO_UTF8(*C->TypeId));
+		if (!T) continue;
+		NextAbilitySlot = (Slot + 1) % velorne::SummonSlots::MaxSlots;
+		if (C->AbilityCd > 0.f) { AddMessage(FString::Printf(TEXT("%s en recharge (%.0f s)"), UTF8_TO_TCHAR(T->Ability.c_str()), C->AbilityCd), 1.5f); return; }
+		if (Summons.Energy < T->AbilityCost) { AddMessage(TEXT("Énergie insuffisante"), 1.5f); return; }
+		if (C->UseAbility()) { Summons.SpendAbility(T->AbilityCost); AddMessage(FString::Printf(TEXT("%s : %s"), *C->TypeId, UTF8_TO_TCHAR(T->Ability.c_str())), 1.5f); }
+		else AddMessage(TEXT("Aucune cible à portée"), 1.5f);
+		return;
+	}
+	AddMessage(TEXT("Aucune créature invoquée (B pour invoquer)"), 1.5f);
+}
+
+void AVelorneCharacter::UpdateSummons(float DeltaSeconds)
+{
+	Summons.Step(DeltaSeconds);
+	for (int32 s = 0; s < velorne::SummonSlots::MaxSlots; ++s)
+		if (Summoned[s] && (Summoned[s]->IsDead() || Hero.Dead()))
+		{
+			Summoned[s]->Destroy(); Summoned[s] = nullptr;
+			Summons.Kill(s);   // 60 s avant de pouvoir réinvoquer dans cet emplacement
+			AddMessage(FString::Printf(TEXT("Emplacement %d libéré (60 s d'attente)"), s + 1), 2.f);
+		}
 }
