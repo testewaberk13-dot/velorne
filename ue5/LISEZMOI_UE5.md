@@ -2,10 +2,14 @@
 
 Version d'Unreal visée : **5.0** (celle installée sur le ThinkPad X270). Réglages légers : DirectX 11, sans Lumen ni ombres virtuelles.
 
-## Ce qu'il y a dans ce projet (étape 1 de la migration)
+## Ce qu'il y a dans ce projet
 - Les **règles du jeu en C++** (`Source/Velorne/Core`) : dégâts, réactions élémentaires, brûlure et états, coups reçus (garde, parade, esquive), Magic Spin. Elles donnent **exactement** les mêmes résultats que la version Godot (6 215 vérifications automatiques).
 - **Toutes les données** du jeu (`Content/Data`) : 402 compétences, 39 familles, 125 ennemis, 96 PNJ, 156 objets, quêtes, 17 arcs narratifs… (978 fiches, vérifiées champ par champ).
-- Un **héros jouable provisoire** (silhouette simple) : déplacement, course, saut, caméra épaule, visée, frappe et sort de Feu sur des mannequins, Magic Spin d'essai.
+- Le **moteur narratif** : les 17 arcs, 134 quêtes et 129 dialogues, mêmes résultats que Godot sur toute la saga.
+- Les **magies** : les 10 sorts de Feu (traduction exacte du jeu) et les compétences des 38 autres familles, avec mana, recharges et ultime.
+- Les **7 styles d'armes** : rythme, allonge, angle, combos, coup lourd, ruée du katana, synergie Épée + Feu, garde et parade.
+- Le **vrai personnage** (corps humain réglable, 8 coiffures, 6 mouvements de capture réelle), à importer une fois (voir plus bas). Sans lui, une silhouette provisoire est affichée.
+- Des **mannequins d'entraînement** dont les statistiques viennent des fiches d'ennemis.
 
 ## À installer une seule fois
 1. **Visual Studio Community 2022** (gratuit), avec la charge de travail **« Développement de jeux en C++ »**.
@@ -18,6 +22,10 @@ Version d'Unreal visée : **5.0** (celle installée sur le ThinkPad X270). Régl
 3. Double-clique sur `Velorne.uproject` pour ouvrir l'éditeur.
 4. Dans l'éditeur : **Paramètres → Échelonnabilité du moteur → Faible**, puis **Jouer**.
 
+## Importer le vrai personnage (une seule fois)
+Les fichiers du personnage (`Ressources/Personnage/*.fbx`, environ 47 Mo) sont fournis à part (ou installés directement par Claude).
+Double-clique ensuite sur `Outils\importer_personnage.bat` : il crée le personnage, ses coiffures, ses mouvements et ses matériaux dans le projet.
+
 ## Commandes
 | Action | Clavier / souris | Manette PS5 |
 |---|---|---|
@@ -27,7 +35,10 @@ Version d'Unreal visée : **5.0** (celle installée sur le ThinkPad X270). Régl
 | Sauter | Espace | Croix |
 | Viser | clic droit | L2 |
 | Frapper | clic gauche | R2 |
-| Sort de Feu (brûlure) | F | R1 |
+| Coup lourd | E | Triangle |
+| Changer d'arme (7 styles) | Tab | croix droite |
+| Sorts de Feu F1 à F10 | touches 1 à 0 | — |
+| Sort choisi | F | R1 (choix : croix haut / bas) |
 | Magic Spin d'essai | P | Options |
 
 ## En cas de problème

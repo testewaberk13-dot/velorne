@@ -13,6 +13,9 @@ class USpringArmComponent;
 class UStaticMeshComponent;
 class UInputAction;
 class UInputMappingContext;
+class UAnimSequence;
+class AVelorneDummy;
+class USkeletalMeshComponent;
 
 UCLASS()
 class VELORNE_API AVelorneCharacter : public ACharacter
@@ -33,6 +36,18 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Velorne|Camera") float AimFov = 52.f;
 	UPROPERTY(EditAnywhere, Category = "Velorne|Combat") float AttackRange = 250.f;
 
+	// Apparence (création de personnage) : réglages du corps → formes MakeHuman, et coiffure.
+	UPROPERTY(EditAnywhere, Category = "Velorne|Apparence") float Genre = 1.f;
+	UPROPERTY(EditAnywhere, Category = "Velorne|Apparence") float Age = 0.55f;
+	UPROPERTY(EditAnywhere, Category = "Velorne|Apparence") float Muscle = 0.6f;
+	UPROPERTY(EditAnywhere, Category = "Velorne|Apparence") float Poids = 0.5f;
+	UPROPERTY(EditAnywhere, Category = "Velorne|Apparence") float Taille = 0.55f;
+	UPROPERTY(EditAnywhere, Category = "Velorne|Apparence") FString Coiffure = TEXT("short02");
+
+	/** Applique les réglages du corps aux formes du maillage (corps et cheveux). */
+	UFUNCTION(BlueprintCallable, Category = "Velorne|Apparence")
+	void ApplyAppearance();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
@@ -51,9 +66,20 @@ private:
 	void AimOn(const FInputActionValue& Value);
 	void AimOff(const FInputActionValue& Value);
 	void Attack(const FInputActionValue& Value);
+	void HeavyAttack(const FInputActionValue& Value);
+	void NextWeapon(const FInputActionValue& Value);
 	void FireSpell(const FInputActionValue& Value);
+	void SpellSlotKey(const FInputActionValue& Value);
+	void SpellSelect(const FInputActionValue& Value);
+	void CastSlot(int32 Slot);
+	void DoAttack(bool bHeavy);
+	float AimYaw() const;
+	AVelorneDummy* FindAimTarget(float MaxDistance) const;
 	void MagicSpin(const FInputActionValue& Value);
 	void SpawnTrainingDummies();
+	void SetupHumanMesh();
+	void UpdateAnimation(float DeltaSeconds);
+	void PlayAnim(const FString& Name, bool bLoop, float Rate = 1.f);
 
 	UPROPERTY() UInputMappingContext* Mapping = nullptr;
 	UPROPERTY() UInputAction* MoveAction = nullptr;
@@ -64,7 +90,17 @@ private:
 	UPROPERTY() UInputAction* AttackAction = nullptr;
 	UPROPERTY() UInputAction* SpellAction = nullptr;
 	UPROPERTY() UInputAction* SpinAction = nullptr;
+	UPROPERTY() UInputAction* HeavyAction = nullptr;
+	UPROPERTY() UInputAction* WeaponAction = nullptr;
+	UPROPERTY() UInputAction* SlotKeyAction = nullptr;
+	UPROPERTY() UInputAction* SlotSelectAction = nullptr;
+	int32 SelectedSlot = 1;   // sort de Feu choisi pour R1 (1 à 10)
 
+	UPROPERTY() USkeletalMeshComponent* Hair = nullptr;
+	UPROPERTY() TMap<FString, UAnimSequence*> Anims;
+	FString CurrentAnim;
+	float ActionTime = 0.f;   // durée restante d'une animation d'attaque jouée une fois
+	bool bHumanMesh = false;
 	bool bAiming = false;
 	float AttackCooldown = 0.f;
 	int32 SpinsSinceEpic = 0;

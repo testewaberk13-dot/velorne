@@ -103,7 +103,9 @@ class GLB:
         if target: bv["target"] = target
         self.j["bufferViews"].append(bv)
         a = {"bufferView": len(self.j["bufferViews"]) - 1, "componentType": ctype, "count": int(arr.shape[0]), "type": typ}
-        if minmax: a["min"] = arr.min(axis=0).tolist(); a["max"] = arr.max(axis=0).tolist()
+        if minmax:   # glTF : min et max sont toujours des listes (une valeur par composante), même pour un scalaire
+            mn = np.atleast_1d(arr.min(axis=0)).tolist(); mx = np.atleast_1d(arr.max(axis=0)).tolist()
+            a["min"] = mn; a["max"] = mx
         self.j["accessors"].append(a); return len(self.j["accessors"]) - 1
     def ecrire(self, path):
         while len(self.bin) % 4: self.bin += b"\0"

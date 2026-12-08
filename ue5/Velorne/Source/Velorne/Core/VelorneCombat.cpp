@@ -42,6 +42,13 @@ void CombatWorld::Step(double dt) {
 		if (e.Stun > 0.0) e.Stun = std::max(0.0, e.Stun - dt);
 	}
 	Source = "sort";
+	// sorts actifs : boucle par indice, un sort créé pendant le pas (débris du Météore…) avance dans ce même pas
+	for (size_t i = 0; i < Spells.size(); ++i) {
+		SpellInstance* s = Spells[i].get();
+		s->T += dt;
+		s->Update(*this, dt);
+	}
+	Spells.erase(std::remove_if(Spells.begin(), Spells.end(), [](const std::unique_ptr<SpellInstance>& s) { return s->Dead || s->T >= s->Life; }), Spells.end());
 }
 
 double CombatWorld::Reaction(CombatTarget& e, double dmg, const std::string& el) {

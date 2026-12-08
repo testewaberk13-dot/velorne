@@ -24,6 +24,11 @@ func _initialize() -> void:
 			var ids := []
 			for sk in (res as FamilyData).skills: ids.append(sk.id)
 			ligne["skills"] = ids
+	# armes de départ de chaque style (jeu3d gelé : START_WEAPON)
+	var brut = JSON.parse_string(FileAccess.get_file_as_string("res://data/brut/objets.json"))
+	var depart := []
+	for st in brut.START_WEAPON: depart.append({"Name": st, "style": st, "weapon": brut.START_WEAPON[st]})
+	par_type["armes_depart"] = depart
 	var bilan := {}
 	for type in par_type:
 		var f := FileAccess.open(sortie + "/" + type + ".json", FileAccess.WRITE)

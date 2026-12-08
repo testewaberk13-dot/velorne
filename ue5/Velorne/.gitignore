@@ -11,3 +11,7 @@ DerivedDataCache/
 *.suo
 Outils/*.log
 Outils/rapport_tests/
+
+# FBX du personnage : générés par tools/humain/convertir_fbx.py (trop lourds pour le dépôt)
+Ressources/Personnage/*.fbx
+Outils/import_personnage.log

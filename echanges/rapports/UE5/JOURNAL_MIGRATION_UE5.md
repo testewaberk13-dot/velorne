@@ -11,6 +11,13 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 | 08/12/2026 | Étape 1 | Export de toutes les fiches de données en JSON pour Unreal (`ue5/Velorne/Content/Data`) + narration et monde | **porté, testé ici** | `tools/ue5/verifier_donnees.py` : 978/978 fiches, 20 472 champs comparés au texte des .tres, 0 écart |
 | 08/12/2026 | Étape 1 | Projet Unreal 5.0 : module C++, chargement des données, pont vers le noyau de combat, héros provisoire (déplacement, course, saut, caméra épaule, visée, frappe, sort de Feu, Magic Spin), mannequins, tests d'automatisation, réglages légers | **écrit, non compilé** (Unreal absent de l'espace de Claude) | à compiler sur le PC du créateur : `Outils/compiler_et_tester.bat` |
 
+| 08/12/2026 | Étape 2 | Moteur narratif en C++ (état, conditions, effets, quêtes, dialogues, sauvegarde) | **porté, testé ici** | `test_narratif` : saga jouée de bout en bout (242 boucles, 353 actions) identique à Godot, 110 scènes de dialogue identiques, 894 vérifications |
+| 08/12/2026 | Étape 2 | Magies : 10 sorts de Feu (traduction exacte), archétypes des 38 autres familles, lancement (mana, recharge, ultime, économie), effets au coup (Fourreau solaire, Cœur du volcan), flammes d'esquive | **porté, testé ici** | `test_magies` : 2 911 vérifications, 392 compétences de familles et 22 scénarios de Feu ; reculs comparés à 1e-5 près (Godot calcule en précision simple) |
+| 08/12/2026 | Étape 2 | 7 styles d'armes : rythme, allonge, angle, recul, étourdissement, combos, lourde, ruée du katana, synergie Épée + Feu, garde, parade, esquive | **porté, testé ici** | `test_armes` : 701 vérifications sur la scène Phase 1 réelle de Godot ; 7 points exactement sur la limite d'angle écartés (arrondi de précision simple) ; flèches de l'arc pas encore portées |
+| 08/12/2026 | Étape 2 | Réglages du corps (formes MakeHuman) | **porté, testé ici** | `test_apparence` : 3 400 vérifications |
+| 08/12/2026 | Étape 2 | Personnage en FBX (corps, 8 coiffures, 6 mouvements) + script d'import Unreal (maillages, squelette, animations, matériaux) ; correction d'un défaut du générateur glTF (bornes min/max) | **prêt, non importé** | Blender relit les FBX : 31 os, 142 formes du corps, 6 animations ; import Unreal à faire sur le PC |
+| 08/12/2026 | Étape 2 | Ponts Unreal : sous-système narratif, magies et armes dans le sous-système de combat, héros (coups légers et lourds, 7 armes, 10 sorts de Feu, vrai personnage animé s'il est importé) | **écrit, non compilé** | à compiler sur le PC du créateur |
+
 ## État des systèmes
 
 | Système | Statut UE5 |
@@ -19,5 +26,10 @@ Légende des statuts : **porté** (réécrit sous UE5) · **testé** (preuve fou
 | Coups reçus (garde, parade, esquive, garde brisée) | porté, testé (hors Unreal) |
 | Magic Spin (5/25/35/25/10, garantie, double magie) | porté, testé (hors Unreal) |
 | Données (978 fiches, narration, monde) | porté, testé (hors Unreal) |
-| Héros, caméra épaule, commandes manette (D-004) | écrit, non compilé |
+| Moteur narratif (17 arcs, 134 quêtes, 129 dialogues) | porté, testé (hors Unreal) |
+| Magies (39 familles, 402 compétences, lancement) | porté, testé (hors Unreal) |
+| 7 styles d'armes (sauf flèches de l'arc) | porté, testé (hors Unreal) |
+| Réglages du corps (formes MakeHuman) | porté, testé (hors Unreal) |
+| Personnage animé (FBX + import automatique) | prêt, non importé |
+| Héros, caméra épaule, commandes manette (D-004), ponts Unreal | écrit, non compilé |
 | Tous les autres systèmes du §3 du rapport de Phase 1 | à porter |

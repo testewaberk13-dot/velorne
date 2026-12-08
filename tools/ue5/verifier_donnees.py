@@ -20,7 +20,8 @@ def champs_simples(texte):
 ecarts = 0; verifs = 0; lignes = {}
 for f in glob.glob(os.path.join(OUT, "*.json")):
     if os.path.basename(f).startswith("_"): continue
-    for l in json.load(open(f)): lignes[l["_source"].replace("res://data/", "")] = l
+    for l in json.load(open(f)):
+        if "_source" in l: lignes[l["_source"].replace("res://data/", "")] = l
 DATA = os.path.dirname(RES)
 tres = sorted(glob.glob(os.path.join(RES, "**", "*.tres"), recursive=True) + glob.glob(os.path.join(DATA, "monde", "**", "*.tres"), recursive=True))
 for t in tres:

@@ -34,6 +34,22 @@ public:
 	/** Statistiques du héros (à terme : attributs du Gameplay Ability System). */
 	void SetCasterStats(double Atk, double Mag, double Crit, double CritDmg);
 
+	// ---- magies (39 familles, 402 compétences) et armes (7 styles), règles testées contre Godot
+	/** Lance une compétence (mana, recharge, ultime). Renvoie "" si lancée, sinon la raison du refus. */
+	FString CastSkill(const FString& SkillId, const FVector& From, int32 Target, const FVector& AimPoint, float AimYawRad);
+	/** Coup d'arme (léger ou lourd) depuis « From » vers l'angle donné. Renvoie le nombre de cibles touchées, -1 si refusé. */
+	int32 WeaponAttack(const FVector& From, float AimYawRad, bool bHeavy);
+	void EquipStyle(const FString& StyleId);
+	void NextStyle();
+	FString CurrentStyleName() const;
+	float GetMana() const;
+	float GetMaxMana() const;
+	float GetCooldown(const FString& SkillId) const;
+	/** Esquive (flammes de Cœur du volcan) : direction de l'esquive au sol. */
+	void OnDodge(const FVector& From, const FVector& DodgeVelocity);
+	float GuardMult() const;
+	float ParryWindow() const;
+
 private:
 	TSharedPtr<FVelorneCombatState> State;
 };

@@ -1,0 +1,37 @@
+[
+	{
+		"Name": "epee",
+		"style": "epee",
+		"weapon": "ep_voyageur"
+	},
+	{
+		"Name": "katana",
+		"style": "katana",
+		"weapon": "ka_entrainement"
+	},
+	{
+		"Name": "arc",
+		"style": "arc",
+		"weapon": "arc_chasse"
+	},
+	{
+		"Name": "faux",
+		"style": "faux",
+		"weapon": "faux_paysanne"
+	},
+	{
+		"Name": "bouclier",
+		"style": "bouclier",
+		"weapon": "bo_bois"
+	},
+	{
+		"Name": "dagues",
+		"style": "dagues",
+		"weapon": "da_voyageur"
+	},
+	{
+		"Name": "lance",
+		"style": "lance",
+		"weapon": "la_soldat"
+	}
+]

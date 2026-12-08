@@ -55,9 +55,53 @@ bool FVelorneDataTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("125 ennemis"), Data->CountRows(TEXT("ennemis")), 125);
 	TestEqual(TEXT("96 PNJ"), Data->CountRows(TEXT("pnj")), 96);
 	TestEqual(TEXT("7 styles d'armes"), Data->CountRows(TEXT("styles")), 7);
-	TestEqual(TEXT("978 fiches au total"), Total, 978);
+	TestEqual(TEXT("985 lignes au total (978 fiches + 7 armes de depart)"), Total, 985);
 	TestTrue(TEXT("Le loup brute existe"), Data->FindRow(TEXT("ennemis"), TEXT("wolf_brute")).IsValid());
 	return true;
 }
 
+#endif
+
+#if WITH_DEV_AUTOMATION_TESTS
+#include "VelorneNarrative.h"
+#include "VelorneSkills.h"
+#include "VelorneWeapons.h"
+#include "VelorneJsonFiles.h"
+#include "Misc/Paths.h"
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneSagaTest, "Velorne.Saga.Chargement",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneSagaTest::RunTest(const FString& Parameters)
+{
+	velorne::NarrState S; velorne::NarrLogic L(&S); velorne::NarrQuests Q(&S, &L); velorne::NarrDialogues D(&S, &L);
+	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("narratif"));
+	for (const FString& F : VelorneFiles::List(FPaths::Combine(Dir, TEXT("quetes")))) { velorne::Json J; if (VelorneFiles::Read(F, J)) Q.LoadJson(J, "narr"); }
+	for (const FString& F : VelorneFiles::List(FPaths::Combine(Dir, TEXT("dialogues")))) { velorne::Json J; if (VelorneFiles::Read(F, J)) D.LoadJson(J); }
+	TestEqual(TEXT("134 quetes jouees par le moteur narratif"), static_cast<int32>(Q.Defs.size()), 134);
+	TestEqual(TEXT("129 dialogues"), static_cast<int32>(D.Defs.size()), 129);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneArmesMagiesTest, "Velorne.Regles.ArmesEtMagies",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneArmesMagiesTest::RunTest(const FString& Parameters)
+{
+	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"));
+	velorne::Json Comp, Fam, Styles, Objets, Depart, Syn;
+	TestTrue(TEXT("Fiches lisibles"), VelorneFiles::Read(FPaths::Combine(Dir, TEXT("competences.json")), Comp) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("familles.json")), Fam)
+		&& VelorneFiles::Read(FPaths::Combine(Dir, TEXT("styles.json")), Styles) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("objets.json")), Objets)
+		&& VelorneFiles::Read(FPaths::Combine(Dir, TEXT("armes_depart.json")), Depart) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("synergies.json")), Syn));
+	velorne::SkillLibrary Lib; Lib.LoadJson(Comp, Fam);
+	velorne::WeaponSystem W;
+	TestTrue(TEXT("7 styles d'armes et leurs armes de depart"), W.LoadJson(Styles, Objets, Depart, Syn));
+	TestEqual(TEXT("402 competences"), static_cast<int32>(Lib.Skills.size()), 402);
+	// un sort de Feu (Boule, F1) lance dans un monde de combat touche la cible
+	velorne::FixedRandom Rng(0.42); velorne::CombatWorld Cw; Cw.Rng = &Rng; Cw.Caster.BaseMag = 40;
+	velorne::CombatTarget T; T.Pos = velorne::Vec2{3, 0}; T.Hp = 500; T.MaxHp = 500; T.RadiusM = 0.5; Cw.AddTarget(T);
+	velorne::CastContext Ctx; Ctx.Target = 0; Ctx.HasTx = true; Ctx.Tx = velorne::Vec2{3, 0}; Ctx.A = 0;
+	TestEqual(TEXT("F1 lance"), FString(UTF8_TO_TCHAR(velorne::TryCast(Cw, Lib, *Lib.Find("F1"), Ctx).c_str())), FString());
+	for (int32 i = 0; i < 120; ++i) Cw.Step(1.0 / 60.0);
+	TestTrue(TEXT("La boule de feu a touche"), Cw.Targets[0].Hp < 500.0);
+	return true;
+}
 #endif

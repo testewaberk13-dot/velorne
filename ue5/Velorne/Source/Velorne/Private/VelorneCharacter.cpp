@@ -2,6 +2,11 @@
 #include "VelorneCombatSubsystem.h"
 #include "VelorneDummy.h"
 #include "VelorneSpin.h"
+#include "VelorneAppearance.h"
+#include "Misc/DateTime.h"
+#include "Animation/AnimSequence.h"
+#include "Components/SkeletalMeshComponent.h"
+#include "Engine/SkeletalMesh.h"
 #include "VelorneRandom.h"
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
@@ -61,12 +66,76 @@ void AVelorneCharacter::BeginPlay()
 {
 	Super::BeginPlay();
 	SpinSeed = static_cast<uint64>(FDateTime::Now().GetTicks());
+	SetupHumanMesh();
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+	{
 		Combat->SetCasterStats(30.0, 40.0, 0.05, 1.6);   // valeurs du héros de la Phase 1 Godot (p1_combat_bridge.gd)
+		Combat->EquipStyle(TEXT("epee"));                 // puis l'arme fixe l'attaque et le critique (WeaponStyleSystem.equip)
+	}
 	SpawnTrainingDummies();
 	if (GEngine)
 		GEngine->AddOnScreenDebugMessage(-1, 12.f, FColor::Cyan,
-			TEXT("Vélorne (UE5) — ZQSD/flèches ou stick gauche : bouger · souris/stick droit : caméra · Maj/L3 : courir · Espace/Croix : sauter · clic droit/L2 : viser · clic gauche/R2 : frapper · F/R1 : sort de Feu · P/Options : Magic Spin"));
+			TEXT("Velorne (UE5) - ZQSD/fleches ou stick gauche : bouger | souris/stick droit : camera | Maj/L3 : courir | Espace/Croix : sauter | clic droit/L2 : viser | clic gauche/R2 : frapper | E/Triangle : coup lourd | Tab/Croix droite : changer d'arme | 1-0 : sorts de Feu, F/R1 : sort choisi (croix haut/bas) | P/Options : Magic Spin"));
+}
+
+static const TCHAR* HumainDir = TEXT("/Game/Personnages/Humain/");
+
+void AVelorneCharacter::SetupHumanMesh()
+{
+	// Vrai personnage (MakeHuman CC0 + capture de mouvement CMU), importé par Outils/importer_personnage.bat.
+	USkeletalMesh* Corps = LoadObject<USkeletalMesh>(nullptr, *FString::Printf(TEXT("%sVelorne_Corps.Velorne_Corps"), HumainDir));
+	if (!Corps) return;   // pas encore importé : la silhouette provisoire reste affichée
+	bHumanMesh = true;
+	GetMesh()->SetSkeletalMesh(Corps);
+	GetMesh()->SetRelativeLocation(FVector(0.f, 0.f, -90.f));   // pieds au bas de la capsule
+	GetMesh()->SetRelativeRotation(FRotator(0.f, -90.f, 0.f));  // l'avant du modèle vers l'avant du personnage
+	Body->SetVisibility(false);
+	const FString HairPath = FString::Printf(TEXT("%sCheveux/Velorne_Cheveux_%s.Velorne_Cheveux_%s"), HumainDir, *Coiffure, *Coiffure);
+	if (USkeletalMesh* HairMesh = LoadObject<USkeletalMesh>(nullptr, *HairPath))
+	{
+		Hair = NewObject<USkeletalMeshComponent>(this, TEXT("Cheveux"));
+		Hair->SetupAttachment(GetMesh());
+		Hair->RegisterComponent();
+		Hair->SetSkeletalMesh(HairMesh);
+		Hair->SetMasterPoseComponent(GetMesh());   // suit le squelette du corps
+	}
+	for (const TCHAR* Name : {TEXT("repos"), TEXT("marche"), TEXT("course"), TEXT("garde"), TEXT("attaque"), TEXT("attaque2")})
+		if (UAnimSequence* A = LoadObject<UAnimSequence>(nullptr, *FString::Printf(TEXT("%sAnimations/A_%s.A_%s"), HumainDir, Name, Name))) Anims.Add(Name, A);
+	ApplyAppearance();
+	PlayAnim(TEXT("repos"), true);
+}
+
+void AVelorneCharacter::ApplyAppearance()
+{
+	if (!bHumanMesh) return;
+	velorne::AppearanceSettings S;
+	S.Genre = Genre; S.Age = Age; S.Muscle = Muscle; S.Poids = Poids; S.Taille = Taille;
+	for (const auto& W : velorne::MorphWeights(S))
+	{
+		const FName Morph(UTF8_TO_TCHAR(W.first.c_str()));
+		GetMesh()->SetMorphTarget(Morph, static_cast<float>(W.second));
+		if (Hair) Hair->SetMorphTarget(Morph, static_cast<float>(W.second));
+	}
+}
+
+void AVelorneCharacter::PlayAnim(const FString& Name, bool bLoop, float Rate)
+{
+	if (!bHumanMesh || CurrentAnim == Name) { if (bHumanMesh) GetMesh()->SetPlayRate(Rate); return; }
+	UAnimSequence** A = Anims.Find(Name);
+	if (!A || !*A) return;
+	GetMesh()->PlayAnimation(*A, bLoop);
+	GetMesh()->SetPlayRate(Rate);
+	CurrentAnim = Name;
+}
+
+void AVelorneCharacter::UpdateAnimation(float DeltaSeconds)
+{
+	if (!bHumanMesh) return;
+	if (ActionTime > 0.f) { ActionTime -= DeltaSeconds; return; }   // une attaque se joue jusqu'au bout
+	const float Speed = GetVelocity().Size2D();
+	if (Speed > 520.f) PlayAnim(TEXT("course"), true, Speed / 700.f);
+	else if (Speed > 15.f) PlayAnim(TEXT("marche"), true, FMath::Max(0.6f, Speed / 450.f));
+	else PlayAnim(bAiming ? TEXT("garde") : TEXT("repos"), true);
 }
 
 void AVelorneCharacter::SpawnTrainingDummies()
@@ -97,6 +166,10 @@ void AVelorneCharacter::BuildInput()
 	AttackAction = MakeAction(TEXT("Frapper"), EInputActionValueType::Boolean);
 	SpellAction = MakeAction(TEXT("Sort"), EInputActionValueType::Boolean);
 	SpinAction = MakeAction(TEXT("MagicSpin"), EInputActionValueType::Boolean);
+	HeavyAction = MakeAction(TEXT("CoupLourd"), EInputActionValueType::Boolean);
+	WeaponAction = MakeAction(TEXT("ChangerArme"), EInputActionValueType::Boolean);
+	SlotKeyAction = MakeAction(TEXT("SortNumero"), EInputActionValueType::Axis1D);
+	SlotSelectAction = MakeAction(TEXT("ChoisirSort"), EInputActionValueType::Axis1D);
 
 	// Clavier : avant/arrière sur Y, gauche/droite sur X (ZQSD pour clavier français, WASD et flèches aussi).
 	auto MapDir = [this](const FKey& Key, bool bSwizzle, bool bNegate) {
@@ -121,6 +194,20 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(AttackAction, EKeys::LeftMouseButton);  Mapping->MapKey(AttackAction, EKeys::Gamepad_RightTrigger);     // R2
 	Mapping->MapKey(SpellAction, EKeys::F);                 Mapping->MapKey(SpellAction, EKeys::Gamepad_RightShoulder);     // R1
 	Mapping->MapKey(SpinAction, EKeys::P);                  Mapping->MapKey(SpinAction, EKeys::Gamepad_Special_Right);      // Options
+	Mapping->MapKey(HeavyAction, EKeys::E);                 Mapping->MapKey(HeavyAction, EKeys::Gamepad_FaceButton_Top);    // Triangle
+	Mapping->MapKey(WeaponAction, EKeys::Tab);              Mapping->MapKey(WeaponAction, EKeys::Gamepad_DPad_Right);
+	// touches 1 à 0 : la valeur de l'action donne le numéro du sort (1..10)
+	const FKey Numbers[10] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine, EKeys::Zero};
+	for (int32 i = 0; i < 10; ++i)
+	{
+		FEnhancedActionKeyMapping& M = Mapping->MapKey(SlotKeyAction, Numbers[i]);
+		UInputModifierScalar* Sc = NewObject<UInputModifierScalar>(this); Sc->Scalar = FVector(i + 1, 1.0, 1.0); M.Modifiers.Add(Sc);
+	}
+	Mapping->MapKey(SlotSelectAction, EKeys::Gamepad_DPad_Up);
+	{
+		FEnhancedActionKeyMapping& Down = Mapping->MapKey(SlotSelectAction, EKeys::Gamepad_DPad_Down);
+		Down.Modifiers.Add(NewObject<UInputModifierNegate>(this));
+	}
 }
 
 void AVelorneCharacter::PawnClientRestart()
@@ -156,6 +243,10 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(AttackAction, ETriggerEvent::Started, this, &AVelorneCharacter::Attack);
 	In->BindAction(SpellAction, ETriggerEvent::Started, this, &AVelorneCharacter::FireSpell);
 	In->BindAction(SpinAction, ETriggerEvent::Started, this, &AVelorneCharacter::MagicSpin);
+	In->BindAction(HeavyAction, ETriggerEvent::Started, this, &AVelorneCharacter::HeavyAttack);
+	In->BindAction(WeaponAction, ETriggerEvent::Started, this, &AVelorneCharacter::NextWeapon);
+	In->BindAction(SlotKeyAction, ETriggerEvent::Started, this, &AVelorneCharacter::SpellSlotKey);
+	In->BindAction(SlotSelectAction, ETriggerEvent::Started, this, &AVelorneCharacter::SpellSelect);
 }
 
 void AVelorneCharacter::Move(const FInputActionValue& Value)
@@ -183,40 +274,82 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.f, AttackCooldown - DeltaSeconds);
+	UpdateAnimation(DeltaSeconds);
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) Combat->Step(DeltaSeconds);
 	// visée : caméra plus proche, plus décalée, champ plus étroit (comme la caméra Godot)
 	const float K = FMath::Min(1.f, DeltaSeconds * 8.f);
 	CameraBoom->TargetArmLength = FMath::Lerp(CameraBoom->TargetArmLength, bAiming ? AimDistance : CameraDistance, K);
 	CameraBoom->SocketOffset.Y = FMath::Lerp(CameraBoom->SocketOffset.Y, Shoulder * (bAiming ? 1.6f : 1.f), K);
 	FollowCamera->FieldOfView = FMath::Lerp(FollowCamera->FieldOfView, bAiming ? AimFov : Fov, K);
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+		if (GEngine) GEngine->AddOnScreenDebugMessage(9001, 0.f, FColor::White, FString::Printf(TEXT("Arme : %s   |   Mana %.0f / %.0f   |   Sort choisi : F%d (recharge %.1f s)"),
+			*C->CurrentStyleName(), C->GetMana(), C->GetMaxMana(), SelectedSlot, C->GetCooldown(FString::Printf(TEXT("F%d"), SelectedSlot))));
 }
 
-void AVelorneCharacter::Attack(const FInputActionValue&)
+float AVelorneCharacter::AimYaw() const
 {
-	if (AttackCooldown > 0.f) return;
-	AttackCooldown = 0.45f;
+	// angle de visée sur le plan du sol (radians) : direction de la caméra en visée, sinon celle du héros
+	const float Yaw = bAiming ? GetControlRotation().Yaw : GetActorRotation().Yaw;
+	return FMath::DegreesToRadians(Yaw);
+}
+
+AVelorneDummy* AVelorneCharacter::FindAimTarget(float MaxDistance) const
+{
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (!Combat) return;
+	const FVector Fwd = bAiming ? FollowCamera->GetForwardVector().GetSafeNormal2D() : GetActorForwardVector();
+	AVelorneDummy* Best = nullptr; float BestD = MaxDistance;
 	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It)
 	{
 		const FVector To = It->GetActorLocation() - GetActorLocation();
-		if (To.Size2D() <= AttackRange && FVector::DotProduct(To.GetSafeNormal2D(), GetActorForwardVector()) > 0.3f)
-			Combat->Strike(It->CombatIndex, GetActorLocation(), 1.0, false, TEXT("physique"));
+		if (Combat && !Combat->IsDead(It->CombatIndex) && To.Size() < BestD && FVector::DotProduct(To.GetSafeNormal2D(), Fwd) > 0.5f) { Best = *It; BestD = To.Size(); }
+	}
+	return Best;
+}
+
+void AVelorneCharacter::DoAttack(bool bHeavy)
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!Combat) return;
+	const int32 Hits = Combat->WeaponAttack(GetActorLocation(), AimYaw(), bHeavy);   // règles des 7 styles (WeaponStyleSystem)
+	if (Hits < 0) return;   // coup déjà en cours
+	if (bHumanMesh)
+	{
+		const FString Coup = bHeavy ? TEXT("attaque2") : (FMath::RandBool() ? TEXT("attaque") : TEXT("attaque2"));
+		CurrentAnim.Empty(); PlayAnim(Coup, false, bHeavy ? 1.2f : 1.6f);
+		if (UAnimSequence** A = Anims.Find(Coup)) ActionTime = (*A) ? (*A)->GetPlayLength() / (bHeavy ? 1.2f : 1.6f) : 0.f;
 	}
 }
 
-void AVelorneCharacter::FireSpell(const FInputActionValue&)
+void AVelorneCharacter::Attack(const FInputActionValue&) { DoAttack(false); }
+void AVelorneCharacter::HeavyAttack(const FInputActionValue&) { DoAttack(true); }
+
+void AVelorneCharacter::NextWeapon(const FInputActionValue&)
 {
-	// Frappe innée de la famille Feu (rareté 3 dans les données) avec brûlure, sur la cible la plus proche devant le héros.
+	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+	{
+		Combat->NextStyle();
+		if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Silver, FString::Printf(TEXT("Arme : %s"), *Combat->CurrentStyleName()));
+	}
+}
+
+void AVelorneCharacter::CastSlot(int32 Slot)
+{
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	if (!Combat) return;
-	AVelorneDummy* Best = nullptr; float BestD = 1800.f;
-	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It)
-	{
-		const FVector To = It->GetActorLocation() - GetActorLocation();
-		if (!Combat->IsDead(It->CombatIndex) && To.Size() < BestD && FVector::DotProduct(To.GetSafeNormal2D(), FollowCamera->GetForwardVector().GetSafeNormal2D()) > 0.5f) { Best = *It; BestD = To.Size(); }
-	}
-	if (Best) Combat->InnateHit(Best->CombatIndex, GetActorLocation(), 1.2, TEXT("burn"), 3, TEXT("feu"));
+	const FString Id = FString::Printf(TEXT("F%d"), FMath::Clamp(Slot, 1, 10));   // famille Feu (les autres familles viendront avec le grimoire)
+	AVelorneDummy* T = FindAimTarget(1800.f);
+	const FVector Point = T ? T->GetActorLocation() : GetActorLocation() + FRotator(0.f, FMath::RadiansToDegrees(AimYaw()), 0.f).Vector() * 600.f;
+	const FString Refus = Combat->CastSkill(Id, GetActorLocation(), T ? T->CombatIndex : INDEX_NONE, Point, AimYaw());
+	if (!Refus.IsEmpty() && GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Red, FString::Printf(TEXT("%s : %s"), *Id, *Refus));
+}
+
+void AVelorneCharacter::FireSpell(const FInputActionValue&) { CastSlot(SelectedSlot); }
+void AVelorneCharacter::SpellSlotKey(const FInputActionValue& Value) { CastSlot(FMath::RoundToInt(Value.Get<float>())); }
+
+void AVelorneCharacter::SpellSelect(const FInputActionValue& Value)
+{
+	SelectedSlot = 1 + ((SelectedSlot - 1 + (Value.Get<float>() > 0.f ? 1 : 9)) % 10);
+	if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Orange, FString::Printf(TEXT("Sort choisi : F%d"), SelectedSlot));
 }
 
 void AVelorneCharacter::MagicSpin(const FInputActionValue&)

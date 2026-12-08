@@ -1,6 +1,13 @@
 ﻿#include "VelorneCombatSubsystem.h"
 #include "VelorneCombat.h"
 #include "VelorneRandom.h"
+#include "VelorneSkills.h"
+#include "VelorneWeapons.h"
+#include "VelorneJsonFiles.h"
+#include "Misc/Paths.h"
+#include "Misc/DateTime.h"
+
+DEFINE_LOG_CATEGORY_STATIC(LogVelorneCombat, Log, All);
 
 // 1 unité Unreal = 1 cm ; le noyau de combat travaille en mètres sur le plan du sol (x, y).
 static velorne::Vec2 ToGround(const FVector& L) { return velorne::Vec2{L.X / 100.0, L.Y / 100.0}; }
@@ -9,8 +16,9 @@ struct FVelorneCombatState
 {
 	velorne::XorShiftRandom Rng{static_cast<uint64>(FDateTime::Now().GetTicks())};
 	velorne::CombatWorld World;
+	velorne::SkillLibrary Skills;
+	velorne::WeaponSystem Weapons;
 	TMap<int32, int32> LogRead;   // cible → nombre d'entrées de journal déjà lues
-	size_t LogCursor = 0;
 	FVelorneCombatState() { World.Rng = &Rng; }
 };
 
@@ -18,6 +26,17 @@ void UVelorneCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 {
 	Super::Initialize(Collection);
 	State = MakeShared<FVelorneCombatState>();
+	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"));
+	velorne::Json Comp, Fam, Styles, Objets, Depart, Syn;
+	if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("competences.json")), Comp) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("familles.json")), Fam))
+		State->Skills.LoadJson(Comp, Fam);
+	if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("styles.json")), Styles) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("objets.json")), Objets) &&
+		VelorneFiles::Read(FPaths::Combine(Dir, TEXT("armes_depart.json")), Depart) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("synergies.json")), Syn) &&
+		State->Weapons.LoadJson(Styles, Objets, Depart, Syn))
+		State->Weapons.Equip("epee", State->World.Caster);
+	velorne::FireSkills::Install(State->World, State->Skills.Find("F8"), State->Skills.Find("F9"));
+	UE_LOG(LogVelorneCombat, Log, TEXT("Combat : %d compétences, %d familles, %d styles d'armes"),
+		static_cast<int32>(State->Skills.Skills.size()), static_cast<int32>(State->Skills.Families.size()), static_cast<int32>(State->Weapons.Styles.size()));
 }
 
 void UVelorneCombatSubsystem::Deinitialize()
@@ -49,7 +68,14 @@ void UVelorneCombatSubsystem::InnateHit(int32 Target, const FVector& From, doubl
 	State->World.InnateHit(State->World.Targets[Target], Mult, TCHAR_TO_UTF8(*Status), FamilyTier, TCHAR_TO_UTF8(*Element), 120.0);
 }
 
-void UVelorneCombatSubsystem::Step(float DeltaSeconds) { if (State) State->World.Step(DeltaSeconds); }
+void UVelorneCombatSubsystem::Step(float DeltaSeconds)
+{
+	if (!State) return;
+	State->World.Step(DeltaSeconds);
+	State->Weapons.Physics(DeltaSeconds);
+	velorne::CombatCaster& C = State->World.Caster;
+	C.Mp = FMath::Min(C.MaxMp, C.Mp + 4.0 * DeltaSeconds);   // régénération du mana (ManaComponent de Godot : 4 par seconde)
+}
 
 double UVelorneCombatSubsystem::GetHp(int32 Target) const
 {
@@ -84,3 +110,45 @@ void UVelorneCombatSubsystem::SetCasterStats(double Atk, double Mag, double Crit
 {
 	State->World.Caster.BaseAtk = Atk; State->World.Caster.BaseMag = Mag; State->World.Caster.Crit = Crit; State->World.Caster.CritDmg = CritDmg;
 }
+
+FString UVelorneCombatSubsystem::CastSkill(const FString& SkillId, const FVector& From, int32 Target, const FVector& AimPoint, float AimYawRad)
+{
+	const velorne::SkillDef* Sk = State->Skills.Find(TCHAR_TO_UTF8(*SkillId));
+	if (!Sk) return TEXT("compétence inconnue");
+	State->World.Caster.Pos = ToGround(From);
+	velorne::CastContext Ctx;
+	Ctx.Target = (Target >= 0 && Target < static_cast<int32>(State->World.Targets.size())) ? Target : -1;
+	Ctx.HasTx = true; Ctx.Tx = ToGround(AimPoint); Ctx.A = AimYawRad;
+	return FString(UTF8_TO_TCHAR(velorne::TryCast(State->World, State->Skills, *Sk, Ctx).c_str()));
+}
+
+int32 UVelorneCombatSubsystem::WeaponAttack(const FVector& From, float AimYawRad, bool bHeavy)
+{
+	velorne::WeaponSystem& W = State->Weapons;
+	if (W.Styles.empty() || W.StartAttack(bHeavy) < 0) return -1;
+	if (W.Style().Ranged) return 0;   // arc : les flèches seront portées avec les projectiles (P1Arrow)
+	if (W.Current == "katana" && bHeavy) return W.Iai(State->World, ToGround(From), AimYawRad);
+	return W.MeleeHit(State->World, ToGround(From), AimYawRad, bHeavy, bHeavy ? W.HeavyMult() : 1.0);
+}
+
+void UVelorneCombatSubsystem::EquipStyle(const FString& StyleId) { if (State->Weapons.Styles.count(TCHAR_TO_UTF8(*StyleId))) State->Weapons.Equip(TCHAR_TO_UTF8(*StyleId), State->World.Caster); }
+void UVelorneCombatSubsystem::NextStyle() { if (!State->Weapons.Styles.empty()) State->Weapons.NextStyle(State->World.Caster); }
+FString UVelorneCombatSubsystem::CurrentStyleName() const { return State->Weapons.Styles.empty() ? FString() : FString(UTF8_TO_TCHAR(State->Weapons.Style().DisplayName.c_str())); }
+float UVelorneCombatSubsystem::GetMana() const { return static_cast<float>(State->World.Caster.Mp); }
+float UVelorneCombatSubsystem::GetMaxMana() const { return static_cast<float>(State->World.Caster.MaxMp); }
+
+float UVelorneCombatSubsystem::GetCooldown(const FString& SkillId) const
+{
+	auto It = State->World.Caster.Cooldowns.find(TCHAR_TO_UTF8(*SkillId));
+	return It == State->World.Caster.Cooldowns.end() ? 0.f : static_cast<float>(It->second);
+}
+
+void UVelorneCombatSubsystem::OnDodge(const FVector& From, const FVector& DodgeVelocity)
+{
+	State->World.Caster.Pos = ToGround(From);
+	State->World.Caster.DodgeVel = velorne::Vec2{DodgeVelocity.X / 100.0, DodgeVelocity.Y / 100.0};
+	velorne::FireSkills::OnDodge(State->World);
+}
+
+float UVelorneCombatSubsystem::GuardMult() const { return State->Weapons.Styles.empty() ? 0.3f : static_cast<float>(State->Weapons.GuardMult()); }
+float UVelorneCombatSubsystem::ParryWindow() const { return State->Weapons.Styles.empty() ? 0.2f : static_cast<float>(State->Weapons.ParryWindow()); }

@@ -4,6 +4,7 @@
 #include "VelorneRandom.h"
 #include <functional>
 #include <map>
+#include <memory>
 #include <string>
 #include <vector>
 
@@ -17,6 +18,9 @@ struct Vec2 {
 	double Length() const;
 	Vec2 Normalized() const;
 	double DistanceTo(const Vec2& o) const { return (*this - o).Length(); }
+	double Dot(const Vec2& o) const { return X * o.X + Y * o.Y; }
+	double Cross(const Vec2& o) const { return X * o.Y - Y * o.X; }
+	Vec2 Lerp(const Vec2& o, double t) const { return {X + (o.X - X) * t, Y + (o.Y - Y) * t}; }
 };
 
 struct CombatTarget {
@@ -37,10 +41,25 @@ struct CombatCaster {
 	double Mp = 100, MaxMp = 100, Ult = 0;
 	std::map<std::string, double> Buffs;      // nom -> instant de fin
 	std::map<std::string, double> Cooldowns;
+	bool ManaThrift = false;
+	Vec2 DodgeVel;                            // vitesse d'esquive (m/s), pour les flammes de Cœur du volcan
+	double VolcanIcdUntil = -1.0;
 	bool HasBuff(const std::string& name, double now) const;
 	double Mag(double now) const { return BaseMag * (HasBuff("volcan", now) ? 1.2 : 1.0); }
 	double Atk(double now) const { return BaseAtk * (HasBuff("volcan", now) ? 1.25 : 1.0); }
 	void TickCooldowns(double dt);
+};
+
+class CombatWorld;
+
+// Instance active d'un sort (équivalent de SpellInstance / objet mfx du jeu web) : avance à chaque pas.
+struct SpellInstance {
+	std::string SkillId;
+	double T = 0, Life = 1;
+	bool Dead = false;
+	Vec2 Pos;
+	virtual ~SpellInstance() = default;
+	virtual void Update(CombatWorld&, double) {}
 };
 
 struct CombatLogEntry {
@@ -58,6 +77,8 @@ public:
 	CombatCaster Caster;
 	std::vector<CombatLogEntry> Log;
 	IRandom* Rng = nullptr;
+	std::vector<std::unique_ptr<SpellInstance>> Spells;
+	std::function<bool(const Vec2&)> IsSolid;   // murs ; aucun par défaut
 	// Appelé sur un coup d'arme quand « fourreau » ou « volcan » est actif (FireSkills.on_weapon_hit).
 	std::function<void(CombatWorld&, CombatTarget&)> OnWeaponHitFire;
 
@@ -67,6 +88,8 @@ public:
 	int AddTarget(const CombatTarget& t);
 	bool InCircle(const CombatTarget& t, const Vec2& p, double r) const;
 	void Later(double delayS, std::function<void()> fn);
+	SpellInstance* AddSpell(std::unique_ptr<SpellInstance> s) { Spells.push_back(std::move(s)); return Spells.back().get(); }
+	bool Solid(const Vec2& p) const { return IsSolid && IsSolid(p); }
 	void Step(double dt);
 	double Damage(CombatTarget& e, double dmg, bool crit, Vec2 dir, double kb, double stun, const std::string& el);
 	double Strike(CombatTarget& e, double mult, bool magic, const std::string& el, double kb = 120.0, double stun = 0.0, bool noProc = false);

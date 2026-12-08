@@ -1,5 +1,12 @@
 #!/bin/sh
-# Compile et lance les tests d'équivalence des règles (C++ indépendant d'Unreal) contre les références Godot.
-# Pour régénérer les références : godot --headless --path godot -s res://tools/ue5/references_regles.gd -- ue5/tests_core/references_godot.json
-# puis la conversion en .txt (voir tools/ue5/LISEZMOI.md).
-cd "$(dirname "$0")" && g++ -std=c++17 -O2 -Wall -Wextra -Wshadow -o test_regles test_regles.cpp ../Velorne/Source/Velorne/Core/*.cpp && ./test_regles
+# Compile et lance tous les tests d'équivalence des règles (C++ indépendant d'Unreal) contre les références Godot.
+# Références : godot/tools/ue5/references_regles.gd, reference_saga.gd, reference_magies.gd, reference_armes.gd.
+set -e
+cd "$(dirname "$0")"
+C=../Velorne/Source/Velorne/Core
+F="-std=c++17 -O2 -Wall -Wextra -Wshadow"
+g++ $F -o test_regles test_regles.cpp $C/VelorneSpin.cpp $C/VelorneCombat.cpp $C/VelorneHeroHit.cpp && ./test_regles
+g++ $F -o test_narratif test_narratif.cpp $C/VelorneJson.cpp $C/VelorneNarrative.cpp && ./test_narratif
+g++ $F -o test_magies test_magies.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_magies
+g++ $F -o test_armes test_armes.cpp $C/VelorneWeapons.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_armes
+g++ $F -o test_apparence test_apparence.cpp $C/VelorneAppearance.cpp $C/VelorneJson.cpp && ./test_apparence
