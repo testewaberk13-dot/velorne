@@ -117,7 +117,7 @@ def habiller(chemins, mats, dest_mat, prefixe):
 
 
 def lire(chemin):
-    if not os.path.exists(chemin): return {}
+    if not os.path.exists(chemin): return None
     with open(chemin, encoding="utf-8") as f: return json.load(f)
 
 
@@ -133,13 +133,17 @@ def main():
     kits = os.path.join(SRC, "Kits")
     if os.path.isdir(kits):
         importer_textures(kits, DEST + "/Kits/Textures")
-        chemins = importer_fbx(os.path.join(kits, "Kits.fbx"), DEST + "/Kits", separer=True)
-        habiller(chemins, lire(os.path.join(kits, "Kits_materiaux.json")), DEST + "/Kits/Materiaux", "Kits")
-        for p in chemins:
-            n = nom_court(p)
-            cle = n[n.find("kit_"):] if "kit_" in n else n   # le nom d'origine (kit_N), même si Unreal ajoute un préfixe
-            manifeste[cle] = p
-        journal("objets partagés : %d" % len(chemins))
+        for f in sorted(os.listdir(kits)):
+            if not f.endswith(".fbx"): continue
+            base = f[:-4]
+            chemins = importer_fbx(os.path.join(kits, f), DEST + "/Kits", separer=True)
+            habiller(chemins, lire(os.path.join(kits, base + "_materiaux.json")) or {}, DEST + "/Kits/Materiaux", base)
+            attendus = sorted(lire(os.path.join(kits, base + "_maillages.json")) or [], key=len, reverse=True)
+            for p in chemins:
+                n = nom_court(p)
+                cle = next((a for a in attendus if n == a or n.endswith("_" + a)), n)   # nom d'origine, même si Unreal ajoute un préfixe
+                manifeste[cle] = p
+            journal("%s : %d objets" % (base, len(chemins)))
     racine = os.path.join(SRC, "Regions")
     for r in sorted(os.listdir(racine)) if os.path.isdir(racine) else []:
         d = os.path.join(racine, r); dest = DEST + "/Regions/" + r
@@ -148,7 +152,7 @@ def main():
             f = os.path.join(d, base + ".fbx")
             if not os.path.exists(f): continue
             chemins = importer_fbx(f, dest, separer)
-            habiller(chemins, lire(os.path.join(d, base + "_materiaux.json")), dest + "/Materiaux", base)
+            habiller(chemins, lire(os.path.join(d, base + "_materiaux.json")) or {}, dest + "/Materiaux", base)
             if chemins: manifeste[base] = chemins[0]
         journal("région importée : " + r)
     sortie = os.path.join(PROJET, "Content", "Data", "monde", "maillages.json")

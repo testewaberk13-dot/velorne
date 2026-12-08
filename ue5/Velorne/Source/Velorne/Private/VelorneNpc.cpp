@@ -1,5 +1,7 @@
 ﻿#include "VelorneNpc.h"
 #include "VelorneNarrativeSubsystem.h"
+#include "VelorneMonde.h"
+#include "EngineUtils.h"
 #include "Components/StaticMeshComponent.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/GameInstance.h"
@@ -62,7 +64,29 @@ void AVelorneNpc::Talk()
 void AVelorneNpc::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	// routine : l'entrée en cours est la dernière dont l'heure est passée (P2Villagers)
+	if (Schedule.Num() > 0)
+	{
+		const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+		const float H = N ? N->Hour : 12.f;
+		const FSched* Cur = &Schedule.Last();
+		for (const FSched& S : Schedule) if (S.Hour <= H) Cur = &S;
+		CurrentAction = Cur->Action;
+		FVector P = GetActorLocation();
+		const FVector2D To = Cur->Target - FVector2D(P.X, P.Y);
+		const float D = To.Size();
+		if (D > 30.f)
+		{
+			const FVector2D Step = To / D * FMath::Min(D, WalkSpeed * DeltaSeconds);
+			P.X += Step.X; P.Y += Step.Y;
+			SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)), 0.f));
+		}
+		for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) { float Z = 0.f; if (It->GroundZ(P, Z)) P.Z = Z + 75.f; break; }
+		SetActorLocation(P);
+		bShown = !(Cur->Action == TEXT("sleep") && D <= 30.f);   // endormi chez lui : ni visible ni joignable
+	}
 	SetActorHiddenInGame(!bShown);
+	SetActorEnableCollision(bShown);
 	APawn* P = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (!bShown || !P || FVector::Dist(P->GetActorLocation(), GetActorLocation()) > 1800.f) return;
 	DrawDebugString(GetWorld(), GetActorLocation() + FVector(0, 0, 150), NpcName, nullptr, FColor(255, 235, 180), 0.12f, true);

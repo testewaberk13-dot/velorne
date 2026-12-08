@@ -379,7 +379,6 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 		for (const FString& M : S->PendingMessages) AddMessage(M, 3.5f);
 		S->PendingMessages.Empty();
 		if (S->PendingGold || S->PendingXp) { Hero.Gold += S->PendingGold; Hero.Xp += S->PendingXp; AddMessage(FString::Printf(TEXT("+%d or, +%d XP"), S->PendingGold, S->PendingXp), 2.5f); S->PendingGold = S->PendingXp = 0; }
-		S->Hour = FMath::Fmod(12.f + GetWorld()->GetTimeSeconds() / 60.f, 24.f);   // heure provisoire (le cycle jour / nuit viendra avec Brumeval)
 		S->CheckPosition(GetActorLocation().X / 100.f, GetActorLocation().Y / 100.f);   // étapes « aller à »
 	}
 	AutosaveTimer += DeltaSeconds;
@@ -643,6 +642,7 @@ bool AVelorneCharacter::SaveGame()
 	S.SelectedSpell = SelectedSlot;
 	S.Date = TCHAR_TO_UTF8(*FDateTime::Now().ToString(TEXT("%Y-%m-%d %H:%M:%S")));
 	S.Extra = SaveExtra;
+	if (Monde) S.Extra.Set("heure", static_cast<double>(Monde->Hour));
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -666,6 +666,7 @@ bool AVelorneCharacter::LoadGame()
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); C->SetMana(static_cast<float>(S.Mp)); }
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
 	SaveExtra = S.Extra;
+	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		if (S.Extra.Has("narr")) N->LoadFromString(UTF8_TO_TCHAR(S.Extra.Get("narr").Dump().c_str()));
@@ -706,10 +707,10 @@ bool AVelorneCharacter::DialogOpen() const
 
 void AVelorneCharacter::PlaceAtStart()
 {
-	// départ : Brumeval quand le village sera porté ; d'ici là, le relais des Plaines d'Or (bles), au centre de la carte
+	// départ : Brumeval, devant l'auberge (hero_spawn de brumeval_world.gd : 48,5 ; 66)
 	if (!Monde || !Monde->HasWorldData()) return;
 	for (const AVelorneMonde::FTravel& T : Monde->Travels())
-		if (T.Id == TEXT("bles"))
+		if (T.Id == TEXT("brumeval"))
 		{
 			Monde->LoadAround(T.At);
 			float Z = 0.f; Monde->GroundZ(T.At, Z);

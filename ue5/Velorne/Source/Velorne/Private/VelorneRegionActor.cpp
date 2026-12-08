@@ -16,6 +16,12 @@ using namespace velorne;
 namespace
 {
 	FVector UE(double X, double Y, double Z) { return FVector(X * 100.0, Y * 100.0, Z * 100.0); }
+	/** Collision des deux côtés : on ajoute chaque triangle dans l'autre sens. */
+	void DoubleSided(TArray<int32>& T)
+	{
+		const int32 N = T.Num();
+		for (int32 i = 0; i < N; i += 3) T.Append({T[i], T[i + 2], T[i + 1]});
+	}
 	FLinearColor WaterColor(const std::string& K)
 	{
 		if (K == "lava") return FLinearColor(1.f, 0.3f, 0.05f);
@@ -71,6 +77,7 @@ void AVelorneRegionActor::BuildGround(const TMap<FString, FString>& Manifest)
 			const int32 a = j * Nx + i, b = a + 1, c = a + Nx, d = c + 1;
 			T.Append({a, c, b, b, c, d});
 		}
+	DoubleSided(T);
 	Collision->CreateMeshSection_LinearColor(0, V, T, N, UV, C, Tg, true);
 	const FString* SolPath = Manifest.Find(FString::Printf(TEXT("Sol_%s"), UTF8_TO_TCHAR(R.Id.c_str())));
 	UStaticMesh* Sol = SolPath ? LoadObject<UStaticMesh>(nullptr, **SolPath) : nullptr;
@@ -141,7 +148,35 @@ void AVelorneRegionActor::BuildWalls()
 		const int32 F[36] = {0, 2, 1, 0, 3, 2, 4, 5, 6, 4, 6, 7, 0, 1, 5, 0, 5, 4, 1, 2, 6, 1, 6, 5, 2, 3, 7, 2, 7, 6, 3, 0, 4, 3, 4, 7};
 		for (int32 k = 0; k < 36; ++k) T.Add(b + F[k]);
 	}
+	// murs du village (segments épais et cercles de collision de jeu3d) : boîtes orientées et prismes à 8 faces
+	auto Prism = [&](const TArray<FVector2D>& Base, double Z0, double Z1) {
+		const int32 b = V.Num(), n = Base.Num();
+		for (const FVector2D& P : Base) V.Add(FVector(P.X, P.Y, Z0 * 100.0));
+		for (const FVector2D& P : Base) V.Add(FVector(P.X, P.Y, Z1 * 100.0));
+		for (int32 k = 0; k < n; ++k) { const int32 a = b + k, c = b + (k + 1) % n; T.Append({a, c, a + n, c, c + n, a + n}); }
+		for (int32 k = 1; k < n - 1; ++k) { T.Append({b, b + k + 1, b + k}); T.Append({b + n, b + n + k, b + n + k + 1}); }
+	};
+	for (const Json& M : Data->Extra.Get("murs").Items())
+	{
+		const double Hh = M.GetOr("h", 3.0).ToFloat();
+		if (M.Has("seg"))
+		{
+			const Json& S4 = M.Get("seg"); const double Ep = M.GetOr("ep", 0.2).ToFloat() * 0.5;
+			const FVector2D A(S4[0].ToFloat(), S4[1].ToFloat()), B(S4[2].ToFloat(), S4[3].ToFloat());
+			FVector2D D = B - A; if (D.IsNearlyZero()) continue; D.Normalize(); const FVector2D Nn(-D.Y, D.X);
+			const double Z = FMath::Min(Data->Height(A.X, A.Y), Data->Height(B.X, B.Y)) - 0.3;
+			Prism({(A - Nn * Ep) * 100.0, (B - Nn * Ep) * 100.0, (B + Nn * Ep) * 100.0, (A + Nn * Ep) * 100.0}, Z, Z + Hh);
+		}
+		else if (M.Has("cercle"))
+		{
+			const FVector2D C(M.Get("cercle")[0].ToFloat(), M.Get("cercle")[1].ToFloat()); const double Rr = M.GetOr("r", 0.4).ToFloat();
+			TArray<FVector2D> P; for (int32 k = 0; k < 8; ++k) P.Add((C + FVector2D(FMath::Cos(k * PI / 4.0), FMath::Sin(k * PI / 4.0)) * Rr) * 100.0);
+			const double Z = Data->Height(C.X, C.Y) - 0.3;
+			Prism(P, Z, Z + Hh);
+		}
+	}
 	if (V.Num() == 0) return;
+	DoubleSided(T);
 	Collision->CreateMeshSection_LinearColor(1, V, T, {}, {}, {}, {}, true);
 	Collision->SetMeshSectionVisible(1, false);
 }
@@ -202,6 +237,39 @@ void AVelorneRegionActor::Populate(const TMap<FString, FString>& BossFiles)
 				if (E) { E->EnemyId = Kind; E->SafeZone = [](const FVector& P) { return InSafeZone(P.X / 100.0, P.Y / 100.0); }; E->FinishSpawning(At); Spawned.Add(E); }
 			}
 			bBoss |= S.Boss;
+		}
+	}
+	// Brumeval : PNJ de l'introduction (postes fixes) et habitants à routine (positions des lieux du village)
+	const Json& Vil = R.Extra.Get("village");
+	if (Vil.IsObject())
+	{
+		const double OX = Vil.Get("OX").ToFloat(), OZ = Vil.Get("OZ").ToFloat();
+		const Json& Pois = Vil.Get("pois");
+		for (const Json& I : Vil.Get("intro").Items())
+		{
+			const double X = I.Get("xy")[0].ToFloat() + OX, Y = I.Get("xy")[1].ToFloat() + OZ;
+			const FTransform At(Place(X, Y));
+			AVelorneNpc* P = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), At);
+			if (!P) continue;
+			P->NpcName = UTF8_TO_TCHAR(I.Get("nom").Str().c_str()); P->NpcKey = UTF8_TO_TCHAR(I.Get("cle").Str().c_str());
+			P->Role = UTF8_TO_TCHAR(I.Get("role").Str().c_str()); P->Look = UTF8_TO_TCHAR(I.Get("look").Str().c_str()); P->Where = TEXT("Brumeval");
+			P->FinishSpawning(At); Spawned.Add(P);
+		}
+		for (const Json& Hb : Vil.Get("habitants").Items())
+		{
+			const double X = Hb.Get("depart")[0].ToFloat() + OX, Y = Hb.Get("depart")[1].ToFloat() + OZ;
+			const FTransform At(Place(X, Y));
+			AVelorneNpc* P = GetWorld()->SpawnActorDeferred<AVelorneNpc>(AVelorneNpc::StaticClass(), At);
+			if (!P) continue;
+			P->NpcName = UTF8_TO_TCHAR(Hb.Get("nom").Str().c_str()); P->NpcKey = UTF8_TO_TCHAR(Hb.Get("id").Str().c_str()); P->Where = TEXT("Brumeval");
+			P->WalkSpeed = 130.f * static_cast<float>(Hb.GetOr("vitesse", 1.0).ToFloat());
+			for (const Json& E : Hb.Get("routine").Items())
+			{
+				const Json& Poi = Pois.Get(E[1].Str());
+				if (!Poi.IsObject()) continue;
+				P->Schedule.Add({static_cast<float>(E[0].ToFloat()), FVector2D((Poi.Get("x").ToFloat() + OX) * 100.0, (Poi.Get("z").ToFloat() + OZ) * 100.0), UTF8_TO_TCHAR(E[2].Str().c_str())});
+			}
+			P->FinishSpawning(At); Spawned.Add(P);
 		}
 	}
 	for (const RegionNpc& N : R.Npcs)

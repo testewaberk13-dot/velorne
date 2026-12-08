@@ -5,6 +5,11 @@
 #include "HAL/FileManager.h"
 #include "Kismet/GameplayStatics.h"
 #include "Misc/Paths.h"
+#include "Engine/DirectionalLight.h"
+#include "Components/LightComponent.h"
+#include "EngineUtils.h"
+#include "Engine/GameInstance.h"
+#include "VelorneNarrativeSubsystem.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -89,6 +94,7 @@ void AVelorneMonde::LoadAround(const FVector& At)
 void AVelorneMonde::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	UpdateDay(DeltaSeconds);
 	Timer -= DeltaSeconds;
 	if (Timer > 0.f || !HasWorldData()) return;
 	Timer = 0.5f;
@@ -105,4 +111,22 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	// sécurité : héros tombé sous le sol d'une région chargée → remis dessus
 	float Z = 0.f;
 	if (GroundZ(P, Z) && P.Z < Z - 500.f) Hero->SetActorLocation(FVector(P.X, P.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
+}
+
+void AVelorneMonde::UpdateDay(float DeltaSeconds)
+{
+	Hour = FMath::Fmod(Hour + DeltaSeconds * HoursPerSecond, 24.f);
+	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) N->Hour = Hour;
+	if (!Sun) for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { Sun = *It; break; }
+	if (!Sun) return;
+	// soleil : lever à 6 h, zénith à 12 h, coucher à 18 h ; la nuit, lumière faible et bleutée (lune)
+	const float Day = (Hour - 6.f) / 12.f;
+	const bool bDay = Day >= 0.f && Day <= 1.f;
+	const float Pitch = bDay ? -FMath::Sin(Day * PI) * 70.f - 5.f : -35.f;
+	Sun->SetActorRotation(FRotator(Pitch, 30.f + Day * 120.f, 0.f));
+	if (ULightComponent* L = Sun->GetLightComponent())
+	{
+		L->SetIntensity(bDay ? 2.5f + 6.f * FMath::Sin(Day * PI) : 0.35f);
+		L->SetLightColor(bDay ? FLinearColor(1.f, 0.93f, 0.85f) : FLinearColor(0.55f, 0.65f, 1.f));
+	}
 }

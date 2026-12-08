@@ -45,4 +45,10 @@ private:
 	UPROPERTY() TMap<FString, AVelorneRegionActor*> Loaded;
 	TArray<FTravel> TravelPoints;
 	float Timer = 0.f;
+	void UpdateDay(float DeltaSeconds);
+	UPROPERTY() class ADirectionalLight* Sun = nullptr;
+public:
+	/** Heure du jour (0-24) : 24 h de jeu en 480 s réelles. */
+	float Hour = 9.f;
+	static constexpr float HoursPerSecond = 24.f / 480.f;
 };

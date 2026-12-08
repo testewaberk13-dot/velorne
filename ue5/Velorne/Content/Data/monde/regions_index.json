@@ -1,5 +1,23 @@
 [
  {
+  "id": "brumeval",
+  "nom": "Village de Brumeval",
+  "rect": [
+   0,
+   0,
+   97.5,
+   73.5
+  ],
+  "voyage": "brumeval",
+  "voyage_nom": "Brumeval",
+  "voyage_xy": [
+   48.5,
+   66
+  ],
+  "procedural": false,
+  "music": "village"
+ },
+ {
   "id": "aether",
   "nom": "Îles flottantes d'Aether",
   "rect": [

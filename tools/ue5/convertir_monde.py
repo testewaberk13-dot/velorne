@@ -61,6 +61,8 @@ def exporter(objets, chemin, reset=False):
     sortir_textures(os.path.dirname(chemin), os.path.splitext(os.path.basename(chemin))[0])
     with open(os.path.splitext(chemin)[0] + "_materiaux.json", "w", encoding="utf-8") as f:
         json.dump(decrire_materiaux(objets), f, ensure_ascii=False, indent=1)
+    with open(os.path.splitext(chemin)[0] + "_maillages.json", "w", encoding="utf-8") as f:
+        json.dump(sorted(o.name for o in objets), f, ensure_ascii=False)
     bpy.ops.object.select_all(action="DESELECT")
     for o in objets:
         if reset: o.location = (0, 0, 0); o.rotation_euler = (0, 0, 0); o.rotation_mode = "XYZ"; o.scale = (1, 1, 1)
@@ -82,7 +84,28 @@ def main(src, out, regions):
             exporter(objs, os.path.join(out, "Regions", r, "%s_%s.fbx" % (nom, r)))   # sol et décors : déjà à leur place dans le monde
         print(r, "ok")
 
+def brumeval(src_v4, out):
+    """Village pilote v4 et monde du jeu autour : objets répétés (bru_kit_N, v4_inst_N), sol, décors (village déplacé de 48, 58)."""
+    for f, pre, nom in (("monde/monde_decors.glb", "bru_", "Kits_brumeval"), ("brumeval_v4_instances.glb", "v4_", "Kits_v4")):
+        vider(); objs = importer(os.path.join(src_v4, f))
+        for o in objs: o.name = pre + o.name.split(".")[0]
+        exporter(objs, os.path.join(out, "Kits", nom + ".fbx"), reset=True)
+    vider(); exporter(importer(os.path.join(src_v4, "monde", "monde_sol.glb")), os.path.join(out, "Regions", "brumeval", "Sol_brumeval.fbx"))
+    vider(); objs = importer(os.path.join(src_v4, "monde", "monde_objets.glb"))
+    for f in ("terrain", "village", "toits", "eau"):
+        avant = set(bpy.data.objects)
+        bpy.ops.import_scene.gltf(filepath=os.path.join(src_v4, "brumeval_v4_%s.glb" % f))
+        for o in set(bpy.data.objects) - avant:
+            if o.type != "MESH": continue
+            o.parent = None
+            o.location = (o.location[0] + 48.0, o.location[1] - 58.0, o.location[2])   # local village → monde (glTF z → −y Blender)
+            objs.append(o)
+    exporter(objs, os.path.join(out, "Regions", "brumeval", "Objets_brumeval.fbx"))
+    print("brumeval ok")
+
 if __name__ == "__main__":
+    if len(sys.argv) > 3 and sys.argv[3] == "brumeval":
+        brumeval(sys.argv[1], sys.argv[2]); sys.exit(0)
     src, out = sys.argv[1], sys.argv[2]
     regions = sys.argv[3:] or sorted(os.path.basename(os.path.dirname(p)) for p in glob.glob(os.path.join(src, "*", "region.json")))
     main(src, out, regions)

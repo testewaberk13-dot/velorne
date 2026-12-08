@@ -1,4 +1,4 @@
-#include "VelorneRegion.h"
+﻿#include "VelorneRegion.h"
 #include <algorithm>
 #include <cmath>
 
@@ -57,7 +57,7 @@ bool RegionData::Load(const Json& r, std::string* err) {
 	const Json& t = r.Get("travel");
 	if (t.IsObject()) { Travel.Present = true; Travel.Id = t.Get("id").Str(); Travel.Name = t.Get("n").Str(); Travel.X = t.Get("x").ToFloat(); Travel.Y = t.Get("y").ToFloat(); }
 	Extra = Json::MakeObject();
-	for (const char* k : {"sol_couleur", "mousse_couleur", "decor", "zones"}) if (r.Has(k)) Extra.Set(k, r.Get(k));
+	for (const char* k : {"sol_couleur", "mousse_couleur", "decor", "zones", "murs", "village"}) if (r.Has(k)) Extra.Set(k, r.Get(k));
 	return true;
 }
 
