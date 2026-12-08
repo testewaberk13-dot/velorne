@@ -25,4 +25,4 @@ echo [2/2] Tests automatiques...
 findstr /C:"Test Completed" /C:"Result={Fail" /C:"Result={Success" "%~dp0tests.log"
 echo.
 echo Termine. Journaux : Outils\compilation.log et Outils\tests.log
-pause
+if not "%1"=="nopause" pause
