@@ -16,3 +16,4 @@ g++ $F -o test_grakhul test_grakhul.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp 
 g++ $F -o test_tous_boss test_tous_boss.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_tous_boss
 g++ $F -o test_heros test_heros.cpp $C/VelorneHero.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_heros
 g++ $F -o test_ennemis test_ennemis.cpp $C/VelorneEnemyAI.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_ennemis
+g++ $F -o test_monde test_monde.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_monde

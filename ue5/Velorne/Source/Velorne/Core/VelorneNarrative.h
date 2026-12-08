@@ -95,6 +95,8 @@ public:
 	std::vector<std::string> Notify(const std::string& type, const Json& arg, int count = 1);
 	static bool Matches(const Json& step, const Json& arg);
 	std::vector<std::string> CheckPosition(double x, double z);
+	/** Première quête active dont l'étape en cours est de ce type et vise l'un de ces arguments (narr_quests.gd peek). */
+	bool Peek(const std::string& type, const std::vector<std::string>& args, std::string& id, Json& step) const;
 	std::string Hint(const std::string& id) const;
 	std::vector<std::string> ActiveIds() const;
 

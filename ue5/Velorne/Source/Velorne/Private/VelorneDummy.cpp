@@ -9,6 +9,17 @@
 #include "UObject/ConstructorHelpers.h"
 #include "VelorneCharacter.h"
 #include "Kismet/GameplayStatics.h"
+#include "VelorneNarrativeSubsystem.h"
+
+void AVelorneDummy::NotifyKill()
+{
+	// saga : étapes « kill », et un boss vaincu le reste (drapeau tue_<boss>)
+	if (UVelorneNarrativeSubsystem* N = GetGameInstance() ? GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>() : nullptr)
+	{
+		if (EnemyId.StartsWith(TEXT("boss_"))) N->SetFlag(TEXT("tue_") + EnemyId);
+		N->Notify(TEXT("kill"), EnemyId);
+	}
+}
 
 AVelorneDummy::AVelorneDummy()
 {
@@ -78,6 +89,7 @@ void AVelorneDummy::Tick(float DeltaSeconds)
 				bRewarded = true;
 				if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
 					Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+				NotifyKill();
 			}
 			OnDied();
 		}

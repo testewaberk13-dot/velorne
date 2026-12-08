@@ -1,4 +1,5 @@
 {
+  "ennemi": "boss_ombres",
   "id": "014_vaelor",
   "nom": "Vaelor le Déchu",
   "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, E1). VAE-06 est le module d'ombre (retard_ombre). VAE-11 (Œil du Vide) est un danger auxiliaire à point fixe.",

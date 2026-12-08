@@ -35,9 +35,31 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") FString SaveToString() const;
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") void LoadFromString(const FString& Saved);
 
+	// ---- conversations (P2DialogueUI + NarrSaga.talk_scene / talk_late de Godot)
+	/** Parler à un PNJ (clés : identifiant court et nom complet) ; Where : nom du lieu pour la formule d'accueil. */
+	void Talk(const TArray<FString>& NpcKeys, const FString& NpcName, const FString& Where);
+	/** Fenêtre de dialogue générique : texte et options (libellé, action). */
+	void ShowDialog(const FString& Who, const FString& Text, const TArray<TPair<FString, TFunction<void()>>>& Options);
+	void Choose(int32 Index);
+	bool IsDialogOpen() const { return bDialogOpen; }
+	const FString& DialogWho() const { return DialogWhoText; }
+	const FString& DialogText() const { return DialogBody; }
+	const TArray<FString>& DialogOptions() const { return DialogLabels; }
+	/** Inventaire (objets donnés par la saga, les coffres, le butin) : identifiant → quantité. */
+	TMap<FString, int32> Inventory;
+	void Give(const FString& Item, int32 Count = 1);
+	/** Messages et récompenses produits par la saga, à afficher par le héros. */
+	TArray<FString> PendingMessages;
+	int32 PendingGold = 0, PendingXp = 0;
+
 	/** Heure du jour (0-24), utilisée par les conditions « hour_between ». */
 	UPROPERTY(BlueprintReadWrite, Category = "Velorne|Saga") float Hour = 12.f;
 
 private:
 	TSharedPtr<FVelorneNarrativeState> N;
+	bool bDialogOpen = false;
+	FString DialogWhoText, DialogBody;
+	TArray<FString> DialogLabels;
+	TArray<TFunction<void()>> DialogActions;
+	void PresentOptions(const FString& Who, const FString& Text, TArray<FString> Labels, TArray<TFunction<void()>> Actions);
 };

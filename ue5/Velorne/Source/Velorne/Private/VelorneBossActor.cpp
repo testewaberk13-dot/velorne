@@ -64,12 +64,16 @@ AVelorneBoss::~AVelorneBoss() = default;
 
 void AVelorneBoss::BeginPlay()
 {
-	Super::BeginPlay();   // s'enregistre comme cible du combat : les armes et les sorts du héros le touchent
+	// la fiche du boss donne l'ennemi de la table (PV d'affichage, dégâts, récompenses) avant l'enregistrement au combat
 	ArenaOrigin = GetActorLocation();
 	Def = MakeUnique<boss::BossDef>();
 	Json J; std::string Err;
 	const FString Path = FPaths::Combine(VelorneFiles::DataDir(), TEXT("boss"), BossFile);
-	if (!VelorneFiles::Read(Path, J) || !Def->Load(J, &Err))
+	const bool bRead = VelorneFiles::Read(Path, J);
+	if (bRead && J.Has("ennemi")) EnemyId = UTF8_TO_TCHAR(J.Get("ennemi").Str().c_str());
+	Super::BeginPlay();   // s'enregistre comme cible du combat : les armes et les sorts du héros le touchent
+	RespawnSeconds = -1.f;
+	if (!bRead || !Def->Load(J, &Err))
 	{
 		UE_LOG(LogTemp, Error, TEXT("Vélorne : boss %s non chargé : %s"), *BossFile, UTF8_TO_TCHAR(Err.c_str()));
 		Def.Reset();
@@ -125,5 +129,6 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 		bBossRewarded = true; Body->SetVisibility(false); Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
 		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
 			Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+		NotifyKill();
 	}
 }

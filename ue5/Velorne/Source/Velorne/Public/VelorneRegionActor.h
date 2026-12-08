@@ -1,0 +1,41 @@
+﻿// Une région du monde (RegionNode Godot) construite au chargement : sol, décors, objets en instances, collisions du relief
+// et des cases bloquées, eau, créatures et boss. Les maillages viennent de l'import (Outils/importer_monde.bat) ;
+// sans import, un sol de remplacement est construit depuis le relief.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "VelorneRegion.h"
+#include "VelorneRegionActor.generated.h"
+
+class UProceduralMeshComponent;
+class AVelorneDummy;
+
+UCLASS()
+class VELORNE_API AVelorneRegionActor : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AVelorneRegionActor();
+	/** Construit la région (données déjà lues). Manifeste : nom d'origine → objet Unreal ; Boss : ennemi → fichier de boss. */
+	void Build(TSharedPtr<velorne::RegionData> InData, const TMap<FString, FString>& Manifest, const TMap<FString, FString>& BossFiles, float CullDistance);
+	const velorne::RegionData* GetData() const { return Data.Get(); }
+	/** Hauteur du sol (cm) au point donné (cm). */
+	float GroundZ(const FVector& At) const;
+	virtual void Destroyed() override;
+
+	/** Zone sûre (village de Brumeval) : aucune créature n'y poursuit le héros. */
+	static bool InSafeZone(double X, double Y);
+
+private:
+	void BuildGround(const TMap<FString, FString>& Manifest);
+	void BuildInstances(const TMap<FString, FString>& Manifest, float CullDistance);
+	void BuildWalls();
+	void BuildWater();
+	void Populate(const TMap<FString, FString>& BossFiles);
+
+	TSharedPtr<velorne::RegionData> Data;
+	UPROPERTY() UProceduralMeshComponent* Collision = nullptr;
+	UPROPERTY() TArray<AActor*> Spawned;
+};

@@ -309,6 +309,19 @@ std::vector<std::string> NarrQuests::Notify(const std::string& type, const Json&
 	return hit;
 }
 
+bool NarrQuests::Peek(const std::string& type, const std::vector<std::string>& args, std::string& outId, Json& outStep) const {
+	for (const std::string& id : Order) {
+		if (!State->IsActive(id)) continue;
+		const Json s = CurStep(id);
+		if (s.Empty() || s.GetOr("type", Json("")).Str() != type) continue;
+		bool any = false; for (const std::string& a : args) if (Matches(s, Json(a))) { any = true; break; }
+		if (!any) continue;
+		if (s.Has("quand") && !Logic->Check(s.Get("quand"))) continue;
+		outId = id; outStep = s; return true;
+	}
+	return false;
+}
+
 std::vector<std::string> NarrQuests::CheckPosition(double x, double z) {
 	std::vector<std::string> hit;
 	for (size_t i = 0; i < Order.size(); ++i) {

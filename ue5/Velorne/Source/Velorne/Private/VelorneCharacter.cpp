@@ -3,6 +3,11 @@
 #include "VelorneDummy.h"
 #include "VelorneBossActor.h"
 #include "VelorneEnemy.h"
+#include "VelorneMonde.h"
+#include "VelorneNpc.h"
+#include "VelorneChest.h"
+#include "VelorneNarrativeSubsystem.h"
+#include "Engine/GameInstance.h"
 #include "VelorneSpin.h"
 #include "VelorneAppearance.h"
 #include "Misc/DateTime.h"
@@ -81,7 +86,10 @@ void AVelorneCharacter::BeginPlay()
 	}
 	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
 	SpawnTrainingDummies();
+	for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) Monde = *It;
+	if (!Monde) Monde = GetWorld()->SpawnActor<AVelorneMonde>(AVelorneMonde::StaticClass(), FTransform::Identity);
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
+	else PlaceAtStart();
 	AddMessage(TEXT("ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace monter, X descendre) | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
 }
 
@@ -235,6 +243,8 @@ void AVelorneCharacter::BuildInput()
 	SaveAction = MakeAction(TEXT("Sauvegarder"), EInputActionValueType::Boolean);
 	LoadAction = MakeAction(TEXT("Charger"), EInputActionValueType::Boolean);
 	NewGameAction = MakeAction(TEXT("NouvellePartie"), EInputActionValueType::Boolean);
+	InteractAction = MakeAction(TEXT("Interagir"), EInputActionValueType::Boolean);
+	TravelAction = MakeAction(TEXT("Voyager"), EInputActionValueType::Boolean);
 	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
 	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);   // Croix
 	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);    // L3
@@ -249,7 +259,9 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(LevitateAction, EKeys::V);              Mapping->MapKey(LevitateAction, EKeys::Gamepad_DPad_Up);
 	Mapping->MapKey(AscendAction, EKeys::SpaceBar);         Mapping->MapKey(AscendAction, EKeys::Gamepad_FaceButton_Bottom);
 	Mapping->MapKey(DescendAction, EKeys::X);               Mapping->MapKey(DescendAction, EKeys::Gamepad_DPad_Down);
-	Mapping->MapKey(SpinAction, EKeys::P);                  Mapping->MapKey(SpinAction, EKeys::Gamepad_Special_Left);
+	Mapping->MapKey(SpinAction, EKeys::P);
+	Mapping->MapKey(InteractAction, EKeys::G);               Mapping->MapKey(InteractAction, EKeys::Enter); Mapping->MapKey(InteractAction, EKeys::Gamepad_Special_Left);   // Sélection (Godot : p1_interact)
+	Mapping->MapKey(TravelAction, EKeys::M);
 	Mapping->MapKey(SaveAction, EKeys::F5);
 	Mapping->MapKey(LoadAction, EKeys::F9);
 	Mapping->MapKey(NewGameAction, EKeys::F8);
@@ -319,12 +331,14 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(SaveAction, ETriggerEvent::Started, this, &AVelorneCharacter::SaveKey);
 	In->BindAction(LoadAction, ETriggerEvent::Started, this, &AVelorneCharacter::LoadKey);
 	In->BindAction(NewGameAction, ETriggerEvent::Started, this, &AVelorneCharacter::NewGameKey);
+	In->BindAction(InteractAction, ETriggerEvent::Started, this, &AVelorneCharacter::InteractKey);
+	In->BindAction(TravelAction, ETriggerEvent::Started, this, &AVelorneCharacter::TravelKey);
 }
 
 void AVelorneCharacter::Move(const FInputActionValue& Value)
 {
 	const FVector2D V = Value.Get<FVector2D>();
-	if (!Controller || !Hero.CanAct() || Hero.DodgeT > 0.0) return;   // mort, étourdi ou en pleine esquive
+	if (!Controller || !Hero.CanAct() || Hero.DodgeT > 0.0 || DialogOpen()) return;   // mort, étourdi, en pleine esquive ou en conversation
 	const FRotator Yaw(0.f, Controller->GetControlRotation().Yaw, 0.f);
 	AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::X), V.Y);
 	AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), V.X);
@@ -359,6 +373,15 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
 		for (const FVector& P : C->GetProjectiles(GetActorLocation().Z)) DrawDebugSphere(GetWorld(), P, 12.f, 6, FColor(255, 200, 80), false, -1.f, 0, 2.f);
 	for (int32 i = Messages.Num() - 1; i >= 0; --i) { Messages[i].Value -= DeltaSeconds; if (Messages[i].Value <= 0.f) Messages.RemoveAt(i); }
+	// saga : messages, or et expérience donnés par les dialogues et les coffres
+	if (UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
+	{
+		for (const FString& M : S->PendingMessages) AddMessage(M, 3.5f);
+		S->PendingMessages.Empty();
+		if (S->PendingGold || S->PendingXp) { Hero.Gold += S->PendingGold; Hero.Xp += S->PendingXp; AddMessage(FString::Printf(TEXT("+%d or, +%d XP"), S->PendingGold, S->PendingXp), 2.5f); S->PendingGold = S->PendingXp = 0; }
+		S->Hour = FMath::Fmod(12.f + GetWorld()->GetTimeSeconds() / 60.f, 24.f);   // heure provisoire (le cycle jour / nuit viendra avec Brumeval)
+		S->CheckPosition(GetActorLocation().X / 100.f, GetActorLocation().Y / 100.f);   // étapes « aller à »
+	}
 	AutosaveTimer += DeltaSeconds;
 	if (AutosaveTimer >= AutosaveSeconds) { AutosaveTimer = 0.f; if (!Hero.Dead()) SaveGame(); }   // sauvegarde automatique toutes les 15 s
 }
@@ -387,7 +410,7 @@ AVelorneDummy* AVelorneCharacter::FindAimTarget(float MaxDistance) const
 void AVelorneCharacter::DoAttack(bool bHeavy)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (!Combat || !Hero.CanAct() || Hero.Guarding) return;
+	if (!Combat || !Hero.CanAct() || Hero.Guarding || DialogOpen()) return;
 	const int32 Hits = Combat->WeaponAttack(GetActorLocation(), AimYaw(), bHeavy);   // règles des 7 styles (WeaponStyleSystem)
 	if (Hits < 0) return;   // coup déjà en cours
 	if (bHumanMesh)
@@ -414,7 +437,7 @@ void AVelorneCharacter::NextWeapon(const FInputActionValue&)
 void AVelorneCharacter::CastSlot(int32 Slot)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (!Combat || !Hero.CanAct()) return;
+	if (!Combat || !Hero.CanAct() || DialogOpen()) return;
 	const FString Id = FString::Printf(TEXT("F%d"), FMath::Clamp(Slot, 1, 10));   // famille Feu (les autres familles viendront avec le grimoire)
 	AVelorneDummy* T = LockTarget ? LockTarget : FindAimTarget(1800.f);
 	const FVector Point = T ? T->GetActorLocation() : GetActorLocation() + FRotator(0.f, FMath::RadiansToDegrees(AimYaw()), 0.f).Vector() * 600.f;
@@ -423,7 +446,12 @@ void AVelorneCharacter::CastSlot(int32 Slot)
 }
 
 void AVelorneCharacter::FireSpell(const FInputActionValue&) { CastSlot(SelectedSlot); }
-void AVelorneCharacter::SpellSlotKey(const FInputActionValue& Value) { CastSlot(FMath::RoundToInt(Value.Get<float>())); }
+void AVelorneCharacter::SpellSlotKey(const FInputActionValue& Value)
+{
+	const int32 N = FMath::RoundToInt(Value.Get<float>());
+	if (DialogOpen()) { if (UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) S->Choose(N - 1); return; }   // options 1, 2, 3…
+	CastSlot(N);
+}
 
 void AVelorneCharacter::SpellSelect(const FInputActionValue& Value)
 {
@@ -615,6 +643,12 @@ bool AVelorneCharacter::SaveGame()
 	S.SelectedSpell = SelectedSlot;
 	S.Date = TCHAR_TO_UTF8(*FDateTime::Now().ToString(TEXT("%Y-%m-%d %H:%M:%S")));
 	S.Extra = SaveExtra;
+	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
+	{
+		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
+		velorne::Json Inv = velorne::Json::MakeObject(); for (const auto& KV : N->Inventory) Inv.Set(TCHAR_TO_UTF8(*KV.Key), static_cast<double>(KV.Value));
+		S.Extra.Set("inventory", Inv);
+	}
 	const velorne::Json J = velorne::SaveHero(Hero, S);
 	return FFileHelper::SaveStringToFile(UTF8_TO_TCHAR(J.Dump().c_str()), *SavePath(), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 }
@@ -632,6 +666,13 @@ bool AVelorneCharacter::LoadGame()
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); C->SetMana(static_cast<float>(S.Mp)); }
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
 	SaveExtra = S.Extra;
+	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
+	{
+		if (S.Extra.Has("narr")) N->LoadFromString(UTF8_TO_TCHAR(S.Extra.Get("narr").Dump().c_str()));
+		N->Inventory.Empty();
+		for (const auto& KV : S.Extra.Get("inventory").Members()) N->Inventory.Add(UTF8_TO_TCHAR(KV.first.c_str()), static_cast<int32>(KV.second.ToInt()));
+	}
+	if (Monde) Monde->LoadAround(GetActorLocation());
 	AddMessage(FString::Printf(TEXT("Partie chargée (%s)"), UTF8_TO_TCHAR(S.Date.c_str())), 3.f);
 	return true;
 }
@@ -641,6 +682,8 @@ void AVelorneCharacter::NewGame()
 	IFileManager::Get().Delete(*SavePath());
 	Hero = velorne::HeroState();
 	SaveExtra = velorne::Json::MakeObject();
+	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) { N->LoadFromString(TEXT("{}")); N->Inventory.Empty(); }
+	PlaceAtStart();
 	RespawnHero();
 	AddMessage(TEXT("Nouvelle partie"), 2.5f);
 }
@@ -652,3 +695,94 @@ void AVelorneCharacter::AscendOn(const FInputActionValue&) { bAscendHeld = true;
 void AVelorneCharacter::AscendOff(const FInputActionValue&) { bAscendHeld = false; }
 void AVelorneCharacter::DescendOn(const FInputActionValue&) { bDescendHeld = true; }
 void AVelorneCharacter::DescendOff(const FInputActionValue&) { bDescendHeld = false; }
+
+// ---------------------------------------------------------------- monde, interaction, voyage
+
+bool AVelorneCharacter::DialogOpen() const
+{
+	const UVelorneNarrativeSubsystem* S = GetGameInstance() ? GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>() : nullptr;
+	return S && S->IsDialogOpen();
+}
+
+void AVelorneCharacter::PlaceAtStart()
+{
+	// départ : Brumeval quand le village sera porté ; d'ici là, le relais des Plaines d'Or (bles), au centre de la carte
+	if (!Monde || !Monde->HasWorldData()) return;
+	for (const AVelorneMonde::FTravel& T : Monde->Travels())
+		if (T.Id == TEXT("bles"))
+		{
+			Monde->LoadAround(T.At);
+			float Z = 0.f; Monde->GroundZ(T.At, Z);
+			SetActorLocation(FVector(T.At.X, T.At.Y, Z + 120.f), false, nullptr, ETeleportType::TeleportPhysics);
+			RespawnPoint = GetActorLocation();
+			return;
+		}
+}
+
+FString AVelorneCharacter::GetRegionName() const { return Monde ? Monde->RegionNameAt(GetActorLocation()) : FString(); }
+
+static const float TalkRange = 250.f;
+
+FString AVelorneCharacter::GetInteractPrompt() const
+{
+	if (DialogOpen()) return FString();
+	float Best = TalkRange; FString P;
+	for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
+	{
+		const float D = FVector::Dist(It->GetActorLocation(), GetActorLocation());
+		if (It->bShown && D < Best) { Best = D; P = FString::Printf(TEXT("G : parler à %s"), *It->NpcName); }
+	}
+	for (TActorIterator<AVelorneChest> It(GetWorld()); It; ++It)
+	{
+		const float D = FVector::Dist(It->GetActorLocation(), GetActorLocation());
+		if (!It->IsOpened() && D < Best) { Best = D; P = TEXT("G : ouvrir le coffre"); }
+	}
+	return P;
+}
+
+void AVelorneCharacter::InteractKey(const FInputActionValue&)
+{
+	UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!S) return;
+	if (S->IsDialogOpen()) { if (S->DialogOptions().Num() == 1) S->Choose(0); return; }   // Entrée : continuer
+	if (Hero.Dead()) return;
+	AActor* Best = nullptr; float BestD = TalkRange;
+	for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
+	{ const float D = FVector::Dist(It->GetActorLocation(), GetActorLocation()); if (It->bShown && D < BestD) { BestD = D; Best = *It; } }
+	for (TActorIterator<AVelorneChest> It(GetWorld()); It; ++It)
+	{ const float D = FVector::Dist(It->GetActorLocation(), GetActorLocation()); if (!It->IsOpened() && D < BestD) { BestD = D; Best = *It; } }
+	if (AVelorneNpc* N = Cast<AVelorneNpc>(Best)) { N->Talk(); return; }
+	if (AVelorneChest* C = Cast<AVelorneChest>(Best))
+	{
+		const FString Got = C->Open();
+		if (!Got.IsEmpty()) S->ShowDialog(TEXT("Coffre"), FString::Printf(TEXT("Vous trouvez : %s."), *Got), {TPair<FString, TFunction<void()>>(TEXT("Fermer"), nullptr)});
+	}
+}
+
+void AVelorneCharacter::TravelKey(const FInputActionValue&) { OpenTravel(0); }
+
+void AVelorneCharacter::OpenTravel(int32 Page)
+{
+	// voyage rapide entre les relais (en attendant la carte du monde et les routes) : 7 relais par page
+	UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!S || !Monde || (S->IsDialogOpen() && Page == 0) || Hero.Dead()) return;
+	TArray<TPair<FString, TFunction<void()>>> Opts;
+	const TArray<AVelorneMonde::FTravel>& T = Monde->Travels();
+	const int32 PerPage = 7, First = Page * PerPage;
+	for (int32 i = First; i < T.Num() && i < First + PerPage; ++i)
+	{
+		const AVelorneMonde::FTravel Dest = T[i];
+		Opts.Add(TPair<FString, TFunction<void()>>(Dest.Name, [this, Dest]() {
+			Monde->LoadAround(Dest.At);
+			float Z = 0.f; Monde->GroundZ(Dest.At, Z);
+			Levitation = velorne::HeroLevitation(); GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+			SetActorLocation(FVector(Dest.At.X, Dest.At.Y, Z + 120.f), false, nullptr, ETeleportType::TeleportPhysics);
+			RespawnPoint = GetActorLocation();
+			AddMessage(FString::Printf(TEXT("Arrivée : %s"), *Dest.Name), 3.f);
+		}));
+	}
+	const int32 Next = (First + PerPage < T.Num()) ? Page + 1 : 0;
+	if (T.Num() > PerPage) Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Autres relais…"), [this, Next]() { OpenTravel(Next); }));
+	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Annuler"), nullptr));
+	S->ShowDialog(TEXT("Voyage"), TEXT("Rejoindre un relais (touches 1 à 9) :"), Opts);
+}

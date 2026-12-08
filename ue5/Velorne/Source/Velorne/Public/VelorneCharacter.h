@@ -60,6 +60,10 @@ public:
 	const TArray<TPair<FString, float>>& GetMessages() const { return Messages; }
 	AVelorneDummy* GetLockTarget() const { return LockTarget; }
 	FString GetFlightState() const;
+	/** Nom de la région où se trouve le héros. */
+	FString GetRegionName() const;
+	/** Objet le plus proche avec lequel interagir (pour l'invite à l'écran). */
+	FString GetInteractPrompt() const;
 	int32 GetSelectedSlot() const { return SelectedSlot; }
 	bool IsGuarding() const { return Hero.Guarding; }
 	/** Sauvegarde (Saved/velorne_sauvegarde.json, format vel_td_save_v1) ; Extra : données des autres systèmes. */
@@ -113,6 +117,11 @@ private:
 	void SaveKey(const FInputActionValue& Value);
 	void LoadKey(const FInputActionValue& Value);
 	void NewGameKey(const FInputActionValue& Value);
+	void InteractKey(const FInputActionValue& Value);
+	void TravelKey(const FInputActionValue& Value);
+	void OpenTravel(int32 Page);
+	void PlaceAtStart();
+	bool DialogOpen() const;
 	void UpdateHero(float DeltaSeconds);
 	void UpdateLock(float DeltaSeconds);
 	void UpdateFlight(float DeltaSeconds);
@@ -146,6 +155,9 @@ private:
 	UPROPERTY() UInputAction* SaveAction = nullptr;
 	UPROPERTY() UInputAction* LoadAction = nullptr;
 	UPROPERTY() UInputAction* NewGameAction = nullptr;
+	UPROPERTY() UInputAction* InteractAction = nullptr;
+	UPROPERTY() UInputAction* TravelAction = nullptr;
+	UPROPERTY() class AVelorneMonde* Monde = nullptr;
 	int32 SelectedSlot = 1;   // sort de Feu choisi pour R1 (1 à 10)
 
 	UPROPERTY() USkeletalMeshComponent* Hair = nullptr;

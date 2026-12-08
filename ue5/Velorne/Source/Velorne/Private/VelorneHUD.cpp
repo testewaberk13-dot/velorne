@@ -6,6 +6,8 @@
 #include "Engine/Engine.h"
 #include "Engine/Font.h"
 #include "Engine/World.h"
+#include "Engine/GameInstance.h"
+#include "VelorneNarrativeSubsystem.h"
 
 void AVelorneHUD::Bar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color, const FString& Label)
 {
@@ -64,6 +66,41 @@ void AVelorneHUD::DrawHUD()
 		float Tw = 0.f, Th = 0.f; GetTextSize(Msg.Key, Tw, Th, Font, 1.f);
 		DrawText(Msg.Key, FLinearColor(1.f, 1.f, 1.f, A), (Canvas->ClipX - Tw) * 0.5f, My, Font, 1.f);
 		My += Th + 4.f;
+	}
+	// région, invite d'interaction
+	const FString Reg = H->GetRegionName();
+	if (!Reg.IsEmpty()) DrawText(Reg, FLinearColor(0.9f, 0.85f, 0.7f), Canvas->ClipX - 260.f, 24.f, Font, 1.f);
+	const FString Prompt = H->GetInteractPrompt();
+	if (!Prompt.IsEmpty()) { float Tw = 0.f, Th = 0.f; GetTextSize(Prompt, Tw, Th, Font, 1.f); DrawText(Prompt, FLinearColor(1.f, 0.95f, 0.6f), (Canvas->ClipX - Tw) * 0.5f, Canvas->ClipY * 0.72f, Font, 1.f); }
+	// fenêtre de dialogue (P2DialogueUI)
+	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>(); N && N->IsDialogOpen())
+	{
+		const float Pw = FMath::Min(760.f, Canvas->ClipX - 60.f), Px = (Canvas->ClipX - Pw) * 0.5f;
+		TArray<FString> Lines; N->DialogText().ParseIntoArray(Lines, TEXT("\n"), false);
+		// coupe les lignes trop longues pour la fenêtre
+		TArray<FString> Wrapped;
+		for (const FString& L : Lines)
+		{
+			FString Cur;
+			TArray<FString> Words; L.ParseIntoArray(Words, TEXT(" "));
+			for (const FString& Wd : Words)
+			{
+				const FString Try = Cur.IsEmpty() ? Wd : Cur + TEXT(" ") + Wd;
+				float Tw = 0.f, Th = 0.f; GetTextSize(Try, Tw, Th, Font, 1.f);
+				if (Tw > Pw - 40.f && !Cur.IsEmpty()) { Wrapped.Add(Cur); Cur = Wd; } else Cur = Try;
+			}
+			Wrapped.Add(Cur);
+		}
+		const float Lh = 18.f;
+		const float Ph = 60.f + Wrapped.Num() * Lh + N->DialogOptions().Num() * 22.f;
+		const float Py = Canvas->ClipY - Ph - 170.f;
+		DrawRect(FLinearColor(0.03f, 0.03f, 0.05f, 0.88f), Px, Py, Pw, Ph);
+		DrawText(N->DialogWho(), FLinearColor(1.f, 0.82f, 0.45f), Px + 20.f, Py + 12.f, Font, 1.1f);
+		float Ly = Py + 38.f;
+		for (const FString& L : Wrapped) { DrawText(L, FLinearColor::White, Px + 20.f, Ly, Font, 1.f); Ly += Lh; }
+		Ly += 6.f;
+		for (int32 i = 0; i < N->DialogOptions().Num(); ++i)
+		{ DrawText(FString::Printf(TEXT("%d. %s"), i + 1, *N->DialogOptions()[i]), FLinearColor(0.75f, 0.9f, 1.f), Px + 30.f, Ly, Font, 1.f); Ly += 22.f; }
 	}
 	// mort
 	if (S.Dead())

@@ -1,0 +1,48 @@
+﻿// Gestionnaire du monde (RegionStreamer + RegionManager de Godot) : charge les régions autour du héros et décharge les
+// autres (portable à 2 cœurs : peu de régions à la fois), place le héros au départ, voyage rapide entre les relais.
+#pragma once
+
+#include "CoreMinimal.h"
+#include "GameFramework/Actor.h"
+#include "VelorneRegion.h"
+#include "VelorneMonde.generated.h"
+
+class AVelorneRegionActor;
+
+UCLASS()
+class VELORNE_API AVelorneMonde : public AActor
+{
+	GENERATED_BODY()
+
+public:
+	AVelorneMonde();
+	/** Marge de chargement autour du héros (m) et marge de déchargement (m). */
+	UPROPERTY(EditAnywhere, Category = "Velorne") float LoadMargin = 25.f;
+	UPROPERTY(EditAnywhere, Category = "Velorne") float UnloadMargin = 60.f;
+	/** Distance d'affichage des objets (cm) : basse pour un portable. */
+	UPROPERTY(EditAnywhere, Category = "Velorne") float CullDistance = 12000.f;
+	bool HasWorldData() const { return Index.Regions.size() > 0; }
+	/** Nom de la région où se trouve le point (cm), ou vide. */
+	FString RegionNameAt(const FVector& At) const;
+	/** Relais de voyage connus (identifiant, nom, position en cm). */
+	struct FTravel { FString Id, Name, Region; FVector At; };
+	const TArray<FTravel>& Travels() const { return TravelPoints; }
+	/** Hauteur du sol (cm) si une région chargée couvre le point. */
+	bool GroundZ(const FVector& At, float& OutZ) const;
+	AVelorneRegionActor* RegionActorAt(const FVector& At) const;
+	/** Charge tout de suite les régions autour d'un point (téléportation, voyage). */
+	void LoadAround(const FVector& At);
+
+protected:
+	virtual void BeginPlay() override;
+	virtual void Tick(float DeltaSeconds) override;
+
+private:
+	void LoadRegion(const FString& Id);
+	velorne::RegionIndex Index;
+	TMap<FString, FString> Manifest;
+	TMap<FString, FString> BossFiles;
+	UPROPERTY() TMap<FString, AVelorneRegionActor*> Loaded;
+	TArray<FTravel> TravelPoints;
+	float Timer = 0.f;
+};

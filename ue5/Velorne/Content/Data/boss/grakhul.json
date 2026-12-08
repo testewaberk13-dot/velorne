@@ -1,4 +1,5 @@
 {
+  "ennemi": "boss_orc_chief",
   "id": "001_grakhul",
   "nom": "Grakhul",
   "_statut": "PROTOTYPE — valeurs provisoires à régler en jeu (dossier PvE v1.2, A1 ; sélection des 9 patterns validée le 02/12/2026). Simplifications : GRK-07 tire sa branche au hasard (le compteur d'esquives précoces viendra avec les esquives du héros) ; GRK-05 est un pivot avec petit coup de bouclier.",

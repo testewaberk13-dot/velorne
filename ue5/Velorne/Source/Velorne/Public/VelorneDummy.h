@@ -37,6 +37,7 @@ protected:
 	/** Appelé à la mort, puis à la réapparition. */
 	virtual void OnDied() {}
 	virtual void OnRespawned() {}
+	void NotifyKill();
 	float DeadTime = -1.f;
 
 	UPROPERTY(VisibleAnywhere, Category = "Velorne")

@@ -1,0 +1,380 @@
+[
+ {
+  "id": "aether",
+  "nom": "Îles flottantes d'Aether",
+  "rect": [
+   96,
+   360,
+   192,
+   432
+  ],
+  "voyage": "eshara",
+  "voyage_nom": "Sanctuaire d'Aether (Îles flottantes)",
+  "voyage_xy": [
+   140,
+   389
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "archipel",
+  "nom": "Archipel des Sirènes",
+  "rect": [
+   0,
+   360,
+   96,
+   432
+  ],
+  "voyage": "vess",
+  "voyage_nom": "Village de Vess (Archipel des Sirènes)",
+  "voyage_xy": [
+   40,
+   389
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "citadelle",
+  "nom": "Citadelle de Malvorak",
+  "rect": [
+   192,
+   72,
+   288,
+   144
+  ],
+  "voyage": "citadelle",
+  "voyage_nom": "Entrée de la Citadelle",
+  "voyage_xy": [
+   206,
+   108
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "corrompues",
+  "nom": "Terres Corrompues",
+  "rect": [
+   192,
+   360,
+   288,
+   432
+  ],
+  "voyage": "drazek",
+  "voyage_nom": "Dernier bastion (Terres Corrompues)",
+  "voyage_xy": [
+   236,
+   391
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "cote",
+  "nom": "Côte des Épaves",
+  "rect": [
+   0,
+   144,
+   96,
+   216
+  ],
+  "voyage": "portepave",
+  "voyage_nom": "Port-Épave (Côte des Épaves)",
+  "voyage_xy": [
+   40,
+   173
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "cristal",
+  "nom": "Forêt de Cristal",
+  "rect": [
+   192,
+   144,
+   288,
+   216
+  ],
+  "voyage": "lumen",
+  "voyage_nom": "Sanctuaire de Lumen (Forêt de Cristal)",
+  "voyage_xy": [
+   214,
+   182
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "desert",
+  "nom": "Désert d'Arkhan",
+  "rect": [
+   96,
+   0,
+   192,
+   72
+  ],
+  "voyage": "arkhan",
+  "voyage_nom": "Camp d'Arkhan (désert)",
+  "voyage_xy": [
+   113,
+   37
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "dragons",
+  "nom": "Monde des Dragons",
+  "rect": [
+   -320,
+   250,
+   -200,
+   340
+  ],
+  "voyage": "seuil_dragons",
+  "voyage_nom": "Seuil du Monde des Dragons",
+  "voyage_xy": [
+   -212,
+   295
+  ],
+  "procedural": true,
+  "music": "dragons"
+ },
+ {
+  "id": "fjord",
+  "nom": "Fjord des Baleines",
+  "rect": [
+   192,
+   288,
+   288,
+   360
+  ],
+  "voyage": "maelor",
+  "voyage_nom": "Port de Maelor (Fjord des Baleines)",
+  "voyage_xy": [
+   236,
+   320
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "hurlevents",
+  "nom": "Hurlevents",
+  "rect": [
+   0,
+   288,
+   96,
+   360
+  ],
+  "voyage": "refuge",
+  "voyage_nom": "Refuge des Vents (Hurlevents)",
+  "voyage_xy": [
+   40,
+   317
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "jungle",
+  "nom": "Jungle Sangvert",
+  "rect": [
+   0,
+   216,
+   96,
+   288
+  ],
+  "voyage": "sangvert",
+  "voyage_nom": "Camp de Sangvert (Jungle)",
+  "voyage_xy": [
+   40,
+   245
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "lave",
+  "nom": "Cavernes de Lave",
+  "rect": [
+   96,
+   432,
+   192,
+   504
+  ],
+  "voyage": "forgesout",
+  "voyage_nom": "Forge souterraine (Cavernes de Lave)",
+  "voyage_xy": [
+   140,
+   461
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "marais",
+  "nom": "Marais de Grisebrume",
+  "rect": [
+   0,
+   72,
+   96,
+   144
+  ],
+  "voyage": "vasebourg",
+  "voyage_nom": "Vasebourg (marais)",
+  "voyage_xy": [
+   48,
+   89
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "mines",
+  "nom": "Mines de Mithral",
+  "rect": [
+   0,
+   432,
+   96,
+   504
+  ],
+  "voyage": "mineurs",
+  "voyage_nom": "Camp des mineurs (Mines de Mithral)",
+  "voyage_xy": [
+   40,
+   461
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "monts",
+  "nom": "Monts de Fer",
+  "rect": [
+   192,
+   216,
+   288,
+   288
+  ],
+  "voyage": "haldor",
+  "voyage_nom": "Forteresse de Haldor (Monts de Fer)",
+  "voyage_xy": [
+   236,
+   248
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "neige",
+  "nom": "Pics de Givrenuit",
+  "rect": [
+   192,
+   0,
+   288,
+   72
+  ],
+  "voyage": "givrenuit",
+  "voyage_nom": "Village d'Orélia (Pics de Givrenuit)",
+  "voyage_xy": [
+   210,
+   39
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "oasis",
+  "nom": "Oasis des Mirages",
+  "rect": [
+   96,
+   216,
+   192,
+   288
+  ],
+  "voyage": "mirages",
+  "voyage_nom": "Oasis des Mirages",
+  "voyage_xy": [
+   140,
+   247
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "ombres",
+  "nom": "Vallée des Ombres",
+  "rect": [
+   96,
+   288,
+   192,
+   360
+  ],
+  "voyage": "morwen",
+  "voyage_nom": "Veille de Morwen (Vallée des Ombres)",
+  "voyage_xy": [
+   140,
+   317
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "plaines",
+  "nom": "Plaines d'Or",
+  "rect": [
+   96,
+   144,
+   192,
+   216
+  ],
+  "voyage": "bles",
+  "voyage_nom": "Hameau des Blés (Plaines d'Or)",
+  "voyage_xy": [
+   140,
+   169
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "temple",
+  "nom": "Temple Enfoui",
+  "rect": [
+   192,
+   432,
+   288,
+   504
+  ],
+  "voyage": "fouilles",
+  "voyage_nom": "Fouilles du Temple Enfoui",
+  "voyage_xy": [
+   236,
+   463
+  ],
+  "procedural": false,
+  "music": "forest"
+ },
+ {
+  "id": "volcan",
+  "nom": "Cratère de Cendrefeu",
+  "rect": [
+   96,
+   72,
+   192,
+   144
+  ],
+  "voyage": "cendrefeu",
+  "voyage_nom": "Forge de Cendrefeu (volcan)",
+  "voyage_xy": [
+   112,
+   107
+  ],
+  "procedural": false,
+  "music": "forest"
+ }
+]
