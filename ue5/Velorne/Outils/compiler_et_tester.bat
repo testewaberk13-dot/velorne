@@ -5,7 +5,7 @@ REM Résultats : Outils\compilation.log et Outils\tests.log (à renvoyer à Clau
 setlocal
 set "UE=C:\Program Files\Epic Games\UE_5.0"
 if exist "%USERPROFILE%\Epic Games\UE_5.0\Engine\Build\BatchFiles\Build.bat" set "UE=%USERPROFILE%\Epic Games\UE_5.0"
-if not "%~1"=="" set "UE=%~1"
+if not "%~1"=="" if not "%~1"=="nopause" set "UE=%~1"
 set "PROJET=%~dp0..\Velorne.uproject"
 if not exist "%UE%\Engine\Build\BatchFiles\Build.bat" (
   echo Unreal Engine 5.0 introuvable dans "%UE%".
