@@ -1,0 +1,367 @@
+{
+ "source": "Bible scénaristique Vélorne, arcs 1 à 17 (référence principale, décision du créateur du 02/12/2026). Conditions d'entrée et de sortie : socle N1.",
+ "arcs": [
+  {
+   "n": 1,
+   "titre": "Les jours de Brumeval",
+   "regions": [
+    "forest"
+   ],
+   "entree": {},
+   "sortie": {
+    "flag": "arc01_termine"
+   },
+   "etat": "construit (N1)"
+  },
+  {
+   "n": 2,
+   "titre": "Les sables qui se souviennent",
+   "regions": [
+    "desert"
+   ],
+   "entree": {
+    "flag": "arc01_termine"
+   },
+   "sortie": {
+    "flag": "arc02_termine"
+   },
+   "etat": "construit (N2) — données arc02"
+  },
+  {
+   "n": 3,
+   "titre": "Le col des serments",
+   "regions": [
+    "neige"
+   ],
+   "entree": {
+    "flag": "arc02_termine"
+   },
+   "sortie": {
+    "flag": "arc03_termine"
+   },
+   "etat": "construit (N2) — données arc03"
+  },
+  {
+   "n": 4,
+   "titre": "La brume des dettes",
+   "regions": [
+    "marais"
+   ],
+   "entree": {
+    "flag": "arc03_termine"
+   },
+   "sortie": {
+    "flag": "arc04_termine"
+   },
+   "etat": "construit (N2) — données arc04"
+  },
+  {
+   "n": 5,
+   "titre": "Le cœur qui brûle",
+   "regions": [
+    "volcan"
+   ],
+   "entree": {
+    "flag": "arc04_termine"
+   },
+   "sortie": {
+    "flag": "arc05_termine"
+   },
+   "etat": "construit (N2) — données arc05"
+  },
+  {
+   "n": 6,
+   "titre": "Les épaves n'ont pas oublié",
+   "regions": [
+    "cote"
+   ],
+   "entree": {
+    "flag": "arc05_termine"
+   },
+   "sortie": {
+    "flag": "arc06_termine"
+   },
+   "etat": "construit (N2) — données arc06"
+  },
+  {
+   "n": 7,
+   "titre": "Les voix sous les vagues",
+   "regions": [
+    "archipel"
+   ],
+   "entree": {
+    "flag": "arc06_termine"
+   },
+   "sortie": {
+    "flag": "arc07_termine"
+   },
+   "etat": "construit (N2) — données arc07"
+  },
+  {
+   "n": 8,
+   "titre": "L'or n'efface pas les dettes",
+   "regions": [
+    "plaines"
+   ],
+   "entree": {
+    "flag": "arc07_termine"
+   },
+   "sortie": {
+    "flag": "arc08_termine"
+   },
+   "etat": "construit (N2) — données arc08"
+  },
+  {
+   "n": 9,
+   "titre": "Le reflet qui se brise",
+   "regions": [
+    "cristal"
+   ],
+   "entree": {
+    "flag": "arc08_termine"
+   },
+   "sortie": {
+    "flag": "arc09_termine"
+   },
+   "etat": "construit (N2) — données arc09"
+  },
+  {
+   "n": 10,
+   "titre": "La jungle ne pardonne pas l'orgueil",
+   "regions": [
+    "jungle"
+   ],
+   "entree": {
+    "flag": "arc09_termine"
+   },
+   "sortie": {
+    "flag": "arc10_termine"
+   },
+   "etat": "construit (N2) — données arc10"
+  },
+  {
+   "n": 11,
+   "titre": "Les mirages ont une mémoire",
+   "regions": [
+    "oasis"
+   ],
+   "entree": {
+    "flag": "arc10_termine"
+   },
+   "sortie": {
+    "flag": "arc11_termine"
+   },
+   "etat": "construit (N2) — données arc11"
+  },
+  {
+   "n": 12,
+   "titre": "Le tournoi des peuples libres",
+   "regions": [
+    "plaines",
+    "cristal",
+    "monts"
+   ],
+   "entree": {
+    "flag": "arc11_termine"
+   },
+   "sortie": {
+    "flag": "arc12_termine"
+   },
+   "etat": "construit (N2) — données arc12"
+  },
+  {
+   "n": 13,
+   "titre": "La Citadelle de Malvorak",
+   "regions": [
+    "citadelle"
+   ],
+   "entree": {
+    "flag": "arc12_termine"
+   },
+   "sortie": {
+    "flag": "arc13_termine"
+   },
+   "etat": "construit (N2) — données arc13"
+  },
+  {
+   "n": 14,
+   "titre": "Le Pacte des peuples libres",
+   "regions": [
+    "ombres",
+    "hurlevents"
+   ],
+   "entree": {
+    "flag": "arc13_termine"
+   },
+   "sortie": {
+    "flag": "arc14_termine"
+   },
+   "etat": "construit (N2) — données arc14"
+  },
+  {
+   "n": 15,
+   "titre": "Les trois lumières et les cinq épreuves",
+   "regions": [
+    "neige",
+    "desert",
+    "cristal",
+    "marais",
+    "monts",
+    "hurlevents"
+   ],
+   "entree": {
+    "flag": "arc14_termine"
+   },
+   "sortie": {
+    "flag": "arc15_termine"
+   },
+   "etat": "construit (N2) — données arc15"
+  },
+  {
+   "n": 16,
+   "titre": "Le Monde des Dragons",
+   "regions": [
+    "dragons"
+   ],
+   "entree": {
+    "flag": "arc15_termine"
+   },
+   "sortie": {
+    "flag": "arc16_termine"
+   },
+   "etat": "construit (N2) — région Monde des Dragons (N4)"
+  },
+  {
+   "n": 17,
+   "titre": "Le Premier Souffle",
+   "regions": [],
+   "entree": {
+    "flag": "arc16_termine"
+   },
+   "sortie": {
+    "flag": "saga_conclue"
+   },
+   "etat": "construit (N2) — données arc17"
+  }
+ ],
+ "pnj_a_placer": [
+  {
+   "key": "kael",
+   "nom": "Kaël, chasseur",
+   "look": "npc_m_arc",
+   "tx": 58,
+   "ty": 66,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "source": "NNPC.kael de jeu3d (présent après Q008)"
+  },
+  {
+   "key": "odran",
+   "nom": "Maître Odran",
+   "look": "npc_archmage",
+   "tx": 44,
+   "ty": 61,
+   "quand": {
+    "flag": "arc14_termine"
+   },
+   "source": "NNPC.odran de jeu3d ; présence après l'arc 14 (Bible 15.21 : arrivée tardive)"
+  }
+ ],
+ "consequences_monde": [
+  {
+   "quand": {
+    "flag": "dragon_varkharys_vaincu"
+   },
+   "region": "volcan",
+   "meteo": {
+    "clair": 4,
+    "cendres": 1
+   },
+   "note": "PROPOSITION : la défaite de Varkharys calme Cendrefeu (moins de cendres)"
+  },
+  {
+   "quand": {
+    "flag": "dragon_neragor_vaincu"
+   },
+   "region": "archipel",
+   "meteo": {
+    "clair": 6,
+    "pluie": 2
+   },
+   "note": "PROPOSITION : plus de tempêtes dans l'Archipel après Néragor"
+  },
+  {
+   "quand": {
+    "flag": "dragon_tharzul_vaincu"
+   },
+   "region": "aether",
+   "meteo": {
+    "clair": 1
+   },
+   "note": "PROPOSITION : le vent d'Aether retombe après Tharz'ul"
+  }
+ ],
+ "dragons_legendaires": {
+  "source": "Décision du créateur, 02/12/2026 : boss 022-024, difficulté ultime, quête secondaire obligatoire, défaite avec conséquence ; lieux envisagés non canoniques",
+  "liste": [
+   {
+    "n": 22,
+    "id": "boss_varkharys",
+    "quete": "dr_varkharys",
+    "debloque": "q070"
+   },
+   {
+    "n": 23,
+    "id": "boss_neragor",
+    "quete": "dr_neragor",
+    "debloque": "q072"
+   },
+   {
+    "n": 24,
+    "id": "boss_tharzul",
+    "quete": "dr_tharzul",
+    "debloque": "a16_clans"
+   }
+  ]
+ },
+ "portails": [
+  {
+   "id": "seuil_aller",
+   "nom": "Seuil du Monde des Dragons",
+   "region": "hurlevents",
+   "at": [
+    12,
+    294
+   ],
+   "r": 2.2,
+   "region_vers": "dragons",
+   "vers": [
+    -211,
+    295
+   ],
+   "quand": {
+    "flag": "arc15_termine"
+   },
+   "message": "Tu franchis le seuil. L'air change ; au loin, des ailes immenses découpent le ciel."
+  },
+  {
+   "id": "seuil_retour",
+   "nom": "Seuil du Monde des Dragons (retour)",
+   "region": "dragons",
+   "at": [
+    -205,
+    295
+   ],
+   "r": 1.8,
+   "region_vers": "hurlevents",
+   "vers": [
+    17,
+    294
+   ],
+   "quand": {},
+   "message": "Tu repasses le seuil. Le vent de Hurlevents te frappe au visage."
+  }
+ ]
+}

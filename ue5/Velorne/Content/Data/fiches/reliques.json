@@ -1,0 +1,231 @@
+[
+	{
+		"_type": "ItemData",
+		"id": "rel_broyeroche",
+		"display_name": "Broyeroche du Scorie Noir",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "masse",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 38,
+		"attack_speed": 0.8,
+		"attack_range": 32,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Brise les parois fissurées ; les coups chargés font trembler le sol autour de l'impact.",
+		"lore": "Forgée dans un essieu de wagon par Garrik Bras-d'Enclume. La Bande du Scorie Noir s'en servait pour ouvrir les filons… et les coffres.",
+		"extra": {
+			"acquisition": "Q-CRIM-03",
+			"relic": true,
+			"tradeRules": "bound",
+			"category": "Masse de mineur",
+			"combatStyle": "masse",
+			"passiveEffects": [
+				"wall_break",
+				"quake"
+			]
+		},
+		"Name": "rel_broyeroche",
+		"_source": "res://data/monde/reliques/rel_broyeroche.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "rel_cimeterre_crochet",
+		"display_name": "Cimeterre Crochet d'Arkhan",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "sabre",
+		"rarity": 5,
+		"rank": "A",
+		"price": 0,
+		"base_damage": 24,
+		"attack_speed": 1.15,
+		"attack_range": 34,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Le crochet de la lame attire les cibles légères au corps à corps.",
+		"lore": "La lame du chef de la Guilde du Crochet Rouge. Son crochet a arraché plus de bourses que de vies, dit-on au camp d'Arkhan.",
+		"extra": {
+			"acquisition": "Q-CRIM-02",
+			"relic": true,
+			"tradeRules": "bound",
+			"category": "Sabre courbe",
+			"combatStyle": "sabre",
+			"passiveEffects": [
+				"hook_pull"
+			]
+		},
+		"Name": "rel_cimeterre_crochet",
+		"_source": "res://data/monde/reliques/rel_cimeterre_crochet.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "rel_compas_solaire",
+		"display_name": "Compas Solaire",
+		"kind": "accessory",
+		"slot": "accessory",
+		"style": "",
+		"rarity": 4,
+		"rank": "",
+		"price": 0,
+		"base_damage": 0,
+		"attack_speed": 0,
+		"attack_range": 0,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Indique la direction du lieu non découvert le plus proche de la région, comme une rumeur de voyageur.",
+		"lore": "Un compas de cuivre dont l'aiguille suit le soleil, même la nuit. Les caravaniers l'échangent contre des Écus Noirs.",
+		"extra": {
+			"acquisition": "Échange : 2 Écus Noirs",
+			"relic": true,
+			"tradeRules": "bound",
+			"category": "Relique d'exploration",
+			"passiveEffects": [
+				"sun_compass"
+			]
+		},
+		"Name": "rel_compas_solaire",
+		"_source": "res://data/monde/reliques/rel_compas_solaire.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "rel_egide_sergent",
+		"display_name": "Égide du Sergent Déchu",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "bouclier",
+		"rarity": 5,
+		"rank": "A",
+		"price": 0,
+		"base_damage": 18,
+		"attack_speed": 1,
+		"attack_range": 30,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Parade élargie ; après une parade réussie, la riposte suivante frappe plus fort.",
+		"lore": "Le bouclier de l'ancien sergent de la garde royale, passé chez les Frères du Chêne Rouge. L'écu de la garde est encore visible sous la peinture rouge.",
+		"extra": {
+			"acquisition": "Q-CRIM-01",
+			"relic": true,
+			"tradeRules": "bound",
+			"block": 0.92,
+			"category": "Bouclier lourd",
+			"combatStyle": "bouclier",
+			"passiveEffects": [
+				"bulwark",
+				"riposte"
+			]
+		},
+		"Name": "rel_egide_sergent",
+		"_source": "res://data/monde/reliques/rel_egide_sergent.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "rel_fiole_poix",
+		"display_name": "Fiole de Poix",
+		"kind": "consumable",
+		"slot": "",
+		"style": "",
+		"rarity": 3,
+		"rank": "",
+		"price": 0,
+		"base_damage": 0,
+		"attack_speed": 0,
+		"attack_range": 0,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Trois charges : chaque charge rend une bulle d'air sous l'eau (jauge d'air, P11-O).",
+		"lore": "Les Maraudeurs de l'Écume scellent l'air dans la poix pour fouiller les épaves. Les receleurs en vendent contre un Écu Noir.",
+		"extra": {
+			"acquisition": "Échange : 1 Écu Noir",
+			"relic": true,
+			"tradeRules": "bound",
+			"category": "Relique de plongée",
+			"passiveEffects": [
+				"air_bubble"
+			],
+			"charges": 3
+		},
+		"Name": "rel_fiole_poix",
+		"_source": "res://data/monde/reliques/rel_fiole_poix.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "rel_harpon_abysses",
+		"display_name": "Harpon des Abysses Côtières",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "lance",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 32,
+		"attack_speed": 1,
+		"attack_range": 60,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Lance de jet à grappin ; arme principale sous l'eau (P11-O).",
+		"lore": "Le harpon du capitaine des Maraudeurs de l'Écume, taillé dans l'os d'un monstre des récifs.",
+		"extra": {
+			"acquisition": "Q-CRIM-04",
+			"relic": true,
+			"tradeRules": "bound",
+			"category": "Harpon",
+			"combatStyle": "lance",
+			"passiveEffects": [
+				"grapple",
+				"underwater_main"
+			]
+		},
+		"Name": "rel_harpon_abysses",
+		"_source": "res://data/monde/reliques/rel_harpon_abysses.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "rel_pelisse_haldor",
+		"display_name": "Pelisse Boréale d'Haldor",
+		"kind": "armor",
+		"slot": "chest",
+		"style": "",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 0,
+		"attack_speed": 0,
+		"attack_range": 0,
+		"critical_chance": 0.08,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": true,
+		"description": "Résistance au froid ; on voit plus loin dans le blizzard.",
+		"lore": "Une pelisse offerte par Haldor à ses éclaireurs, volée par les Coupeurs de Banquise. La forteresse la réclame.",
+		"extra": {
+			"acquisition": "Q-CRIM-05",
+			"relic": true,
+			"tradeRules": "bound",
+			"cat": "medium",
+			"def": 22,
+			"category": "Armure de fourrure",
+			"passiveEffects": [
+				"cold_res",
+				"blizzard_sight"
+			]
+		},
+		"Name": "rel_pelisse_haldor",
+		"_source": "res://data/monde/reliques/rel_pelisse_haldor.tres"
+	}
+]

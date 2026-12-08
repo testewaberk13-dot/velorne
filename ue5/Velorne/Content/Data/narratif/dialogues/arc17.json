@@ -1,0 +1,345 @@
+{
+ "arc": 17,
+ "titre": "Le Premier Souffle",
+ "dialogues": [
+  {
+   "id": "a17_seuil",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les témoins ne racontent pas la même histoire. Les archives se confirment, se contredisent, ont été altérées.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Édran, archiviste",
+     "texte": "Je garde les divergences. Les lisser serait mentir.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Maître Odran",
+     "texte": "Voici ce que je sais. Et voici, plus long, ce que j'ignore."
+    }
+   },
+   "fonction": "Bible 17.01-17.05."
+  },
+  {
+   "id": "a17_souffle",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Des représentations antérieures aux royaumes. Deux forces au-dessus d'un monde en formation ; leur disposition change selon les copies.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Naissance, rupture, éveil, première séparation : les traditions ne s'accordent pas.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Une lecture se dessine : le Premier Souffle pourrait être le premier moment où l'existence devient différenciée. Aucune force ne peut se dire propriétaire de toute existence.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Narration",
+     "texte": "L'origine absolue reste inconnue."
+    }
+   },
+   "fonction": "Bible 17.06-17.10 (proposition validée selon la Bible ; l'origine absolue reste À ARBITRER)."
+  },
+  {
+   "id": "a17_deux",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Aether : ce qui demeure. Les formes, les liens, la continuité. Ce qui protège, et qui peut figer l'injuste.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Nyx : ce qui se transforme. La rupture des limites, la libération d'un état imposé. Ce qui ouvre, et qui peut détruire.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Aucun camp n'est pur. La parole d'Azhar reste un témoignage. Ce que sont vraiment Aether et Nyx, personne ne le dit."
+    }
+   },
+   "fonction": "Bible 17.11-17.15 (nature ontologique À ARBITRER)."
+  },
+  {
+   "id": "a17_couronne",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les fragments sont comparés à leurs représentations. Ressemblance n'est pas identité.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Bérick, marchand ambulant",
+     "texte": "Ce médaillon… je ne savais pas qu'il comptait autant. Je l'ai seulement gardé.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "La Couronne d'Aube pourrait être une mémoire, pas un sceptre : un lien entre peuples et lignées. Sa fonction exacte reste inconnue."
+    }
+   },
+   "fonction": "Bible 17.16-17.20 ; le médaillon suit le choix de Q058."
+  },
+  {
+   "id": "a17_sceaux",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Zahrak, Kragh, Mère Grisebrume, Ignaroth, Morne : les sceaux ont eu des conséquences concrètes sur des peuples et des territoires.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Les Gardiens auraient gardé les sceaux ; les Veilleurs, observé et averti. Deux groupes distincts.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Maintenir un sceau protège et enferme. Le détruire libère et expose."
+    }
+   },
+   "fonction": "Bible 17.21-17.25 (fonction première des sceaux À ARBITRER)."
+  },
+  {
+   "id": "a17_oui",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "« Je n'étais… que le premier… à dire oui… »",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Malvorak aurait accepté une solution proposée par un intermédiaire ancien, au milieu d'une crise. L'ordre promis a coûté la liberté d'autres êtres.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Il reste responsable d'avoir dit oui. Il n'est pas le seul. Qui lui a posé la question, personne ne peut le dire."
+    }
+   },
+   "fonction": "Bible 17.26-17.30 (identité de l'intermédiaire À ARBITRER)."
+  },
+  {
+   "id": "a17_aldaran",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Certains accusent Aldaran d'avoir provoqué la catastrophe ; d'autres disent qu'il a voulu empêcher une injustice.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Kaelor, chevalier repenti",
+     "texte": "J'étais là. Je n'ai vu qu'un morceau. Ne me prends pas pour un juge."
+    }
+   },
+   "fonction": "Bible 17.31-17.35 (chaîne causale À ARBITRER)."
+  },
+  {
+   "id": "a17_sans_nom",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Un nom gratté partout. L'effacement est prouvé ; pas l'identité.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "« Le Sans-Nom m'a demandé l'avenir. Je le lui ai donné. » La parole de l'Oracle ne suffit pas à le reconnaître.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Le Sans-Nom pourrait représenter un premier refus : celui de laisser une seule autorité décider du monde. Ce n'est qu'une hypothèse."
+    }
+   },
+   "fonction": "Bible 17.36-17.40 (identité À ARBITRER)."
+  },
+  {
+   "id": "a17_veille",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les mécanismes anciens réagissent. Chaque région le manifeste à sa façon. Les alliés ne partagent pas le même diagnostic.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "La menace n'a pas un visage : c'est l'accumulation des déséquilibres. Repousser la décision ne fera rien disparaître."
+    }
+   },
+   "fonction": "Bible 17.41-17.45."
+  },
+  {
+   "id": "a17_choix",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "La manifestation est arrêtée. Le système, lui, attend une décision.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Restaurer un ordre centralisé. Détruire les mécanismes anciens. Préserver un équilibre réparti. Chacune répond à une peur et à un espoir légitimes.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Personne ne peut décider à ta place.",
+     "choix": [
+      {
+       "label": "Restaurer l'ordre centralisé",
+       "va": "",
+       "effets": [
+        {
+         "choose": "voie_finale",
+         "v": "ordre"
+        }
+       ]
+      },
+      {
+       "label": "Détruire les mécanismes",
+       "va": "",
+       "effets": [
+        {
+         "choose": "voie_finale",
+         "v": "destruction"
+        }
+       ]
+      },
+      {
+       "label": "Préserver un équilibre réparti",
+       "va": "",
+       "effets": [
+        {
+         "choose": "voie_finale",
+         "v": "equilibre"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 17.51-17.55."
+  },
+  {
+   "id": "a17_fin_ordre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les phénomènes sont contenus vite. Les grandes décisions reviennent à une autorité supérieure. Certains compagnons respirent ; d'autres y voient une domination qui revient."
+    }
+   },
+   "fonction": "Bible 17.52 et 17.56-17.58."
+  },
+  {
+   "id": "a17_fin_destruction",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les contraintes anciennes tombent. Des êtres choisissent enfin leur avenir. Des protections disparaissent, et des régions affrontent ce qu'elles ne savent pas encore gérer."
+    }
+   },
+   "fonction": "Bible 17.53 et 17.56-17.58."
+  },
+  {
+   "id": "a17_fin_equilibre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les décisions reviennent aux peuples. Rien n'est harmonieux d'office : il faudra négocier, réparer, se disputer, et tenir ensemble."
+    }
+   },
+   "fonction": "Bible 17.54 et 17.56-17.58."
+  },
+  {
+   "id": "a17_brumeval",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Ancien Théobald",
+     "texte": "Tu es revenu.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Liora, herboriste",
+     "texte": "Les plantes de la source ont repoussé. Pas toutes.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Édran, archiviste",
+     "texte": "J'ai gardé une page blanche. Elle n'est pas pour moi.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Narration",
+     "texte": "Le monde n'avait pas besoin d'un maître pour lui donner un avenir. Il avait besoin que chacun puisse enfin choisir le sien."
+    }
+   },
+   "fonction": "Bible 17.59-17.60 ; dernière phrase (bible)."
+  }
+ ],
+ "noms": {}
+}

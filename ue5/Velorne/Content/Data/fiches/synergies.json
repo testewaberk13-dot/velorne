@@ -1,0 +1,240 @@
+[
+	{
+		"_type": "SynergyData",
+		"id": "arc:glace",
+		"style": "arc",
+		"family": "glace",
+		"display_name": "Flèches de givre",
+		"trigger": "hit",
+		"mana_cost": 1,
+		"internal_cooldown_s": 0.6,
+		"description": "Les flèches ralentissent fortement la cible ; 3 touches la cristallisent (gel 1,2 s).",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "arc:glace",
+		"_source": "res://data/res/synergies/arc__glace.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "arc:nature",
+		"style": "arc",
+		"family": "nature",
+		"display_name": "Flèches-racines",
+		"trigger": "hit",
+		"mana_cost": 2,
+		"internal_cooldown_s": 2.5,
+		"description": "Les flèches font jaillir des racines qui immobilisent 1,5 s.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "arc:nature",
+		"_source": "res://data/res/synergies/arc__nature.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "bouclier:lumiere",
+		"style": "bouclier",
+		"family": "lumiere",
+		"display_name": "Impulsion sacrée",
+		"trigger": "parry",
+		"mana_cost": 4,
+		"internal_cooldown_s": 2,
+		"description": "Les parades réussies libèrent une impulsion qui soigne et repousse.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "bouclier:lumiere",
+		"_source": "res://data/res/synergies/bouclier__lumiere.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "bouclier:terre",
+		"style": "bouclier",
+		"family": "terre",
+		"display_name": "Rempart minéral",
+		"trigger": "block",
+		"mana_cost": 3,
+		"internal_cooldown_s": 6,
+		"description": "Bloquer un coup crée une protection de pierre (absorbe 30 dégâts).",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "bouclier:terre",
+		"_source": "res://data/res/synergies/bouclier__terre.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "dagues:espace",
+		"style": "dagues",
+		"family": "espace",
+		"display_name": "Pas de faille",
+		"trigger": "dodge",
+		"mana_cost": 3,
+		"internal_cooldown_s": 1,
+		"description": "L'esquive devient un micro-déplacement par faille, plus long et sans endurance.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "dagues:espace",
+		"_source": "res://data/res/synergies/dagues__espace.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "dagues:poison",
+		"style": "dagues",
+		"family": "poison",
+		"display_name": "Charges toxiques",
+		"trigger": "hit",
+		"mana_cost": 1,
+		"internal_cooldown_s": 0.3,
+		"description": "Chaque frappe ajoute une charge de poison (max 5), qui inflige des dégâts continus.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "dagues:poison",
+		"_source": "res://data/res/synergies/dagues__poison.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "epee:feu",
+		"style": "epee",
+		"family": "feu",
+		"display_name": "Lame ardente",
+		"trigger": "heavy",
+		"mana_cost": 3,
+		"internal_cooldown_s": 1,
+		"description": "Les attaques lourdes enflamment la cible (brûlure 3 s).",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "epee:feu",
+		"_source": "res://data/res/synergies/epee__feu.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "epee:runes",
+		"style": "epee",
+		"family": "runes",
+		"display_name": "Inscriptions runiques",
+		"trigger": "heavy",
+		"mana_cost": 4,
+		"internal_cooldown_s": 2,
+		"description": "Les attaques lourdes activent une rune qui explose après 0,6 s.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "epee:runes",
+		"_source": "res://data/res/synergies/epee__runes.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "faux:ames",
+		"style": "faux",
+		"family": "ames",
+		"display_name": "Moisson d'âmes",
+		"trigger": "kill",
+		"mana_cost": 0,
+		"internal_cooldown_s": 0.5,
+		"description": "Vaincre un ennemi rend 3 % des PV et 4 de mana.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "faux:ames",
+		"_source": "res://data/res/synergies/faux__ames.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "faux:ombre",
+		"style": "faux",
+		"family": "ombre",
+		"display_name": "Projection obscure",
+		"trigger": "hit",
+		"mana_cost": 2,
+		"internal_cooldown_s": 1.2,
+		"description": "Certaines frappes projettent une onde d'ombre derrière la cible.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "faux:ombre",
+		"_source": "res://data/res/synergies/faux__ombre.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "katana:foudre",
+		"style": "katana",
+		"family": "foudre",
+		"display_name": "Coupe électrique",
+		"trigger": "charged",
+		"mana_cost": 5,
+		"internal_cooldown_s": 1.5,
+		"description": "Les coupes chargées libèrent des arcs électriques sur 3 ennemis proches.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "katana:foudre",
+		"_source": "res://data/res/synergies/katana__foudre.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "katana:temps",
+		"style": "katana",
+		"family": "temps",
+		"display_name": "Instant suspendu",
+		"trigger": "combo3",
+		"mana_cost": 5,
+		"internal_cooldown_s": 4,
+		"description": "Le 3e coup du combo accélère le temps du porteur pendant 2 s.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "katana:temps",
+		"_source": "res://data/res/synergies/katana__temps.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "lance:gravite",
+		"style": "lance",
+		"family": "gravite",
+		"display_name": "Compression",
+		"trigger": "charged",
+		"mana_cost": 4,
+		"internal_cooldown_s": 2,
+		"description": "Les estocs chargés attirent les ennemis proches vers la pointe.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "lance:gravite",
+		"_source": "res://data/res/synergies/lance__gravite.tres"
+	},
+	{
+		"_type": "SynergyData",
+		"id": "lance:vent",
+		"style": "lance",
+		"family": "vent",
+		"display_name": "Propulsion du vent",
+		"trigger": "charged",
+		"mana_cost": 4,
+		"internal_cooldown_s": 1.5,
+		"description": "Les estocs chargés propulsent le porteur et repoussent les ennemis.",
+		"effects": [],
+		"extra": {
+
+		},
+		"Name": "lance:vent",
+		"_source": "res://data/res/synergies/lance__vent.tres"
+	}
+]

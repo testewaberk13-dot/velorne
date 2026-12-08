@@ -1,0 +1,108 @@
+{
+ "arc": 5,
+ "titre": "Le cœur qui brûle",
+ "dialogues": [
+  {
+   "id": "a5_dorn",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Dorn, maître de forge",
+     "texte": "J'ai signé le rapport. Je ne peux pas prétendre que la main qui l'a écrit n'était pas la mienne.",
+     "choix": [
+      {
+       "label": "Publier le registre complet",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a5_publier",
+         "v": "complet"
+        }
+       ]
+      },
+      {
+       "label": "Remettre les noms aux familles en privé",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a5_publier",
+         "v": "prive"
+        }
+       ]
+      },
+      {
+       "label": "Demander une enquête indépendante",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a5_publier",
+         "v": "enquete"
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a5_ember",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Ember, maître runique",
+     "texte": "Si personne ne paie pour ce qu'il a fait, alors c'est nous qui payons encore.",
+     "choix": [
+      {
+       "label": "Arrête. Pas comme ça.",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Ember, maître runique",
+     "texte": "… J'ai préparé une surcharge. Je ne suis pas innocent parce que tu m'as arrêté. Je le sais."
+    }
+   },
+   "fonction": "Réplique repère (bible) et 5.29. Ember est maître runique dans le jeu : son rôle d'apprenti vengeur suit la Bible (CHOIX n° 94)."
+  },
+  {
+   "id": "a5_piece",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Pyra la marchande",
+     "texte": "Elle a été réparée après avoir été fabriquée. Ce détail compte. Il nous dit qu'elle a vécu plus d'une histoire."
+    }
+   }
+  },
+  {
+   "id": "a5_route",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Kaïra, gardienne de la forge",
+     "texte": "La forge tourne à régime réduit. Les réparations se verront longtemps.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Pyra la marchande",
+     "texte": "Les carnets de livraison parlent de la côte. Les pièces ont voyagé par la mer. Je garde une copie des relevés."
+    }
+   },
+   "fonction": "Bible 5.49-5.51."
+  }
+ ],
+ "noms": {}
+}

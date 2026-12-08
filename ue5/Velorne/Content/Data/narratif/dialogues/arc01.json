@@ -1,0 +1,874 @@
+{
+ "arc": 1,
+ "titre": "Les jours de Brumeval — dialogues",
+ "regle": "auteur 'bible' : texte de la Bible scénaristique (référence principale), repris mot pour mot ; les répliques du joueur deviennent des choix. auteur 'claude' : ajout de Claude, à relire par le créateur. Les textes de quêtes de jeu3d sont dans quetes/arc01.json.",
+ "noms": {
+  "theobald": "Ancien Théobald",
+  "aldric": "Garde Aldric",
+  "borin": "Borin le forgeron",
+  "liora": "Liora, herboriste",
+  "edran": "Édran, archiviste",
+  "torven": "Torven, bûcheron",
+  "neria": "Néria, fille du fossoyeur",
+  "berick": "Bérick, marchand ambulant",
+  "berick2": "Bérick, marchand ambulant",
+  "orlan": "Orlan, cartographe",
+  "selyne": "Selyne, la vieille voyante",
+  "maelle": "Maëlle la marchande",
+  "maelys_artisane": "Maëlys l'artisane",
+  "isolde": "Isolde la mage",
+  "kaelen": "Kaelen",
+  "orvael": "Orvael",
+  "kael": "Kaël, chasseur"
+ },
+ "dialogues": [
+  {
+   "id": "a1_scene_a",
+   "auteur": "bible",
+   "pnj": [
+    "aldric"
+   ],
+   "priorite": 90,
+   "unique": true,
+   "quand": {
+    "fact": "intro_done"
+   },
+   "fonction": "Scène A — Première entrée dans Brumeval : installer la chaleur et une inquiétude discrète.",
+   "noeuds": {
+    "debut": {
+     "qui": "Garde Aldric",
+     "texte": "Halte. Pas parce que tu es suspect. Parce que je préfère demander qui entre avant de devoir demander qui manque.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Ancien Théobald",
+     "texte": "Aldric, laisse donc respirer les voyageurs. Bonjour. Tu arrives à Brumeval au moment où nous aurions justement besoin de bras.",
+     "choix": [
+      {
+       "label": "Il se passe quelque chose ?",
+       "va": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "qui": "Ancien Théobald",
+     "texte": "Plusieurs petites choses. C'est souvent comme ça que commencent les grandes inquiétudes.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Garde Aldric",
+     "texte": "Les gobelins ont frappé des maisons isolées. Les routes ne sont pas fermées, mais ne t'éloigne pas sans savoir où tu vas.",
+     "suite": "n5"
+    },
+    "n5": {
+     "qui": "Ancien Théobald",
+     "texte": "Mange quelque chose, repose-toi si tu le souhaites. Ensuite, si tu veux gagner ta place ici, commence par écouter les gens.",
+     "bouton": "Écouter les gens"
+    }
+   },
+   "fin_effets": [
+    {
+     "set": "a1_accueilli"
+    },
+    {
+     "rel": "aldric",
+     "d": 1
+    },
+    {
+     "log": "Brumeval t'a accueilli. Théobald conseille d'écouter les habitants.",
+     "kind": "histoire"
+    }
+   ]
+  },
+  {
+   "id": "a1_scene_b",
+   "auteur": "bible",
+   "pnj": [
+    "theobald"
+   ],
+   "priorite": 80,
+   "unique": true,
+   "quand": {
+    "all": [
+     {
+      "fact": "intro_done"
+     },
+     {
+      "fact": "main_accepted"
+     },
+     {
+      "not": {
+       "fact": "narr_done",
+       "arg": "q008"
+      }
+     }
+    ]
+   },
+   "fonction": "Scène B — Théobald explique la situation : un responsable humain, pas un panneau de missions.",
+   "noeuds": {
+    "debut": {
+     "qui": "Ancien Théobald",
+     "texte": "Je pourrais te demander de sauver le village. Ce serait une belle phrase et une mauvaise mission.",
+     "choix": [
+      {
+       "label": "Alors qu'est-ce que tu me demandes ?",
+       "va": "n2"
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Ancien Théobald",
+     "texte": "Aide une personne à la fois. Édran a perdu des pages. Liora n'a plus confiance dans l'eau de la source. Torven ne veut plus travailler près de la souche noire.",
+     "choix": [
+      {
+       "label": "Et les gobelins ?",
+       "va": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "qui": "Ancien Théobald",
+     "texte": "Ils sont dangereux, mais ce ne sont pas les seuls à nous inquiéter. Si tu trouves une piste, rapporte-la. Ne joue pas au héros si tu ne sais pas ce qui t'attend.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Ancien Théobald",
+     "texte": "Ici, on se souvient des gens qui reviennent. Pas seulement de ceux qui partent en courant vers le danger.",
+     "bouton": "Compris"
+    }
+   },
+   "fin_effets": [
+    {
+     "set": "a1_situation_connue"
+    },
+    {
+     "rel": "theobald",
+     "d": 1
+    },
+    {
+     "log": "Théobald : aider une personne à la fois — Édran (registre), Liora (source), Torven (souche noire).",
+     "kind": "histoire"
+    }
+   ]
+  },
+  {
+   "id": "a1_scene_c",
+   "auteur": "bible",
+   "pnj": [
+    "borin"
+   ],
+   "priorite": 70,
+   "unique": true,
+   "quand": {
+    "fact": "intro_done"
+   },
+   "fonction": "Scène C — Borin à la forge : la progression matérielle et l'humour de métier.",
+   "noeuds": {
+    "debut": {
+     "qui": "Borin le forgeron",
+     "texte": "Pose ça ici. Non, pas sur l'enclume. À côté. Je tiens à garder mon enclume entière.",
+     "choix": [
+      {
+       "label": "Tu peux améliorer mon arme ?",
+       "va": "n2"
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Borin le forgeron",
+     "texte": "Je peux surtout te dire si elle mérite qu'on y dépense du métal. Une arme ne devient pas bonne parce qu'on lui donne un nom impressionnant.",
+     "choix": [
+      {
+       "label": "Et si elle est abîmée ?",
+       "va": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "qui": "Borin le forgeron",
+     "texte": "Alors on répare. Si elle est mal équilibrée, on corrige. Si elle est mauvaise, on arrête de lui demander de faire le travail d'une bonne arme.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Borin le forgeron",
+     "texte": "Reviens avec les matériaux nécessaires. Je ne forge pas avec des promesses, même si le village en a beaucoup.",
+     "bouton": "D'accord"
+    }
+   },
+   "fin_effets": [
+    {
+     "rel": "borin",
+     "d": 1
+    }
+   ]
+  },
+  {
+   "id": "a1_scene_d",
+   "auteur": "bible",
+   "pnj": [
+    "liora"
+   ],
+   "priorite": 70,
+   "unique": true,
+   "quand": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q001"
+     },
+     {
+      "not": {
+       "fact": "narr_active",
+       "arg": "q004"
+      }
+     },
+     {
+      "not": {
+       "fact": "narr_done",
+       "arg": "q004"
+      }
+     }
+    ]
+   },
+   "fonction": "Scène D — Liora et la source : une urgence de soin et une première relation de confiance. Elle ouvre Q004.",
+   "noeuds": {
+    "debut": {
+     "qui": "Liora, herboriste",
+     "texte": "Tu peux m'aider ? Pas besoin de savoir manier une épée pour ça.",
+     "choix": [
+      {
+       "label": "Qu'est-ce qu'il te faut ?",
+       "va": "n2"
+      },
+      {
+       "label": "Plus tard.",
+       "va": ""
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Liora, herboriste",
+     "texte": "Trois herbes médicinales saines. Celles-ci sont tachées. La source a changé, et les plantes autour aussi.",
+     "choix": [
+      {
+       "label": "C'est dangereux ?",
+       "va": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "qui": "Liora, herboriste",
+     "texte": "Je ne sais pas encore. C'est précisément pour ça que je préfère que tu ne goûtes pas l'eau.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Liora, herboriste",
+     "texte": "Les gens pensent qu'un remède est une réponse. Parfois, c'est juste le temps qu'on gagne pour trouver la vraie cause.",
+     "choix": [
+      {
+       "label": "Je m'en occupe.",
+       "va": "",
+       "effets": [
+        {
+         "do": "narr_start",
+         "arg": "q004"
+        },
+        {
+         "rel": "liora",
+         "d": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a1_scene_e",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "fonction": "Scène E — Le matin après le cercle : une amélioration réelle, sans déclarer la forêt guérie. Jouée par l'événement a1_ev_matin.",
+   "noeuds": {
+    "debut": {
+     "qui": "Garde Aldric",
+     "texte": "La route est plus calme. Je ne dirai pas qu'elle est sûre. J'ai appris à me méfier des mots trop faciles.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Liora, herboriste",
+     "texte": "Les plantes près de la source ne sont pas revenues. Mais l'eau ne change plus sous mes yeux. C'est un début.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Borin le forgeron",
+     "texte": "J'ai réparé deux outils pendant que tu étais dehors. Tu vois ? Le monde continue de demander du travail même quand il essaie de nous tuer.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Édran, archiviste",
+     "texte": "Je vais consigner ce qui s'est passé. Pas ce que les gens espèrent qu'il s'est passé.",
+     "suite": "n5"
+    },
+    "n5": {
+     "qui": "Ancien Théobald",
+     "texte": "Nous allons vivre avec des questions. C'est mieux que de vivre avec une peur dont personne n'ose parler."
+    }
+   },
+   "fin_effets": [
+    {
+     "set": "a1_matin_apres"
+    },
+    {
+     "log": "Le matin après le cercle : la brume recule, la forêt garde ses cicatrices.",
+     "kind": "histoire"
+    }
+   ]
+  },
+  {
+   "id": "a1_scene_f",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "fonction": "Scène F — Le mariage de Torven et Liora (Q057). Jouée par l'événement a1_ev_mariage.",
+   "noeuds": {
+    "debut": {
+     "qui": "Torven, bûcheron",
+     "texte": "J'avais préparé quelque chose. C'était mieux dans ma tête.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Liora, herboriste",
+     "texte": "Alors dis ce que tu voulais dire. Je t'écoute depuis assez longtemps pour savoir quand tu essaies de te cacher derrière du bois.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Torven, bûcheron",
+     "texte": "J'ai passé des années à croire que tenir une promesse, c'était ne jamais avoir peur. J'avais tort. C'est revenir, même quand on a peur.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Liora, herboriste",
+     "texte": "Et moi, je promets de te rappeler de manger avant de repartir couper des arbres.",
+     "suite": "n5"
+    },
+    "n5": {
+     "qui": "Édran, archiviste",
+     "texte": "Le registre est ouvert. Je peux inscrire le jour, les témoins et les mots que vous choisissez. Pas ceux que je choisirais à votre place.",
+     "suite": "n6"
+    },
+    "n6": {
+     "qui": "Ancien Théobald",
+     "texte": "Que cet arbre entende encore des promesses. Et que cette fois, nous soyons assez nombreux pour les aider à tenir."
+    }
+   },
+   "fin_effets": [
+    {
+     "set": "a1_mariage_vu"
+    },
+    {
+     "rel": "torven",
+     "d": 1
+    },
+    {
+     "rel": "liora",
+     "d": 1
+    }
+   ]
+  },
+  {
+   "id": "a1_scene_g",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "fonction": "Scène G — Le médaillon de Bérick (Q058, première étape). Relie Brumeval au motif de la couronne fendue.",
+   "noeuds": {
+    "debut": {
+     "qui": "Bérick, marchand ambulant",
+     "texte": "Je l'ai gardé parce que je pensais qu'il appartenait à quelqu'un. Je ne savais pas à qui. C'est une mauvaise habitude, chez moi : garder les choses et oublier de poser les questions.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Néria, fille du fossoyeur",
+     "texte": "Cette couronne… Elle ressemble à celle de la tombe sans nom. Pas exactement. La fente est au même endroit.",
+     "choix": [
+      {
+       "label": "Tu sais ce que ça signifie ?",
+       "va": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "qui": "Néria, fille du fossoyeur",
+     "texte": "Non. Et je préfère te le dire plutôt que d'inventer une histoire qui sonne bien.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Bérick, marchand ambulant",
+     "texte": "Pour une fois, je suis content qu'un objet que j'ai perdu ne soit pas une dette.",
+     "bouton": "Aller à la tombe sans nom"
+    }
+   },
+   "fin_effets": [
+    {
+     "set": "indice_couronne_medaillon"
+    },
+    {
+     "log": "Le médaillon de Bérick porte la couronne fendue de la tombe sans nom. La fente est au même endroit.",
+     "kind": "indice"
+    }
+   ]
+  },
+  {
+   "id": "a1_scene_h",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "fonction": "Scène H — Le père de Néria près du cercle (Q061) : dialogue d'offre. Prolonge le deuil.",
+   "noeuds": {
+    "debut": {
+     "qui": "Néria, fille du fossoyeur",
+     "texte": "Chaque nuit, je le vois près du <b>cercle de la brume</b>. Il me fait signe. Je sais ce que j'ai vu. Je sais aussi que je peux me tromper. Les deux choses peuvent être vraies.",
+     "choix": [
+      {
+       "label": "Tu veux que je reste ?",
+       "va": "n2"
+      },
+      {
+       "label": "Plus tard.",
+       "va": ""
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Néria, fille du fossoyeur",
+     "texte": "Oui. Pas pour combattre. Juste… pour ne pas être seule si ce n'est pas lui.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Néria, fille du fossoyeur",
+     "texte": "La stèle dit qu'ils ont tenu pendant les Cent Nuits. Je me demande combien de personnes ont attendu quelqu'un qui ne revenait pas.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Néria, fille du fossoyeur",
+     "texte": "Je ne veux pas que tu me promettes qu'il reviendra. Promets-moi seulement de ne pas mentir si tu apprends quelque chose. Va d'abord lire la <b>stèle de l'Éclipse</b> : c'est là qu'il priait.",
+     "choix": [
+      {
+       "label": "Je te le promets.",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "q061"
+        },
+        {
+         "choose": "promesse_neria",
+         "v": "ne_pas_mentir"
+        },
+        {
+         "rel": "neria",
+         "d": 1
+        }
+       ]
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a1_fin_offre",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": false,
+   "fonction": "Offre de la clôture (A1-FIN), d'après 1.17 : Théobald ne dit pas « sauve le monde ».",
+   "noeuds": {
+    "debut": {
+     "qui": "Ancien Théobald",
+     "texte": "Si tu trouves des réponses, écris-les. Si tu trouves des gens qui ont besoin d'aide, ne passe pas sans les voir. Orlan t'attend à la borne de la route de l'est.",
+     "choix": [
+      {
+       "label": "J'y vais.",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "a1_fin"
+        }
+       ]
+      },
+      {
+       "label": "Pas encore.",
+       "va": ""
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "a1_cloture",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "fonction": "Scène de clôture — La route d'Arkhan : fermer l'arc sans annoncer artificiellement la saga entière.",
+   "noeuds": {
+    "debut": {
+     "qui": "Orlan, cartographe",
+     "texte": "Une carte ne montre jamais tout. Elle montre seulement ce que quelqu'un a réussi à rapporter.",
+     "choix": [
+      {
+       "label": "Tu crois que la route est sûre ?",
+       "va": "n2"
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Orlan, cartographe",
+     "texte": "Non. Mais je crois qu'elle existe. C'est déjà une raison de la prendre.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Ancien Théobald",
+     "texte": "Tu n'as pas besoin de promettre de revenir. Les promesses sont précieuses. Fais plutôt en sorte que ton chemin ait un sens.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Orlan, cartographe",
+     "texte": "Quand tu découvriras un nouveau lieu, regarde derrière toi avant de le nommer. Les gens qui y vivent lui ont déjà donné un nom.",
+     "bouton": "Prendre la route"
+    }
+   }
+  },
+  {
+   "id": "a1_theobald_avant",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "theobald"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "seen": "a1_scene_b"
+     },
+     {
+      "not": {
+       "fact": "narr_done",
+       "arg": "q008"
+      }
+     }
+    ]
+   },
+   "lignes": [
+    "As-tu parlé à Édran ? Un archiviste qui a perdu ses pages, c'est un village qui perd un peu de sa mémoire.",
+    "Les lanternes se sont encore éteintes cette nuit. Je ne crois pas au vent qui choisit ses lanternes.",
+    "Reviens me voir quand tu sauras quelque chose. Même une petite chose."
+   ]
+  },
+  {
+   "id": "a1_theobald_apres",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "theobald"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q008"
+     },
+     {
+      "not": {
+       "flag": "arc01_termine"
+      }
+     }
+    ]
+   },
+   "lignes": [
+    "Selyne m'a tout raconté. Un souffle de Nyx, ici, sous nos pieds, depuis la mort d'Aldaran… Et nous appelions ça « le temps ». Brumeval te doit plus qu'il ne saura jamais.",
+    "Les enfants recommencent à jouer près du chemin du cimetière. Je les laisse faire. Je surveille quand même."
+   ],
+   "note": "La première ligne est la ligne contextuelle de jeu3d après Q008 (SOURCE), reprise par la Bible."
+  },
+  {
+   "id": "a1_aldric_avant",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "aldric"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "seen": "a1_scene_a"
+     },
+     {
+      "not": {
+       "fact": "narr_done",
+       "arg": "q008"
+      }
+     }
+    ]
+   },
+   "lignes": [
+    "Les rondes de nuit, je les fais à deux maintenant. Les lanternes s'éteignent trop souvent pour qu'on marche seul.",
+    "Si tu vas vers le camp gobelin, à l'est, dis-le-moi avant. Je préfère savoir où chercher."
+   ]
+  },
+  {
+   "id": "a1_aldric_apres",
+   "auteur": "bible",
+   "type": "repliques",
+   "pnj": [
+    "aldric"
+   ],
+   "priorite": 10,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "lignes": [
+    "La route est plus calme. Je ne dirai pas qu'elle est sûre. J'ai appris à me méfier des mots trop faciles."
+   ]
+  },
+  {
+   "id": "a1_borin_avant",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "borin"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "seen": "a1_scene_c"
+     },
+     {
+      "not": {
+       "fact": "narr_done",
+       "arg": "q008"
+      }
+     }
+    ]
+   },
+   "lignes": [
+    "Les gobelins ont pris des clous chez Édran. Des clous. Ils ne savent même pas s'en servir.",
+    "Une lame mal entretenue te trahira le jour où tu en auras le plus besoin. Passe me voir avant de partir loin."
+   ]
+  },
+  {
+   "id": "a1_borin_apres",
+   "auteur": "bible",
+   "type": "repliques",
+   "pnj": [
+    "borin"
+   ],
+   "priorite": 10,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "lignes": [
+    "J'ai réparé deux outils pendant que tu étais dehors. Tu vois ? Le monde continue de demander du travail même quand il essaie de nous tuer."
+   ]
+  },
+  {
+   "id": "a1_liora_apres",
+   "auteur": "bible",
+   "type": "repliques",
+   "pnj": [
+    "liora"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q008"
+     },
+     {
+      "quest": "q057",
+      "st": "none"
+     }
+    ]
+   },
+   "lignes": [
+    "Les plantes près de la source ne sont pas revenues. Mais l'eau ne change plus sous mes yeux. C'est un début."
+   ]
+  },
+  {
+   "id": "a1_liora_mariee",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "liora"
+   ],
+   "priorite": 10,
+   "quand": {
+    "quest": "q057",
+    "st": "done"
+   },
+   "lignes": [
+    "Torven a promis de rentrer avant la nuit. Il est rentré avant la nuit. Je note, je note.",
+    "Le ruban neuf tient bien. Les anciens aussi. C'est ce qui me plaît, au Chêne : rien n'est arraché."
+   ]
+  },
+  {
+   "id": "a1_torven_marie",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "torven"
+   ],
+   "priorite": 10,
+   "quand": {
+    "quest": "q057",
+    "st": "done"
+   },
+   "lignes": [
+    "Trente ans d'attente, et le jour venu j'ai oublié la moitié de mon texte. Elle s'en souvenait pour moi.",
+    "Je retourne travailler près de la souche noire. Pas parce que je n'ai plus peur. Parce que je reviens."
+   ]
+  },
+  {
+   "id": "a1_edran_apres",
+   "auteur": "bible",
+   "type": "repliques",
+   "pnj": [
+    "edran"
+   ],
+   "priorite": 10,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "lignes": [
+    "Je vais consigner ce qui s'est passé. Pas ce que les gens espèrent qu'il s'est passé."
+   ]
+  },
+  {
+   "id": "a1_isolde_avant",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "isolde"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "fact": "intro_done"
+     },
+     {
+      "not": {
+       "fact": "narr_done",
+       "arg": "q008"
+      }
+     }
+    ]
+   },
+   "lignes": [
+    "La poussière au fond des lanternes est froide. Je peux te dire ce qu'elle fait. Pas encore ce qu'elle est.",
+    "Décris d'abord ce que tu vois. On cherchera l'origine ensuite. Dans l'autre ordre, on se trompe toujours."
+   ]
+  },
+  {
+   "id": "a1_isolde_apres",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "isolde"
+   ],
+   "priorite": 10,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "lignes": [
+    "Les pierres du cercle restent froides. Un souffle apaisé n'est pas un souffle détruit."
+   ]
+  },
+  {
+   "id": "a1_selyne_apres",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "selyne"
+   ],
+   "priorite": 10,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "lignes": [
+    "La présence s'est apaisée. Elle n'est pas détruite. Ne me demande pas plus que ce que j'ai vu.",
+    "Je vois des morceaux, jamais l'image entière. Les morceaux, c'est toi qui iras les chercher."
+   ]
+  },
+  {
+   "id": "a1_neria_apres",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "neria"
+   ],
+   "priorite": 10,
+   "quand": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q006"
+     },
+     {
+      "not": {
+       "quest": "q061",
+       "st": "done"
+      }
+     }
+    ]
+   },
+   "lignes": [
+    "« Le roi est tombé ici. Le souffle est resté. » Mon père répétait cette phrase sans jamais l'expliquer.",
+    "L'ossuaire est entretenu. Pas par magie : par des vivants. C'était lui, longtemps."
+   ]
+  },
+  {
+   "id": "a1_orlan_apres",
+   "auteur": "claude",
+   "type": "repliques",
+   "pnj": [
+    "orlan"
+   ],
+   "priorite": 10,
+   "quand": {
+    "fact": "narr_done",
+    "arg": "q007"
+   },
+   "lignes": [
+    "La forêt est sur ma carte, maintenant. Le reste de Vélorne, c'est une page blanche qui m'appelle.",
+    "Quelqu'un a gratté « Arkhan » sur la borne de l'est. Les cartographes n'aiment pas les noms qu'on efface."
+   ]
+  },
+  {
+   "id": "a1_kael_repos",
+   "auteur": "jeu3d",
+   "type": "repliques",
+   "pnj": [
+    "kael"
+   ],
+   "priorite": 10,
+   "quand": {
+    "quest": "q064",
+    "st": "done"
+   },
+   "lignes": [
+    "Une flèche, une proie. Jamais deux.",
+    "Les loups-garous de l'ouest deviennent plus malins chaque saison."
+   ],
+   "note": "Répliques de repos de Kaël (NNPC.kael de jeu3d, SOURCE)."
+  }
+ ]
+}

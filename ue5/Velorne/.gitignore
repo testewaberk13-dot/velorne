@@ -1,0 +1,13 @@
+# Fichiers générés par Unreal (recréés sur la machine du créateur)
+Binaries/
+Intermediate/
+Saved/
+DerivedDataCache/
+.vs/
+*.sln
+*.VC.db
+*.opensdf
+*.sdf
+*.suo
+Outils/*.log
+Outils/rapport_tests/

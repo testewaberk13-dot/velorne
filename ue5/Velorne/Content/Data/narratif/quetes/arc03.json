@@ -1,0 +1,405 @@
+{
+ "arc": 3,
+ "titre": "Le col des serments",
+ "quetes": [
+  {
+   "id": "a3_relais",
+   "titre": "Le relais des cols",
+   "donneur": [
+    "Orélia, veilleuse des cimes"
+   ],
+   "offre": "Tu viens d'Arkhan avec des questions sur des caisses ? D'abord, aide le relais : ses volets ne tiendront pas la nuit.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      210,
+      40
+     ],
+     "r": 4.0,
+     "texte": "Réparer les volets du relais",
+     "trouve": "Les volets tiennent. Le relais te laisse une place près du feu.",
+     "lieu": "Réparer les volets du relais"
+    },
+    {
+     "type": "talk",
+     "cible": "Orélia, veilleuse des cimes",
+     "texte": "Laisser Orélia juger tes préparatifs",
+     "dialogue": "a3_orelia"
+    }
+   ],
+   "arc": 3,
+   "runtime": "narr",
+   "niveau": 11,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a3_cordes",
+   "titre": "Les cordes gelées",
+   "donneur": [
+    "Yrsa, dresseuse de lynx"
+   ],
+   "offre": "Le sentier est fermé depuis la chute de pierres. Si tu veux passer, récupère les cordes prises dans la corniche et ancre-les.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      230,
+      22
+     ],
+     "r": 4.0,
+     "texte": "Récupérer les cordes de la corniche",
+     "trouve": "Tu ancres les pitons entre deux rafales. Les cordes tiennent.",
+     "lieu": "Récupérer les cordes de la corniche"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_neiges"
+     ],
+     "n": 3,
+     "texte": "Repousser les loups attirés par le bruit",
+     "apparition": {
+      "at": [
+       232,
+       24
+      ],
+      "kind": "loup_neiges"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Orélia, veilleuse des cimes",
+     "cle": "a3_ravin",
+     "question": "Une passerelle cède : deux membres du groupe sont séparés. Quel côté sécuriser d'abord ?",
+     "options": [
+      [
+       "Le blessé au fond du ravin",
+       "blesse",
+       "Tu descends à la corde. Il vivra. L'autre côté a eu froid, longtemps."
+      ],
+      [
+       "Le groupe resté en haut",
+       "groupe",
+       "Le groupe est sauf. Le blessé t'en voudra un peu ; il vivra aussi."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible A3-01, 3.10-3.12",
+   "arc": 3,
+   "runtime": "narr",
+   "niveau": 11,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     },
+     {
+      "quest": "a3_relais",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a3_signaux",
+   "titre": "Les pierres déplacées et le faux signal",
+   "donneur": [
+    "Tavik le colporteur"
+   ],
+   "offre": "La cloche a sonné à une heure impossible. Et les cairns ne sont plus à leur place. Quelqu'un joue avec nos signaux.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      228,
+      30
+     ],
+     "r": 4.0,
+     "texte": "Comparer les cairns du col",
+     "trouve": "Certains cairns sont naturels. D'autres ont été déplacés récemment, avec des outils.",
+     "lieu": "Le cairn des éclaireurs"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "squelette_gele"
+     ],
+     "n": 3,
+     "texte": "Défendre les vivres pendant le faux signal",
+     "apparition": {
+      "at": [
+       238,
+       34
+      ],
+      "kind": "squelette_gele"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Tavik le colporteur",
+     "texte": "Parler à Tavik",
+     "dialogue": "a3_tavik"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Des assaillants payés pour détourner les patrouilles. Le commanditaire n'est pas nommé.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A3-02, 3.17-3.20",
+   "arc": 3,
+   "runtime": "narr",
+   "niveau": 12,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     },
+     {
+      "quest": "a3_cordes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a3_vivres",
+   "titre": "Les vivres disparus",
+   "donneur": [
+    "Sœur Brume"
+   ],
+   "offre": "Les vivres volés sont dans une cavité au-dessus du refuge. Ramène ce qui n'a pas gelé. Et l'assaillant blessé, ramène-le aussi.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      250,
+      45
+     ],
+     "r": 4.0,
+     "texte": "Fouiller la cavité",
+     "trouve": "Une partie des vivres a gelé. Le reste est récupérable.",
+     "lieu": "Fouiller la cavité"
+    },
+    {
+     "type": "talk",
+     "cible": "Sœur Brume",
+     "texte": "Revenir auprès de Sœur Brume",
+     "dialogue": "a3_brume"
+    },
+    {
+     "type": "choice",
+     "cible": "Orélia, veilleuse des cimes",
+     "cle": "a3_vivres",
+     "question": "Les vivres retrouvés ne suffisent pas pour tout le monde.",
+     "options": [
+      [
+       "Au refuge",
+       "refuge",
+       "Le refuge tiendra l'hiver."
+      ],
+      [
+       "À la patrouille",
+       "patrouille",
+       "La patrouille repart dès l'aube."
+      ],
+      [
+       "Aux voyageurs bloqués",
+       "voyageurs",
+       "Les voyageurs peuvent attendre l'ouverture du col."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible A3-03",
+   "arc": 3,
+   "runtime": "narr",
+   "niveau": 12,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     },
+     {
+      "quest": "a3_signaux",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a3_brisecrete",
+   "titre": "La chasse au Brise-crête",
+   "donneur": [
+    "Orélia, veilleuse des cimes"
+   ],
+   "offre": "Des traces gigantesques près d'un nid abandonné. Les chasseurs ne s'accordent pas sur la bête.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "ogre_glace"
+     ],
+     "n": 1,
+     "texte": "Affronter le Brise-crête sur les corniches (forme provisoire : modèle à créer)",
+     "apparition": {
+      "at": [
+       256,
+       50
+      ],
+      "kind": "ogre_glace"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Orélia, veilleuse des cimes",
+     "cle": "a3_brisecrete",
+     "question": "Blessée, la bête protège son nid. Que fais-tu ?",
+     "options": [
+      [
+       "L'achever",
+       "achever",
+       "Les chasseurs se taisent. Le col est sûr."
+      ],
+      [
+       "La repousser loin du col",
+       "repousser",
+       "Orélia note l'endroit sur sa carte : « On saura où ne pas passer. »"
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible A3-04 (PROPOSITION de monstre, représenté par un ennemi existant)",
+   "arc": 3,
+   "runtime": "narr",
+   "niveau": 13,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "saga_neige",
+   "titre": "Le sceau de Pics de Givrenuit",
+   "niveau": 14,
+   "donneur": [
+    "Orélia, veilleuse des cimes"
+   ],
+   "offre": "<b>Kragh</b>, l'Alpha blanc, mène les loups des neiges depuis qu'il porte le sceau. Il se tient au nord-est des cimes. Couvre-toi : le froid ralentit.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_neige"
+     ],
+     "n": 1,
+     "texte": "Vaincre le porteur du sceau : à l'extrémité est du désert, dans les cimes"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Le blizzard se calme déjà. Tu as brisé le sceau des cimes. Prends cette récompense.",
+     "kind": "histoire"
+    },
+    {
+     "set": "sceau_neige_brise"
+    }
+   ],
+   "source": "jeu3d SAGA.neige",
+   "arc": 3,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     },
+     {
+      "quest": "a3_vivres",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a3_convoi",
+   "titre": "Le convoi enseveli",
+   "donneur": [
+    "Orélia, veilleuse des cimes"
+   ],
+   "offre": "Un chariot coincé dans la neige, sur la route de la descente. Dégage-le avant la tempête.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      220,
+      60
+     ],
+     "r": 4.0,
+     "texte": "Dégager le convoi enseveli",
+     "trouve": "Les caisses sont vides. Il ne reste qu'une poussière sombre.",
+     "lieu": "Dégager le convoi enseveli"
+    },
+    {
+     "type": "talk",
+     "cible": "Orélia, veilleuse des cimes",
+     "texte": "Décider du registre avec Orélia et Tavik",
+     "dialogue": "a3_registre"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Le col est rouvert. Destination des convois : Grisebrume.",
+     "kind": "histoire"
+    },
+    {
+     "set": "arc03_termine"
+    },
+    {
+     "log": "Arc 3 terminé : Le col des serments.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 3 terminé — Le col des serments"
+    }
+   ],
+   "source": "Bible A3-06",
+   "arc": 3,
+   "runtime": "narr",
+   "niveau": 14,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc02_termine"
+     },
+     {
+      "quest": "saga_neige",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  }
+ ]
+}

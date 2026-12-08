@@ -1,0 +1,154 @@
+{
+ "arc": 12,
+ "titre": "Le tournoi des peuples libres",
+ "dialogues": [
+  {
+   "id": "a12_samir",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Samir, intendant des Blés",
+     "texte": "Une foule peut applaudir un champion. Elle doit aussi pouvoir rentrer chez elle en sécurité.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Samir, intendant des Blés",
+     "texte": "Le rassemblement des peuples, à l'Arène des Échos. C'est une fête, pas une obligation politique."
+    }
+   }
+  },
+  {
+   "id": "a12_iseria",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Iséria, oracle des défis",
+     "texte": "Un tournoi révèle ton niveau. La façon dont tu traites celui qui tombe révèle le reste."
+    }
+   }
+  },
+  {
+   "id": "a12_rival",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Le rival",
+     "texte": "Je ne veux plus courir derrière ton ombre. Je veux savoir ce que je vaux quand tu es en face.",
+     "choix": [
+      {
+       "label": "Avec respect",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a12_attitude",
+         "v": "respect"
+        }
+       ]
+      },
+      {
+       "label": "Avec provocation",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a12_attitude",
+         "v": "provocation"
+        }
+       ]
+      },
+      {
+       "label": "Avec distance",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a12_attitude",
+         "v": "distance"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Réplique repère du rival (bible) ; le rival n'a pas de nom dans la Bible."
+  },
+  {
+   "id": "a12_fragment",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Iséria, oracle des défis",
+     "texte": "La salle d'exposition est fermée. Un éclat cristallin dont la forme rappelle une couronne fendue… il a disparu.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Theryn, maître de l'Arène",
+     "texte": "Le registre des visiteurs a été falsifié. Ça prouve une manipulation. Pas un nom.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Rhovan, marchand des routes",
+     "texte": "Une pièce de fixation remplacée dans l'atelier de réparation. J'ai suivi la piste jusque-là.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Iséria, oracle des défis",
+     "texte": "Personne n'accusera un concurrent sans preuve. Le résultat de la finale est suspendu."
+    }
+   },
+   "fonction": "Bible 12.31-12.45. Theryn est le maître de l'Arène dans le jeu ; la construction de l'Arène est replacée avant la chute de Malvorak (CHOIX n° 96)."
+  },
+  {
+   "id": "a12_champion",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Iséria, oracle des défis",
+     "texte": "Les épreuves reprennent, sous une forme sûre. Le duel d'exhibition n'a aucune conséquence sur l'enquête.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Le rival",
+     "texte": "On remet ça ? Pour le plaisir, cette fois.",
+     "choix": [
+      {
+       "label": "Accepter le duel",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a12_exhibition",
+         "v": "oui"
+        }
+       ]
+      },
+      {
+       "label": "Refuser poliment",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a12_exhibition",
+         "v": "non"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 12.61-12.65."
+  }
+ ],
+ "noms": {}
+}

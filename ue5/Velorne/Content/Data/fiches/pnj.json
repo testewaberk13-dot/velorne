@@ -1,0 +1,2095 @@
+[
+	{
+		"_type": "NpcData",
+		"id": "aelion_archeologue",
+		"display_name": "Aelion, archéologue",
+		"role": "south",
+		"tile": {
+			"x": 214,
+			"y": 177
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "cristal",
+			"saga": "cristal",
+			"x": 6848,
+			"y": 5664
+		},
+		"Name": "aelion_archeologue",
+		"_source": "res://data/res/pnj/aelion_archeologue.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "althea_collectionneuse",
+		"display_name": "Althéa, collectionneuse",
+		"role": "cahier",
+		"tile": {
+			"x": 49.5,
+			"y": 60.5
+		},
+		"zone": "",
+		"source_look": "npc_relic",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Althéa, collectionneuse",
+			"dir": 2,
+			"x": 1584,
+			"y": 1936
+		},
+		"Name": "althea_collectionneuse",
+		"_source": "res://data/res/pnj/althea_collectionneuse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "amon_pretre_dechu",
+		"display_name": "Amon, prêtre déchu",
+		"role": "cahier",
+		"tile": {
+			"x": 240.5,
+			"y": 396.5
+		},
+		"zone": "",
+		"source_look": "npc_runemaster",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Amon, prêtre déchu",
+			"dir": 2,
+			"x": 7696,
+			"y": 12688
+		},
+		"Name": "amon_pretre_dechu",
+		"_source": "res://data/res/pnj/amon_pretre_dechu.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "ancien_theobald",
+		"display_name": "Ancien Théobald",
+		"role": "quest",
+		"tile": {
+			"x": 46,
+			"y": 60.2000007629395
+		},
+		"zone": "",
+		"source_look": "npc_elder",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1472,
+			"y": 1926.4
+		},
+		"Name": "ancien_theobald",
+		"_source": "res://data/res/pnj/ancien_theobald.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "berick_marchand_ambulant",
+		"display_name": "Bérick, marchand ambulant",
+		"role": "narr",
+		"tile": {
+			"x": 50.5,
+			"y": 69.5
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "berick",
+			"x": 1616,
+			"y": 2224
+		},
+		"Name": "berick_marchand_ambulant",
+		"_source": "res://data/res/pnj/berick_marchand_ambulant.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "berick_marchand_ambulant_2",
+		"display_name": "Bérick, marchand ambulant",
+		"role": "narr",
+		"tile": {
+			"x": 115.5,
+			"y": 37.5
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "berick2",
+			"x": 3696,
+			"y": 1200
+		},
+		"Name": "berick_marchand_ambulant_2",
+		"_source": "res://data/res/pnj/berick_marchand_ambulant_2.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "borin_le_forgeron",
+		"display_name": "Borin le forgeron",
+		"role": "smith",
+		"tile": {
+			"x": 59.5,
+			"y": 54.5999984741211
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 1904,
+			"y": 1747.2
+		},
+		"Name": "borin_le_forgeron",
+		"_source": "res://data/res/pnj/borin_le_forgeron.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "brann_contremaitre_des_mines",
+		"display_name": "Brann, contremaître des mines",
+		"role": "south",
+		"tile": {
+			"x": 40,
+			"y": 457
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "mines",
+			"saga": "mines",
+			"x": 1280,
+			"y": 14624
+		},
+		"Name": "brann_contremaitre_des_mines",
+		"_source": "res://data/res/pnj/brann_contremaitre_des_mines.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "brin_l_alchimiste",
+		"display_name": "Brin l'alchimiste",
+		"role": "alchimie",
+		"tile": {
+			"x": 45,
+			"y": 88.25
+		},
+		"zone": "",
+		"source_look": "npc_alchemist",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1440,
+			"y": 2824
+		},
+		"Name": "brin_l_alchimiste",
+		"_source": "res://data/res/pnj/brin_l_alchimiste.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "caldris_le_marchand_d_eclats",
+		"display_name": "Caldris le marchand d'éclats",
+		"role": "shop",
+		"tile": {
+			"x": 136,
+			"y": 389
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 4352,
+			"y": 12448
+		},
+		"Name": "caldris_le_marchand_d_eclats",
+		"_source": "res://data/res/pnj/caldris_le_marchand_d_eclats.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "corven_le_marin",
+		"display_name": "Corven le marin",
+		"role": "shop",
+		"tile": {
+			"x": 37,
+			"y": 172.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1184,
+			"y": 5512
+		},
+		"Name": "corven_le_marin",
+		"_source": "res://data/res/pnj/corven_le_marin.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "delian_le_charpentier",
+		"display_name": "Délian le charpentier",
+		"role": "smith",
+		"tile": {
+			"x": 240,
+			"y": 319
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 7680,
+			"y": 10208
+		},
+		"Name": "delian_le_charpentier",
+		"_source": "res://data/res/pnj/delian_le_charpentier.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "dorgan_le_forgeron",
+		"display_name": "Dorgan le forgeron",
+		"role": "smith",
+		"tile": {
+			"x": 239,
+			"y": 246.25
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 7648,
+			"y": 7880
+		},
+		"Name": "dorgan_le_forgeron",
+		"_source": "res://data/res/pnj/dorgan_le_forgeron.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "dorn_maitre_de_forge",
+		"display_name": "Dorn, maître de forge",
+		"role": "smith",
+		"tile": {
+			"x": 115,
+			"y": 108.25
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 3680,
+			"y": 3464
+		},
+		"Name": "dorn_maitre_de_forge",
+		"_source": "res://data/res/pnj/dorn_maitre_de_forge.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "drazek_chef_du_dernier_bastion",
+		"display_name": "Drazek, chef du dernier bastion",
+		"role": "south",
+		"tile": {
+			"x": 236,
+			"y": 387
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "corrompues",
+			"saga": "corrompues",
+			"x": 7552,
+			"y": 12384
+		},
+		"Name": "drazek_chef_du_dernier_bastion",
+		"_source": "res://data/res/pnj/drazek_chef_du_dernier_bastion.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "edran_archiviste",
+		"display_name": "Édran, archiviste",
+		"role": "narr",
+		"tile": {
+			"x": 38.5,
+			"y": 58.5
+		},
+		"zone": "",
+		"source_look": "npc_runemaster",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "edran",
+			"x": 1232,
+			"y": 1872
+		},
+		"Name": "edran_archiviste",
+		"_source": "res://data/res/pnj/edran_archiviste.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "eirik_le_colporteur",
+		"display_name": "Eirik le colporteur",
+		"role": "shop",
+		"tile": {
+			"x": 37,
+			"y": 317
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1184,
+			"y": 10144
+		},
+		"Name": "eirik_le_colporteur",
+		"_source": "res://data/res/pnj/eirik_le_colporteur.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "eldrin_l_alchimiste",
+		"display_name": "Eldrin l'alchimiste",
+		"role": "alchimie",
+		"tile": {
+			"x": 32.5,
+			"y": 59.5
+		},
+		"zone": "",
+		"source_look": "npc_alchemist",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1040,
+			"y": 1904
+		},
+		"Name": "eldrin_l_alchimiste",
+		"_source": "res://data/res/pnj/eldrin_l_alchimiste.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "elyndra_gardienne_des_maitrises",
+		"display_name": "Elyndra, gardienne des maîtrises",
+		"role": "cahier",
+		"tile": {
+			"x": 240.5,
+			"y": 180.5
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Elyndra, gardienne des maîtrises",
+			"dir": 2,
+			"x": 7696,
+			"y": 5776
+		},
+		"Name": "elyndra_gardienne_des_maitrises",
+		"_source": "res://data/res/pnj/elyndra_gardienne_des_maitrises.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "ember_maitre_runique",
+		"display_name": "Ember, maître runique",
+		"role": "runique",
+		"tile": {
+			"x": 118,
+			"y": 105
+		},
+		"zone": "",
+		"source_look": "npc_runemaster",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 3776,
+			"y": 3360
+		},
+		"Name": "ember_maitre_runique",
+		"_source": "res://data/res/pnj/ember_maitre_runique.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "eolan_barde_itinerant",
+		"display_name": "Eolan, barde itinérant",
+		"role": "cahier",
+		"tile": {
+			"x": 49.5,
+			"y": 60.5
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Eolan, barde itinérant",
+			"dir": 2,
+			"x": 1584,
+			"y": 1936
+		},
+		"Name": "eolan_barde_itinerant",
+		"_source": "res://data/res/pnj/eolan_barde_itinerant.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "eryndor_elfe_des_premiers_ages",
+		"display_name": "Eryndor, elfe des premiers âges",
+		"role": "cahier",
+		"tile": {
+			"x": 24.5,
+			"y": 28.5
+		},
+		"zone": "",
+		"source_look": "npc_elder",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Eryndor, elfe des premiers âges",
+			"dir": 2,
+			"x": 784,
+			"y": 912
+		},
+		"Name": "eryndor_elfe_des_premiers_ages",
+		"_source": "res://data/res/pnj/eryndor_elfe_des_premiers_ages.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "eshara_archeologue_d_aether",
+		"display_name": "Eshara, archéologue d'Aether",
+		"role": "south",
+		"tile": {
+			"x": 140,
+			"y": 385
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "aether",
+			"saga": "aether",
+			"x": 4480,
+			"y": 12320
+		},
+		"Name": "eshara_archeologue_d_aether",
+		"_source": "res://data/res/pnj/eshara_archeologue_d_aether.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "esprit_d_aldaran",
+		"display_name": "Esprit d'Aldaran",
+		"role": "saga",
+		"tile": {
+			"x": 206,
+			"y": 106
+		},
+		"zone": "",
+		"source_look": "npc_elder",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"saga": "final",
+			"x": 6592,
+			"y": 3392
+		},
+		"Name": "esprit_d_aldaran",
+		"_source": "res://data/res/pnj/esprit_d_aldaran.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "freya_la_marchande",
+		"display_name": "Freya la marchande",
+		"role": "shop",
+		"tile": {
+			"x": 233,
+			"y": 246.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 7456,
+			"y": 7880
+		},
+		"Name": "freya_la_marchande",
+		"_source": "res://data/res/pnj/freya_la_marchande.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "garde_aldric",
+		"display_name": "Garde Aldric",
+		"role": "guard",
+		"tile": {
+			"x": 48,
+			"y": 33
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1536,
+			"y": 1056
+		},
+		"Name": "garde_aldric",
+		"_source": "res://data/res/pnj/garde_aldric.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "gardien_bram",
+		"display_name": "Gardien Bram",
+		"role": "master",
+		"tile": {
+			"x": 51.1464004516602,
+			"y": 47.1464004516602
+		},
+		"zone": "",
+		"source_look": "npc_m_bouclier",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "bouclier",
+			"x": 1636.69,
+			"y": 1508.69
+		},
+		"Name": "gardien_bram",
+		"_source": "res://data/res/pnj/gardien_bram.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "gobo_le_passeur",
+		"display_name": "Gobo le passeur",
+		"role": "shop",
+		"tile": {
+			"x": 52,
+			"y": 88
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1664,
+			"y": 2816
+		},
+		"Name": "gobo_le_passeur",
+		"_source": "res://data/res/pnj/gobo_le_passeur.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "griv_gobelin_repenti",
+		"display_name": "Griv, gobelin repenti",
+		"role": "cahier",
+		"tile": {
+			"x": 62.5,
+			"y": 30.5
+		},
+		"zone": "",
+		"source_look": "npc_artisan",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Griv, gobelin repenti",
+			"dir": 2,
+			"x": 2000,
+			"y": 976
+		},
+		"Name": "griv_gobelin_repenti",
+		"_source": "res://data/res/pnj/griv_gobelin_repenti.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "hakim_le_forgeron",
+		"display_name": "Hakim le forgeron",
+		"role": "smith",
+		"tile": {
+			"x": 116,
+			"y": 35.25
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 3712,
+			"y": 1128
+		},
+		"Name": "hakim_le_forgeron",
+		"_source": "res://data/res/pnj/hakim_le_forgeron.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "haldor_seigneur_de_la_forteresse",
+		"display_name": "Haldor, seigneur de la forteresse",
+		"role": "south",
+		"tile": {
+			"x": 236,
+			"y": 243
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "monts",
+			"saga": "monts",
+			"x": 7552,
+			"y": 7776
+		},
+		"Name": "haldor_seigneur_de_la_forteresse",
+		"_source": "res://data/res/pnj/haldor_seigneur_de_la_forteresse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "ilyane_gardienne_de_l_oasis",
+		"display_name": "Ilyane, gardienne de l'oasis",
+		"role": "south",
+		"tile": {
+			"x": 140,
+			"y": 243
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "oasis",
+			"saga": "oasis",
+			"x": 4480,
+			"y": 7776
+		},
+		"Name": "ilyane_gardienne_de_l_oasis",
+		"_source": "res://data/res/pnj/ilyane_gardienne_de_l_oasis.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "iseria_oracle_des_defis",
+		"display_name": "Iséria, oracle des défis",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 180.5
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Iséria, oracle des défis",
+			"dir": 2,
+			"x": 4624,
+			"y": 5776
+		},
+		"Name": "iseria_oracle_des_defis",
+		"_source": "res://data/res/pnj/iseria_oracle_des_defis.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "iska_gardienne_des_cavernes",
+		"display_name": "Iska, gardienne des cavernes",
+		"role": "south",
+		"tile": {
+			"x": 140,
+			"y": 457
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "lave",
+			"saga": "lave",
+			"x": 4480,
+			"y": 14624
+		},
+		"Name": "iska_gardienne_des_cavernes",
+		"_source": "res://data/res/pnj/iska_gardienne_des_cavernes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "isolde_la_mage",
+		"display_name": "Isolde la mage",
+		"role": "mage",
+		"tile": {
+			"x": 51.2000007629395,
+			"y": 45.5
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1638.4,
+			"y": 1456
+		},
+		"Name": "isolde_la_mage",
+		"_source": "res://data/res/pnj/isolde_la_mage.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "kael_chasseur",
+		"display_name": "Kaël, chasseur",
+		"role": "narr",
+		"tile": {
+			"x": 57.5,
+			"y": 65.5
+		},
+		"zone": "",
+		"source_look": "npc_m_arc",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "kael",
+			"x": 1840,
+			"y": 2096
+		},
+		"Name": "kael_chasseur",
+		"_source": "res://data/res/pnj/kael_chasseur.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "kaelen_maitresse_d_armes",
+		"display_name": "Kaelen, maîtresse d'armes",
+		"role": "master",
+		"tile": {
+			"x": 33.5,
+			"y": 54.5
+		},
+		"zone": "",
+		"source_look": "npc_m_epee",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "epee",
+			"x": 1072,
+			"y": 1744
+		},
+		"Name": "kaelen_maitresse_d_armes",
+		"_source": "res://data/res/pnj/kaelen_maitresse_d_armes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "kaelor_chevalier_repenti",
+		"display_name": "Kaelor, chevalier repenti",
+		"role": "cahier",
+		"tile": {
+			"x": 240.5,
+			"y": 108.5
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Kaelor, chevalier repenti",
+			"dir": 2,
+			"x": 7696,
+			"y": 3472
+		},
+		"Name": "kaelor_chevalier_repenti",
+		"_source": "res://data/res/pnj/kaelor_chevalier_repenti.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "kaira_gardienne_de_la_forge",
+		"display_name": "Kaïra, gardienne de la forge",
+		"role": "saga",
+		"tile": {
+			"x": 112,
+			"y": 105
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"saga": "volcan",
+			"x": 3584,
+			"y": 3360
+		},
+		"Name": "kaira_gardienne_de_la_forge",
+		"_source": "res://data/res/pnj/kaira_gardienne_de_la_forge.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "kharim_le_caravanier",
+		"display_name": "Kharim le caravanier",
+		"role": "shop",
+		"tile": {
+			"x": 136,
+			"y": 246
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 4352,
+			"y": 7872
+		},
+		"Name": "kharim_le_caravanier",
+		"_source": "res://data/res/pnj/kharim_le_caravanier.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "liora_herboriste",
+		"display_name": "Liora, herboriste",
+		"role": "narr",
+		"tile": {
+			"x": 62.5,
+			"y": 67.5
+		},
+		"zone": "",
+		"source_look": "npc_alchemist",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "liora",
+			"x": 2000,
+			"y": 2160
+		},
+		"Name": "liora_herboriste",
+		"_source": "res://data/res/pnj/liora_herboriste.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "luthen_dresseur_de_griffons",
+		"display_name": "Luthen, dresseur de griffons",
+		"role": "stable",
+		"tile": {
+			"x": 144,
+			"y": 389
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 4608,
+			"y": 12448
+		},
+		"Name": "luthen_dresseur_de_griffons",
+		"_source": "res://data/res/pnj/luthen_dresseur_de_griffons.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "maelle_la_marchande",
+		"display_name": "Maëlle la marchande",
+		"role": "shop",
+		"tile": {
+			"x": 55.0999984741211,
+			"y": 61.5999984741211
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1763.2,
+			"y": 1971.2
+		},
+		"Name": "maelle_la_marchande",
+		"_source": "res://data/res/pnj/maelle_la_marchande.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "maelor_maitre_du_port",
+		"display_name": "Maelor, maître du port",
+		"role": "south",
+		"tile": {
+			"x": 236,
+			"y": 315
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "fjord",
+			"saga": "fjord",
+			"x": 7552,
+			"y": 10080
+		},
+		"Name": "maelor_maitre_du_port",
+		"_source": "res://data/res/pnj/maelor_maitre_du_port.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "maelys_l_artisane",
+		"display_name": "Maëlys l'artisane",
+		"role": "artisan",
+		"tile": {
+			"x": 62.2000007629395,
+			"y": 60.4000015258789
+		},
+		"zone": "",
+		"source_look": "npc_artisan",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1990.4,
+			"y": 1932.8
+		},
+		"Name": "maelys_l_artisane",
+		"_source": "res://data/res/pnj/maelys_l_artisane.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "maitre_odran",
+		"display_name": "Maître Odran",
+		"role": "narr",
+		"tile": {
+			"x": 44.5,
+			"y": 61.5
+		},
+		"zone": "",
+		"source_look": "npc_archmage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "odran",
+			"x": 1424,
+			"y": 1968
+		},
+		"Name": "maitre_odran",
+		"_source": "res://data/res/pnj/maitre_odran.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "maitre_ren",
+		"display_name": "Maître Ren",
+		"role": "master",
+		"tile": {
+			"x": 63.6912994384766,
+			"y": 39.9618988037109
+		},
+		"zone": "",
+		"source_look": "npc_m_katana",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "katana",
+			"x": 2038.12,
+			"y": 1278.78
+		},
+		"Name": "maitre_ren",
+		"_source": "res://data/res/pnj/maitre_ren.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "mere_odile_guerisseuse",
+		"display_name": "Mère Odile, guérisseuse",
+		"role": "saga",
+		"tile": {
+			"x": 48,
+			"y": 85
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"saga": "marais",
+			"x": 1536,
+			"y": 2720
+		},
+		"Name": "mere_odile_guerisseuse",
+		"_source": "res://data/res/pnj/mere_odile_guerisseuse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "miri_jeune_cueilleuse",
+		"display_name": "Miri, jeune cueilleuse",
+		"role": "cahier",
+		"tile": {
+			"x": 30.5,
+			"y": 36.5
+		},
+		"zone": "",
+		"source_look": "npc_alchemist",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Miri, jeune cueilleuse",
+			"dir": 2,
+			"x": 976,
+			"y": 1168
+		},
+		"Name": "miri_jeune_cueilleuse",
+		"_source": "res://data/res/pnj/miri_jeune_cueilleuse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "miriel_gardienne_des_eclats",
+		"display_name": "Miriel, gardienne des éclats",
+		"role": "shop",
+		"tile": {
+			"x": 211,
+			"y": 181
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 6752,
+			"y": 5792
+		},
+		"Name": "miriel_gardienne_des_eclats",
+		"_source": "res://data/res/pnj/miriel_gardienne_des_eclats.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "morvane_le_faucheur",
+		"display_name": "Morvane le faucheur",
+		"role": "master",
+		"tile": {
+			"x": 29.5,
+			"y": 24.5
+		},
+		"zone": "",
+		"source_look": "npc_m_faux",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "faux",
+			"x": 944,
+			"y": 784
+		},
+		"Name": "morvane_le_faucheur",
+		"_source": "res://data/res/pnj/morvane_le_faucheur.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "morwen_veilleuse_du_voile",
+		"display_name": "Morwen, veilleuse du Voile",
+		"role": "south",
+		"tile": {
+			"x": 140,
+			"y": 313
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "ombres",
+			"saga": "ombres",
+			"x": 4480,
+			"y": 10016
+		},
+		"Name": "morwen_veilleuse_du_voile",
+		"_source": "res://data/res/pnj/morwen_veilleuse_du_voile.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "nadir_chef_caravanier",
+		"display_name": "Nadir, chef caravanier",
+		"role": "saga",
+		"tile": {
+			"x": 113,
+			"y": 33
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"saga": "desert",
+			"x": 3616,
+			"y": 1056
+		},
+		"Name": "nadir_chef_caravanier",
+		"_source": "res://data/res/pnj/nadir_chef_caravanier.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "nahlia_la_marchande",
+		"display_name": "Nahlia la marchande",
+		"role": "shop",
+		"tile": {
+			"x": 137,
+			"y": 168.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 4384,
+			"y": 5384
+		},
+		"Name": "nahlia_la_marchande",
+		"_source": "res://data/res/pnj/nahlia_la_marchande.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "neria_fille_du_fossoyeur",
+		"display_name": "Néria, fille du fossoyeur",
+		"role": "narr",
+		"tile": {
+			"x": 37.5,
+			"y": 67.5
+		},
+		"zone": "",
+		"source_look": "npc_relic",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "neria",
+			"x": 1200,
+			"y": 2160
+		},
+		"Name": "neria_fille_du_fossoyeur",
+		"_source": "res://data/res/pnj/neria_fille_du_fossoyeur.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "neria_voyageuse",
+		"display_name": "Néria, voyageuse",
+		"role": "narr",
+		"tile": {
+			"x": 40.5,
+			"y": 175.5
+		},
+		"zone": "",
+		"source_look": "npc_relic",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "neria2",
+			"x": 1296,
+			"y": 5616
+		},
+		"Name": "neria_voyageuse",
+		"_source": "res://data/res/pnj/neria_voyageuse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "neroth_le_pecheur_de_perles",
+		"display_name": "Neroth le pêcheur de perles",
+		"role": "shop",
+		"tile": {
+			"x": 37,
+			"y": 389
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1184,
+			"y": 12448
+		},
+		"Name": "neroth_le_pecheur_de_perles",
+		"_source": "res://data/res/pnj/neroth_le_pecheur_de_perles.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "nymea_capitaine_du_port",
+		"display_name": "Nyméa, capitaine du port",
+		"role": "south",
+		"tile": {
+			"x": 40,
+			"y": 169
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "cote",
+			"saga": "cote",
+			"x": 1280,
+			"y": 5408
+		},
+		"Name": "nymea_capitaine_du_port",
+		"_source": "res://data/res/pnj/nymea_capitaine_du_port.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "nymor_le_copiste",
+		"display_name": "Nymor le copiste",
+		"role": "shop",
+		"tile": {
+			"x": 233,
+			"y": 463
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 7456,
+			"y": 14816
+		},
+		"Name": "nymor_le_copiste",
+		"_source": "res://data/res/pnj/nymor_le_copiste.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "nyra_la_purificatrice",
+		"display_name": "Nyra la purificatrice",
+		"role": "alchimie",
+		"tile": {
+			"x": 233,
+			"y": 391
+		},
+		"zone": "",
+		"source_look": "npc_alchemist",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 7456,
+			"y": 12512
+		},
+		"Name": "nyra_la_purificatrice",
+		"_source": "res://data/res/pnj/nyra_la_purificatrice.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "odo_eleveur_des_plaines",
+		"display_name": "Odo, éleveur des Plaines",
+		"role": "stable2",
+		"tile": {
+			"x": 144.5,
+			"y": 154.5
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"mounts": [
+				"destrier"
+			],
+			"x": 4624,
+			"y": 4944
+		},
+		"Name": "odo_eleveur_des_plaines",
+		"_source": "res://data/res/pnj/odo_eleveur_des_plaines.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "olyss_la_baleiniere",
+		"display_name": "Olyss la baleinière",
+		"role": "shop",
+		"tile": {
+			"x": 233,
+			"y": 319
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 7456,
+			"y": 10208
+		},
+		"Name": "olyss_la_baleiniere",
+		"_source": "res://data/res/pnj/olyss_la_baleiniere.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "oraz_dresseur_de_betes",
+		"display_name": "Oraz, dresseur de bêtes",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 36.5
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Oraz, dresseur de bêtes",
+			"dir": 2,
+			"x": 4624,
+			"y": 1168
+		},
+		"Name": "oraz_dresseur_de_betes",
+		"_source": "res://data/res/pnj/oraz_dresseur_de_betes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "orelia_veilleuse_des_cimes",
+		"display_name": "Orélia, veilleuse des cimes",
+		"role": "saga",
+		"tile": {
+			"x": 210,
+			"y": 35
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"saga": "neige",
+			"x": 6720,
+			"y": 1120
+		},
+		"Name": "orelia_veilleuse_des_cimes",
+		"_source": "res://data/res/pnj/orelia_veilleuse_des_cimes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "orlan_cartographe",
+		"display_name": "Orlan, cartographe",
+		"role": "narr",
+		"tile": {
+			"x": 59.5,
+			"y": 51.5
+		},
+		"zone": "",
+		"source_look": "npc_m_arc",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "orlan",
+			"x": 1904,
+			"y": 1648
+		},
+		"Name": "orlan_cartographe",
+		"_source": "res://data/res/pnj/orlan_cartographe.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "orvael_maitre_mage",
+		"display_name": "Orvael, Maître Mage",
+		"role": "archmage",
+		"tile": {
+			"x": 66.5,
+			"y": 58.5
+		},
+		"zone": "",
+		"source_look": "npc_archmage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 2128,
+			"y": 1872
+		},
+		"Name": "orvael_maitre_mage",
+		"_source": "res://data/res/pnj/orvael_maitre_mage.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "orvann_archeologue_du_temple",
+		"display_name": "Orvann, archéologue du temple",
+		"role": "south",
+		"tile": {
+			"x": 236,
+			"y": 459
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "temple",
+			"saga": "temple",
+			"x": 7552,
+			"y": 14688
+		},
+		"Name": "orvann_archeologue_du_temple",
+		"_source": "res://data/res/pnj/orvann_archeologue_du_temple.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "pyra_la_marchande",
+		"display_name": "Pyra la marchande",
+		"role": "shop",
+		"tile": {
+			"x": 109,
+			"y": 108.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 3488,
+			"y": 3464
+		},
+		"Name": "pyra_la_marchande",
+		"_source": "res://data/res/pnj/pyra_la_marchande.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "rhogar_l_herboriste",
+		"display_name": "Rhogar l'herboriste",
+		"role": "alchimie",
+		"tile": {
+			"x": 37,
+			"y": 245
+		},
+		"zone": "",
+		"source_look": "npc_alchemist",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1184,
+			"y": 7840
+		},
+		"Name": "rhogar_l_herboriste",
+		"_source": "res://data/res/pnj/rhogar_l_herboriste.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "rhovan_marchand_des_routes",
+		"display_name": "Rhovan, marchand des routes",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 180.5
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Rhovan, marchand des routes",
+			"dir": 2,
+			"x": 4624,
+			"y": 5776
+		},
+		"Name": "rhovan_marchand_des_routes",
+		"_source": "res://data/res/pnj/rhovan_marchand_des_routes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "rowan_chasseur_de_primes",
+		"display_name": "Rowan, chasseur de primes",
+		"role": "saga",
+		"tile": {
+			"x": 44,
+			"y": 52
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"saga": "bourg",
+			"x": 1408,
+			"y": 1664
+		},
+		"Name": "rowan_chasseur_de_primes",
+		"_source": "res://data/res/pnj/rowan_chasseur_de_primes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "samir_intendant_des_bles",
+		"display_name": "Samir, intendant des Blés",
+		"role": "south",
+		"tile": {
+			"x": 140,
+			"y": 165
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "plaines",
+			"saga": "plaines",
+			"x": 4480,
+			"y": 5280
+		},
+		"Name": "samir_intendant_des_bles",
+		"_source": "res://data/res/pnj/samir_intendant_des_bles.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "sareth_archeologue_d_aether",
+		"display_name": "Sareth, archéologue d'Aether",
+		"role": "cahier",
+		"tile": {
+			"x": 142.5,
+			"y": 394.5
+		},
+		"zone": "",
+		"source_look": "npc_relic",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Sareth, archéologue d'Aether",
+			"dir": 2,
+			"x": 4560,
+			"y": 12624
+		},
+		"Name": "sareth_archeologue_d_aether",
+		"_source": "res://data/res/pnj/sareth_archeologue_d_aether.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "selka_la_receleuse",
+		"display_name": "Selka la receleuse",
+		"role": "shop",
+		"tile": {
+			"x": 136,
+			"y": 317
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 4352,
+			"y": 10144
+		},
+		"Name": "selka_la_receleuse",
+		"_source": "res://data/res/pnj/selka_la_receleuse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "selyne_la_vieille_voyante",
+		"display_name": "Selyne, la vieille voyante",
+		"role": "narr",
+		"tile": {
+			"x": 64.5,
+			"y": 63.5
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "selyne",
+			"x": 2064,
+			"y": 2032
+		},
+		"Name": "selyne_la_vieille_voyante",
+		"_source": "res://data/res/pnj/selyne_la_vieille_voyante.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "seraphine_specialiste_des_reliques",
+		"display_name": "Séraphine, spécialiste des reliques",
+		"role": "reliques",
+		"tile": {
+			"x": 41.5,
+			"y": 65.5999984741211
+		},
+		"zone": "",
+		"source_look": "npc_relic",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 3,
+			"x": 1328,
+			"y": 2099.2
+		},
+		"Name": "seraphine_specialiste_des_reliques",
+		"_source": "res://data/res/pnj/seraphine_specialiste_des_reliques.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "sira_la_charpentiere",
+		"display_name": "Sira la charpentière",
+		"role": "smith",
+		"tile": {
+			"x": 44,
+			"y": 172.25
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 1408,
+			"y": 5512
+		},
+		"Name": "sira_la_charpentiere",
+		"_source": "res://data/res/pnj/sira_la_charpentiere.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "sour_brume",
+		"display_name": "Sœur Brume",
+		"role": "mage",
+		"tile": {
+			"x": 214,
+			"y": 37
+		},
+		"zone": "",
+		"source_look": "npc_mage",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 6848,
+			"y": 1184
+		},
+		"Name": "sour_brume",
+		"_source": "res://data/res/pnj/sour_brume.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "sylwen_la_chasseuse",
+		"display_name": "Sylwen la chasseuse",
+		"role": "master",
+		"tile": {
+			"x": 30,
+			"y": 40.5
+		},
+		"zone": "",
+		"source_look": "npc_m_arc",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "arc",
+			"x": 960,
+			"y": 1296
+		},
+		"Name": "sylwen_la_chasseuse",
+		"_source": "res://data/res/pnj/sylwen_la_chasseuse.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "tarek_garde_caravanier",
+		"display_name": "Tarek, garde caravanier",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 36.5
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Tarek, garde caravanier",
+			"dir": 2,
+			"x": 4624,
+			"y": 1168
+		},
+		"Name": "tarek_garde_caravanier",
+		"_source": "res://data/res/pnj/tarek_garde_caravanier.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "tarik_des_marais",
+		"display_name": "Tarik des marais",
+		"role": "master",
+		"tile": {
+			"x": 57.5,
+			"y": 69.5
+		},
+		"zone": "",
+		"source_look": "npc_m_lance",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "lance",
+			"x": 1840,
+			"y": 2224
+		},
+		"Name": "tarik_des_marais",
+		"_source": "res://data/res/pnj/tarik_des_marais.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "tavik_le_colporteur",
+		"display_name": "Tavik le colporteur",
+		"role": "shop",
+		"tile": {
+			"x": 207,
+			"y": 38.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 6624,
+			"y": 1224
+		},
+		"Name": "tavik_le_colporteur",
+		"_source": "res://data/res/pnj/tavik_le_colporteur.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "thalor_maitre_runique",
+		"display_name": "Thalor, maître runique",
+		"role": "runique",
+		"tile": {
+			"x": 43,
+			"y": 62.7999992370605
+		},
+		"zone": "",
+		"source_look": "npc_runemaster",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 1376,
+			"y": 2009.6
+		},
+		"Name": "thalor_maitre_runique",
+		"_source": "res://data/res/pnj/thalor_maitre_runique.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "thalwen_druide_de_la_canopee",
+		"display_name": "Thalwen, druide de la canopée",
+		"role": "cahier",
+		"tile": {
+			"x": 47.5,
+			"y": 251.5
+		},
+		"zone": "",
+		"source_look": "npc_runemaster",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Thalwen, druide de la canopée",
+			"dir": 2,
+			"x": 1520,
+			"y": 8048
+		},
+		"Name": "thalwen_druide_de_la_canopee",
+		"_source": "res://data/res/pnj/thalwen_druide_de_la_canopee.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "theryn_maitre_de_l_arene",
+		"display_name": "Theryn, maître de l'Arène",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 180.5
+		},
+		"zone": "",
+		"source_look": "npc_m_epee",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Theryn, maître de l'Arène",
+			"dir": 2,
+			"x": 4624,
+			"y": 5776
+		},
+		"Name": "theryn_maitre_de_l_arene",
+		"_source": "res://data/res/pnj/theryn_maitre_de_l_arene.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "torven_bucheron",
+		"display_name": "Torven, bûcheron",
+		"role": "narr",
+		"tile": {
+			"x": 31.5,
+			"y": 64.5
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"narr": "torven",
+			"x": 1008,
+			"y": 2064
+		},
+		"Name": "torven_bucheron",
+		"_source": "res://data/res/pnj/torven_bucheron.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "ulrik_braisefer_forgeron_du_magma",
+		"display_name": "Ulrik Braisefer, forgeron du magma",
+		"role": "smith",
+		"tile": {
+			"x": 143,
+			"y": 461.25
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 1,
+			"x": 4576,
+			"y": 14760
+		},
+		"Name": "ulrik_braisefer_forgeron_du_magma",
+		"_source": "res://data/res/pnj/ulrik_braisefer_forgeron_du_magma.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "vaelys_eclaireuse_de_sangvert",
+		"display_name": "Vaëlys, éclaireuse de Sangvert",
+		"role": "south",
+		"tile": {
+			"x": 40,
+			"y": 241
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "jungle",
+			"saga": "jungle",
+			"x": 1280,
+			"y": 7712
+		},
+		"Name": "vaelys_eclaireuse_de_sangvert",
+		"_source": "res://data/res/pnj/vaelys_eclaireuse_de_sangvert.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "varkos_forge_des_legendes",
+		"display_name": "Varkos, forge des légendes",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 468.5
+		},
+		"zone": "",
+		"source_look": "npc_smith",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Varkos, forge des légendes",
+			"dir": 2,
+			"x": 4624,
+			"y": 14992
+		},
+		"Name": "varkos_forge_des_legendes",
+		"_source": "res://data/res/pnj/varkos_forge_des_legendes.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "varn_le_marchand_de_minerai",
+		"display_name": "Varn le marchand de minerai",
+		"role": "shop",
+		"tile": {
+			"x": 37,
+			"y": 461.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 1184,
+			"y": 14760
+		},
+		"Name": "varn_le_marchand_de_minerai",
+		"_source": "res://data/res/pnj/varn_le_marchand_de_minerai.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "vesh_l_ombre",
+		"display_name": "Vesh l'Ombre",
+		"role": "master",
+		"tile": {
+			"x": 68.5,
+			"y": 53.5
+		},
+		"zone": "",
+		"source_look": "npc_m_dagues",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"style": "dagues",
+			"x": 2192,
+			"y": 1712
+		},
+		"Name": "vesh_l_ombre",
+		"_source": "res://data/res/pnj/vesh_l_ombre.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "vess_cheffe_de_l_archipel",
+		"display_name": "Vess, cheffe de l'archipel",
+		"role": "south",
+		"tile": {
+			"x": 40,
+			"y": 385
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "archipel",
+			"saga": "archipel",
+			"x": 1280,
+			"y": 12320
+		},
+		"Name": "vess_cheffe_de_l_archipel",
+		"_source": "res://data/res/pnj/vess_cheffe_de_l_archipel.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "veyra_chasseuse_de_demons",
+		"display_name": "Veyra, chasseuse de démons",
+		"role": "cahier",
+		"tile": {
+			"x": 144.5,
+			"y": 324.5
+		},
+		"zone": "",
+		"source_look": "npc_m_dagues",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"cahier": "Veyra, chasseuse de démons",
+			"dir": 2,
+			"x": 4624,
+			"y": 10384
+		},
+		"Name": "veyra_chasseuse_de_demons",
+		"_source": "res://data/res/pnj/veyra_chasseuse_de_demons.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "yrsa_dresseuse_de_lynx",
+		"display_name": "Yrsa, dresseuse de lynx",
+		"role": "stable2",
+		"tile": {
+			"x": 206.5,
+			"y": 60.5
+		},
+		"zone": "",
+		"source_look": "npc_relic",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"mounts": [
+				"lynx"
+			],
+			"x": 6608,
+			"y": 1936
+		},
+		"Name": "yrsa_dresseuse_de_lynx",
+		"_source": "res://data/res/pnj/yrsa_dresseuse_de_lynx.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "ysold_gardienne_du_refuge",
+		"display_name": "Ysold, gardienne du refuge",
+		"role": "south",
+		"tile": {
+			"x": 40,
+			"y": 313
+		},
+		"zone": "",
+		"source_look": "npc_guard",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"key": "hurlevents",
+			"saga": "hurlevents",
+			"x": 1280,
+			"y": 10016
+		},
+		"Name": "ysold_gardienne_du_refuge",
+		"_source": "res://data/res/pnj/ysold_gardienne_du_refuge.tres"
+	},
+	{
+		"_type": "NpcData",
+		"id": "zaira_la_marchande",
+		"display_name": "Zaïra la marchande",
+		"role": "shop",
+		"tile": {
+			"x": 110,
+			"y": 36.25
+		},
+		"zone": "",
+		"source_look": "npc_merchant",
+		"dialogues": [],
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"dir": 2,
+			"x": 3520,
+			"y": 1160
+		},
+		"Name": "zaira_la_marchande",
+		"_source": "res://data/res/pnj/zaira_la_marchande.tres"
+	}
+]

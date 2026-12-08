@@ -1,0 +1,356 @@
+{
+ "arc": 9,
+ "titre": "Le reflet qui se brise",
+ "quetes": [
+  {
+   "id": "a9_balises",
+   "titre": "Aelion, gardien du sentier",
+   "donneur": [
+    "Aelion, archéologue"
+   ],
+   "offre": "Une chute de cristaux a déplacé les balises. Des voyageurs s'y sont déjà perdus. Replace-les en suivant les troncs sombres.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      225,
+      170
+     ],
+     "r": 4.0,
+     "texte": "Replacer la première balise"
+    },
+    {
+     "type": "go",
+     "at": [
+      235,
+      190
+     ],
+     "r": 4.0,
+     "texte": "Replacer la deuxième balise"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "oeil_prisme"
+     ],
+     "n": 3,
+     "texte": "Dégager le sentier",
+     "apparition": {
+      "at": [
+       232,
+       185
+      ],
+      "kind": "oeil_prisme"
+     }
+    }
+   ],
+   "source": "Bible 9.06-9.10",
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 35,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a9_reflets",
+   "titre": "Miriel et les souvenirs",
+   "donneur": [
+    "Miriel, gardienne des éclats"
+   ],
+   "offre": "Ces fragments gardent des motifs quand la lumière les traverse. Ce ne sont pas des souvenirs complets.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      240,
+      165
+     ],
+     "r": 4.0,
+     "texte": "Observer l'éclat de la Couronne",
+     "trouve": "Un cristal plus grand que les autres, en forme de pointe brisée. Aelion pense que c'est ici que l'onde de la Couronne d'Aube a frappé, la nuit où la forêt s'est cristallisée.",
+     "lieu": "L'éclat de la Couronne"
+    },
+    {
+     "type": "talk",
+     "cible": "Miriel, gardienne des éclats",
+     "texte": "Revenir voir Miriel",
+     "dialogue": "a9_miriel"
+    }
+   ],
+   "source": "Bible 9.11-9.15 ; lieu jeu3d « L'éclat de la Couronne »",
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 35,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     },
+     {
+      "quest": "a9_balises",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q041",
+   "titre": "Éclats chantants",
+   "donneur": [
+    "Aelion, archéologue"
+   ],
+   "offre": "Les golems de cristal portent des éclats anciens. Brise <b>5</b> golems pour mes recherches.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "golem_cristal"
+     ],
+     "n": 5,
+     "texte": "Les golems de cristal portent des éclats anciens. Brise <b>5</b> golems pour mes recherches.",
+     "apparition": {
+      "at": [
+       250,
+       180
+      ],
+      "kind": "golem_cristal"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1000,
+      "xp": 1500,
+      "items": [
+       [
+        "cristal_magique",
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q041",
+   "arc": 9,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a9_recolteurs",
+   "titre": "Les récolteurs clandestins",
+   "donneur": [
+    "Elyndra, gardienne des maîtrises"
+   ],
+   "offre": "Des cristaux arrachés sans mesure. Certains veulent payer des soins, d'autres revendent. Je veux les quantités exactes.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      255,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Suivre la piste des récolteurs",
+     "trouve": "Des outils, des sacs vides. Certains récolteurs cherchent à payer des soins ; un autre revend.",
+     "lieu": "Suivre la piste des récolteurs"
+    },
+    {
+     "type": "choice",
+     "cible": "Elyndra, gardienne des maîtrises",
+     "cle": "a9_recolteurs",
+     "question": "Comment traiter les récolteurs ?",
+     "options": [
+      [
+       "Les laisser partir avec leurs outils confisqués",
+       "clemence",
+       "Elyndra soupire, mais note les quantités."
+      ],
+      [
+       "Les remettre au village",
+       "village",
+       "Le village jugera. Les soins attendront."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 9.26-9.30",
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 36,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     },
+     {
+      "quest": "a9_reflets",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a9_galerie",
+   "titre": "La galerie des images",
+   "donneur": [
+    "Miriel, gardienne des éclats"
+   ],
+   "offre": "L'épreuve des prismes a ouvert une salle d'archives. Viens, sans rien toucher.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      270,
+      205
+     ],
+     "r": 4.0,
+     "texte": "Passer par le cercle des sylphes (quatre notes)",
+     "trouve": "Des cristaux disposés en spirale. Quand le vent passe, ils jouent une mélodie de quatre notes, toujours la même.",
+     "lieu": "Le cercle des sylphes"
+    },
+    {
+     "type": "go",
+     "at": [
+      262,
+      175
+     ],
+     "r": 4.0,
+     "texte": "Entrer dans la galerie des images",
+     "dialogue": "a9_galerie"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "indice_panneau_deux_puissances"
+    }
+   ],
+   "source": "Bible 9.31-9.45 ; lieu jeu3d « Le cercle des sylphes »",
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 36,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     },
+     {
+      "quest": "a9_recolteurs",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q042",
+   "titre": "Le cœur de la forêt",
+   "donneur": [
+    "Aelion, archéologue"
+   ],
+   "offre": "<b>Lumenor</b>, colosse né de la Couronne brisée, garde l'est de la forêt. Je dois savoir ce qu'il protège.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_cristal"
+     ],
+     "n": 1,
+     "texte": "<b>Lumenor</b>, colosse né de la Couronne brisée, garde l'est de la forêt. Je dois savoir ce qu'il protège."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2300,
+      "xp": 3800,
+      "items": [
+       [
+        "eclat_exception",
+        1
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q042",
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 37,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     },
+     {
+      "quest": "a9_galerie",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a9_depart",
+   "titre": "Départ vers la Jungle Sangvert",
+   "donneur": [
+    "Aelion, archéologue"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Aelion, archéologue",
+     "texte": "Dire au revoir à Aelion",
+     "dialogue": "a9_depart"
+    }
+   ],
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 37,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     },
+     {
+      "quest": "q042",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc09_termine"
+    },
+    {
+     "log": "Arc 9 terminé : Le reflet qui se brise.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 9 terminé — Le reflet qui se brise"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,110 @@
+{
+ "arc": 7,
+ "titre": "Les voix sous les vagues",
+ "dialogues": [
+  {
+   "id": "a7_chant",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un marin",
+     "texte": "Tu l'entends ? Là-bas. Non, là-bas.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un autre marin",
+     "texte": "Ça vient de l'île masquée. Ou de la mer. Ou de nos têtes.",
+     "choix": [
+      {
+       "label": "On change de cap.",
+       "va": "n2"
+      }
+     ]
+    },
+    "n2": {
+     "qui": "Un marin",
+     "texte": "… Il s'est tu. Personne ne peut dire si c'était un appel, la mer, ou une ruse."
+    }
+   },
+   "fonction": "Bible 7.06-7.10."
+  },
+  {
+   "id": "a7_vess",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Vess, cheffe de l'archipel",
+     "texte": "Je ne te demande pas de me raconter ce que tu comptes faire. Raconte-moi ce que tu as déjà fait quand personne ne te regardait.",
+     "choix": [
+      {
+       "label": "J'ai aidé les naufragés de la côte.",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Vess, cheffe de l'archipel",
+     "texte": "Je reconnais les faits. Ça ne garantit pas ma confiance. Une reconnaissance des sentiers submergés, d'abord."
+    }
+   },
+   "fonction": "Réplique repère de Vess (bible) et 7.11-7.15."
+  },
+  {
+   "id": "a7_neroth",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Neroth le pêcheur de perles",
+     "texte": "La mer ne ment pas. C'est nous qui regardons trop vite et qui appelons certitude ce que nous n'avons pas vérifié."
+    }
+   }
+  },
+  {
+   "id": "a7_rescape",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un rescapé",
+     "texte": "Je suis vivant. Ça ne veut pas dire que je vais bien. Laisse-moi un peu de temps avant de me demander d'être reconnaissant."
+    }
+   }
+  },
+  {
+   "id": "a7_conseil",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Vess, cheffe de l'archipel",
+     "texte": "Le manifeste ne correspond pas aux caisses. Les signatures sont effacées par le sel. Je ne nommerai personne sur ce papier.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Neroth le pêcheur de perles",
+     "texte": "Voici les passages sûrs, avec leurs heures de marée. Et là où ma carte n'est plus fiable.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Vess, cheffe de l'archipel",
+     "texte": "Les îles décident elles-mêmes des réparations. Tu n'es pas notre chef. Tu es quelqu'un qui est venu aider."
+    }
+   },
+   "fonction": "Bible 7.46-7.57."
+  }
+ ],
+ "noms": {}
+}

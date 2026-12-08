@@ -1,0 +1,17 @@
+[
+	{
+		"_type": "SpinRules",
+		"rates": {
+			"1": 5,
+			"2": 25,
+			"3": 35,
+			"4": 25,
+			"5": 10
+		},
+		"pity_at": 5,
+		"pity_min_tier": 4,
+		"double_magic_rate": 0.005,
+		"Name": "magic_spin",
+		"_source": "res://data/res/regles/magic_spin.tres"
+	}
+]

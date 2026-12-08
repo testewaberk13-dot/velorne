@@ -1,0 +1,345 @@
+[
+	{
+		"_type": "ItemData",
+		"id": "hid_arc_vent_mort",
+		"display_name": "Arc du Vent Mort",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "arc",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 26,
+		"attack_speed": 1.1,
+		"attack_range": 280,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Les flèches portent le vent : elles traversent et repoussent.",
+		"lore": "Le vent qui tua son archer ne l'a jamais lâché.",
+		"extra": {
+			"acquisition": "Arme cachée : sommet (hurlevents)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "arc"
+		},
+		"Name": "hid_arc_vent_mort",
+		"_source": "res://data/monde/armes_cachees/hid_arc_vent_mort.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "hid_dague_sceaux",
+		"display_name": "Dague des Sceaux Brisés",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "dagues",
+		"rarity": 6,
+		"rank": "A",
+		"price": 0,
+		"base_damage": 20,
+		"attack_speed": 1.6,
+		"attack_range": 26,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Frappes rapides ; chaque cinquième coup brise une résistance élémentaire.",
+		"lore": "Taillée dans l'éclat d'un des sceaux noirs.",
+		"extra": {
+			"acquisition": "Arme cachée : salle_secrete (lave)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "dagues"
+		},
+		"Name": "hid_dague_sceaux",
+		"_source": "res://data/monde/armes_cachees/hid_dague_sceaux.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "hid_egide_palais",
+		"display_name": "Égide du Palais Englouti",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "bouclier",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 16,
+		"attack_speed": 1,
+		"attack_range": 30,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Parade qui renvoie les projectiles ; sous l'eau, crée une bulle d'air brève.",
+		"lore": "Le bouclier de la garde des sirènes, qui reflétait le soleil jusqu'au fond.",
+		"extra": {
+			"acquisition": "Arme cachée : palais_englouti (archipel)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "bouclier"
+		},
+		"Name": "hid_egide_palais",
+		"_source": "res://data/monde/armes_cachees/hid_egide_palais.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "hid_faux_marais",
+		"display_name": "Faux du Marais Oublié",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "faux",
+		"rarity": 6,
+		"rank": "A",
+		"price": 0,
+		"base_damage": 28,
+		"attack_speed": 1,
+		"attack_range": 40,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Fauche en arc large ; les ennemis touchés s'enlisent un instant.",
+		"lore": "La faux du dernier passeur de Grisebrume, engloutie avec son île.",
+		"extra": {
+			"acquisition": "Arme cachée : ile_engloutie (marais)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "faux"
+		},
+		"Name": "hid_faux_marais",
+		"_source": "res://data/monde/armes_cachees/hid_faux_marais.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "hid_lame_maree",
+		"display_name": "Lame de Marée Noire",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "sabre",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 30,
+		"attack_speed": 1.2,
+		"attack_range": 34,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Les coups laissent un sillage d'eau noire qui ralentit ; plus forte sous l'eau.",
+		"lore": "Forgée pour un capitaine qui refusa de quitter son navire. La Brèche l'a gardée.",
+		"extra": {
+			"acquisition": "Arme cachée : la_breche (cote)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "sabre"
+		},
+		"Name": "hid_lame_maree",
+		"_source": "res://data/monde/armes_cachees/hid_lame_maree.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "hid_lance_gardienne",
+		"display_name": "Lance-Gardienne",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "lance",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 32,
+		"attack_speed": 1,
+		"attack_range": 60,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Allonge et garde : repousse les charges ; les loups la craignent.",
+		"lore": "Elle gardait un col avant que la meute ne l'arrache à son porteur.",
+		"extra": {
+			"acquisition": "Arme cachée : taniere_alpha (monts)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "lance"
+		},
+		"Name": "hid_lance_gardienne",
+		"_source": "res://data/monde/armes_cachees/hid_lance_gardienne.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "hid_pioche_eclat",
+		"display_name": "Pioche-Éclat de Mithral",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "masse",
+		"rarity": 6,
+		"rank": "S",
+		"price": 0,
+		"base_damage": 36,
+		"attack_speed": 0.85,
+		"attack_range": 32,
+		"critical_chance": 0.1,
+		"critical_damage": 1.7,
+		"stackable": false,
+		"unique": true,
+		"description": "Brise les parois et les cristaux ; les coups chargés libèrent des éclats de mithral.",
+		"lore": "La pioche du premier contremaître, scellée avec le filon le jour où la mine a chanté trop fort.",
+		"extra": {
+			"acquisition": "Arme cachée : filon_scelle (mines)",
+			"hidden": true,
+			"tradeRules": "bound",
+			"combatStyle": "masse"
+		},
+		"Name": "hid_pioche_eclat",
+		"_source": "res://data/monde/armes_cachees/hid_pioche_eclat.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_arc_vent_mort",
+		"region_id": "hurlevents",
+		"location_id": "sommet",
+		"access_type": "STORM",
+		"required_ability": "",
+		"hint_sources": [
+			"Eirik le colporteur",
+			"inscription au refuge"
+		],
+		"hint_text": "Eirik : au sommet de Hurlevents, quand la tempête hurle, un arc se montre entre les rafales.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 0,
+			"y": 0
+		},
+		"Name": "src_hid_arc_vent_mort",
+		"_source": "res://data/monde/armes_cachees/src_hid_arc_vent_mort.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_dague_sceaux",
+		"region_id": "lave",
+		"location_id": "salle_secrete",
+		"access_type": "PUZZLE",
+		"required_ability": "",
+		"hint_sources": [
+			"Iska, gardienne des cavernes",
+			"inscription : trois leviers"
+		],
+		"hint_text": "Iska : une salle secrète s'ouvre quand on abaisse les trois leviers dans l'ordre des sceaux brisés.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 120,
+			"y": 480
+		},
+		"Name": "src_hid_dague_sceaux",
+		"_source": "res://data/monde/armes_cachees/src_hid_dague_sceaux.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_egide_palais",
+		"region_id": "archipel",
+		"location_id": "palais_englouti",
+		"access_type": "LIGHT_PUZZLE",
+		"required_ability": "plongee",
+		"hint_sources": [
+			"Neroth le pêcheur de perles",
+			"reflets sous la surface"
+		],
+		"hint_text": "Neroth : au Palais Englouti, il faut renvoyer la lumière de miroir en miroir pour ouvrir la salle du trône.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 60,
+			"y": 400
+		},
+		"Name": "src_hid_egide_palais",
+		"_source": "res://data/monde/armes_cachees/src_hid_egide_palais.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_faux_marais",
+		"region_id": "marais",
+		"location_id": "ile_engloutie",
+		"access_type": "NIGHT_TIDE",
+		"required_ability": "",
+		"hint_sources": [
+			"Brin l'alchimiste",
+			"quête « Ce que garde l'île engloutie »"
+		],
+		"hint_text": "Brin : une île sort des eaux à marée basse, la nuit ; une faux y dort.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 0,
+			"y": 0
+		},
+		"Name": "src_hid_faux_marais",
+		"_source": "res://data/monde/armes_cachees/src_hid_faux_marais.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_lame_maree",
+		"region_id": "cote",
+		"location_id": "la_breche",
+		"access_type": "DIVE",
+		"required_ability": "plongee",
+		"hint_sources": [
+			"Corven le marin",
+			"épave visible depuis la surface"
+		],
+		"hint_text": "Corven jure avoir vu briller une lame au fond de la Brèche, là où le courant tire vers le large.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 30,
+			"y": 206
+		},
+		"Name": "src_hid_lame_maree",
+		"_source": "res://data/monde/armes_cachees/src_hid_lame_maree.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_lance_gardienne",
+		"region_id": "monts",
+		"location_id": "taniere_alpha",
+		"access_type": "BOSS_GUARD",
+		"required_ability": "",
+		"hint_sources": [
+			"Dorgan le forgeron",
+			"rumeur des mineurs"
+		],
+		"hint_text": "Dorgan : Gorrak le Hurle-Pierre dort sur une lance qu'il n'a jamais su utiliser.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 0,
+			"y": 0
+		},
+		"Name": "src_hid_lance_gardienne",
+		"_source": "res://data/monde/armes_cachees/src_hid_lance_gardienne.tres"
+	},
+	{
+		"_type": "HiddenWeaponSource",
+		"weapon_id": "hid_pioche_eclat",
+		"region_id": "mines",
+		"location_id": "filon_scelle",
+		"access_type": "WALL_BREAK",
+		"required_ability": "brise_paroi",
+		"hint_sources": [
+			"Brann, contremaître des mines",
+			"inscription : « Ici dort le filon que nul ne doit rouvrir »"
+		],
+		"hint_text": "Brann parle d'un filon scellé derrière une paroi fissurée, au fond de la mine.",
+		"exclude_from_loot": true,
+		"one_per_world": true,
+		"position": {
+			"x": 30,
+			"y": 490
+		},
+		"Name": "src_hid_pioche_eclat",
+		"_source": "res://data/monde/armes_cachees/src_hid_pioche_eclat.tres"
+	}
+]

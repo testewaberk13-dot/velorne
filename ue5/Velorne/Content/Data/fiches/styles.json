@@ -1,0 +1,141 @@
+[
+	{
+		"_type": "WeaponStyleData",
+		"id": "arc",
+		"display_name": "Arc",
+		"combos": [
+			"shoot"
+		],
+		"heavy": "shoot",
+		"arc": 0,
+		"ranged": true,
+		"technique": "pluie_fleches",
+		"description": "Combat à distance, tir chargé perforant.",
+		"extra": {
+			"icon": "Bow"
+		},
+		"Name": "arc",
+		"_source": "res://data/res/styles/arc.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "bouclier",
+		"display_name": "Bouclier",
+		"combos": [
+			"thrust",
+			"slash"
+		],
+		"heavy": "thrust",
+		"arc": 1.1,
+		"ranged": false,
+		"technique": "charge_rempart",
+		"description": "Coups de bouclier, parades renforcées et étourdissements.",
+		"extra": {
+			"guard": 0.15,
+			"icon": "ShieldColored1"
+		},
+		"Name": "bouclier",
+		"_source": "res://data/res/styles/bouclier.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "dagues",
+		"display_name": "Dagues",
+		"combos": [
+			"slash",
+			"thrust",
+			"slash",
+			"thrust"
+		],
+		"heavy": "thrust",
+		"arc": 1.05,
+		"ranged": false,
+		"technique": "danse_lames",
+		"description": "Frappes très rapides, critiques fréquents, esquives économes.",
+		"extra": {
+			"icon": "Dagger"
+		},
+		"Name": "dagues",
+		"_source": "res://data/res/styles/dagues.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "epee",
+		"display_name": "Épée",
+		"combos": [
+			"slash",
+			"backslash",
+			"halfslash"
+		],
+		"heavy": "slash",
+		"arc": 1.15,
+		"ranged": false,
+		"technique": "taille_tournoyante",
+		"description": "Polyvalente : combos en trois coups, peut porter un bouclier en main secondaire.",
+		"extra": {
+			"icon": "SabreSteel",
+			"offhand": "shield"
+		},
+		"Name": "epee",
+		"_source": "res://data/res/styles/epee.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "faux",
+		"display_name": "Faux",
+		"combos": [
+			"slash",
+			"slash"
+		],
+		"heavy": "slash",
+		"arc": 1.75,
+		"ranged": false,
+		"technique": "moisson",
+		"description": "Larges balayages qui touchent tout autour, contrôle de foule.",
+		"extra": {
+			"icon": "Pike"
+		},
+		"Name": "faux",
+		"_source": "res://data/res/styles/faux.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "katana",
+		"display_name": "Sabre / Katana",
+		"combos": [
+			"slash",
+			"slash",
+			"slash"
+		],
+		"heavy": "slash",
+		"arc": 1,
+		"ranged": false,
+		"technique": "iai",
+		"description": "Rapide et précis, techniques de dégainé et déplacements fulgurants.",
+		"extra": {
+			"icon": "Saber"
+		},
+		"Name": "katana",
+		"_source": "res://data/res/styles/katana.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "lance",
+		"display_name": "Lance",
+		"combos": [
+			"thrust",
+			"thrust",
+			"thrust"
+		],
+		"heavy": "thrust",
+		"arc": 0.55,
+		"ranged": false,
+		"technique": "percee",
+		"description": "Grande allonge, estocs perforants en ligne.",
+		"extra": {
+			"icon": "Pike"
+		},
+		"Name": "lance",
+		"_source": "res://data/res/styles/lance.tres"
+	}
+]

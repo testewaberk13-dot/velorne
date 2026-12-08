@@ -1,0 +1,518 @@
+{
+ "arc": 12,
+ "titre": "Le tournoi des peuples libres",
+ "quetes": [
+  {
+   "id": "a12_invitation",
+   "titre": "Le retour des routes",
+   "donneur": [
+    "Samir, intendant des Blés"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Samir, intendant des Blés",
+     "texte": "Recevoir l'invitation de Samir",
+     "dialogue": "a12_samir"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 4,
+     "texte": "Escorter les derniers convois des familles de Nahlia",
+     "apparition": {
+      "at": [
+       120,
+       185
+      ],
+      "kind": "brigand"
+     }
+    }
+   ],
+   "source": "Bible 12.01-12.05",
+   "arc": 12,
+   "runtime": "narr",
+   "niveau": 46,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a12_arene",
+   "titre": "L'Arène des Échos",
+   "donneur": [
+    "Iséria, oracle des défis"
+   ],
+   "offre": "Les règles sont affichées : aucune attaque mortelle dans les épreuves officielles.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Iséria, oracle des défis",
+     "texte": "Écouter les règles d'Iséria",
+     "dialogue": "a12_iseria"
+    },
+    {
+     "type": "go",
+     "at": [
+      146,
+      182
+     ],
+     "r": 4.0,
+     "texte": "Retrouver le rival dans les coulisses",
+     "dialogue": "a12_rival"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_dore"
+     ],
+     "n": 3,
+     "texte": "Qualifications : cibles mobiles et parcours",
+     "apparition": {
+      "at": [
+       150,
+       178
+      ],
+      "kind": "loup_dore"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Iséria, oracle des défis",
+     "cle": "a12_epreuve3",
+     "question": "Troisième épreuve : un concurrent blessé, le chrono qui tourne.",
+     "options": [
+      [
+       "Aider le concurrent",
+       "aider",
+       "Les arbitres notent. Le public aussi."
+      ],
+      [
+       "Courir au chrono",
+       "chrono",
+       "Tu gagnes quelques secondes. Le public murmure."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 12.06-12.20",
+   "arc": 12,
+   "runtime": "narr",
+   "niveau": 46,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     },
+     {
+      "quest": "a12_invitation",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a12_finale",
+   "titre": "La finale interrompue",
+   "donneur": [
+    "Iséria, oracle des défis"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 2,
+     "texte": "Finale contre le rival (manches d'exhibition)",
+     "apparition": {
+      "at": [
+       148,
+       184
+      ],
+      "kind": "brigand"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Iséria, oracle des défis",
+     "texte": "Enquêter dans les coulisses",
+     "dialogue": "a12_fragment"
+    },
+    {
+     "type": "choice",
+     "cible": "Theryn, maître de l'Arène",
+     "cle": "a12_rival_choix",
+     "question": "Le rival veut régler l'affaire par un duel privé contre celui qui a soupçonné un de ses proches.",
+     "options": [
+      [
+       "Le convaincre de préserver les preuves",
+       "preuves",
+       "Il reste. Sa colère aussi."
+      ],
+      [
+       "L'accompagner pour éviter l'escalade",
+       "accompagner",
+       "Le face-à-face s'arrête avant le pire. Les blessures restent."
+      ],
+      [
+       "Le laisser partir",
+       "laisser",
+       "Tu le retrouves plus tard, épuisé. Il avoue avoir parfois confondu reconnaissance et domination."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 12.36-12.50",
+   "arc": 12,
+   "runtime": "narr",
+   "niveau": 47,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     },
+     {
+      "quest": "a12_arene",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a12_cristal",
+   "titre": "La route de la Forêt de Cristal",
+   "donneur": [
+    "Aelion, archéologue"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Aelion, archéologue",
+     "texte": "Montrer les marques à Aelion",
+     "dit": "Les marques de l'atelier correspondent à une méthode de taille. Une méthode, pas un auteur."
+    },
+    {
+     "type": "go",
+     "at": [
+      270,
+      205
+     ],
+     "r": 4.0,
+     "texte": "Écouter les quatre notes du cercle des sylphes",
+     "trouve": "Une note indique que le fragment a été déplacé pour le protéger d'une vibration anormale. Les quatre notes reviennent : leur sens reste ouvert.",
+     "lieu": "Le cercle des sylphes"
+    }
+   ],
+   "source": "Bible 12.51-12.55",
+   "arc": 12,
+   "runtime": "narr",
+   "niveau": 47,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     },
+     {
+      "quest": "a12_finale",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q029",
+   "titre": "Les cols gardés",
+   "donneur": [
+    "Haldor, seigneur de la forteresse"
+   ],
+   "offre": "Les harpies empêchent les mineurs de passer. Abats-en <b>8</b>.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "harpie"
+     ],
+     "n": 8,
+     "texte": "Les harpies empêchent les mineurs de passer. Abats-en <b>8</b>.",
+     "apparition": {
+      "at": [
+       250,
+       240
+      ],
+      "kind": "harpie"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1500,
+      "xp": 2300,
+      "items": [
+       [
+        "acier",
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q029",
+   "arc": 12,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "q032",
+   "titre": "Le péage de fer",
+   "niveau": 38,
+   "donneur": [
+    "Haldor, seigneur de la forteresse"
+   ],
+   "offre": "Un péage à mon nom ? Je n'ai jamais rien réclamé à ceux qui nourrissent ma forteresse. Va au <b>col du péage</b> et ramène-moi ce « Collecteur » — ou ce qu'il en restera.",
+   "contexte": "Un « Collecteur » rançonne les convois au col des Monts de Fer en se réclamant de Haldor.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      236,
+      262
+     ],
+     "r": 4.0,
+     "texte": "Trouver la barrière du col du péage",
+     "trouve": "Derrière la barrière, une montagne de sacs de sel, de blé et de lingots. Un colosse se lève : « Le péage, voyageur. »",
+     "lieu": "Le col du péage"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "collecteur"
+     ],
+     "n": 1,
+     "texte": "Vaincre le Collecteur",
+     "apparition": {
+      "at": [
+       236,
+       262
+      ],
+      "kind": "collecteur"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Haldor, seigneur de la forteresse",
+     "cle": "peage",
+     "question": "Haldor regarde les sacs que tu as rapportés. « Que faisons-nous de tout cela ? »",
+     "options": [
+      [
+       "Tout rendre aux caravanes",
+       "rendre",
+       "Haldor hoche la tête. « Bien. Les routes vivent de confiance. » Kharim, Samir et les convoyeurs récupèrent leur dû, et ton nom fait le tour des relais."
+      ],
+      [
+       "Garder le fer pour la forteresse",
+       "forteresse",
+       "Haldor sourit. « Le fer sera mieux employé ici. » Les caravanes récupèrent le sel et le blé, mais grommellent en voyant les lingots partir vers la forteresse."
+      ],
+      [
+       "Créer un vrai péage, juste, pour entretenir la route",
+       "peage",
+       "Haldor réfléchit longtemps. « Un péage léger, écrit, et qui paie des gardes… Pourquoi pas. » Les marchands paient désormais un peu, mais voyagent en sécurité."
+      ]
+     ],
+     "texte": "Revenir voir Haldor avec les marchandises volées"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 3200,
+      "xp": 7600,
+      "items": [
+       [
+        "mithril",
+        2
+       ]
+      ],
+      "rel": [
+       "Haldor, seigneur de la forteresse",
+       60
+      ],
+      "choice": {
+       "rendre": {
+        "rep": [
+         "pacte",
+         200
+        ],
+        "gold": 600
+       },
+       "forteresse": {
+        "rep": [
+         "artisans",
+         200
+        ],
+        "items": [
+         [
+          "mithril",
+          3
+         ]
+        ]
+       },
+       "peage": {
+        "rep": [
+         "garde",
+         200
+        ],
+        "gold": 1200
+       }
+      }
+     }
+    },
+    {
+     "log": "La route commerciale est rouverte.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "La barrière disparaît. Ton choix change la réputation (Garde des Routes, Cercle des Artisans, Pacte des Peuples Libres).",
+   "source": "jeu3d MISSIONS.q032",
+   "arc": 12,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "q030",
+   "titre": "Le roi de fer",
+   "donneur": [
+    "Haldor, seigneur de la forteresse"
+   ],
+   "offre": "<b>Gorvak</b>, golem-roi, s'est réveillé au fond des forges du sud-est. Arrête-le avant qu'il ne forge une armée.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_monts"
+     ],
+     "n": 1,
+     "texte": "Vaincre Gorvak, golem-roi des forges"
+    },
+    {
+     "type": "talk",
+     "cible": "Haldor, seigneur de la forteresse",
+     "texte": "Rapporter à Haldor",
+     "dit": "Dans son cœur de fer, un sceau noir sert de rivet. Je ne prétends pas connaître les autres sceaux. Le métal a été réparé plusieurs fois : la trace ne dit pas qui l'a posé."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 3200,
+      "xp": 5300,
+      "items": [
+       [
+        "mithril",
+        4
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q030",
+   "arc": 12,
+   "runtime": "narr",
+   "niveau": 48,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     },
+     {
+      "quest": "a12_cristal",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a12_champion",
+   "titre": "Un champion sans couronne",
+   "donneur": [
+    "Iséria, oracle des défis"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Iséria, oracle des défis",
+     "texte": "Revenir aux Plaines d'Or",
+     "dialogue": "a12_champion"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Les peuples dressent une première liste de protecteurs volontaires. Le fragment reste sous garde.",
+     "kind": "histoire"
+    },
+    {
+     "set": "arc12_termine"
+    },
+    {
+     "log": "Arc 12 terminé : Le tournoi des peuples libres.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 12 terminé — Le tournoi des peuples libres"
+    }
+   ],
+   "arc": 12,
+   "runtime": "narr",
+   "niveau": 48,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc11_termine"
+     },
+     {
+      "quest": "q030",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  }
+ ]
+}

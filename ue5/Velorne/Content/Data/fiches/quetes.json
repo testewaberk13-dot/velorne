@@ -1,0 +1,6961 @@
+[
+	{
+		"_type": "QuestData",
+		"id": "d01",
+		"kind": "mission",
+		"arc": "a6",
+		"number": 101,
+		"quest_type": "Donjon",
+		"display_name": "Les Abysses du Silence",
+		"giver": "Orvann, archéologue du temple",
+		"level": 76,
+		"requirement": "",
+		"context": "Sous le Temple Enfoui, un escalier descend vers les Abysses du Silence, où les prêtres d'Aether enfermaient ce qui ne devait jamais être dit.",
+		"trigger": "Orvann a trouvé l'escalier derrière l'autel de l'Oracle.",
+		"intro": "Derrière l'autel de l'Oracle, un escalier. Les textes l'appellent les <b>Abysses du Silence</b>. Quatre salles, une porte qui demande la bonne réponse, et un gardien. Mon ancêtre, Orvann l'Ancien, y est descendu. Il n'est pas remonté.",
+		"goal": "Traverser les Abysses du Silence.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "n_abysses",
+				"targets": [
+					"n_abysses"
+				],
+				"count": 1,
+				"text": "Le silence se referme derrière toi.",
+				"hint": "Descendre l'escalier des Abysses du Silence (au fond du Temple Enfoui)",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "d1_r1",
+				"targets": [
+					"d1_r1"
+				],
+				"count": 1,
+				"text": "Une bouche de pierre murmure, sans son, trois mots : « Avant l'ordre, l'ombre. »",
+				"hint": "Salle 1 : la salle des échos muets",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"abysses1",
+						"Abysses : « Avant l'ordre, l'ombre. »"
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "d1_r2",
+				"targets": [
+					"d1_r2"
+				],
+				"count": 1,
+				"text": "Le nom d'Orvann l'Ancien, seul intact. À côté : « J'ai répondu par la lumière. J'avais tort. »",
+				"hint": "Salle 2 : la galerie des noms",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "riddle",
+				"target": "d1_r3",
+				"targets": [
+					"d1_r3"
+				],
+				"count": 1,
+				"text": "La porte attend. Trois cavités : un soleil, un croissant de lune, un cercle brisé. Laquelle presser ?",
+				"hint": "Salle 3 : ouvrir la porte des trois voix",
+				"choices": [
+					{
+						"key": false,
+						"label": "Le soleil (Aether, la lumière)",
+						"result": "La porte gronde. Des gardiens de pierre se détachent des murs !"
+					},
+					{
+						"key": false,
+						"label": "Le croissant de lune",
+						"result": "Rien ne se passe… puis des gardiens de pierre s'éveillent !"
+					},
+					{
+						"key": true,
+						"label": "Le cercle brisé (Nyx, « avant l'ordre, l'ombre »)",
+						"result": "La porte glisse sans un bruit. Orvann l'Ancien avait choisi la lumière ; toi, tu as écouté les murs."
+					}
+				],
+				"extra": {
+					"fail": {
+						"kind": "gardien_temple",
+						"n": 2
+					},
+					"opts": [
+						[
+							"Le soleil (Aether, la lumière)",
+							false,
+							"La porte gronde. Des gardiens de pierre se détachent des murs !"
+						],
+						[
+							"Le croissant de lune",
+							false,
+							"Rien ne se passe… puis des gardiens de pierre s'éveillent !"
+						],
+						[
+							"Le cercle brisé (Nyx, « avant l'ordre, l'ombre »)",
+							true,
+							"La porte glisse sans un bruit. Orvann l'Ancien avait choisi la lumière ; toi, tu as écouté les murs."
+						]
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "d1_r4",
+				"targets": [
+					"d1_r4"
+				],
+				"count": 1,
+				"text": "La silhouette de pierre lève une lame. Le Gardien du Silence s'éveille.",
+				"hint": "Salle 4 : le sanctuaire du silence",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_silence",
+				"targets": [
+					"gardien_silence"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien du Silence",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_silence",
+						"n": 1,
+						"place": "d1_r4"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Orvann, archéologue du temple",
+				"targets": [
+					"Orvann, archéologue du temple"
+				],
+				"count": 1,
+				"text": "Tu as trouvé son nom… et sa dernière phrase. « J'ai répondu par la lumière. J'avais tort. » Les prêtres d'Aether le savaient donc : Nyx était là avant l'ordre. Aether et Nyx ne sont pas ennemis. Ils sont le début et la suite.",
+				"hint": "Remonter voir Orvann",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les prêtres d'Aether savaient que Nyx précédait l'ordre (fresque des deux puissances).",
+		"events": "Donjon : salles, énigme, gardiens, boss.",
+		"outro": "Orvann connaît enfin le sort de son ancêtre.",
+		"consequences": "Les Abysses sont apaisés.",
+		"link": "Donjon de l'arc 6, mythologie Aether–Nyx (canon : pas d'opposition morale simpliste).",
+		"reward": {
+			"gold": 14000,
+			"items": [
+				[
+					"coeur_eveil",
+					1
+				],
+				[
+					"eclat_exception",
+					2
+				]
+			],
+			"rel": [
+				"Orvann, archéologue du temple",
+				80
+			],
+			"rep": [
+				"archives",
+				300
+			],
+			"xp": 40000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q048')"
+			}
+		},
+		"Name": "d01",
+		"_source": "res://data/res/quetes/missions/d01.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "d02",
+		"kind": "mission",
+		"arc": "a6",
+		"number": 102,
+		"quest_type": "Donjon",
+		"display_name": "Les Ruines d'Aether",
+		"giver": "Eshara, archéologue d'Aether",
+		"level": 60,
+		"requirement": "",
+		"context": "Au cœur des îles flottantes, une cité d'Aether n'a jamais fini de tomber. Eshara veut atteindre sa salle du trône.",
+		"trigger": "Le dernier gardien des îles est tombé : le chemin des ruines est libre.",
+		"intro": "Les <b>Ruines d'Aether</b> ! Parvis, bibliothèque, horloge, salle du trône. Les textes parlent d'une énigme du temps à l'horloge. Ne te trompe pas : l'horloge a des gardiens.",
+		"goal": "Atteindre la salle du trône des Ruines d'Aether.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "d2_r1",
+				"targets": [
+					"d2_r1"
+				],
+				"count": 1,
+				"text": "Les statues montrent toutes le cœur des ruines.",
+				"hint": "Le parvis suspendu",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "d2_r2",
+				"targets": [
+					"d2_r2"
+				],
+				"count": 1,
+				"text": "« La Couronne d'Aube ne fut pas brisée. Elle fut partagée. » La suite parle de quatre aiguilles : l'Aube, l'Ordre, la Rupture, le Renouveau.",
+				"hint": "La bibliothèque renversée",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"couronne_partagee",
+						"Selon les Ruines d'Aether, la Couronne d'Aube fut partagée, pas brisée."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "riddle",
+				"target": "d2_r3",
+				"targets": [
+					"d2_r3"
+				],
+				"count": 1,
+				"text": "Quatre aiguilles portent quatre mots. Dans quel ordre les placer ?",
+				"hint": "L'horloge d'Aether : remettre le temps dans l'ordre de la Création",
+				"choices": [
+					{
+						"key": false,
+						"label": "Ordre → Aube → Rupture → Renouveau",
+						"result": "L'horloge grince. Des gardiens d'Aether surgissent !"
+					},
+					{
+						"key": true,
+						"label": "Aube → Ordre → Rupture → Renouveau",
+						"result": "Les aiguilles s'alignent. Le Premier Souffle, puis l'ordre d'Aether, la rupture de Nyx, et ce qui renaît. L'horloge se remet à battre."
+					},
+					{
+						"key": false,
+						"label": "Rupture → Renouveau → Aube → Ordre",
+						"result": "Le cadran se fend. Des gardiens d'Aether surgissent !"
+					}
+				],
+				"extra": {
+					"fail": {
+						"kind": "gardien_aether",
+						"n": 2
+					},
+					"opts": [
+						[
+							"Ordre → Aube → Rupture → Renouveau",
+							false,
+							"L'horloge grince. Des gardiens d'Aether surgissent !"
+						],
+						[
+							"Aube → Ordre → Rupture → Renouveau",
+							true,
+							"Les aiguilles s'alignent. Le Premier Souffle, puis l'ordre d'Aether, la rupture de Nyx, et ce qui renaît. L'horloge se remet à battre."
+						],
+						[
+							"Rupture → Renouveau → Aube → Ordre",
+							false,
+							"Le cadran se fend. Des gardiens d'Aether surgissent !"
+						]
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "d2_r4",
+				"targets": [
+					"d2_r4"
+				],
+				"count": 1,
+				"text": "La couronne fendue posée sur le trône est un reflet : l'une des parts de la Couronne d'Aube. Son gardien s'éveille.",
+				"hint": "La salle du trône vide",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_trone",
+				"targets": [
+					"gardien_trone"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien du trône",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_trone",
+						"n": 1,
+						"place": "d2_r4"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Eshara, archéologue d'Aether",
+				"targets": [
+					"Eshara, archéologue d'Aether"
+				],
+				"count": 1,
+				"text": "Une part de la Couronne… partagée, pas brisée. Le médaillon de Bérick, la tombe sans nom, la couronne fendue des échos : ce sont peut-être toutes des parts. Et le Sans-Nom les cherche.",
+				"hint": "Revenir voir Eshara",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La Couronne d'Aube a été partagée en plusieurs parts.",
+		"events": "Donjon : salles, énigme, gardiens, boss.",
+		"outro": "Eshara étudie la part de couronne.",
+		"consequences": "Le fil rouge s'élargit : la Couronne partagée.",
+		"link": "Donjon de l'arc 6, relié au fil rouge et au canon de la Couronne d'Aube.",
+		"reward": {
+			"gold": 9000,
+			"items": [
+				[
+					"coeur_eveil",
+					1
+				],
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"rel": [
+				"Eshara, archéologue d'Aether",
+				80
+			],
+			"rep": [
+				"archives",
+				250
+			],
+			"xp": 24000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q044')"
+			}
+		},
+		"Name": "d02",
+		"_source": "res://data/res/quetes/missions/d02.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q001",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 1,
+		"quest_type": "Personnage",
+		"display_name": "Le registre d'Édran",
+		"giver": "edran",
+		"level": 2,
+		"requirement": "",
+		"context": "Les gobelins du camp de l'est ont pillé la maison d'Édran, l'archiviste. Les pages du registre de Brumeval ont été dispersées dans la forêt.",
+		"trigger": "Édran t'interpelle à ton retour au village, une page déchirée à la main.",
+		"intro": "Voyageur ! Pardonne-moi. Les gobelins ont saccagé ma maison. Le <b>registre de Brumeval</b> — deux siècles d'histoire — a été arraché page par page. J'en ai retrouvé une près de la porte. Les autres doivent être dans la forêt : près de l'<b>étang</b>, peut-être au <b>Chêne des serments</b>, ou le long de la <b>route de l'est</b>.",
+		"goal": "Retrouver trois pages du registre dans la forêt.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_etang",
+				"targets": [
+					"p_etang"
+				],
+				"count": 1,
+				"text": "Coincée sous la pierre gravée, une page du registre : « An 187 — Naissance de Néria, fille du fossoyeur. La brume est montée du cimetière cette nuit-là. »",
+				"hint": "Une page près de l'étang, à l'ouest de la forêt",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"brume_187",
+						"Le registre note une brume montée du cimetière à la naissance de Néria (an 187)."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_chene",
+				"targets": [
+					"p_chene"
+				],
+				"count": 1,
+				"text": "Prise dans les rubans, une page : « An 201 — Torven et Liora se promettent l'un à l'autre. Mariage reporté : la brume. »",
+				"hint": "Une page au Chêne des serments, au cœur de la forêt",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"brume_201",
+						"La brume revient régulièrement dans le registre (an 201)."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_borne",
+				"targets": [
+					"p_borne"
+				],
+				"count": 1,
+				"text": "Au pied de la borne, une page piétinée : « An 214 — L'étranger au sceau noir a demandé la route du désert. Nous la lui avons indiquée. Que l'Aube nous pardonne. »",
+				"hint": "Une page près de la borne de la route de l'est",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"etranger",
+						"Un « étranger au sceau noir » est passé par Brumeval en l'an 214, vers le désert."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "edran",
+				"targets": [
+					"edran"
+				],
+				"count": 1,
+				"text": "Trois pages… Et celle-ci — l'étranger au sceau noir. Je l'avais oubliée. Ou j'ai voulu l'oublier. Merci, voyageur. Si tu veux comprendre ce qui arrive à Brumeval, parle à ceux dont les noms sont sur ces pages : <b>Néria</b>, <b>Torven</b>, <b>Liora</b>. Et va voir <b>Maëlys</b> : elle se plaint de ses lanternes.",
+				"hint": "Rapporter les pages à Édran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La brume du cimetière revient depuis des décennies. Un étranger porteur d'un sceau noir est passé par le village en route vers le désert.",
+		"events": "Aucun combat obligatoire ; la forêt reste dangereuse autour des pages.",
+		"outro": "Édran recopie les pages retrouvées dans un nouveau registre.",
+		"consequences": "Édran devient une source d'informations sur l'histoire de Brumeval. Les missions de Maëlys, Torven, Liora et Néria deviennent disponibles.",
+		"link": "Pose le mystère de l'arc : la brume, et l'étranger au sceau noir (lien avec la trame de Malvorak).",
+		"reward": {
+			"gold": 80,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"rel": [
+				"edran",
+				40
+			],
+			"rep": [
+				"archives",
+				50
+			],
+			"xp": 120
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => hasStyleAny(G.player) && G.quests.main >= 1"
+			}
+		},
+		"Name": "q001",
+		"_source": "res://data/res/quetes/missions/q001.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q002",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 2,
+		"quest_type": "Événement",
+		"display_name": "Les lanternes éteintes",
+		"giver": "Maëlys l'artisane",
+		"level": 3,
+		"requirement": "",
+		"context": "Chaque nuit, les lanternes des portes de Brumeval s'éteignent toutes seules. Maëlys, qui les fabrique, est persuadée qu'il ne s'agit pas du vent.",
+		"trigger": "Édran t'a conseillé d'aller voir Maëlys.",
+		"intro": "Mes lanternes sont les meilleures de la région, et pourtant elles s'éteignent. Toutes. Chaque nuit. Va regarder celles des <b>portes du village</b> — nord, ouest et le chemin de l'est. Dis-moi ce que tu vois.",
+		"goal": "Examiner les trois lanternes des portes de Brumeval.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_lant_n",
+				"targets": [
+					"p_lant_n"
+				],
+				"count": 1,
+				"text": "De la poussière grise, froide, au fond du verre.",
+				"hint": "Examiner la lanterne de la porte nord",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"poussiere",
+						"Une poussière grise et froide éteint les lanternes du village."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_lant_o",
+				"targets": [
+					"p_lant_o"
+				],
+				"count": 1,
+				"text": "La même poussière. Elle glisse entre tes doigts comme de la brume.",
+				"hint": "Examiner la lanterne de la porte ouest",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_lant_e",
+				"targets": [
+					"p_lant_e"
+				],
+				"count": 1,
+				"text": "Une traînée de poussière part vers le nord-ouest. Soudain, une lueur pâle s'élève au-dessus du chemin…",
+				"hint": "Examiner la lanterne du chemin de l'est",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "feu_brume",
+				"targets": [
+					"feu_brume"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "Dissiper les feux follets de brume près du chemin de l'est",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "feu_brume",
+						"n": 3,
+						"place": "p_lant_e"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Maëlys l'artisane",
+				"targets": [
+					"Maëlys l'artisane"
+				],
+				"count": 1,
+				"text": "Des feux follets… faits de brume ? Alors ce n'est pas le vent. Ce qui monte du cimetière vient jusqu'ici. Je vais graver des runes sur le verre : Thalor m'a appris. Tiens, prends ceci pour ta peine.",
+				"hint": "Prévenir Maëlys",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La brume du cimetière est assez forte pour éteindre le feu et prendre forme.",
+		"events": "Trois feux follets de brume apparaissent sur le chemin de l'est.",
+		"outro": "Maëlys grave des runes protectrices sur ses lanternes.",
+		"consequences": "Les lanternes de Brumeval restent allumées (les habitants le remarquent). La brume est désormais une menace reconnue.",
+		"link": "La brume n'est plus une rumeur : elle agit et se rapproche du village.",
+		"reward": {
+			"gold": 100,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"rel": [
+				"Maëlys l'artisane",
+				40
+			],
+			"rep": [
+				"artisans",
+				50
+			],
+			"ws": "lanternes",
+			"xp": 160
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q001')"
+			}
+		},
+		"Name": "q002",
+		"_source": "res://data/res/quetes/missions/q002.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q003",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 3,
+		"quest_type": "Mystère",
+		"display_name": "Ce que Torven a vu",
+		"giver": "torven",
+		"level": 4,
+		"requirement": "",
+		"context": "Torven, le bûcheron, a cessé de travailler du jour au lendemain. Il refuse d'expliquer pourquoi.",
+		"trigger": "Son nom figure sur une page du registre. Il accepte de parler à quelqu'un qui n'est pas du village.",
+		"intro": "Tu veux savoir ? Bien. Il y a un mois, je coupais près de la <b>souche noire</b>, entre l'étang et le vieux cimetière. Un homme est sorti de la brume. Il n'avait pas de visage. Il a tracé quelque chose sur l'arbre, puis il m'a regardé — sans yeux, tu comprends ? Je ne retournerai pas là-bas. Toi, peut-être.",
+		"goal": "Trouver la souche noire et découvrir qui est « l'homme sans visage ».",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_souche",
+				"targets": [
+					"p_souche"
+				],
+				"count": 1,
+				"text": "Un cercle brisé, tracé à la cendre. Derrière toi, la brume s'épaissit…",
+				"hint": "Trouver la souche noire, quelque part entre l'étang et le vieux cimetière (au nord-ouest)",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"cercle",
+						"Le symbole du cercle brisé a été tracé sur la souche noire."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "sans_visage",
+				"targets": [
+					"sans_visage"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Affronter l'homme sans visage",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "sans_visage",
+						"n": 1,
+						"place": "p_souche"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "torven",
+				"targets": [
+					"torven"
+				],
+				"count": 1,
+				"text": "Il s'est dissous en brume quand tu l'as frappé ? Et il a laissé ça — un éclat de cire noire. Ce cercle brisé… Grakhul portait le même sur son bouclier. Peut-être que je retournerai couper du bois, finalement. Liora va être contente.",
+				"hint": "Raconter à Torven ce que tu as trouvé",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "L'homme sans visage est une forme de brume qui porte le symbole du cercle brisé, comme Grakhul.",
+		"events": "L'homme sans visage apparaît quand on examine la souche.",
+		"outro": "Torven reprend courage.",
+		"consequences": "La souche noire change d'aspect (le symbole est effacé). Torven pourra retourner travailler.",
+		"link": "Relie la brume au cercle brisé, et donc aux porteurs du sceau noir.",
+		"reward": {
+			"gold": 120,
+			"items": [
+				[
+					"sceau_lame",
+					1
+				]
+			],
+			"rel": [
+				"torven",
+				50
+			],
+			"rep": [
+				"garde",
+				40
+			],
+			"xp": 220
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q001')"
+			}
+		},
+		"Name": "q003",
+		"_source": "res://data/res/quetes/missions/q003.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q004",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 4,
+		"quest_type": "Région",
+		"display_name": "La source amère",
+		"giver": "liora",
+		"level": 4,
+		"requirement": "",
+		"context": "Les remèdes de Liora perdent leur effet : l'eau de la source de la forêt a pris un goût de cendre.",
+		"trigger": "Liora te reconnaît : « C'est toi qui as retrouvé les pages d'Édran ? »",
+		"intro": "L'eau de la <b>source de la forêt</b>, près de l'étang, s'est gâtée. Mes remèdes ne valent plus rien. Va voir ce qui se passe là-bas, et rapporte-moi <b>3 herbes médicinales</b> saines : j'en ferai un remède pour l'eau.",
+		"goal": "Examiner la source et rapporter trois herbes médicinales.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_source",
+				"targets": [
+					"p_source"
+				],
+				"count": 1,
+				"text": "L'eau a un reflet gris. Des gelées s'agitent dans les flaques autour.",
+				"hint": "Examiner la source, au sud-ouest de l'étang",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"source",
+						"La brume a gâté la source de la forêt."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gelee_brume",
+				"targets": [
+					"gelee_brume"
+				],
+				"count": 4,
+				"text": "",
+				"hint": "Éliminer les gelées corrompues autour de la source",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gelee_brume",
+						"n": 4,
+						"place": "p_source"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "herbe",
+				"targets": [
+					"herbe"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "Réunir 3 herbes médicinales (touffes brillantes de la forêt)",
+				"choices": [],
+				"extra": {
+					"take": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "liora",
+				"targets": [
+					"liora"
+				],
+				"count": 1,
+				"text": "Elles sont parfaites. Je vais préparer le remède et le verser moi-même dans la source. Torven m'accompagnera… s'il ose. Prends ces potions : elles sont faites avec l'eau d'avant.",
+				"hint": "Apporter les herbes à Liora",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La brume gâte l'eau et corrompt les créatures.",
+		"events": "Des gelées corrompues sortent des flaques grises.",
+		"outro": "Liora purifie la source.",
+		"consequences": "La source redevient claire (texte du lieu modifié). Les remèdes de Liora retrouvent leur efficacité.",
+		"link": "Montre que la brume abîme la forêt elle-même, pas seulement le village.",
+		"reward": {
+			"gold": 120,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"rel": [
+				"liora",
+				50
+			],
+			"rep": [
+				"vivant",
+				60
+			],
+			"ws": "source",
+			"xp": 220
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q001')"
+			}
+		},
+		"Name": "q004",
+		"_source": "res://data/res/quetes/missions/q004.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q005",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 5,
+		"quest_type": "Choix",
+		"display_name": "Le coffre de Bérick",
+		"giver": "berick",
+		"level": 5,
+		"requirement": "",
+		"context": "Bérick, un marchand ambulant, a été dépouillé par les gobelins du camp de l'est. Il a tout perdu, sauf un secret : son coffre contient plus que des marchandises.",
+		"trigger": "Bérick fait les cent pas à la sortie sud du village.",
+		"intro": "Les gobelins du <b>camp de l'est</b> ont pris mon coffre. Tout ce que j'ai. Rapporte-le-moi et je te donnerai une part. Il est frappé d'un « B. », tu ne peux pas le manquer.",
+		"goal": "Récupérer le coffre de Bérick au camp gobelin.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_coffre",
+				"targets": [
+					"p_coffre"
+				],
+				"count": 1,
+				"text": "Le coffre est intact. Il est lourd : de l'or, des étoffes… et, dans un double fond, un médaillon d'argent gravé d'une couronne fendue.",
+				"hint": "Trouver le coffre de Bérick au camp gobelin, à l'est de la forêt",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"medaillon",
+						"Bérick possède un médaillon gravé de la même couronne fendue que la tombe sans nom."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "choice",
+				"target": "berick",
+				"targets": [
+					"berick"
+				],
+				"count": 1,
+				"text": "Tu tends le coffre à Bérick. Ses yeux tombent tout de suite sur le double fond. « Tu… tu as vu le médaillon ? »",
+				"hint": "Rapporter le coffre à Bérick",
+				"choices": [
+					{
+						"key": "rendu",
+						"label": "Tout lui rendre, médaillon compris",
+						"result": "Bérick serre le médaillon contre lui. « Il était à ma mère. Elle disait que notre famille gardait quelque chose, autrefois. Je n'ai jamais su quoi. » Il insiste pour te donner ta part, et un peu plus."
+					},
+					{
+						"key": "part",
+						"label": "Garder une part de l'or, comme convenu",
+						"result": "Bérick compte ta part sans un mot, puis glisse le médaillon dans sa chemise. « Nous sommes quittes. » Il ne te regarde plus tout à fait de la même façon."
+					},
+					{
+						"key": "question",
+						"label": "Lui demander d'où vient le médaillon",
+						"result": "Bérick hésite, puis soupire. « De ma mère. Elle venait d'une famille de gardiens, à Brumeval. Gardiens de quoi ? Elle parlait d'une tombe. » Il te laisse le choix de ta récompense, et te remercie de ta franchise."
+					}
+				],
+				"extra": {
+					"key": "berick",
+					"opts": [
+						[
+							"Tout lui rendre, médaillon compris",
+							"rendu",
+							"Bérick serre le médaillon contre lui. « Il était à ma mère. Elle disait que notre famille gardait quelque chose, autrefois. Je n'ai jamais su quoi. » Il insiste pour te donner ta part, et un peu plus."
+						],
+						[
+							"Garder une part de l'or, comme convenu",
+							"part",
+							"Bérick compte ta part sans un mot, puis glisse le médaillon dans sa chemise. « Nous sommes quittes. » Il ne te regarde plus tout à fait de la même façon."
+						],
+						[
+							"Lui demander d'où vient le médaillon",
+							"question",
+							"Bérick hésite, puis soupire. « De ma mère. Elle venait d'une famille de gardiens, à Brumeval. Gardiens de quoi ? Elle parlait d'une tombe. » Il te laisse le choix de ta récompense, et te remercie de ta franchise."
+						]
+					]
+				}
+			}
+		],
+		"discoveries": "La famille de Bérick gardait autrefois une tombe à Brumeval — sans doute la tombe sans nom.",
+		"events": "Le camp gobelin reste peuplé : il faut s'y frayer un chemin.",
+		"outro": "Bérick reprend la route vers le désert.",
+		"consequences": "Bérick quitte Brumeval et réapparaît au camp d'Arkhan. Sa relation avec toi dépend de ton choix.",
+		"link": "Le médaillon relie la tombe sans nom à une famille de gardiens.",
+		"reward": {
+			"choice": {
+				"part": {
+					"gold": 260,
+					"rel": [
+						"berick",
+						10
+					]
+				},
+				"question": {
+					"gold": 180,
+					"items": [
+						[
+							"chronique",
+							1
+						]
+					],
+					"rel": [
+						"berick",
+						60
+					]
+				},
+				"rendu": {
+					"gold": 120,
+					"items": [
+						[
+							"eclat_exception",
+							1
+						]
+					],
+					"rel": [
+						"berick",
+						80
+					]
+				}
+			},
+			"gold": 150,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"rep": [
+				"garde",
+				40
+			],
+			"xp": 240
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q001')"
+			}
+		},
+		"Name": "q005",
+		"_source": "res://data/res/quetes/missions/q005.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q006",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 6,
+		"quest_type": "Lieu",
+		"display_name": "Les noms du cimetière",
+		"giver": "neria",
+		"level": 6,
+		"requirement": "",
+		"context": "Néria est la fille du fossoyeur qui entretenait le cimetière oublié. Depuis que les squelettes l'occupent, elle ne peut plus y aller.",
+		"trigger": "Néria a entendu parler du cercle brisé. Elle pense savoir où chercher.",
+		"intro": "Le cercle brisé… mon père en parlait, à la fin. Il disait que le cimetière <b>garde la mémoire</b> de ce qui s'est passé. Va lire la <b>tombe sans nom</b>, la <b>stèle de l'Éclipse</b> et l'<b>ossuaire</b>. Puis reviens me dire ce qu'ils racontent.",
+		"goal": "Lire trois lieux du cimetière oublié.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_tombe",
+				"targets": [
+					"p_tombe"
+				],
+				"count": 1,
+				"text": "La couronne fendue, la même que sur le médaillon de Bérick.",
+				"hint": "Lire la tombe sans nom, au fond du cimetière (nord-ouest)",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"tombe",
+						"La tombe sans nom porte une couronne fendue."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_stele",
+				"targets": [
+					"p_stele"
+				],
+				"count": 1,
+				"text": "La stèle parle des Cent Nuits — l'Éclipse, quand le soleil a disparu.",
+				"hint": "Lire la stèle de l'Éclipse",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_ossuaire",
+				"targets": [
+					"p_ossuaire"
+				],
+				"count": 1,
+				"text": "« Le roi est tombé ici. Le souffle est resté. »",
+				"hint": "Lire l'inscription de l'ossuaire",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"souffle",
+						"Aldaran est tombé au cimetière, et « le souffle est resté »."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "neria",
+				"targets": [
+					"neria"
+				],
+				"count": 1,
+				"text": "« Le souffle est resté »… Le roi Aldaran est mort ici, à Brumeval. Et ce qui l'a tué n'est jamais vraiment parti. La brume, c'est ça : un reste de Nyx, accroché à l'endroit où le roi est tombé. Il faut en parler à <b>Selyne</b>. Elle seule sait comment on apaise un souffle.",
+				"hint": "Revenir voir Néria",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La brume serait un souffle de Nyx resté là où Aldaran est tombé.",
+		"events": "Le cimetière est infesté de squelettes.",
+		"outro": "Néria comprend enfin les dernières paroles de son père.",
+		"consequences": "Néria t'oriente vers Selyne. Séraphine réagit si tu as déjà apaisé le Spectre du dernier roi.",
+		"link": "Révélation centrale de l'arc : l'origine de la brume.",
+		"reward": {
+			"gold": 160,
+			"items": [
+				[
+					"chronique",
+					1
+				]
+			],
+			"rel": [
+				"neria",
+				60
+			],
+			"rep": [
+				"archives",
+				60
+			],
+			"xp": 300
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q003')"
+			}
+		},
+		"Name": "q006",
+		"_source": "res://data/res/quetes/missions/q006.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q007",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 7,
+		"quest_type": "Secret",
+		"display_name": "La page manquante d'Orlan",
+		"giver": "orlan",
+		"level": 5,
+		"requirement": "",
+		"context": "Orlan, ancien cartographe, n'a jamais terminé sa carte de la forêt : un lieu dont il a entendu parler n'y figure pas.",
+		"trigger": "Orlan remarque que tu explores beaucoup.",
+		"intro": "Les Cartographes de l'Aube notaient tout. Sauf un endroit : le <b>Puits d'Aube</b>. Je n'ai jamais su où il était. Je sais seulement ce que disait mon maître : « Au bout du monde connu de la forêt, là où le soleil se lève le premier. » Trouve-le. Je ne peux pas te dire mieux.",
+		"goal": "Trouver le Puits d'Aube, sans autre indication que l'énigme d'Orlan.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "p_puits",
+				"targets": [
+					"p_puits"
+				],
+				"count": 1,
+				"text": "Le Puits d'Aube existe vraiment.",
+				"hint": "« Là où le soleil se lève le premier », au bout du monde connu de la forêt",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "orlan",
+				"targets": [
+					"orlan"
+				],
+				"count": 1,
+				"text": "Au nord-est, tout au bout… Bien sûr. Le soleil se lève à l'est, et le nord-est est le premier coin de forêt qu'il touche. Je vais enfin pouvoir finir ma carte. Les Cartographes de l'Aube sauront ton nom.",
+				"hint": "Raconter ta découverte à Orlan",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les Cartographes de l'Aube avaient un lieu secret dans la forêt.",
+		"events": "Aucun marqueur : seule l'énigme guide le joueur.",
+		"outro": "Orlan complète sa carte.",
+		"consequences": "Les Cartographes de l'Aube te remarquent (réputation).",
+		"link": "Mission secrète : récompense la curiosité et l'exploration libre.",
+		"reward": {
+			"gold": 140,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"rel": [
+				"orlan",
+				60
+			],
+			"rep": [
+				"cartographes",
+				80
+			],
+			"xp": 260
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q001')"
+			}
+		},
+		"Name": "q007",
+		"_source": "res://data/res/quetes/missions/q007.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q008",
+		"kind": "mission",
+		"arc": "a1",
+		"number": 8,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le souffle du roi",
+		"giver": "selyne",
+		"level": 7,
+		"requirement": "",
+		"context": "La brume est un souffle de Nyx resté là où Aldaran est tombé. Les sceaux noirs l'ont réveillé.",
+		"trigger": "Néria t'envoie voir Selyne, la vieille voyante.",
+		"intro": "Je t'attendais. Ne fais pas cette tête : je vois des choses. Le souffle qui monte du cimetière s'est réveillé le jour où le premier sceau noir a traversé la forêt. Va au <b>cercle de la brume</b>, au cœur du cimetière. Ce qui s'y cache prendra forme. Bats-le, et le souffle s'apaisera — pour un temps.",
+		"goal": "Affronter ce qui se cache dans le cercle de la brume.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_cercle",
+				"targets": [
+					"p_cercle"
+				],
+				"count": 1,
+				"text": "Les pierres se mettent à vibrer. La brume se rassemble, prend la forme d'un chevalier sans visage, une couronne brisée sur la tête…",
+				"hint": "Entrer dans le cercle de la brume, au cœur du cimetière",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "echo_brume",
+				"targets": [
+					"echo_brume"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre l'Écho de la Brume",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "echo_brume",
+						"n": 1,
+						"place": "p_cercle"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "selyne",
+				"targets": [
+					"selyne"
+				],
+				"count": 1,
+				"text": "C'est fini. Pour Brumeval, du moins. Ce que tu as vaincu n'était qu'un écho : la peur qu'a laissée la mort d'Aldaran, nourrie par Nyx. Tant que les sceaux noirs existeront, d'autres échos s'éveilleront ailleurs. Aux Hurlevents, une femme nommée <b>Ysold</b> veille sur ce genre de choses. Le jour où tu iras là-bas, dis-lui que Selyne t'envoie.",
+				"hint": "Revenir voir Selyne",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les sceaux noirs réveillent les souffles de Nyx laissés dans le monde.",
+		"events": "Combat scénarisé contre l'Écho de la Brume.",
+		"outro": "La brume quitte Brumeval. Le village change.",
+		"consequences": "Plus de brume au cimetière ; les habitants réagissent ; titre « le Veilleur de Brumeval » ; l'arc des Quatre Veilleurs est annoncé (Ysold).",
+		"link": "Conclusion de l'arc 1 et ouverture vers l'arc 2 (Les Quatre Veilleurs).",
+		"reward": {
+			"gold": 300,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				],
+				[
+					"potion",
+					3
+				]
+			],
+			"rel": [
+				"selyne",
+				80
+			],
+			"rep": [
+				"voile",
+				100
+			],
+			"ws": "brume_apaisee",
+			"xp": 600
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q006') && narrDone('q002') && narrDone('q004')"
+			}
+		},
+		"Name": "q008",
+		"_source": "res://data/res/quetes/missions/q008.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q011",
+		"kind": "mission",
+		"arc": "a2",
+		"number": 11,
+		"quest_type": "Personnage",
+		"display_name": "Le message de Selyne",
+		"giver": "Ysold, gardienne du refuge",
+		"level": 14,
+		"requirement": "",
+		"context": "Selyne a envoyé le héros aux Hurlevents. Ysold y garde le premier des quatre lieux où un souffle de Nyx s'est accroché au monde.",
+		"trigger": "Ysold reconnaît le nom de Selyne.",
+		"intro": "Les Quatre Veilleurs. C'est ainsi que les anciens nous appelaient : quatre gardiennes, quatre lieux où Nyx a laissé un souffle. Moi, le vent. <b>Orélia</b>, les cimes. <b>Morwen</b>, le Voile. <b>Iska</b>, le cœur de la montagne. Si l'écho de Brumeval s'est réveillé, les autres aussi. Commence par Orélia, aux Pics de Givrenuit : elle te parlera de la sentinelle prise dans la glace.",
+		"goal": "Rejoindre Orélia et retrouver la sentinelle prise dans la glace.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Orélia, veilleuse des cimes",
+				"targets": [
+					"Orélia, veilleuse des cimes"
+				],
+				"count": 1,
+				"text": "Ysold t'envoie ? Alors c'est grave. Il y a, au nord-est des cimes, un soldat de la Couronne d'Aube pris dans la glace depuis l'Éclipse. Il montre le sud du doigt. Va le voir : ce qu'il montre a changé.",
+				"hint": "Parler à Orélia, au village des Pics de Givrenuit",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_glace",
+				"targets": [
+					"p_glace"
+				],
+				"count": 1,
+				"text": "La main tendue de la sentinelle ne montre plus le sud : elle montre le sommet, au nord.",
+				"hint": "Trouver la sentinelle prise dans la glace, tout au nord-est des cimes",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"sentinelle",
+						"La sentinelle de la Couronne d'Aube montre désormais le sommet des cimes."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Orélia, veilleuse des cimes",
+				"targets": [
+					"Orélia, veilleuse des cimes"
+				],
+				"count": 1,
+				"text": "Le sommet… Le belvédère. C'est là que le souffle des cimes dort. S'il s'est éveillé, il faudra le faire taire.",
+				"hint": "Revenir voir Orélia",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les quatre Veilleuses existent et se connaissent ; la sentinelle des cimes « montre » le souffle.",
+		"events": "Aucun combat obligatoire.",
+		"outro": "Orélia accepte de guider le héros jusqu'au belvédère.",
+		"consequences": "Orélia propose « L'écho des cimes ».",
+		"link": "Ouvre l'arc des Quatre Veilleurs.",
+		"reward": {
+			"gold": 600,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"rel": [
+				"Ysold, gardienne du refuge",
+				50
+			],
+			"rep": [
+				"voile",
+				60
+			],
+			"xp": 1800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q008')"
+			}
+		},
+		"Name": "q011",
+		"_source": "res://data/res/quetes/missions/q011.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q012",
+		"kind": "mission",
+		"arc": "a2",
+		"number": 12,
+		"quest_type": "Lieu",
+		"display_name": "L'écho des cimes",
+		"giver": "Orélia, veilleuse des cimes",
+		"level": 16,
+		"requirement": "",
+		"context": "Un souffle de Nyx dort au belvédère des cimes, au-dessus du village d'Orélia.",
+		"trigger": "Orélia a compris ce que montrait la sentinelle.",
+		"intro": "Le <b>belvédère</b> est au nord des cimes, sur le promontoire le plus haut. Quand tu y seras, l'écho prendra forme — comme à Brumeval. Couvre-toi. Le froid de là-haut n'est pas seulement le froid.",
+		"goal": "Faire taire l'écho du belvédère des cimes.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_cime",
+				"targets": [
+					"p_cime"
+				],
+				"count": 1,
+				"text": "Le cercle de neige se soulève. Une silhouette de givre se dresse, couronne brisée sur la tête…",
+				"hint": "Atteindre le belvédère, au nord des cimes",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "echo_givre",
+				"targets": [
+					"echo_givre"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre l'Écho du givre",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "echo_givre",
+						"n": 1,
+						"place": "p_cime"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Orélia, veilleuse des cimes",
+				"targets": [
+					"Orélia, veilleuse des cimes"
+				],
+				"count": 1,
+				"text": "Il portait la couronne fendue ? Alors ce n'est pas un hasard. Quelqu'un réveille les échos, un par un, et signe son travail. Morwen, dans la Vallée des Ombres, en saura plus. Elle garde des noms que nous avons oubliés.",
+				"hint": "Revenir voir Orélia",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les échos portent tous la couronne fendue : quelqu'un les réveille volontairement.",
+		"events": "Combat contre l'Écho du givre.",
+		"outro": "Le vent des cimes se calme.",
+		"consequences": "Le belvédère change d'aspect. Morwen devient l'étape suivante (niveau 40 conseillé).",
+		"link": "Deuxième Veilleuse ; le mystère de la couronne fendue s'étend.",
+		"reward": {
+			"gold": 900,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"rel": [
+				"Orélia, veilleuse des cimes",
+				70
+			],
+			"rep": [
+				"pacte",
+				80
+			],
+			"ws": "cimes_apaisees",
+			"xp": 2600
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q011')"
+			}
+		},
+		"Name": "q012",
+		"_source": "res://data/res/quetes/missions/q012.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q013",
+		"kind": "mission",
+		"arc": "a2",
+		"number": 13,
+		"quest_type": "Mystère",
+		"display_name": "Les noms sur la borne",
+		"giver": "Morwen, veilleuse du Voile",
+		"level": 46,
+		"requirement": "",
+		"context": "Morwen garde la Vallée des Ombres, la cicatrice laissée par Nyx. Sur la borne du Voile sont gravés les noms de ceux qui l'ont franchie.",
+		"trigger": "Orélia t'a envoyé vers Morwen.",
+		"intro": "Une couronne fendue ? Je connais ce signe. Va lire les noms sur la <b>borne du Voile</b>, puis cherche l'<b>autel renversé</b>, au fond de la vallée, vers le sud-est. Ensuite, reviens.",
+		"goal": "Lire la borne du Voile et trouver l'autel renversé.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_voile",
+				"targets": [
+					"p_voile"
+				],
+				"count": 1,
+				"text": "Parmi les noms, un seul a été gratté au couteau — comme le mot « Arkhan » sur la borne de Brumeval.",
+				"hint": "Lire la borne du Voile, à l'ouest de la vallée",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"nom_gratte",
+						"Un nom a été effacé de la borne du Voile, de la même façon que sur la borne de Brumeval."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_autel_nyx",
+				"targets": [
+					"p_autel_nyx"
+				],
+				"count": 1,
+				"text": "Sous l'autel, une empreinte de sceau noir dans la cire, encore fraîche.",
+				"hint": "Trouver l'autel renversé, au fond de la vallée (sud-est)",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"autel",
+						"Un sceau noir a été apposé récemment sur l'autel renversé de la Vallée des Ombres."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Morwen, veilleuse du Voile",
+				"targets": [
+					"Morwen, veilleuse du Voile"
+				],
+				"count": 1,
+				"text": "Une empreinte fraîche… Celui qui porte les sceaux est passé ici. Avant de le suivre, il faut faire taire ce que son passage a réveillé. Prépare-toi.",
+				"hint": "Revenir voir Morwen",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le porteur des sceaux noirs efface les noms et laisse son sceau sur les lieux qu'il réveille.",
+		"events": "La vallée est dangereuse.",
+		"outro": "Morwen décide d'agir.",
+		"consequences": "Ouvre « Ce qui reste de l'Éclipse ».",
+		"link": "Relie le porteur des sceaux à l'« étranger au sceau noir » du registre de Brumeval.",
+		"reward": {
+			"gold": 2400,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"rel": [
+				"Morwen, veilleuse du Voile",
+				60
+			],
+			"rep": [
+				"voile",
+				120
+			],
+			"xp": 6000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q012') && G.player.lvl >= 40"
+			}
+		},
+		"Name": "q013",
+		"_source": "res://data/res/quetes/missions/q013.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q014",
+		"kind": "mission",
+		"arc": "a2",
+		"number": 14,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Ce qui reste de l'Éclipse",
+		"giver": "Morwen, veilleuse du Voile",
+		"level": 48,
+		"requirement": "",
+		"context": "L'autel renversé est le lieu où l'Éclipse des Cent Nuits a commencé. Un écho y attend.",
+		"trigger": "Morwen te charge de faire taire l'écho de l'autel.",
+		"intro": "Retourne à l'<b>autel renversé</b>. L'écho de l'Éclipse s'y lèvera. Il est plus fort que ceux que tu as vus : c'est ici que tout a commencé.",
+		"goal": "Vaincre l'écho de l'Éclipse.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "echo_ombre",
+				"targets": [
+					"echo_ombre"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre l'Écho de l'Éclipse, à l'autel renversé",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "echo_ombre",
+						"n": 1,
+						"place": "p_autel_nyx"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Morwen, veilleuse du Voile",
+				"targets": [
+					"Morwen, veilleuse du Voile"
+				],
+				"count": 1,
+				"text": "La vallée respire. Pour la première fois depuis mille ans, la borne ne murmure plus. Il reste Iska, sous la terre, dans les Cavernes de Lave. Le dernier souffle est le plus profond.",
+				"hint": "Revenir voir Morwen",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "L'Éclipse des Cent Nuits a laissé l'écho le plus puissant.",
+		"events": "Combat contre l'Écho de l'Éclipse.",
+		"outro": "La Vallée des Ombres s'apaise un peu.",
+		"consequences": "Iska devient l'étape suivante (niveau 66 conseillé).",
+		"link": "Troisième Veilleuse.",
+		"reward": {
+			"gold": 4200,
+			"items": [
+				[
+					"mithril",
+					2
+				]
+			],
+			"rel": [
+				"Morwen, veilleuse du Voile",
+				80
+			],
+			"rep": [
+				"voile",
+				150
+			],
+			"ws": "voile_apaise",
+			"xp": 9000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q013')"
+			}
+		},
+		"Name": "q014",
+		"_source": "res://data/res/quetes/missions/q014.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q015",
+		"kind": "mission",
+		"arc": "a2",
+		"number": 15,
+		"quest_type": "Région",
+		"display_name": "Le cœur qui bat trop vite",
+		"giver": "Iska, gardienne des cavernes",
+		"level": 70,
+		"requirement": "",
+		"context": "Iska garde le cœur battant de la montagne. Depuis peu, il bat trop vite, et des braises vivantes en sortent.",
+		"trigger": "Morwen t'a envoyé vers Iska.",
+		"intro": "Tu sens la chaleur ? Le <b>cœur battant</b> s'emballe. Des braises vivantes en sortent et brûlent mes galeries. Calme-les, et regarde le cœur de près : quelque chose le pousse.",
+		"goal": "Examiner le cœur battant et éteindre les braises vivantes.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_coeur",
+				"targets": [
+					"p_coeur"
+				],
+				"count": 1,
+				"text": "Une coulée de cire noire fige une veine du cœur. Des braises s'en détachent.",
+				"hint": "Examiner le cœur battant des Cavernes de Lave",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"coeur",
+						"Un sceau noir accélère le cœur de la montagne."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "braise_vive",
+				"targets": [
+					"braise_vive"
+				],
+				"count": 4,
+				"text": "",
+				"hint": "Éteindre les braises vivantes",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "braise_vive",
+						"n": 4,
+						"place": "p_coeur"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Iska, gardienne des cavernes",
+				"targets": [
+					"Iska, gardienne des cavernes"
+				],
+				"count": 1,
+				"text": "Le cœur ralentit. Mais le sceau n'était qu'une goutte : la source est plus bas, à la <b>fournaise endormie</b>, à l'ouest des cavernes. C'est là que dort le dernier souffle.",
+				"hint": "Revenir voir Iska",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le porteur des sceaux a scellé le cœur de la montagne.",
+		"events": "Des braises vivantes jaillissent du cœur.",
+		"outro": "Le cœur de la montagne retrouve son rythme.",
+		"consequences": "Ouvre « Le dernier Veilleur ».",
+		"link": "Quatrième Veilleuse.",
+		"reward": {
+			"gold": 5200,
+			"items": [
+				[
+					"mithril",
+					3
+				]
+			],
+			"rel": [
+				"Iska, gardienne des cavernes",
+				60
+			],
+			"rep": [
+				"cendre",
+				120
+			],
+			"xp": 12000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q014') && G.player.lvl >= 66"
+			}
+		},
+		"Name": "q015",
+		"_source": "res://data/res/quetes/missions/q015.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q016",
+		"kind": "mission",
+		"arc": "a2",
+		"number": 16,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le dernier Veilleur",
+		"giver": "Iska, gardienne des cavernes",
+		"level": 74,
+		"requirement": "",
+		"context": "Le dernier souffle de Nyx dort à la fournaise endormie, sous les îles d'Aether.",
+		"trigger": "Iska sait où se trouve le dernier écho.",
+		"intro": "Va à la <b>fournaise endormie</b>. L'écho qui s'y lèvera porte la couronne fendue, comme les autres. Quand il sera tombé, retourne voir Ysold : c'est elle qui a commencé, c'est à elle de finir.",
+		"goal": "Vaincre l'écho de la fournaise, puis retourner voir Ysold.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_fournaise",
+				"targets": [
+					"p_fournaise"
+				],
+				"count": 1,
+				"text": "L'obsidienne se fissure. Un colosse de magma se dresse, une couronne brisée enfoncée dans le crâne.",
+				"hint": "Trouver la fournaise endormie, à l'ouest des Cavernes de Lave",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "echo_magma",
+				"targets": [
+					"echo_magma"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre l'Écho de la fournaise",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "echo_magma",
+						"n": 1,
+						"place": "p_fournaise"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Ysold, gardienne du refuge",
+				"targets": [
+					"Ysold, gardienne du refuge"
+				],
+				"count": 1,
+				"text": "Les quatre souffles se taisent. Le vent, les cimes, le Voile, la montagne… Tu as fait ce que quatre Veilleuses n'ont pas pu faire en mille ans. Mais écoute-moi bien : celui qui les a réveillés porte encore ses sceaux. Il efface son nom partout où il passe. Un jour, tu le trouveras. Ce jour-là, souviens-toi de Brumeval.",
+				"hint": "Retourner voir Ysold, au Refuge des Vents",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les quatre souffles sont apaisés ; le porteur des sceaux reste libre.",
+		"events": "Combat contre l'Écho de la fournaise.",
+		"outro": "Les Quatre Veilleuses se réunissent pour la première fois depuis l'Éclipse.",
+		"consequences": "Titre « l'Ami des Veilleurs » ; fin de l'arc 2 ; le porteur des sceaux devient le fil rouge (arc « Ombres et corruption », à écrire).",
+		"link": "Conclusion de l'arc 2.",
+		"reward": {
+			"gold": 8000,
+			"items": [
+				[
+					"eclat_exception",
+					2
+				]
+			],
+			"rel": [
+				"Iska, gardienne des cavernes",
+				80
+			],
+			"rep": [
+				"voile",
+				200
+			],
+			"ws": "veilleurs",
+			"xp": 20000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q015')"
+			}
+		},
+		"Name": "q016",
+		"_source": "res://data/res/quetes/missions/q016.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q023",
+		"kind": "mission",
+		"arc": "a3",
+		"number": 23,
+		"quest_type": "Mystère",
+		"display_name": "Le journal de la Fortune grise",
+		"giver": "Nyméa, capitaine du port",
+		"level": 20,
+		"requirement": "",
+		"context": "Le Capitaine Morne est tombé, mais personne ne sait pourquoi il refusait de mourir. Son navire, la Fortune grise, gît quelque part sur la côte.",
+		"trigger": "Nyméa veut comprendre ce qui a maudit son ancien rival.",
+		"intro": "Morne et moi, on a commencé sur le même pont. Il n'était pas mauvais homme. Quelque chose l'a changé. Retrouve l'<b>épave de la Fortune grise</b>, au sud-est de la côte, et lis le registre du <b>phare éteint</b>. Puis va voir <b>Maelor</b>, au Fjord des Baleines : il achetait la cargaison de Morne.",
+		"goal": "Comprendre ce qui a maudit le Capitaine Morne.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_epave",
+				"targets": [
+					"p_epave"
+				],
+				"count": 1,
+				"text": "Dans la cale, une caisse vide marquée d'un cercle brisé, et un livre de bord trempé : « Cargaison pour l'étranger. Ne pas ouvrir. »",
+				"hint": "Trouver l'épave de la Fortune grise, au sud-est de la côte",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"cargaison",
+						"La Fortune grise transportait une cargaison pour « l'étranger », marquée du cercle brisé."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_phare",
+				"targets": [
+					"p_phare"
+				],
+				"count": 1,
+				"text": "Une dernière ligne, d'une autre main : « Le capitaine a ouvert la caisse. Il ne dort plus. »",
+				"hint": "Lire le registre du phare éteint, à l'ouest de la côte",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Maelor, maître du port",
+				"targets": [
+					"Maelor, maître du port"
+				],
+				"count": 1,
+				"text": "Morne ? Il me vendait des épaves, pas des secrets. Mais la dernière fois, il voulait aller vers l'archipel des Sirènes, livrer « quelque chose qui chante ». Je lui ai dit qu'il était fou. Vess, là-bas, en saura plus.",
+				"hint": "Interroger Maelor, au port du Fjord des Baleines",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Morne a ouvert une cargaison destinée au porteur des sceaux ; elle devait aller vers l'archipel.",
+		"events": "Exploration côtière.",
+		"outro": "La piste mène à l'archipel des Sirènes.",
+		"consequences": "Vess propose « Le chant de la conque » (niveau 54 conseillé, Nérissa vaincue).",
+		"link": "Relie la côte, le fjord et l'archipel ; recoupe le fil rouge du porteur des sceaux.",
+		"reward": {
+			"gold": 1200,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"rel": [
+				"Nyméa, capitaine du port",
+				60
+			],
+			"rep": [
+				"navigateurs",
+				100
+			],
+			"xp": 3200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q018')"
+			}
+		},
+		"Name": "q023",
+		"_source": "res://data/res/quetes/missions/q023.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q024",
+		"kind": "mission",
+		"arc": "a3",
+		"number": 24,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le chant de la conque",
+		"giver": "Vess, cheffe de l'archipel",
+		"level": 56,
+		"requirement": "",
+		"context": "Nérissa chantait pour attirer les marins. Depuis sa chute, la grande conque continue de chanter seule.",
+		"trigger": "Maelor t'a envoyé vers Vess.",
+		"intro": "« Quelque chose qui chante »… La <b>conque de Nérissa</b>. Elle chante encore, alors que sa reine est morte. Ce n'était pas Nérissa qui chantait : c'était ce qu'on avait caché dedans. Va l'écouter. Et sois prêt.",
+		"goal": "Faire taire ce qui chante dans la conque.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_conque",
+				"targets": [
+					"p_conque"
+				],
+				"count": 1,
+				"text": "Le chant se tord. Une forme d'écume se dresse, une couronne fendue sur le front…",
+				"hint": "Écouter la conque de Nérissa",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "echo_maree",
+				"targets": [
+					"echo_maree"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre l'Écho de la marée",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "echo_maree",
+						"n": 1,
+						"place": "p_conque"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Vess, cheffe de l'archipel",
+				"targets": [
+					"Vess, cheffe de l'archipel"
+				],
+				"count": 1,
+				"text": "Le silence… Pour la première fois, la mer ne chante plus. Les peuples de la mer te doivent leurs marins. Je préviendrai Nyméa et Maelor : la Ligue des Navigateurs n'oubliera pas.",
+				"hint": "Revenir voir Vess",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La cargaison de Morne était un écho de Nyx caché dans la conque.",
+		"events": "Combat contre l'Écho de la marée.",
+		"outro": "La mer se tait.",
+		"consequences": "Fin de l'arc « Peuples de la mer » ; répliques des ports.",
+		"link": "Conclusion de l'arc 3.",
+		"reward": {
+			"gold": 5000,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				],
+				[
+					"mithril",
+					2
+				]
+			],
+			"rel": [
+				"Vess, cheffe de l'archipel",
+				80
+			],
+			"rep": [
+				"navigateurs",
+				200
+			],
+			"ws": "mer_silencieuse",
+			"xp": 11000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q023') && sideDoneId('q022')"
+			}
+		},
+		"Name": "q024",
+		"_source": "res://data/res/quetes/missions/q024.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q031",
+		"kind": "mission",
+		"arc": "a4",
+		"number": 31,
+		"quest_type": "Région",
+		"display_name": "La route du sel",
+		"giver": "Kharim le caravanier",
+		"level": 34,
+		"requirement": "",
+		"context": "Le sel de l'oasis, le blé des plaines et le fer des monts voyagent sur la même route. Depuis peu, les convois arrivent incomplets.",
+		"trigger": "Kharim compte ses sacs de sel pour la troisième fois.",
+		"intro": "Il manque un sac sur cinq à chaque convoi. Pas de pillards, pas de traces. Va au <b>puits de sel</b>, puis au <b>moulin brûlé</b> des Plaines d'Or, et demande à <b>Samir</b> ce qui arrive à ses convois. Moi, je ne quitte pas mes chameaux.",
+		"goal": "Remonter la route du sel, de l'oasis aux Plaines d'Or.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_puitssel",
+				"targets": [
+					"p_puitssel"
+				],
+				"count": 1,
+				"text": "Des traces de roues récentes, et un jeton de bois gravé « Péage — 1 sac ».",
+				"hint": "Examiner le puits de sel de l'oasis",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"peage",
+						"Quelqu'un prélève un « péage » d'un sac par convoi sur la route du sel."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_moulin",
+				"targets": [
+					"p_moulin"
+				],
+				"count": 1,
+				"text": "Un autre jeton, identique, cloué sous la couronne de paille de Bralok.",
+				"hint": "Examiner le moulin brûlé des Plaines d'Or",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Samir, intendant des Blés",
+				"targets": [
+					"Samir, intendant des Blés"
+				],
+				"count": 1,
+				"text": "Ces jetons ? Nos convoyeurs en reçoivent au <b>col des Monts de Fer</b>. Un certain « Collecteur » y a dressé une barrière. Il prétend agir au nom de Haldor. Je n'y crois pas une seconde.",
+				"hint": "Interroger Samir, au Hameau des Blés",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Un faux péage, au nom de Haldor, ponctionne toute la route commerciale.",
+		"events": "Voyage entre trois régions.",
+		"outro": "La piste mène au col des Monts de Fer.",
+		"consequences": "Haldor propose « Le péage de fer ».",
+		"link": "Relie l'oasis, les plaines et les monts par la route commerciale.",
+		"reward": {
+			"gold": 2000,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"rel": [
+				"Kharim le caravanier",
+				60
+			],
+			"rep": [
+				"garde",
+				100
+			],
+			"xp": 5200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q027') && sideDoneId('q026')"
+			}
+		},
+		"Name": "q031",
+		"_source": "res://data/res/quetes/missions/q031.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q032",
+		"kind": "mission",
+		"arc": "a4",
+		"number": 32,
+		"quest_type": "Choix",
+		"display_name": "Le péage de fer",
+		"giver": "Haldor, seigneur de la forteresse",
+		"level": 38,
+		"requirement": "",
+		"context": "Un « Collecteur » rançonne les convois au col des Monts de Fer en se réclamant de Haldor.",
+		"trigger": "Haldor apprend qu'on usurpe son nom.",
+		"intro": "Un péage à mon nom ? Je n'ai jamais rien réclamé à ceux qui nourrissent ma forteresse. Va au <b>col du péage</b> et ramène-moi ce « Collecteur » — ou ce qu'il en restera.",
+		"goal": "Mettre fin au faux péage du col.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_peage",
+				"targets": [
+					"p_peage"
+				],
+				"count": 1,
+				"text": "Derrière la barrière, une montagne de sacs de sel, de blé et de lingots. Un colosse se lève : « Le péage, voyageur. »",
+				"hint": "Trouver la barrière du col du péage",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "collecteur",
+				"targets": [
+					"collecteur"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Collecteur",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "collecteur",
+						"n": 1,
+						"place": "p_peage"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "choice",
+				"target": "Haldor, seigneur de la forteresse",
+				"targets": [
+					"Haldor, seigneur de la forteresse"
+				],
+				"count": 1,
+				"text": "Haldor regarde les sacs que tu as rapportés. « Que faisons-nous de tout cela ? »",
+				"hint": "Revenir voir Haldor avec les marchandises volées",
+				"choices": [
+					{
+						"key": "rendre",
+						"label": "Tout rendre aux caravanes",
+						"result": "Haldor hoche la tête. « Bien. Les routes vivent de confiance. » Kharim, Samir et les convoyeurs récupèrent leur dû, et ton nom fait le tour des relais."
+					},
+					{
+						"key": "forteresse",
+						"label": "Garder le fer pour la forteresse",
+						"result": "Haldor sourit. « Le fer sera mieux employé ici. » Les caravanes récupèrent le sel et le blé, mais grommellent en voyant les lingots partir vers la forteresse."
+					},
+					{
+						"key": "peage",
+						"label": "Créer un vrai péage, juste, pour entretenir la route",
+						"result": "Haldor réfléchit longtemps. « Un péage léger, écrit, et qui paie des gardes… Pourquoi pas. » Les marchands paient désormais un peu, mais voyagent en sécurité."
+					}
+				],
+				"extra": {
+					"key": "peage",
+					"opts": [
+						[
+							"Tout rendre aux caravanes",
+							"rendre",
+							"Haldor hoche la tête. « Bien. Les routes vivent de confiance. » Kharim, Samir et les convoyeurs récupèrent leur dû, et ton nom fait le tour des relais."
+						],
+						[
+							"Garder le fer pour la forteresse",
+							"forteresse",
+							"Haldor sourit. « Le fer sera mieux employé ici. » Les caravanes récupèrent le sel et le blé, mais grommellent en voyant les lingots partir vers la forteresse."
+						],
+						[
+							"Créer un vrai péage, juste, pour entretenir la route",
+							"peage",
+							"Haldor réfléchit longtemps. « Un péage léger, écrit, et qui paie des gardes… Pourquoi pas. » Les marchands paient désormais un peu, mais voyagent en sécurité."
+						]
+					]
+				}
+			}
+		],
+		"discoveries": "Le Collecteur agissait seul, profitant du désordre laissé par Gorvak.",
+		"events": "Combat contre le Collecteur.",
+		"outro": "La route commerciale est rouverte.",
+		"consequences": "La barrière disparaît. Ton choix change la réputation (Garde des Routes, Cercle des Artisans, Pacte des Peuples Libres).",
+		"link": "Conclusion de l'arc 4.",
+		"reward": {
+			"choice": {
+				"forteresse": {
+					"items": [
+						[
+							"mithril",
+							3
+						]
+					],
+					"rep": [
+						"artisans",
+						200
+					]
+				},
+				"peage": {
+					"gold": 1200,
+					"rep": [
+						"garde",
+						200
+					]
+				},
+				"rendre": {
+					"gold": 600,
+					"rep": [
+						"pacte",
+						200
+					]
+				}
+			},
+			"gold": 3200,
+			"items": [
+				[
+					"mithril",
+					2
+				]
+			],
+			"rel": [
+				"Haldor, seigneur de la forteresse",
+				60
+			],
+			"xp": 7600
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q031') && sideDoneId('q030')"
+			}
+		},
+		"Name": "q032",
+		"_source": "res://data/res/quetes/missions/q032.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q035",
+		"kind": "mission",
+		"arc": "a5",
+		"number": 35,
+		"quest_type": "Mystère",
+		"display_name": "La clochette du nid",
+		"giver": "Rhogar l'herboriste",
+		"level": 30,
+		"requirement": "",
+		"context": "Les panthères d'ombre de Sangvert attaquent sans raison. Rhogar pense qu'elles n'ont pas toujours été sauvages.",
+		"trigger": "Rhogar soigne une panthère blessée attachée à sa cabane.",
+		"intro": "Regarde cette bête : une marque de collier sur le cou. Quelqu'un les a apprivoisées, puis abandonnées. Cherche le <b>nid des panthères</b>, au sud-est de la jungle, et l'<b>idole aux yeux de jade</b>. Puis parle à <b>Vaëlys</b>.",
+		"goal": "Découvrir qui a apprivoisé les panthères d'ombre.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_nid",
+				"targets": [
+					"p_nid"
+				],
+				"count": 1,
+				"text": "Le collier à clochette porte une inscription : « Pour Sylva, qui reviendra ».",
+				"hint": "Trouver le nid des panthères, au sud-est de la jungle",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"collier",
+						"Les panthères avaient une gardienne nommée Sylva, qui a promis de revenir."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_idole",
+				"targets": [
+					"p_idole"
+				],
+				"count": 1,
+				"text": "Sous les écailles glissées dans les orbites, une clochette identique, bouchée à la cire noire.",
+				"hint": "Examiner l'idole aux yeux de jade",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Vaëlys, éclaireuse de Sangvert",
+				"targets": [
+					"Vaëlys, éclaireuse de Sangvert"
+				],
+				"count": 1,
+				"text": "Sylva… une gardienne du Vivant, partie il y a des années. Les panthères l'attendent encore. Quelqu'un a bouché leur clochette : sans son tintement, elles ne reconnaissent plus personne. On peut peut-être les apaiser.",
+				"hint": "Interroger Vaëlys, au camp de Sangvert",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les panthères ont perdu le signal qui les rattachait aux humains.",
+		"events": "Exploration de la jungle.",
+		"outro": "Vaëlys propose de tenter d'apaiser les panthères.",
+		"consequences": "Ouvre « Celle qui attend ».",
+		"link": "Thème de l'arc : le lien entre les gens et les bêtes.",
+		"reward": {
+			"gold": 1600,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"rel": [
+				"Rhogar l'herboriste",
+				60
+			],
+			"rep": [
+				"vivant",
+				120
+			],
+			"xp": 4400
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q033')"
+			}
+		},
+		"Name": "q035",
+		"_source": "res://data/res/quetes/missions/q035.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q036",
+		"kind": "mission",
+		"arc": "a5",
+		"number": 36,
+		"quest_type": "Événement",
+		"display_name": "Celle qui attend",
+		"giver": "Vaëlys, éclaireuse de Sangvert",
+		"level": 32,
+		"requirement": "",
+		"context": "Une clochette nettoyée et des herbes apaisantes pourraient rendre aux panthères leur calme, sans combat.",
+		"trigger": "Vaëlys a nettoyé la clochette de Sylva.",
+		"intro": "J'ai gratté la cire : la clochette tinte de nouveau. Apporte-moi <b>3 herbes médicinales</b> pour l'encens, puis va au <b>nid</b> et fais-la tinter. Si j'ai raison, elles viendront à toi — sans griffes.",
+		"goal": "Apaiser les panthères d'ombre sans les combattre.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "herbe",
+				"targets": [
+					"herbe"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "Réunir 3 herbes médicinales pour l'encens",
+				"choices": [],
+				"extra": {
+					"take": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "p_nid",
+				"targets": [
+					"p_nid"
+				],
+				"count": 1,
+				"text": "La clochette tinte. Un long silence… puis une panthère sort des fougères, s'approche, et pose sa tête contre ta main.",
+				"hint": "Retourner au nid et faire tinter la clochette",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Vaëlys, éclaireuse de Sangvert",
+				"targets": [
+					"Vaëlys, éclaireuse de Sangvert"
+				],
+				"count": 1,
+				"text": "Elles se sont couchées autour du nid, comme avant. Tu viens de faire ce que les Gardiens du Vivant cherchaient depuis des années. Sylva serait fière.",
+				"hint": "Revenir voir Vaëlys",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les bêtes de Vélorne peuvent retrouver leur calme.",
+		"events": "Aucun combat : la mission se résout par le lien.",
+		"outro": "Les panthères redeviennent paisibles autour du nid.",
+		"consequences": "Fin de l'arc « Créatures et liens » (première partie).",
+		"link": "Conclusion de l'arc 5.",
+		"reward": {
+			"gold": 2400,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"rel": [
+				"Vaëlys, éclaireuse de Sangvert",
+				80
+			],
+			"rep": [
+				"vivant",
+				200
+			],
+			"ws": "pantheres_apaisees",
+			"xp": 6000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q035')"
+			}
+		},
+		"Name": "q036",
+		"_source": "res://data/res/quetes/missions/q036.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q037",
+		"kind": "mission",
+		"arc": "a5",
+		"number": 37,
+		"quest_type": "Mystère",
+		"display_name": "Les baleines égarées",
+		"giver": "Olyss la baleinière",
+		"level": 50,
+		"requirement": "",
+		"context": "Des baleines s'échouent sur la grève du fjord. Olyss, qui les chasse depuis l'enfance, refuse de croire au hasard.",
+		"trigger": "Olyss contemple une baleine échouée, sans son harpon.",
+		"intro": "Je chasse les baleines, oui. Mais je ne les laisse pas mourir sur le sable. Elles fuient quelque chose. Va voir le <b>squelette de baleine</b> sur la grève, puis la <b>Mer Intérieure</b>, au bout du fjord : c'est là qu'elles devraient être.",
+		"goal": "Comprendre pourquoi les baleines fuient la Mer Intérieure.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_squelette",
+				"targets": [
+					"p_squelette"
+				],
+				"count": 1,
+				"text": "Des noms d'enfants gravés, et un plus récent, d'une main tremblante : « Elles ne chantent plus. »",
+				"hint": "Examiner le squelette de baleine sur la grève",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "n_mer_interieure",
+				"targets": [
+					"n_mer_interieure"
+				],
+				"count": 1,
+				"text": "L'eau est calme, trop calme. Pas un chant. Au loin, sur une falaise, une conque de pierre résonne d'un chant étranger, grinçant.",
+				"hint": "Atteindre la Mer Intérieure, au bout du fjord",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"baleines",
+						"Un chant étranger a chassé les baleines de la Mer Intérieure."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Olyss la baleinière",
+				"targets": [
+					"Olyss la baleinière"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Revenir voir Olyss",
+				"choices": [],
+				"extra": {
+					"say": {
+						"__fn__": "() => narrDone('q024') ? 'Le chant de l\\'archipel… tu l\\'as déjà fait taire ? Alors c\\'en était l\\'écho. Les baleines reviendront. Je les vois déjà, au large.' : 'Un chant… comme celui des Sirènes. Si quelqu\\'un fait taire ce qui chante dans l\\'archipel, les baleines reviendront. Je l\\'espère.'"
+					}
+				}
+			}
+		],
+		"discoveries": "Les baleines fuient le même chant que celui de la conque de Nérissa.",
+		"events": "Exploration du fjord.",
+		"outro": "Olyss range son harpon pour la saison.",
+		"consequences": "Les baleines reviennent si la conque est apaisée (Q024).",
+		"link": "Relie les créatures à l'arc des Peuples de la mer.",
+		"reward": {
+			"gold": 3200,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"rel": [
+				"Olyss la baleinière",
+				60
+			],
+			"rep": [
+				"vivant",
+				120
+			],
+			"xp": 8000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q019')"
+			}
+		},
+		"Name": "q037",
+		"_source": "res://data/res/quetes/missions/q037.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q038",
+		"kind": "mission",
+		"arc": "a5",
+		"number": 38,
+		"quest_type": "Choix",
+		"display_name": "Le col des loups",
+		"giver": "Eirik le colporteur",
+		"level": 44,
+		"requirement": "",
+		"context": "Une meute de loups des Hurlevents s'est installée dans le refuge abandonné. Eirik ne peut plus passer avec ses marchandises.",
+		"trigger": "Eirik a dû rebrousser chemin trois fois.",
+		"intro": "Les loups ont pris le <b>refuge abandonné</b>. Je ne leur veux pas de mal, mais je dois passer. Va voir, écoute la <b>harpe du vent</b> en chemin — Ysold dit qu'elle parle aux bêtes — et décide.",
+		"goal": "Régler le problème des loups du refuge.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "p_harpe",
+				"targets": [
+					"p_harpe"
+				],
+				"count": 1,
+				"text": "Le vent joue une note grave, longue. Au loin, une meute répond.",
+				"hint": "Passer par la harpe du vent",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_refuge_vide",
+				"targets": [
+					"p_refuge_vide"
+				],
+				"count": 1,
+				"text": "Une louve et ses petits, blottis près du bol plein de neige. La louve te fixe sans grogner.",
+				"hint": "Trouver le refuge abandonné, au sud-est des Hurlevents",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "choice",
+				"target": "Eirik le colporteur",
+				"targets": [
+					"Eirik le colporteur"
+				],
+				"count": 1,
+				"text": "Eirik attend ta réponse. « Alors ? Je passe ou pas ? »",
+				"hint": "Revenir voir Eirik",
+				"choices": [
+					{
+						"key": "detour",
+						"label": "Laisser le refuge aux loups et tracer un détour pour Eirik",
+						"result": "Eirik soupire, puis sourit. « Un détour d'une heure contre une louve et ses petits… D'accord. » Les loups ne l'attaqueront jamais : ils le connaissent maintenant."
+					},
+					{
+						"key": "deplacer",
+						"label": "Conduire la meute plus haut, vers les cols sauvages",
+						"result": "Il te faut deux jours et beaucoup de viande, mais la meute te suit jusqu'aux cols. Le refuge est libre, et la meute aussi."
+					},
+					{
+						"key": "force",
+						"label": "Dire à Eirik de passer de force, avec une escorte",
+						"result": "Eirik engage deux gardes. La meute recule devant les torches. Le passage est rouvert, mais plus personne n'entendra la louve hurler la nuit."
+					}
+				],
+				"extra": {
+					"key": "loups",
+					"opts": [
+						[
+							"Laisser le refuge aux loups et tracer un détour pour Eirik",
+							"detour",
+							"Eirik soupire, puis sourit. « Un détour d'une heure contre une louve et ses petits… D'accord. » Les loups ne l'attaqueront jamais : ils le connaissent maintenant."
+						],
+						[
+							"Conduire la meute plus haut, vers les cols sauvages",
+							"deplacer",
+							"Il te faut deux jours et beaucoup de viande, mais la meute te suit jusqu'aux cols. Le refuge est libre, et la meute aussi."
+						],
+						[
+							"Dire à Eirik de passer de force, avec une escorte",
+							"force",
+							"Eirik engage deux gardes. La meute recule devant les torches. Le passage est rouvert, mais plus personne n'entendra la louve hurler la nuit."
+						]
+					]
+				}
+			}
+		],
+		"discoveries": "Les loups des Hurlevents n'attaquent que pour protéger leurs petits.",
+		"events": "Rencontre pacifique avec une louve.",
+		"outro": "Le col est réglé, d'une façon ou d'une autre.",
+		"consequences": "Selon ton choix : Gardiens du Vivant ou Garde des Routes.",
+		"link": "Le lien entre les gens et les bêtes, encore.",
+		"reward": {
+			"choice": {
+				"deplacer": {
+					"gold": 400,
+					"rep": [
+						"vivant",
+						120
+					]
+				},
+				"detour": {
+					"rep": [
+						"vivant",
+						180
+					]
+				},
+				"force": {
+					"gold": 600,
+					"rep": [
+						"garde",
+						180
+					]
+				}
+			},
+			"gold": 2600,
+			"rel": [
+				"Eirik le colporteur",
+				50
+			],
+			"xp": 7000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q009')"
+			}
+		},
+		"Name": "q038",
+		"_source": "res://data/res/quetes/missions/q038.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q039",
+		"kind": "mission",
+		"arc": "a5",
+		"number": 39,
+		"quest_type": "Personnage",
+		"display_name": "Le griffon blessé",
+		"giver": "Luthen, dresseur de griffons",
+		"level": 58,
+		"requirement": "",
+		"context": "Un jeune griffon est rentré blessé de l'Île du Néant. Luthen veut savoir ce qui l'a frappé, et le soigner.",
+		"trigger": "Luthen veille un griffon couché dans la paille.",
+		"intro": "Regarde ses ailes : elles sont grises, comme vidées. Il revient de l'<b>Île du Néant</b>. Rapporte-moi <b>5 herbes médicinales</b> pour l'onguent, puis va voir ce qu'il y a là-bas — mais seulement à dos de griffon.",
+		"goal": "Soigner le griffon et découvrir ce qui l'a blessé.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "herbe",
+				"targets": [
+					"herbe"
+				],
+				"count": 5,
+				"text": "",
+				"hint": "Réunir 5 herbes médicinales pour l'onguent",
+				"choices": [],
+				"extra": {
+					"take": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "n_ile_neant",
+				"targets": [
+					"n_ile_neant"
+				],
+				"count": 1,
+				"text": "Sur l'île, un nid de plumes grises, et une enclume minuscule couverte de cire noire. Quelqu'un forge des sceaux ici.",
+				"hint": "Atteindre l'Île du Néant (au sud-est des îles d'Aether, à dos de griffon)",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"forge_sceaux",
+						"Quelqu'un forge des sceaux noirs sur l'Île du Néant."
+					],
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Luthen, dresseur de griffons",
+				"targets": [
+					"Luthen, dresseur de griffons"
+				],
+				"count": 1,
+				"text": "Une forge à sceaux ? Mon griffon a dû déranger le forgeron. L'onguent agit : ses plumes reprennent leur couleur. Il volera de nouveau. Et il se souviendra de toi.",
+				"hint": "Revenir voir Luthen",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Une forge de sceaux noirs se cache sur l'Île du Néant.",
+		"events": "Voyage à dos de griffon.",
+		"outro": "Le griffon guérit.",
+		"consequences": "Indice pour l'arc « Ombres et corruption ».",
+		"link": "Les créatures témoignent du fil rouge.",
+		"reward": {
+			"gold": 3600,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"rel": [
+				"Luthen, dresseur de griffons",
+				80
+			],
+			"rep": [
+				"vivant",
+				150
+			],
+			"xp": 9000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q043')"
+			}
+		},
+		"Name": "q039",
+		"_source": "res://data/res/quetes/missions/q039.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q040",
+		"kind": "mission",
+		"arc": "a5",
+		"number": 40,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le lien",
+		"giver": "Vaëlys, éclaireuse de Sangvert",
+		"level": 58,
+		"requirement": "",
+		"context": "Panthères, baleines, loups, griffon : partout, le héros a choisi de comprendre les bêtes plutôt que de les combattre.",
+		"trigger": "Vaëlys a entendu parler de tes voyages.",
+		"intro": "Les Gardiens du Vivant ont un rite, très ancien. On le propose à ceux que les bêtes ont choisis. Va au <b>nid des panthères</b>. Si l'une d'elles te suit quand tu repars, alors le lien est fait.",
+		"goal": "Accomplir le rite du lien au nid des panthères.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "p_nid",
+				"targets": [
+					"p_nid"
+				],
+				"count": 1,
+				"text": "Les panthères se lèvent l'une après l'autre. La plus jeune, celle que Rhogar avait soignée, vient se placer à ton côté et ne te quitte plus.",
+				"hint": "Se rendre au nid des panthères",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Vaëlys, éclaireuse de Sangvert",
+				"targets": [
+					"Vaëlys, éclaireuse de Sangvert"
+				],
+				"count": 1,
+				"text": "Elle t'a choisi. Désormais, elle combattra à tes côtés quand tu le voudras : tu peux l'appeler depuis ton camp. Prends soin d'elle. Elle prendra soin de toi.",
+				"hint": "Revenir voir Vaëlys",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le rite des Gardiens du Vivant.",
+		"events": "Une panthère d'ombre te choisit.",
+		"outro": "La panthère devient ta compagne.",
+		"consequences": "Compagne disponible au camp : la panthère d'ombre. Fin de l'arc « Créatures et liens ».",
+		"link": "Conclusion de l'arc 5.",
+		"reward": {
+			"gold": 4000,
+			"rel": [
+				"Vaëlys, éclaireuse de Sangvert",
+				80
+			],
+			"rep": [
+				"vivant",
+				250
+			],
+			"ws": "compagnon_panthere",
+			"xp": 10000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q036') && narrDone('q037') && narrDone('q038') && narrDone('q039')"
+			}
+		},
+		"Name": "q040",
+		"_source": "res://data/res/quetes/missions/q040.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q053",
+		"kind": "mission",
+		"arc": "a7",
+		"number": 53,
+		"quest_type": "Région",
+		"display_name": "La sève noire",
+		"giver": "Nyra la purificatrice",
+		"level": 58,
+		"requirement": "",
+		"context": "L'arbre qui saigne s'étend chaque semaine. Des cultistes de Nyx viennent y recueillir la sève.",
+		"trigger": "Nyra revient de sa mesure hebdomadaire, le visage fermé.",
+		"intro": "Le cercle de l'<b>arbre qui saigne</b> a encore grandi. Les cultistes y récoltent la sève. Va voir, chasse-les, et rapporte à <b>Drazek</b> ce qu'ils disent.",
+		"goal": "Chasser les cultistes de l'arbre qui saigne.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_arbre_nyx",
+				"targets": [
+					"p_arbre_nyx"
+				],
+				"count": 1,
+				"text": "Des fioles pleines de sève noire, alignées, chacune scellée d'un cercle brisé. Des voix approchent.",
+				"hint": "Examiner l'arbre qui saigne",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"seve",
+						"Les cultistes recueillent la sève noire dans des fioles scellées du cercle brisé."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "cultiste_nyx",
+				"targets": [
+					"cultiste_nyx"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "Chasser les cultistes de l'arbre",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "cultiste_nyx",
+						"n": 3,
+						"place": "p_arbre_nyx"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Drazek, chef du dernier bastion",
+				"targets": [
+					"Drazek, chef du dernier bastion"
+				],
+				"count": 1,
+				"text": "Ils parlaient du « Sans-Nom » ? C'est ainsi qu'ils appellent celui qui leur donne les sceaux. Il passe par notre crypte, la nuit. Nous ne savions pas pourquoi les noms des tombes disparaissaient.",
+				"hint": "Rapporter les fioles à Drazek",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le porteur des sceaux est appelé « le Sans-Nom » par ses fidèles.",
+		"events": "Combat contre les cultistes.",
+		"outro": "Drazek ouvre la crypte du bastion.",
+		"consequences": "Ouvre « Le Sans-Nom ».",
+		"link": "Le fil rouge des arcs 1 à 3 se resserre.",
+		"reward": {
+			"gold": 4000,
+			"items": [
+				[
+					"potion",
+					5
+				]
+			],
+			"rel": [
+				"Nyra la purificatrice",
+				60
+			],
+			"rep": [
+				"voile",
+				150
+			],
+			"xp": 9500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => sideDoneId('q051')"
+			}
+		},
+		"Name": "q053",
+		"_source": "res://data/res/quetes/missions/q053.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q054",
+		"kind": "mission",
+		"arc": "a7",
+		"number": 54,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le Sans-Nom",
+		"giver": "Drazek, chef du dernier bastion",
+		"level": 62,
+		"requirement": "",
+		"context": "Le Sans-Nom passe par la crypte du dernier bastion. Les Veilleuses ont vu ses échos ; personne ne l'a jamais vu, lui.",
+		"trigger": "Drazek te confie la clé de la crypte.",
+		"intro": "Descends dans la <b>crypte du bastion</b>. S'il y est, tu le sauras. S'il n'y est pas… il y aura laissé quelque chose. Il laisse toujours quelque chose.",
+		"goal": "Affronter ce qui attend dans la crypte.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_crypte",
+				"targets": [
+					"p_crypte"
+				],
+				"count": 1,
+				"text": "Une silhouette sans visage se retourne. Elle ne porte pas de couronne : elle porte des sceaux, des dizaines, cousus sur son manteau. « Tu as fait taire mes échos. Je vais devoir en réveiller d'autres. »",
+				"hint": "Descendre dans la crypte du dernier bastion",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "ombre_sans_nom",
+				"targets": [
+					"ombre_sans_nom"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre l'Ombre du Sans-Nom",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "ombre_sans_nom",
+						"n": 1,
+						"place": "p_crypte"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Drazek, chef du dernier bastion",
+				"targets": [
+					"Drazek, chef du dernier bastion"
+				],
+				"count": 1,
+				"text": "Une ombre, seulement ? Alors il n'était pas là. Il t'a parlé à travers elle. Il sait qui tu es, maintenant. Les Veilleuses doivent l'apprendre.",
+				"hint": "Revenir voir Drazek",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le Sans-Nom agit à distance, par des ombres. Il connaît désormais le héros.",
+		"events": "Combat contre l'Ombre du Sans-Nom.",
+		"outro": "Le Sans-Nom s'est retiré.",
+		"consequences": "Fin de l'arc « Ombres et corruption » (première partie). Le Sans-Nom reste à trouver (suite à écrire).",
+		"link": "Conclusion de l'arc 7 et ouverture vers la suite.",
+		"reward": {
+			"gold": 6000,
+			"items": [
+				[
+					"eclat_exception",
+					2
+				]
+			],
+			"rel": [
+				"Drazek, chef du dernier bastion",
+				70
+			],
+			"rep": [
+				"voile",
+				250
+			],
+			"ws": "sans_nom",
+			"xp": 14000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q053') && narrDone('q016')"
+			}
+		},
+		"Name": "q054",
+		"_source": "res://data/res/quetes/missions/q054.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q055",
+		"kind": "mission",
+		"arc": "a7",
+		"number": 55,
+		"quest_type": "Mystère",
+		"display_name": "Les noms grattés",
+		"giver": "Morwen, veilleuse du Voile",
+		"level": 62,
+		"requirement": "",
+		"context": "Partout où le Sans-Nom passe, un nom est gratté au couteau. Morwen pense que c'est toujours le même.",
+		"trigger": "Morwen a appris ce qui s'est passé dans la crypte.",
+		"intro": "Le Sans-Nom efface un nom. Toujours le même, j'en suis sûre. Compare les traces : la <b>borne de la route de l'est</b>, près de Brumeval, la <b>borne du Voile</b>, la <b>crypte du bastion</b>. Puis va voir l'archiviste de Brumeval, <b>Édran</b>.",
+		"goal": "Comparer les noms grattés et interroger Édran.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_borne",
+				"targets": [
+					"p_borne"
+				],
+				"count": 1,
+				"text": "Sous le mot « Arkhan » gratté, un autre nom avait été gravé, plus ancien. Effacé lui aussi, de la même main.",
+				"hint": "Examiner la borne de la route de l'est, près de Brumeval",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_voile",
+				"targets": [
+					"p_voile"
+				],
+				"count": 1,
+				"text": "La même longueur de nom, la même entaille en biais au début.",
+				"hint": "Examiner la borne du Voile",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_crypte",
+				"targets": [
+					"p_crypte"
+				],
+				"count": 1,
+				"text": "Sept tombes, sept fois la même entaille. Le Sans-Nom efface son propre nom, partout où il l'a laissé.",
+				"hint": "Examiner les tombes de la crypte du bastion",
+				"choices": [],
+				"extra": {
+					"clue": [
+						"propre_nom",
+						"Le Sans-Nom efface son propre nom partout où il l'a autrefois écrit."
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "edran",
+				"targets": [
+					"edran"
+				],
+				"count": 1,
+				"text": "Son propre nom ? Alors il a vécu ici, un jour. J'ai cherché dans tous les registres : chaque page où ce nom aurait dû figurer a été découpée. Proprement. De l'intérieur de ma maison. Je n'ai jamais rien vu.",
+				"hint": "Interroger Édran, à Brumeval",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le Sans-Nom a vécu à Brumeval et efface toute trace de lui.",
+		"events": "Enquête entre trois régions.",
+		"outro": "Le Sans-Nom n'est plus un étranger : c'est quelqu'un qui est revenu.",
+		"consequences": "Ouvre « Le dernier sceau ».",
+		"link": "Le fil rouge revient à Brumeval.",
+		"reward": {
+			"gold": 5000,
+			"items": [
+				[
+					"chronique",
+					1
+				]
+			],
+			"rel": [
+				"edran",
+				40
+			],
+			"rep": [
+				"archives",
+				200
+			],
+			"xp": 12000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q054')"
+			}
+		},
+		"Name": "q055",
+		"_source": "res://data/res/quetes/missions/q055.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q056",
+		"kind": "mission",
+		"arc": "a7",
+		"number": 56,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le dernier sceau",
+		"giver": "Drazek, chef du dernier bastion",
+		"level": 66,
+		"requirement": "",
+		"context": "Les sceaux noirs sont forgés sur l'Île du Néant. Le forgeron y travaille encore.",
+		"trigger": "Drazek a recoupé tes indices.",
+		"intro": "Une forge à sceaux sur l'<b>Île du Néant</b>… Si tu détruis la forge, le Sans-Nom ne pourra plus réveiller d'échos. Va. Et méfie-toi de ce qui la garde.",
+		"goal": "Détruire la forge des sceaux sur l'Île du Néant.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "n_ile_neant",
+				"targets": [
+					"n_ile_neant"
+				],
+				"count": 1,
+				"text": "Une silhouette d'obsidienne martèle un sceau sur l'enclume. Elle se redresse : « Le maître a dit que tu viendrais. »",
+				"hint": "Retourner sur l'Île du Néant, à dos de griffon",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "forgeron_sceaux",
+				"targets": [
+					"forgeron_sceaux"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Forgeron des sceaux",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "forgeron_sceaux",
+						"n": 1,
+						"place": "n_ile_neant"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Drazek, chef du dernier bastion",
+				"targets": [
+					"Drazek, chef du dernier bastion"
+				],
+				"count": 1,
+				"text": "La forge est brisée. Mais tu dis qu'un moule était vide ? Un dernier sceau… plus grand que les autres. Il l'a déjà emporté. Où qu'il soit, il prépare quelque chose que les quatre sceaux de Malvorak n'étaient qu'à essayer.",
+				"hint": "Revenir voir Drazek",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le Sans-Nom a emporté un « dernier sceau », plus grand que tous les autres.",
+		"events": "Combat contre le Forgeron des sceaux.",
+		"outro": "La forge des sceaux est détruite.",
+		"consequences": "Plus aucun nouvel écho ne sera réveillé. Le dernier sceau reste introuvable (suite à écrire).",
+		"link": "Conclusion de l'arc 7.",
+		"reward": {
+			"gold": 8000,
+			"items": [
+				[
+					"eclat_exception",
+					2
+				],
+				[
+					"larme_dragon",
+					1
+				]
+			],
+			"rel": [
+				"Drazek, chef du dernier bastion",
+				80
+			],
+			"rep": [
+				"voile",
+				300
+			],
+			"ws": "forge_detruite",
+			"xp": 18000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q055') && narrClue('forge_sceaux')"
+			}
+		},
+		"Name": "q056",
+		"_source": "res://data/res/quetes/missions/q056.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q057",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 57,
+		"quest_type": "Personnage",
+		"display_name": "Les rubans du chêne",
+		"giver": "liora",
+		"level": 8,
+		"requirement": "",
+		"context": "Le registre de Brumeval le disait : en l'an 201, le mariage de Torven et Liora a été reporté à cause de la brume. La brume n'est plus.",
+		"trigger": "Liora te parle avec un sourire inhabituel.",
+		"intro": "Tu te souviens de la page du registre ? « Mariage reporté : la brume. » Eh bien… la brume est partie. Torven n'ose pas le dire, alors je le dis : nous voulons nous marier au <b>Chêne des serments</b>. Va lui parler, puis demande à <b>Édran</b> d'apporter le registre.",
+		"goal": "Préparer le mariage de Torven et Liora au Chêne des serments.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "torven",
+				"targets": [
+					"torven"
+				],
+				"count": 1,
+				"text": "Elle t'a demandé de venir me chercher, hein ? Trente ans que j'attends ce jour. Je ne vais pas reculer devant un arbre.",
+				"hint": "Parler à Torven",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "edran",
+				"targets": [
+					"edran"
+				],
+				"count": 1,
+				"text": "Une page heureuse ! Il était temps. J'apporte le registre et ma plus belle plume.",
+				"hint": "Demander à Édran d'apporter le registre",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "p_chene",
+				"targets": [
+					"p_chene"
+				],
+				"count": 1,
+				"text": "Le village entier est là. Torven et Liora nouent un ruban neuf aux racines du chêne. Édran écrit : « An 214 — Torven et Liora se promettent l'un à l'autre. Mariage célébré. » Puis il te tend la plume : « Signe comme témoin. »",
+				"hint": "Se rendre au Chêne des serments",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Les promesses suspendues par la brume reprennent.",
+		"events": "Cérémonie au Chêne des serments.",
+		"outro": "Torven et Liora sont mariés.",
+		"consequences": "Le registre de Brumeval porte ta signature. Le village réagit.",
+		"link": "Destinée personnelle de deux habitants rencontrés dans l'arc 1.",
+		"reward": {
+			"gold": 300,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"rel": [
+				"liora",
+				80
+			],
+			"rep": [
+				"archives",
+				80
+			],
+			"ws": "mariage",
+			"xp": 800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q008') && narrDone('q003') && narrDone('q004')"
+			}
+		},
+		"Name": "q057",
+		"_source": "res://data/res/quetes/missions/q057.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q058",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 58,
+		"quest_type": "Choix",
+		"display_name": "Le médaillon de Bérick",
+		"giver": "berick2",
+		"level": 10,
+		"requirement": "",
+		"context": "Le médaillon de Bérick porte la couronne fendue de la tombe sans nom. Sa famille gardait une tombe à Brumeval.",
+		"trigger": "Bérick a appris ce que tu as découvert au cimetière.",
+		"intro": "On m'a raconté, pour la tombe sans nom. Ma mère gardait quelque chose, et je n'ai jamais su quoi. Je n'ose pas y retourner. Emporte le médaillon à <b>Néria</b>, à Brumeval : elle connaît chaque tombe. Décidez ensemble de ce qu'il faut en faire.",
+		"goal": "Rapporter le médaillon de Bérick au cimetière de Brumeval.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_tombe",
+				"targets": [
+					"p_tombe"
+				],
+				"count": 1,
+				"text": "La couronne du médaillon s'emboîte exactement dans celle gravée sur la pierre. Un déclic : une petite niche s'ouvre, vide, couverte de poussière.",
+				"hint": "Poser le médaillon sur la tombe sans nom",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "choice",
+				"target": "neria",
+				"targets": [
+					"neria"
+				],
+				"count": 1,
+				"text": "Néria écoute, les yeux brillants. « La famille de Bérick gardait la clé de cette tombe. Que faisons-nous du médaillon ? »",
+				"hint": "Raconter à Néria ce que tu as trouvé",
+				"choices": [
+					{
+						"key": "tombe",
+						"label": "Le laisser dans la niche, sur la tombe",
+						"result": "Néria referme doucement la niche. « Les gardiens ont fini leur garde. » Bérick, quand il l'apprendra, pleurera un peu, puis rira beaucoup."
+					},
+					{
+						"key": "berick",
+						"label": "Le rapporter à Bérick",
+						"result": "Néria acquiesce. « C'est son histoire. » Bérick portera désormais le médaillon au cou, en racontant à ses clients qu'il descend d'une lignée de gardiens."
+					},
+					{
+						"key": "relique",
+						"label": "Le confier à Séraphine, la spécialiste des reliques",
+						"result": "Néria hésite, puis accepte. « Séraphine saura ce qu'il vaut. » Séraphine découvre que la couronne fendue est une clé d'Aether, et te remercie par un présent."
+					}
+				],
+				"extra": {
+					"key": "medaillon",
+					"opts": [
+						[
+							"Le laisser dans la niche, sur la tombe",
+							"tombe",
+							"Néria referme doucement la niche. « Les gardiens ont fini leur garde. » Bérick, quand il l'apprendra, pleurera un peu, puis rira beaucoup."
+						],
+						[
+							"Le rapporter à Bérick",
+							"berick",
+							"Néria acquiesce. « C'est son histoire. » Bérick portera désormais le médaillon au cou, en racontant à ses clients qu'il descend d'une lignée de gardiens."
+						],
+						[
+							"Le confier à Séraphine, la spécialiste des reliques",
+							"relique",
+							"Néria hésite, puis accepte. « Séraphine saura ce qu'il vaut. » Séraphine découvre que la couronne fendue est une clé d'Aether, et te remercie par un présent."
+						]
+					]
+				}
+			}
+		],
+		"discoveries": "La couronne fendue est aussi une clé : la tombe sans nom avait des gardiens.",
+		"events": "Retour au cimetière oublié.",
+		"outro": "L'histoire de la famille de Bérick est connue.",
+		"consequences": "Selon ton choix, le médaillon reste sur la tombe, revient à Bérick ou devient une relique étudiée.",
+		"link": "Destinée personnelle de Bérick (arc 1).",
+		"reward": {
+			"choice": {
+				"berick": {
+					"gold": 300,
+					"rel": [
+						"berick2",
+						80
+					]
+				},
+				"relique": {
+					"items": [
+						[
+							"eclat_exception",
+							1
+						]
+					]
+				},
+				"tombe": {
+					"rep": [
+						"voile",
+						80
+					]
+				}
+			},
+			"gold": 500,
+			"rel": [
+				"berick2",
+				60
+			],
+			"rep": [
+				"archives",
+				60
+			],
+			"xp": 1200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q005') && narrDone('q006')"
+			}
+		},
+		"Name": "q058",
+		"_source": "res://data/res/quetes/missions/q058.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q059",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 59,
+		"quest_type": "Secret",
+		"display_name": "La carte d'Orlan",
+		"giver": "orlan",
+		"level": 12,
+		"requirement": "",
+		"context": "Orlan a fini la carte de la forêt. Il rêve maintenant d'une carte de tout Vélorne, mais ses yeux ne le portent plus.",
+		"trigger": "Orlan déroule un parchemin presque vide.",
+		"intro": "Une carte de tout Vélorne. Le rêve de tous les Cartographes de l'Aube. Moi, je ne peux plus voyager. Toi, si. Découvre <b>30 lieux</b> à travers le monde et reviens me les raconter. Je les dessinerai.",
+		"goal": "Découvrir 30 lieux de Vélorne.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "wait",
+				"target": "",
+				"targets": [],
+				"count": 1,
+				"text": "",
+				"hint": "Découvrir 30 lieux à travers Vélorne",
+				"choices": [],
+				"extra": {
+					"when": {
+						"__fn__": "() => Object.keys(NS().disc).length >= 30"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "orlan",
+				"targets": [
+					"orlan"
+				],
+				"count": 1,
+				"text": "Trente lieux ! Attends, attends, laisse-moi tout noter… Voilà. La première carte de Vélorne depuis l'Éclipse. Elle porte deux noms : le mien, et le tien.",
+				"hint": "Raconter tes voyages à Orlan",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "La grande carte de Vélorne.",
+		"events": "Exploration libre du monde.",
+		"outro": "Orlan dessine la carte de Vélorne.",
+		"consequences": "Toute la carte des lieux découverts est révélée ; titre « le Cartographe ».",
+		"link": "Destinée personnelle d'Orlan (arc 1).",
+		"reward": {
+			"gold": 2000,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"rel": [
+				"orlan",
+				80
+			],
+			"rep": [
+				"cartographes",
+				300
+			],
+			"ws": "grande_carte",
+			"xp": 6000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q007')"
+			}
+		},
+		"Name": "q059",
+		"_source": "res://data/res/quetes/missions/q059.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q060",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 60,
+		"quest_type": "Personnage",
+		"display_name": "Les voix de Vélorne",
+		"giver": "edran",
+		"level": 22,
+		"requirement": "",
+		"context": "Édran veut écrire la chronique de la chute des quatre gardiens, avec les mots de ceux qui les ont vus tomber.",
+		"trigger": "Édran a rempli son encrier.",
+		"intro": "Une chronique n'a de valeur que si les témoins parlent. Va recueillir les paroles de <b>Nadir</b> (désert), <b>Mère Odile</b> (marais), <b>Orélia</b> (cimes) et <b>Kaïra</b> (cratère). Je mettrai tout dans le registre.",
+		"goal": "Recueillir quatre témoignages pour la chronique d'Édran.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Nadir, chef caravanier",
+				"targets": [
+					"Nadir, chef caravanier"
+				],
+				"count": 1,
+				"text": "Écris ceci : « Zahrak n'était pas cruel. Il avait peur. Et quelqu'un lui a vendu un remède contre la peur. »",
+				"hint": "Recueillir le témoignage de Nadir (camp d'Arkhan)",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Mère Odile, guérisseuse",
+				"targets": [
+					"Mère Odile, guérisseuse"
+				],
+				"count": 1,
+				"text": "« Grisebrume a soigné tout le marais pendant cinquante ans. Le jour où elle a accepté le sceau, elle voulait seulement soigner plus vite. »",
+				"hint": "Recueillir le témoignage de Mère Odile (Vasebourg)",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Orélia, veilleuse des cimes",
+				"targets": [
+					"Orélia, veilleuse des cimes"
+				],
+				"count": 1,
+				"text": "« Kragh protégeait sa meute. On lui a promis qu'avec le sceau, plus aucun louveteau ne mourrait de froid. »",
+				"hint": "Recueillir le témoignage d'Orélia (village des cimes)",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "Kaïra, gardienne de la forge",
+				"targets": [
+					"Kaïra, gardienne de la forge"
+				],
+				"count": 1,
+				"text": "« Ignaroth voulait un feu qui ne s'éteigne jamais. Le sceau le lui a donné. Il a tout brûlé avec. »",
+				"hint": "Recueillir le témoignage de Kaïra (forge de Cendrefeu)",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "edran",
+				"targets": [
+					"edran"
+				],
+				"count": 1,
+				"text": "Quatre gardiens, quatre peurs, quatre promesses. Et chaque fois, quelqu'un pour leur offrir un sceau. Le Sans-Nom, déjà. Cette chronique s'appellera « Ceux qui ont dit oui ».",
+				"hint": "Rapporter les témoignages à Édran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Chaque gardien a accepté un sceau par peur ou par amour, sur la promesse d'un inconnu.",
+		"events": "Voyage entre quatre régions.",
+		"outro": "Édran écrit « Ceux qui ont dit oui ».",
+		"consequences": "La trame principale prend un sens nouveau ; les quatre gardiens sont reliés au Sans-Nom.",
+		"link": "Relie la trame principale au fil rouge.",
+		"reward": {
+			"gold": 1500,
+			"items": [
+				[
+					"chronique",
+					1
+				]
+			],
+			"rel": [
+				"edran",
+				60
+			],
+			"rep": [
+				"archives",
+				200
+			],
+			"xp": 4500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q001') && G.flags.dead_boss_sultan && G.flags.dead_boss_marais && G.flags.dead_boss_neige && G.flags.dead_boss_volcan"
+			}
+		},
+		"Name": "q060",
+		"_source": "res://data/res/quetes/missions/q060.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q061",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 61,
+		"quest_type": "Personnage",
+		"display_name": "La dernière garde du fossoyeur",
+		"giver": "neria",
+		"level": 10,
+		"requirement": "",
+		"context": "Le père de Néria est mort en gardant le cimetière. Depuis que la brume est partie, Néria rêve de lui chaque nuit, debout près du cercle de pierres.",
+		"trigger": "Néria a les yeux cernés.",
+		"intro": "Chaque nuit, je le vois près du <b>cercle de la brume</b>. Il me fait signe. Je n'ose pas y aller seule. Viens avec moi… enfin, vas-y d'abord. Lis la <b>stèle de l'Éclipse</b> en passant : c'est là qu'il priait.",
+		"goal": "Retrouver la trace du père de Néria au cimetière.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "p_stele",
+				"targets": [
+					"p_stele"
+				],
+				"count": 1,
+				"text": "Au pied de la stèle, une pelle de fossoyeur, posée bien droite, comme une sentinelle.",
+				"hint": "Lire la stèle de l'Éclipse",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "p_cercle",
+				"targets": [
+					"p_cercle"
+				],
+				"count": 1,
+				"text": "Une silhouette pâle, une pelle à la main, se tourne vers toi. « Dis à ma fille que la garde est finie. Qu'elle vive. » Puis il s'efface dans le matin.",
+				"hint": "Aller au cercle de la brume",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "neria",
+				"targets": [
+					"neria"
+				],
+				"count": 1,
+				"text": "« La garde est finie »… Il a dit ça ? Alors je peux partir. Voir le monde. Mon père n'est jamais sorti de ce cimetière. Moi, je verrai la mer.",
+				"hint": "Revenir voir Néria",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le fossoyeur gardait le cimetière jusqu'à ce que la brume soit apaisée.",
+		"events": "Apparition au cercle de la brume.",
+		"outro": "Néria décide de voyager.",
+		"consequences": "Néria part pour Port-Épave (elle y apparaît désormais).",
+		"link": "Destinée personnelle de Néria (arc 1).",
+		"reward": {
+			"gold": 600,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"rel": [
+				"neria",
+				80
+			],
+			"ws": "neria_voyage",
+			"xp": 1600
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q058')"
+			}
+		},
+		"Name": "q061",
+		"_source": "res://data/res/quetes/missions/q061.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q062",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 62,
+		"quest_type": "Exploration",
+		"display_name": "Les trois lumières de Selyne",
+		"giver": "selyne",
+		"level": 30,
+		"requirement": "",
+		"context": "Selyne a eu une vision : trois lumières, dans trois lieux lointains, qu'il faut aller voir avant qu'elles ne s'éteignent.",
+		"trigger": "Selyne te retient par la manche.",
+		"intro": "J'ai vu trois lumières. Une sous la glace, à <b>Glaçâme</b>. Une dans le sang du sable, au <b>Sable Rouge</b>. Une parmi des étoiles qui ne sont pas les nôtres, dans la <b>Forêt Astrale</b>. Va les voir. Ne me demande pas pourquoi : je ne sais pas encore.",
+		"goal": "Voir les trois lumières de la vision de Selyne.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "n_glacame",
+				"targets": [
+					"n_glacame"
+				],
+				"count": 1,
+				"text": "Sous la glace, une lueur dorée pulse lentement, comme un cœur endormi.",
+				"hint": "Glaçâme, le lac gelé des Pics de Givrenuit",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "n_sable_rouge",
+				"targets": [
+					"n_sable_rouge"
+				],
+				"count": 1,
+				"text": "Une lueur rouge sort du sable à chaque coucher de soleil, toujours au même endroit.",
+				"hint": "Le Sable Rouge, au sud du désert d'Arkhan",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "visit",
+				"target": "n_foret_astrale",
+				"targets": [
+					"n_foret_astrale"
+				],
+				"count": 1,
+				"text": "Une étoile du ciel étranger brille plus fort que les autres, et clignote quand tu la regardes.",
+				"hint": "La Forêt Astrale, au nord-est de la Forêt de Cristal",
+				"choices": [],
+				"extra": {
+					"vague": true
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "selyne",
+				"targets": [
+					"selyne"
+				],
+				"count": 1,
+				"text": "Trois lumières… et deux autres que je n'avais pas vues : les âmes du marais et le volcan qui dort. Cinq. Ce sont les cinq épreuves du seuil des dragons. Quand le Sans-Nom sera vaincu… ou avant, si tu es pressé… un vieux maître viendra te chercher. Il s'appelle Odran.",
+				"hint": "Revenir voir Selyne",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Cinq lumières marquent les cinq épreuves du seuil du Monde des Dragons.",
+		"events": "Voyage à travers trois régions lointaines.",
+		"outro": "Selyne annonce Maître Odran.",
+		"consequences": "Prépare les Épreuves légendaires (après la victoire sur Malvorak).",
+		"link": "Destinée personnelle de Selyne ; ouvre l'arc 9.",
+		"reward": {
+			"gold": 3000,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"rel": [
+				"selyne",
+				80
+			],
+			"rep": [
+				"voile",
+				150
+			],
+			"xp": 8000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q016')"
+			}
+		},
+		"Name": "q062",
+		"_source": "res://data/res/quetes/missions/q062.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q063",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 63,
+		"quest_type": "Choix",
+		"display_name": "Les dettes de Bérick",
+		"giver": "berick2",
+		"level": 12,
+		"requirement": "",
+		"context": "Bérick doit de l'argent à une bande de pillards du désert depuis sa faillite. Ils sont venus le menacer au camp d'Arkhan.",
+		"trigger": "Bérick a un œil au beurre noir.",
+		"intro": "Les pillards de la dune sont revenus. Je leur dois 500 pièces depuis que les gobelins m'ont ruiné. Ils attendent leur argent à l'<b>ouest du camp</b>. Je ne te demande pas de payer… je te demande juste de venir avec moi.",
+		"goal": "Régler la dette de Bérick envers les pillards.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "pillard",
+				"targets": [
+					"pillard"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "Affronter les pillards près de la caravane ensablée",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "pillard",
+						"n": 3,
+						"place": "p_caravane"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "choice",
+				"target": "berick2",
+				"targets": [
+					"berick2"
+				],
+				"count": 1,
+				"text": "Les pillards sont partis, mais leur chef reviendra. Bérick se gratte la tête. « Il reste la dette… Qu'est-ce qu'on fait ? »",
+				"hint": "Revenir voir Bérick",
+				"choices": [
+					{
+						"key": "payer",
+						"label": "Payer la dette à sa place (500 or)",
+						"result": "Tu déposes 500 pièces au relais des caravanes, au nom des pillards. Bérick ne dit rien pendant un long moment. Puis : « Je te rembourserai. Un jour. Peut-être. »"
+					},
+					{
+						"key": "vendre",
+						"label": "Lui conseiller de vendre le médaillon",
+						"result": "Bérick secoue la tête. « Jamais. » Il préfère travailler deux saisons pour Nadir. Il s'en sortira, à sa façon."
+					},
+					{
+						"key": "lecon",
+						"label": "Laisser les pillards en paix : ils ont eu leur leçon",
+						"result": "Bérick rit nerveusement. « Leur leçon, oui… Espérons qu'ils l'aient comprise. » Les pillards ne reviennent plus. Pour l'instant."
+					}
+				],
+				"extra": {
+					"key": "dette",
+					"opts": [
+						[
+							"Payer la dette à sa place (500 or)",
+							"payer",
+							"Tu déposes 500 pièces au relais des caravanes, au nom des pillards. Bérick ne dit rien pendant un long moment. Puis : « Je te rembourserai. Un jour. Peut-être. »"
+						],
+						[
+							"Lui conseiller de vendre le médaillon",
+							"vendre",
+							"Bérick secoue la tête. « Jamais. » Il préfère travailler deux saisons pour Nadir. Il s'en sortira, à sa façon."
+						],
+						[
+							"Laisser les pillards en paix : ils ont eu leur leçon",
+							"lecon",
+							"Bérick rit nerveusement. « Leur leçon, oui… Espérons qu'ils l'aient comprise. » Les pillards ne reviennent plus. Pour l'instant."
+						]
+					]
+				}
+			}
+		],
+		"discoveries": "Bérick a reconstruit sa vie au désert.",
+		"events": "Combat contre des pillards.",
+		"outro": "La dette de Bérick est réglée, d'une façon ou d'une autre.",
+		"consequences": "Bérick se souviendra de ta décision.",
+		"link": "Destinée personnelle de Bérick.",
+		"reward": {
+			"choice": {
+				"lecon": {
+					"rep": [
+						"garde",
+						80
+					]
+				},
+				"payer": {
+					"gold": -500,
+					"rel": [
+						"berick2",
+						120
+					],
+					"rep": [
+						"pacte",
+						120
+					]
+				},
+				"vendre": {
+					"rel": [
+						"berick2",
+						20
+					]
+				}
+			},
+			"gold": 400,
+			"rel": [
+				"berick2",
+				40
+			],
+			"xp": 1400
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q058')"
+			}
+		},
+		"Name": "q063",
+		"_source": "res://data/res/quetes/missions/q063.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q064",
+		"kind": "mission",
+		"arc": "a8",
+		"number": 64,
+		"quest_type": "Personnage",
+		"display_name": "Kaël le chasseur",
+		"giver": "kael",
+		"level": 9,
+		"requirement": "",
+		"context": "Kaël, un chasseur de la forêt, cherche quelqu'un avec qui chasser depuis que la brume a emporté son compagnon de route.",
+		"trigger": "Kaël est arrivé à Brumeval après la fin de la brume.",
+		"intro": "On raconte que c'est toi qui as chassé la brume. Moi, je chasse les loups-garous qui rôdent encore à l'ouest de la forêt. Abats-en <b>trois</b> avec moi, et on verra si on chasse bien ensemble.",
+		"goal": "Chasser trois loups-garous avec Kaël.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "wolf_brute",
+				"targets": [
+					"wolf_brute"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "Abattre 3 loups-garous dans la forêt de Sylvemousse",
+				"choices": [],
+				"extra": {
+					"alias_appliques": {
+						"loup_garou": "wolf_brute",
+						"werewolf": "wolf_brute"
+					},
+					"kinds_origine": [
+						"werewolf",
+						"loup_garou",
+						"wolf_brute"
+					]
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "kael",
+				"targets": [
+					"kael"
+				],
+				"count": 1,
+				"text": "Pas mal du tout. Écoute : je n'ai plus de compagnon de route. Si tu veux de moi, appelle-moi depuis ton camp. Mon arc est à toi.",
+				"hint": "Revenir voir Kaël",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Un compagnon de chasse.",
+		"events": "Chasse dans la forêt.",
+		"outro": "Kaël rejoint le héros.",
+		"consequences": "Compagnon disponible au camp : Kaël, archer.",
+		"link": "Destinée personnelle ; premier compagnon.",
+		"reward": {
+			"gold": 300,
+			"rel": [
+				"kael",
+				80
+			],
+			"rep": [
+				"garde",
+				60
+			],
+			"ws": "compagnon_kael",
+			"xp": 900
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q008')"
+			}
+		},
+		"Name": "q064",
+		"_source": "res://data/res/quetes/missions/q064.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q067",
+		"kind": "mission",
+		"arc": "a9",
+		"number": 67,
+		"quest_type": "Épreuve",
+		"display_name": "L'épreuve du givre",
+		"giver": "odran",
+		"level": 80,
+		"requirement": "",
+		"context": "Maître Odran garde les cinq épreuves qui ouvrent le seuil du Monde des Dragons.",
+		"trigger": "Maître Odran est arrivé à Brumeval.",
+		"intro": "Selyne t'a parlé de moi. Bien. Cinq épreuves, cinq gardiens légendaires. Le premier dort sous la glace de <b>Glaçâme</b>. Réveille-le, et survis.",
+		"goal": "Vaincre le gardien de Glaçâme.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_givre",
+				"targets": [
+					"gardien_givre"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien de Glaçâme",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_givre",
+						"n": 1,
+						"place": "n_glacame"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "odran",
+				"targets": [
+					"odran"
+				],
+				"count": 1,
+				"text": "Un sur cinq. Le plus facile. Ne te réjouis pas trop vite.",
+				"hint": "Revenir voir Maître Odran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le premier gardien légendaire.",
+		"events": "Combat légendaire.",
+		"outro": "La lumière de Glaçâme s'éteint doucement.",
+		"consequences": "Épreuve suivante.",
+		"link": "Arc 9, épreuve 1/5.",
+		"reward": {
+			"gold": 10000,
+			"items": [
+				[
+					"larme_dragon",
+					1
+				]
+			],
+			"rep": [
+				"voile",
+				150
+			],
+			"xp": 30000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => typeof sagaDone === 'function' && sagaDone() && narrDone('q062')"
+			}
+		},
+		"Name": "q067",
+		"_source": "res://data/res/quetes/missions/q067.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q068",
+		"kind": "mission",
+		"arc": "a9",
+		"number": 68,
+		"quest_type": "Épreuve",
+		"display_name": "L'épreuve des sables",
+		"giver": "odran",
+		"level": 82,
+		"requirement": "",
+		"context": "La deuxième épreuve se trouve au Sable Rouge.",
+		"trigger": "Odran désigne le sud du désert.",
+		"intro": "Le sable rouge a bu une armée. Son gardien en est fait. Va au <b>Sable Rouge</b>.",
+		"goal": "Vaincre le gardien du Sable Rouge.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_sable",
+				"targets": [
+					"gardien_sable"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien du Sable Rouge",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_sable",
+						"n": 1,
+						"place": "n_sable_rouge"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "odran",
+				"targets": [
+					"odran"
+				],
+				"count": 1,
+				"text": "Deux. Tu sens le sable dans tes dents ? Il y restera.",
+				"hint": "Revenir voir Maître Odran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le deuxième gardien.",
+		"events": "Combat légendaire.",
+		"outro": "Le sable redevient doré par endroits.",
+		"consequences": "Épreuve suivante.",
+		"link": "Arc 9, épreuve 2/5.",
+		"reward": {
+			"gold": 11000,
+			"items": [
+				[
+					"larme_dragon",
+					1
+				]
+			],
+			"rep": [
+				"pacte",
+				150
+			],
+			"xp": 33000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q067')"
+			}
+		},
+		"Name": "q068",
+		"_source": "res://data/res/quetes/missions/q068.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q069",
+		"kind": "mission",
+		"arc": "a9",
+		"number": 69,
+		"quest_type": "Épreuve",
+		"display_name": "L'épreuve des âmes",
+		"giver": "odran",
+		"level": 84,
+		"requirement": "",
+		"context": "La troisième épreuve se trouve au Marais des Âmes.",
+		"trigger": "Odran baisse la voix.",
+		"intro": "Les âmes du marais ont un gardien. Il les retient. Libère-les : va au <b>Marais des Âmes</b>.",
+		"goal": "Vaincre le gardien du Marais des Âmes.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_ames",
+				"targets": [
+					"gardien_ames"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien des Âmes",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_ames",
+						"n": 1,
+						"place": "n_marais_ames"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "odran",
+				"targets": [
+					"odran"
+				],
+				"count": 1,
+				"text": "Les feux du marais se sont envolés. Mère Odile pleure, paraît-il. De joie.",
+				"hint": "Revenir voir Maître Odran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le troisième gardien.",
+		"events": "Combat légendaire.",
+		"outro": "Les âmes du marais sont libres.",
+		"consequences": "Épreuve suivante.",
+		"link": "Arc 9, épreuve 3/5.",
+		"reward": {
+			"gold": 12000,
+			"items": [
+				[
+					"larme_dragon",
+					1
+				]
+			],
+			"rep": [
+				"vivant",
+				150
+			],
+			"ws": "ames_liberees",
+			"xp": 36000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q068')"
+			}
+		},
+		"Name": "q069",
+		"_source": "res://data/res/quetes/missions/q069.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q070",
+		"kind": "mission",
+		"arc": "a9",
+		"number": 70,
+		"quest_type": "Épreuve",
+		"display_name": "L'épreuve du volcan",
+		"giver": "odran",
+		"level": 86,
+		"requirement": "",
+		"context": "La quatrième épreuve se trouve au Volcan Endormi.",
+		"trigger": "Odran regarde vers les Monts de Fer.",
+		"intro": "Le volcan dort parce que son gardien le retient. Réveille le gardien sans réveiller le volcan. Va au <b>Volcan Endormi</b>.",
+		"goal": "Vaincre le gardien du Volcan Endormi.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_volcan",
+				"targets": [
+					"gardien_volcan"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien du Volcan",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_volcan",
+						"n": 1,
+						"place": "n_volcan_endormi"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "odran",
+				"targets": [
+					"odran"
+				],
+				"count": 1,
+				"text": "Le volcan dort toujours. Bien joué. Haldor t'enverra une caisse de fer, j'imagine.",
+				"hint": "Revenir voir Maître Odran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le quatrième gardien.",
+		"events": "Combat légendaire.",
+		"outro": "Le volcan reste endormi.",
+		"consequences": "Épreuve suivante.",
+		"link": "Arc 9, épreuve 4/5.",
+		"reward": {
+			"gold": 13000,
+			"items": [
+				[
+					"larme_dragon",
+					1
+				]
+			],
+			"rep": [
+				"artisans",
+				150
+			],
+			"xp": 39000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q069')"
+			}
+		},
+		"Name": "q070",
+		"_source": "res://data/res/quetes/missions/q070.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q071",
+		"kind": "mission",
+		"arc": "a9",
+		"number": 71,
+		"quest_type": "Épreuve",
+		"display_name": "L'épreuve des astres",
+		"giver": "odran",
+		"level": 88,
+		"requirement": "",
+		"context": "La cinquième épreuve se trouve dans la Forêt Astrale.",
+		"trigger": "Odran lève les yeux vers le ciel.",
+		"intro": "Le dernier gardien vient d'un autre ciel. Il ne connaît pas nos règles. Va dans la <b>Forêt Astrale</b>.",
+		"goal": "Vaincre le gardien de la Forêt Astrale.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_astral",
+				"targets": [
+					"gardien_astral"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Gardien des Astres",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "gardien_astral",
+						"n": 1,
+						"place": "n_foret_astrale"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "odran",
+				"targets": [
+					"odran"
+				],
+				"count": 1,
+				"text": "Cinq. Tu as fait ce que personne n'a fait depuis l'Éclipse. Le seuil t'attend, au sommet des Hurlevents.",
+				"hint": "Revenir voir Maître Odran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le cinquième gardien.",
+		"events": "Combat légendaire.",
+		"outro": "Les étoiles étrangères pâlissent.",
+		"consequences": "Le seuil du Monde des Dragons s'ouvre.",
+		"link": "Arc 9, épreuve 5/5.",
+		"reward": {
+			"gold": 14000,
+			"items": [
+				[
+					"larme_dragon",
+					1
+				]
+			],
+			"rep": [
+				"cartographes",
+				150
+			],
+			"xp": 42000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q070')"
+			}
+		},
+		"Name": "q071",
+		"_source": "res://data/res/quetes/missions/q071.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q072",
+		"kind": "mission",
+		"arc": "a9",
+		"number": 72,
+		"quest_type": "Principale de l'arc",
+		"display_name": "Le seuil des dragons",
+		"giver": "odran",
+		"level": 90,
+		"requirement": "",
+		"context": "Les cinq épreuves sont surmontées. Le seuil du Monde des Dragons attend son gardien ultime.",
+		"trigger": "Odran t'accompagne jusqu'au pied des Hurlevents.",
+		"intro": "Monte au <b>seuil du Monde des Dragons</b>. Ce qui garde l'arche est plus vieux que l'Éclipse, plus vieux que la Couronne. Si tu gagnes, le monde des dragons s'ouvrira à toi. Si tu perds… eh bien, tu ne perdras pas.",
+		"goal": "Vaincre le gardien du seuil du Monde des Dragons.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "read",
+				"target": "n_dragons",
+				"targets": [
+					"n_dragons"
+				],
+				"count": 1,
+				"text": "L'arche s'embrase. Une silhouette immense déploie ses ailes dans le vent brûlant.",
+				"hint": "Monter au seuil, au sommet des Hurlevents",
+				"choices": [],
+				"extra": {
+
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "dragon_seuil",
+				"targets": [
+					"dragon_seuil"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "Vaincre le Dragon du seuil",
+				"choices": [],
+				"extra": {
+					"spawn": {
+						"kind": "dragon_seuil",
+						"n": 1,
+						"place": "n_dragons"
+					}
+				}
+			},
+			{
+				"_type": "QuestStepData",
+				"type": "talk",
+				"target": "odran",
+				"targets": [
+					"odran"
+				],
+				"count": 1,
+				"text": "Le seuil est ouvert. Ce qu'il y a de l'autre côté, personne ne le sait encore. Pas même moi. Mais le jour où tu voudras le savoir, l'arche t'attendra.",
+				"hint": "Revenir voir Maître Odran",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "Le Monde des Dragons existe, au-delà de l'arche.",
+		"events": "Combat contre le Dragon du seuil.",
+		"outro": "L'arche reste ouverte.",
+		"consequences": "Titre « le Légendaire ». Le Monde des Dragons reste à explorer (suite).",
+		"link": "Conclusion de l'arc 9 et de l'après-jeu actuel.",
+		"reward": {
+			"gold": 30000,
+			"items": [
+				[
+					"larme_dragon",
+					3
+				],
+				[
+					"coeur_eveil",
+					1
+				]
+			],
+			"rep": [
+				"voile",
+				400
+			],
+			"ws": "seuil_ouvert",
+			"xp": 80000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+			"req": {
+				"__fn__": "() => narrDone('q071')"
+			}
+		},
+		"Name": "q072",
+		"_source": "res://data/res/quetes/missions/q072.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "archers",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Archers gelés",
+		"giver": "neige",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Des squelettes gelés tirent depuis le brouillard. Détruis-en <b>5</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "squelette_gele",
+				"targets": [
+					"squelette_gele"
+				],
+				"count": 5,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 600,
+			"items": [
+				[
+					"mithril",
+					1
+				]
+			],
+			"xp": 360
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "archers",
+		"_source": "res://data/res/quetes/secondaires/archers.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "cendres",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Cendres pures",
+		"giver": "volcan",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "La forge manque de cendres. Rapporte-moi <b>5 cendres</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "cendres",
+				"targets": [
+					"cendres"
+				],
+				"count": 5,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 820,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"xp": 480
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "cendres",
+		"_source": "res://data/res/quetes/secondaires/cendres.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "chev",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Chevaliers déchus",
+		"giver": "final",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les chevaliers démons étaient mes soldats. Libère-les : détruis-en <b>4</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "chevalier_demon",
+				"targets": [
+					"chevalier_demon"
+				],
+				"count": 4,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1300,
+			"items": [
+				[
+					"mithril",
+					2
+				]
+			],
+			"xp": 800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "chev",
+		"_source": "res://data/res/quetes/secondaires/chev.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "cristaux",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Cristaux magiques",
+		"giver": "marais",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Je prépare un remède : il me faut <b>3 cristaux magiques</b> (ombres du marais).",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "cristal_magique",
+				"targets": [
+					"cristal_magique"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 440,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"xp": 260
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "cristaux",
+		"_source": "res://data/res/quetes/secondaires/cristaux.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "crocs",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Crocs de bêtes",
+		"giver": "bourg",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Rapporte-moi <b>4 crocs de bête</b> (loups, chacals, serpents) : un artisan en a besoin.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "croc",
+				"targets": [
+					"croc"
+				],
+				"count": 4,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 140,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"xp": 80
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "crocs",
+		"_source": "res://data/res/quetes/secondaires/crocs.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "ecailles",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Écailles de drake",
+		"giver": "desert",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les guerriers des sables portent des écailles précieuses. Rapporte-m'en <b>3</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "item",
+				"target": "ecaille_drake",
+				"targets": [
+					"ecaille_drake"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 340,
+			"items": [
+				[
+					"mithril",
+					1
+				]
+			],
+			"xp": 200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "ecailles",
+		"_source": "res://data/res/quetes/secondaires/ecailles.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "gelees",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Gelées toxiques",
+		"giver": "marais",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les gelées empoisonnent l'eau du village. Détruis-en <b>6</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gelee_toxique",
+				"targets": [
+					"gelee_toxique"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 380,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"xp": 240
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "gelees",
+		"_source": "res://data/res/quetes/secondaires/gelees.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "loupsb",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "La meute blanche",
+		"giver": "neige",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les loups des neiges attaquent le village. Abats-en <b>6</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "loup_neiges",
+				"targets": [
+					"loup_neiges"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 560,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"xp": 340
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "loupsb",
+		"_source": "res://data/res/quetes/secondaires/loupsb.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "nuisibles",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Nuisibles de la forêt",
+		"giver": "bourg",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les gelées, abeilles et serpents saccagent nos récoltes. Élimines-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "slime",
+				"targets": [
+					"slime",
+					"bee",
+					"snake"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 90,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"xp": 60
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "nuisibles",
+		"_source": "res://data/res/quetes/secondaires/nuisibles.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "osfoss",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Archers du cimetière",
+		"giver": "bourg",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Des archers squelettes tirent sur les voyageurs, à l'ouest. Détruis-en <b>6</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "skeleton_archer",
+				"targets": [
+					"skeleton_archer"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 160,
+			"items": [
+				[
+					"sceau_lame",
+					1
+				]
+			],
+			"xp": 100
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "osfoss",
+		"_source": "res://data/res/quetes/secondaires/osfoss.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "pillards",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Pillards des dunes",
+		"giver": "desert",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les pillards attaquent nos caravanes. Élimines-en <b>6</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "pillard",
+				"targets": [
+					"pillard"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 280,
+			"items": [
+				[
+					"potion",
+					2
+				]
+			],
+			"xp": 180
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "pillards",
+		"_source": "res://data/res/quetes/secondaires/pillards.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q009",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q009 — Les cols hurlants",
+		"giver": "hurlevents",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les loups des hurlevents rôdent autour du refuge. Chasse-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "loup_vent",
+				"targets": [
+					"loup_vent"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1700,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"xp": 2600
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q009",
+		"_source": "res://data/res/quetes/secondaires/q009.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q010",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q010 — Le géant qui commande au vent",
+		"giver": "hurlevents",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Skald</b>, géant des vents, attise les tempêtes depuis le sud-ouest. Fais-le taire.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_hurlevents",
+				"targets": [
+					"boss_hurlevents"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 3600,
+			"items": [
+				[
+					"mithril",
+					4
+				]
+			],
+			"xp": 6000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q010",
+		"_source": "res://data/res/quetes/secondaires/q010.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q017",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q017 — Les noyés de la baie",
+		"giver": "cote",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les pirates noyés remontent des épaves la nuit. Renvoie-en <b>6</b> au fond.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "pirate_noye",
+				"targets": [
+					"pirate_noye"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 600,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"xp": 900
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q017",
+		"_source": "res://data/res/quetes/secondaires/q017.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q018",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q018 — Le capitaine qui ne meurt pas",
+		"giver": "cote",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Le <b>Capitaine Morne</b> commande les noyés depuis l'épave à l'est du port. Libère la baie.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_cote",
+				"targets": [
+					"boss_cote"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1500,
+			"items": [
+				[
+					"mithril",
+					2
+				]
+			],
+			"xp": 2500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q018",
+		"_source": "res://data/res/quetes/secondaires/q018.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q019",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q019 — Le chant des baleines",
+		"giver": "fjord",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les serpents des mers effraient les baleines. Chasse-en <b>6</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "serpent_mer",
+				"targets": [
+					"serpent_mer"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2100,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"xp": 3200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q019",
+		"_source": "res://data/res/quetes/secondaires/q019.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q020",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q020 — Le roi des pillards",
+		"giver": "fjord",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Hrafn</b> rançonne les baleiniers depuis le sud-est du fjord. Rends le port à Maelor.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_fjord",
+				"targets": [
+					"boss_fjord"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 4500,
+			"items": [
+				[
+					"mithril",
+					5
+				]
+			],
+			"xp": 7500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q020",
+		"_source": "res://data/res/quetes/secondaires/q020.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q021",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q021 — Les corsaires des sirènes",
+		"giver": "archipel",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Des corsaires pillent les îles. Élimines-en <b>3</b> (prends la Raie pour rejoindre leurs îles).",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "corsaire",
+				"targets": [
+					"corsaire"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2400,
+			"items": [
+				[
+					"potion",
+					5
+				]
+			],
+			"xp": 3600
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q021",
+		"_source": "res://data/res/quetes/secondaires/q021.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q022",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q022 — Le chant de Nérissa",
+		"giver": "archipel",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Nérissa</b>, reine des sirènes, attire les marins sur l'île du sud-est. Brise son chant.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_archipel",
+				"targets": [
+					"boss_archipel"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 5000,
+			"items": [
+				[
+					"mithril",
+					5
+				]
+			],
+			"xp": 8200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q022",
+		"_source": "res://data/res/quetes/secondaires/q022.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q025",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q025 — Routes sûres",
+		"giver": "plaines",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les brigands rançonnent nos convois. Élimines-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "brigand",
+				"targets": [
+					"brigand"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 800,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"xp": 1200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q025",
+		"_source": "res://data/res/quetes/secondaires/q025.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q026",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q026 — La couronne de paille",
+		"giver": "plaines",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Bralok</b>, qui se dit roi des brigands, campe au sud-est des plaines. Mets fin à son règne.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_plaines",
+				"targets": [
+					"boss_plaines"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1900,
+			"items": [
+				[
+					"mithril",
+					2
+				]
+			],
+			"xp": 3100
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q026",
+		"_source": "res://data/res/quetes/secondaires/q026.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q027",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q027 — Le sel et le sable",
+		"giver": "oasis",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les scorpions des mirages attaquent la route du sel. Élimines-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "scorpion_mirage",
+				"targets": [
+					"scorpion_mirage"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1300,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"xp": 2000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q027",
+		"_source": "res://data/res/quetes/secondaires/q027.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q028",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q028 — Le djinn qui ment",
+		"giver": "oasis",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Azhar</b> fait boire aux voyageurs l'eau de ses mirages. Il se cache au sud-est de l'oasis.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_oasis",
+				"targets": [
+					"boss_oasis"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2800,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"xp": 4700
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q028",
+		"_source": "res://data/res/quetes/secondaires/q028.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q029",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q029 — Les cols gardés",
+		"giver": "monts",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les harpies empêchent les mineurs de passer. Abats-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "harpie",
+				"targets": [
+					"harpie"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1500,
+			"items": [
+				[
+					"acier",
+					4
+				]
+			],
+			"xp": 2300
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q029",
+		"_source": "res://data/res/quetes/secondaires/q029.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q030",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q030 — Le roi de fer",
+		"giver": "monts",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Gorvak</b>, golem-roi, s'est réveillé au fond des forges du sud-est. Arrête-le avant qu'il ne forge une armée.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_monts",
+				"targets": [
+					"boss_monts"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 3200,
+			"items": [
+				[
+					"mithril",
+					4
+				]
+			],
+			"xp": 5300
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q030",
+		"_source": "res://data/res/quetes/secondaires/q030.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q033",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q033 — Le chant des panthères",
+		"giver": "jungle",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les panthères d'ombre ont perdu la raison. Apaise-en <b>5</b> (de force).",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "panthere",
+				"targets": [
+					"panthere"
+				],
+				"count": 5,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1200,
+			"items": [
+				[
+					"potion",
+					4
+				]
+			],
+			"xp": 1800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q033",
+		"_source": "res://data/res/quetes/secondaires/q033.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q034",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q034 — La reine-serpent",
+		"giver": "jungle",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Ssyrath</b> règne sur le sud-ouest de la jungle. Les Gardiens du Vivant veulent qu'on l'arrête.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_jungle",
+				"targets": [
+					"boss_jungle"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2600,
+			"items": [
+				[
+					"mithril",
+					3
+				]
+			],
+			"xp": 4300
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q034",
+		"_source": "res://data/res/quetes/secondaires/q034.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q041",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q041 — Éclats chantants",
+		"giver": "cristal",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les golems de cristal portent des éclats anciens. Brise <b>5</b> golems pour mes recherches.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "golem_cristal",
+				"targets": [
+					"golem_cristal"
+				],
+				"count": 5,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1000,
+			"items": [
+				[
+					"cristal_magique",
+					3
+				]
+			],
+			"xp": 1500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q041",
+		"_source": "res://data/res/quetes/secondaires/q041.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q042",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q042 — Le cœur de la forêt",
+		"giver": "cristal",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Lumenor</b>, colosse né de la Couronne brisée, garde l'est de la forêt. Je dois savoir ce qu'il protège.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_cristal",
+				"targets": [
+					"boss_cristal"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2300,
+			"items": [
+				[
+					"eclat_exception",
+					1
+				]
+			],
+			"xp": 3800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q042",
+		"_source": "res://data/res/quetes/secondaires/q042.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q043",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q043 — Les gardiens endormis",
+		"giver": "aether",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les gardiens d'Aether se sont réveillés hostiles. Apaises-en <b>3</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_aether",
+				"targets": [
+					"gardien_aether"
+				],
+				"count": 3,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2600,
+			"items": [
+				[
+					"fragment_runique",
+					3
+				]
+			],
+			"xp": 3900
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q043",
+		"_source": "res://data/res/quetes/secondaires/q043.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q044",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q044 — Le dernier gardien",
+		"giver": "aether",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Séraphel</b> garde l'île la plus haute, au sud-est. Il faudra un griffon pour l'atteindre.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_aether",
+				"targets": [
+					"boss_aether"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 5500,
+			"items": [
+				[
+					"eclat_exception",
+					2
+				]
+			],
+			"xp": 9000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q044",
+		"_source": "res://data/res/quetes/secondaires/q044.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q045",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q045 — Les mineurs maudits",
+		"giver": "mines",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Une malédiction a frappé les mineurs disparus. Libère <b>8</b> mineurs maudits.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "mineur_maudit",
+				"targets": [
+					"mineur_maudit"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 3000,
+			"items": [
+				[
+					"mithril",
+					3
+				]
+			],
+			"xp": 4500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q045",
+		"_source": "res://data/res/quetes/secondaires/q045.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q046",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q046 — Le roi sous la montagne",
+		"giver": "mines",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Durgrim</b>, roi des mines, garde le filon le plus pur au sud-ouest. Il ne laissera passer personne.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_mines",
+				"targets": [
+					"boss_mines"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 6500,
+			"items": [
+				[
+					"mithril",
+					8
+				]
+			],
+			"xp": 10800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q046",
+		"_source": "res://data/res/quetes/secondaires/q046.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q047",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q047 — Les gardiens du seuil",
+		"giver": "temple",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les gardiens du temple empêchent les fouilles. Écarte-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "gardien_temple",
+				"targets": [
+					"gardien_temple"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 3400,
+			"items": [
+				[
+					"fragment_runique",
+					4
+				]
+			],
+			"xp": 5100
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q047",
+		"_source": "res://data/res/quetes/secondaires/q047.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q048",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q048 — L'Oracle enfoui",
+		"giver": "temple",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Au sud-est du temple, <b>l'Oracle</b> connaît la vérité sur Aether et Nyx. Il faudra le vaincre pour l'entendre.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_temple",
+				"targets": [
+					"boss_temple"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 7500,
+			"items": [
+				[
+					"eclat_exception",
+					3
+				]
+			],
+			"xp": 12500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q048",
+		"_source": "res://data/res/quetes/secondaires/q048.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q049",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q049 — Ce qui marche dans l'ombre",
+		"giver": "ombres",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les ombres errantes gagnent du terrain. Dissipe-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "ombre_errante",
+				"targets": [
+					"ombre_errante"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 1900,
+			"items": [
+				[
+					"cristal_magique",
+					4
+				]
+			],
+			"xp": 2900
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q049",
+		"_source": "res://data/res/quetes/secondaires/q049.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q050",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q050 — Le chevalier qui a trahi l'Aube",
+		"giver": "ombres",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Vaelor le Déchu</b> sert désormais Nyx, au sud-est de la vallée. Les Veilleurs du Voile demandent sa fin.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_ombres",
+				"targets": [
+					"boss_ombres"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 4000,
+			"items": [
+				[
+					"eclat_exception",
+					2
+				]
+			],
+			"xp": 6700
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q050",
+		"_source": "res://data/res/quetes/secondaires/q050.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q051",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q051 — Purifier le sol",
+		"giver": "corrompues",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les cultistes de Nyx entretiennent la corruption. Élimines-en <b>8</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "cultiste_nyx",
+				"targets": [
+					"cultiste_nyx"
+				],
+				"count": 8,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 2800,
+			"items": [
+				[
+					"potion",
+					5
+				]
+			],
+			"xp": 4200
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q051",
+		"_source": "res://data/res/quetes/secondaires/q051.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q052",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q052 — Le rejeton de Nyx",
+		"giver": "corrompues",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Nyrathos</b>, né de la corruption, grandit au sud-est des Terres. Tue-le avant qu'il ne devienne un second Malvorak.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_corrompues",
+				"targets": [
+					"boss_corrompues"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 6000,
+			"items": [
+				[
+					"mithril",
+					6
+				]
+			],
+			"xp": 10000
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q052",
+		"_source": "res://data/res/quetes/secondaires/q052.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q065",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q065 — Épreuve du magma",
+		"giver": "lave",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Première épreuve légendaire : abats <b>6</b> élémentaires de magma.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "elementaire_magma",
+				"targets": [
+					"elementaire_magma"
+				],
+				"count": 6,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 3200,
+			"items": [
+				[
+					"potion",
+					6
+				]
+			],
+			"xp": 4800
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q065",
+		"_source": "res://data/res/quetes/secondaires/q065.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "q066",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Q066 — Le cœur de la montagne",
+		"giver": "lave",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "<b>Pyrrhos</b>, cœur de magma, bat au sud-est des cavernes. Éteins-le.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "boss_lave",
+				"targets": [
+					"boss_lave"
+				],
+				"count": 1,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 7000,
+			"items": [
+				[
+					"eclat_exception",
+					3
+				]
+			],
+			"xp": 11500
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "q066",
+		"_source": "res://data/res/quetes/secondaires/q066.tres"
+	},
+	{
+		"_type": "QuestData",
+		"id": "salam",
+		"kind": "secondaire",
+		"arc": "",
+		"number": 0,
+		"quest_type": "",
+		"display_name": "Salamandres",
+		"giver": "volcan",
+		"level": 0,
+		"requirement": "",
+		"context": "",
+		"trigger": "",
+		"intro": "",
+		"goal": "Les salamandres rongent nos conduites de lave. Élimines-en <b>5</b>.",
+		"steps": [
+			{
+				"_type": "QuestStepData",
+				"type": "kill",
+				"target": "salamandre",
+				"targets": [
+					"salamandre"
+				],
+				"count": 5,
+				"text": "",
+				"hint": "",
+				"choices": [],
+				"extra": {
+
+				}
+			}
+		],
+		"discoveries": "",
+		"events": "",
+		"outro": "",
+		"consequences": "",
+		"link": "",
+		"reward": {
+			"gold": 760,
+			"items": [
+				[
+					"potion",
+					3
+				]
+			],
+			"xp": 450
+		},
+		"lore_status": "PROPOSITION",
+		"extra": {
+
+		},
+		"Name": "salam",
+		"_source": "res://data/res/quetes/secondaires/salam.tres"
+	}
+]

@@ -1,0 +1,10 @@
+{
+ "source": "Régions propres à Godot (absentes de jeu3d). Monde des Dragons : arc 16 de la Bible ; hors de la grille des 21 régions, on y entre par le seuil de Hurlevents (portail). PROPOSITION de disposition.",
+ "zones": [
+  {"id": "dragons", "name": "Monde des Dragons", "x0": -320, "y0": 250, "x1": -200, "y1": 340, "music": "dragons", "dark": 0.1, "hors_carte": true,
+   "meteo": {"clair": 5, "vent": 3}}
+ ],
+ "safe": [
+  {"id": "seuil_dragons", "n": "Seuil du Monde des Dragons", "rect": [-216, 288, -202, 304]}
+ ]
+}

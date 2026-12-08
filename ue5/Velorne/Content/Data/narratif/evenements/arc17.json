@@ -1,0 +1,90 @@
+{
+ "arc": 17,
+ "titre": "Le Premier Souffle",
+ "evenements": [
+  {
+   "id": "a17_ev_ordre",
+   "unique": true,
+   "quand": {
+    "all": [
+     {
+      "quest": "a17_choix",
+      "st": "done"
+     },
+     {
+      "choice": "voie_finale",
+      "is": "ordre"
+     }
+    ]
+   },
+   "sequence": [
+    {
+     "fondu": 1.5
+    },
+    {
+     "dialogue": "a17_fin_ordre"
+    }
+   ],
+   "source": "Bible 17.56-17.58",
+   "declencheur": {
+    "type": "etat"
+   }
+  },
+  {
+   "id": "a17_ev_destruction",
+   "unique": true,
+   "quand": {
+    "all": [
+     {
+      "quest": "a17_choix",
+      "st": "done"
+     },
+     {
+      "choice": "voie_finale",
+      "is": "destruction"
+     }
+    ]
+   },
+   "sequence": [
+    {
+     "fondu": 1.5
+    },
+    {
+     "dialogue": "a17_fin_destruction"
+    }
+   ],
+   "source": "Bible 17.56-17.58",
+   "declencheur": {
+    "type": "etat"
+   }
+  },
+  {
+   "id": "a17_ev_equilibre",
+   "unique": true,
+   "quand": {
+    "all": [
+     {
+      "quest": "a17_choix",
+      "st": "done"
+     },
+     {
+      "choice": "voie_finale",
+      "is": "equilibre"
+     }
+    ]
+   },
+   "sequence": [
+    {
+     "fondu": 1.5
+    },
+    {
+     "dialogue": "a17_fin_equilibre"
+    }
+   ],
+   "source": "Bible 17.56-17.58",
+   "declencheur": {
+    "type": "etat"
+   }
+  }
+ ]
+}

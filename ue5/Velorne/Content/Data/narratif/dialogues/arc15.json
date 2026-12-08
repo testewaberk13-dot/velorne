@@ -1,0 +1,294 @@
+{
+ "arc": 15,
+ "titre": "Les trois lumières et les cinq épreuves",
+ "dialogues": [
+  {
+   "id": "a15_odran",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Kaelen, Maître Ren, et les autres ont fait leur travail. Je ne prends la place de personne.",
+     "choix": [
+      {
+       "label": "Pourquoi n'être pas venu plus tôt ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Parce que les épreuves ne servent à rien avant d'avoir vu le monde. Les épreuves ne sont pas là pour faire de toi un maître des autres. Elles doivent t'apprendre à te gouverner toi-même."
+    }
+   },
+   "fonction": "Bible 15.21-15.25 et réplique repère d'Odran."
+  },
+  {
+   "id": "a15_appel",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Quelque chose t'attend sur les hauteurs de Hurlevents, devant le seuil encore fermé. Il a demandé à te voir, toi.",
+     "choix": [
+      {
+       "label": "Qui ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Un dragon. Le plus ancien que j'aie jamais vu. Ne tire pas ton arme. Annonce-toi, et écoute."
+    }
+   },
+   "fonction": "Idée du créateur (02/12) ; texte claude."
+  },
+  {
+   "id": "a15_grand_dragon",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Une ombre immense se pose sur la crête. Le vent tombe d'un coup. Le dragon ne rugit pas : il attend.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "On m'appelle Ysgarath. Les hommes des cimes disaient l'Ancien, quand ils osaient encore monter jusqu'ici.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Tu t'es annoncé. C'est plus que beaucoup de ceux de ton espèce. Je ne suis pas venu me battre.",
+     "choix": [
+      {
+       "label": "Alors pourquoi êtes-vous venu ?",
+       "va": "n3"
+      },
+      {
+       "label": "Que voulez-vous de moi ?",
+       "va": "n3"
+      }
+     ]
+    },
+    "n3": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Trois de mes frères ont perdu la raison. Varkharys boit le soleil au-dessus de Cendrefeu. Néragor soulève les abysses de l'Archipel. Tharz'ul brise le ciel d'Aether.",
+     "suite": "n4"
+    },
+    "n4": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Ce ne sont pas des bêtes. Ce sont mes frères. Je ne te demande pas de les tuer : je te demande de les ramener à la raison.",
+     "choix": [
+      {
+       "label": "Pourquoi ne le faites-vous pas vous-même ?",
+       "va": "n5"
+      },
+      {
+       "label": "Est-ce seulement possible ?",
+       "va": "n5"
+      }
+     ]
+    },
+    "n5": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Contre l'un des nôtres, ma colère ne ferait qu'ajouter une tempête à la leur. Toi, tu peux les forcer à s'arrêter assez longtemps pour qu'ils se souviennent de qui ils sont.",
+     "suite": "n6"
+    },
+    "n6": {
+     "qui": "Ysgarath, l'Ancien des cimes",
+     "texte": "Pas aujourd'hui. Tu n'es pas prêt, et ils ne le sont pas non plus. Le moment viendra, et Odran le reconnaîtra.",
+     "choix": [
+      {
+       "label": "Je ramènerai vos frères à la raison",
+       "va": "",
+       "effets": [
+        {
+         "set": "freres_mission"
+        },
+        {
+         "choose": "a15_grand_dragon",
+         "v": "promesse"
+        }
+       ]
+      },
+      {
+       "label": "J'essaierai, sans rien promettre",
+       "va": "",
+       "effets": [
+        {
+         "set": "freres_mission"
+        },
+        {
+         "choose": "a15_grand_dragon",
+         "v": "prudence"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Idée du créateur (02/12) : négociation, mission différée d'arrêter les trois frères ; texte claude, à relire."
+  },
+  {
+   "id": "dr_varkharys_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Le moment est venu pour le premier des frères. Varkharys boit le soleil au-dessus de Cendrefeu ; tant qu'il n'aura pas repris ses esprits, le volcan ne dormira pas.",
+     "choix": [
+      {
+       "label": "Comment l'approcher ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Regarde avant de frapper. Quand il appelle le zénith, seules les ombres te garderont. Ce n'est pas la force qui le vaincra : c'est l'attention.",
+     "choix": [
+      {
+       "label": "J'irai",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "dr_varkharys"
+        }
+       ]
+      },
+      {
+       "label": "Pas encore",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   },
+   "fonction": "PROPOSITION — quête obligatoire du dragon Varkharys (décision créateur 02/12)."
+  },
+  {
+   "id": "dr_varkharys_obs",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les roches portent des traces noires en cercle : des ombres figées, là où d'autres se sont abrités. La lumière tombe d'en haut, par vagues."
+    }
+   },
+   "fonction": "PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation)."
+  },
+  {
+   "id": "dr_varkharys_fin",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Varkharys secoue la tête, comme au sortir d'un long rêve. « Le soleil ne me brûle plus les yeux. Merci. Dis à mon frère que je suis revenu. » Il se retire dans le cratère ; les cendres se raréfient sur Cendrefeu."
+    }
+   },
+   "fonction": "Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude."
+  },
+  {
+   "id": "dr_neragor_offre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Le deuxième frère. La route du seuil longe les eaux de l'Archipel, et tant que Néragor soulève les abysses, personne n'y passe.",
+     "choix": [
+      {
+       "label": "Que dois-je savoir ?",
+       "va": "n1"
+      }
+     ]
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Il plonge, et sous l'eau il ne craint presque rien. Attends qu'il remonte. Et quand la mer tourne, ne lutte pas contre elle de front : marche de côté.",
+     "choix": [
+      {
+       "label": "J'irai",
+       "va": "",
+       "effets": [
+        {
+         "quest_start": "dr_neragor"
+        }
+       ]
+      },
+      {
+       "label": "Pas encore",
+       "va": "",
+       "effets": []
+      }
+     ]
+    }
+   },
+   "fonction": "PROPOSITION — quête obligatoire du dragon Néragor (décision créateur 02/12)."
+  },
+  {
+   "id": "dr_neragor_obs",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Les vagues arrivent en anneaux réguliers, avec un creux entre chacune. Les épaves échouées montrent par où l'eau tire."
+    }
+   },
+   "fonction": "PROPOSITION — observation avant le combat (règle 6 : maîtrise et observation)."
+  },
+  {
+   "id": "dr_neragor_fin",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Néragor reste un long moment à la surface, immobile. « J'entendais la mer hurler. C'était moi. Merci. » Il redescend dans les profondeurs ; les tempêtes de l'Archipel s'espacent."
+    }
+   },
+   "fonction": "Créateur 02/12 : vaincu, le frère reprend ses esprits, se retire et remercie ; texte claude."
+  },
+  {
+   "id": "a15_gardien",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un gardien",
+     "texte": "Tu as trouvé le passage. Il te reste à comprendre pourquoi tu voulais le franchir."
+    }
+   }
+  }
+ ],
+ "noms": {}
+}

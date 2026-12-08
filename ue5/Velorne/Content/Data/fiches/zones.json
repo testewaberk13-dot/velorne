@@ -1,0 +1,525 @@
+[
+	{
+		"_type": "ZoneData",
+		"id": "aether",
+		"display_name": "Îles flottantes d'Aether",
+		"rect_tiles": {
+			"x": 96,
+			"y": 360,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 20
+		},
+		"Name": "aether",
+		"_source": "res://data/res/zones/aether.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "archipel",
+		"display_name": "Archipel des Sirènes",
+		"rect_tiles": {
+			"x": 0,
+			"y": 360,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.02,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 19
+		},
+		"Name": "archipel",
+		"_source": "res://data/res/zones/archipel.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "boss",
+		"display_name": "Clairière du Chef Orc",
+		"rect_tiles": {
+			"x": 36,
+			"y": 0,
+			"w": 26,
+			"h": 14
+		},
+		"music": "boss",
+		"darkness": 0.25,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 2
+		},
+		"Name": "boss",
+		"_source": "res://data/res/zones/boss.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "camp",
+		"display_name": "Camp gobelin",
+		"rect_tiles": {
+			"x": 66,
+			"y": 24,
+			"w": 26,
+			"h": 20
+		},
+		"music": "forest",
+		"darkness": 0.18,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 4
+		},
+		"Name": "camp",
+		"_source": "res://data/res/zones/camp.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "citadelle",
+		"display_name": "Citadelle de Malvorak",
+		"rect_tiles": {
+			"x": 192,
+			"y": 72,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.18,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 9
+		},
+		"Name": "citadelle",
+		"_source": "res://data/res/zones/citadelle.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "corrompues",
+		"display_name": "Terres Corrompues",
+		"rect_tiles": {
+			"x": 192,
+			"y": 360,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.36,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 21
+		},
+		"Name": "corrompues",
+		"_source": "res://data/res/zones/corrompues.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "cote",
+		"display_name": "Côte des Épaves",
+		"rect_tiles": {
+			"x": 0,
+			"y": 144,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.02,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 10
+		},
+		"Name": "cote",
+		"_source": "res://data/res/zones/cote.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "cristal",
+		"display_name": "Forêt de Cristal",
+		"rect_tiles": {
+			"x": 192,
+			"y": 144,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.12,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 12
+		},
+		"Name": "cristal",
+		"_source": "res://data/res/zones/cristal.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "desert",
+		"display_name": "Désert d'Arkhan",
+		"rect_tiles": {
+			"x": 96,
+			"y": 0,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 5
+		},
+		"Name": "desert",
+		"_source": "res://data/res/zones/desert.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "fjord",
+		"display_name": "Fjord des Baleines",
+		"rect_tiles": {
+			"x": 192,
+			"y": 288,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.08,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 18
+		},
+		"Name": "fjord",
+		"_source": "res://data/res/zones/fjord.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "forest",
+		"display_name": "Forêt de Sylvemousse",
+		"rect_tiles": {
+			"x": 0,
+			"y": 0,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.18,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 25
+		},
+		"Name": "forest",
+		"_source": "res://data/res/zones/forest.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "hurlevents",
+		"display_name": "Hurlevents",
+		"rect_tiles": {
+			"x": 0,
+			"y": 288,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.06,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 16
+		},
+		"Name": "hurlevents",
+		"_source": "res://data/res/zones/hurlevents.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "jungle",
+		"display_name": "Jungle Sangvert",
+		"rect_tiles": {
+			"x": 0,
+			"y": 216,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.16,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 13
+		},
+		"Name": "jungle",
+		"_source": "res://data/res/zones/jungle.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "lave",
+		"display_name": "Cavernes de Lave",
+		"rect_tiles": {
+			"x": 96,
+			"y": 432,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.42,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 23
+		},
+		"Name": "lave",
+		"_source": "res://data/res/zones/lave.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "marais",
+		"display_name": "Marais de Grisebrume",
+		"rect_tiles": {
+			"x": 0,
+			"y": 72,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.14,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 7
+		},
+		"Name": "marais",
+		"_source": "res://data/res/zones/marais.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "mines",
+		"display_name": "Mines de Mithral",
+		"rect_tiles": {
+			"x": 0,
+			"y": 432,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.5,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 22
+		},
+		"Name": "mines",
+		"_source": "res://data/res/zones/mines.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "monts",
+		"display_name": "Monts de Fer",
+		"rect_tiles": {
+			"x": 192,
+			"y": 216,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.08,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 15
+		},
+		"Name": "monts",
+		"_source": "res://data/res/zones/monts.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "neige",
+		"display_name": "Pics de Givrenuit",
+		"rect_tiles": {
+			"x": 192,
+			"y": 0,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.1,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 6
+		},
+		"Name": "neige",
+		"_source": "res://data/res/zones/neige.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "oasis",
+		"display_name": "Oasis des Mirages",
+		"rect_tiles": {
+			"x": 96,
+			"y": 216,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 14
+		},
+		"Name": "oasis",
+		"_source": "res://data/res/zones/oasis.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "ombres",
+		"display_name": "Vallée des Ombres",
+		"rect_tiles": {
+			"x": 96,
+			"y": 288,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.32,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 17
+		},
+		"Name": "ombres",
+		"_source": "res://data/res/zones/ombres.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "plaines",
+		"display_name": "Plaines d'Or",
+		"rect_tiles": {
+			"x": 96,
+			"y": 144,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 11
+		},
+		"Name": "plaines",
+		"_source": "res://data/res/zones/plaines.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "ruins",
+		"display_name": "Cimetière oublié",
+		"rect_tiles": {
+			"x": 6,
+			"y": 4,
+			"w": 24,
+			"h": 20
+		},
+		"music": "forest",
+		"darkness": 0.35,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 3
+		},
+		"Name": "ruins",
+		"_source": "res://data/res/zones/ruins.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "temple",
+		"display_name": "Temple Enfoui",
+		"rect_tiles": {
+			"x": 192,
+			"y": 432,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.48,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 24
+		},
+		"Name": "temple",
+		"_source": "res://data/res/zones/temple.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "village_brumeval",
+		"display_name": "Village de Brumeval",
+		"rect_tiles": {
+			"x": 21,
+			"y": 31,
+			"w": 44,
+			"h": 41
+		},
+		"music": "village",
+		"darkness": 0,
+		"safe": false,
+		"source_id": "village",
+		"extra": {
+			"bru": true,
+			"ordre": 0
+		},
+		"Name": "village_brumeval",
+		"_source": "res://data/res/zones/village_brumeval.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "village_brumeval_est",
+		"display_name": "Village de Brumeval",
+		"rect_tiles": {
+			"x": 65,
+			"y": 46,
+			"w": 7,
+			"h": 26
+		},
+		"music": "village",
+		"darkness": 0,
+		"safe": false,
+		"source_id": "village",
+		"extra": {
+			"bru": true,
+			"bru2": true,
+			"ordre": 1
+		},
+		"Name": "village_brumeval_est",
+		"_source": "res://data/res/zones/village_brumeval_est.tres"
+	},
+	{
+		"_type": "ZoneData",
+		"id": "volcan",
+		"display_name": "Cratère de Cendrefeu",
+		"rect_tiles": {
+			"x": 96,
+			"y": 72,
+			"w": 96,
+			"h": 72
+		},
+		"music": "forest",
+		"darkness": 0.04,
+		"safe": false,
+		"source_id": "",
+		"extra": {
+			"ordre": 8
+		},
+		"Name": "volcan",
+		"_source": "res://data/res/zones/volcan.tres"
+	}
+]

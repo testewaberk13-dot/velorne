@@ -1,0 +1,362 @@
+[
+	{
+		"_type": "RaceData",
+		"id": "demi_demon",
+		"display_name": "Demi-démon",
+		"origin": "Nés d'une lignée humaine marquée par un pacte infernal, les demi-démons sont craints et rejetés. Leur sang brûle d'une magie sombre qu'ils doivent apprendre à dompter.",
+		"resistances": {
+			"feu": 0.2,
+			"lumiere": -0.25,
+			"ombre": 0.2
+		},
+		"traits": [
+			"Puissance magique +5, mana +10",
+			"Les dégâts de feu et d'ombre infligés +10 %",
+			"Vaincre un ennemi rend 2 de mana"
+		],
+		"weaknesses": [
+			"Grande faiblesse à la lumière : −25 %."
+		],
+		"extra": {
+			"active": {
+				"cd": 60,
+				"desc": "Sacrifie 15 % des PV : puissance magique +35 % et dégâts +15 % pendant 10 s.",
+				"id": "pacte",
+				"n": "Pacte infernal"
+			},
+			"beard": true,
+			"faces": {
+				"f": [
+					"hd_hf1",
+					"hd_hf2"
+				],
+				"m": [
+					"hd_hm1",
+					"hd_hm2"
+				]
+			},
+			"flags": {
+				"darkBonus": 0.1,
+				"killMana": 2
+			},
+			"growth": {
+				"atk": 2,
+				"hp": 11,
+				"mag": 2.6,
+				"mp": 7
+			},
+			"growthText": "Évolue vers la magie sombre : +2,6 puissance magique par niveau.",
+			"hornNames": {
+				"horns_back": "Cornes en arrière",
+				"horns_curled": "Cornes enroulées"
+			},
+			"horns": [
+				"horns_curled",
+				"horns_back"
+			],
+			"mods": {
+				"crit": 0.02,
+				"mag": 5,
+				"maxmp": 10
+			},
+			"nose": true,
+			"physique": "Cornes, queue, peau aux teintes infernales (pourpre, cendre, braise).",
+			"short": "Héritiers d'un pacte ancien",
+			"skins": [
+				"demon_crimson",
+				"demon_ember",
+				"demon_violet",
+				"demon_ash",
+				"demon_obsidian",
+				"lavender"
+			],
+			"tail": "tail_lizard",
+			"wings": true
+		},
+		"Name": "demi_demon",
+		"_source": "res://data/res/races/demi_demon.tres"
+	},
+	{
+		"_type": "RaceData",
+		"id": "elfe",
+		"display_name": "Elfe",
+		"origin": "Les elfes de Sylvemousse vivent depuis des siècles à l'ombre des grands chênes. Liés aux courants de mana qui parcourent la forêt, ils sont de redoutables archers et mages.",
+		"resistances": {
+			"arcane": 0.15,
+			"poison": -0.1,
+			"vent": 0.1
+		},
+		"traits": [
+			"Mana +20, puissance magique +3",
+			"Chance critique +4 %, précision +5 %",
+			"Vitesse de déplacement +6"
+		],
+		"weaknesses": [
+			"Faiblesse au poison (−10 %). PV −8."
+		],
+		"extra": {
+			"active": {
+				"cd": 45,
+				"desc": "Pendant 6 s : vitesse +35 %, les esquives ne coûtent plus d'endurance.",
+				"id": "pas_sylvestre",
+				"n": "Pas sylvestre"
+			},
+			"beard": false,
+			"earNames": {
+				"ears_elven": "Pointues",
+				"ears_long": "Très longues",
+				"ears_medium": "Discrètes"
+			},
+			"ears": [
+				"ears_elven",
+				"ears_long",
+				"ears_medium"
+			],
+			"faces": {
+				"f": [
+					"hd_hf1",
+					"hd_hf2"
+				],
+				"m": [
+					"hd_hm1",
+					"hd_hm2"
+				]
+			},
+			"flags": {
+				"dodgeFree": 0
+			},
+			"growth": {
+				"atk": 1.5,
+				"hp": 10,
+				"mag": 2.6,
+				"mp": 9
+			},
+			"growthText": "Évolue vers la magie : +9 mana et +2,6 puissance magique par niveau, mais moins de PV.",
+			"mods": {
+				"acc": 0.05,
+				"crit": 0.04,
+				"mag": 3,
+				"maxhp": -8,
+				"maxmp": 20,
+				"spd": 6
+			},
+			"nose": true,
+			"physique": "Oreilles longues et pointues, silhouette élancée, traits fins.",
+			"short": "Gardiens des forêts anciennes",
+			"skins": [
+				"light",
+				"amber",
+				"olive",
+				"taupe",
+				"bronze",
+				"brown"
+			]
+		},
+		"Name": "elfe",
+		"_source": "res://data/res/races/elfe.tres"
+	},
+	{
+		"_type": "RaceData",
+		"id": "humain",
+		"display_name": "Humain",
+		"origin": "Descendants des royaumes de la plaine de Brumeval, les humains ont bâti les villages, les routes et les premières académies de magie. Leur force tient à leur capacité d'adaptation.",
+		"resistances": {
+
+		},
+		"traits": [
+			"Expérience gagnée +10 %",
+			"Maîtrise des armes et des styles +15 % plus rapide",
+			"Récupération d'endurance +10 %"
+		],
+		"weaknesses": [
+			"Aucune faiblesse élémentaire, aucune résistance non plus."
+		],
+		"extra": {
+			"active": {
+				"cd": 60,
+				"desc": "Pendant 8 s : dégâts +20 %, endurance illimitée.",
+				"id": "determination",
+				"n": "Détermination"
+			},
+			"beard": true,
+			"faces": {
+				"f": [
+					"hd_hf1",
+					"hd_hf2",
+					"hd_hf3"
+				],
+				"m": [
+					"hd_hm1",
+					"hd_hm2",
+					"hd_hm3",
+					"hd_hm4"
+				]
+			},
+			"flags": {
+				"masteryMul": 1.15,
+				"staRegen": 1.1,
+				"xpMul": 1.1
+			},
+			"growth": {
+				"atk": 2,
+				"hp": 12,
+				"mag": 2,
+				"mp": 6
+			},
+			"growthText": "Progression équilibrée : chaque niveau apporte autant de force que de magie.",
+			"mods": {
+				"atk": 1,
+				"mag": 1,
+				"maxhp": 6,
+				"maxmp": 6
+			},
+			"nose": true,
+			"physique": "Silhouettes variées, aucun trait particulier. Peau claire à très foncée.",
+			"short": "Polyvalents et ambitieux",
+			"skins": [
+				"light",
+				"amber",
+				"olive",
+				"taupe",
+				"bronze",
+				"brown",
+				"black"
+			]
+		},
+		"Name": "humain",
+		"_source": "res://data/res/races/humain.tres"
+	},
+	{
+		"_type": "RaceData",
+		"id": "lezard",
+		"display_name": "Homme-lézard",
+		"origin": "Les hommes-lézards habitent les marais du sud. Leur sang froid et leurs écailles les rendent endurants ; leur régénération est légendaire. Certains clans servent de mercenaires.",
+		"resistances": {
+			"eau": 0.15,
+			"glace": -0.2,
+			"poison": 0.25
+		},
+		"traits": [
+			"Régénération +0,6 PV/s",
+			"Écailles : défense physique +3",
+			"Résistance aux altérations +10 %"
+		],
+		"weaknesses": [
+			"Faiblesse au froid : glace −20 %."
+		],
+		"extra": {
+			"active": {
+				"cd": 70,
+				"desc": "Soigne 30 % des PV en 5 s et purge le poison.",
+				"id": "mue",
+				"n": "Mue régénératrice"
+			},
+			"beard": false,
+			"faces": {
+				"f": [
+					"hd_liz_f"
+				],
+				"m": [
+					"hd_liz_m"
+				]
+			},
+			"flags": {
+				"regenPerLvl": 0.05
+			},
+			"growth": {
+				"atk": 2.1,
+				"hp": 13,
+				"mag": 1.8,
+				"mp": 5
+			},
+			"growthText": "Évolue vers l'endurance : régénération +0,05 PV/s par niveau.",
+			"mods": {
+				"defP": 3,
+				"maxhp": 12,
+				"regenHp": 0.6,
+				"statusRes": 0.1
+			},
+			"nose": false,
+			"physique": "Tête reptilienne, écailles, queue, yeux jaunes.",
+			"short": "Peuple des marais de Vasebrume",
+			"skins": [
+				"green",
+				"dark_green",
+				"bright_green",
+				"pale_green",
+				"blue",
+				"bronze",
+				"taupe"
+			],
+			"tail": "tail_lizard"
+		},
+		"Name": "lezard",
+		"_source": "res://data/res/races/lezard.tres"
+	},
+	{
+		"_type": "RaceData",
+		"id": "orc",
+		"display_name": "Orc",
+		"origin": "Venus des steppes au-delà des montagnes, les clans orcs vénèrent la force et l'honneur au combat. Tous ne suivent pas Grakhul : certains ont rejoint Brumeval pour le combattre.",
+		"resistances": {
+			"arcane": -0.1,
+			"poison": 0.15,
+			"terre": 0.1
+		},
+		"traits": [
+			"PV +24, attaque physique +4, défense physique +2",
+			"Insensible aux reculs lors des attaques lourdes",
+			"Les coups critiques soignent 2 % des PV"
+		],
+		"weaknesses": [
+			"Faiblesse à l'arcane (−10 %). Mana −12."
+		],
+		"extra": {
+			"active": {
+				"cd": 60,
+				"desc": "Pendant 8 s : attaque +30 %, insensible aux reculs et aux étourdissements.",
+				"id": "rage",
+				"n": "Rage sanguinaire"
+			},
+			"beard": true,
+			"faces": {
+				"f": [
+					"hd_orc_f"
+				],
+				"m": [
+					"hd_orc_m"
+				]
+			},
+			"flags": {
+				"critHeal": 0.02,
+				"poiseHeavy": 1
+			},
+			"growth": {
+				"atk": 2.6,
+				"hp": 15,
+				"mag": 1.4,
+				"mp": 4
+			},
+			"growthText": "Évolue vers la force : +15 PV et +2,6 attaque par niveau, peu de mana.",
+			"mods": {
+				"atk": 4,
+				"defP": 2,
+				"maxhp": 24,
+				"maxmp": -12
+			},
+			"nose": false,
+			"physique": "Peau verte, mâchoire puissante et défenses, carrure massive.",
+			"short": "Guerriers des steppes rouges",
+			"skins": [
+				"green",
+				"pale_green",
+				"dark_green",
+				"bright_green",
+				"zombie_green",
+				"olive"
+			]
+		},
+		"Name": "orc",
+		"_source": "res://data/res/races/orc.tres"
+	}
+]

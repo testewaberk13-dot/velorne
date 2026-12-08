@@ -1,0 +1,346 @@
+{
+ "arc": 13,
+ "titre": "La Citadelle de Malvorak",
+ "quetes": [
+  {
+   "id": "a13_depart",
+   "titre": "La décision de partir",
+   "donneur": [
+    "edran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "edran",
+     "texte": "Parler à Édran avant la Citadelle",
+     "dialogue": "a13_edran"
+    },
+    {
+     "type": "talk",
+     "cible": "Kaelor, chevalier repenti",
+     "texte": "Retrouver Kaelor aux abords de la Citadelle",
+     "dialogue": "a13_kaelor"
+    }
+   ],
+   "source": "Bible 13.01-13.05",
+   "arc": 13,
+   "runtime": "narr",
+   "niveau": 49,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     }
+    ]
+   },
+   "principale": true,
+   "dialogue_offre": "a13_offre"
+  },
+  {
+   "id": "a13_chevaliers",
+   "titre": "Les chevaliers déchus",
+   "donneur": [
+    "Kaelor, chevalier repenti"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      215,
+      100
+     ],
+     "r": 4.0,
+     "texte": "Passer la bannière déchirée",
+     "trouve": "Une bannière en lambeaux, aux couleurs effacées. On devine encore un soleil levant : la Citadelle fut une forteresse de la Couronne d'Aube avant d'être celle de Malvorak.",
+     "lieu": "La bannière déchirée"
+    },
+    {
+     "type": "choice",
+     "cible": "Kaelor, chevalier repenti",
+     "cle": "a13_chevaliers",
+     "question": "Les chevaliers refusent le passage et somment Kaelor de répondre de son ancienne loyauté.",
+     "options": [
+      [
+       "Laisser Kaelor parler",
+       "kaelor",
+       "Kaelor assume ses actes. Certains baissent leurs armes."
+      ],
+      [
+       "Intervenir dans le débat",
+       "joueur",
+       "Tu présentes les preuves. Le ton monte."
+      ]
+     ],
+     "texte": "Décider"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "chevalier_demon"
+     ],
+     "n": 3,
+     "texte": "Forcer le passage si les négociations échouent",
+     "apparition": {
+      "at": [
+       222,
+       104
+      ],
+      "kind": "chevalier_demon"
+     }
+    }
+   ],
+   "source": "Bible 13.06-13.20",
+   "arc": 13,
+   "runtime": "narr",
+   "niveau": 49,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     },
+     {
+      "quest": "a13_depart",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "chev",
+   "titre": "Libérer les chevaliers",
+   "donneur": [
+    "Esprit d'Aldaran"
+   ],
+   "offre": "Les chevaliers démons étaient mes soldats. Libère-les : détruis-en <b>4</b>.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "chevalier_demon"
+     ],
+     "n": 4,
+     "texte": "Les chevaliers démons étaient mes soldats. Libère-les : détruis-en <b>4</b>."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1300,
+      "xp": 800,
+      "items": [
+       [
+        "mithril",
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.chev",
+   "arc": 13,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a13_echos",
+   "titre": "Les échos du Sceau noir",
+   "donneur": [
+    "Kaelor, chevalier repenti"
+   ],
+   "offre": "Certains couloirs réagissent aux traces des sceaux. Magique ou mécanique, je ne sais pas.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "garde_ossements"
+     ],
+     "n": 4,
+     "texte": "Affronter les quatre Échos : obéissance, peur, ambition, protection devenue contrôle",
+     "apparition": {
+      "at": [
+       232,
+       112
+      ],
+      "kind": "garde_ossements"
+     }
+    }
+   ],
+   "source": "Bible 13.21-13.25",
+   "arc": 13,
+   "runtime": "narr",
+   "niveau": 50,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     },
+     {
+      "quest": "a13_chevaliers",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a13_aldaran",
+   "titre": "Les souvenirs d'Aldaran",
+   "donneur": [
+    "Esprit d'Aldaran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Esprit d'Aldaran",
+     "texte": "Écouter l'Esprit d'Aldaran",
+     "dialogue": "a13_aldaran"
+    },
+    {
+     "type": "go",
+     "at": [
+      240,
+      100
+     ],
+     "r": 4.0,
+     "texte": "Classer les archives scellées",
+     "trouve": "Des registres incomplets, des sceaux de cire. Un inventaire mentionne la Couronne d'Aube, sans contexte. Une note relie un transfert à une personne désignée seulement par un titre.",
+     "lieu": "Classer les archives scellées"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "indice_inventaire_couronne"
+    }
+   ],
+   "source": "Bible 13.26-13.40",
+   "arc": 13,
+   "runtime": "narr",
+   "niveau": 50,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     },
+     {
+      "quest": "a13_echos",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a13_malvorak",
+   "titre": "La chambre de Malvorak",
+   "donneur": [
+    "Kaelor, chevalier repenti"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_malvorak"
+     ],
+     "n": 1,
+     "texte": "Affronter Malvorak"
+    },
+    {
+     "type": "go",
+     "at": [
+      246,
+      108
+     ],
+     "r": 8,
+     "texte": "Écouter les dernières paroles de Malvorak",
+     "dialogue": "a13_oui"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "premier_oui_entendu"
+    },
+    {
+     "log": "« Je n'étais… que le premier… à dire oui… »",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible 13.41-13.50",
+   "arc": 13,
+   "runtime": "narr",
+   "niveau": 51,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     },
+     {
+      "quest": "a13_aldaran",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a13_rapport",
+   "titre": "Le rapport d'Édran",
+   "donneur": [
+    "edran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "edran",
+     "texte": "Remettre le rapport à Édran",
+     "dialogue": "a13_rapport"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Malvorak est tombé. Les peuples réagissent selon ce qu'ils ont vécu. La paix n'est pas acquise.",
+     "kind": "histoire"
+    },
+    {
+     "set": "arc13_termine"
+    },
+    {
+     "log": "Arc 13 terminé : La Citadelle de Malvorak.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 13 terminé — La Citadelle de Malvorak"
+    }
+   ],
+   "arc": 13,
+   "runtime": "narr",
+   "niveau": 51,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc12_termine"
+     },
+     {
+      "quest": "a13_malvorak",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  }
+ ]
+}
