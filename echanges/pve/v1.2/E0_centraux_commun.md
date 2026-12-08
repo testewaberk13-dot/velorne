@@ -46,4 +46,4 @@ Aucun pattern n'est retiré ni renommé. Ce lot est **séparé des boss régiona
   - `Cadran` pour Séraphel ;
   - `Foyers` pour Nyrathos ;
   - `TroisVoix` pour l'Oracle.
-- **Prototype vertical :** l'audit v1.0 recommande de prototyper **un seul** boss central avant les quatre autres. La v1.2 propose **Vaelor**, parce que son module (ombre à retard fixe) est le plus simple à tester de façon déterministe et réutilise le plus d'outils du joueur déjà portés. **À ARBITRER.**
+- **Prototype vertical :** l'audit v1.0 recommande de prototyper **un seul** boss central avant les quatre autres. Ce sera **Vaelor** (DÉCIDÉ (créateur, 8 décembre 2026, carte blanche) :), parce que son module (ombre à retard fixe) est le plus simple à tester de façon déterministe et réutilise le plus d'outils du joueur déjà portés.

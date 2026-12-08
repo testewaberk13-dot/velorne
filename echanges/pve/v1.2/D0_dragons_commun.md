@@ -21,7 +21,7 @@ Ces règles reprennent les « règles communes » du document des dragons :
 - **pas d'invincibilité ;**
 - **pas de blocage :** un contrôle devient un bref ralentissement.
 
-**Seuils de phase — À ARBITRER :** les fiches v0.2 disent 100–70–35 %, le document des dragons dit 100–66–33 %. La v1.2 suit **66 / 33** en attendant l'arbitrage, parce que ce document liste ces règles comme règles communes.
+**Seuils de phase — DÉCIDÉ (créateur, 8 décembre 2026, carte blanche) : :** les trois dragons changent de phase à **66 % et 33 %**, comme dans le document des dragons. Les seuils 70/35 des fiches v0.2 sont remplacés.
 
 ## D0.2 Ce qui fait d'un dragon un combat de difficulté ultime
 

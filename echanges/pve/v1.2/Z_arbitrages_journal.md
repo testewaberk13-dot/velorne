@@ -51,13 +51,16 @@ Consigne du créateur : « ceux qui utilisent les mêmes mécaniques, change-les
   - folie et lucidité, commune aux trois dragons.
 - **Lot E :** les modules `LectureSouverain`, `OmbreRetard`, `Cadran`, `Foyers` et `TroisVoix`.
 
-### Autres points
+### Autres points — DÉCIDÉS (carte blanche du créateur, 8 décembre 2026)
 
-- Les seuils de phase des dragons : 70/35 dans les fiches v0.2, contre 66/33 dans le document des dragons.
-- La graphie « Tharz'ul » ou « Tharzul ».
-- L'addendum Malvorak v0.3, présent trois fois dans le dossier v1.1.
-- Le boss du prototype vertical : la v1.2 propose Vaelor.
-- Le statut `brise_garde` (GRK-04) et la parade des projectiles, qui dépendent du système de garde du joueur dans UE5.
+- **Seuils de phase des dragons :** 66 % et 33 %.
+- **Graphie :** Tharz'ul, avec l'apostrophe.
+- **Prototype vertical :** Vaelor est programmé en premier.
+- **Toutes les mécaniques transverses PROPOSITION v1.2 :** adoptées comme base de production. Elles restent réglables en jeu.
+- **Restent à faire plus tard, sans bloquer :**
+  - garder une seule copie de l'addendum Malvorak v0.3 ;
+  - définir dans UE5 le statut `brise_garde` (GRK-04) et la parade des projectiles, quand le système de garde du joueur existera ;
+  - écrire les textes de remerciement des dragons, à faire par la narration.
 
 ## Z.2 Exclusivités (règle anti-doublon de la v1.2)
 

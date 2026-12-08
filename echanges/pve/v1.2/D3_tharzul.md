@@ -1,6 +1,6 @@
 # DR-03 — THARZ'UL, LE BRISEUR DES CIEUX
 
-**Graphie :** « Tharz'ul » (document des dragons, apostrophe choisie le 2 décembre). Les fiches v0.2 écrivent « Tharzul ». Le code DR-03 est conservé. **À harmoniser.**
+**Graphie — DÉCIDÉ (créateur, 8 décembre 2026, carte blanche) : :** le nom s'écrit **Tharz'ul**, avec l'apostrophe. Les fiches v0.2 de la partie II écrivent encore « Tharzul » : c'est l'ancienne graphie, conservée pour l'historique. Le code DR-03 est conservé.
 
 **Langage de combat :** la **mémoire de la foudre**. Là où la foudre est tombée, elle laisse un paratonnerre, qui protège pendant un temps. Le joueur qui reste immobile attire la foudre. Tharz'ul ne vise jamais là où le joueur va (prédiction réservée à Kragh), ni là où il était (positions passées réservées à l'Oracle enfoui, ORA-04). Il frappe **là où le joueur reste**, et autour de lui.
 
@@ -152,6 +152,5 @@ Implémentation : des acteurs `Paratonnerre` avec une durée de vie et un rayon 
 **Fin (canon) :** l'orage se calme. Tharz'ul se pose, reprend ses esprits, se retire et remercie (texte à écrire par la narration). **Conséquence :** le vent d'Aether retombe.
 
 **À ARBITRER :**
-- la graphie du nom ;
 - les marques de P01 qui deviennent des paratonnerres ;
 - la brèche de P07 placée sur le dernier paratonnerre.
