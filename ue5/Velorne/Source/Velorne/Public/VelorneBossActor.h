@@ -35,4 +35,5 @@ private:
 	TUniquePtr<velorne::boss::Cerveau> Brain;
 	FString LastHit;
 	float LastHitTime = -10.f;
+	bool bBossRewarded = false;
 };

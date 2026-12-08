@@ -41,6 +41,8 @@ struct TempsDef {
 	std::string Branche;               // temps d'une branche (feinte) : une seule branche est jouée
 	bool ViserPrediction = false;      // l'anticipation vise la position prédite du joueur (Kragh)
 	int Teleport = -1;                 // au début de l'actif, le boss réapparaît au point d'arène indiqué (Azhar)
+	double Degats = 1.0;               // multiplicateur des dégâts de base du boss (champ « degats »)
+	std::string Couleur;               // télégraphe : rouge (non gardable), jaune (parable), bleu (esquivable) ; vide = selon la forme
 	std::vector<VolumeDef> Volumes;
 };
 
@@ -97,7 +99,12 @@ struct VolumeActif {
 	double Debut = 0, Fin = 0;
 	bool ToucheJoueur = false, ToucheBoss = false, PeutToucherBoss = false;
 	bool ViseJoueur = false;                 // écho de VAE-10 : orienté vers le joueur au moment où il part
+	double Degats = 1.0;                     // multiplicateur du temps qui a ouvert ce volume
+	std::string Couleur = "bleu";            // couleur du télégraphe (règle des coups reçus du héros)
 };
+
+/** Couleur par défaut d'un volume : zones et lignes esquivables (bleu), arcs et cônes parables (jaune). */
+std::string CouleurParDefaut(Forme f);
 
 struct Evenement { double T; std::string Type, Pattern; };
 

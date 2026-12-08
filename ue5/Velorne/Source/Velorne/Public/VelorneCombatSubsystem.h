@@ -48,6 +48,16 @@ public:
 	/** Esquive (flammes de Cœur du volcan) : direction de l'esquive au sol. */
 	void OnDodge(const FVector& From, const FVector& DodgeVelocity);
 	float GuardMult() const;
+	/** Projectiles actifs (flèches, sorts) en coordonnées du monde, à la hauteur donnée. */
+	TArray<FVector> GetProjectiles(float Z) const;
+	/** Une cible qui se déplace (ennemi, boss) met à jour sa position dans le combat. */
+	void SetTargetLocation(int32 Target, const FVector& Location);
+	/** Fixe les PV d'une cible (boss : ses PV viennent de son cerveau). */
+	void SetTargetHp(int32 Target, double Hp, double MaxHp);
+	FString GetStyleId() const;
+	float GetUlt() const;
+	float DodgeCostMult() const;
+	void SetMana(float Mp);
 	float ParryWindow() const;
 
 private:

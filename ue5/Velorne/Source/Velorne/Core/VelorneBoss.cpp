@@ -97,6 +97,9 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 			t.Branche = tj.Has("branche") ? tj.Get("branche").Str() : "";
 			t.ViserPrediction = tj.Has("viser_prediction") && tj.Get("viser_prediction").Truthy();
 			t.Teleport = tj.Has("teleport") ? static_cast<int>(tj.Get("teleport").ToInt()) : -1;
+			t.Degats = Num(tj, "degats", 1.0);
+			t.Couleur = tj.Has("couleur") ? tj.Get("couleur").Str() : "";
+			if (!t.Couleur.empty() && t.Couleur != "rouge" && t.Couleur != "jaune" && t.Couleur != "bleu") return echec(p.Id + " : couleur inconnue " + t.Couleur);
 			for (const auto& vj : tj.Get("volumes").Items()) {
 				VolumeDef v;
 				if (!LireForme(vj.Get("forme").Str(), v.Type)) return echec(p.Id + " : forme inconnue " + vj.Get("forme").Str());
@@ -166,6 +169,10 @@ bool BossDef::Load(const Json& j, std::string* erreur) {
 		if (t.Teleport >= static_cast<int>(PointsArene.size())) return echec(p.Id + " : point de téléportation absent");
 	if (Garde.Active && !Garde.PatternContre.empty() && !Trouver(Garde.PatternContre)) return echec("pattern de contre inconnu " + Garde.PatternContre);
 	return true;
+}
+
+std::string CouleurParDefaut(Forme f) {
+	return (f == Forme::Arc || f == Forme::Cone) ? "jaune" : "bleu";
 }
 
 bool Contient(const VolumeActif& v, const Vec2& p, double rayon) {
@@ -317,6 +324,7 @@ void Cerveau::OuvrirVolumes(const VueJoueur& j) {
 	for (const auto& vd : t.Volumes) {
 		VolumeActif v;
 		v.Def = vd; v.Pattern = Courant->Id; v.Source = "boss";
+		v.Degats = t.Degats; v.Couleur = t.Couleur.empty() ? CouleurParDefaut(vd.Type) : t.Couleur;
 		v.Direction = Tourne(Dir, Rad(vd.Rotation)).Normalized();
 		if (vd.Ancre == "joueur") v.Origine = PosJoueurAnticipation;
 		else if (vd.Ancre == "prediction") v.Origine = Prediction(j);

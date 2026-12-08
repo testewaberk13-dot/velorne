@@ -126,7 +126,7 @@ int32 UVelorneCombatSubsystem::WeaponAttack(const FVector& From, float AimYawRad
 {
 	velorne::WeaponSystem& W = State->Weapons;
 	if (W.Styles.empty() || W.StartAttack(bHeavy) < 0) return -1;
-	if (W.Style().Ranged) return 0;   // arc : les flèches seront portées avec les projectiles (P1Arrow)
+	if (W.Style().Ranged) { W.Shoot(State->World, ToGround(From), AimYawRad, bHeavy); return 0; }   // arc : flèche (P1Arrow)
 	if (W.Current == "katana" && bHeavy) return W.Iai(State->World, ToGround(From), AimYawRad);
 	return W.MeleeHit(State->World, ToGround(From), AimYawRad, bHeavy, bHeavy ? W.HeavyMult() : 1.0);
 }
@@ -134,6 +134,31 @@ int32 UVelorneCombatSubsystem::WeaponAttack(const FVector& From, float AimYawRad
 void UVelorneCombatSubsystem::EquipStyle(const FString& StyleId) { if (State->Weapons.Styles.count(TCHAR_TO_UTF8(*StyleId))) State->Weapons.Equip(TCHAR_TO_UTF8(*StyleId), State->World.Caster); }
 void UVelorneCombatSubsystem::NextStyle() { if (!State->Weapons.Styles.empty()) State->Weapons.NextStyle(State->World.Caster); }
 FString UVelorneCombatSubsystem::CurrentStyleName() const { return State->Weapons.Styles.empty() ? FString() : FString(UTF8_TO_TCHAR(State->Weapons.Style().DisplayName.c_str())); }
+TArray<FVector> UVelorneCombatSubsystem::GetProjectiles(float Z) const
+{
+	TArray<FVector> Out;
+	for (const auto& S : State->World.Spells)
+		if (S && !S->Dead) Out.Add(FVector(S->Pos.X * 100.0, S->Pos.Y * 100.0, Z));
+	return Out;
+}
+
+void UVelorneCombatSubsystem::SetTargetLocation(int32 Target, const FVector& Location)
+{
+	if (Target >= 0 && Target < static_cast<int32>(State->World.Targets.size())) State->World.Targets[Target].Pos = ToGround(Location);
+}
+
+void UVelorneCombatSubsystem::SetTargetHp(int32 Target, double Hp, double MaxHp)
+{
+	if (Target < 0 || Target >= static_cast<int32>(State->World.Targets.size())) return;
+	velorne::CombatTarget& T = State->World.Targets[Target];
+	T.MaxHp = MaxHp; T.Hp = Hp; T.Dead = Hp <= 0.0;
+}
+
+FString UVelorneCombatSubsystem::GetStyleId() const { return UTF8_TO_TCHAR(State->Weapons.Current.c_str()); }
+float UVelorneCombatSubsystem::GetUlt() const { return static_cast<float>(State->World.Caster.Ult); }
+float UVelorneCombatSubsystem::DodgeCostMult() const { return State->Weapons.Styles.empty() ? 1.f : static_cast<float>(State->Weapons.DodgeCostMult()); }
+void UVelorneCombatSubsystem::SetMana(float Mp) { State->World.Caster.Mp = FMath::Clamp<double>(Mp, 0.0, State->World.Caster.MaxMp); }
+
 float UVelorneCombatSubsystem::GetMana() const { return static_cast<float>(State->World.Caster.Mp); }
 float UVelorneCombatSubsystem::GetMaxMana() const { return static_cast<float>(State->World.Caster.MaxMp); }
 

@@ -5,6 +5,30 @@
 namespace velorne {
 
 static constexpr double Pi = 3.14159265358979323846;
+namespace {
+struct Arrow : SpellInstance {
+	Vec2 Vel; bool Pierce = false; double Mult = 1.0; std::vector<int> Hit;
+	void Update(CombatWorld& w, double dt) override {
+		Pos = Pos + Vel * dt; T += dt;
+		if (T >= Life || w.Solid(Pos)) { Dead = true; return; }
+		for (auto& e : w.Targets) {
+			if (e.Dead || std::find(Hit.begin(), Hit.end(), e.Id) != Hit.end() || !w.InCircle(e, Pos, 6.0 / 32.0)) continue;
+			Hit.push_back(e.Id);
+			w.Strike(e, Mult, false, "physique", Pierce ? 260.0 : 110.0, Pierce ? 0.35 : 0.0);
+			if (!Pierce) { Dead = true; return; }
+		}
+	}
+};
+}
+
+SpellInstance* WeaponSystem::Shoot(CombatWorld& w, Vec2 from, double aim, bool heavy) {
+	auto a = std::make_unique<Arrow>();
+	const Vec2 d{std::cos(aim), std::sin(aim)};
+	a->SkillId = "fleche"; a->Life = 0.9; a->Pierce = heavy; a->Mult = heavy ? 1.6 + Style().Tune.Charge * 1.2 : 1.0;
+	a->Pos = from + d * (12.0 / 32.0); a->Vel = d * ((heavy ? 420.0 : 330.0) / 32.0);
+	return w.AddSpell(std::move(a));
+}
+
 const char* const WeaponSystem::Order[7] = {"katana", "epee", "arc", "faux", "bouclier", "dagues", "lance"};
 
 // Paramètres de test par style (repris tels quels de WeaponStyleSystem.TUNE ; pas d'équilibrage définitif).

@@ -26,6 +26,11 @@
 #include "InputMappingContext.h"
 #include "InputModifiers.h"
 #include "UObject/ConstructorHelpers.h"
+#include "VelorneJsonFiles.h"
+#include "DrawDebugHelpers.h"
+#include "HAL/FileManager.h"
+#include "Misc/FileHelper.h"
+#include "Misc/Paths.h"
 
 AVelorneCharacter::AVelorneCharacter()
 {
@@ -73,10 +78,16 @@ void AVelorneCharacter::BeginPlay()
 		Combat->SetCasterStats(30.0, 40.0, 0.05, 1.6);   // valeurs du héros de la Phase 1 Godot (p1_combat_bridge.gd)
 		Combat->EquipStyle(TEXT("epee"));                 // puis l'arme fixe l'attaque et le critique (WeaponStyleSystem.equip)
 	}
+	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
 	SpawnTrainingDummies();
-	if (GEngine)
-		GEngine->AddOnScreenDebugMessage(-1, 12.f, FColor::Cyan,
-			TEXT("Velorne (UE5) - ZQSD/fleches ou stick gauche : bouger | souris/stick droit : camera | Maj/L3 : courir | Espace/Croix : sauter | clic droit/L2 : viser | clic gauche/R2 : frapper | E/Triangle : coup lourd | Tab/Croix droite : changer d'arme | 1-0 : sorts de Feu, F/R1 : sort choisi (croix haut/bas) | P/Options : Magic Spin"));
+	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
+	AddMessage(TEXT("ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace monter, X descendre) | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
+}
+
+void AVelorneCharacter::EndPlay(const EEndPlayReason::Type Reason)
+{
+	if (!Hero.Dead()) SaveGame();   // sauvegarde à la fermeture (SaveSystem Godot)
+	Super::EndPlay(Reason);
 }
 
 static const TCHAR* HumainDir = TEXT("/Game/Personnages/Humain/");
@@ -151,7 +162,7 @@ void AVelorneCharacter::SpawnTrainingDummies()
 		{
 			const FTransform At(GetActorLocation() + Spots[b]);
 			AVelorneBoss* Boss = GetWorld()->SpawnActorDeferred<AVelorneBoss>(AVelorneBoss::StaticClass(), At);
-			if (Boss) { Boss->BossFile = Files[b]; if (b == 1) Boss->EnemyId = TEXT("boss_orc_chief"); Boss->FinishSpawning(At); }
+			if (Boss) { Boss->BossFile = Files[b]; Boss->LabelOffset = b * 70.f; if (b == 1) Boss->EnemyId = TEXT("boss_orc_chief"); Boss->FinishSpawning(At); }
 		}
 	}
 	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It) if (!It->IsA<AVelorneBoss>()) return;   // mannequins déjà présents
@@ -161,7 +172,7 @@ void AVelorneCharacter::SpawnTrainingDummies()
 	{
 		const FVector At = GetActorLocation() + Fwd * 600.f + Right * (i - 1) * 300.f;
 		AVelorneDummy* D = GetWorld()->SpawnActorDeferred<AVelorneDummy>(AVelorneDummy::StaticClass(), FTransform(At));
-		if (D) { D->EnemyId = Ids[i]; D->FinishSpawning(FTransform(At)); }
+		if (D) { D->EnemyId = Ids[i]; D->LabelOffset = i * 40.f; D->FinishSpawning(FTransform(At)); }
 	}
 }
 
@@ -202,14 +213,33 @@ void AVelorneCharacter::BuildInput()
 		UInputModifierScalar* Speed = NewObject<UInputModifierScalar>(this); Speed->Scalar = FVector(2.6, 2.6, 1.0); Pad.Modifiers.Add(Speed);
 		UInputModifierNegate* InvY = NewObject<UInputModifierNegate>(this); InvY->bX = false; InvY->bY = true; InvY->bZ = false; Pad.Modifiers.Add(InvY);
 	}
-	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);
-	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);   // L3 (D-004)
-	Mapping->MapKey(AimAction, EKeys::RightMouseButton);    Mapping->MapKey(AimAction, EKeys::Gamepad_LeftTrigger);         // L2 (D-004)
-	Mapping->MapKey(AttackAction, EKeys::LeftMouseButton);  Mapping->MapKey(AttackAction, EKeys::Gamepad_RightTrigger);     // R2
-	Mapping->MapKey(SpellAction, EKeys::F);                 Mapping->MapKey(SpellAction, EKeys::Gamepad_RightShoulder);     // R1
-	Mapping->MapKey(SpinAction, EKeys::P);                  Mapping->MapKey(SpinAction, EKeys::Gamepad_Special_Right);      // Options
-	Mapping->MapKey(HeavyAction, EKeys::E);                 Mapping->MapKey(HeavyAction, EKeys::Gamepad_FaceButton_Top);    // Triangle
-	Mapping->MapKey(WeaponAction, EKeys::Tab);              Mapping->MapKey(WeaponAction, EKeys::Gamepad_DPad_Right);
+	DodgeAction = MakeAction(TEXT("Esquiver"), EInputActionValueType::Boolean);
+	GuardAction = MakeAction(TEXT("Garde"), EInputActionValueType::Boolean);
+	LockAction = MakeAction(TEXT("Verrouiller"), EInputActionValueType::Boolean);
+	LevitateAction = MakeAction(TEXT("Voler"), EInputActionValueType::Boolean);
+	AscendAction = MakeAction(TEXT("Monter"), EInputActionValueType::Boolean);
+	DescendAction = MakeAction(TEXT("Descendre"), EInputActionValueType::Boolean);
+	SaveAction = MakeAction(TEXT("Sauvegarder"), EInputActionValueType::Boolean);
+	LoadAction = MakeAction(TEXT("Charger"), EInputActionValueType::Boolean);
+	NewGameAction = MakeAction(TEXT("NouvellePartie"), EInputActionValueType::Boolean);
+	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
+	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);   // Croix
+	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);    // L3
+	Mapping->MapKey(DodgeAction, EKeys::LeftControl);       Mapping->MapKey(DodgeAction, EKeys::C);  Mapping->MapKey(DodgeAction, EKeys::Gamepad_FaceButton_Right);   // Rond
+	Mapping->MapKey(GuardAction, EKeys::F);                 Mapping->MapKey(GuardAction, EKeys::Gamepad_LeftShoulder);       // L1
+	Mapping->MapKey(AimAction, EKeys::RightMouseButton);    Mapping->MapKey(AimAction, EKeys::Gamepad_LeftTrigger);          // L2
+	Mapping->MapKey(AttackAction, EKeys::LeftMouseButton);  Mapping->MapKey(AttackAction, EKeys::Gamepad_FaceButton_Left);   // Carré
+	Mapping->MapKey(HeavyAction, EKeys::R);                 Mapping->MapKey(HeavyAction, EKeys::Gamepad_FaceButton_Top);     // Triangle
+	Mapping->MapKey(SpellAction, EKeys::E);                 Mapping->MapKey(SpellAction, EKeys::Gamepad_RightTrigger);       // R2
+	Mapping->MapKey(WeaponAction, EKeys::T);                Mapping->MapKey(WeaponAction, EKeys::Gamepad_RightShoulder);     // R1
+	Mapping->MapKey(LockAction, EKeys::Tab);                Mapping->MapKey(LockAction, EKeys::MiddleMouseButton); Mapping->MapKey(LockAction, EKeys::Gamepad_RightThumbstick);   // R3
+	Mapping->MapKey(LevitateAction, EKeys::V);              Mapping->MapKey(LevitateAction, EKeys::Gamepad_DPad_Up);
+	Mapping->MapKey(AscendAction, EKeys::SpaceBar);         Mapping->MapKey(AscendAction, EKeys::Gamepad_FaceButton_Bottom);
+	Mapping->MapKey(DescendAction, EKeys::X);               Mapping->MapKey(DescendAction, EKeys::Gamepad_DPad_Down);
+	Mapping->MapKey(SpinAction, EKeys::P);                  Mapping->MapKey(SpinAction, EKeys::Gamepad_Special_Left);
+	Mapping->MapKey(SaveAction, EKeys::F5);
+	Mapping->MapKey(LoadAction, EKeys::F9);
+	Mapping->MapKey(NewGameAction, EKeys::F8);
 	// touches 1 à 0 : la valeur de l'action donne le numéro du sort (1..10)
 	const FKey Numbers[10] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine, EKeys::Zero};
 	for (int32 i = 0; i < 10; ++i)
@@ -217,10 +247,13 @@ void AVelorneCharacter::BuildInput()
 		FEnhancedActionKeyMapping& M = Mapping->MapKey(SlotKeyAction, Numbers[i]);
 		UInputModifierScalar* Sc = NewObject<UInputModifierScalar>(this); Sc->Scalar = FVector(i + 1, 1.0, 1.0); M.Modifiers.Add(Sc);
 	}
-	Mapping->MapKey(SlotSelectAction, EKeys::Gamepad_DPad_Up);
+	// sort suivant / précédent : molette, croix droite / gauche
+	Mapping->MapKey(SlotSelectAction, EKeys::MouseScrollDown);
+	Mapping->MapKey(SlotSelectAction, EKeys::Gamepad_DPad_Right);
+	for (const FKey& K : {EKeys::MouseScrollUp, EKeys::Gamepad_DPad_Left})
 	{
-		FEnhancedActionKeyMapping& Down = Mapping->MapKey(SlotSelectAction, EKeys::Gamepad_DPad_Down);
-		Down.Modifiers.Add(NewObject<UInputModifierNegate>(this));
+		FEnhancedActionKeyMapping& Prev = Mapping->MapKey(SlotSelectAction, K);
+		Prev.Modifiers.Add(NewObject<UInputModifierNegate>(this));
 	}
 }
 
@@ -248,7 +281,7 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	}
 	In->BindAction(MoveAction, ETriggerEvent::Triggered, this, &AVelorneCharacter::Move);
 	In->BindAction(LookAction, ETriggerEvent::Triggered, this, &AVelorneCharacter::Look);
-	In->BindAction(JumpAction, ETriggerEvent::Started, this, &ACharacter::Jump);
+	In->BindAction(JumpAction, ETriggerEvent::Started, this, &AVelorneCharacter::JumpPressed);
 	In->BindAction(JumpAction, ETriggerEvent::Completed, this, &ACharacter::StopJumping);
 	In->BindAction(SprintAction, ETriggerEvent::Started, this, &AVelorneCharacter::SprintOn);
 	In->BindAction(SprintAction, ETriggerEvent::Completed, this, &AVelorneCharacter::SprintOff);
@@ -261,12 +294,24 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(WeaponAction, ETriggerEvent::Started, this, &AVelorneCharacter::NextWeapon);
 	In->BindAction(SlotKeyAction, ETriggerEvent::Started, this, &AVelorneCharacter::SpellSlotKey);
 	In->BindAction(SlotSelectAction, ETriggerEvent::Started, this, &AVelorneCharacter::SpellSelect);
+	In->BindAction(DodgeAction, ETriggerEvent::Started, this, &AVelorneCharacter::DodgePressed);
+	In->BindAction(GuardAction, ETriggerEvent::Started, this, &AVelorneCharacter::GuardOn);
+	In->BindAction(GuardAction, ETriggerEvent::Completed, this, &AVelorneCharacter::GuardOff);
+	In->BindAction(LockAction, ETriggerEvent::Started, this, &AVelorneCharacter::LockPressed);
+	In->BindAction(LevitateAction, ETriggerEvent::Started, this, &AVelorneCharacter::LevitatePressed);
+	In->BindAction(AscendAction, ETriggerEvent::Started, this, &AVelorneCharacter::AscendOn);
+	In->BindAction(AscendAction, ETriggerEvent::Completed, this, &AVelorneCharacter::AscendOff);
+	In->BindAction(DescendAction, ETriggerEvent::Started, this, &AVelorneCharacter::DescendOn);
+	In->BindAction(DescendAction, ETriggerEvent::Completed, this, &AVelorneCharacter::DescendOff);
+	In->BindAction(SaveAction, ETriggerEvent::Started, this, &AVelorneCharacter::SaveKey);
+	In->BindAction(LoadAction, ETriggerEvent::Started, this, &AVelorneCharacter::LoadKey);
+	In->BindAction(NewGameAction, ETriggerEvent::Started, this, &AVelorneCharacter::NewGameKey);
 }
 
 void AVelorneCharacter::Move(const FInputActionValue& Value)
 {
 	const FVector2D V = Value.Get<FVector2D>();
-	if (!Controller) return;
+	if (!Controller || !Hero.CanAct() || Hero.DodgeT > 0.0) return;   // mort, étourdi ou en pleine esquive
 	const FRotator Yaw(0.f, Controller->GetControlRotation().Yaw, 0.f);
 	AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::X), V.Y);
 	AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::Y), V.X);
@@ -279,8 +324,8 @@ void AVelorneCharacter::Look(const FInputActionValue& Value)
 	AddControllerPitchInput(-V.Y);
 }
 
-void AVelorneCharacter::SprintOn(const FInputActionValue&) { GetCharacterMovement()->MaxWalkSpeed = SprintSpeed; }
-void AVelorneCharacter::SprintOff(const FInputActionValue&) { GetCharacterMovement()->MaxWalkSpeed = WalkSpeed; }
+void AVelorneCharacter::SprintOn(const FInputActionValue&) { bSprintHeld = true; }
+void AVelorneCharacter::SprintOff(const FInputActionValue&) { bSprintHeld = false; }
 void AVelorneCharacter::AimOn(const FInputActionValue&) { bAiming = true; GetCharacterMovement()->bOrientRotationToMovement = false; bUseControllerRotationYaw = true; }
 void AVelorneCharacter::AimOff(const FInputActionValue&) { bAiming = false; GetCharacterMovement()->bOrientRotationToMovement = true; bUseControllerRotationYaw = false; }
 
@@ -288,6 +333,9 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.f, AttackCooldown - DeltaSeconds);
+	UpdateHero(DeltaSeconds);
+	UpdateFlight(DeltaSeconds);
+	UpdateLock(DeltaSeconds);
 	UpdateAnimation(DeltaSeconds);
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) Combat->Step(DeltaSeconds);
 	// visée : caméra plus proche, plus décalée, champ plus étroit (comme la caméra Godot)
@@ -296,13 +344,16 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	CameraBoom->SocketOffset.Y = FMath::Lerp(CameraBoom->SocketOffset.Y, Shoulder * (bAiming ? 1.6f : 1.f), K);
 	FollowCamera->FieldOfView = FMath::Lerp(FollowCamera->FieldOfView, bAiming ? AimFov : Fov, K);
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
-		if (GEngine) GEngine->AddOnScreenDebugMessage(9001, 0.f, FColor::White, FString::Printf(TEXT("Arme : %s   |   Mana %.0f / %.0f   |   Sort choisi : F%d (recharge %.1f s)"),
-			*C->CurrentStyleName(), C->GetMana(), C->GetMaxMana(), SelectedSlot, C->GetCooldown(FString::Printf(TEXT("F%d"), SelectedSlot))));
+		for (const FVector& P : C->GetProjectiles(GetActorLocation().Z)) DrawDebugSphere(GetWorld(), P, 12.f, 6, FColor(255, 200, 80), false, -1.f, 0, 2.f);
+	for (int32 i = Messages.Num() - 1; i >= 0; --i) { Messages[i].Value -= DeltaSeconds; if (Messages[i].Value <= 0.f) Messages.RemoveAt(i); }
+	AutosaveTimer += DeltaSeconds;
+	if (AutosaveTimer >= AutosaveSeconds) { AutosaveTimer = 0.f; if (!Hero.Dead()) SaveGame(); }   // sauvegarde automatique toutes les 15 s
 }
 
 float AVelorneCharacter::AimYaw() const
 {
 	// angle de visée sur le plan du sol (radians) : direction de la caméra en visée, sinon celle du héros
+	if (LockTarget) { const FVector To = LockTarget->GetActorLocation() - GetActorLocation(); return FMath::Atan2(To.Y, To.X); }
 	const float Yaw = bAiming ? GetControlRotation().Yaw : GetActorRotation().Yaw;
 	return FMath::DegreesToRadians(Yaw);
 }
@@ -323,7 +374,7 @@ AVelorneDummy* AVelorneCharacter::FindAimTarget(float MaxDistance) const
 void AVelorneCharacter::DoAttack(bool bHeavy)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (!Combat) return;
+	if (!Combat || !Hero.CanAct() || Hero.Guarding) return;
 	const int32 Hits = Combat->WeaponAttack(GetActorLocation(), AimYaw(), bHeavy);   // règles des 7 styles (WeaponStyleSystem)
 	if (Hits < 0) return;   // coup déjà en cours
 	if (bHumanMesh)
@@ -342,19 +393,20 @@ void AVelorneCharacter::NextWeapon(const FInputActionValue&)
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
 	{
 		Combat->NextStyle();
-		if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 3.f, FColor::Silver, FString::Printf(TEXT("Arme : %s"), *Combat->CurrentStyleName()));
+		AddMessage(FString::Printf(TEXT("Arme : %s"), *Combat->CurrentStyleName()), 2.f);
+		Hero.GuardMult = Combat->GuardMult(); Hero.ParryWindow = Combat->ParryWindow();
 	}
 }
 
 void AVelorneCharacter::CastSlot(int32 Slot)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (!Combat) return;
+	if (!Combat || !Hero.CanAct()) return;
 	const FString Id = FString::Printf(TEXT("F%d"), FMath::Clamp(Slot, 1, 10));   // famille Feu (les autres familles viendront avec le grimoire)
-	AVelorneDummy* T = FindAimTarget(1800.f);
+	AVelorneDummy* T = LockTarget ? LockTarget : FindAimTarget(1800.f);
 	const FVector Point = T ? T->GetActorLocation() : GetActorLocation() + FRotator(0.f, FMath::RadiansToDegrees(AimYaw()), 0.f).Vector() * 600.f;
 	const FString Refus = Combat->CastSkill(Id, GetActorLocation(), T ? T->CombatIndex : INDEX_NONE, Point, AimYaw());
-	if (!Refus.IsEmpty() && GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Red, FString::Printf(TEXT("%s : %s"), *Id, *Refus));
+	if (!Refus.IsEmpty()) AddMessage(FString::Printf(TEXT("%s : %s"), *Id, *Refus), 2.f);
 }
 
 void AVelorneCharacter::FireSpell(const FInputActionValue&) { CastSlot(SelectedSlot); }
@@ -363,7 +415,7 @@ void AVelorneCharacter::SpellSlotKey(const FInputActionValue& Value) { CastSlot(
 void AVelorneCharacter::SpellSelect(const FInputActionValue& Value)
 {
 	SelectedSlot = 1 + ((SelectedSlot - 1 + (Value.Get<float>() > 0.f ? 1 : 9)) % 10);
-	if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 2.f, FColor::Orange, FString::Printf(TEXT("Sort choisi : F%d"), SelectedSlot));
+	AddMessage(FString::Printf(TEXT("Sort choisi : F%d"), SelectedSlot), 1.5f);
 }
 
 void AVelorneCharacter::MagicSpin(const FInputActionValue&)
@@ -374,5 +426,216 @@ void AVelorneCharacter::MagicSpin(const FInputActionValue&)
 	SpinsSinceEpic = R.Since;
 	FString Msg = FString::Printf(TEXT("Magic Spin : %s%s"), UTF8_TO_TCHAR(velorne::SpinRules::TierName(R.Tier)), R.Forced ? TEXT(" (garantie)") : TEXT(""));
 	if (R.Double) Msg += FString::Printf(TEXT(" + double magie : %s"), UTF8_TO_TCHAR(velorne::SpinRules::TierName(R.Tier2)));
-	if (GEngine) GEngine->AddOnScreenDebugMessage(-1, 6.f, R.Tier >= 4 ? FColor::Yellow : FColor::White, Msg);
+	AddMessage(Msg, 6.f);
 }
+
+// ---------------------------------------------------------------- état du héros (Phase 1 Godot)
+
+void AVelorneCharacter::AddMessage(const FString& Text, float Seconds)
+{
+	Messages.Add(TPair<FString, float>(Text, Seconds));
+	if (Messages.Num() > 6) Messages.RemoveAt(0);
+}
+
+FString AVelorneCharacter::ReceiveHit(double Damage, const FString& Color, const FString& Source)
+{
+	const velorne::HeroHitResult R = Hero.ReceiveHit(Damage, TCHAR_TO_UTF8(*Color));
+	const FString Res = UTF8_TO_TCHAR(R.Result.c_str());
+	if (Res == TEXT("parade")) AddMessage(FString::Printf(TEXT("Parade ! (%s)"), *Source), 1.5f);
+	else if (Res == TEXT("garde_brisee")) AddMessage(TEXT("Garde brisée !"), 1.5f);
+	if (Hero.Dead() && !bWasDead) Die();
+	return Res;
+}
+
+void AVelorneCharacter::Reward(int32 Xp, int32 Gold)
+{
+	const int32 Before = Hero.Level();
+	Hero.Reward(Xp, Gold);
+	AddMessage(FString::Printf(TEXT("+%d XP, +%d or"), Xp, Gold), 2.5f);
+	if (Hero.Level() > Before) AddMessage(FString::Printf(TEXT("Niveau %d !"), Hero.Level()), 4.f);
+}
+
+void AVelorneCharacter::UpdateHero(float DeltaSeconds)
+{
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	const bool bMoving = GetVelocity().Size2D() > 10.f;
+	// course : 12 d'endurance par seconde ; impossible en garde, en visée ou épuisé
+	bool bSprint = bSprintHeld && bMoving && !Hero.Guarding && !bAiming && Move->IsMovingOnGround();
+	if (bSprint) bSprint = Hero.Stamina.Drain(velorne::HeroStamina::CostSprint, DeltaSeconds);
+	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * ((Hero.Guarding || bAiming) ? 0.45f : 1.f);
+	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult;
+	Move->MaxFlySpeed = 500.f * Mult;   // 5 m/s en vol (lévitation)
+	// esquive : élan de 11 m/s pendant 0,3 s
+	if (Hero.DodgeT > 0.0)
+	{
+		const FVector V = DodgeDir * DodgeSpeed;
+		Move->Velocity.X = V.X; Move->Velocity.Y = V.Y;
+	}
+	if (Hero.Step(DeltaSeconds)) RespawnHero();
+	if (Hero.Dead() && !bWasDead) Die();
+}
+
+void AVelorneCharacter::Die()
+{
+	bWasDead = true;
+	Hero.Guarding = false; LockTarget = nullptr;
+	GetCharacterMovement()->StopMovementImmediately();
+	GetCharacterMovement()->DisableMovement();
+	AddMessage(TEXT("Vous êtes tombé…"), 3.f);
+}
+
+void AVelorneCharacter::RespawnHero()
+{
+	bWasDead = false;
+	if (Levitation.Active()) Levitation = velorne::HeroLevitation();
+	SetActorLocation(RespawnPoint, false, nullptr, ETeleportType::TeleportPhysics);
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	AddMessage(TEXT("De retour au point de reprise"), 2.5f);
+}
+
+void AVelorneCharacter::JumpPressed(const FInputActionValue&)
+{
+	if (Levitation.Active()) return;                       // en vol, Espace sert à monter
+	if (!GetCharacterMovement()->IsMovingOnGround()) return;
+	if (!Hero.Jump()) { AddMessage(TEXT("Pas assez d'endurance pour sauter"), 1.5f); return; }
+	Jump();
+}
+
+void AVelorneCharacter::DodgePressed(const FInputActionValue&)
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	const float Cost = Combat ? Combat->DodgeCostMult() : 1.f;
+	if (!Hero.Dodge(Cost))
+	{
+		if (Hero.CanAct() && Hero.DodgeCd <= 0.0) AddMessage(TEXT("Pas assez d'endurance pour esquiver"), 1.5f);
+		return;
+	}
+	FVector Dir = GetLastMovementInputVector().GetSafeNormal2D();
+	if (Dir.IsNearlyZero()) Dir = -GetActorForwardVector();   // sans direction : pas en arrière
+	DodgeDir = Dir;
+	Hero.Guarding = false;
+	if (Combat) Combat->OnDodge(GetActorLocation(), DodgeDir * DodgeSpeed);
+}
+
+void AVelorneCharacter::GuardOn(const FInputActionValue&)
+{
+	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { Hero.GuardMult = Combat->GuardMult(); Hero.ParryWindow = Combat->ParryWindow(); }
+	Hero.SetGuard(true);
+}
+void AVelorneCharacter::GuardOff(const FInputActionValue&) { Hero.SetGuard(false); }
+
+void AVelorneCharacter::LockPressed(const FInputActionValue&)
+{
+	if (LockTarget) { LockTarget = nullptr; AddMessage(TEXT("Verrouillage levé"), 1.f); return; }
+	// TargetLockController : ennemi vivant le plus proche du centre de l'écran, dans 20 m (score = distance + angle × 8)
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	const FVector Fwd = FollowCamera->GetForwardVector().GetSafeNormal2D();
+	float Best = 1e9f;
+	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It)
+	{
+		if (Combat && Combat->IsDead(It->CombatIndex)) continue;
+		FVector To = It->GetActorLocation() - GetActorLocation(); To.Z = 0.f;
+		const float D = To.Size();
+		if (D > LockRange) continue;
+		const float Ang = D > 1.f ? FMath::Acos(FMath::Clamp(FVector::DotProduct(Fwd, To / D), -1.f, 1.f)) : 0.f;
+		const float Score = D / 100.f + Ang * 8.f;
+		if (Score < Best) { Best = Score; LockTarget = *It; }
+	}
+	AddMessage(LockTarget ? TEXT("Cible verrouillée") : TEXT("Aucune cible à portée"), 1.f);
+}
+
+void AVelorneCharacter::UpdateLock(float DeltaSeconds)
+{
+	if (!LockTarget) return;
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	const FVector To = LockTarget->GetActorLocation() - GetActorLocation();
+	if (!IsValid(LockTarget) || (Combat && Combat->IsDead(LockTarget->CombatIndex)) || To.Size() > LockRange * 1.5f) { LockTarget = nullptr; return; }
+	if (Controller)
+	{
+		const FRotator Want(-12.f, To.Rotation().Yaw, 0.f);
+		Controller->SetControlRotation(FMath::RInterpTo(Controller->GetControlRotation(), Want, DeltaSeconds, 8.f));
+	}
+	if (!Hero.Dead()) SetActorRotation(FRotator(0.f, To.Rotation().Yaw, 0.f));
+	DrawDebugCircle(GetWorld(), LockTarget->GetActorLocation() - FVector(0, 0, 85), 70.f, 24, FColor(255, 220, 60), false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+}
+
+FString AVelorneCharacter::GetFlightState() const { return UTF8_TO_TCHAR(velorne::HeroLevitation::Name(Levitation.St)); }
+
+void AVelorneCharacter::LevitatePressed(const FInputActionValue&)
+{
+	if (!Hero.CanAct()) return;
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	Levitation.Toggle(Move->IsMovingOnGround(), GetActorLocation().Z / 100.0, Hero.Stamina);
+	if (Levitation.Active()) Move->SetMovementMode(MOVE_Flying);
+}
+
+void AVelorneCharacter::UpdateFlight(float DeltaSeconds)
+{
+	UCharacterMovementComponent* Move = GetCharacterMovement();
+	if (Levitation.Active() && !Hero.Dead())
+	{
+		// hauteur au-dessus du sol : rayon vers le bas
+		FHitResult Hit; const FVector From = GetActorLocation();
+		FCollisionQueryParams Q; Q.AddIgnoredActor(this);
+		const bool bGround = GetWorld()->LineTraceSingleByChannel(Hit, From, From - FVector(0, 0, 5000), ECC_Visibility, Q);
+		const float Feet = From.Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
+		const double Alt = bGround ? (Feet - Hit.Location.Z) / 100.0 : 50.0;
+		const bool bOnFloor = Alt < 0.05;
+		const double Vz = Levitation.VerticalVelocity(DeltaSeconds, From.Z / 100.0, Alt, bOnFloor, bAscendHeld, bDescendHeld, Hero.Stamina);
+		if (Levitation.Active()) { if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying); Move->Velocity.Z = static_cast<float>(Vz * 100.0); }
+		else Move->SetMovementMode(MOVE_Walking);
+	}
+	if (!Levitation.Message.empty()) { AddMessage(UTF8_TO_TCHAR(Levitation.Message.c_str()), 1.5f); Levitation.Message.clear(); }
+}
+
+// ---------------------------------------------------------------- sauvegarde (SaveSystem Godot, format vel_td_save_v1)
+
+FString AVelorneCharacter::SavePath() const { return FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("velorne_sauvegarde.json")); }
+
+bool AVelorneCharacter::SaveGame()
+{
+	velorne::HeroSave S;
+	const FVector P = GetActorLocation();
+	S.X = P.X / 100.0; S.Y = P.Y / 100.0; S.Z = P.Z / 100.0;
+	if (Controller) { S.CamYaw = Controller->GetControlRotation().Yaw; S.CamPitch = Controller->GetControlRotation().Pitch; }
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { S.Mp = C->GetMana(); S.Ult = C->GetUlt(); S.Style = TCHAR_TO_UTF8(*C->GetStyleId()); }
+	S.SelectedSpell = SelectedSlot;
+	S.Date = TCHAR_TO_UTF8(*FDateTime::Now().ToString(TEXT("%Y-%m-%d %H:%M:%S")));
+	S.Extra = SaveExtra;
+	const velorne::Json J = velorne::SaveHero(Hero, S);
+	return FFileHelper::SaveStringToFile(UTF8_TO_TCHAR(J.Dump().c_str()), *SavePath(), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+}
+
+bool AVelorneCharacter::LoadGame()
+{
+	velorne::Json J;
+	if (!VelorneFiles::Read(SavePath(), J)) return false;
+	velorne::HeroSave S;
+	if (!velorne::LoadHero(J, Hero, S)) { AddMessage(TEXT("Sauvegarde illisible"), 3.f); return false; }
+	bWasDead = false; Levitation = velorne::HeroLevitation();
+	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+	SetActorLocation(FVector(S.X * 100.0, S.Y * 100.0, S.Z * 100.0), false, nullptr, ETeleportType::TeleportPhysics);
+	if (Controller) Controller->SetControlRotation(FRotator(S.CamPitch, S.CamYaw, 0.f));
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); C->SetMana(static_cast<float>(S.Mp)); }
+	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
+	SaveExtra = S.Extra;
+	AddMessage(FString::Printf(TEXT("Partie chargée (%s)"), UTF8_TO_TCHAR(S.Date.c_str())), 3.f);
+	return true;
+}
+
+void AVelorneCharacter::NewGame()
+{
+	IFileManager::Get().Delete(*SavePath());
+	Hero = velorne::HeroState();
+	SaveExtra = velorne::Json::MakeObject();
+	RespawnHero();
+	AddMessage(TEXT("Nouvelle partie"), 2.5f);
+}
+
+void AVelorneCharacter::SaveKey(const FInputActionValue&) { AddMessage(SaveGame() ? TEXT("Partie sauvegardée") : TEXT("Échec de la sauvegarde"), 2.f); }
+void AVelorneCharacter::LoadKey(const FInputActionValue&) { if (!LoadGame()) AddMessage(TEXT("Aucune sauvegarde"), 2.f); }
+void AVelorneCharacter::NewGameKey(const FInputActionValue&) { NewGame(); }
+void AVelorneCharacter::AscendOn(const FInputActionValue&) { bAscendHeld = true; }
+void AVelorneCharacter::AscendOff(const FInputActionValue&) { bAscendHeld = false; }
+void AVelorneCharacter::DescendOn(const FInputActionValue&) { bDescendHeld = true; }
+void AVelorneCharacter::DescendOff(const FInputActionValue&) { bDescendHeld = false; }

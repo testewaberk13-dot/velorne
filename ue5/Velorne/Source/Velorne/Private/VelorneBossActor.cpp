@@ -10,6 +10,7 @@
 #include "Misc/Paths.h"
 #include "VelorneBoss.h"
 #include "VelorneRandom.h"
+#include "VelorneCharacter.h"
 
 using namespace velorne;
 
@@ -80,6 +81,9 @@ void AVelorneBoss::BeginPlay()
 	Brain->PlacerArene(Vec2{0, 0}, {Vec2{-4, 4}, Vec2{-4, -4}}, {Vec2{8, 0}, Vec2{-8, 0}, Vec2{0, 8}, Vec2{0, -8}});
 	Brain->SurToucheJoueur = [this](const boss::VolumeActif& V) {
 		++HitsOnHero; LastHit = UTF8_TO_TCHAR(V.Pattern.c_str());
+		// dégâts réels sur le héros : dégâts de la fiche × multiplicateur du temps, règle des couleurs (esquive, parade, garde)
+		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+			LastHit += TEXT(" : ") + Hero->ReceiveHit(BaseDamage * V.Degats, UTF8_TO_TCHAR(V.Couleur.c_str()), UTF8_TO_TCHAR(Def->Nom.c_str()));
 		if (V.Source == "ombre") LastHit += TEXT(" (ombre)");
 		LastHitTime = GetWorld()->GetTimeSeconds();
 	};
@@ -95,6 +99,7 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	// coups du héros : la garde frontale (Grakhul) peut les bloquer selon d'où ils viennent
 	if (Combat && CombatIndex != INDEX_NONE)
 		for (double D : Combat->TakeNewDamage(CombatIndex)) Brain->InfligerAuBossDepuis(D, HeroPos);
+	if (Combat && CombatIndex != INDEX_NONE) Combat->SetTargetHp(CombatIndex, Brain->Pv(), Def->PvMax);   // une seule source de PV : le cerveau
 
 	boss::VueJoueur View;
 	if (Hero) View.Pos = HeroPos;
@@ -102,6 +107,7 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 
 	const float Z = ArenaOrigin.Z;
 	SetActorLocation(ToWorld(Brain->Position(), ArenaOrigin, Z));
+	if (Combat && CombatIndex != INDEX_NONE) Combat->SetTargetLocation(CombatIndex, GetActorLocation());   // les coups du héros visent le boss là où il est
 	const Vec2 Dir = Brain->Direction();
 	SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X)), 0.f));
 
@@ -113,6 +119,11 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	FString Label = FString::Printf(TEXT("%s  %.0f / %.0f PV  ·  phase %d  ·  %s  ·  %s"),
 		UTF8_TO_TCHAR(Def->Nom.c_str()), Brain->Pv(), Def->PvMax, Brain->Phase(), UTF8_TO_TCHAR(boss::NomEtat(Brain->EtatCourant())), *Pattern);
 	if (W->GetTimeSeconds() - LastHitTime < 1.5f) Label += FString::Printf(TEXT("\nTouché par %s  (coups reçus : %d)"), *LastHit, HitsOnHero);
-	DrawDebugString(W, GetActorLocation() + FVector(0, 0, 240), Label, nullptr, FColor::White, 0.f, true);
-	if (Brain->EtatCourant() == boss::Etat::Mort) Body->SetVisibility(false);
+	DrawDebugString(W, GetActorLocation() + FVector(0, 0, 240 + LabelOffset), Label, nullptr, FColor::White, 0.f, true);
+	if (Brain->EtatCourant() == boss::Etat::Mort && !bBossRewarded)
+	{
+		bBossRewarded = true; Body->SetVisibility(false); Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+			Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+	}
 }

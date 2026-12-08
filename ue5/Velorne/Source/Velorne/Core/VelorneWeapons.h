@@ -62,6 +62,8 @@ public:
 	int MeleeHit(CombatWorld& w, Vec2 from, double aim, bool heavy, double mult);
 	// Katana, lourde : ruée de 4 m qui tranche tout sur le trajet (le déplacement du héros est fait par le moteur).
 	int Iai(CombatWorld& w, Vec2 from, double aim);
+	// Arc : tire une flèche (P1Arrow) : vol droit 330 px/s (420 en lourde), rayon 6 px, perce en tir lourd (× 1,6 + charge × 1,2), 0,9 s de vie.
+	SpellInstance* Shoot(CombatWorld& w, Vec2 from, double aim, bool heavy);
 	std::vector<std::string> Messages;
 
 private:

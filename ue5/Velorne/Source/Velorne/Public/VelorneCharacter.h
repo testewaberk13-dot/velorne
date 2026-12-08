@@ -6,6 +6,7 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Character.h"
 #include "InputActionValue.h"
+#include "VelorneHero.h"
 #include "VelorneCharacter.generated.h"
 
 class UCameraComponent;
@@ -48,10 +49,33 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Apparence")
 	void ApplyAppearance();
 
+	// ---- état du héros (vie, endurance, états, mort et reprise, progression) : noyau VelorneHero, testé hors d'Unreal
+	/** Coup reçu (couleur du télégraphe : rouge, jaune, bleu). Renvoie le résultat : esquive, parade, garde, garde_brisee, touche. */
+	FString ReceiveHit(double Damage, const FString& Color, const FString& Source);
+	const velorne::HeroState& GetHeroState() const { return Hero; }
+	velorne::HeroState& GetHeroStateMutable() { return Hero; }
+	/** Ennemi vaincu : expérience, or, compteur. */
+	void Reward(int32 Xp, int32 Gold);
+	void AddMessage(const FString& Text, float Seconds = 3.f);
+	const TArray<TPair<FString, float>>& GetMessages() const { return Messages; }
+	AVelorneDummy* GetLockTarget() const { return LockTarget; }
+	FString GetFlightState() const;
+	int32 GetSelectedSlot() const { return SelectedSlot; }
+	bool IsGuarding() const { return Hero.Guarding; }
+	/** Sauvegarde (Saved/velorne_sauvegarde.json, format vel_td_save_v1) ; Extra : données des autres systèmes. */
+	bool SaveGame();
+	bool LoadGame();
+	void NewGame();
+	/** Point de reprise après la mort (village, feu de camp…). */
+	UPROPERTY(EditAnywhere, Category = "Velorne|Heros") FVector RespawnPoint = FVector::ZeroVector;
+	/** Données des autres systèmes à sauvegarder (village, narration, monde) : chaque système y écrit sa clé. */
+	velorne::Json SaveExtra = velorne::Json::MakeObject();
+
 protected:
 	virtual void BeginPlay() override;
 	virtual void SetupPlayerInputComponent(UInputComponent* PlayerInputComponent) override;
 	virtual void PawnClientRestart() override;
+	virtual void EndPlay(const EEndPlayReason::Type Reason) override;
 
 	UPROPERTY(VisibleAnywhere, Category = "Velorne") USpringArmComponent* CameraBoom;
 	UPROPERTY(VisibleAnywhere, Category = "Velorne") UCameraComponent* FollowCamera;
@@ -76,6 +100,25 @@ private:
 	float AimYaw() const;
 	AVelorneDummy* FindAimTarget(float MaxDistance) const;
 	void MagicSpin(const FInputActionValue& Value);
+	void DodgePressed(const FInputActionValue& Value);
+	void GuardOn(const FInputActionValue& Value);
+	void GuardOff(const FInputActionValue& Value);
+	void LockPressed(const FInputActionValue& Value);
+	void LevitatePressed(const FInputActionValue& Value);
+	void AscendOn(const FInputActionValue& Value);
+	void AscendOff(const FInputActionValue& Value);
+	void DescendOn(const FInputActionValue& Value);
+	void DescendOff(const FInputActionValue& Value);
+	void JumpPressed(const FInputActionValue& Value);
+	void SaveKey(const FInputActionValue& Value);
+	void LoadKey(const FInputActionValue& Value);
+	void NewGameKey(const FInputActionValue& Value);
+	void UpdateHero(float DeltaSeconds);
+	void UpdateLock(float DeltaSeconds);
+	void UpdateFlight(float DeltaSeconds);
+	void Die();
+	void RespawnHero();
+	FString SavePath() const;
 	void SpawnTrainingDummies();
 	void SetupHumanMesh();
 	void UpdateAnimation(float DeltaSeconds);
@@ -94,6 +137,15 @@ private:
 	UPROPERTY() UInputAction* WeaponAction = nullptr;
 	UPROPERTY() UInputAction* SlotKeyAction = nullptr;
 	UPROPERTY() UInputAction* SlotSelectAction = nullptr;
+	UPROPERTY() UInputAction* DodgeAction = nullptr;
+	UPROPERTY() UInputAction* GuardAction = nullptr;
+	UPROPERTY() UInputAction* LockAction = nullptr;
+	UPROPERTY() UInputAction* LevitateAction = nullptr;
+	UPROPERTY() UInputAction* AscendAction = nullptr;
+	UPROPERTY() UInputAction* DescendAction = nullptr;
+	UPROPERTY() UInputAction* SaveAction = nullptr;
+	UPROPERTY() UInputAction* LoadAction = nullptr;
+	UPROPERTY() UInputAction* NewGameAction = nullptr;
 	int32 SelectedSlot = 1;   // sort de Feu choisi pour R1 (1 à 10)
 
 	UPROPERTY() USkeletalMeshComponent* Hair = nullptr;
@@ -105,4 +157,18 @@ private:
 	float AttackCooldown = 0.f;
 	int32 SpinsSinceEpic = 0;
 	uint64 SpinSeed = 0;
+
+	velorne::HeroState Hero;
+	velorne::HeroLevitation Levitation;
+	TArray<TPair<FString, float>> Messages;
+	UPROPERTY() AVelorneDummy* LockTarget = nullptr;
+	bool bSprintHeld = false;
+	bool bAscendHeld = false;
+	bool bDescendHeld = false;
+	bool bWasDead = false;
+	FVector DodgeDir = FVector::ZeroVector;
+	float AutosaveTimer = 0.f;
+	static constexpr float DodgeSpeed = 1100.f;   // 11 m/s (Godot)
+	static constexpr float LockRange = 2000.f;    // 20 m
+	static constexpr float AutosaveSeconds = 15.f;
 };

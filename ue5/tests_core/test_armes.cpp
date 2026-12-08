@@ -1,5 +1,6 @@
 // Test d'équivalence des 7 styles d'armes contre la scène Phase 1 de Godot (reference_armes.json).
 #include "../Velorne/Source/Velorne/Core/VelorneWeapons.h"
+#include <algorithm>
 #include <cmath>
 #include <cstdio>
 using namespace velorne;
@@ -56,6 +57,22 @@ int main() {
 		CombatTarget e; e.Pos = Vec2{0, 6} + dir * t[1].ToFloat() + Vec2{-dir.Y, dir.X} * t[0].ToFloat(); e.Hp = 1e9; e.RadiusM = 0.5; w.AddTarget(e);
 		VERIF(ws.Iai(w, Vec2{0, 6}, a) == t[2].ToInt(), "ruée : côté %.1f, devant %.1f", t[0].ToFloat(), t[1].ToFloat());
 	}
+	{   // flèches de l'arc (P1Arrow)
+		velorne::CombatWorld w2; velorne::FixedRandom r2(0.5); w2.Rng = &r2; w2.Caster.BaseAtk = 30;
+		velorne::CombatTarget a; a.Pos = velorne::Vec2{3, 0}; a.Hp = a.MaxHp = 1000; a.RadiusM = 0.4; w2.AddTarget(a);
+		velorne::CombatTarget b; b.Pos = velorne::Vec2{5, 0}; b.Hp = b.MaxHp = 1000; b.RadiusM = 0.4; w2.AddTarget(b);
+		velorne::WeaponSystem ws2; std::string e2; ws2.Load("../Velorne/Content/Data/fiches", &e2); ws2.Equip("arc", w2.Caster);
+		ws2.Shoot(w2, velorne::Vec2{0, 0}, 0.0, false);
+		for (int i = 0; i < 54; ++i) w2.Step(1.0 / 60.0);
+		VERIF(w2.Targets[0].Hp < 1000 && w2.Targets[1].Hp == 1000, "flèche simple : touche la première cible et s'arrête");
+		ws2.Shoot(w2, velorne::Vec2{0, 0.0}, 0.0, true);
+		const double h0 = w2.Targets[0].Hp;
+		for (int i = 0; i < 54; ++i) w2.Step(1.0 / 60.0);
+		VERIF(w2.Targets[0].Hp < h0 && w2.Targets[1].Hp < 1000, "flèche lourde : perce les deux cibles");
+		ws2.Shoot(w2, velorne::Vec2{0, 3}, 0.0, false);
+		for (int i = 0; i < 120; ++i) w2.Step(1.0 / 60.0);
+		VERIF(w2.Spells.empty() || std::all_of(w2.Spells.begin(), w2.Spells.end(), [](const auto& s) { return s->Dead; }), "flèche perdue : disparaît après 0,9 s");
+	}
 	std::printf("%d vérifications, %d échecs\n", verifs, echecs);
-	return echecs ? 1 : 0;
+		return echecs ? 1 : 0;
 }

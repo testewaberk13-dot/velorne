@@ -7,6 +7,8 @@
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
 #include "UObject/ConstructorHelpers.h"
+#include "VelorneCharacter.h"
+#include "Kismet/GameplayStatics.h"
 
 AVelorneDummy::AVelorneDummy()
 {
@@ -32,6 +34,10 @@ void AVelorneDummy::BeginPlay()
 			Hp = Row->GetNumberField(TEXT("hp"));
 			bBoss = Row->GetBoolField(TEXT("is_boss"));
 			Row->TryGetStringField(TEXT("display_name"), DisplayName);
+			Row->TryGetNumberField(TEXT("damage"), BaseDamage);
+			double V = 0; if (Row->TryGetNumberField(TEXT("xp"), V)) XpReward = static_cast<int32>(V);
+			if (Row->TryGetNumberField(TEXT("gold_min"), V)) GoldMin = static_cast<int32>(V);
+			if (Row->TryGetNumberField(TEXT("gold_max"), V)) GoldMax = static_cast<int32>(V);
 			const TSharedPtr<FJsonObject>* R = nullptr;
 			if (Row->TryGetObjectField(TEXT("resistances"), R) && R)
 				for (const TPair<FString, TSharedPtr<FJsonValue>>& KV : (*R)->Values) Res.Add(KV.Key, KV.Value->AsNumber());
@@ -49,7 +55,7 @@ void AVelorneDummy::Tick(float DeltaSeconds)
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	if (!Combat || CombatIndex == INDEX_NONE) return;
 	for (double D : Combat->TakeNewDamage(CombatIndex)) Numbers.Add(TPair<double, float>(D, 1.2f));
-	const FVector Top = GetActorLocation() + FVector(0, 0, 210);
+	const FVector Top = GetActorLocation() + FVector(0, 0, 210 + LabelOffset);
 	const FString Label = Combat->IsDead(CombatIndex)
 		? FString::Printf(TEXT("%s — vaincu"), *DisplayName)
 		: FString::Printf(TEXT("%s  %.0f / %.0f PV"), *DisplayName, Combat->GetHp(CombatIndex), Combat->GetMaxHp(CombatIndex));
@@ -60,5 +66,15 @@ void AVelorneDummy::Tick(float DeltaSeconds)
 		if (Numbers[i].Value <= 0.f) { Numbers.RemoveAt(i); continue; }
 		DrawDebugString(GetWorld(), Top + FVector(0, 0, 30 + (1.2f - Numbers[i].Value) * 80.f), FString::Printf(TEXT("-%.0f"), Numbers[i].Key), nullptr, FColor::Orange, 0.f, true);
 	}
-	if (Combat->IsDead(CombatIndex)) Body->SetVisibility(false);
+	if (Combat->IsDead(CombatIndex))
+	{
+		Body->SetVisibility(false);
+		Body->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+		if (!bRewarded)
+		{
+			bRewarded = true;
+			if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+				Hero->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
+		}
+	}
 }
