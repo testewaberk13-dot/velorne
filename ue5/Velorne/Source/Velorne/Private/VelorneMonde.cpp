@@ -198,13 +198,13 @@ void AVelorneMonde::UpdateDay(float DeltaSeconds)
 	if (!Sun) for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { Sun = *It; break; }
 	if (!Sun) return;
 	// soleil : lever à 6 h, zénith à 12 h, coucher à 18 h ; la nuit, lumière faible et bleutée (lune)
-	const float Day = (Hour - 6.f) / 12.f;
-	const bool bDay = Day >= 0.f && Day <= 1.f;
-	const float Pitch = bDay ? -FMath::Sin(Day * PI) * 70.f - 5.f : -35.f;
-	Sun->SetActorRotation(FRotator(Pitch, 30.f + Day * 120.f, 0.f));
+	const float DayK = (Hour - 6.f) / 12.f;
+	const bool bDay = DayK >= 0.f && DayK <= 1.f;
+	const float Pitch = bDay ? -FMath::Sin(DayK * PI) * 70.f - 5.f : -35.f;
+	Sun->SetActorRotation(FRotator(Pitch, 30.f + DayK * 120.f, 0.f));
 	if (ULightComponent* L = Sun->GetLightComponent())
 	{
-		L->SetIntensity(bDay ? 2.5f + 6.f * FMath::Sin(Day * PI) : 0.35f);
+		L->SetIntensity(bDay ? 2.5f + 6.f * FMath::Sin(DayK * PI) : 0.35f);
 		L->SetLightColor(bDay ? FLinearColor(1.f, 0.93f, 0.85f) : FLinearColor(0.55f, 0.65f, 1.f));
 	}
 }
@@ -573,9 +573,9 @@ void AVelorneMonde::UpdateSwamp(float Dt)
 	// barque à la perche : sur l'eau seulement, vers où l'on pousse (repère de la caméra)
 	if (bOnBarque)
 	{
-		const FVector2D In = H->BoatInput; H->BoatInput = FVector2D::ZeroVector;
+		const FVector2D Bi = H->BoatInput; H->BoatInput = FVector2D::ZeroVector;
 		const float Yaw = FMath::DegreesToRadians(H->GetControlRotation().Yaw);
-		const double Dx = (FMath::Cos(Yaw) * In.Y - FMath::Sin(Yaw) * In.X) * 2.5 * Dt, Dz = (FMath::Sin(Yaw) * In.Y + FMath::Cos(Yaw) * In.X) * 2.5 * Dt;
+		const double Dx = (FMath::Cos(Yaw) * Bi.Y - FMath::Sin(Yaw) * Bi.X) * 2.5 * Dt, Dz = (FMath::Sin(Yaw) * Bi.Y + FMath::Cos(Yaw) * Bi.X) * 2.5 * Dt;
 		if (Swamp.IsWater(BarqueX + Dx, BarqueZ + Dz)) { BarqueX += Dx; BarqueZ += Dz; }
 		if (BarqueActor.IsValid()) BarqueActor->SetActorLocationAndRotation(FVector(BarqueX * 100.0, BarqueZ * 100.0, -30.0), FRotator(0.f, H->GetControlRotation().Yaw, 0.f));
 		H->GetCharacterMovement()->Velocity = FVector::ZeroVector;
@@ -744,8 +744,8 @@ void AVelorneMonde::BuildMine(velorne::MineLevel& M)
 		A->SetActorScale3D(Size);
 		MineProps.Add(A); if (!Id.IsEmpty()) MineVisuals.Add(Id, A);
 		return A; };
-	auto Spot = [&](const TCHAR* Kind, const FString& Id, const FVector& At, int32 Index = 0, const FVector& Dest = FVector::ZeroVector) {
-		FMineSpot S; S.Kind = Kind; S.Id = Id; S.At = At; S.Index = Index; S.Dest = Dest; MineSpots.Add(S); };
+	auto Spot = [&](const TCHAR* Kind, const FString& Id, const FVector& At, int32 Idx = 0, const FVector& Dest = FVector::ZeroVector) {
+		FMineSpot S; S.Kind = Kind; S.Id = Id; S.At = At; S.Index = Idx; S.Dest = Dest; MineSpots.Add(S); };
 	const velorne::MineDef* Def = velorne::FindMine(M.Id);
 	// sortie et marchand du refuge
 	const velorne::V3 Ref = M.At(0, 0, 0).Center;
@@ -1271,8 +1271,8 @@ void AVelorneMonde::UpdateOcean(float Dt)
 			const velorne::RegionData* D = RA ? RA->GetData() : nullptr;
 			return !D || !D->IsWater(X, Z); });
 		for (const std::string& M : O.Messages) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 2.5f);
-		std::vector<std::string> Ev; Sea.MarineEvent(Dt, Hour < 6.f || Hour >= 20.f, SeaSeed, Ev);
-		for (const std::string& M : Ev) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 4.f);
+		std::vector<std::string> SeaEv; Sea.MarineEvent(Dt, Hour < 6.f || Hour >= 20.f, SeaSeed, SeaEv);
+		for (const std::string& M : SeaEv) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 4.f);
 		PlaceBoat();
 		if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying);
 		Move->Velocity = FVector::ZeroVector;

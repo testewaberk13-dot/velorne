@@ -138,7 +138,7 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 		}
 		for (const auto& S : Arena.Safe) DrawDebugCircle(W, ToWorld(S.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), S.R * 100.f, 24, S.Name == "ombre" ? FColor(40, 40, 90) : FColor(150, 200, 255), false, -1.f, 0, 4.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
 		for (const auto& F : Arena.Fire) DrawDebugCircle(W, ToWorld(F.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), F.R * 100.f, 20, FColor(255, 90, 20), false, -1.f, 0, 4.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
-		for (const auto& Z : Arena.Zones) if (!Z.Everywhere) DrawDebugCircle(W, ToWorld(Z.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), Z.R * 100.f, 20, FColor::Red, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+		for (const auto& Zn : Arena.Zones) if (!Zn.Everywhere) DrawDebugCircle(W, ToWorld(Zn.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), Zn.R * 100.f, 20, FColor::Red, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
 	}
 	const double T = Brain->Temps();
 	for (const boss::VolumeActif& V : Brain->Volumes()) DrawVolume(W, V, ArenaOrigin, Z + 5.f, T >= V.Debut && T <= V.Fin);
