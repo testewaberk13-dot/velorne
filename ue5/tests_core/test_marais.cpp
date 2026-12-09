@@ -25,4 +25,11 @@ int main() {
 	{ SwampModel::In in; in.X = px; in.Z = pz; in.Dt = 0.1; in.Bottes = true; in.Moving = true; auto b = S.Step(in); CHECK(std::fabs(b.Speed - 0.7) < 0.05, "bottes : 0,7"); }
 	{ SwampModel::In in; in.X = SwampModel::Peat()[0].first; in.Z = SwampModel::Peat()[0].second; in.Dt = 0.1; auto g = S.Step(in); bool bulles = false; for (auto& m : g.Messages) bulles |= m.find("bulles vertes") != std::string::npos; CHECK(S.Kind == "tourbiere" && bulles, "tourbière : bulles vertes"); }
 	{ SwampModel::In in; in.X = SwampModel::Peat()[0].first; in.Z = SwampModel::Peat()[0].second; in.Dt = 1; double dmg = 0; for (int i = 0; i < 6; ++i) dmg += S.Step(in).Damage; CHECK(dmg > 0, "gaz : dégâts après 3 s"); }
+	{ SwampModel S2; S2.Setup(R);
+	  CHECK(S2.HasIsland && S2.IsWater(S2.IslandX, S2.IslandZ), "île engloutie au milieu de l'eau");
+	  S2.Level = 0.2; CHECK(S2.IslandOpen(23.0) && !S2.IslandOpen(12.0), "île : marée basse, la nuit seulement");
+	  CHECK(S2.Docks.size() == 2 && S2.IsWater(S2.Docks[0].WaterX, S2.Docks[0].WaterZ) && !R.IsBlocked(S2.Docks[0].LandX, S2.Docks[0].LandZ), "deux pontons (terre atteignable / eau)");
+	  CHECK(S2.HasPlank && S2.StepOnPlank(S2.PlankX, S2.PlankZ) && !S2.StepOnPlank(S2.PlankX, S2.PlankZ), "la planche pourrie cède une fois");
+	  CHECK(S2.RepairPlank() && !S2.StepOnPlank(S2.PlankX, S2.PlankZ), "planche réparée : elle tient");
+	  CHECK(!S2.RootSpots(4).empty(), "racines de vase sur la boue"); }
 	std::printf("marais : %d ok, %d échec\n", ok, ko); return ko ? 1 : 0; }

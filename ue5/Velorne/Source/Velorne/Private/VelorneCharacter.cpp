@@ -351,6 +351,7 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 void AVelorneCharacter::Move(const FInputActionValue& Value)
 {
 	const FVector2D V = Value.Get<FVector2D>();
+	if (Monde && Monde->IsSteering()) { BoatInput = V; return; }   // à la barre du bateau ou à la perche de la barque
 	if (!Controller || !Hero.CanAct() || Hero.DodgeT > 0.0 || DialogOpen()) return;   // mort, étourdi, en pleine esquive ou en conversation
 	const FRotator Yaw(0.f, Controller->GetControlRotation().Yaw, 0.f);
 	AddMovementInput(FRotationMatrix(Yaw).GetUnitAxis(EAxis::X), V.Y);
@@ -763,6 +764,7 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 	if (!S) return;
 	if (S->IsDialogOpen()) { if (S->DialogOptions().Num() == 1) S->Choose(0); return; }   // Entrée : continuer
 	if (Hero.Dead()) return;
+	if (Monde && Monde->OceanAction()) return;   // bateau, plongée, récompenses sous-marines
 	if (Monde && Monde->MineAction()) return;   // entrée et sortie des mines
 	if (Monde && Monde->SwampAction()) return;   // perche : se dégager de la boue
 	AActor* Best = nullptr; float BestD = TalkRange;

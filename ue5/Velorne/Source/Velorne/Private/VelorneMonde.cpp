@@ -24,6 +24,8 @@
 #include "Components/PointLightComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "VelorneBossActor.h"
+#include "GameFramework/CharacterMovementComponent.h"
+#include "Components/CapsuleComponent.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -102,11 +104,20 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	A->Build(D, Manifest, BossFiles, CullDistance);
 	Loaded.Add(Id, A);
 	LastRegionLoad = GetWorld()->GetTimeSeconds();
+	if (Id == TEXT("marais")) { Swamp.Setup(*D); SwampRegion = A; }   // l'île engloutie doit être connue avant de placer la faux
 	PlaceHiddenWeapons(Id, A);
 	PlacePacks(Id, A);
+	if (Id == TEXT("cote") || Id == TEXT("fjord") || Id == TEXT("archipel")) OnSeaRegion(Id, A);
 	if (Id == TEXT("marais"))
+	{
+		BuildSwampExtras(A);
 		for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
-			if (It->NpcName.StartsWith(TEXT("Gobo")) && !It->OnTalk) It->OnTalk = [this]() { OpenSwampShop(); };
+		{
+			const FString Nm = It->NpcName;
+			const bool bShop = Nm.StartsWith(TEXT("Gobo"));
+			if (bShop || !RQuests.GiverQuests(TCHAR_TO_UTF8(*Nm)).empty()) It->OnTalk = [this, Nm, bShop]() { TalkRegionNpc(Nm, bShop); };
+		}
+	}
 	UE_LOG(LogVelorneMonde, Log, TEXT("Région chargée : %s (%d objets)"), *Id, static_cast<int32>(D->InstanceCount()));
 }
 
@@ -147,6 +158,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	UpdateRoads(DeltaSeconds);
 	UpdateSwamp(DeltaSeconds);
 	UpdateMines(DeltaSeconds);
+	UpdateOcean(DeltaSeconds);
 	Timer -= DeltaSeconds;
 	if (Timer > 0.f || !HasWorldData()) return;
 	Timer = 0.5f;
@@ -162,7 +174,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	for (const FString& Id : Drop) { if (IsValid(Loaded[Id])) Loaded[Id]->Destroy(); Loaded.Remove(Id); UE_LOG(LogVelorneMonde, Log, TEXT("Région déchargée : %s"), *Id); }
 	// sécurité : héros tombé sous le sol d'une région chargée → remis dessus
 	float Z = 0.f;
-	if (InsideMine.IsEmpty() && GroundZ(P, Z) && P.Z < Z - 500.f) Hero->SetActorLocation(FVector(P.X, P.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
+	if (InsideMine.IsEmpty() && Sea.Site.empty() && GroundZ(P, Z) && P.Z < Z - 500.f) Hero->SetActorLocation(FVector(P.X, P.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
 }
 
 void AVelorneMonde::UpdateDay(float DeltaSeconds)
@@ -274,7 +286,7 @@ void AVelorneMonde::OpenBountyBoard()
 void AVelorneMonde::UpdateRoads(float DeltaSeconds)
 {
 	SpawnBoard();
-	if (!InsideMine.IsEmpty()) return;   // sous terre : pas d'embuscade ni de route
+	if (!InsideMine.IsEmpty() || !Sea.Site.empty()) return;   // sous terre ou sous l'eau : pas d'embuscade ni de route
 	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (!Hero) return;
 	const FVector P = Hero->GetActorLocation();
@@ -395,6 +407,9 @@ velorne::Json AVelorneMonde::SaveSystems() const
 	velorne::Json Mj = velorne::Json::MakeObject(); for (const auto& KV : Mines) Mj.Set(std::string(TCHAR_TO_UTF8(*KV.Key)), KV.Value.ToJson());
 	J.Set("mines", Mj);
 	J.Set("jour", Day);
+	J.Set("ocean", Sea.ToJson());
+	J.Set("rquests", RQuests.ToJson());
+	J.Set("planche_marais", Swamp.PlankRepaired);
 	return J;
 }
 
@@ -405,6 +420,9 @@ void AVelorneMonde::LoadSystems(const velorne::Json& J)
 	if (J.Has("primes")) Bounties.FromJson(J.Get("primes"));
 	AlphasDead.Empty(); for (const velorne::Json& A : J.Get("alphas_vaincus").Items()) AlphasDead.Add(UTF8_TO_TCHAR(A.Str().c_str()));
 	Day = static_cast<int32>(J.Get("jour").ToInt());
+	if (J.Has("ocean")) { ClearSite(); Sea.FromJson(J.Get("ocean")); PlaceBoat(); }
+	RQuests.FromJson(J.Get("rquests"));
+	if (J.Get("planche_marais").Truthy() && Swamp.RepairPlank() && PlankActor.IsValid()) PlankActor->SetActorHiddenInGame(false);
 	for (const auto& KV : J.Get("mines").Members())
 	{
 		const FString Key = UTF8_TO_TCHAR(KV.first.c_str());
@@ -423,7 +441,7 @@ void AVelorneMonde::PlaceHiddenWeapons(const FString& Id, AVelorneRegionActor* A
 	for (const velorne::Json& W : Hidden.Items())
 	{
 		if (W.Get("region").Str() != TCHAR_TO_UTF8(*Id)) continue;
-		{ bool bMine = false; for (const velorne::MineDef& Md : velorne::MineDefs()) if (!Md.Hidden.empty() && Md.Hidden == W.Get("id").Str()) bMine = true; if (bMine) continue; }   // dans la salle secrète de la mine
+		{ bool bMine = false; for (const velorne::MineDef& Md : velorne::MineDefs()) if (!Md.Hidden.empty() && Md.Hidden == W.Get("id").Str()) bMine = true; for (const velorne::OceanSite& Os : velorne::OceanSites()) if (Os.Reward == W.Get("id").Str()) bMine = true; if (bMine) continue; }   // dans la salle secrète de la mine
 		double X = (D->RectX0 + D->RectX1) * 0.5, Y = (D->RectY0 + D->RectY1) * 0.5;
 		const velorne::Json& XY = W.Get("xy");
 		if (XY.IsArray() && (XY[0].ToFloat() != 0.0 || XY[1].ToFloat() != 0.0)) { X = XY[0].ToFloat(); Y = XY[1].ToFloat(); }
@@ -434,7 +452,9 @@ void AVelorneMonde::PlaceHiddenWeapons(const FString& Id, AVelorneRegionActor* A
 				if (D->Reach[k] == 1 && D->H[k] > Best) { Best = D->H[k]; X = D->X0 + (k % D->Nx) * D->Step; Y = D->Z0 + (k / D->Nx) * D->Step; }
 		}
 		double Ox = X, Oy = Y; D->NearestReachable(X, Y, 20.0, Ox, Oy);
-		const FTransform T(FVector(Ox * 100.0, Oy * 100.0, (D->Height(Ox, Oy) + 1.0) * 100.0));
+		double Oz = D->Height(Ox, Oy) + 1.0;
+		if (W.Get("acces").Str() == "NIGHT_TIDE" && Swamp.Ready() && Swamp.HasIsland) { Ox = Swamp.IslandX; Oy = Swamp.IslandZ; Oz = -0.35 + 0.6; }   // sur l'île engloutie
+		const FTransform T(FVector(Ox * 100.0, Oy * 100.0, Oz * 100.0));
 		AVelorneChest* C = GetWorld()->SpawnActorDeferred<AVelorneChest>(AVelorneChest::StaticClass(), T);
 		if (!C) continue;
 		const std::string Wid = W.Get("id").Str(), Acc = W.Get("acces").Str(), Nom = W.Get("nom").Str();
@@ -446,7 +466,7 @@ void AVelorneMonde::PlaceHiddenWeapons(const FString& Id, AVelorneRegionActor* A
 			if (Acc == "BOSS_GUARD") return (N && N->HasFlag(UTF8_TO_TCHAR(("tue_" + BossKind).c_str()))) ? FString() : FString(TEXT("Le gardien de la région veille encore sur cette arme."));
 			if (Acc == "STORM") return FString(TEXT("L'arme ne se laisse saisir qu'au cœur de la tempête (météo : à venir)."));
 			if (Acc == "DIVE") return FString(TEXT("L'arme repose sous l'eau : il faudra savoir plonger (à venir)."));
-			if (Acc == "NIGHT_TIDE") return FString(TEXT("Seule la marée de nuit découvre ce lieu (marais : à venir)."));
+			if (Acc == "NIGHT_TIDE") return Swamp.IslandOpen(Hour) ? FString() : FString(TEXT("L'île est sous l'eau : seule la marée basse, la nuit, la découvre."));
 			if (Acc == "WALL_BREAK") return FString(TEXT("Une paroi fissurée barre l'accès (mines : à venir)."));
 			return FString(TEXT("Une énigme garde cette arme (énigmes : à venir)."));
 		};
@@ -501,7 +521,7 @@ void AVelorneMonde::UpdateSwamp(float Dt)
 	const FVector P = H->GetActorLocation();
 	AVelorneRegionActor* A = RegionActorAt(P);
 	const velorne::RegionData* D = A ? A->GetData() : nullptr;
-	if (!D || D->Id != "marais") { H->TerrainSpeed = 1.f; return; }
+	if (!D || D->Id != "marais") { H->TerrainSpeed = 1.f; if (bOnBarque) { bOnBarque = false; SetBoatCollision(false); } return; }
 	if (SwampRegion.Get() != A) { Swamp.Setup(*D); SwampRegion = A; }
 	if (!Swamp.Ready()) return;
 	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
@@ -514,13 +534,97 @@ void AVelorneMonde::UpdateSwamp(float Dt)
 	H->TerrainSpeed = static_cast<float>(O.Speed);
 	if (O.Damage > 0.0) H->GetHeroStateMutable().Health.Damage(O.Damage);
 	for (const std::string& M : O.Messages) H->AddMessage(FString(UTF8_TO_TCHAR(M.c_str())), 3.f);
+	const double Px = P.X / 100.0, Pz = P.Y / 100.0;
+	const bool bNight = Swamp.IsNight(Hour);
+	// île engloutie : émerge à marée basse la nuit
+	if (IslandActor.IsValid())
+	{
+		const bool bOpen = Swamp.IslandOpen(Hour);
+		const FVector L = IslandActor->GetActorLocation();
+		const float Target = bOpen ? -5.f : -150.f;
+		if (FMath::Abs(L.Z - Target) > 1.f) IslandActor->SetActorLocation(FVector(L.X, L.Y, FMath::FInterpTo(L.Z, Target, Dt, 0.8f)));
+	}
+	for (TWeakObjectPtr<AActor>& Wp : WispActors) if (Wp.IsValid()) Wp->SetActorHiddenInGame(!bNight);
+	// dernier point sûr (berge) et planche pourrie
+	if (!bOnBarque && Swamp.Kind == "berge") SwampSafe = P;
+	if (!bOnBarque && Swamp.StepOnPlank(Px, Pz))
+	{
+		if (PlankActor.IsValid()) PlankActor->SetActorHiddenInGame(true);
+		H->AddMessage(TEXT("Craaac ! La planche pourrie cède sous ton poids…"), 3.f);
+		if (!SwampSafe.IsZero()) H->SetActorLocation(SwampSafe, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	// barque à la perche : sur l'eau seulement, vers où l'on pousse (repère de la caméra)
+	if (bOnBarque)
+	{
+		const FVector2D In = H->BoatInput; H->BoatInput = FVector2D::ZeroVector;
+		const float Yaw = FMath::DegreesToRadians(H->GetControlRotation().Yaw);
+		const double Dx = (FMath::Cos(Yaw) * In.Y - FMath::Sin(Yaw) * In.X) * 2.5 * Dt, Dz = (FMath::Sin(Yaw) * In.Y + FMath::Cos(Yaw) * In.X) * 2.5 * Dt;
+		if (Swamp.IsWater(BarqueX + Dx, BarqueZ + Dz)) { BarqueX += Dx; BarqueZ += Dz; }
+		if (BarqueActor.IsValid()) BarqueActor->SetActorLocationAndRotation(FVector(BarqueX * 100.0, BarqueZ * 100.0, -30.0), FRotator(0.f, H->GetControlRotation().Yaw, 0.f));
+		H->GetCharacterMovement()->Velocity = FVector::ZeroVector;
+		H->SetActorLocation(FVector(BarqueX * 100.0, BarqueZ * 100.0, 70.0), false, nullptr, ETeleportType::TeleportPhysics);
+	}
+	// quêtes : racines de vase (marée basse), feux-follets (nuit), drapeaux
+	std::vector<std::string> Qm;
+	if (Swamp.Level < velorne::SwampModel::Low)
+		for (int32 i = RootPts.Num() - 1; i >= 0; --i)
+			if (FVector2D::Distance(RootPts[i], FVector2D(Px, Pz)) < 1.4)
+			{
+				N->Give(TEXT("racine_vase")); RQuests.Collect("racine_vase", Qm);
+				if (RootActors.IsValidIndex(i) && RootActors[i].IsValid()) RootActors[i]->Destroy();
+				RootPts.RemoveAt(i); if (RootActors.IsValidIndex(i)) RootActors.RemoveAt(i);
+			}
+	if (bNight && RQuests.Active("m_follets"))
+	{
+		const auto& Pt = velorne::SwampModel::Peat();
+		for (int32 i = 0; i < static_cast<int32>(Pt.size()); ++i)
+			if (!WispsSeen.Contains(i) && FMath::Abs(Px - Pt[static_cast<size_t>(i)].first) < 3.0 && FMath::Abs(Pz - Pt[static_cast<size_t>(i)].second) < 3.0)
+			{ WispsSeen.Add(i); RQuests.Visit("wisp", Qm); }
+	}
+	RQuests.CheckFlags([N](const std::string& F) {
+		if (F == "hidden_faux_marais") return N->HasFlag(TEXT("coffre_hid_faux_marais")) || N->Inventory.FindRef(TEXT("hid_faux_marais")) > 0;
+		return N->HasFlag(UTF8_TO_TCHAR(F.c_str())); }, Qm);
+	for (const std::string& M : Qm) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 3.f);
 }
 
 bool AVelorneMonde::SwampAction()
 {
 	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
-	if (!N || !H || !Swamp.Ready() || N->Inventory.FindRef(TEXT("perche")) <= 0 || !Swamp.UsePole()) return false;
+	if (!N || !H || !Swamp.Ready()) return false;
+	const FVector P = H->GetActorLocation();
+	const double Px = P.X / 100.0, Pz = P.Y / 100.0;
+	// barque : monter depuis un ponton, descendre près d'un ponton
+	for (const velorne::SwampModel::Dock& Dk : Swamp.Docks)
+	{
+		if (!bOnBarque && FMath::Abs(Px - Dk.LandX) < 2.5 && FMath::Abs(Pz - Dk.LandZ) < 2.5)
+		{
+			bOnBarque = true; BarqueX = Dk.WaterX; BarqueZ = Dk.WaterZ; SetBoatCollision(true);
+			H->GetCharacterMovement()->SetMovementMode(MOVE_Flying);
+			H->AddMessage(TEXT("Tu montes dans la barque. Avance à la perche ; reviens vers un ponton et Parle pour descendre."), 4.f);
+			return true;
+		}
+		if (bOnBarque && FMath::Abs(BarqueX - Dk.WaterX) < 6.0 && FMath::Abs(BarqueZ - Dk.WaterZ) < 6.0)
+		{
+			bOnBarque = false; SetBoatCollision(false);
+			H->GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+			H->SetActorLocation(FVector(Dk.LandX * 100.0, Dk.LandZ * 100.0, (SwampRegion.IsValid() && SwampRegion->GetData() ? SwampRegion->GetData()->Height(Dk.LandX, Dk.LandZ) : 0.0) * 100.0 + 120.0), false, nullptr, ETeleportType::TeleportPhysics);
+			H->AddMessage(TEXT("Tu descends de la barque."), 2.f);
+			return true;
+		}
+	}
+	if (bOnBarque) { H->AddMessage(TEXT("Approche d'un ponton pour descendre."), 2.f); return true; }
+	// passerelle : remplacer la planche pourrie
+	if (Swamp.HasPlank && !Swamp.PlankRepaired && FMath::Abs(Px - Swamp.PlankX) < 3.0 && FMath::Abs(Pz - Swamp.PlankZ) < 3.0)
+	{
+		if (N->Inventory.FindRef(TEXT("planche")) <= 0) { H->AddMessage(TEXT("Il faut une planche (Gobo le passeur en vend)."), 3.f); return true; }
+		N->Inventory.Add(TEXT("planche"), N->Inventory.FindRef(TEXT("planche")) - 1);
+		Swamp.RepairPlank();
+		if (PlankActor.IsValid()) PlankActor->SetActorHiddenInGame(false);
+		H->AddMessage(TEXT("Planche remplacée : la passerelle tient."), 3.f);
+		return true;
+	}
+	if (N->Inventory.FindRef(TEXT("perche")) <= 0 || !Swamp.UsePole()) return false;
 	H->AddMessage(TEXT("Tu t'appuies sur la perche et te dégages de la boue."), 3.f);
 	return true;
 }
@@ -959,4 +1063,303 @@ bool AVelorneMonde::Grapple()
 	else Best->SetActorLocation(FVector(P.X, P.Y, E.Z) - Dir * 150.f, true, nullptr, ETeleportType::TeleportPhysics);
 	H->AddMessage(TEXT("Grappin !"), 1.5f);
 	return true;
+}
+
+// ---------------------------------------------------------------- océan (P11-O)
+
+namespace
+{
+	AStaticMeshActor* SeaBox(UWorld* W, UObject* Outer, const FVector& At, const FVector& SizeM, const FLinearColor& Col, bool bCollide)
+	{
+		UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+		UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+		AStaticMeshActor* A = Cube ? W->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform(FRotator::ZeroRotator, At, SizeM)) : nullptr;
+		if (!A) return nullptr;
+		A->SetMobility(EComponentMobility::Movable);
+		UStaticMeshComponent* Sm = A->GetStaticMeshComponent();
+		Sm->SetStaticMesh(Cube); Sm->SetCastShadow(false);
+		if (Base) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Base, Outer); D->SetVectorParameterValue(TEXT("Color"), Col); Sm->SetMaterial(0, D); }
+		Sm->SetCollisionProfileName(bCollide ? TEXT("BlockAll") : TEXT("NoCollision"));
+		A->SetActorScale3D(SizeM);
+		return A;
+	}
+}
+
+void AVelorneMonde::OnSeaRegion(const FString& Id, AVelorneRegionActor* A)
+{
+	const velorne::RegionData* D = A ? A->GetData() : nullptr;
+	if (!D) return;
+	const auto Tiles = D->WaterTiles();
+	if (Tiles.empty()) return;
+	auto NearestWater = [&](double X, double Y) { double Bx = Tiles[0].first, By = Tiles[0].second, Bd = 1e18;
+		for (const auto& T : Tiles) { if (!D->Covers(T.first, T.second)) continue; const double Dd = (T.first - X) * (T.first - X) + (T.second - Y) * (T.second - Y); if (Dd < Bd) { Bd = Dd; Bx = T.first; By = T.second; } }
+		return std::make_pair(Bx, By); };
+	// ponton : eau la plus proche du relais, terre atteignable la plus proche
+	FVector Port((D->RectX0 + D->RectX1) * 50.0, (D->RectY0 + D->RectY1) * 50.0, 0.0);
+	for (const FTravel& T : TravelPoints) if (T.Region == Id) Port = T.At;
+	const auto W = NearestWater(Port.X / 100.0, Port.Y / 100.0);
+	double Lx = W.first, Ly = W.second;
+	if (!D->NearestReachable(W.first, W.second, 8.0, Lx, Ly)) { Lx = Port.X / 100.0; Ly = Port.Y / 100.0; }
+	bool bKnown = false; for (const FDock& Dk : Docks) if (Dk.Region == Id) bKnown = true;
+	if (!bKnown)
+	{
+		Docks.Add({FVector(W.first * 100.0, W.second * 100.0, -35.0), FVector(Lx * 100.0, Ly * 100.0, (D->Height(Lx, Ly) + 0.3) * 100.0), Id});
+		if (!Sea.HasBoat) { Sea.SpawnBoat(W.first, W.second); PlaceBoat(); }
+		if (AStaticMeshActor* Pt = SeaBox(GetWorld(), this, FVector(Lx * 100.0, Ly * 100.0, D->Height(Lx, Ly) * 100.0 + 20.0), FVector(2.0, 2.0, 0.3), FLinearColor(0.45f, 0.32f, 0.2f), false)) A->Adopt(Pt);
+	}
+	// bulles au-dessus des sites de plongée (entrée posée sur l'eau la plus proche)
+	for (const velorne::OceanSite& S : velorne::OceanSites())
+	{
+		const FString Sid = UTF8_TO_TCHAR(S.Id.c_str());
+		if (UTF8_TO_TCHAR(S.Region.c_str()) != Id || (DiveMarks.Contains(Sid) && DiveMarks[Sid].IsValid())) continue;
+		const auto E = NearestWater(S.EntryX, S.EntryZ);
+		Sea.EntryX[S.Id] = E.first; Sea.EntryZ[S.Id] = E.second;
+		if (AStaticMeshActor* M = SeaBox(GetWorld(), this, FVector(E.first * 100.0, E.second * 100.0, -20.0), FVector(0.6, 0.6, 0.6), FLinearColor(0.85f, 0.95f, 1.f), false))
+		{ A->Adopt(M); DiveMarks.Add(Sid, M); }
+	}
+}
+
+void AVelorneMonde::PlaceBoat()
+{
+	if (!Sea.HasBoat) return;
+	if (!BoatActor.IsValid())
+	{
+		AStaticMeshActor* Hull = SeaBox(GetWorld(), this, FVector(Sea.BoatX * 100.0, Sea.BoatZ * 100.0, Sea.BoatY() * 100.0), FVector(4.2, 1.8, 0.6), FLinearColor(0.5f, 0.33f, 0.2f), false);
+		if (!Hull) return;
+		if (AStaticMeshActor* Mast = SeaBox(GetWorld(), this, Hull->GetActorLocation() + FVector(0, 0, 160), FVector(0.12, 0.12, 3.0), FLinearColor(0.4f, 0.28f, 0.18f), false))
+			Mast->AttachToActor(Hull, FAttachmentTransformRules::KeepWorldTransform);
+		BoatActor = Hull;
+	}
+	BoatActor->SetActorLocationAndRotation(FVector(Sea.BoatX * 100.0, Sea.BoatZ * 100.0, Sea.BoatY() * 100.0 + 10.0), FRotator(0.f, 90.f - FMath::RadiansToDegrees(static_cast<float>(Sea.Heading)), 0.f));
+}
+
+void AVelorneMonde::ClearSite()
+{
+	for (TWeakObjectPtr<AActor>& A : SiteProps) if (A.IsValid()) A->Destroy();
+	SiteProps.Reset(); SitePockets.Reset();
+	if (AVelorneAlphaPack** P = Packs.Find(TEXT("roi_recifs")))
+		if (IsValid(*P)) { for (AActor* E : (*P)->Everything()) if (IsValid(E)) E->Destroy(); (*P)->Destroy(); Packs.Remove(TEXT("roi_recifs")); }
+}
+
+void AVelorneMonde::BuildSite(const FString& Id)
+{
+	ClearSite();
+	const velorne::OceanSite* S = velorne::FindOceanSite(TCHAR_TO_UTF8(*Id));
+	if (!S) return;
+	const double Ex = Sea.SiteEntryX(S->Id), Ez = Sea.SiteEntryZ(S->Id);
+	const FVector Base(Ex * 100.0, Ez * 100.0, (-100.0 - S->Depth) * 100.0);
+	SiteSurfaceZ = static_cast<float>(Base.Z + S->Depth * 100.0);
+	auto Add = [this](AStaticMeshActor* A) { if (A) SiteProps.Add(A); return A; };
+	Add(SeaBox(GetWorld(), this, Base + FVector(0, 5000, -50), FVector(120, 120, 1), FLinearColor(0.55f, 0.5f, 0.35f), true));   // fond (le chemin principal file vers +Y)
+	const float H = static_cast<float>(S->Depth * 100.0);
+	Add(SeaBox(GetWorld(), this, Base + FVector(6000, 5000, H * 0.5f), FVector(1, 120, S->Depth), FLinearColor(0.25f, 0.3f, 0.3f), true));
+	Add(SeaBox(GetWorld(), this, Base + FVector(-6000, 5000, H * 0.5f), FVector(1, 120, S->Depth), FLinearColor(0.25f, 0.3f, 0.3f), true));
+	Add(SeaBox(GetWorld(), this, Base + FVector(0, 11000, H * 0.5f), FVector(120, 1, S->Depth), FLinearColor(0.25f, 0.3f, 0.3f), true));
+	Add(SeaBox(GetWorld(), this, Base + FVector(0, -1000, H * 0.5f), FVector(120, 1, S->Depth), FLinearColor(0.25f, 0.3f, 0.3f), true));
+	Add(SeaBox(GetWorld(), this, Base + FVector(0, 5000, H + 60.f), FVector(120, 120, 0.2), FLinearColor(0.55f, 0.8f, 0.85f), true));   // surface vue d'en dessous (plafond)
+	for (const std::vector<double>& P : velorne::Ocean::Pockets(*S))
+	{
+		const FVector At = Base + FVector(P[0] * 100.0, P[2] * 100.0, P[1] * 100.0);
+		SitePockets.Add(At);
+		Add(SeaBox(GetWorld(), this, At, FVector(1.6, 1.6, 1.6), FLinearColor(0.8f, 0.95f, 1.f), false));
+	}
+	SiteReward = Base + FVector(0, velorne::Ocean::RewardZ() * 100.0, 60.0);
+	if (!Sea.Found.count(S->Id)) Add(SeaBox(GetWorld(), this, SiteReward, FVector(1.0, 0.7, 0.7), FLinearColor(0.6f, 0.45f, 0.2f), false));
+	if (S->Alpha == "roi_recifs" && !AlphasDead.Contains(TEXT("roi_recifs")))
+	{
+		const FVector Lair = Base + FVector(0, 7000, 100);
+		if (AVelorneAlphaPack* P = GetWorld()->SpawnActor<AVelorneAlphaPack>(AVelorneAlphaPack::StaticClass(), Lair, FRotator::ZeroRotator))
+		{ P->Setup(this, TEXT("roi_recifs"), Lair, 2500.f); P->SpawnPack(); Packs.Add(TEXT("roi_recifs"), P); }
+	}
+}
+
+bool AVelorneMonde::OceanAction()
+{
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!H || !N) return false;
+	const FVector P = H->GetActorLocation();
+	UCharacterMovementComponent* Move = H->GetCharacterMovement();
+	if (!Sea.Site.empty())
+	{
+		if (!Sea.Found.count(Sea.Site) && FVector::Dist(P, SiteReward) < 300.f)
+		{
+			const std::string R = Sea.TakeReward(Sea.Site);
+			const FString Item = UTF8_TO_TCHAR(R.c_str());
+			if (R.rfind("hid_", 0) == 0) N->SetFlag(TEXT("acces_") + Item);
+			N->Give(Item);
+			H->AddMessage(FString::Printf(TEXT("Trouvé : %s"), *Item), 3.f);
+			if (SiteProps.Num() > 0) for (TWeakObjectPtr<AActor>& A : SiteProps) if (A.IsValid() && FVector::Dist(A->GetActorLocation(), SiteReward) < 10.f) A->Destroy();
+			return true;
+		}
+		if (Sea.Depth < 4.0)
+		{
+			const double Ex = Sea.SiteEntryX(Sea.Site), Ez = Sea.SiteEntryZ(Sea.Site);
+			Sea.Surface(); ClearSite();
+			Move->SetMovementMode(MOVE_Walking);
+			Sea.OnBoat = Sea.HasBoat && FMath::Abs(Sea.BoatX - Ex) < 8.0 && FMath::Abs(Sea.BoatZ - Ez) < 8.0;
+			SetBoatCollision(Sea.OnBoat);
+			H->SetActorLocation(Sea.OnBoat ? FVector(Sea.BoatX * 100.0, Sea.BoatZ * 100.0, Sea.BoatY() * 100.0 + 120.0) : LastPort, false, nullptr, ETeleportType::TeleportPhysics);
+			H->AddMessage(Sea.OnBoat ? TEXT("Tu remontes sur le bateau.") : TEXT("Tu remontes et regagnes le dernier port."), 3.f);
+			return true;
+		}
+		return false;
+	}
+	// plongée : sur un site marqué, depuis le bateau ou l'eau
+	const std::string Sid = Sea.NearestSite(P.X / 100.0, P.Y / 100.0, 5.0);
+	if (!Sid.empty())
+	{
+		if (LastPort.IsZero()) LastPort = P;
+		Sea.Dive(Sid); SetBoatCollision(false);
+		BuildSite(UTF8_TO_TCHAR(Sid.c_str()));
+		const velorne::OceanSite* S = velorne::FindOceanSite(Sid);
+		H->SetActorLocation(FVector(Sea.SiteEntryX(Sid) * 100.0, Sea.SiteEntryZ(Sid) * 100.0, SiteSurfaceZ - 200.f), false, nullptr, ETeleportType::TeleportPhysics);
+		Move->SetMovementMode(MOVE_Flying);
+		H->AddMessage(FString::Printf(TEXT("Tu plonges : %s. Espace pour monter, X pour descendre ; remonte près de la surface et Parle pour sortir."), S ? UTF8_TO_TCHAR(S->Name.c_str()) : TEXT("")), 5.f);
+		return true;
+	}
+	// ponton : embarquer / débarquer
+	for (const FDock& D : Docks)
+	{
+		if (!Sea.OnBoat && FVector::Dist2D(P, D.Land) < 400.f)
+		{
+			Sea.SpawnBoat(D.Water.X / 100.0, D.Water.Y / 100.0); Sea.OnBoat = true; PlaceBoat(); SetBoatCollision(true);
+			Move->SetMovementMode(MOVE_Flying); Move->Velocity = FVector::ZeroVector;
+			H->AddMessage(TEXT("Tu embarques. Avancer : poussée ; gauche/droite : gouvernail. Parler près d'un ponton ou d'un site : débarquer ou plonger."), 5.f);
+			return true;
+		}
+		if (Sea.OnBoat && FVector::Dist2D(P, D.Water) < 600.f)
+		{
+			Sea.OnBoat = false; SetBoatCollision(false); Move->SetMovementMode(MOVE_Walking);
+			H->SetActorLocation(D.Land + FVector(0, 0, 100), false, nullptr, ETeleportType::TeleportPhysics);
+			LastPort = D.Land + FVector(0, 0, 100);
+			H->AddMessage(TEXT("Tu débarques."), 2.f);
+			return true;
+		}
+	}
+	return false;
+}
+
+void AVelorneMonde::UpdateOcean(float Dt)
+{
+	Sea.T += Dt;
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!H) return;
+	UCharacterMovementComponent* Move = H->GetCharacterMovement();
+	if (Sea.OnBoat && Sea.HasBoat)
+	{
+		const FVector2D In = H->BoatInput; H->BoatInput = FVector2D::ZeroVector;
+		const velorne::Ocean::Out O = Sea.BoatStep(Dt, In.Y, In.X, [this](double X, double Z) {
+			AVelorneRegionActor* RA = RegionActorAt(FVector(X * 100.0, Z * 100.0, 0.0));
+			const velorne::RegionData* D = RA ? RA->GetData() : nullptr;
+			return !D || !D->IsWater(X, Z); });
+		for (const std::string& M : O.Messages) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 2.5f);
+		std::vector<std::string> Ev; Sea.MarineEvent(Dt, Hour < 6.f || Hour >= 20.f, SeaSeed, Ev);
+		for (const std::string& M : Ev) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 4.f);
+		PlaceBoat();
+		if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying);
+		Move->Velocity = FVector::ZeroVector;
+		H->SetActorLocation(FVector(Sea.BoatX * 100.0, Sea.BoatZ * 100.0, Sea.BoatY() * 100.0 + 120.0), false, nullptr, ETeleportType::TeleportPhysics);
+		if (Sea.Surf.Storm && FMath::FRand() < Dt / 90.f) { Sea.Surf.Storm = false; H->AddMessage(TEXT("La tempête se calme."), 3.f); }
+		return;
+	}
+	if (Sea.Site.empty()) return;
+	const FVector P = H->GetActorLocation();
+	if (P.Z > -3000.f) { Sea.Surface(); ClearSite(); Move->SetMovementMode(MOVE_Walking); return; }   // mort ou voyage
+	// nage : vol lent, Espace / X pour monter et descendre, légère flottabilité négative
+	if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying);
+	const float Vz = H->IsAscendHeld() ? 250.f : H->IsDescendHeld() ? -250.f : -30.f;
+	Move->Velocity.Z = Vz;
+	if (P.Z > SiteSurfaceZ - 120.f && Vz > 0.f) Move->Velocity.Z = 0.f;
+	bool bPocket = false; for (const FVector& Pk : SitePockets) if (FVector::Dist(P, Pk) < 250.f) bPocket = true;
+	const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	const bool bScaph = N && N->Inventory.FindRef(TEXT("scaphandre")) > 0;
+	const double DepthNow = (SiteSurfaceZ - P.Z) / 100.0;
+	const velorne::Ocean::Out O = Sea.UnderwaterStep(Dt, DepthNow, H->GetVelocity().Size() > 200.f, bPocket, bScaph);
+	if (O.Damage > 0.0) H->GetHeroStateMutable().Health.Damage(O.Damage);
+	for (const std::string& M : O.Messages) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 3.f);
+	if (O.ForcedSurface)
+	{
+		ClearSite(); Move->SetMovementMode(MOVE_Walking);
+		H->SetActorLocation(LastPort.IsZero() ? SurfaceReturn : LastPort, false, nullptr, ETeleportType::TeleportPhysics);
+	}
+}
+
+// ---------------------------------------------------------------- marais (suite) et quêtes de région
+
+void AVelorneMonde::SetBoatCollision(bool bOnWater)
+{
+	// sur l'eau, les cases d'eau (murs invisibles des cases bloquées) ne bloquent plus le héros, comme sous Godot
+	if (ACharacter* H = Cast<ACharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
+		H->GetCapsuleComponent()->SetCollisionResponseToChannel(ECC_WorldStatic, bOnWater ? ECR_Ignore : ECR_Block);
+}
+
+void AVelorneMonde::BuildSwampExtras(AVelorneRegionActor* A)
+{
+	const velorne::RegionData* D = A ? A->GetData() : nullptr;
+	if (!D || !Swamp.Ready()) return;
+	auto Keep = [A](AStaticMeshActor* X) { if (X) A->Adopt(X); return X; };
+	for (const velorne::SwampModel::Dock& Dk : Swamp.Docks)
+		Keep(SeaBox(GetWorld(), this, FVector(Dk.LandX * 100.0, Dk.LandZ * 100.0, D->Height(Dk.LandX, Dk.LandZ) * 100.0 + 10.0), FVector(1.8, 1.8, 0.2), FLinearColor(0.45f, 0.32f, 0.2f), false));
+	if (!Swamp.Docks.empty())
+	{
+		BarqueX = Swamp.Docks[0].WaterX; BarqueZ = Swamp.Docks[0].WaterZ;
+		BarqueActor = Keep(SeaBox(GetWorld(), this, FVector(BarqueX * 100.0, BarqueZ * 100.0, -30.0), FVector(2.6, 1.2, 0.35), FLinearColor(0.45f, 0.3f, 0.18f), false));
+	}
+	if (Swamp.HasPlank)
+	{
+		PlankActor = Keep(SeaBox(GetWorld(), this, FVector(Swamp.PlankX * 100.0, Swamp.PlankZ * 100.0, D->Height(Swamp.PlankX, Swamp.PlankZ) * 100.0 + 5.0), FVector(1.0, 0.5, 0.08),
+			Swamp.PlankRepaired ? FLinearColor(0.6f, 0.45f, 0.28f) : FLinearColor(0.3f, 0.24f, 0.16f), false));
+		if (PlankActor.IsValid() && Swamp.PlankBroken) PlankActor->SetActorHiddenInGame(true);
+	}
+	if (Swamp.HasIsland)
+	{
+		IslandActor = Keep(SeaBox(GetWorld(), this, FVector(Swamp.IslandX * 100.0, Swamp.IslandZ * 100.0, -150.0), FVector(4.4, 4.4, 0.6), FLinearColor(0.32f, 0.3f, 0.2f), true));
+		if (AStaticMeshActor* I = Cast<AStaticMeshActor>(IslandActor.Get())) I->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cylinder.Cylinder")));
+	}
+	WispActors.Reset();
+	for (const auto& Pt : velorne::SwampModel::Peat())
+		if (AStaticMeshActor* W = Keep(SeaBox(GetWorld(), this, FVector(Pt.first * 100.0, Pt.second * 100.0, D->Height(Pt.first, Pt.second) * 100.0 + 120.0), FVector(0.36, 0.36, 0.36), FLinearColor(0.5f, 1.f, 0.6f), false)))
+		{ W->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"))); W->SetActorHiddenInGame(!Swamp.IsNight(Hour)); WispActors.Add(W); }
+	if (RQuests.Active("m_remedes")) SpawnRoots();
+}
+
+void AVelorneMonde::SpawnRoots()
+{
+	if (!Swamp.Ready() || !SwampRegion.IsValid() || RootPts.Num() > 0) return;
+	for (const auto& R : Swamp.RootSpots(4))
+	{
+		if (AVelorneRegionActor::InSafeZone(R.first, R.second)) continue;
+		RootPts.Add(FVector2D(R.first, R.second));
+		AStaticMeshActor* A = SeaBox(GetWorld(), this, FVector(R.first * 100.0, R.second * 100.0, -15.0), FVector(0.4, 0.4, 0.4), FLinearColor(0.5f, 0.35f, 0.2f), false);
+		if (A) { A->GetStaticMeshComponent()->SetStaticMesh(LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Sphere.Sphere"))); SwampRegion->Adopt(A); }
+		RootActors.Add(A);
+	}
+}
+
+void AVelorneMonde::TalkRegionNpc(const FString& Npc, bool bShop)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H) return;
+	const velorne::RegionQuests::Talk T = RQuests.TalkTo(TCHAR_TO_UTF8(*Npc));
+	TArray<TPair<FString, TFunction<void()>>> Opts;
+	if (!T.Offer.empty())
+	{
+		const std::string Id = T.Offer;
+		FString Title; for (const velorne::RqDef& Q : velorne::RegionQuestList()) if (Q.Id == Id) Title = UTF8_TO_TCHAR(Q.Title.c_str());
+		Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("Accepter « %s »"), *Title), [this, H, Id, Title]() {
+			RQuests.Accept(Id); H->AddMessage(TEXT("Quête : ") + Title, 3.f);
+			if (Id == "m_remedes") SpawnRoots(); }));
+		Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Plus tard"), nullptr));
+	}
+	else if (!T.Done.empty())
+	{
+		H->Reward(T.Xp, T.Gold);
+		H->AddMessage(FString::Printf(TEXT("Quête terminée (+%d or, +%d XP)"), T.Gold, T.Xp), 3.f);
+	}
+	if (bShop) Opts.Insert(TPair<FString, TFunction<void()>>(TEXT("Voir la marchandise"), [this]() { OpenSwampShop(); }), 0);
+	if (Opts.Num() == 0 || T.Offer.empty()) Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Au revoir"), nullptr));
+	const FString Text = T.Any ? FString(UTF8_TO_TCHAR(T.Text.c_str())) : bShop ? FString(TEXT("Bottes, sels contre les sangsues, perches, lanternes, planches… Tout ce qu'il faut pour le marais.")) : FString(TEXT("Méfie-toi des marées, voyageur. Le marais rend rarement ce qu'il prend."));
+	N->ShowDialog(Npc, Text, Opts);
 }

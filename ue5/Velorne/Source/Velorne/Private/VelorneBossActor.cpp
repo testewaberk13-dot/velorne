@@ -80,6 +80,8 @@ void AVelorneBoss::BeginPlay()
 		return;
 	}
 	Random = MakeUnique<XorShiftRandom>(static_cast<uint64>(FDateTime::Now().GetTicks()));
+	Arena.K = velorne::DragonArena::KindOf(TCHAR_TO_UTF8(*BossFile));
+	Arena.Seed = static_cast<unsigned>(FDateTime::Now().GetTicks() & 0xffffffu) | 1u;
 	Brain = MakeUnique<boss::Cerveau>(*Def, *Random);
 	// Arène provisoire : point fixe de l'ombre par phase, et quatre bornes à 8 m.
 	Brain->PlacerArene(Vec2{0, 0}, {Vec2{-4, 4}, Vec2{-4, -4}}, {Vec2{8, 0}, Vec2{-8, 0}, Vec2{0, 8}, Vec2{0, -8}});
@@ -102,7 +104,7 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	const Vec2 HeroPos = Hero ? ToArena(Hero->GetActorLocation(), ArenaOrigin) : Vec2{};
 	// coups du héros : la garde frontale (Grakhul) peut les bloquer selon d'où ils viennent
 	if (Combat && CombatIndex != INDEX_NONE)
-		for (double D : Combat->TakeNewDamage(CombatIndex)) Brain->InfligerAuBossDepuis(D, HeroPos);
+		for (double D : Combat->TakeNewDamage(CombatIndex)) Brain->InfligerAuBossDepuis(D * Arena.DamageTakenMult(), HeroPos);   // plongée de Néragor : 30 %
 	if (Combat && CombatIndex != INDEX_NONE) Combat->SetTargetHp(CombatIndex, Brain->Pv(), Def->PvMax);   // une seule source de PV : le cerveau
 
 	boss::VueJoueur View;
@@ -116,6 +118,28 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X)), 0.f));
 
 	UWorld* W = GetWorld();
+	// mécaniques d'arène des dragons : déclenchées au début de chaque pattern
+	if (Arena.K != velorne::DragonArena::Kind::None && Hero && Brain->EtatCourant() != boss::Etat::Mort)
+	{
+		const void* Cur = Brain->PatternCourant();
+		if (Cur != LastPattern)
+		{
+			LastPattern = Cur;
+			if (Brain->PatternCourant()) Arena.OnPattern(Brain->PatternCourant()->Nom, Brain->Phase(), HeroPos, Brain->Position(), Brain->Direction());
+			else Arena.OnPatternEnd();
+		}
+		const velorne::DragonArena::Out AO = Arena.Step(DeltaSeconds, Brain->Phase(), HeroPos);
+		AVelorneCharacter* HC = Cast<AVelorneCharacter>(Hero);
+		if (HC)
+		{
+			for (const auto& Hit : AO.Hits) HC->GetHeroStateMutable().Health.Damage(BaseDamage * Hit.first);
+			for (const std::string& M : AO.Messages) HC->AddMessage(UTF8_TO_TCHAR(M.c_str()), 2.f);
+			if (AO.Push.Length() > 0.01) HC->AddActorWorldOffset(FVector(AO.Push.X, AO.Push.Y, 0.0) * 100.0 * DeltaSeconds, true);
+		}
+		for (const auto& S : Arena.Safe) DrawDebugCircle(W, ToWorld(S.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), S.R * 100.f, 24, S.Name == "ombre" ? FColor(40, 40, 90) : FColor(150, 200, 255), false, -1.f, 0, 4.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+		for (const auto& F : Arena.Fire) DrawDebugCircle(W, ToWorld(F.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), F.R * 100.f, 20, FColor(255, 90, 20), false, -1.f, 0, 4.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+		for (const auto& Z : Arena.Zones) if (!Z.Everywhere) DrawDebugCircle(W, ToWorld(Z.At, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) + 6.f), Z.R * 100.f, 20, FColor::Red, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+	}
 	const double T = Brain->Temps();
 	for (const boss::VolumeActif& V : Brain->Volumes()) DrawVolume(W, V, ArenaOrigin, Z + 5.f, T >= V.Debut && T <= V.Fin);
 

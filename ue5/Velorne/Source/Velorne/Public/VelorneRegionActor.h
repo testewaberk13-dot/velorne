@@ -9,6 +9,7 @@
 #include "VelorneRegionActor.generated.h"
 
 class UProceduralMeshComponent;
+class UInstancedStaticMeshComponent;
 class AVelorneDummy;
 
 UCLASS()
@@ -24,6 +25,7 @@ public:
 	/** Hauteur du sol (cm) au point donné (cm). */
 	float GroundZ(const FVector& At) const;
 	virtual void Destroyed() override;
+	virtual void Tick(float DeltaSeconds) override;
 
 	/** Zone sûre (village de Brumeval) : aucune créature n'y poursuit le héros. */
 	static bool InSafeZone(double X, double Y);
@@ -36,6 +38,12 @@ private:
 	void BuildWalls();
 	void BuildWater();
 	void Populate(const TMap<FString, FString>& BossFiles);
+	/** Décors en primitives des régions procédurales (Monde des Dragons : falaises, rochers, nids, stèles, dragons perchés ou en vol). */
+	void BuildDecor();
+	USceneComponent* BuildDragon(const FVector& At, float Yaw, const FLinearColor& Col, float S, bool bFly, USceneComponent*& WingL, USceneComponent*& WingR);
+	struct FFlyer { USceneComponent* Pivot = nullptr; USceneComponent* WingL = nullptr; USceneComponent* WingR = nullptr; double Cx = 0, Cz = 0, R = 0, H = 0, A = 0, V = 0; };
+	TArray<FFlyer> Flyers;
+	float FlapT = 0.f;
 
 	TSharedPtr<velorne::RegionData> Data;
 	UPROPERTY() UProceduralMeshComponent* Collision = nullptr;

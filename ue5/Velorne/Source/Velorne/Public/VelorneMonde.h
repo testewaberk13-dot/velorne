@@ -10,6 +10,8 @@
 #include "VelorneWorldNet.h"
 #include "VelorneSwamp.h"
 #include "VelorneMine.h"
+#include "VelorneOcean.h"
+#include "VelorneRegionQuests.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -58,6 +60,14 @@ public:
 	int32 MineDarkness() const;
 	/** Grappin (Harpon des Abysses Côtières) : attire une cible légère, ou tire le héros vers une cible lourde. */
 	bool Grapple();
+	/** Océan : bateau, plongée sur les sites marqués, air. */
+	velorne::Ocean Sea;
+	bool OceanAction();
+	bool IsUnderwater() const { return !Sea.Site.empty(); }
+	/** À la barre (bateau de mer ou barque du marais) : les touches de déplacement pilotent. */
+	bool IsSteering() const { return Sea.OnBoat || bOnBarque; }
+	/** Quêtes de région (marais : Mère Odile, Brin, Gobo). */
+	velorne::RegionQuests RQuests;
 	/** Jour de jeu (les filons réapparaissent au bout de 3 jours). */
 	int32 Day = 0;
 	/** Route nommée sous les pieds du héros (vide si aucune). */
@@ -121,6 +131,34 @@ private:
 	void ClearMine();
 	void UpdateMines(float DeltaSeconds);
 	void OpenMineShop();
+	// océan
+	struct FDock { FVector Water, Land; FString Region; };
+	TArray<FDock> Docks;
+	TMap<FString, TWeakObjectPtr<AActor>> DiveMarks;
+	TArray<TWeakObjectPtr<AActor>> SiteProps;
+	TWeakObjectPtr<AActor> BoatActor;
+	float SiteSurfaceZ = 0.f;
+	TArray<FVector> SitePockets;
+	FVector SiteReward = FVector::ZeroVector;
+	FVector LastPort = FVector::ZeroVector;
+	uint32 SeaSeed = 12345u;
+	void OnSeaRegion(const FString& Id, AVelorneRegionActor* A);
+	void BuildSite(const FString& Id);
+	void ClearSite();
+	void PlaceBoat();
+	void UpdateOcean(float DeltaSeconds);
+	// marais : barque, pontons, île engloutie, planche pourrie, feux-follets, racines de vase
+	void BuildSwampExtras(AVelorneRegionActor* A);
+	void TalkRegionNpc(const FString& Npc, bool bShop);
+	void SpawnRoots();
+	void SetBoatCollision(bool bOnWater);
+	bool bOnBarque = false;
+	double BarqueX = 0, BarqueZ = 0;
+	TWeakObjectPtr<AActor> BarqueActor, IslandActor, PlankActor;
+	TArray<TWeakObjectPtr<AActor>> WispActors, RootActors;
+	TArray<FVector2D> RootPts;
+	TSet<int32> WispsSeen;
+	FVector SwampSafe = FVector::ZeroVector;
 	int32 MineToolLevel() const;
 	UPROPERTY() class ADirectionalLight* Sun = nullptr;
 public:

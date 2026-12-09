@@ -10,6 +10,8 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "ProceduralMeshComponent.h"
 #include "Math/RandomStream.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include <cmath>
 
 using namespace velorne;
 
@@ -33,7 +35,8 @@ namespace
 
 AVelorneRegionActor::AVelorneRegionActor()
 {
-	PrimaryActorTick.bCanEverTick = false;
+	PrimaryActorTick.bCanEverTick = true;   // seulement pour les dragons en vol (activé à la demande)
+	PrimaryActorTick.bStartWithTickEnabled = false;
 	RootComponent = CreateDefaultSubobject<USceneComponent>(TEXT("Racine"));
 	Collision = CreateDefaultSubobject<UProceduralMeshComponent>(TEXT("Collisions"));
 	Collision->SetupAttachment(RootComponent);
@@ -59,6 +62,7 @@ void AVelorneRegionActor::Build(TSharedPtr<RegionData> InData, const TMap<FStrin
 	BuildInstances(Manifest, CullDistance);
 	BuildWalls();
 	BuildWater();
+	BuildDecor();
 	Populate(BossFiles);
 }
 
@@ -298,4 +302,130 @@ void AVelorneRegionActor::Destroyed()
 	for (AActor* A : Spawned) if (IsValid(A)) A->Destroy();
 	Spawned.Empty();
 	Super::Destroyed();
+}
+
+// ---------------------------------------------------------------- décors du Monde des Dragons (DragonDecor, DragonModel)
+
+namespace
+{
+	UStaticMesh* Shape(int32 K)
+	{
+		static const TCHAR* Paths[4] = {TEXT("/Engine/BasicShapes/Cube.Cube"), TEXT("/Engine/BasicShapes/Cylinder.Cylinder"), TEXT("/Engine/BasicShapes/Sphere.Sphere"), TEXT("/Engine/BasicShapes/Cone.Cone")};
+		return LoadObject<UStaticMesh>(nullptr, Paths[K]);
+	}
+	FLinearColor Flat(float R, float G, float B) { return FLinearColor(R * 0.3f, G * 0.3f, B * 0.3f); }   // teintes assombries comme sous Godot
+}
+
+void AVelorneRegionActor::BuildDecor()
+{
+	const velorne::Json& L = Data->Extra.Get("decor");
+	if (!L.IsArray()) return;
+	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	TMap<FString, UInstancedStaticMeshComponent*> Batches;
+	auto Ism = [&](int32 K, const FLinearColor& Col) -> UInstancedStaticMeshComponent* {
+		const FString Key = FString::Printf(TEXT("%d_%s"), K, *Col.ToFColor(false).ToHex());
+		if (UInstancedStaticMeshComponent** F = Batches.Find(Key)) return *F;
+		UInstancedStaticMeshComponent* I = NewObject<UInstancedStaticMeshComponent>(this);
+		I->SetupAttachment(RootComponent); I->SetStaticMesh(Shape(K)); I->SetCollisionEnabled(ECollisionEnabled::NoCollision); I->SetCastShadow(false);
+		I->SetCullDistances(0, 9000);
+		if (Base) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Base, this); D->SetVectorParameterValue(TEXT("Color"), Col); I->SetMaterial(0, D); }
+		I->RegisterComponent(); Batches.Add(Key, I); return I; };
+	const FLinearColor Basalt = Flat(0.22f, 0.21f, 0.25f), Stone = Flat(0.45f, 0.43f, 0.46f), Ochre = Flat(0.55f, 0.42f, 0.28f), Bone = Flat(0.86f, 0.82f, 0.7f);
+	for (const velorne::Json& D : L.Items())
+	{
+		const double X = D.Get("x").ToFloat(), Z = D.Get("z").ToFloat(), S = D.Has("s") ? D.Get("s").ToFloat() : 1.0, Rot = D.Get("rot").ToFloat();
+		const double Y = Data->Height(X, Z);
+		const double Cr = std::cos(Rot), Sr = std::sin(Rot);
+		// pièce : forme (0 cube, 1 cylindre, 2 sphère, 3 cône), décalage local Godot (x, y haut, z), taille en m (x, y haut, z)
+		auto Part = [&](int32 K, const FLinearColor& Col, double Ox, double Oy, double Oz, double Sx, double Sy, double Sz) {
+			const double Wx = Ox * Cr + Oz * Sr, Wz = -Ox * Sr + Oz * Cr;
+			Ism(K, Col)->AddInstance(FTransform(FRotator(0.f, -FMath::RadiansToDegrees(static_cast<float>(Rot)), 0.f), FVector((X + Wx) * 100.0, (Z + Wz) * 100.0, (Y + Oy) * 100.0), FVector(Sx, Sz, Sy))); };
+		auto Glow = [&D](float R, float G, float B) { const velorne::Json& Gl = D.Get("glow"); return Gl.IsArray() ? FLinearColor(static_cast<float>(Gl[0].ToFloat()), static_cast<float>(Gl[1].ToFloat()), static_cast<float>(Gl[2].ToFloat())) : FLinearColor(R, G, B); };
+		const std::string T = D.Get("type").Str();
+		if (T == "falaise") { Part(1, Basalt, 0, 3.0 * S, 0, 3.2 * S, 6.0 * S, 3.2 * S); Part(1, Basalt, 0.9 * S, 1.7 * S, 0.6 * S, 2.0 * S, 3.5 * S, 2.0 * S); }
+		else if (T == "rocher") Part(2, Stone, 0, 0.45 * S, 0, 2.16 * S, 1.44 * S, 1.8 * S);
+		else if (T == "menhir") { Part(0, Stone, 0, 1.2 * S, 0, 0.6 * S, 2.4 * S, 0.4 * S); Part(0, Glow(0.6f, 0.8f, 1.f), 0, 1.7 * S, 0, 0.62 * S, 0.18 * S, 0.42 * S); }
+		else if (T == "nid")
+		{
+			for (int32 k = 0; k < 9; ++k) { const double A = 2.0 * PI * k / 9.0; Part(2, Ochre, std::cos(A) * S, 0.2 * S, std::sin(A) * S, 0.64 * S, 0.64 * S, 0.64 * S); }
+			const int32 Eggs = D.Has("oeufs") ? static_cast<int32>(D.Get("oeufs").ToInt()) : 2;
+			for (int32 k = 0; k < Eggs; ++k) Part(2, Flat(0.75f, 0.7f, 0.85f), (k - 1) * 0.35 * S, 0.35 * S, 0, 0.5 * S, 0.65 * S, 0.5 * S);
+		}
+		else if (T == "grotte") { Part(2, Basalt, 0, 1.0 * S, 0, 4.8 * S, 4.8 * S, 4.8 * S); Part(0, FLinearColor(0.01f, 0.01f, 0.015f), 0, 0.8 * S, 2.3 * S, 1.4 * S, 1.6 * S, 0.2 * S); }
+		else if (T == "stele") { Part(0, Stone, 0, 1.4 * S, 0, 1.0 * S, 2.8 * S, 0.35 * S); Part(0, FLinearColor(0.9f, 0.75f, 0.4f), 0, 1.6 * S, 0.19 * S, 0.7 * S, 1.2 * S, 0.05 * S); }
+		else if (T == "pilier") { Part(1, Stone, 0, 2.25 * S, 0, 1.4 * S, 4.5 * S, 1.4 * S); Part(1, Stone, 0, 4.6 * S, 0, 2.2 * S, 0.3 * S, 2.2 * S); }
+		else if (T == "os") { for (int32 k = 0; k < 4; ++k) Part(1, Bone, 0, 0.7 * S, (k - 1.5) * 0.45 * S, 0.16 * S, 1.6 * S, 0.16 * S); Part(0, Bone, 0.9 * S, 0.25 * S, 0, 0.8 * S, 0.5 * S, 1.1 * S); }
+		else if (T == "gradin") Part(0, Stone, 0, 0.25 * S, 0, 2.4 * S, 0.5 * S, 1.0 * S);
+		else if (T == "fresque")
+		{
+			Part(0, Stone, 0, 1.6 * S, 0, 4.5 * S, 3.2 * S, 0.5 * S);
+			Part(0, FLinearColor(0.95f, 0.8f, 0.45f), -1.2 * S, 1.8 * S, 0.27 * S, 0.5 * S, 1.6 * S, 0.06 * S);
+			Part(0, FLinearColor(0.55f, 0.45f, 0.9f), 1.2 * S, 1.8 * S, 0.27 * S, 0.5 * S, 1.6 * S, 0.06 * S);
+			Part(2, FLinearColor(0.5f, 0.75f, 0.65f), 0, 1.1 * S, 0.3 * S, 0.9 * S, 0.9 * S, 0.9 * S);
+		}
+		else if (T == "cristal") Part(1, Glow(0.6f, 0.4f, 1.f), 0, 0.9 * S, 0, 0.7 * S, 1.8 * S, 0.7 * S);
+		else if (T == "dragon" || T == "vol")
+		{
+			const velorne::Json& C = D.Get("col");
+			const FLinearColor Col = C.IsArray() ? FLinearColor(static_cast<float>(C[0].ToFloat()), static_cast<float>(C[1].ToFloat()), static_cast<float>(C[2].ToFloat())) : FLinearColor(0.4f, 0.35f, 0.45f);
+			const bool bFly = T == "vol";
+			const double H = bFly ? Y + D.Get("h").ToFloat() : Y;
+			USceneComponent* Wl = nullptr; USceneComponent* Wr = nullptr;
+			USceneComponent* Pv = BuildDragon(FVector(X * 100.0, Z * 100.0, H * 100.0), -FMath::RadiansToDegrees(static_cast<float>(Rot)), Col, static_cast<float>(S), bFly, Wl, Wr);
+			FFlyer F; F.Pivot = Pv; F.WingL = Wl; F.WingR = Wr; F.Cx = X; F.Cz = Z; F.R = D.Get("r").ToFloat(); F.H = H; F.A = Rot; F.V = bFly ? 0.12 + 0.03 * Flyers.Num() : 0.0;
+			Flyers.Add(F);
+		}
+	}
+	if (Flyers.Num() > 0) SetActorTickEnabled(true);
+}
+
+USceneComponent* AVelorneRegionActor::BuildDragon(const FVector& At, float Yaw, const FLinearColor& Col, float S, bool bFly, USceneComponent*& WingL, USceneComponent*& WingR)
+{
+	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	auto MakeMat = [&](const FLinearColor& C) -> UMaterialInterface* { if (!Base) return nullptr; UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Base, this); D->SetVectorParameterValue(TEXT("Color"), C); return D; };
+	UMaterialInterface* Body = MakeMat(Col * 0.4f), *Belly = MakeMat(Col * 0.6f), *Horn = MakeMat(FLinearColor(0.9f, 0.85f, 0.7f)), *Eye = MakeMat(FLinearColor(1.f, 0.8f, 0.3f));
+	USceneComponent* Pivot = NewObject<USceneComponent>(this);
+	Pivot->SetupAttachment(RootComponent); Pivot->SetWorldLocationAndRotation(At, FRotator(0.f, Yaw, 0.f)); Pivot->RegisterComponent();
+	// repère local du dragon : l'avant est +X (Unreal), le haut +Z ; mesures en m × taille
+	auto Piece = [&](USceneComponent* Parent, int32 K, UMaterialInterface* M, const FVector& Loc, const FVector& Size, const FRotator& R = FRotator::ZeroRotator) {
+		UStaticMeshComponent* C = NewObject<UStaticMeshComponent>(this);
+		C->SetupAttachment(Parent); C->SetStaticMesh(Shape(K)); C->SetCollisionEnabled(ECollisionEnabled::NoCollision); C->SetCastShadow(false);
+		if (M) C->SetMaterial(0, M);
+		C->SetRelativeLocationAndRotation(Loc * 100.f * S, R); C->SetRelativeScale3D(Size * S); C->RegisterComponent(); return C; };
+	const float Up = bFly ? 0.f : 1.1f;
+	Piece(Pivot, 2, Body, FVector(0, 0, Up), FVector(2.6f, 1.1f, 1.1f));                                   // tronc
+	Piece(Pivot, 2, Belly, FVector(0, 0, Up - 0.2f), FVector(2.0f, 0.85f, 0.8f));                          // ventre
+	Piece(Pivot, 1, Body, FVector(1.25f, 0, Up + 0.55f), FVector(0.56f, 0.56f, 1.3f), FRotator(-40.f, 0, 0)); // cou
+	Piece(Pivot, 0, Body, FVector(1.75f, 0, Up + 1.1f), FVector(0.7f, 0.5f, 0.42f));                        // tête
+	Piece(Pivot, 0, Body, FVector(2.25f, 0, Up + 1.04f), FVector(0.5f, 0.36f, 0.26f));                      // museau
+	Piece(Pivot, 3, Horn, FVector(1.55f, 0.18f, Up + 1.45f), FVector(0.12f, 0.12f, 0.4f), FRotator(-30.f, 0, 0));
+	Piece(Pivot, 3, Horn, FVector(1.55f, -0.18f, Up + 1.45f), FVector(0.12f, 0.12f, 0.4f), FRotator(-30.f, 0, 0));
+	Piece(Pivot, 2, Eye, FVector(2.0f, 0.2f, Up + 1.18f), FVector(0.08f, 0.08f, 0.08f));
+	Piece(Pivot, 2, Eye, FVector(2.0f, -0.2f, Up + 1.18f), FVector(0.08f, 0.08f, 0.08f));
+	Piece(Pivot, 3, Body, FVector(-2.0f, 0, Up), FVector(0.5f, 0.5f, 2.4f), FRotator(90.f, 0, 0));          // queue
+	if (!bFly) for (int32 k = 0; k < 4; ++k) Piece(Pivot, 1, Body, FVector(k < 2 ? 0.7f : -0.7f, (k % 2) ? 0.4f : -0.4f, 0.55f), FVector(0.3f, 0.3f, 1.1f));
+	for (int32 Side = 0; Side < 2; ++Side)
+	{
+		USceneComponent* W = NewObject<USceneComponent>(this);
+		W->SetupAttachment(Pivot); W->SetRelativeLocation(FVector(0.2f, Side ? 0.45f : -0.45f, Up + 0.45f) * 100.f * S); W->RegisterComponent();
+		Piece(W, 0, Body, FVector(0, Side ? 1.3f : -1.3f, 0), FVector(1.4f, 2.4f, 0.08f));
+		(Side ? WingR : WingL) = W;
+	}
+	return Pivot;
+}
+
+void AVelorneRegionActor::Tick(float DeltaSeconds)
+{
+	Super::Tick(DeltaSeconds);
+	FlapT += DeltaSeconds;
+	for (FFlyer& F : Flyers)
+	{
+		const float Flap = FMath::Sin(FlapT * (F.V > 0.0 ? 4.0f : 1.2f)) * (F.V > 0.0 ? 28.f : 8.f);
+		if (F.WingL) F.WingL->SetRelativeRotation(FRotator(0.f, 0.f, -Flap));
+		if (F.WingR) F.WingR->SetRelativeRotation(FRotator(0.f, 0.f, Flap));
+		if (F.V <= 0.0 || !F.Pivot) continue;
+		F.A += DeltaSeconds * F.V;
+		F.Pivot->SetWorldLocationAndRotation(FVector((F.Cx + std::cos(F.A) * F.R) * 100.0, (F.Cz + std::sin(F.A) * F.R) * 100.0, (F.H + std::sin(F.A * 2.0) * 1.5) * 100.0),
+			FRotator(0.f, FMath::RadiansToDegrees(static_cast<float>(F.A)) + 90.f, 0.f));
+	}
 }

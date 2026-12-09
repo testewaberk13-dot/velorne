@@ -138,6 +138,10 @@ private:
 public:
 	/** Carte du monde ouverte (touche N) : dessinée par le HUD. */
 	bool bMapOpen = false;
+	/** Entrée de déplacement redirigée vers le bateau (poussée, gouvernail). */
+	FVector2D BoatInput = FVector2D::ZeroVector;
+	bool IsAscendHeld() const { return bAscendHeld; }
+	bool IsDescendHeld() const { return bDescendHeld; }
 	/** Multiplicateur de vitesse du terrain (boue, eau peu profonde, tourbière) posé par le monde. */
 	float TerrainSpeed = 1.f;
 	class AVelorneMonde* GetMonde() const { return Monde; }

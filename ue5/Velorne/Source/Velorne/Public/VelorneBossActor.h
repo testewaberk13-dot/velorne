@@ -6,6 +6,7 @@
 #include "VelorneDummy.h"
 #include "VelorneBoss.h"
 #include "VelorneRandom.h"
+#include "VelorneDragonArena.h"
 #include "VelorneBossActor.generated.h"
 
 UCLASS()
@@ -36,4 +37,7 @@ private:
 	FString LastHit;
 	float LastHitTime = -10.f;
 	bool bBossRewarded = false;
+	/** Dragons légendaires : ombres, sol brûlant, plongée, courants, paratonnerres, charge statique, vent. */
+	velorne::DragonArena Arena;
+	const void* LastPattern = nullptr;
 };

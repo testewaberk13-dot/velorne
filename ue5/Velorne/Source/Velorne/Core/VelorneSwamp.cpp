@@ -52,6 +52,50 @@ void SwampModel::Setup(const RegionData& R)
 	}
 	Bfs(Dist, Qa, false);       // cases de terre : distance à l'eau
 	Bfs(DryDist, Qb, true);     // cases d'eau : distance à la terre ferme
+	// île engloutie : case d'eau la plus éloignée de la terre (dans la limite du BFS)
+	HasIsland = false; float Best = -1.f;
+	std::vector<std::pair<double, double>> Ws;
+	for (size_t k = 0; k < N; ++k)
+	{
+		if (R.Water[k] != 1) continue;
+		const double X = R.X0 + static_cast<double>(k % static_cast<size_t>(R.Nx)) * R.Step, Z = R.Z0 + static_cast<double>(k / static_cast<size_t>(R.Nx)) * R.Step;
+		if (!R.Covers(X, Z)) continue;
+		Ws.push_back({X, Z});
+		if (DryDist[k] < Inf && DryDist[k] > Best) { Best = DryDist[k]; IslandX = X; IslandZ = Z; HasIsland = true; }
+	}
+	// barque : deux pontons aux extrémités de la plus longue étendue d'eau
+	Docks.clear(); HasPlank = false;
+	if (Ws.size() >= 4)
+	{
+		std::pair<double, double> A = Ws[0], B = Ws[0];
+		for (const auto& P : Ws) { if (P.first + P.second < A.first + A.second) A = P; if (P.first + P.second > B.first + B.second) B = P; }
+		for (const auto& E : {A, B})
+		{
+			double Lx = 0, Lz = 0;
+			if (R.NearestReachable(E.first, E.second, 10.0, Lx, Lz)) Docks.push_back({Lx, Lz, E.first, E.second});
+		}
+		if (!Docks.empty()) { HasPlank = true; PlankX = (Docks[0].LandX + Docks[0].WaterX) * 0.5; PlankZ = (Docks[0].LandZ + Docks[0].WaterZ) * 0.5; }
+	}
+}
+
+std::vector<std::pair<double, double>> SwampModel::RootSpots(int Count) const
+{
+	std::vector<std::pair<double, double>> Spots;
+	if (!D) return Spots;
+	for (size_t k = 0; k < DryDist.size() && static_cast<int>(Spots.size()) < Count; ++k)
+	{
+		if (D->Water[k] != 1 || DryDist[k] > 1.0f || k % 97 != 0) continue;
+		const double X = D->X0 + static_cast<double>(k % static_cast<size_t>(D->Nx)) * D->Step, Z = D->Z0 + static_cast<double>(k / static_cast<size_t>(D->Nx)) * D->Step;
+		if (D->Covers(X, Z)) Spots.push_back({X, Z});
+	}
+	return Spots;
+}
+
+bool SwampModel::StepOnPlank(double X, double Z)
+{
+	if (!HasPlank || PlankRepaired || PlankBroken || std::hypot(X - PlankX, Z - PlankZ) >= 0.6) return false;
+	PlankBroken = true;
+	return true;
 }
 
 std::string SwampModel::TerrainAt(double X, double Z) const

@@ -1,5 +1,6 @@
 // Marécages (SwampSystem de Godot, P11-M), indépendants d'Unreal : marée, types de terrain, boue (enlisement), eau peu
-// profonde (sangsues), tourbière (gaz). Pas migrés pour l'instant : barque, île engloutie, passerelle, feux-follets.
+// profonde (sangsues), tourbière (gaz), barque entre deux pontons, île engloutie (marée basse, la nuit), passerelle à planche
+// pourrie, feux-follets (nuit, au-dessus des tourbières).
 #pragma once
 #include <map>
 #include <string>
@@ -31,6 +32,21 @@ public:
 	Out Step(const In& I);
 	/** Perche : se dégage de la boue. */
 	bool UsePole() { if (Kind == "boue" && Sink > 0.2) { Sink = 0; StillT = 0; return true; } return false; }
+
+	// lieux calculés par Setup (m)
+	struct Dock { double LandX = 0, LandZ = 0, WaterX = 0, WaterZ = 0; };
+	std::vector<Dock> Docks;
+	bool HasIsland = false; double IslandX = 0, IslandZ = 0;
+	bool HasPlank = false; double PlankX = 0, PlankZ = 0; bool PlankRepaired = false, PlankBroken = false;
+	/** Île engloutie : émergée à marée basse, la nuit. */
+	bool IslandOpen(double Hour) const { return Level < Low && IsNight(Hour); }
+	/** Racines de vase : quelques cases de boue (bord des chenaux), hors zone sûre. */
+	std::vector<std::pair<double, double>> RootSpots(int N) const;
+	/** Barque : vrai si le point est sur l'eau de la région. */
+	bool IsWater(double X, double Z) const { return D && D->IsWater(X, Z); }
+	/** Passerelle : une planche pourrie cède sous le héros (retour au dernier point sûr). Vrai au moment où elle cède. */
+	bool StepOnPlank(double X, double Z);
+	bool RepairPlank() { if (!HasPlank || PlankRepaired) return false; PlankRepaired = true; PlankBroken = false; return true; }
 
 private:
 	const RegionData* D = nullptr;

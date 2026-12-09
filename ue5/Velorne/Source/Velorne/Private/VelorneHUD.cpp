@@ -72,6 +72,17 @@ void AVelorneHUD::DrawHUD()
 	{
 		const int32 Dk = Mo->MineDarkness();
 		if (Dk > 0) DrawRect(FLinearColor(0.f, 0.f, 0.f, Dk == 1 ? 0.25f : Dk == 2 ? 0.45f : 0.65f), 0.f, 0.f, Canvas->ClipX, Canvas->ClipY);
+		// sous l'eau : teinte selon la profondeur et réserve d'air ; en mer : coque du bateau
+		if (Mo->IsUnderwater())
+		{
+			const float K = FMath::Clamp(static_cast<float>(Mo->Sea.Depth / 60.0), 0.f, 1.f);
+			DrawRect(FLinearColor(0.05f, 0.25f * (1.f - K) + 0.03f, 0.35f, 0.25f + 0.35f * K), 0.f, 0.f, Canvas->ClipX, Canvas->ClipY);
+			Bar(Canvas->ClipX * 0.5f - 140.f, 40.f, 280.f, 14.f, static_cast<float>(Mo->Sea.Air / Mo->Sea.AirMax), FLinearColor(0.7f, 0.9f, 1.f),
+				FString::Printf(TEXT("Air %.0f s — profondeur %.0f m"), Mo->Sea.Air, Mo->Sea.Depth));
+		}
+		else if (Mo->Sea.OnBoat)
+			Bar(Canvas->ClipX * 0.5f - 140.f, 40.f, 280.f, 14.f, static_cast<float>(Mo->Sea.BoatHp / 100.0), FLinearColor(0.6f, 0.45f, 0.25f),
+				FString::Printf(TEXT("Coque %.0f / 100%s"), Mo->Sea.BoatHp, Mo->Sea.Surf.Storm ? TEXT(" — tempête") : TEXT("")));
 	}
 	const velorne::HeroState& S = H->GetHeroState();
 	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
