@@ -3,3 +3,6 @@ __pycache__/
 # ressources externes non versionnées (retéléchargeables : tools/assets/installer_assets.py --bibliotheque)
 godot/assets/bibliotheque/
 build/
+ue5/Velorne/Jeu_a_copier/
+ue5/Velorne/Retours/
+ue5/Velorne/Outils/empaquetage.log
