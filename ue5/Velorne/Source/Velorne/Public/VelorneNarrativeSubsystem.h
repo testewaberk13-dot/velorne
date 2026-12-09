@@ -37,7 +37,8 @@ public:
 
 	// ---- conversations (P2DialogueUI + NarrSaga.talk_scene / talk_late de Godot)
 	/** Parler à un PNJ (clés : identifiant court et nom complet) ; Where : nom du lieu pour la formule d'accueil. */
-	void Talk(const TArray<FString>& NpcKeys, const FString& NpcName, const FString& Where);
+	/** Usual : réplique habituelle du PNJ (vraie si elle a été montrée) ; bUsualFirst : avant les offres et répliques de la saga. */
+	void Talk(const TArray<FString>& NpcKeys, const FString& NpcName, const FString& Where, TFunction<bool()> Usual = nullptr, bool bUsualFirst = false);
 	/** Fenêtre de dialogue générique : texte et options (libellé, action). */
 	void ShowDialog(const FString& Who, const FString& Text, const TArray<TPair<FString, TFunction<void()>>>& Options);
 	void Choose(int32 Index);

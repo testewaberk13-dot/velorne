@@ -1,0 +1,286 @@
+{
+ "_source": "godot/data/brumeval_v4/brumeval_v4.json (textes de jeu3d, mot pour mot)",
+ "OX": 48,
+ "OZ": 58,
+ "interact": [
+  {
+   "id": "livres",
+   "x": -11.348528137423859,
+   "z": 12.338477631085023,
+   "r": 1.2,
+   "label": "Examiner la bibliothèque",
+   "inside": "edran"
+  },
+  {
+   "id": "coffre_edran",
+   "x": -10.005025253169416,
+   "z": 13.399137802864844,
+   "r": 1,
+   "label": "Ouvrir le coffre",
+   "inside": "edran",
+   "need": "livres"
+  },
+  {
+   "id": "note_edran",
+   "x": -11.348528137423857,
+   "z": 9.934314575050761,
+   "r": 1.5,
+   "label": "Lire la note",
+   "inside": "edran"
+  },
+  {
+   "id": "ab_lettre",
+   "x": 20.651789327688082,
+   "z": 16.83484130228445,
+   "r": 0.9,
+   "label": "Lire la lettre",
+   "inside": "abandon",
+   "story": 1
+  },
+  {
+   "id": "ab_berceau",
+   "x": 20.133175791420467,
+   "z": 14.77303626785467,
+   "r": 0.9,
+   "label": "Regarder le berceau",
+   "inside": "abandon",
+   "story": 1
+  },
+  {
+   "id": "ab_portrait",
+   "x": 19.91181635520868,
+   "z": 17.903691151421363,
+   "r": 0.9,
+   "label": "Retourner le portrait",
+   "inside": "abandon",
+   "story": 1
+  },
+  {
+   "id": "ab_journal",
+   "x": 21.258946638440413,
+   "z": 15.430790021169692,
+   "r": 0.9,
+   "label": "Ramasser le carnet",
+   "inside": "abandon",
+   "story": 1
+  },
+  {
+   "id": "ab_plancher",
+   "x": 18.656392124121837,
+   "z": 15.9399167244568,
+   "r": 0.8,
+   "label": "Latte de plancher descellée",
+   "inside": "abandon",
+   "story": 2
+  },
+  {
+   "id": "initiales",
+   "x": 5.5,
+   "z": -11.8,
+   "r": 2.1,
+   "label": "Examiner l'écorce du vieux chêne"
+  },
+  {
+   "id": "puits",
+   "x": -4.2,
+   "z": -11.5,
+   "r": 1.6,
+   "label": "Regarder dans le puits"
+  },
+  {
+   "id": "panneau",
+   "x": 2.6,
+   "z": 17.5,
+   "r": 1.5,
+   "label": "Lire le panneau"
+  },
+  {
+   "id": "grotte_coffre",
+   "x": -12.2,
+   "z": -38.5,
+   "r": 1.1,
+   "label": "Ouvrir le coffre ancien"
+  },
+  {
+   "id": "grotte_runes",
+   "x": -14.2,
+   "z": -37.4,
+   "r": 1.3,
+   "label": "Déchiffrer les gravures"
+  },
+  {
+   "id": "grenouille",
+   "x": -9.6,
+   "z": -26.3,
+   "r": 1.6,
+   "label": "Examiner la statue de grenouille"
+  },
+  {
+   "id": "souche_renard",
+   "x": 41.5,
+   "z": 15,
+   "r": 1.6,
+   "label": "Fouiller la souche creuse",
+   "need": "renard"
+  },
+  {
+   "id": "chat",
+   "x": -8.0,
+   "z": -4.0,
+   "r": 1.3,
+   "label": "Caresser le chat",
+   "inside": null,
+   "_note": "PROPOSITION : position fixe près de l'auberge (le chat se promène sous Godot)"
+  }
+ ],
+ "secrets": {
+  "initiales": {
+   "lvl": 1,
+   "name": "Les initiales du vieux chêne",
+   "hint": "Édran dit que le vieux chêne « en a vu, des amoureux »."
+  },
+  "chat": {
+   "lvl": 1,
+   "name": "Mousse, le chat de l’auberge",
+   "hint": "Gwenna, l'aubergiste, parle d'un chat qui dort au soleil près de l'auberge."
+  },
+  "grotte": {
+   "lvl": 2,
+   "name": "La crevasse derrière la cascade",
+   "hint": "Liora dit qu'on peut passer derrière la cascade « de pierre en pierre »."
+  },
+  "bibliotheque": {
+   "lvl": 3,
+   "name": "L'alcôve d'Édran",
+   "hint": "Gwenna : Édran parle toujours du soleil quand il range ses livres."
+  },
+  "grenouille": {
+   "lvl": 4,
+   "name": "La grenouille de l'aube",
+   "hint": "Frère Anselme : la statue de la cascade « ne s'éveille qu'à l'aube »."
+  },
+  "renard": {
+   "lvl": 4,
+   "name": "Le renard blanc",
+   "hint": "Hugues : la nuit, de l'autre côté du pont, un renard blanc guide ceux qui le suivent."
+  },
+  "maison": {
+   "lvl": 5,
+   "name": "La famille Vey",
+   "hint": "La maison abandonnée, au bout de la ruelle, raconte une histoire à qui sait regarder."
+  }
+ },
+ "levels": [
+  "",
+  "Facile à manquer",
+  "Exploration",
+  "Complexe",
+  "Rare",
+  "Narratif"
+ ],
+ "text": {
+  "initiales": [
+   "Dans l'écorce, à hauteur d'épaule, deux initiales entourées d'un cœur maladroit : « A + H ». Juste en dessous, plus récent, quelqu'un a gravé « I ».",
+   "A comme Aldwin ? Le cœur est vieux d'au moins vingt hivers."
+  ],
+  "initiales_re": [
+   "« A + H », et ce petit « I » gravé plus tard."
+  ],
+  "puits": [
+   "L'eau est très bas. Une odeur de pierre mouillée. Tout au fond, on croit voir briller une pièce… trop loin pour l'atteindre."
+  ],
+  "panneau": [
+   "« BRUMEVAL » — en dessous, une flèche vers l'est : « Pont de la Vire, route de Vélmaré ». Une autre, griffonnée : « Auberge : soupe chaude ! »"
+  ],
+  "note_edran": [
+   "Une note de la main d'Édran, pliée sous la bougie :",
+   "« Pour retrouver ce que j'ai caché, suis le soleil : il naît, il règne, il s'endort. »"
+  ],
+  "livres_intro": [
+   "Une haute bibliothèque. Cinq gros volumes ont le dos plus usé que les autres. Ils semblent pouvoir s'enfoncer."
+  ],
+  "livres_ok": [
+   "Un déclic sourd. La bibliothèque glisse lentement sur le côté… une petite pièce apparaît derrière."
+  ],
+  "livres_ko": [
+   "Les livres reviennent d'eux-mêmes à leur place. Rien ne s'est passé."
+  ],
+  "coffre_edran": [
+   "Dans le coffre : un épais registre relié de cuir. « Registre de Brumeval — naissances et départs ».",
+   "Une page est marquée d'un ruban : « Famille Vey : Aldwin, Héloïse et la petite Ilya. Partis vers Vélmaré l'hiver de la Grande Brume. Jamais arrivés. »",
+   "En marge, d'une écriture tremblée : « J'ai promis de garder la maison. Je n'ai pas su. — É. »"
+  ],
+  "grotte_runes": [
+   "Des signes anciens, gravés profondément, luisent d'un bleu froid. Vous en reconnaissez un : le symbole des Veilleurs, qui « retenaient la brume ».",
+   "Ce lieu est bien plus ancien que le village."
+  ],
+  "grotte_coffre": [
+   "Un coffre de pierre, couvert de mousse. À l'intérieur, enveloppé de cuir huilé : un fragment de carte.",
+   "On y voit Brumeval, la cascade… et, au nord de la falaise, un cercle tracé à l'encre rouge que personne au village n'a jamais mentionné."
+  ],
+  "grotte_vide": [
+   "Le coffre est vide maintenant."
+  ],
+  "grenouille_jour": [
+   "Une vieille statue de grenouille, couverte de mousse. Ses yeux de pierre regardent vers l'est, là où le soleil se lève.",
+   "Elle semble attendre quelque chose."
+  ],
+  "grenouille_aube": [
+   "Le premier rayon du soleil touche la statue : ses yeux s'illuminent d'un vert doux.",
+   "Un grincement de pierre — la gueule s'entrouvre. À l'intérieur, une petite clé de bronze, encore tiède : la Clé de l'aube."
+  ],
+  "grenouille_vu": [
+   "La grenouille garde la bouche close à présent. Mission accomplie, semble-t-elle dire."
+  ],
+  "souche_jour": [
+   "Une souche creuse, pleine de feuilles mortes. Rien d'intéressant… pour l'instant."
+  ],
+  "souche_renard": [
+   "Le renard blanc a disparu. Au fond de la souche, sous les feuilles, quelque chose brille : un pendentif d'argent en forme de lune.",
+   "Au dos, gravé finement : « Pour Ilya ». "
+  ],
+  "souche_vide": [
+   "Il n'y a plus que des feuilles mortes."
+  ],
+  "ab_lettre": [
+   "Une lettre jaunie, posée sur la table :",
+   "« Mon aimée, la brume monte chaque nuit un peu plus près des maisons. Nous partirons pour Vélmaré avant l'hiver. Prends seulement l'essentiel. — Aldwin »"
+  ],
+  "ab_berceau": [
+   "Un berceau vide. Une petite couverture brodée de lunes, et un prénom : « Ilya »."
+  ],
+  "ab_portrait": [
+   "Vous retournez le portrait : un homme, une femme, un nourrisson. Au dos : « Famille Vey ».",
+   "Le visage de l'homme ressemble étrangement à quelqu'un du village… en plus jeune."
+  ],
+  "ab_journal": [
+   "Un carnet tombé sous la table. La dernière page :",
+   "« Édran gardera le registre. Torven ne me pardonnera pas de partir. Si nous ne revenons pas, que quelqu'un répare la maison pour Ilya. »"
+  ],
+  "ab_plancher_tot": [
+   "Une latte du plancher bouge un peu… mais rien ne permet encore de comprendre pourquoi elle vous intrigue."
+  ],
+  "ab_plancher_ferme": [
+   "Sous la latte, une petite boîte de fer. Sa serrure est ornée d'un soleil levant. Elle ne s'ouvre pas sans la bonne clé."
+  ],
+  "ab_plancher_ok": [
+   "La Clé de l'aube tourne dans la serrure. Dans la boîte : une lettre scellée, adressée « À mon frère Torven ».",
+   "Vous comprenez soudain le portrait : Aldwin était le frère de Torven."
+  ],
+  "ab_plancher_vide": [
+   "La cachette est vide."
+  ],
+  "ab_trace_toutes": [
+   "Vous avez rassemblé l'histoire de cette maison. En repassant près de l'entrée, une latte du plancher sonne creux sous vos pas."
+  ],
+  "porte_fermee": [
+   "La porte est fermée à clé."
+  ],
+  "porte_nuit": [
+   "La porte est verrouillée : on dort, à l'intérieur."
+  ],
+  "maison_reparee": [
+   "La maison des Vey a retrouvé un toit, et ses fenêtres ne sont plus clouées. Une couverture brodée de lunes est pliée sur le berceau."
+  ]
+ }
+}

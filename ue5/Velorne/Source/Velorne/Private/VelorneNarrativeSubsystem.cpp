@@ -96,7 +96,7 @@ void UVelorneNarrativeSubsystem::Choose(int32 Index)
 	if (Fn) Fn();   // peut rouvrir une fenêtre (dialogue suivant)
 }
 
-void UVelorneNarrativeSubsystem::Talk(const TArray<FString>& NpcKeys, const FString& NpcName, const FString& Where)
+void UVelorneNarrativeSubsystem::Talk(const TArray<FString>& NpcKeys, const FString& NpcName, const FString& Where, TFunction<bool()> Usual, bool bUsualFirst)
 {
 	if (!N || bDialogOpen) return;
 	std::vector<std::string> Ids; for (const FString& K : NpcKeys) Ids.push_back(U8(K));
@@ -134,6 +134,7 @@ void UVelorneNarrativeSubsystem::Talk(const TArray<FString>& NpcKeys, const FStr
 		const std::string Id = N->D.Pick(K, {"scene"});
 		if (!Id.empty()) { N->D.Run(Id, Present); return; }
 	}
+	if (Usual && bUsualFirst && Usual()) return;
 	// 4) offres de quêtes, 5) répliques d'état, 6) formule d'accueil
 	const std::vector<std::string> Offers = N->Q.OffersFor(Ids);
 	if (!Offers.empty())
@@ -152,5 +153,6 @@ void UVelorneNarrativeSubsystem::Talk(const TArray<FString>& NpcKeys, const FStr
 		const std::string Id = N->D.Pick(K, {"repliques"});
 		if (!Id.empty()) { N->D.Run(Id, Present); return; }
 	}
+	if (Usual && !bUsualFirst && Usual()) return;
 	ShowDialog(NpcName, FString::Printf(TEXT("Bienvenue à %s, voyageur."), *Where), {TPair<FString, TFunction<void()>>(TEXT("Au revoir"), nullptr)});
 }

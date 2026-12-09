@@ -42,6 +42,12 @@ public:
 	void EquipStyle(const FString& StyleId);
 	void NextStyle();
 	FString CurrentStyleName() const;
+	FString CurrentStyleId() const;
+	/** Familles de magie d'une rareté (1 à 5), nom affiché, description, et les 10 compétences équipables (9 + ultime). */
+	TArray<FString> FamiliesOfTier(int32 Tier) const;
+	FString FamilyName(const FString& Family) const;
+	FString FamilyDescription(const FString& Family) const;
+	TArray<FString> LoadoutIds(const FString& Family) const;
 	float GetMana() const;
 	float GetMaxMana() const;
 	float GetCooldown(const FString& SkillId) const;

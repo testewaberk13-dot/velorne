@@ -12,6 +12,8 @@
 #include "VelorneMine.h"
 #include "VelorneOcean.h"
 #include "VelorneRegionQuests.h"
+#include "VelorneIntro.h"
+#include "VelorneBruLife.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -68,6 +70,11 @@ public:
 	bool IsSteering() const { return Sea.OnBoat || bOnBarque; }
 	/** Quêtes de région (marais : Mère Odile, Brin, Gobo). */
 	velorne::RegionQuests RQuests;
+	/** Quête d'introduction de Brumeval : Théobald → Orvael (Magic Spin) → Kaelen (initiation à l'épée). */
+	velorne::IntroQuest Intro;
+	/** Vie de Brumeval : objets à examiner, 7 secrets, énigmes, évolution du village. */
+	velorne::BruLife Life;
+	bool LifeAction();
 	/** Jour de jeu (les filons réapparaissent au bout de 3 jours). */
 	int32 Day = 0;
 	/** Route nommée sous les pieds du héros (vide si aucune). */
@@ -152,6 +159,17 @@ private:
 	void TalkRegionNpc(const FString& Npc, bool bShop);
 	void SpawnRoots();
 	void SetBoatCollision(bool bOnWater);
+	// Brumeval : PNJ de l'introduction, rituel, initiation
+	void TalkIntro(class AVelorneNpc* Npc);
+	bool IntroDialog(const FString& Key, const FString& Name);
+	void OrvaelPage(const FString& Name, int32 Page);
+	void StartRitual(const FString& Name);
+	void StartTrial();
+	void ClearTrial();
+	void UpdateIntro(float DeltaSeconds);
+	TArray<TWeakObjectPtr<class AVelorneDummy>> TrialDummies;
+	TSet<int32> TrialSeenDead;
+	void SayLines(const velorne::BruLife::Say& S, int32 I);
 	bool bOnBarque = false;
 	double BarqueX = 0, BarqueZ = 0;
 	TWeakObjectPtr<AActor> BarqueActor, IslandActor, PlankActor;

@@ -23,7 +23,7 @@ struct SkillDef {
 	double P(const std::string& role, const std::string& key) const { return Prm(role, key, 0.0).ToFloat(); }
 };
 
-struct FamilyDef { std::string Id, Element; int Tier = 1; std::vector<std::string> Skills; };
+struct FamilyDef { std::string Id, Element, DisplayName, Description; int Tier = 1; std::vector<std::string> Skills; };
 
 class SkillLibrary {
 public:

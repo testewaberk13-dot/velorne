@@ -133,6 +133,29 @@ int32 UVelorneCombatSubsystem::WeaponAttack(const FVector& From, float AimYawRad
 
 void UVelorneCombatSubsystem::EquipStyle(const FString& StyleId) { if (State->Weapons.Styles.count(TCHAR_TO_UTF8(*StyleId))) State->Weapons.Equip(TCHAR_TO_UTF8(*StyleId), State->World.Caster); }
 void UVelorneCombatSubsystem::NextStyle() { if (!State->Weapons.Styles.empty()) State->Weapons.NextStyle(State->World.Caster); }
+FString UVelorneCombatSubsystem::CurrentStyleId() const { return UTF8_TO_TCHAR(State->Weapons.Current.c_str()); }
+TArray<FString> UVelorneCombatSubsystem::FamiliesOfTier(int32 Tier) const
+{
+	TArray<FString> Out;
+	for (const auto& KV : State->Skills.Families) if (KV.second.Tier == Tier) Out.Add(UTF8_TO_TCHAR(KV.first.c_str()));
+	return Out;
+}
+FString UVelorneCombatSubsystem::FamilyName(const FString& Family) const
+{
+	auto It = State->Skills.Families.find(TCHAR_TO_UTF8(*Family));
+	return It == State->Skills.Families.end() ? Family : FString(UTF8_TO_TCHAR(It->second.DisplayName.c_str()));
+}
+FString UVelorneCombatSubsystem::FamilyDescription(const FString& Family) const
+{
+	auto It = State->Skills.Families.find(TCHAR_TO_UTF8(*Family));
+	return It == State->Skills.Families.end() ? FString() : FString(UTF8_TO_TCHAR(It->second.Description.c_str()));
+}
+TArray<FString> UVelorneCombatSubsystem::LoadoutIds(const FString& Family) const
+{
+	TArray<FString> Out;
+	for (const velorne::SkillDef* S : State->Skills.Loadout(TCHAR_TO_UTF8(*Family))) if (S) Out.Add(UTF8_TO_TCHAR(S->Id.c_str()));
+	return Out;
+}
 FString UVelorneCombatSubsystem::CurrentStyleName() const { return State->Weapons.Styles.empty() ? FString() : FString(UTF8_TO_TCHAR(State->Weapons.Style().DisplayName.c_str())); }
 TArray<FVector> UVelorneCombatSubsystem::GetProjectiles(float Z) const
 {

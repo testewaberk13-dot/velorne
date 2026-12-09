@@ -24,6 +24,9 @@
 #include "Components/PointLightComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
 #include "VelorneBossActor.h"
+#include "VelorneDummy.h"
+#include "VelorneCombatSubsystem.h"
+#include "VelorneSpin.h"
 #include "GameFramework/CharacterMovementComponent.h"
 #include "Components/CapsuleComponent.h"
 
@@ -61,6 +64,7 @@ void AVelorneMonde::BeginPlay()
 		Json B; if (VelorneFiles::Read(F, B) && B.Has("ennemi")) BossFiles.Add(UTF8_TO_TCHAR(B.Get("ennemi").Str().c_str()), FPaths::GetCleanFilename(F));
 	}
 	{ const FString HP = FPaths::Combine(Dir, TEXT("armes_cachees.json")); if (IFileManager::Get().FileExists(*HP)) VelorneFiles::Read(HP, Hidden); }
+	{ const FString LP = FPaths::Combine(Dir, TEXT("brumeval_vie.json")); if (IFileManager::Get().FileExists(*LP)) VelorneFiles::Read(LP, Life.Data); }
 	{
 		Json G, Rd; const FString GP = FPaths::Combine(Dir, TEXT("regions.json")), RP = FPaths::Combine(Dir, TEXT("roads.json"));
 		if (IFileManager::Get().FileExists(*GP) && VelorneFiles::Read(GP, G) && Geo.Load(G)
@@ -108,6 +112,13 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	PlaceHiddenWeapons(Id, A);
 	PlacePacks(Id, A);
 	if (Id == TEXT("cote") || Id == TEXT("fjord") || Id == TEXT("archipel")) OnSeaRegion(Id, A);
+	if (Id == TEXT("brumeval"))
+		for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
+		{
+			static const TCHAR* Keys[] = {TEXT("theobald"), TEXT("orvael"), TEXT("kaelen"), TEXT("aldric"), TEXT("isolde")};
+			for (const TCHAR* K : Keys)
+				if (It->NpcKey == K) { TWeakObjectPtr<AVelorneNpc> W = *It; It->OnTalk = [this, W]() { if (W.IsValid()) TalkIntro(W.Get()); }; }
+		}
 	if (Id == TEXT("marais"))
 	{
 		BuildSwampExtras(A);
@@ -159,6 +170,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	UpdateSwamp(DeltaSeconds);
 	UpdateMines(DeltaSeconds);
 	UpdateOcean(DeltaSeconds);
+	UpdateIntro(DeltaSeconds);
 	Timer -= DeltaSeconds;
 	if (Timer > 0.f || !HasWorldData()) return;
 	Timer = 0.5f;
@@ -409,6 +421,8 @@ velorne::Json AVelorneMonde::SaveSystems() const
 	J.Set("jour", Day);
 	J.Set("ocean", Sea.ToJson());
 	J.Set("rquests", RQuests.ToJson());
+	J.Set("intro", Intro.ToJson());
+	J.Set("vie", Life.ToJson());
 	J.Set("planche_marais", Swamp.PlankRepaired);
 	return J;
 }
@@ -422,6 +436,9 @@ void AVelorneMonde::LoadSystems(const velorne::Json& J)
 	Day = static_cast<int32>(J.Get("jour").ToInt());
 	if (J.Has("ocean")) { ClearSite(); Sea.FromJson(J.Get("ocean")); PlaceBoat(); }
 	RQuests.FromJson(J.Get("rquests"));
+	ClearTrial(); Intro = velorne::IntroQuest(); Intro.FromJson(J.Get("intro"));
+	Life.FromJson(J.Get("vie"));
+	if (Intro.TrialActive) { const int Left = Intro.TrialLeft; Intro.TrialActive = false; StartTrial(); Intro.TrialLeft = Left; }
 	if (J.Get("planche_marais").Truthy() && Swamp.RepairPlank() && PlankActor.IsValid()) PlankActor->SetActorHiddenInGame(false);
 	for (const auto& KV : J.Get("mines").Members())
 	{
@@ -1362,4 +1379,224 @@ void AVelorneMonde::TalkRegionNpc(const FString& Npc, bool bShop)
 	if (Opts.Num() == 0 || T.Offer.empty()) Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Au revoir"), nullptr));
 	const FString Text = T.Any ? FString(UTF8_TO_TCHAR(T.Text.c_str())) : bShop ? FString(TEXT("Bottes, sels contre les sangsues, perches, lanternes, planches… Tout ce qu'il faut pour le marais.")) : FString(TEXT("Méfie-toi des marées, voyageur. Le marais rend rarement ce qu'il prend."));
 	N->ShowDialog(Npc, Text, Opts);
+}
+
+// ---------------------------------------------------------------- Brumeval : quête d'introduction (P2-04 / P2-05)
+// Textes repris mot pour mot de jeu3d (js/story.js, js/menus.js) via Godot (P2Dialogues) ; balises HTML retirées.
+
+void AVelorneMonde::TalkIntro(AVelorneNpc* Npc)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!N || !Npc) return;
+	HearHint(Npc->NpcName);
+	N->Notify(TEXT("talk"), Npc->NpcKey);
+	const FString Key = Npc->NpcKey, Name = Npc->NpcName;
+	// la saga parle d'abord (étape ou scène de ce PNJ) ; tant que l'introduction n'est pas finie, la réplique habituelle passe avant ses offres
+	N->Talk(Npc->Keys(), Name, TEXT("Brumeval"), [this, Key, Name]() { return IntroDialog(Key, Name); }, !Intro.HasStyle());
+}
+
+bool AVelorneMonde::IntroDialog(const FString& Key, const FString& Name)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!N || !H) return false;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	const FString MagicName = H->Magic.IsEmpty() ? FString() : (C ? C->FamilyName(H->Magic) : H->Magic);
+	if (Key == TEXT("theobald"))
+	{
+		if (H->Magic.IsEmpty())
+			N->ShowDialog(Name, TEXT("Bienvenue à Brumeval, voyageur. Tu arrives en des temps troublés : les orcs de Grakhul rôdent dans la forêt.\n\nMais avant de te battre, il faut savoir qui tu es. Chaque âme porte une magie innée endormie. Seul le Maître Mage Orvael peut la révéler. Son Cercle des Arcanes se trouve à l'est du village."),
+				{FOpt(TEXT("J'y vais"), [this, H]() { if (!Intro.Accepted) { Intro.Accept(); H->AddMessage(FString::Printf(TEXT("Nouvelle quête : %s"), UTF8_TO_TCHAR(velorne::IntroQuest::Title())), 3.f); H->AddMessage(TEXT("Objectif : ") + FString(UTF8_TO_TCHAR(Intro.Objective().c_str())), 4.f); } })});
+		else if (!Intro.HasStyle())
+			N->ShowDialog(Name, FString::Printf(TEXT("Ta magie s'est éveillée : %s. Les anciens en parleront longtemps.\n\nMais la magie seule ne suffit pas. Kaelen, notre maîtresse d'armes, t'attend au terrain d'entraînement à l'ouest."), *MagicName), {FOpt(TEXT("Compris"), nullptr)});
+		else if (!Intro.MainAccepted)
+			N->ShowDialog(Name, TEXT("Voyageur ! Le chef de guerre orc Grakhul s'est installé dans la clairière au nord de la forêt. Ses gobelins pillent nos réserves. Peux-tu nous débarrasser de lui ?\n\nAu village : la forge de Borin, l'atelier de Maëlys, l'alchimiste Eldrin, Thalor le maître runique et Séraphine pour les reliques. Le Sanctuaire des lames et l'Autel de l'Exception sont au nord de la place."),
+				{FOpt(TEXT("J'accepte"), [this, H]() { Intro.MainAccepted = true; H->AddMessage(TEXT("Nouvelle quête : Le chef de guerre"), 3.f); }), FOpt(TEXT("Plus tard"), nullptr)});
+		else
+			N->ShowDialog(Name, TEXT("Grakhul se terre au bout du chemin du nord. Améliore tes armes chez Borin avant de l'affronter, et utilise la parade parfaite contre ses coups lourds !"), {FOpt(TEXT("Compris"), nullptr)});
+		return true;
+	}
+	if (Key == TEXT("orvael"))
+	{
+		if (!H->Magic.IsEmpty())
+		{
+			N->ShowDialog(Name, FString::Printf(TEXT("Ta magie innée : %s (%s).\n\n%s Ta magie grandira avec toi ; un jour, d'autres affinités pourront s'y ajouter, mais celle-ci restera ton essence."),
+				*MagicName, UTF8_TO_TCHAR(velorne::SpinRules::TierName(H->MagicTier)), C ? *C->FamilyDescription(H->Magic) : TEXT("")),
+				{FOpt(TEXT("Restaure mes forces"), [H, C]() { H->GetHeroStateMutable().Health.Value = H->GetHeroState().Health.Max; if (C) C->SetMana(C->GetMaxMana()); }), FOpt(TEXT("Au revoir"), nullptr)});
+			return true;
+		}
+		OrvaelPage(Name, 0);
+		return true;
+	}
+	if (Key == TEXT("kaelen"))
+	{
+		static const TCHAR* Hello = TEXT("L'épée est le premier langage du combattant : garde, frappe, déplacement. Tout le reste en découle.");
+		if (Intro.HasStyle())
+			N->ShowDialog(Name, FString::Printf(TEXT("%s\n\nTu maîtrises le style Épée (maîtrise 1/10). Continue de t'entraîner : chaque coup porté avec ce style le renforce. C'est ton style actuel."), Hello), {FOpt(TEXT("Au revoir"), nullptr)});
+		else if (Intro.TrialActive && Intro.TrialLeft > 0)
+			N->ShowDialog(Name, FString::Printf(TEXT("Les mannequins t'attendent : encore %d à détruire avec le style Épée.\n\nAttaque : appuie pour enchaîner les coups, maintiens pour une attaque chargée. Esquive pour te repositionner."), Intro.TrialLeft),
+				{FOpt(TEXT("J'y retourne"), nullptr), FOpt(TEXT("Abandonner l'initiation"), [this]() { ClearTrial(); Intro.AbandonTrial(); })});
+		else if (Intro.TrialActive)
+		{
+			ClearTrial(); Intro.FinishTrial();
+			H->Reward(velorne::IntroQuest::RewardXp, velorne::IntroQuest::RewardGold);
+			H->AddMessage(FString::Printf(TEXT("Quête terminée : %s — récompense de test +%d XP, +%d or"), UTF8_TO_TCHAR(velorne::IntroQuest::Title()), velorne::IntroQuest::RewardXp, velorne::IntroQuest::RewardGold), 5.f);
+			N->ShowDialog(Name, TEXT("Bien. Tu as compris l'essentiel.\n\nTu as appris le style Épée. L'arme d'entraînement est à toi.\n\nTu peux désormais quitter le village. Retourne voir l'Ancien Théobald : il a besoin de toi. D'autres maîtres enseignent leurs styles à travers Vélorne."), {FOpt(TEXT("Merci, maître"), nullptr)});
+		}
+		else if (H->Magic.IsEmpty())
+			N->ShowDialog(Name, TEXT("Tu n'as pas encore traversé le rituel du Maître Mage. Reviens quand ton affinité sera éveillée : je t'entraînerai en conséquence."), {FOpt(TEXT("D'accord"), nullptr)});
+		else
+			N->ShowDialog(Name, FString::Printf(TEXT("%s\n\nJe peux t'enseigner le style Épée.\nTechnique : Taille tournoyante.\n\nPour l'initiation, je te prête une arme d'entraînement : détruis trois mannequins avec ce style."), Hello),
+				{FOpt(TEXT("Commencer l'initiation"), [this]() { StartTrial(); }), FOpt(TEXT("Plus tard"), nullptr)});
+		return true;
+	}
+	if (Key == TEXT("aldric"))
+	{
+		if (!Intro.HasStyle())
+			N->ShowDialog(Name, FString(TEXT("Halte ! Personne ne quitte Brumeval sans formation : la forêt grouille de monstres. ")) + (H->Magic.IsEmpty() ? TEXT("Commence par rencontrer le Maître Mage Orvael, à l'est.") : TEXT("Va voir Kaelen au terrain d'entraînement, à l'ouest.")), {FOpt(TEXT("Compris"), nullptr)});
+		else
+			N->ShowDialog(Name, TEXT("Halte ! Au nord, la forêt est infestée. Les gobelins campent à l'est, et le vieux cimetière à l'ouest grouille de squelettes. On dit qu'un roi y est enterré…"), {FOpt(TEXT("Merci"), nullptr)});
+		return true;
+	}
+	if (Key == TEXT("isolde"))
+	{
+		const FString T = H->Magic.IsEmpty() ? FString(TEXT("Je sens une magie endormie en toi… Seul le Maître Mage Orvael peut l'éveiller, au Cercle des Arcanes à l'est. Veux-tu que je restaure tes forces ?"))
+			: FString::Printf(TEXT("La magie coule en toi : ta magie innée est %s. Associée au bon style d'arme, elle crée une synergie. Veux-tu que je restaure tes forces ?"), *MagicName);
+		N->ShowDialog(Name, T, {FOpt(TEXT("Oui, restaure-moi"), [H, C]() { H->GetHeroStateMutable().Health.Value = H->GetHeroState().Health.Max; if (C) C->SetMana(C->GetMaxMana()); }), FOpt(TEXT("Non merci"), nullptr)});
+		return true;
+	}
+	return false;
+}
+
+void AVelorneMonde::OrvaelPage(const FString& Name, int32 Page)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!N) return;
+	static const TCHAR* Pages[3] = {
+		TEXT("Approche, voyageur. Je suis Orvael, Maître Mage de Brumeval.\n\nChaque être naît avec une affinité magique. Elle dort au fond de l'âme tant qu'aucun rituel ne l'éveille. Beaucoup vivent toute leur vie sans jamais la connaître."),
+		TEXT("Le rituel s'appelle le Magic Spin. Je trace le cercle des sceaux, j'appelle les courants du monde… et ton âme répond. Personne ne choisit : ni toi, ni moi. Certaines affinités sont répandues, d'autres n'apparaissent qu'une fois par génération."),
+		TEXT("Sache une chose : la magie qui s'éveillera sera ta magie innée. Elle ne pourra jamais être remplacée. Tu pourras en apprendre d'autres plus tard, mais elle restera ton essence.\n\nEs-tu prêt à découvrir ce que tu es ?") };
+	using FOpt = TPair<FString, TFunction<void()>>;
+	if (Page < 2) N->ShowDialog(Name, Pages[Page], {FOpt(TEXT("Continuer"), [this, Name, Page]() { OrvaelPage(Name, Page + 1); }), FOpt(TEXT("Plus tard"), nullptr)});
+	else N->ShowDialog(Name, Pages[2], {FOpt(TEXT("Commencer le rituel"), [this, Name]() { StartRitual(Name); }), FOpt(TEXT("Pas encore"), nullptr)});
+}
+
+void AVelorneMonde::StartRitual(const FString& Name)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!N || !H || !C || !H->Magic.IsEmpty()) return;
+	bool bForced = false;
+	const int32 Tier = H->RitualSpin(bForced);
+	TArray<FString> Pool = C->FamiliesOfTier(Tier);
+	const FString Fam = Pool.Num() > 0 ? Pool[FMath::RandRange(0, Pool.Num() - 1)] : FString(TEXT("feu"));
+	H->SetMagic(Fam, Tier);
+	Intro.RitualDone();
+	const FString Mn = C->FamilyName(Fam);
+	H->AddMessage(FString::Printf(TEXT("Magic Spin : %s (%s)%s"), *Mn, UTF8_TO_TCHAR(velorne::SpinRules::TierName(Tier)), bForced ? TEXT(" — garantie Épique") : TEXT("")), 6.f);
+	H->AddMessage(FString::Printf(TEXT("Compétences de %s équipées (touches 1 à 0)."), *Mn), 5.f);
+	H->AddMessage(TEXT("Objectif : ") + FString(UTF8_TO_TCHAR(Intro.Objective().c_str())), 5.f);
+	N->ShowDialog(Name, FString::Printf(TEXT("Ta magie innée : %s (%s).\n\n%s Ta magie grandira avec toi ; un jour, d'autres affinités pourront s'y ajouter, mais celle-ci restera ton essence."),
+		*Mn, UTF8_TO_TCHAR(velorne::SpinRules::TierName(Tier)), *C->FamilyDescription(Fam)), {TPair<FString, TFunction<void()>>(TEXT("Continuer"), nullptr)});
+}
+
+void AVelorneMonde::ClearTrial()
+{
+	for (TWeakObjectPtr<AVelorneDummy>& D : TrialDummies) if (D.IsValid()) D->Destroy();
+	TrialDummies.Reset(); TrialSeenDead.Reset();
+}
+
+void AVelorneMonde::StartTrial()
+{
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!H || Intro.TrialActive || Intro.HasStyle()) return;
+	Intro.StartTrial();
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) C->EquipStyle(TEXT("epee"));
+	FVector Base = H->GetActorLocation();
+	for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It) if (It->NpcKey == TEXT("kaelen")) Base = It->GetActorLocation();
+	ClearTrial();
+	for (int32 k = 0; k < 3; ++k)
+	{
+		FVector At = Base + FVector(-300.f, (k - 1) * 250.f, 0.f);
+		float Z = At.Z; if (GroundZ(At, Z)) At.Z = Z + 100.f;
+		AVelorneDummy* D = GetWorld()->SpawnActorDeferred<AVelorneDummy>(AVelorneDummy::StaticClass(), FTransform(At));
+		if (!D) continue;
+		D->EnemyId = TEXT("dummy"); D->SetDisplayName(TEXT("Mannequin d'entraînement")); D->RespawnSeconds = 3.f;
+		D->FinishSpawning(FTransform(At));
+		TrialDummies.Add(D);
+	}
+	H->AddMessage(TEXT("Initiation : détruis trois mannequins avec le style Épée."), 4.f);
+}
+
+void AVelorneMonde::UpdateIntro(float)
+{
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!H) return;
+	// arrivée au Cercle des Arcanes (près d'Orvael)
+	if (Intro.Accepted && Intro.Step == 1)
+		for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
+			if (It->NpcKey == TEXT("orvael") && FVector::Dist2D(It->GetActorLocation(), H->GetActorLocation()) < 700.f)
+			{ Intro.NearCircle(); H->AddMessage(TEXT("Objectif : ") + FString(UTF8_TO_TCHAR(Intro.Objective().c_str())), 4.f); break; }
+	if (!Intro.TrialActive) return;
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	for (int32 i = 0; i < TrialDummies.Num(); ++i)
+	{
+		AVelorneDummy* D = TrialDummies[i].Get();
+		if (!D) continue;
+		if (D->DeadTime < 0.f) { TrialSeenDead.Remove(i); continue; }
+		if (TrialSeenDead.Contains(i)) continue;
+		TrialSeenDead.Add(i);
+		const bool bSword = C && C->CurrentStyleId() == TEXT("epee");
+		if (!bSword) { H->AddMessage(TEXT("Ce mannequin ne compte pas : utilise le style Épée."), 3.f); continue; }
+		if (Intro.DummyDestroyed(true))
+		{
+			D->RespawnSeconds = -1.f;
+			H->AddMessage(Intro.TrialLeft == 0 ? TEXT("Objectif : Retourner voir Kaelen") : *FString::Printf(TEXT("Mannequins : %d/3"), 3 - Intro.TrialLeft), 3.f);
+		}
+	}
+}
+
+// ---------------------------------------------------------------- vie de Brumeval (B-04) : objets, secrets, évolution
+
+bool AVelorneMonde::LifeAction()
+{
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!H || !Life.Data.IsObject()) return false;
+	const FVector P = H->GetActorLocation();
+	const double Lx = P.X / 100.0 - Life.Data.Get("OX").ToFloat(), Lz = P.Y / 100.0 - Life.Data.Get("OZ").ToFloat();
+	if (Lx * Lx + Lz * Lz > 90.0 * 90.0) return false;
+	const std::string Id = Life.Nearest(Lx, Lz);
+	if (Id.empty()) return false;
+	SayLines(Life.Act(Id, Hour), 0);
+	return true;
+}
+
+void AVelorneMonde::SayLines(const velorne::BruLife::Say& S, int32 I)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H || S.Lines.empty()) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	const FString Line = UTF8_TO_TCHAR(S.Lines[static_cast<size_t>(FMath::Clamp(I, 0, static_cast<int32>(S.Lines.size()) - 1))].c_str());
+	const bool bLast = I >= static_cast<int32>(S.Lines.size()) - 1;
+	if (!bLast) { N->ShowDialog(TEXT("Brumeval"), Line, {FOpt(TEXT("Suite"), [this, S, I]() { SayLines(S, I + 1); })}); return; }
+	// fin des répliques : énigme des livres, secret, suite de l'histoire, évolution du village
+	auto Finish = [this, S, H]() {
+		const std::string M = Life.Discover(S.Discover, Day + Hour / 24.0);
+		if (!M.empty()) H->AddMessage(UTF8_TO_TCHAR(M.c_str()), 5.f);
+		for (const std::string& E : Life.CheckEvolution(Day + Hour / 24.0)) H->AddMessage(UTF8_TO_TCHAR(E.c_str()), 4.f);
+		if (!S.Then.empty()) { velorne::BruLife::Say T; for (const velorne::Json& L : Life.Data.Get("text").Get(S.Then).Items()) T.Lines.push_back(L.Str()); SayLines(T, 0); }
+	};
+	if (S.Book && S.Choices.empty()) { N->ShowDialog(TEXT("Brumeval"), Line, {FOpt(TEXT("Suite"), [this, S]() { SayLines(Life.Book(S.BookStep, -1), 0); })}); return; }
+	if (S.Book)
+	{
+		TArray<FOpt> Opts;
+		for (int32 k = 0; k < static_cast<int32>(S.Choices.size()); ++k)
+			Opts.Add(FOpt(UTF8_TO_TCHAR(S.Choices[static_cast<size_t>(k)].c_str()), [this, S, k]() { SayLines(Life.Book(S.BookStep, k), 0); }));
+		N->ShowDialog(TEXT("Brumeval"), Line, Opts);
+		return;
+	}
+	N->ShowDialog(TEXT("Brumeval"), Line, {FOpt(TEXT("Fermer"), Finish)});
 }

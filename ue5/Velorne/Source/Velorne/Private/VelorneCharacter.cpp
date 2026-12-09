@@ -452,7 +452,8 @@ void AVelorneCharacter::CastSlot(int32 Slot)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	if (!Combat || !Hero.CanAct() || DialogOpen()) return;
-	const FString Id = FString::Printf(TEXT("F%d"), FMath::Clamp(Slot, 1, 10));   // famille Feu (les autres familles viendront avec le grimoire)
+	const int32 Si = FMath::Clamp(Slot, 1, 10);
+	const FString Id = MagicSlots.IsValidIndex(Si - 1) ? MagicSlots[Si - 1] : FString::Printf(TEXT("F%d"), Si);   // magie innée, sinon Feu (avant le rituel)
 	AVelorneDummy* T = LockTarget ? LockTarget : FindAimTarget(1800.f);
 	const FVector Point = T ? T->GetActorLocation() : GetActorLocation() + FRotator(0.f, FMath::RadiansToDegrees(AimYaw()), 0.f).Vector() * 600.f;
 	const FString Refus = Combat->CastSkill(Id, GetActorLocation(), T ? T->CombatIndex : INDEX_NONE, Point, AimYaw());
@@ -475,13 +476,25 @@ void AVelorneCharacter::SpellSelect(const FInputActionValue& Value)
 
 void AVelorneCharacter::MagicSpin(const FInputActionValue&)
 {
-	velorne::SpinRules Rules;   // taux canon 5/25/35/25/10, garantie au 5e tirage, double magie 0,5 %
-	velorne::XorShiftRandom Rng(++SpinSeed * 0x9E3779B97F4A7C15ull);
+	// comme jeu3d et Godot : le Magic Spin est un rituel, accompli une seule fois par Orvael au Cercle des Arcanes
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (Magic.IsEmpty()) { AddMessage(TEXT("Seul le Maître Mage Orvael peut éveiller ta magie (Cercle des Arcanes, à l'est du village)."), 5.f); return; }
+	AddMessage(FString::Printf(TEXT("Ta magie innée : %s (%s)."), C ? *C->FamilyName(Magic) : *Magic, UTF8_TO_TCHAR(velorne::SpinRules::TierName(MagicTier))), 5.f);
+}
+
+int32 AVelorneCharacter::RitualSpin(bool& bForced)
+{
+	velorne::SpinRules Rules;   // taux canon 5/25/35/25/10, garantie au 5e tirage
+	velorne::XorShiftRandom Rng((++SpinSeed + static_cast<uint64>(FDateTime::Now().GetTicks())) * 0x9E3779B97F4A7C15ull);
 	const velorne::SpinResult R = Rules.Spin(Rng, SpinsSinceEpic);
-	SpinsSinceEpic = R.Since;
-	FString Msg = FString::Printf(TEXT("Magic Spin : %s%s"), UTF8_TO_TCHAR(velorne::SpinRules::TierName(R.Tier)), R.Forced ? TEXT(" (garantie)") : TEXT(""));
-	if (R.Double) Msg += FString::Printf(TEXT(" + double magie : %s"), UTF8_TO_TCHAR(velorne::SpinRules::TierName(R.Tier2)));
-	AddMessage(Msg, 6.f);
+	SpinsSinceEpic = R.Since; bForced = R.Forced;
+	return R.Tier;
+}
+
+void AVelorneCharacter::SetMagic(const FString& Family, int32 Tier)
+{
+	Magic = Family; MagicTier = Tier; MagicSlots.Reset();
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) MagicSlots = C->LoadoutIds(Family);
 }
 
 // ---------------------------------------------------------------- état du héros (Phase 1 Godot)
@@ -659,6 +672,7 @@ bool AVelorneCharacter::SaveGame()
 	S.Date = TCHAR_TO_UTF8(*FDateTime::Now().ToString(TEXT("%Y-%m-%d %H:%M:%S")));
 	S.Extra = SaveExtra;
 	if (Monde) { S.Extra.Set("heure", static_cast<double>(Monde->Hour)); S.Extra.Set("monde", Monde->SaveSystems()); }
+	S.Extra.Set("magie", std::string(TCHAR_TO_UTF8(*Magic))); S.Extra.Set("magie_rang", MagicTier); S.Extra.Set("spin_pity", SpinsSinceEpic);
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -684,6 +698,8 @@ bool AVelorneCharacter::LoadGame()
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
 	if (Monde && S.Extra.Has("monde")) Monde->LoadSystems(S.Extra.Get("monde"));
+	SpinsSinceEpic = static_cast<int32>(S.Extra.Get("spin_pity").ToInt());
+	if (S.Extra.Has("magie") && !S.Extra.Get("magie").Str().empty()) SetMagic(UTF8_TO_TCHAR(S.Extra.Get("magie").Str().c_str()), static_cast<int32>(S.Extra.Get("magie_rang").ToInt())); else { Magic.Reset(); MagicTier = 0; MagicSlots.Reset(); }
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		if (S.Extra.Has("narr")) N->LoadFromString(UTF8_TO_TCHAR(S.Extra.Get("narr").Dump().c_str()));
@@ -700,6 +716,8 @@ void AVelorneCharacter::NewGame()
 	IFileManager::Get().Delete(*SavePath());
 	Hero = velorne::HeroState();
 	SaveExtra = velorne::Json::MakeObject();
+	Magic.Reset(); MagicTier = 0; MagicSlots.Reset(); SpinsSinceEpic = 0;
+	if (Monde) Monde->LoadSystems(velorne::Json::MakeObject());
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) { N->LoadFromString(TEXT("{}")); N->Inventory.Empty(); }
 	PlaceAtStart();
 	RespawnHero();
@@ -764,6 +782,7 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 	if (!S) return;
 	if (S->IsDialogOpen()) { if (S->DialogOptions().Num() == 1) S->Choose(0); return; }   // Entrée : continuer
 	if (Hero.Dead()) return;
+	if (Monde && Monde->LifeAction()) return;    // Brumeval : objets à examiner, secrets
 	if (Monde && Monde->OceanAction()) return;   // bateau, plongée, récompenses sous-marines
 	if (Monde && Monde->MineAction()) return;   // entrée et sortie des mines
 	if (Monde && Monde->SwampAction()) return;   // perche : se dégager de la boue

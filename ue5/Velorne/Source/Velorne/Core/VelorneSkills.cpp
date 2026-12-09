@@ -35,6 +35,7 @@ void SkillLibrary::LoadJson(const Json& comp, const Json& fam) {
 	}
 	for (const Json& r : fam.Items()) {
 		FamilyDef f; f.Id = r.Get("id").Str(); f.Element = r.Get("element").Str(); f.Tier = static_cast<int>(r.GetOr("tier", 1).ToInt());
+		f.DisplayName = r.GetOr("display_name", Json(f.Id)).Str(); f.Description = r.Get("description").Str();
 		for (const Json& k : r.Get("skills").Items()) f.Skills.push_back(k.Str());
 		Families[f.Id] = f;
 	}

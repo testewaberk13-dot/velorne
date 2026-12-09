@@ -141,6 +141,13 @@ public:
 	/** Entrée de déplacement redirigée vers le bateau (poussée, gouvernail). */
 	FVector2D BoatInput = FVector2D::ZeroVector;
 	bool IsAscendHeld() const { return bAscendHeld; }
+	/** Magie innée (vide avant le rituel d'Orvael), rareté (1 à 5) et ses 10 compétences (touches 1 à 0). */
+	FString Magic;
+	int32 MagicTier = 0;
+	TArray<FString> MagicSlots;
+	void SetMagic(const FString& Family, int32 Tier);
+	/** Magic Spin réel (taux du canon, garantie Épique au 5e tirage) : renvoie la rareté tirée. */
+	int32 RitualSpin(bool& bForced);
 	bool IsDescendHeld() const { return bDescendHeld; }
 	/** Multiplicateur de vitesse du terrain (boue, eau peu profonde, tourbière) posé par le monde. */
 	float TerrainSpeed = 1.f;
