@@ -32,7 +32,8 @@ public:
 	/** Vrai tant que les objets de la région se construisent progressivement. */
 	bool IsBuilding() const { return bGroupsPending; }
 	/** Secondes depuis le début de la construction progressive (très grand si terminée). */
-	float BuildAge() const { return bGroupsPending ? GroupElapsed : 1.0e9f; }
+	/** Temps depuis le début de la construction (très grand si finie). Ultra léger : « en construction » tant que le décor ou ses matériaux arrivent. */
+	float BuildAge() const;
 	/** Hauteur du sol (cm) au point donné (cm). */
 	float GroundZ(const FVector& At) const;
 	virtual void Destroyed() override;

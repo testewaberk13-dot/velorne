@@ -1,4 +1,5 @@
 ﻿#include "VelorneMonde.h"
+#include "VelorneGpu.h"
 #include "VelorneRegionActor.h"
 #include "VelorneJsonFiles.h"
 #include "Engine/World.h"
@@ -65,14 +66,25 @@ void AVelorneMonde::BeginPlay()
 		// brouillard), et tient 30 images/s sans lui, village affiché. Carte Intel intégrée : ciel simple dès le départ.
 		// Une carte puissante garde le ciel complet ; -VelorneCielComplet le force partout.
 		const FString Gpu = FPlatformMisc::GetPrimaryGPUBrand();
-		if (Gpu.Contains(TEXT("Intel")) && (Gpu.Contains(TEXT("HD Graphics")) || Gpu.Contains(TEXT("UHD Graphics"))))
+		if (VelorneGpu::UltraLight())
 		{
+			// profil ultra léger (demande du créateur : « alléger de 90 % s'il le faut » pour ce portable)
+			static const TCHAR* const Light[][2] = {
+				{TEXT("r.ViewDistanceScale"), TEXT("0.5")}, {TEXT("r.StaticMeshLODDistanceScale"), TEXT("3")}, {TEXT("r.ShadowQuality"), TEXT("0")},
+				{TEXT("r.Shadow.CSM.MaxCascades"), TEXT("0")}, {TEXT("r.DistanceFieldShadowing"), TEXT("0")}, {TEXT("r.Tonemapper.Quality"), TEXT("0")},
+				{TEXT("r.PostProcessAAQuality"), TEXT("0")}, {TEXT("r.AntiAliasingMethod"), TEXT("0")}, {TEXT("r.LightFunctionQuality"), TEXT("0")},
+				{TEXT("r.MaterialQualityLevel"), TEXT("0")}, {TEXT("r.SceneColorFringeQuality"), TEXT("0")}, {TEXT("r.EyeAdaptationQuality"), TEXT("0")},
+				{TEXT("r.Streaming.PoolSize"), TEXT("300")}, {TEXT("r.SkeletalMeshLODBias"), TEXT("2")}, {TEXT("r.ParticleLightQuality"), TEXT("0")},
+			};
+			for (const auto& L : Light)
+				if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(L[0])) V->Set(L[1], ECVF_SetByCode);
+			LoadMargin = FMath::Min(LoadMargin, 12.f);   // région voisine chargée seulement tout près de la frontière
 			// 09/12 15 h 39 : le plantage revient au hasard (pendant un combat) même sans le ciel : la carte est à bout.
 			// On allège aussi chaque image : résolution interne 50 %, sans ombre du soleil (étape 2).
 			GovLevel = 2;
 			ApplyGovStep(1);
 			ApplyGovStep(2);
-			UE_LOG(LogVelorneMonde, Warning, TEXT("Carte graphique intégrée (%s) : ciel simple, résolution 50 %%, sans ombre du soleil"), *Gpu);
+			UE_LOG(LogVelorneMonde, Warning, TEXT("Carte graphique intégrée (%s) : profil ultra léger (ciel simple, résolution 50 %%, sans ombres, décor réduit)"), *Gpu);
 		}
 	}
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("monde"));

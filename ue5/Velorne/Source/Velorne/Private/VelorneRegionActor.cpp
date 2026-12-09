@@ -1,4 +1,5 @@
 ﻿#include "VelorneRegionActor.h"
+#include "VelorneGpu.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/Parse.h"
 #include "Misc/CommandLine.h"
@@ -154,8 +155,9 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 	GroupWait -= DeltaSeconds;
 	if (GroupWait > 0.f) return;
 	const LoadBudget::Pace Pc = LoadBudget::PaceAt(GroupElapsed);
-	GroupWait = Pc.Wait;
-	const int32 RgStepGroups = Pc.Groups;
+	const bool bLight = VelorneGpu::UltraLight();
+	GroupWait = bLight ? FMath::Max(0.15f, Pc.Wait * 2.5f) : Pc.Wait;   // ultra léger : un groupe à la fois, plus espacés
+	const int32 RgStepGroups = bLight ? 1 : Pc.Groups;
 	int32 Made = 0;
 	while (NextGroup < static_cast<int32>(Data->Groups.size()) && Made < RgStepGroups)
 	{
@@ -178,7 +180,8 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 #endif
 		++NextGroup;
 		const float Rad = Mesh->GetBounds().SphereRadius;
-		const float Cull = LoadBudget::CullFor(Rad, GroupCull);   // les petits objets disparaissent plus près
+		float Cull = LoadBudget::CullFor(Rad, GroupCull);   // les petits objets disparaissent plus près
+		if (bLight) Cull = Rad < 60.f ? FMath::Min(Cull, 900.f) : (Rad < 250.f ? FMath::Min(Cull, 1800.f) : FMath::Min(Cull, 4000.f));
 		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
 		H->SetupAttachment(RootComponent);
 		H->SetStaticMesh(Mesh);
@@ -192,7 +195,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		if (DegradeLevel >= 3) H->SetCullDistances(0, 1200);
 		if (DegradeLevel >= 4) H->SetVisibility(false);
 		const int32 Total = static_cast<int32>(G.Items.size());
-		const int32 Stride = LoadBudget::Stride(Total);
+		const int32 Stride = bLight ? FMath::Max(LoadBudget::Stride(Total), (Total + 299) / 300) : LoadBudget::Stride(Total);   // ultra léger : 300 objets par maillage au plus
 		TArray<FTransform> Xf; Xf.Reserve(Total / Stride + 1);
 		for (int32 k = 0; k < Total; k += Stride)
 		{
@@ -517,11 +520,7 @@ void AVelorneRegionActor::Tick(float DeltaSeconds)
 void AVelorneRegionActor::DeferMaterials(UMeshComponent* Comp)
 {
 	if (!Comp) return;
-	static const bool bIntegrated = [] {
-		const FString Gpu = FPlatformMisc::GetPrimaryGPUBrand();
-		return Gpu.Contains(TEXT("Intel")) && (Gpu.Contains(TEXT("HD Graphics")) || Gpu.Contains(TEXT("UHD Graphics")));
-	}();
-	if (!bIntegrated || FParse::Param(FCommandLine::Get(), TEXT("VelorneCielComplet"))) return;
+	if (!VelorneGpu::UltraLight()) return;
 	UMaterialInterface* Plain = UMaterial::GetDefaultMaterial(MD_Surface);   // toujours prêt, partagé par tous
 	for (int32 i = 0; i < Comp->GetNumMaterials(); ++i)
 	{
@@ -536,9 +535,10 @@ void AVelorneRegionActor::DeferMaterials(UMeshComponent* Comp)
 
 void AVelorneRegionActor::RestoreMaterialsStep(float DeltaSeconds)
 {
+	if (bGroupsPending) return;   // d'abord tous les objets (en matériau simple), ensuite seulement les vrais matériaux
 	MaterialWait -= DeltaSeconds;
 	if (MaterialWait > 0.f) return;
-	MaterialWait = 0.2f;   // cinq matériaux par seconde : le pilote les prépare un à un
+	MaterialWait = 0.4f;   // deux à trois matériaux par seconde : le pilote les prépare un à un
 	while (PendingMaterialNext < PendingMaterials.Num())
 	{
 		const FPendingMaterial& P = PendingMaterials[PendingMaterialNext++];
@@ -549,4 +549,10 @@ void AVelorneRegionActor::RestoreMaterialsStep(float DeltaSeconds)
 		UE_LOG(LogTemp, Log, TEXT("Vélorne : %d matériaux rendus un par un (carte intégrée)"), PendingMaterials.Num());
 		PendingMaterials.Empty(); PendingMaterialNext = 0;
 	}
+}
+
+float AVelorneRegionActor::BuildAge() const
+{
+	if (VelorneGpu::UltraLight()) return (bGroupsPending || PendingMaterialNext < PendingMaterials.Num()) ? FMath::Min(GroupElapsed, 14.f) : 1.0e9f;
+	return bGroupsPending ? GroupElapsed : 1.0e9f;
 }
