@@ -6,7 +6,7 @@
 #include "VelorneCombatSubsystem.generated.h"
 
 struct FVelorneCombatState;   // contient velorne::CombatWorld (défini dans le .cpp)
-namespace velorne { class Arsenal; struct HeroState; struct ArsContext; }
+namespace velorne { class Arsenal; struct HeroState; struct ArsContext; struct AirEnemyRules; struct AirBossRules; struct AirCoordinator; struct TrajShot; }
 
 UCLASS()
 class VELORNE_API UVelorneCombatSubsystem : public UWorldSubsystem
@@ -85,6 +85,18 @@ public:
 	/** Mannequin d'entraînement (maîtrise réduite) ; ennemi qui arme une attaque (interception). */
 	void SetTargetHarmless(int32 Target, bool bHarmless);
 	void SetTargetWinding(int32 Target, bool bWinding);
+
+	// ---- Combat aérien V1.0 (deuxième partie) : trajectoires d'énergie, ennemis volants, phases aériennes des boss
+	/** Le héros vole (trajectoires aériennes, effets centrés sur lui en 3D) ; hauteur de son centre et du sol (cm). */
+	void SetCasterAir(bool bAirborne, float CenterZ, float FloorZ);
+	/** Hauteur d'une cible au-dessus du sol (cm) : les effets posés au sol n'atteignent pas une cible volant haut. */
+	void SetTargetAltitude(int32 Target, float AltitudeCm);
+	/** Projectiles des sorts à trajectoire : position actuelle et position précédente (cm), pour dessiner les traînées. */
+	void GetTrajectoryTrails(TArray<FVector>& Heads, TArray<FVector>& Tails) const;
+	const velorne::AirEnemyRules* GetAirEnemyRules() const;
+	const velorne::AirBossRules* GetAirBossRules() const;
+	/** Jetons d'assaut partagés par les volants de ce monde (essaim : assauts simultanés limités). */
+	velorne::AirCoordinator* GetAirCoordinator() const;
 
 private:
 	TSharedPtr<FVelorneCombatState> State;

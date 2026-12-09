@@ -131,7 +131,12 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 {
 	// Démarrage très lent : un groupe toutes les 0,4 s, puis de plus en plus vite (≈ 1 groupe par image après 40 s).
 	GroupElapsed += DeltaSeconds;
-	if (PendingObjects && GroupElapsed > 2.5f)   // le village (maillage lourd) : seul, 2,5 s après le sol
+#if WITH_EDITOR
+	const bool bVillageReady = PendingObjects && !PendingObjects->IsCompiling();   // pas d'image bloquée pendant sa préparation
+#else
+	const bool bVillageReady = PendingObjects != nullptr;
+#endif
+	if (bVillageReady && GroupElapsed > 2.5f)   // le village (maillage lourd) : seul, 2,5 s après le sol
 	{
 		UStaticMeshComponent* O = NewObject<UStaticMeshComponent>(this, TEXT("Decors"));
 		O->SetupAttachment(RootComponent); O->SetStaticMesh(PendingObjects); O->SetCollisionEnabled(ECollisionEnabled::NoCollision); O->SetCastShadow(false); O->RegisterComponent();
@@ -149,10 +154,24 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 	int32 Made = 0;
 	while (NextGroup < static_cast<int32>(Data->Groups.size()) && Made < RgStepGroups)
 	{
-		const InstanceGroup& G = Data->Groups[NextGroup++];
+		const InstanceGroup& G = Data->Groups[NextGroup];
 		const FString* Path = GroupManifest.Find(UTF8_TO_TCHAR(G.Mesh.c_str()));
 		UStaticMesh* Mesh = Path ? LoadObject<UStaticMesh>(nullptr, **Path) : nullptr;
-		if (!Mesh) { ++GroupsMissing; continue; }
+		if (!Mesh) { ++NextGroup; ++GroupsMissing; continue; }
+#if WITH_EDITOR
+		// jeu lancé sans cuisson : le maillage se prépare en arrière-plan. L'attacher maintenant bloquait l'image
+		// (« Waiting on static mesh … being ready », images de 400 ms juste avant le plantage) : on attend sans bloquer,
+		// et on lance déjà la préparation des deux groupes suivants.
+		if (Mesh->IsCompiling())
+		{
+			for (int32 Ahead = 1; Ahead <= 2 && NextGroup + Ahead < static_cast<int32>(Data->Groups.size()); ++Ahead)
+				if (const FString* P2 = GroupManifest.Find(UTF8_TO_TCHAR(Data->Groups[NextGroup + Ahead].Mesh.c_str()))) LoadObject<UStaticMesh>(nullptr, **P2);
+			GroupWait = FMath::Max(GroupWait, 0.1f);
+			++MeshWaits;
+			break;
+		}
+#endif
+		++NextGroup;
 		const float Rad = Mesh->GetBounds().SphereRadius;
 		const float Cull = LoadBudget::CullFor(Rad, GroupCull);   // les petits objets disparaissent plus près
 		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
@@ -187,6 +206,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 	{
 		bGroupsPending = false;
 		if (Flyers.Num() == 0) SetActorTickEnabled(false);
+		if (MeshWaits > 0) UE_LOG(LogTemp, Log, TEXT("Vélorne : région %s, %d attentes de maillages en préparation (sans bloquer l'image)"), UTF8_TO_TCHAR(Data->Id.c_str()), MeshWaits);
 		if (GroupsMissing > 0) UE_LOG(LogTemp, Warning, TEXT("Vélorne : région %s, %d objets non importés (lancer Outils/importer_monde.bat)"), UTF8_TO_TCHAR(Data->Id.c_str()), GroupsMissing);
 	}
 }

@@ -8,7 +8,7 @@ C=../Velorne/Source/Velorne/Core
 F="-std=c++17 -O2 -Wall -Wextra -Wshadow"
 g++ $F -o test_regles test_regles.cpp $C/VelorneSpin.cpp $C/VelorneCombat.cpp $C/VelorneHeroHit.cpp && ./test_regles
 g++ $F -o test_narratif test_narratif.cpp $C/VelorneJson.cpp $C/VelorneNarrative.cpp && ./test_narratif
-g++ $F -o test_magies test_magies.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_magies
+g++ $F -o test_magies test_magies.cpp $C/VelorneSkills.cpp $C/VelorneTrajectory.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_magies
 g++ $F -o test_armes test_armes.cpp $C/VelorneWeapons.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_armes
 g++ $F -o test_apparence test_apparence.cpp $C/VelorneAppearance.cpp $C/VelorneJson.cpp && ./test_apparence
 g++ $F -o test_boss test_boss.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_boss
@@ -34,3 +34,4 @@ g++ $F -o test_arsenal test_arsenal.cpp $C/VelorneArsenal.cpp $C/VelorneHero.cpp
 g++ -std=c++17 -O1 -Wall -Wextra -Wshadow -o test_arsenal_stress test_arsenal_stress.cpp $C/VelorneArsenal.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_arsenal_stress
 g++ $F -o test_nyx test_nyx.cpp $C/VelorneNyx.cpp $C/VelorneJson.cpp && ./test_nyx
 g++ $F -o test_aerien test_aerien.cpp $C/VelorneAerial.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_aerien
+g++ $F -o test_air_combat test_air_combat.cpp $C/VelorneTrajectory.cpp $C/VelorneAirEnemy.cpp $C/VelorneAirBoss.cpp $C/VelorneBoss.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_air_combat

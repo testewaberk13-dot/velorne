@@ -6,6 +6,9 @@
 #include "VelorneArsenal.h"
 #include "VelorneHero.h"
 #include "VelorneProgression.h"
+#include "VelorneTrajectory.h"
+#include "VelorneAirEnemy.h"
+#include "VelorneAirBoss.h"
 #include "VelorneJsonFiles.h"
 #include "Misc/Paths.h"
 #include "Misc/DateTime.h"
@@ -23,6 +26,11 @@ struct FVelorneCombatState
 	velorne::WeaponSystem Weapons;
 	velorne::Arsenal Arsenal;
 	bool bArsenal = false;
+	velorne::TrajectoryRules Trajectories;
+	velorne::AirEnemyRules AirEnemies;
+	velorne::AirBossRules AirBosses;
+	velorne::AirCoordinator AirCoord;
+	bool bAirEnemies = false, bAirBosses = false;
 	TMap<int32, int32> LogRead;   // cible → nombre d'entrées de journal déjà lues
 	FVelorneCombatState() { World.Rng = &Rng; }
 };
@@ -44,6 +52,20 @@ void UVelorneCombatSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 		std::string Err;
 		if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("arsenal.json")), Ars) && State->Arsenal.LoadJson(Ars, &Err)) { State->bArsenal = true; State->Arsenal.Equip("epee"); }
 		else UE_LOG(LogVelorneCombat, Warning, TEXT("Arsenal : arsenal.json illisible (%s) — règles d'armes d'avant"), UTF8_TO_TCHAR(Err.c_str()));
+	}
+	{
+		// combat aérien V1.0 : fichiers absents ou illisibles → comportement d'avant (aucune trajectoire, volants au sol)
+		velorne::Json Tj, Ae, Ab; std::string Err;
+		if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("trajectoires.json")), Tj) && State->Trajectories.LoadJson(Tj, &Err)) State->World.Trajectories = &State->Trajectories;
+		else UE_LOG(LogVelorneCombat, Warning, TEXT("Trajectoires : trajectoires.json illisible (%s) — sorts d'avant en vol"), UTF8_TO_TCHAR(Err.c_str()));
+		Err.clear();
+		if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("aerien_ennemis.json")), Ae) && State->AirEnemies.LoadJson(Ae, &Err)) { State->bAirEnemies = true; State->AirCoord.MaxAttackers = State->AirEnemies.MaxAttackers; }
+		else UE_LOG(LogVelorneCombat, Warning, TEXT("Volants : aerien_ennemis.json illisible (%s)"), UTF8_TO_TCHAR(Err.c_str()));
+		Err.clear();
+		if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("boss_aerien.json")), Ab) && State->AirBosses.LoadJson(Ab, &Err)) State->bAirBosses = true;
+		else UE_LOG(LogVelorneCombat, Warning, TEXT("Boss aériens : boss_aerien.json illisible (%s)"), UTF8_TO_TCHAR(Err.c_str()));
+		UE_LOG(LogVelorneCombat, Log, TEXT("Combat aérien : %d trajectoires, %d rôles de volants, %d boss à phases aériennes"),
+			static_cast<int32>(State->Trajectories.Specs.size()), static_cast<int32>(State->AirEnemies.Roles.size()), static_cast<int32>(State->AirBosses.Bosses.size()));
 	}
 	velorne::FireSkills::Install(State->World, State->Skills.Find("F8"), State->Skills.Find("F9"));
 	UE_LOG(LogVelorneCombat, Log, TEXT("Combat : %d compétences, %d familles, %d styles d'armes, arsenal %s (%d familles)"),
@@ -207,7 +229,7 @@ TArray<FVector> UVelorneCombatSubsystem::GetProjectiles(float Z) const
 {
 	TArray<FVector> Out;
 	for (const auto& S : State->World.Spells)
-		if (S && !S->Dead) Out.Add(FVector(S->Pos.X * 100.0, S->Pos.Y * 100.0, Z));
+		if (S && !S->Dead && !S->IsTrajectory()) Out.Add(FVector(S->Pos.X * 100.0, S->Pos.Y * 100.0, Z));   // trajectoires : traînées 3D à part
 	return Out;
 }
 
@@ -284,3 +306,34 @@ float UVelorneCombatSubsystem::ParryWindow() const
 	if (ArsenalEquipped()) return static_cast<float>(State->Arsenal.PerfectWindow());
 	return State->Weapons.Styles.empty() ? 0.2f : static_cast<float>(State->Weapons.ParryWindow());
 }
+
+void UVelorneCombatSubsystem::SetCasterAir(bool bAirborne, float CenterZ, float FloorZ)
+{
+	if (!State) return;
+	velorne::CombatCaster& C = State->World.Caster;
+	C.Airborne = bAirborne; C.Z = CenterZ / 100.0; C.FloorZ = FloorZ / 100.0;
+}
+
+void UVelorneCombatSubsystem::SetTargetAltitude(int32 Target, float AltitudeCm)
+{
+	if (State && Target >= 0 && Target < static_cast<int32>(State->World.Targets.size())) State->World.Targets[Target].Alt = AltitudeCm / 100.0;
+}
+
+void UVelorneCombatSubsystem::GetTrajectoryTrails(TArray<FVector>& Heads, TArray<FVector>& Tails) const
+{
+	Heads.Reset(); Tails.Reset();
+	if (!State) return;
+	for (const auto& S : State->World.Spells)
+		if (S && S->IsTrajectory())
+			for (const velorne::TrajShot& Sh : static_cast<const velorne::TrajSpell*>(S.get())->Shots)
+				if (!Sh.Done)
+				{
+					Heads.Add(FVector(Sh.Pos.X, Sh.Pos.Y, Sh.Pos.Z) * 100.0);
+					const velorne::Vec3 Back = Sh.Pos - Sh.Vel.Normalized() * 0.9;   // traînée de 90 cm derrière la tête
+					Tails.Add(FVector(Back.X, Back.Y, Back.Z) * 100.0);
+				}
+}
+
+const velorne::AirEnemyRules* UVelorneCombatSubsystem::GetAirEnemyRules() const { return (State && State->bAirEnemies) ? &State->AirEnemies : nullptr; }
+const velorne::AirBossRules* UVelorneCombatSubsystem::GetAirBossRules() const { return (State && State->bAirBosses) ? &State->AirBosses : nullptr; }
+velorne::AirCoordinator* UVelorneCombatSubsystem::GetAirCoordinator() const { return State ? &State->AirCoord : nullptr; }

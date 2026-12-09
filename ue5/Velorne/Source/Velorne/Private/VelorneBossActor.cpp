@@ -85,7 +85,12 @@ void AVelorneBoss::BeginPlay()
 	Brain = MakeUnique<boss::Cerveau>(*Def, *Random);
 	// Arène provisoire : point fixe de l'ombre par phase, et quatre bornes à 8 m.
 	Brain->PlacerArene(Vec2{0, 0}, {Vec2{-4, 4}, Vec2{-4, -4}}, {Vec2{8, 0}, Vec2{-8, 0}, Vec2{0, 8}, Vec2{0, -8}});
+	if (UVelorneCombatSubsystem* Cs = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+		if (const velorne::AirBossRules* AB = Cs->GetAirBossRules())
+			if (const velorne::AirBossDef* AD = AB->Find(TCHAR_TO_UTF8(*BossFile))) { AirLayer.Setup(*AD); bAirLayer = true; }
 	Brain->SurToucheJoueur = [this](const boss::VolumeActif& V) {
+		// boss à phases aériennes : un volume au sol n'atteint pas un héros haut (le souffle depuis le ciel, si)
+		if (bAirLayer && !AirLayer.VolumesReach(HeroAltitude())) return;
 		++HitsOnHero; LastHit = UTF8_TO_TCHAR(V.Pattern.c_str());
 		// dégâts réels sur le héros : dégâts de la fiche × multiplicateur du temps, règle des couleurs (esquive, parade, garde)
 		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
@@ -111,9 +116,41 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	if (Hero) View.Pos = HeroPos;
 	Brain->Avancer(DeltaSeconds, View);
 
-	const float Z = ArenaOrigin.Z;
-	SetActorLocation(ToWorld(Brain->Position(), ArenaOrigin, Z));
+	float Z = ArenaOrigin.Z;
+	Vec2 BodyPos = Brain->Position();
+	if (bAirLayer)
+	{
+		AVelorneCharacter* HC = Cast<AVelorneCharacter>(Hero);
+		const velorne::AirBossLayer::Out AO = AirLayer.Step(DeltaSeconds, Brain->Phase(), Brain->EtatCourant(), Brain->Position(), HeroPos, HeroAltitude());
+		if (AO.HasPos) AirOffset = FVector2D(AO.Pos.X - BodyPos.X, AO.Pos.Y - BodyPos.Y);
+		else AirOffset *= FMath::Exp(-3.f * DeltaSeconds);   // après la plongée, le corps rejoint le cerveau en douceur
+		BodyPos = BodyPos + Vec2{AirOffset.X, AirOffset.Y};
+		Z += static_cast<float>(AO.Altitude * 100.0);
+		if (HC)
+		{
+			for (const auto& H : AO.Hits)
+			{
+				// plongée : parable (une parade parfaite cloue le boss au sol) ; colonne ascendante : esquivable
+				const bool bDive = H.second == "Plongée";
+				const FString R = HC->ReceiveHit(BaseDamage * H.first, bDive ? TEXT("jaune") : TEXT("bleu"), UTF8_TO_TCHAR(Def->Nom.c_str()));
+				if (bDive && R == TEXT("parade") && AirLayer.OnParry()) HC->AddMessage(TEXT("Contre ! Le dragon est cloué au sol."), 2.5f);
+				++HitsOnHero; LastHit = UTF8_TO_TCHAR(H.second.c_str()); LastHit += TEXT(" : ") + R; LastHitTime = GetWorld()->GetTimeSeconds();
+			}
+			for (const std::string& M : AO.Messages) HC->AddMessage(FString(UTF8_TO_TCHAR(Def->Nom.c_str())) + TEXT(" ") + UTF8_TO_TCHAR(M.c_str()), 2.f);
+		}
+		if (AO.Telegraph)   // annonce sans cercle : trait vertical vers le point d'impact et croix au sol
+		{
+			const FVector At = ToWorld(AO.TelegraphAt, ArenaOrigin, static_cast<float>(ArenaOrigin.Z) - 80.f);
+			const float R = static_cast<float>(AO.TelegraphR * 100.0);
+			const FColor C = AirLayer.M == velorne::AirBossLayer::Mode::DiveWindup ? FColor(255, 210, 40) : FColor(60, 140, 255);
+			DrawDebugLine(GetWorld(), At - FVector(R, 0, 0), At + FVector(R, 0, 0), C, false, -1.f, 0, 4.f);
+			DrawDebugLine(GetWorld(), At - FVector(0, R, 0), At + FVector(0, R, 0), C, false, -1.f, 0, 4.f);
+			DrawDebugLine(GetWorld(), At, At + FVector(0, 0, AirLayer.M == velorne::AirBossLayer::Mode::DiveWindup ? (Z - At.Z) : 900.f), C, false, -1.f, 0, 3.f);
+		}
+	}
+	SetActorLocation(ToWorld(BodyPos, ArenaOrigin, Z));
 	if (Combat && CombatIndex != INDEX_NONE) Combat->SetTargetLocation(CombatIndex, GetActorLocation());   // les coups du héros visent le boss là où il est
+	if (Combat && CombatIndex != INDEX_NONE) Combat->SetTargetAltitude(CombatIndex, bAirLayer ? static_cast<float>(AirLayer.Alt * 100.0) : 0.f);   // en vol : hors d'atteinte des effets au sol
 	const Vec2 Dir = Brain->Direction();
 	SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(Dir.Y, Dir.X)), 0.f));
 
@@ -146,6 +183,7 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 	const FString Pattern = Brain->PatternCourant() ? UTF8_TO_TCHAR(Brain->PatternCourant()->Nom.c_str()) : TEXT("—");
 	FString Label = FString::Printf(TEXT("%s  %.0f / %.0f PV  ·  phase %d  ·  %s  ·  %s"),
 		UTF8_TO_TCHAR(Def->Nom.c_str()), Brain->Pv(), Def->PvMax, Brain->Phase(), UTF8_TO_TCHAR(boss::NomEtat(Brain->EtatCourant())), *Pattern);
+	if (bAirLayer && AirLayer.M != velorne::AirBossLayer::Mode::Ground) Label += FString::Printf(TEXT("  ·  %s"), UTF8_TO_TCHAR(velorne::AirBossLayer::ModeName(AirLayer.M)));
 	if (W->GetTimeSeconds() - LastHitTime < 1.5f) Label += FString::Printf(TEXT("\nTouché par %s  (coups reçus : %d)"), *LastHit, HitsOnHero);
 	DrawDebugString(W, GetActorLocation() + FVector(0, 0, 240 + LabelOffset), Label, nullptr, FColor::White, 0.f, true);
 	if (Brain->EtatCourant() == boss::Etat::Mort && !bBossRewarded)
@@ -155,4 +193,11 @@ void AVelorneBoss::Tick(float DeltaSeconds)
 			HeroChar->Reward(XpReward, FMath::RandRange(GoldMin, FMath::Max(GoldMin, GoldMax)));
 		NotifyKill();
 	}
+}
+
+double AVelorneBoss::HeroAltitude() const
+{
+	// hauteur du héros au-dessus du sol de l'arène (m) : centre du héros moins centre du boss posé au sol
+	const APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
+	return Hero ? FMath::Max(0.0, (Hero->GetActorLocation().Z - ArenaOrigin.Z) / 100.0) : 0.0;
 }

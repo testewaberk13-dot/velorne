@@ -7,6 +7,7 @@
 #include "VelorneBoss.h"
 #include "VelorneRandom.h"
 #include "VelorneDragonArena.h"
+#include "VelorneAirBoss.h"
 #include "VelorneBossActor.generated.h"
 
 UCLASS()
@@ -41,4 +42,9 @@ private:
 	/** Dragons légendaires : ombres, sol brûlant, plongée, courants, paratonnerres, charge statique, vent. */
 	velorne::DragonArena Arena;
 	const void* LastPattern = nullptr;
+	/** Combat aérien V1.0 : phases en vol, plongée, contre, riposte anti-aérienne (boss_aerien.json). */
+	velorne::AirBossLayer AirLayer;
+	bool bAirLayer = false;
+	FVector2D AirOffset = FVector2D::ZeroVector;   // décalage visuel après une plongée (revient en douceur)
+	double HeroAltitude() const;
 };

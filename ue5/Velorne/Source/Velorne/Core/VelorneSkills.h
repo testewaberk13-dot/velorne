@@ -60,6 +60,8 @@ namespace FamilySpells {
 	std::string StatusOf(const SkillDef& sk, const std::string& element);
 	double Power(const SkillDef& sk);
 	SpellInstance* Cast(CombatWorld& w, const SkillLibrary& lib, const SkillDef& sk, const CastContext& ctx);
+	/** Combat aérien : trajectoire d'énergie si le lanceur vole ou vise une cible en hauteur ; sinon nullptr. */
+	SpellInstance* CastAerial(CombatWorld& w, const SkillLibrary& lib, const SkillDef& sk, const CastContext& ctx);
 }
 
 // Lance une compétence : "" si lancée, sinon la raison du refus (comme SkillCaster.try_cast).

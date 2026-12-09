@@ -6,6 +6,8 @@ namespace velorne {
 
 double Vec2::Length() const { return std::sqrt(X * X + Y * Y); }
 Vec2 Vec2::Normalized() const { const double l = Length(); return l > 0 ? Vec2{X / l, Y / l} : Vec2{}; }
+double Vec3::Length() const { return std::sqrt(X * X + Y * Y + Z * Z); }
+Vec3 Vec3::Normalized() const { const double l = Length(); return l > 0 ? Vec3{X / l, Y / l, Z / l} : Vec3{}; }
 
 bool CombatCaster::HasBuff(const std::string& name, double now) const {
 	auto it = Buffs.find(name); return it != Buffs.end() && it->second > now;

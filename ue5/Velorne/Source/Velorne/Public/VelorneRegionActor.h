@@ -60,6 +60,7 @@ private:
 	TMap<FString, FString> GroupManifest;
 	int32 NextGroup = 0;
 	int32 GroupsMissing = 0;
+	int32 MeshWaits = 0;   // maillages encore en préparation : groupe reporté sans bloquer l'image
 	float GroupCull = 6000.f;
 	bool bGroupsPending = false;
 	UPROPERTY() UStaticMesh* PendingObjects = nullptr;

@@ -23,10 +23,26 @@ struct Vec2 {
 	Vec2 Lerp(const Vec2& o, double t) const { return {X + (o.X - X) * t, Y + (o.Y - Y) * t}; }
 };
 
+/** Point ou vecteur en mètres dans l'espace (x, y : plan du sol ; z : hauteur). Combat aérien. */
+struct Vec3 {
+	double X = 0, Y = 0, Z = 0;
+	Vec3 operator+(const Vec3& o) const { return {X + o.X, Y + o.Y, Z + o.Z}; }
+	Vec3 operator-(const Vec3& o) const { return {X - o.X, Y - o.Y, Z - o.Z}; }
+	Vec3 operator*(double k) const { return {X * k, Y * k, Z * k}; }
+	double Length() const;
+	Vec3 Normalized() const;
+	double Dot(const Vec3& o) const { return X * o.X + Y * o.Y + Z * o.Z; }
+	Vec3 Cross(const Vec3& o) const { return {Y * o.Z - Z * o.Y, Z * o.X - X * o.Z, X * o.Y - Y * o.X}; }
+	double DistanceTo(const Vec3& o) const { return (*this - o).Length(); }
+	Vec2 XY() const { return {X, Y}; }
+	static Vec3 Of(const Vec2& p, double z) { return {p.X, p.Y, z}; }
+};
+
 struct CombatTarget {
 	int Id = 0;
 	Vec2 Pos;
 	double Z = 0;            // hauteur du centre (m) : portée verticale des coups en vol
+	double Alt = 0;          // hauteur au-dessus du sol (m) : ennemis volants hors d'atteinte des effets au sol
 	double RadiusM = 0.4;
 	std::map<std::string, double> Resistances;
 	double Hp = 1, MaxHp = 1;
@@ -47,6 +63,9 @@ struct CombatCaster {
 	std::map<std::string, double> Cooldowns;
 	bool ManaThrift = false;
 	Vec2 DodgeVel;                            // vitesse d'esquive (m/s), pour les flammes de Cœur du volcan
+	double Z = 0;                             // hauteur du centre du lanceur (m)
+	bool Airborne = false;                    // en vol : trajectoires aériennes, effets centrés sur le lanceur en 3D
+	double FloorZ = 0;                        // hauteur du sol sous le lanceur (m)
 	double VolcanIcdUntil = -1.0;
 	bool HasBuff(const std::string& name, double now) const;
 	double Mag(double now) const { return BaseMag * MagMult * (HasBuff("volcan", now) ? 1.2 : 1.0); }
@@ -55,6 +74,7 @@ struct CombatCaster {
 };
 
 class CombatWorld;
+struct TrajectoryRules;
 
 // Instance active d'un sort (équivalent de SpellInstance / objet mfx du jeu web) : avance à chaque pas.
 struct SpellInstance {
@@ -64,6 +84,7 @@ struct SpellInstance {
 	Vec2 Pos;
 	virtual ~SpellInstance() = default;
 	virtual void Update(CombatWorld&, double) {}
+	virtual bool IsTrajectory() const { return false; }   // TrajSpell (sans RTTI : Unreal compile sans dynamic_cast)
 };
 
 struct CombatLogEntry {
@@ -83,6 +104,8 @@ public:
 	IRandom* Rng = nullptr;
 	std::vector<std::unique_ptr<SpellInstance>> Spells;
 	std::function<bool(const Vec2&)> IsSolid;   // murs ; aucun par défaut
+	const TrajectoryRules* Trajectories = nullptr;   // trajectoires aériennes (trajectoires.json) ; aucune : comportement d'avant
+	static constexpr double GroundReach = 3.5;  // un effet posé au sol n'atteint pas une cible volant plus haut (m)
 	// Appelé sur un coup d'arme quand « fourreau » ou « volcan » est actif (FireSkills.on_weapon_hit).
 	std::function<void(CombatWorld&, CombatTarget&)> OnWeaponHitFire;
 

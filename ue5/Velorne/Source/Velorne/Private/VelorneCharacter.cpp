@@ -412,7 +412,12 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	CameraBoom->SocketOffset.Y = FMath::Lerp(CameraBoom->SocketOffset.Y, Shoulder * (bAiming ? 1.6f : 1.f), K);
 	FollowCamera->FieldOfView = FMath::Lerp(FollowCamera->FieldOfView, bAiming ? AimFov : Fov, K);
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+	{
 		for (const FVector& P : C->GetProjectiles(GetActorLocation().Z)) DrawDebugSphere(GetWorld(), P, 12.f, 6, FColor(255, 200, 80), false, -1.f, 0, 2.f);
+		// trajectoires d'énergie (combat aérien) : traînées lumineuses, sans cercle magique
+		TArray<FVector> Heads, Tails; C->GetTrajectoryTrails(Heads, Tails);
+		for (int32 i = 0; i < Heads.Num(); ++i) { DrawDebugLine(GetWorld(), Tails[i], Heads[i], FColor(255, 220, 120), false, -1.f, 0, 6.f); DrawDebugPoint(GetWorld(), Heads[i], 9.f, FColor(255, 250, 210), false, -1.f); }
+	}
 	for (int32 i = Messages.Num() - 1; i >= 0; --i) { Messages[i].Value -= DeltaSeconds; if (Messages[i].Value <= 0.f) Messages.RemoveAt(i); }
 	// saga : messages, or et expérience donnés par les dialogues et les coffres
 	if (UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
@@ -895,6 +900,9 @@ void AVelorneCharacter::UpdateFlight(float DeltaSeconds)
 		const bool bGround = GetWorld()->LineTraceSingleByChannel(Hit, From, From - FVector(0, 0, 5000), ECC_Visibility, Q);
 		const float Feet = From.Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		const double Alt = bGround ? (Feet - Hit.Location.Z) / 100.0 : 50.0;
+		// combat aérien : les sorts lancés en vol gagnent une trajectoire d'énergie ; les effets centrés sur le héros suivent sa hauteur
+		if (UVelorneCombatSubsystem* Cs = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+			Cs->SetCasterAir(Alt > 1.0 && !Move->IsMovingOnGround(), From.Z, bGround ? Hit.Location.Z : Feet);
 		velorne::AirInput In;
 		In.OnFloor = Aerial.Flying() ? Alt < 0.05 : Move->IsMovingOnGround();
 		In.Z = Feet / 100.0; In.Altitude = Alt;

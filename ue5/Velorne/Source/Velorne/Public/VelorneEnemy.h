@@ -5,6 +5,7 @@
 #include "CoreMinimal.h"
 #include "VelorneDummy.h"
 #include "VelorneEnemyAI.h"
+#include "VelorneAirEnemy.h"
 #include "VelorneEnemy.generated.h"
 
 UCLASS()
@@ -19,16 +20,19 @@ public:
 	/** Rayon de la zone sûre autour d'un point (village) : aucune poursuite dedans. */
 	TFunction<bool(const FVector&)> SafeZone;
 	/** En alerte ou en combat (le calme n'est pas revenu). */
-	bool IsAlerted() const { return Brain.St != velorne::EnemyBrain::S::Patrol && Brain.St != velorne::EnemyBrain::S::Dead; }
+	bool IsAlerted() const { return bAir ? (Air.St != velorne::AirBrain::S::Hover && Air.St != velorne::AirBrain::S::Return && Air.St != velorne::AirBrain::S::Dead)
+		: (Brain.St != velorne::EnemyBrain::S::Patrol && Brain.St != velorne::EnemyBrain::S::Dead); }
+	/** Ennemi volant (combat aérien V1.0) : rôle d'aerien_ennemis.json. */
+	bool IsFlying() const { return bAir; }
 	/** Nom affiché à la place de celui de la fiche (chef de traque). */
 	FString NameOverride;
 	/** Multiplicateur des PV de la fiche (chef de traque : × 6). */
 	float HpMult = 1.f;
 	/** Rayon de détection (m) : la meute désorganisée ne détecte plus qu'à 2 m. */
-	void SetDetect(double Meters) { Brain.Prof.Detect = Meters; }
-	double GetDetect() const { return Brain.Prof.Detect; }
+	void SetDetect(double Meters) { Brain.Prof.Detect = Meters; Air.P.Detect = Meters; }
+	double GetDetect() const { return bAir ? Air.P.Detect : Brain.Prof.Detect; }
 	/** Déséquilibre l'ennemi (grappin : 0,5 s, comme EnemyAI.stagger de Godot). */
-	void StaggerFor(double Seconds) { Brain.Stagger(Seconds, false); }
+	void StaggerFor(double Seconds) { if (bAir) Air.Stagger(Seconds); else Brain.Stagger(Seconds, false); }
 	/** Vrai si l'ennemi a reçu un coup dans la dernière demi-seconde (interrompt un signal d'alpha). */
 	bool RecentlyHit() const { return GetWorld() && GetWorld()->GetTimeSeconds() - LastDamageTime < 0.5f; }
 
@@ -46,4 +50,11 @@ private:
 	FVector Home = FVector::ZeroVector;
 	float HalfHeight = 90.f;
 	float GroundZ(const FVector& At) const;
+	// combat aérien V1.0 : ennemis volants et tirs en 3D
+	bool bAir = false;
+	velorne::AirBrain Air;
+	velorne::AirShots AirShots;
+	void TickAir(float DeltaSeconds, class UVelorneCombatSubsystem* Combat, class AVelorneCharacter* Hero);
+	void StepAirShots(float DeltaSeconds, class AVelorneCharacter* Hero);
+	void ApplyParry(const FString& R);
 };

@@ -1,4 +1,5 @@
 ﻿#include "VelorneSkills.h"
+#include "VelorneTrajectory.h"
 #include <algorithm>
 #include <cmath>
 
@@ -426,12 +427,20 @@ Vec2 ClosestOnSegment(Vec2 p, Vec2 a, Vec2 b) {
 struct FamilySpell : SpellInstance {
 	const SkillDef* Sk = nullptr; std::string Kind, El, St; int Tier = 1; double Pw = 1, Ang = 0;
 	int Tgt = -1; Vec2 Tx; double Radius = 1.2; std::map<int, bool> Hit;
+	// combat aérien : un effet posé au sol n'atteint pas une cible volant haut ; un effet centré sur un lanceur en vol
+	// (nova, ruée, ultime sans cible) touche autour de lui en hauteur. Au sol contre des cibles au sol : rien ne change.
+	bool AtCaster = false; double CenterZ = 0; bool Aloft = false;
 	virtual void Init(CombatWorld&) {}
 	void HitTarget(CombatWorld& w, CombatTarget& e, double mult, double kb = 90.0) { w.InnateHit(e, mult * Pw, St, Tier, El, kb); }
+	bool Reaches(const CombatTarget& e, double r) const {
+		if (Aloft && AtCaster) return std::fabs(e.Z - CenterZ) <= r + 1.0;
+		return e.Alt <= CombatWorld::GroundReach;
+	}
 	int Area(CombatWorld& w, Vec2 p, double r, double mult, double kb = 90.0, bool once = true) {
 		int n = 0;
 		for (auto& e : w.Targets) {
 			if (e.Dead || (once && Hit.count(e.Id))) continue;
+			if (!Reaches(e, r)) continue;
 			if (w.InCircle(e, p, r)) { HitTarget(w, e, mult, kb); ++n; if (once) Hit[e.Id] = true; }
 		}
 		return n;
@@ -466,6 +475,7 @@ struct Beam : FamilySpell {
 		const Vec2 a = w.Caster.Pos; const Vec2 b = a + Vec2{std::cos(Ang), std::sin(Ang)} * Radius; Pos = b;
 		for (auto& e : w.Targets) {
 			if (e.Dead || Hit.count(e.Id)) continue;
+			if (Aloft ? std::fabs(e.Z - CenterZ) > 2.5 : e.Alt > CombatWorld::GroundReach) continue;   // rayon tiré à la hauteur du lanceur
 			if (e.Pos.DistanceTo(ClosestOnSegment(e.Pos, a, b)) < 0.6 + e.RadiusM * 0.5) { Hit[e.Id] = true; HitTarget(w, e, 1.1, 60.0); }
 		}
 		if (T >= Life) Dead = true;
@@ -546,8 +556,30 @@ struct Ultime : FamilySpell {
 };
 } // namespace
 
+SpellInstance* CastAerial(CombatWorld& w, const SkillLibrary& lib, const SkillDef& sk, const CastContext& ctx) {
+	const std::string k = Archetype(sk);
+	// combat aérien V1.0 § 7 : en vol, ou contre une cible en hauteur, les sorts lancés gagnent une trajectoire d'énergie
+	const bool HighTarget = ctx.Target >= 0 && ctx.Target < static_cast<int>(w.Targets.size()) && w.Targets[ctx.Target].Alt > CombatWorld::GroundReach;
+	if (!w.Trajectories || !(w.Caster.Airborne || HighTarget)) return nullptr;
+	const TrajSpec* Tr = w.Trajectories->For(k, LowerUtf8(sk.Role + " " + sk.Mechanic));
+	if (!Tr) return nullptr;
+	const std::string El = lib.ElementOf(sk.Family), Stt = StatusOf(sk, El);
+	const int Tr0 = std::max(1, lib.TierOf(sk.Family)); const double Pw0 = Power(sk);
+	const Vec3 From{w.Caster.Pos.X, w.Caster.Pos.Y, w.Caster.Z};
+	Vec3 Dir{std::cos(ctx.A), std::sin(ctx.A), 0.0};
+	if (!HighTarget && ctx.HasTx && w.Caster.Airborne) {   // en vol sans cible : vers le point visé au sol
+		const Vec3 To{ctx.Tx.X, ctx.Tx.Y, w.Caster.FloorZ + 0.8};
+		if (To.DistanceTo(From) > 1.0) Dir = (To - From).Normalized();
+	}
+	const int Tg = (ctx.Target >= 0 && ctx.Target < static_cast<int>(w.Targets.size())) ? ctx.Target : -1;
+	return CastTrajectory(w, *Tr, sk.Id, From, Dir, Tg, w.Caster.FloorZ,
+		[El, Stt, Tr0, Pw0](CombatWorld& W, CombatTarget& E, double M) { W.InnateHit(E, M * Pw0, Stt, Tr0, El, 70.0); });
+}
+
 SpellInstance* Cast(CombatWorld& w, const SkillLibrary& lib, const SkillDef& sk, const CastContext& ctx) {
 	const std::string k = Archetype(sk);
+	if (SpellInstance* Air = CastAerial(w, lib, sk, ctx)) return Air;
+	const bool HighTarget = ctx.Target >= 0 && ctx.Target < static_cast<int>(w.Targets.size()) && w.Targets[ctx.Target].Alt > CombatWorld::GroundReach;
 	std::unique_ptr<FamilySpell> s;
 	if (k == "proj") s = std::make_unique<Proj>();
 	else if (k == "nova") s = std::make_unique<Nova>();
@@ -561,6 +593,9 @@ SpellInstance* Cast(CombatWorld& w, const SkillLibrary& lib, const SkillDef& sk,
 	else s = std::make_unique<Ultime>();
 	s->Sk = &sk; s->Kind = k; s->El = lib.ElementOf(sk.Family); s->St = StatusOf(sk, s->El); s->Tier = lib.TierOf(sk.Family);
 	s->Pw = Power(sk); s->Ang = ctx.A; s->Tgt = ctx.Target; s->Pos = w.Caster.Pos; s->Tx = ctx.HasTx ? ctx.Tx : s->Pos;
+	s->Aloft = w.Caster.Airborne; s->CenterZ = w.Caster.Z;
+	s->AtCaster = k == "dash" || ((k == "nova" || k == "ultime") && ctx.Target < 0);
+	if ((k == "nova" || k == "ultime") && HighTarget) { s->Aloft = true; s->AtCaster = true; s->CenterZ = w.Targets[ctx.Target].Z; }   // éclate autour de la cible en hauteur
 	s->Init(w);
 	s->SkillId = sk.Id;
 	return w.AddSpell(std::move(s));
@@ -584,7 +619,7 @@ std::string TryCast(CombatWorld& w, const SkillLibrary& lib, const SkillDef& ski
 		c.Mp -= cost;
 		c.Cooldowns[key] = skill.CooldownS * (c.HasBuff("cdr", w.Time) ? 0.5 : 1.0);
 	}
-	if (skill.Family == "feu") FireSkills::Cast(w, skill, ctx);
+	if (skill.Family == "feu") { if (!FamilySpells::CastAerial(w, lib, skill, ctx)) FireSkills::Cast(w, skill, ctx); }   // en vol : trajectoire aérienne
 	else FamilySpells::Cast(w, lib, skill, ctx);
 	return "";
 }

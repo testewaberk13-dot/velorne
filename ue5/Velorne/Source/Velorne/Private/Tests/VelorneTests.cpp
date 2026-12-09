@@ -12,6 +12,9 @@
 #include "VelorneArsenal.h"
 #include "VelorneAerial.h"
 #include "VelorneNyx.h"
+#include "VelorneTrajectory.h"
+#include "VelorneAirEnemy.h"
+#include "VelorneAirBoss.h"
 #include "VelorneHero.h"
 #include "Misc/Paths.h"
 
@@ -204,6 +207,30 @@ bool FVelorneMagieAerienTest::RunTest(const FString& Parameters)
 	N.Stones = 50; velorne::FixedRandom R(0.0); velorne::NyxDraw D;
 	TestTrue(TEXT("Spin Légendaire depuis une magie Épique : remplacement automatique"), N.Draw("legendaire", "ames", 4, R, D) && D.Behavior == "automatique" && N.Stones == 0);
 	TestTrue(TEXT("Vent : vol propre"), A.ProfileFor("vent", 1).Flight);
+	return true;
+}
+
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneCombatAerienTest, "Velorne.Magie.TrajectoiresVolantsBoss",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneCombatAerienTest::RunTest(const FString& Parameters)
+{
+	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"));
+	velorne::Json Tj, Ej, Bj; std::string Err;
+	velorne::TrajectoryRules T; velorne::AirEnemyRules E; velorne::AirBossRules B;
+	TestTrue(TEXT("trajectoires.json lisible"), VelorneFiles::Read(FPaths::Combine(Dir, TEXT("trajectoires.json")), Tj) && T.LoadJson(Tj, &Err));
+	TestTrue(TEXT("aerien_ennemis.json lisible"), VelorneFiles::Read(FPaths::Combine(Dir, TEXT("aerien_ennemis.json")), Ej) && E.LoadJson(Ej, &Err));
+	TestTrue(TEXT("boss_aerien.json lisible"), VelorneFiles::Read(FPaths::Combine(Dir, TEXT("boss_aerien.json")), Bj) && B.LoadJson(Bj, &Err));
+	TestEqual(TEXT("cinq trajectoires"), static_cast<int32>(T.Specs.size()), 5);
+	TestEqual(TEXT("six familles de volants"), static_cast<int32>(E.Roles.size()), 6);
+	TestTrue(TEXT("harpie : volante"), E.IsFlyer("harpie", "swooper"));
+	TestTrue(TEXT("Varkharys : phase 2 en vol"), B.Find("varkharys.json") && B.Find("varkharys.json")->AirPhase(2));
+	// une poursuite perd sa cible derrière elle
+	const velorne::TrajSpec& P = T.Specs.at("poursuite");
+	std::vector<velorne::TrajShot> Sh = velorne::TrajectoryMotion::Launch(P, {0, 0, 5}, {1, 0, 0}, -1, nullptr);
+	Sh[0].Target = 0; Sh[0].Locked = true; const velorne::Vec3 Behind{-5, 0, 5};
+	for (int32 i = 0; i < 5; ++i) velorne::TrajectoryMotion::Advance(Sh[0], P, 1.0 / 60.0, &Behind);
+	TestFalse(TEXT("poursuite limitée : cible perdue"), Sh[0].Locked);
 	return true;
 }
 

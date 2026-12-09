@@ -1,0 +1,54 @@
+﻿{
+	"_statut": "PROPOSITION (combat aérien V1.0 § 11, 09/12/2026) : choix des boss et des phases aériennes à valider. Néragor (dragon des abysses) reste sans phase aérienne, comme la consigne sur Léviathan.",
+	"boss": {
+		"varkharys": {
+			"phases_aeriennes": [
+				2
+			],
+			"altitude": 8,
+			"montee": 4,
+			"descente": 6,
+			"annonce_plongee": 1.2,
+			"vitesse_plongee": 18,
+			"portee_plongee": 2.8,
+			"mult_plongee": 1.2,
+			"recharge_plongee": 9,
+			"fenetre_apres_plongee": 3.0,
+			"contre_au_sol": 2.8,
+			"riposte_apres": 3,
+			"annonce_riposte": 1.0,
+			"rayon_riposte": 2.6,
+			"mult_riposte": 1.0,
+			"recharge_riposte": 6
+		},
+		"tharzul": {
+			"phases_aeriennes": [
+				2,
+				3
+			],
+			"altitude": 9,
+			"montee": 5,
+			"descente": 7,
+			"annonce_plongee": 1.0,
+			"vitesse_plongee": 20,
+			"portee_plongee": 2.6,
+			"mult_plongee": 1.2,
+			"recharge_plongee": 8,
+			"fenetre_apres_plongee": 2.6,
+			"contre_au_sol": 2.6,
+			"riposte_apres": 3,
+			"annonce_riposte": 1.0,
+			"rayon_riposte": 2.6,
+			"mult_riposte": 1.0,
+			"recharge_riposte": 6
+		},
+		"neragor": {
+			"phases_aeriennes": [],
+			"riposte_apres": 3,
+			"annonce_riposte": 1.1,
+			"rayon_riposte": 2.8,
+			"mult_riposte": 1.0,
+			"recharge_riposte": 6
+		}
+	}
+}

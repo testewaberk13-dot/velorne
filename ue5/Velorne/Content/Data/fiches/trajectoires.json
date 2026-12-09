@@ -1,0 +1,78 @@
+﻿{
+	"_statut": "PROPOSITION (combat aérien V1.0 § 7, 09/12/2026) : toutes les valeurs sont à valider par le créateur.",
+	"_regle": "Utilisé seulement quand le lanceur vole ou vise une cible en hauteur ; au sol contre une cible au sol, les sorts gardent leur forme d'avant. Aucun cercle magique : les trajectoires sont des traînées d'énergie.",
+	"trajectoires": {
+		"directe": {
+			"nom": "Trait direct",
+			"type": "directe",
+			"vitesse": 20,
+			"duree": 1.2,
+			"rayon": 0.5,
+			"portee": 22,
+			"mult": 1.0
+		},
+		"courbe": {
+			"nom": "Arc d'énergie",
+			"type": "courbe",
+			"vitesse": 16,
+			"duree": 1.8,
+			"rayon": 0.55,
+			"portee": 18,
+			"courbure": 0.35,
+			"suivi_max": 3.0,
+			"mult": 1.0
+		},
+		"multiple": {
+			"nom": "Gerbe",
+			"type": "multiple",
+			"vitesse": 15,
+			"duree": 1.8,
+			"rayon": 0.45,
+			"portee": 16,
+			"nombre": 5,
+			"ouverture": 50,
+			"courbure": 0.25,
+			"suivi_max": 2.0,
+			"mult": 0.32
+		},
+		"embranchements": {
+			"nom": "Éclair ramifié",
+			"type": "embranchements",
+			"vitesse": 22,
+			"duree": 1.3,
+			"rayon": 0.5,
+			"portee": 18,
+			"virage": 3.0,
+			"angle_perte": 70,
+			"branches": 3,
+			"portee_branche": 7,
+			"mult_branche": 0.6,
+			"mult": 0.9
+		},
+		"poursuite": {
+			"nom": "Trait chercheur",
+			"type": "poursuite",
+			"vitesse": 14,
+			"duree": 1.6,
+			"rayon": 0.5,
+			"portee": 18,
+			"virage": 2.4,
+			"angle_perte": 75,
+			"mult": 1.0
+		}
+	},
+	"par_archetype": {
+		"proj": "poursuite",
+		"chain": "embranchements",
+		"rain": "multiple",
+		"beam": "directe"
+	},
+	"par_mot": {
+		"orbe": "courbe",
+		"boule": "courbe",
+		"lame": "courbe",
+		"éclat": "multiple",
+		"eclat": "multiple",
+		"dard": "poursuite"
+	}
+}

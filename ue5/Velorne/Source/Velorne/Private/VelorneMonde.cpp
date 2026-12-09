@@ -164,6 +164,10 @@ void AVelorneMonde::ApplyLowEndSettings()
 		{TEXT("foliage.DensityScale"), TEXT("0.5")}, {TEXT("t.MaxFPS"), TEXT("30")},
 		{TEXT("r.VolumetricCloud"), TEXT("0")}, {TEXT("r.LightShaftQuality"), TEXT("0")}, {TEXT("r.DepthOfFieldQuality"), TEXT("0")}, {TEXT("r.MotionBlurQuality"), TEXT("0")},
 		{TEXT("r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque"), TEXT("1")},
+		// plantage DXGI HUNG du 09/12 13 h 27 : le pilote a décroché en lisant une requête d'occlusion (D3D11Query.cpp) ;
+		// des centaines de groupes d'instances en émettent chacun. Plein air, peu d'objets cachés : on s'en passe.
+		{TEXT("r.AllowOcclusionQueries"), TEXT("0")}, {TEXT("r.HZBOcclusion"), TEXT("0")},
+		{TEXT("foliage.MaxOcclusionQueriesPerComponent"), TEXT("0")}, {TEXT("r.Streaming.PoolSize"), TEXT("400")},
 	};
 	for (const auto& S : Settings)
 		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S[0])) V->Set(S[1], ECVF_SetByCode);

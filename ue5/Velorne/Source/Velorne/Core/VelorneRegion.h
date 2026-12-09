@@ -9,7 +9,7 @@
 
 namespace velorne {
 
-struct Vec3 { double X = 0, Y = 0, Z = 0; };
+// Vec3 : défini dans VelorneCombat.h (combat aérien)
 
 struct RegionSpawn { std::string Kind; double X = 0, Y = 0, R = 0; int N = 1; bool Boss = false; };
 struct RegionNpc { std::string Name, Look, Role, Saga, Dragon; double X = 0, Y = 0, Taille = 1; };
