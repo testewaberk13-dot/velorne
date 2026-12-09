@@ -26,6 +26,7 @@ struct Vec2 {
 struct CombatTarget {
 	int Id = 0;
 	Vec2 Pos;
+	double Z = 0;            // hauteur du centre (m) : portée verticale des coups en vol
 	double RadiusM = 0.4;
 	std::map<std::string, double> Resistances;
 	double Hp = 1, MaxHp = 1;

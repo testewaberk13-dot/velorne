@@ -1488,7 +1488,7 @@ bool AVelorneMonde::IntroDialog(const FString& Key, const FString& Name)
 	{
 		if (!H->Magic.IsEmpty())
 		{
-			N->ShowDialog(Name, FString::Printf(TEXT("Ta magie innée : %s (%s).\n\n%s Ta magie grandira avec toi ; un jour, d'autres affinités pourront s'y ajouter, mais celle-ci restera ton essence."),
+			N->ShowDialog(Name, FString::Printf(TEXT("Ta magie innée : %s (%s).\n\n%s Ta magie grandira avec toi : c'est ta seule voie magique."),
 				*MagicName, UTF8_TO_TCHAR(velorne::SpinRules::TierName(H->MagicTier)), C ? *C->FamilyDescription(H->Magic) : TEXT("")),
 				{FOpt(TEXT("Restaure mes forces"), [H, C]() { H->GetHeroStateMutable().Health.Value = H->GetHeroState().Health.Max; if (C) C->SetMana(C->GetMaxMana()); }), FOpt(TEXT("Au revoir"), nullptr)});
 			return true;
@@ -1543,7 +1543,7 @@ void AVelorneMonde::OrvaelPage(const FString& Name, int32 Page)
 	static const TCHAR* Pages[3] = {
 		TEXT("Approche, voyageur. Je suis Orvael, Maître Mage de Brumeval.\n\nChaque être naît avec une affinité magique. Elle dort au fond de l'âme tant qu'aucun rituel ne l'éveille. Beaucoup vivent toute leur vie sans jamais la connaître."),
 		TEXT("Le rituel s'appelle le Magic Spin. Je trace le cercle des sceaux, j'appelle les courants du monde… et ton âme répond. Personne ne choisit : ni toi, ni moi. Certaines affinités sont répandues, d'autres n'apparaissent qu'une fois par génération."),
-		TEXT("Sache une chose : la magie qui s'éveillera sera ta magie innée. Elle ne pourra jamais être remplacée. Tu pourras en apprendre d'autres plus tard, mais elle restera ton essence.\n\nEs-tu prêt à découvrir ce que tu es ?") };
+		TEXT("Sache une chose : la magie qui s'éveillera sera ta seule magie. Nul ne porte deux affinités à la fois. Seules les Pierres de Nyx, reliques d'une rareté extrême, pourraient un jour en éveiller une autre à sa place.\n\nEs-tu prêt à découvrir ce que tu es ?") };
 	using FOpt = TPair<FString, TFunction<void()>>;
 	if (Page < 2) N->ShowDialog(Name, Pages[Page], {FOpt(TEXT("Continuer"), [this, Name, Page]() { OrvaelPage(Name, Page + 1); }), FOpt(TEXT("Plus tard"), nullptr)});
 	else N->ShowDialog(Name, Pages[2], {FOpt(TEXT("Commencer le rituel"), [this, Name]() { StartRitual(Name); }), FOpt(TEXT("Pas encore"), nullptr)});
@@ -1565,7 +1565,7 @@ void AVelorneMonde::StartRitual(const FString& Name)
 	H->AddMessage(FString::Printf(TEXT("Magic Spin : %s (%s)%s"), *Mn, UTF8_TO_TCHAR(velorne::SpinRules::TierName(Tier)), bForced ? TEXT(" — garantie Épique") : TEXT("")), 6.f);
 	H->AddMessage(FString::Printf(TEXT("Compétences de %s équipées (touches 1 à 0)."), *Mn), 5.f);
 	H->AddMessage(TEXT("Objectif : ") + FString(UTF8_TO_TCHAR(Intro.Objective().c_str())), 5.f);
-	N->ShowDialog(Name, FString::Printf(TEXT("Ta magie innée : %s (%s).\n\n%s Ta magie grandira avec toi ; un jour, d'autres affinités pourront s'y ajouter, mais celle-ci restera ton essence."),
+	N->ShowDialog(Name, FString::Printf(TEXT("Ta magie innée : %s (%s).\n\n%s Ta magie grandira avec toi : c'est ta seule voie magique."),
 		*Mn, UTF8_TO_TCHAR(velorne::SpinRules::TierName(Tier)), *C->FamilyDescription(Fam)), {TPair<FString, TFunction<void()>>(TEXT("Continuer"), nullptr)});
 }
 

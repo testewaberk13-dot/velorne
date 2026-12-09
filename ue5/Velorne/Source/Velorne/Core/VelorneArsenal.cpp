@@ -662,6 +662,7 @@ void Arsenal::ResolveHit(CombatWorld& W, HeroState& H, const ArsContext& C) {
 		if (A.Shape == ArsShape::Circle) In = D <= A.Reach + R * 0.6;
 		else if (A.Shape == ArsShape::Line) { const double Along = Rel.Dot(Dir), Side = std::fabs(Rel.Cross(Dir)); In = Along >= -0.2 && Along <= A.Reach + R * 0.6 && Side <= A.Width * 0.5 + R * 0.5; }
 		else { const double Da = std::fabs(ArsWrap(std::atan2(Rel.Y, Rel.X) - C.Aim)); In = D <= A.Reach + R * 0.6 && (Da <= A.HalfArc || D < 0.45); }
+		if (In && C.Airborne && !E.IsBoss && !E.IsHeavy && std::fabs(E.Z - C.Z) > C.VerticalReach + A.Reach * 0.5) In = false;   // en vol : cible trop haute ou trop basse (grandes cibles exceptées)
 		if (!In) continue;
 		if (W.Solid(C.Pos.Lerp(E.Pos, 0.5))) continue;   // pas de coup à travers un mur
 		const double Mult = EffectiveMult(A, &E, C);

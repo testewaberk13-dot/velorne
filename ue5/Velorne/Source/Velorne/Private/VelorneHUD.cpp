@@ -118,9 +118,13 @@ void AVelorneHUD::DrawHUD()
 	if (S.ShieldMode && S.StabilityMax > 0.0)   // bouclier : stabilité défensive, à droite de l'endurance
 		Bar(X + W + 12.f, Y, 180.f, 12.f, static_cast<float>(S.Stability / S.StabilityMax), FLinearColor(0.85f, 0.7f, 0.3f), FString::Printf(TEXT("Stabilité %.0f"), S.Stability));
 	Y += 22.f;
-	if (S.Lev.Value < S.Lev.Max - 0.5)   // énergie de lévitation : affichée quand elle n'est pas pleine
+	if (S.Lev.Value < S.Lev.Max - 0.5 || H->IsAirborneCombat())   // énergie de lévitation (énergie aérienne) : affichée en vol ou quand elle n'est pas pleine
 	{
-		Bar(X, Y, W, 10.f, static_cast<float>(S.Lev.Value / S.Lev.Max), FLinearColor(0.55f, 0.75f, 1.f), FString::Printf(TEXT("Lévitation %.0f / %.0f"), S.Lev.Value, S.Lev.Max));
+		// combat aérien : temps de vol restant au rythme actuel, pour anticiper la redescente (rouge sous 3 s)
+		const float Left = H->FlightSecondsLeft();
+		const FString Lab = Left >= 0.f ? FString::Printf(TEXT("Énergie aérienne %.0f / %.0f  ·  %s  ·  %.0f s"), S.Lev.Value, S.Lev.Max, *H->GetFlightState(), Left)
+			: FString::Printf(TEXT("Énergie aérienne %.0f / %.0f"), S.Lev.Value, S.Lev.Max);
+		Bar(X, Y, W, 10.f, static_cast<float>(S.Lev.Value / S.Lev.Max), (Left >= 0.f && Left < 3.f) ? FLinearColor(1.f, 0.35f, 0.3f) : FLinearColor(0.55f, 0.75f, 1.f), Lab);
 		Y += 18.f;
 	}
 	UFont* Font = GEngine->GetSmallFont();

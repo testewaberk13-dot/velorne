@@ -10,6 +10,8 @@
 #include "VelorneLoadBudget.h"
 #include "VelorneProgression.h"
 #include "VelorneArsenal.h"
+#include "VelorneAerial.h"
+#include "VelorneNyx.h"
 #include "VelorneHero.h"
 #include "Misc/Paths.h"
 
@@ -183,6 +185,25 @@ bool FVelorneArsenalTest::RunTest(const FString& Parameters)
 	for (int32 i = 0; i < 60; ++i) A.Step(1.0 / 60.0, W, H, C);
 	TestTrue(TEXT("épée : la légère touche après sa préparation"), W.Targets[0].Hp < 1e6);
 	TestTrue(TEXT("épée : 6 d'endurance"), FMath::IsNearlyEqual(H.Stamina.Value, 94.0, 1e-6));
+	return true;
+}
+
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneMagieAerienTest, "Velorne.Magie.NyxEtVol",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneMagieAerienTest::RunTest(const FString& Parameters)
+{
+	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"));
+	velorne::Json Nj, Aj, Fj; std::string Err;
+	velorne::NyxSystem N; velorne::AerialRules A;
+	TestTrue(TEXT("magie_nyx.json lisible"), VelorneFiles::Read(FPaths::Combine(Dir, TEXT("magie_nyx.json")), Nj) && N.LoadJson(Nj, &Err));
+	TestTrue(TEXT("aerien.json lisible"), VelorneFiles::Read(FPaths::Combine(Dir, TEXT("aerien.json")), Aj) && A.LoadJson(Aj, &Err));
+	if (VelorneFiles::Read(FPaths::Combine(Dir, TEXT("familles.json")), Fj))
+		for (const velorne::Json& R : Fj.Items()) N.FamilyTier[R.Get("id").Str()] = static_cast<int>(R.Get("tier").ToInt());
+	TestEqual(TEXT("16 magies Épiques admissibles"), static_cast<int32>(N.Candidates("epique", "").size()), 16);
+	N.Stones = 50; velorne::FixedRandom R(0.0); velorne::NyxDraw D;
+	TestTrue(TEXT("Spin Légendaire depuis une magie Épique : remplacement automatique"), N.Draw("legendaire", "ames", 4, R, D) && D.Behavior == "automatique" && N.Stones == 0);
+	TestTrue(TEXT("Vent : vol propre"), A.ProfileFor("vent", 1).Flight);
 	return true;
 }
 

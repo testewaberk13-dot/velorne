@@ -1,0 +1,23 @@
+{
+ "version": "1.1",
+ "source": "Dossier « Système de magie et Pierres de Nyx » V1.1 du créateur (09/12/2026)",
+ "statut": "Coûts et règles de remplacement : décisions du créateur. Pondération par disponibilité : proposition à valider. Disponibilités par magie : non définies (toutes « abondante », donc chances égales dans une rareté, comme le canon du Magic Spin).",
+ "couts": {
+  "epique": 10,
+  "legendaire": 50
+ },
+ "rarete_garantie": {
+  "epique": 4,
+  "legendaire": 5
+ },
+ "poids_disponibilite": {
+  "abondante": 10,
+  "peu_commune": 7,
+  "rare": 4,
+  "tres_rare": 2,
+  "exceptionnelle": 1
+ },
+ "disponibilite_par_defaut": "abondante",
+ "disponibilite": {},
+ "exclues": []
+}

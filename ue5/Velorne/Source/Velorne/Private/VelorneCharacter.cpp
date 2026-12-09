@@ -87,13 +87,14 @@ void AVelorneCharacter::BeginPlay()
 	}
 	Hero.ApplyProgression(true);   // 600 PV, 100 d'endurance, 100 de mana, 100 de lévitation au niveau 1
 	SyncProgression();
+	LoadMagicSystems();
 	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
 	SpawnTrainingDummies();
 	for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) Monde = *It;
 	if (!Monde) Monde = GetWorld()->SpawnActor<AVelorneMonde>(AVelorneMonde::StaticClass(), FTransform::Identity);
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
 	else PlaceAtStart();
-	AddMessage(TEXT("I : personnage (attributs) | K : journal de Brumeval | ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace monter, X descendre) | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
+	AddMessage(TEXT("I : personnage (attributs) | K : journal de Brumeval | ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace maintenu monter, C descendre, Maj accélérer, C+Maj plonger, Ctrl esquive aérienne) | P : magie et Pierres de Nyx | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
 }
 
 void AVelorneCharacter::EndPlay(const EEndPlayReason::Type Reason)
@@ -261,7 +262,7 @@ void AVelorneCharacter::BuildInput()
 	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
 	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);   // Croix
 	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);    // L3
-	Mapping->MapKey(DodgeAction, EKeys::LeftControl);       Mapping->MapKey(DodgeAction, EKeys::C);  Mapping->MapKey(DodgeAction, EKeys::Gamepad_FaceButton_Right);   // Rond
+	Mapping->MapKey(DodgeAction, EKeys::LeftControl);       Mapping->MapKey(DodgeAction, EKeys::Gamepad_FaceButton_Right);   // C : descente contrôlée (dossier des commandes aériennes)   // Rond
 	Mapping->MapKey(GuardAction, EKeys::F);                 Mapping->MapKey(GuardAction, EKeys::Gamepad_LeftShoulder);       // L1
 	Mapping->MapKey(AimAction, EKeys::RightMouseButton);    Mapping->MapKey(AimAction, EKeys::Gamepad_LeftTrigger);          // L2
 	Mapping->MapKey(AttackAction, EKeys::LeftMouseButton);  Mapping->MapKey(AttackAction, EKeys::Gamepad_FaceButton_Left);   // Carré
@@ -271,7 +272,7 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(LockAction, EKeys::Tab);                Mapping->MapKey(LockAction, EKeys::MiddleMouseButton); Mapping->MapKey(LockAction, EKeys::Gamepad_RightThumbstick);   // R3
 	Mapping->MapKey(LevitateAction, EKeys::V);              Mapping->MapKey(LevitateAction, EKeys::Gamepad_DPad_Up);
 	Mapping->MapKey(AscendAction, EKeys::SpaceBar);         Mapping->MapKey(AscendAction, EKeys::Gamepad_FaceButton_Bottom);
-	Mapping->MapKey(DescendAction, EKeys::X);               Mapping->MapKey(DescendAction, EKeys::Gamepad_DPad_Down);
+	Mapping->MapKey(DescendAction, EKeys::C);               Mapping->MapKey(DescendAction, EKeys::X); Mapping->MapKey(DescendAction, EKeys::Gamepad_DPad_Down);
 	Mapping->MapKey(SpinAction, EKeys::P);
 	Mapping->MapKey(InteractAction, EKeys::G);               Mapping->MapKey(InteractAction, EKeys::Enter); Mapping->MapKey(InteractAction, EKeys::Gamepad_Special_Left);   // Sélection (Godot : p1_interact)
 	Mapping->MapKey(TravelAction, EKeys::M);
@@ -491,7 +492,9 @@ velorne::ArsContext AVelorneCharacter::ArsenalContext() const
 	C.Pos = velorne::Vec2{P.X / 100.0, P.Y / 100.0};
 	C.Aim = AimYaw();
 	const UCharacterMovementComponent* Move = GetCharacterMovement();
-	C.Airborne = Move && Move->IsFalling() && !Levitation.Active();
+	C.Airborne = (Move && Move->IsFalling()) || Aerial.InAir();   // en vol aussi : attaques aériennes des dossiers d'armes
+	C.Z = P.Z / 100.0;
+	C.VerticalReach = bAirRules ? AirRules.MeleeVerticalReach : 2.5;
 	C.Sprinting = bSprintHeld && GetVelocity().Size2D() > 10.f && Move && Move->IsMovingOnGround();
 	return C;
 }
@@ -622,10 +625,9 @@ void AVelorneCharacter::SpellSelect(const FInputActionValue& Value)
 
 void AVelorneCharacter::MagicSpin(const FInputActionValue&)
 {
-	// comme jeu3d et Godot : le Magic Spin est un rituel, accompli une seule fois par Orvael au Cercle des Arcanes
-	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (Magic.IsEmpty()) { AddMessage(TEXT("Seul le Maître Mage Orvael peut éveiller ta magie (Cercle des Arcanes, à l'est du village)."), 5.f); return; }
-	AddMessage(FString::Printf(TEXT("Ta magie innée : %s (%s)."), C ? *C->FamilyName(Magic) : *Magic, UTF8_TO_TCHAR(velorne::SpinRules::TierName(MagicTier))), 5.f);
+	// touche P : menu Magie (magie unique, Pierres de Nyx). Le Magic Spin d'éveil reste le rituel d'Orvael au Cercle des Arcanes.
+	if (DialogOpen()) return;
+	OpenMagic(0);
 }
 
 int32 AVelorneCharacter::RitualSpin(bool& bForced)
@@ -717,7 +719,7 @@ void AVelorneCharacter::Die()
 void AVelorneCharacter::RespawnHero()
 {
 	bWasDead = false;
-	if (Levitation.Active()) Levitation = velorne::HeroLevitation();
+	Aerial.Reset();
 	SetActorLocation(RespawnPoint, false, nullptr, ETeleportType::TeleportPhysics);
 	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	AddMessage(TEXT("De retour au point de reprise"), 2.5f);
@@ -725,7 +727,7 @@ void AVelorneCharacter::RespawnHero()
 
 void AVelorneCharacter::JumpPressed(const FInputActionValue&)
 {
-	if (Levitation.Active()) return;                       // en vol, Espace sert à monter
+	if (Aerial.Flying()) return;                           // en vol, Espace sert à monter
 	if (!GetCharacterMovement()->IsMovingOnGround()) return;
 	if (!Hero.Jump()) { AddMessage(TEXT("Pas assez d'endurance pour sauter"), 1.5f); return; }
 	Jump();
@@ -737,6 +739,23 @@ void AVelorneCharacter::DodgePressed(const FInputActionValue&)
 	const float Cost = Combat ? Combat->DodgeCostMult() : 1.f;
 	velorne::Arsenal* Ars = (Combat && Combat->ArsenalEquipped()) ? Combat->GetArsenal() : nullptr;
 	if (Ars && !Ars->CanDodge()) return;   // attaque engagée : pas d'annulation par l'esquive
+	if (Aerial.Flying())
+	{
+		// esquive aérienne : direction du déplacement (sinon vers l'avant), Espace = ascendante, C = plongeante ; coûte de l'énergie de lévitation
+		if (!Hero.CanAct()) return;
+		FVector Dir = GetLastMovementInputVector().GetSafeNormal2D();
+		if (Dir.IsNearlyZero()) Dir = GetVelocity().GetSafeNormal2D();
+		if (Dir.IsNearlyZero()) Dir = GetActorForwardVector().GetSafeNormal2D();
+		const int32 Kind = bAscendHeld ? 1 : (bDescendHeld ? 2 : 0);
+		const double V = Aerial.Dodge(Kind, Hero.Lev);
+		if (V < 0.0) { if (!Aerial.Message.empty()) { AddMessage(UTF8_TO_TCHAR(Aerial.Message.c_str()), 1.5f); Aerial.Message.clear(); } return; }
+		DodgeDir = Dir; AirDodgeSpeed = static_cast<float>(V);
+		Hero.Guarding = false;
+		if (Combat) Combat->OnDodge(GetActorLocation(), DodgeDir * AirDodgeSpeed * 100.f);
+		if (Ars) Ars->OnDodge();
+		LungeT = 0.f;
+		return;
+	}
 	if (!Hero.Dodge(Cost))
 	{
 		if (Hero.CanAct() && Hero.DodgeCd <= 0.0) AddMessage(TEXT("Pas assez d'endurance pour esquiver"), 1.5f);
@@ -763,53 +782,112 @@ void AVelorneCharacter::GuardOff(const FInputActionValue&) { Hero.SetGuard(false
 void AVelorneCharacter::LockPressed(const FInputActionValue&)
 {
 	if (LockTarget) { LockTarget = nullptr; AddMessage(TEXT("Verrouillage levé"), 1.f); return; }
-	// TargetLockController : ennemi vivant le plus proche du centre de l'écran, dans 20 m (score = distance + angle × 8)
+	// TargetLockController : ennemi vivant et visible le plus proche du centre de l'écran, dans 20 m, en trois dimensions
+	// (score = distance + angle × 8 ; cibles au-dessus ou en dessous comprises)
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	const FVector Fwd = FollowCamera->GetForwardVector().GetSafeNormal2D();
+	const FVector Fwd = FollowCamera->GetForwardVector();
+	const FVector Eye = FollowCamera->GetComponentLocation();
 	float Best = 1e9f;
 	for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It)
 	{
 		if (Combat && Combat->IsDead(It->CombatIndex)) continue;
-		FVector To = It->GetActorLocation() - GetActorLocation(); To.Z = 0.f;
+		const FVector To = It->GetActorLocation() - GetActorLocation();
 		const float D = To.Size();
 		if (D > LockRange) continue;
-		const float Ang = D > 1.f ? FMath::Acos(FMath::Clamp(FVector::DotProduct(Fwd, To / D), -1.f, 1.f)) : 0.f;
+		FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(this); Q.AddIgnoredActor(*It);
+		if (GetWorld()->LineTraceSingleByChannel(Hit, Eye, It->GetActorLocation(), ECC_Visibility, Q)) continue;   // masquée par un obstacle
+		const FVector Dir = (It->GetActorLocation() - Eye).GetSafeNormal();
+		const float Ang = FMath::Acos(FMath::Clamp(FVector::DotProduct(Fwd, Dir), -1.f, 1.f));
 		const float Score = D / 100.f + Ang * 8.f;
 		if (Score < Best) { Best = Score; LockTarget = *It; }
 	}
-	AddMessage(LockTarget ? TEXT("Cible verrouillée") : TEXT("Aucune cible à portée"), 1.f);
+	LockHiddenT = 0.f;
+	AddMessage(LockTarget ? TEXT("Cible verrouillée") : TEXT("Aucune cible visible à portée"), 1.f);
 }
 
 void AVelorneCharacter::UpdateLock(float DeltaSeconds)
 {
 	if (!LockTarget) return;
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!IsValid(LockTarget) || (Combat && Combat->IsDead(LockTarget->CombatIndex))) { LockTarget = nullptr; return; }
 	const FVector To = LockTarget->GetActorLocation() - GetActorLocation();
-	if (!IsValid(LockTarget) || (Combat && Combat->IsDead(LockTarget->CombatIndex)) || To.Size() > LockRange * 1.5f) { LockTarget = nullptr; return; }
+	if (To.Size() > LockRange * 1.5f) { LockTarget = nullptr; AddMessage(TEXT("Cible hors de portée"), 1.5f); return; }
+	// cible masquée par un obstacle plus d'une seconde et demie : le verrouillage est perdu, le joueur reprend la caméra
+	FHitResult Hit; FCollisionQueryParams Q; Q.AddIgnoredActor(this); Q.AddIgnoredActor(LockTarget);
+	LockHiddenT = GetWorld()->LineTraceSingleByChannel(Hit, FollowCamera->GetComponentLocation(), LockTarget->GetActorLocation(), ECC_Visibility, Q) ? LockHiddenT + DeltaSeconds : 0.f;
+	if (LockHiddenT > 1.5f) { LockTarget = nullptr; AddMessage(TEXT("Cible perdue derrière un obstacle"), 1.5f); return; }
 	if (Controller)
 	{
-		const FRotator Want(-12.f, To.Rotation().Yaw, 0.f);
-		Controller->SetControlRotation(FMath::RInterpTo(Controller->GetControlRotation(), Want, DeltaSeconds, 8.f));
+		// la caméra s'incline vers une cible plus haute ou plus basse, sans à-coup (interpolation)
+		const float Dist2D = FMath::Max(100.f, To.Size2D());
+		const float Pitch = FMath::Clamp(FMath::RadiansToDegrees(FMath::Atan2(To.Z, Dist2D)) - 12.f, -60.f, 45.f);
+		const FRotator Want(Pitch, To.Rotation().Yaw, 0.f);
+		Controller->SetControlRotation(FMath::RInterpTo(Controller->GetControlRotation(), Want, DeltaSeconds, 6.f));
 	}
 	if (!Hero.Dead()) SetActorRotation(FRotator(0.f, To.Rotation().Yaw, 0.f));
-	DrawDebugCircle(GetWorld(), LockTarget->GetActorLocation() - FVector(0, 0, 85), 70.f, 24, FColor(255, 220, 60), false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+	// repère de cible : losange au-dessus de la tête (aucun cercle sous l'adversaire)
+	const FVector Top = LockTarget->GetActorLocation() + FVector(0, 0, 150.f);
+	const FVector Rgt = FollowCamera->GetRightVector() * 22.f;
+	const FVector Up(0, 0, 26.f);
+	const FColor Col(255, 220, 60);
+	DrawDebugLine(GetWorld(), Top + Up, Top + Rgt, Col, false, -1.f, 0, 3.f);
+	DrawDebugLine(GetWorld(), Top + Rgt, Top - Up, Col, false, -1.f, 0, 3.f);
+	DrawDebugLine(GetWorld(), Top - Up, Top - Rgt, Col, false, -1.f, 0, 3.f);
+	DrawDebugLine(GetWorld(), Top - Rgt, Top + Up, Col, false, -1.f, 0, 3.f);
 }
 
-FString AVelorneCharacter::GetFlightState() const { return UTF8_TO_TCHAR(velorne::HeroLevitation::Name(Levitation.St)); }
+FString AVelorneCharacter::GetFlightState() const { return UTF8_TO_TCHAR(velorne::AerialMotion::Name(Aerial.St)); }
+FString AVelorneCharacter::AerialProfileName() const { return UTF8_TO_TCHAR(Aerial.P.Name.c_str()); }
+
+float AVelorneCharacter::FlightSecondsLeft() const
+{
+	if (!Aerial.InAir()) return -1.f;
+	velorne::AirInput In; In.Up = bAscendHeld; In.Down = bDescendHeld; In.Boost = bSprintHeld; In.Moving = GetVelocity().Size2D() > 50.f;
+	return static_cast<float>(Aerial.SecondsLeft(Hero.Lev, In));
+}
+
+void AVelorneCharacter::LoadMagicSystems()
+{
+	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"));
+	std::string Err;
+	{
+		velorne::Json J;
+		bAirRules = VelorneFiles::Read(FPaths::Combine(Dir, TEXT("aerien.json")), J) && AirRules.LoadJson(J, &Err);
+		if (!bAirRules) UE_LOG(LogTemp, Warning, TEXT("Combat aérien : aerien.json illisible (%s)"), UTF8_TO_TCHAR(Err.c_str()));
+	}
+	{
+		velorne::Json J; Err.clear();
+		bNyx = VelorneFiles::Read(FPaths::Combine(Dir, TEXT("magie_nyx.json")), J) && Nyx.LoadJson(J, &Err);
+		if (!bNyx) UE_LOG(LogTemp, Warning, TEXT("Pierres de Nyx : magie_nyx.json illisible (%s)"), UTF8_TO_TCHAR(Err.c_str()));
+		Nyx.FamilyTier.clear();
+		if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+			for (int32 Tier = 1; Tier <= 5; ++Tier) for (const FString& F : C->FamiliesOfTier(Tier)) Nyx.FamilyTier[TCHAR_TO_UTF8(*F)] = Tier;
+	}
+	RefreshAerialProfile();
+}
+
+void AVelorneCharacter::RefreshAerialProfile()
+{
+	if (!bAirRules) return;
+	const velorne::AerialProfile Want = AirRules.ProfileFor(TCHAR_TO_UTF8(*Magic), Hero.Level());
+	Aerial.TakeoffRatio = AirRules.TakeoffRatio;
+	if (Want.Id != Aerial.P.Id) Aerial.SetProfile(Want);
+}
 
 void AVelorneCharacter::LevitatePressed(const FInputActionValue&)
 {
-	if (!Hero.CanAct()) return;
+	if (!Hero.CanAct() || DialogOpen()) return;
 	UCharacterMovementComponent* Move = GetCharacterMovement();
-	Levitation.ResourceName = "d'énergie de lévitation"; Levitation.DrainPerS = 5.0;
-	Levitation.Toggle(Move->IsMovingOnGround(), GetActorLocation().Z / 100.0, Hero.Lev);
-	if (Levitation.Active()) Move->SetMovementMode(MOVE_Flying);
+	RefreshAerialProfile();
+	Aerial.Toggle(Move->IsMovingOnGround(), GetActorLocation().Z / 100.0, Hero.Lev);
+	if (Aerial.Flying()) Move->SetMovementMode(MOVE_Flying);
 }
 
 void AVelorneCharacter::UpdateFlight(float DeltaSeconds)
 {
 	UCharacterMovementComponent* Move = GetCharacterMovement();
-	if (Levitation.Active() && !Hero.Dead())
+	RefreshAerialProfile();
+	if (!Hero.Dead() && !(Monde && Monde->IsSteering()))
 	{
 		// hauteur au-dessus du sol : rayon vers le bas
 		FHitResult Hit; const FVector From = GetActorLocation();
@@ -817,14 +895,156 @@ void AVelorneCharacter::UpdateFlight(float DeltaSeconds)
 		const bool bGround = GetWorld()->LineTraceSingleByChannel(Hit, From, From - FVector(0, 0, 5000), ECC_Visibility, Q);
 		const float Feet = From.Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		const double Alt = bGround ? (Feet - Hit.Location.Z) / 100.0 : 50.0;
-		const bool bOnFloor = Alt < 0.05;
-		Levitation.ResourceName = "d'énergie de lévitation";
-		Levitation.DrainPerS = GetVelocity().Size2D() > 50.f ? 8.0 : 5.0;   // 5/s sur place, 8/s en déplacement (annexe V1.1)
-		const double Vz = Levitation.VerticalVelocity(DeltaSeconds, From.Z / 100.0, Alt, bOnFloor, bAscendHeld, bDescendHeld, Hero.Lev);
-		if (Levitation.Active()) { if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying); Move->Velocity.Z = static_cast<float>(Vz * 100.0); }
-		else Move->SetMovementMode(MOVE_Walking);
+		velorne::AirInput In;
+		In.OnFloor = Aerial.Flying() ? Alt < 0.05 : Move->IsMovingOnGround();
+		In.Z = Feet / 100.0; In.Altitude = Alt;
+		In.Up = bAscendHeld; In.Down = bDescendHeld; In.Boost = bSprintHeld; In.Moving = GetVelocity().Size2D() > 50.f;
+		In.Falling = GetVelocity().Z <= 0.f;
+		if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->ArsenalEquipped()) In.Attacking = C->GetArsenal()->Busy();
+		double LandStun = 0.0;
+		const double Vz = Aerial.Step(DeltaSeconds, In, Hero.Lev, bAirRules ? AirRules.FallStunHeight : 4.0, bAirRules ? AirRules.FallStun : 0.6, LandStun);
+		if (LandStun > 0.0) Hero.Status.Apply("stun", LandStun);
+		if (Aerial.Iframes > 0.0) Hero.Iframes = FMath::Max(Hero.Iframes, Aerial.Iframes);   // fenêtre de protection de l'esquive aérienne
+		if (Aerial.Flying())
+		{
+			if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying);
+			Move->Velocity.Z = static_cast<float>(Vz * 100.0);
+			if (Aerial.St == velorne::AirState::Dodge) { const FVector V = DodgeDir * AirDodgeSpeed * 100.f; Move->Velocity.X = V.X; Move->Velocity.Y = V.Y; }
+		}
+		else
+		{
+			if (Move->MovementMode == MOVE_Flying) Move->SetMovementMode(MOVE_Falling);
+			if (Aerial.St == velorne::AirState::Glide && Move->IsFalling() && Move->Velocity.Z < Vz * 100.0) Move->Velocity.Z = static_cast<float>(Vz * 100.0);   // chute contrôlée
+		}
+		// en vol : le regard suit la caméra, le déplacement reste libre (reculer, contourner, se décaler en gardant la cible)
+		const bool bStrafe = Aerial.Flying() || bAiming;
+		Move->bOrientRotationToMovement = !bStrafe;
+		bUseControllerRotationYaw = bStrafe && !LockTarget;
 	}
-	if (!Levitation.Message.empty()) { AddMessage(UTF8_TO_TCHAR(Levitation.Message.c_str()), 1.5f); Levitation.Message.clear(); }
+	if (!Aerial.Message.empty()) { AddMessage(UTF8_TO_TCHAR(Aerial.Message.c_str()), 1.8f); Aerial.Message.clear(); }
+}
+
+// ---------------------------------------------------------------- magie unique et Pierres de Nyx (dossier V1.1)
+
+void AVelorneCharacter::VelorneNyx(int32 Count) { Nyx.Stones = FMath::Max(0, Nyx.Stones + Count); AddMessage(FString::Printf(TEXT("[dev] Pierres de Nyx : %d"), Nyx.Stones), 3.f); }
+void AVelorneCharacter::VelorneVolUniversel()
+{
+	AirRules.Universal = !AirRules.Universal; RefreshAerialProfile();
+	AddMessage(FString::Printf(TEXT("[dev] Vol universel : %s (profil : %s)"), AirRules.Universal ? TEXT("oui") : TEXT("non"), *AerialProfileName()), 4.f);
+}
+void AVelorneCharacter::VelorneNiveau(int32 NewLevel)
+{
+	Hero.Prog.Level = FMath::Clamp(NewLevel, 1, static_cast<int32>(velorne::Progression::MaxLevel)); Hero.Prog.XpInLevel = 0;
+	Hero.ApplyProgression(false); SyncProgression(); RefreshAerialProfile();
+	AddMessage(FString::Printf(TEXT("[dev] Niveau %d (profil aérien : %s)"), Hero.Level(), *AerialProfileName()), 4.f);
+}
+
+void AVelorneCharacter::ApplyNyxMagic(const velorne::NyxDraw& D)
+{
+	const bool bFirst = Magic.IsEmpty();
+	SetMagic(UTF8_TO_TCHAR(D.Family.c_str()), D.Tier);   // l'ancienne magie n'est plus possédée : ses compétences sont retirées
+	if (bFirst && Monde) Monde->Intro.RitualDone();
+	RefreshAerialProfile();
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	AddMessage(FString::Printf(TEXT("Nouvelle magie : %s (%s) — compétences équipées (touches 1 à 0)"), C ? *C->FamilyName(Magic) : *Magic, UTF8_TO_TCHAR(velorne::SpinRules::TierName(D.Tier))), 6.f);
+}
+
+void AVelorneCharacter::OpenMagic(int32 Page)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!N || !C) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	auto U = [](const std::string& X) { return FString(UTF8_TO_TCHAR(X.c_str())); };
+	TArray<FOpt> Opts;
+	FString T;
+	if (Page == 1)
+	{
+		T = TEXT("Historique des tirages (les plus récents en bas) :");
+		if (Nyx.History.empty()) T += TEXT("\naucun tirage");
+		for (const std::string& L : Nyx.History)
+		{
+			const size_t A = L.find(':'), B = L.find(':', A + 1);
+			if (A == std::string::npos || B == std::string::npos) continue;
+			T += FString::Printf(TEXT("\n%s : %s — %s"), *U(velorne::NyxSystem::KindName(L.substr(0, A))), *C->FamilyName(U(L.substr(A + 1, B - A - 1))), *U(L.substr(B + 1)));
+		}
+		Opts.Add(FOpt(TEXT("Retour"), [this]() { OpenMagic(0); }));
+		Opts.Add(FOpt(TEXT("Fermer"), nullptr));
+		N->ShowDialog(TEXT("Magie"), T, Opts);
+		return;
+	}
+	T = Magic.IsEmpty() ? FString(TEXT("Magie actuelle : aucune. Le Maître Mage Orvael éveille la magie au Cercle des Arcanes."))
+		: FString::Printf(TEXT("Magie actuelle : %s (%s) — ta seule magie."), *C->FamilyName(Magic), UTF8_TO_TCHAR(velorne::SpinRules::TierName(MagicTier)));
+	T += FString::Printf(TEXT("\nMobilité aérienne : %s"), *AerialProfileName());
+	T += FString::Printf(TEXT("\nPierres de Nyx : %d"), Nyx.Stones);
+	T += TEXT("\n\nUn personnage ne possède qu'une magie. Un résultat plus rare remplace la tienne automatiquement ; un résultat de même rareté ou moins rare te sera proposé : tu pourras l'accepter ou garder ta magie (les Pierres dépensées ne sont pas rendues).");
+	if (!bNyx) T += TEXT("\n\n(magie_nyx.json illisible : tirages indisponibles)");
+	if (bNyx && Nyx.HasPending) Opts.Add(FOpt(TEXT("Résultat en attente : décider"), [this]() { ShowNyxDecision(); }));
+	if (bNyx)
+	{
+		Opts.Add(FOpt(FString::Printf(TEXT("Spin Épique (%d Pierres)"), Nyx.Costs["epique"]), [this]() { OpenNyx(TEXT("epique")); }));
+		Opts.Add(FOpt(FString::Printf(TEXT("Spin Légendaire (%d Pierres)"), Nyx.Costs["legendaire"]), [this]() { OpenNyx(TEXT("legendaire")); }));
+		Opts.Add(FOpt(TEXT("Historique des tirages"), [this]() { OpenMagic(1); }));
+	}
+	Opts.Add(FOpt(TEXT("Fermer"), nullptr));
+	N->ShowDialog(TEXT("Magie"), T, Opts);
+}
+
+void AVelorneCharacter::OpenNyx(const FString& Kind)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!N || !C || !bNyx) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	const std::string K = TCHAR_TO_UTF8(*Kind);
+	const std::string Cur = TCHAR_TO_UTF8(*Magic);
+	const int32 Cost = Nyx.Costs.count(K) ? Nyx.Costs[K] : 0;
+	const int32 Tier = Nyx.Guaranteed.count(K) ? Nyx.Guaranteed[K] : 0;
+	FString T = FString::Printf(TEXT("%s — rareté garantie : %s\nCoût : %d Pierres de Nyx  ·  Tu en possèdes : %d\n"),
+		UTF8_TO_TCHAR(velorne::NyxSystem::KindName(K).c_str()), UTF8_TO_TCHAR(velorne::SpinRules::TierName(Tier)), Cost, Nyx.Stones);
+	T += Magic.IsEmpty() ? FString(TEXT("Magie actuelle : aucune\n")) : FString::Printf(TEXT("Magie actuelle : %s (%s), exclue du tirage\n"), *C->FamilyName(Magic), UTF8_TO_TCHAR(velorne::SpinRules::TierName(MagicTier)));
+	const std::string Rule = velorne::NyxSystem::Behavior(!Magic.IsEmpty(), MagicTier, Tier);
+	T += Rule == "attribution" ? TEXT("Règle : la magie obtenue te sera attribuée directement.")
+		: (Rule == "automatique" ? TEXT("Règle : résultat plus rare que ta magie, remplacement automatique.")
+		: TEXT("Règle : résultat de même rareté ou moins rare, tu choisiras de l'accepter ou de garder ta magie (Pierres non rendues en cas de refus)."));
+	T += TEXT("\n\nMagies possibles et chances :");
+	for (const velorne::NyxCandidate& Cd : Nyx.Candidates(K, Cur))
+		T += FString::Printf(TEXT("\n%s — %.2f %%"), *C->FamilyName(UTF8_TO_TCHAR(Cd.Family.c_str())), Cd.Chance);
+	TArray<FOpt> Opts;
+	const std::string Why = Nyx.CanDraw(K, Cur);
+	if (Why.empty())
+		Opts.Add(FOpt(FString::Printf(TEXT("Confirmer le tirage (%d Pierres)"), Cost), [this, K]() {
+			velorne::XorShiftRandom Rng((++SpinSeed + static_cast<uint64>(FDateTime::Now().GetTicks())) * 0x9E3779B97F4A7C15ull);
+			velorne::NyxDraw D; std::string W;
+			if (!Nyx.Draw(K, TCHAR_TO_UTF8(*Magic), MagicTier, Rng, D, &W)) { AddMessage(UTF8_TO_TCHAR(W.c_str()), 3.f); return; }
+			if (D.Behavior == "confirmation") { SaveGame(); ShowNyxDecision(); return; }
+			ApplyNyxMagic(D);
+			SaveGame();
+			UVelorneCombatSubsystem* Cs = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+			if (UVelorneNarrativeSubsystem* Ns = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
+				Ns->ShowDialog(TEXT("Pierres de Nyx"), FString::Printf(TEXT("%s : %s (%s).\n%s"), UTF8_TO_TCHAR(velorne::NyxSystem::KindName(D.Kind).c_str()),
+					Cs ? *Cs->FamilyName(Magic) : *Magic, UTF8_TO_TCHAR(velorne::SpinRules::TierName(D.Tier)),
+					D.Behavior == "automatique" ? TEXT("Plus rare que ta magie précédente : elle la remplace automatiquement.") : TEXT("C'est désormais ta magie.")),
+					{TPair<FString, TFunction<void()>>(TEXT("Continuer"), nullptr)});
+		}));
+	else T += FString::Printf(TEXT("\n\nTirage impossible : %s."), UTF8_TO_TCHAR(Why.c_str()));
+	Opts.Add(FOpt(TEXT("Annuler (aucune Pierre dépensée)"), [this]() { OpenMagic(0); }));
+	N->ShowDialog(TEXT("Pierres de Nyx"), T, Opts);
+}
+
+void AVelorneCharacter::ShowNyxDecision()
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!N || !C || !Nyx.HasPending) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	const FString New = C->FamilyName(UTF8_TO_TCHAR(Nyx.Pending.Family.c_str()));
+	const FString Old = Magic.IsEmpty() ? FString(TEXT("aucune")) : C->FamilyName(Magic);
+	const FString T = FString::Printf(TEXT("Résultat : %s (%s)\nTa magie actuelle : %s (%s)\n\nACCEPTER LA NOUVELLE MAGIE : ton ancienne magie est remplacée, %s devient ta seule magie.\nCONSERVER MA MAGIE ACTUELLE : le résultat est refusé, %s reste active. Les Pierres dépensées ne sont pas rendues.\n\n(Fermer cette fenêtre ne décide rien : touche P pour y revenir.)"),
+		*New, UTF8_TO_TCHAR(velorne::SpinRules::TierName(Nyx.Pending.Tier)), *Old, UTF8_TO_TCHAR(velorne::SpinRules::TierName(MagicTier)), *New, *Old);
+	N->ShowDialog(TEXT("Pierres de Nyx"), T, {
+		FOpt(TEXT("ACCEPTER LA NOUVELLE MAGIE"), [this]() { velorne::NyxDraw D; if (Nyx.Accept(D)) { ApplyNyxMagic(D); SaveGame(); } }),
+		FOpt(TEXT("CONSERVER MA MAGIE ACTUELLE"), [this]() { Nyx.Refuse(); SaveGame(); AddMessage(TEXT("Tu gardes ta magie actuelle."), 3.f); }) });
 }
 
 // ---------------------------------------------------------------- sauvegarde (SaveSystem Godot, format vel_td_save_v1)
@@ -844,6 +1064,7 @@ bool AVelorneCharacter::SaveGame()
 	if (Monde) { S.Extra.Set("heure", static_cast<double>(Monde->Hour)); S.Extra.Set("monde", Monde->SaveSystems()); }
 	S.Extra.Set("magie", std::string(TCHAR_TO_UTF8(*Magic))); S.Extra.Set("magie_rang", MagicTier); S.Extra.Set("spin_pity", SpinsSinceEpic);
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) S.Extra.Set("arsenal", C->GetArsenal()->Save());
+	if (bNyx) S.Extra.Set("nyx", Nyx.Save());
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -860,13 +1081,14 @@ bool AVelorneCharacter::LoadGame()
 	if (!VelorneFiles::Read(SavePath(), J)) return false;
 	velorne::HeroSave S;
 	if (!velorne::LoadHero(J, Hero, S)) { AddMessage(TEXT("Sauvegarde illisible"), 3.f); return false; }
-	bWasDead = false; Levitation = velorne::HeroLevitation();
+	bWasDead = false; Aerial.Reset();
 	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	SetActorLocation(FVector(S.X * 100.0, S.Y * 100.0, S.Z * 100.0), false, nullptr, ETeleportType::TeleportPhysics);
 	if (Controller) Controller->SetControlRotation(FRotator(S.CamPitch, S.CamYaw, 0.f));
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); SyncProgression(); C->SetMana(static_cast<float>(S.Mp)); }
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) { C->GetArsenal()->LoadSave(S.Extra.Get("arsenal")); ConfigureDefense(); }
+	Nyx.LoadSave(S.Extra.Get("nyx"));   // ancienne sauvegarde : 0 Pierre, rien en attente
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
 	if (Monde && S.Extra.Has("monde")) Monde->LoadSystems(S.Extra.Get("monde"));
@@ -890,6 +1112,7 @@ void AVelorneCharacter::NewGame()
 	Hero.ApplyProgression(true);
 	SyncProgression();
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->SetMana(C->GetMaxMana()); if (C->GetArsenal()) C->GetArsenal()->LoadSave(velorne::Json::MakeObject()); }
+	Nyx.LoadSave(velorne::Json::MakeObject()); Aerial.Reset();
 	SaveExtra = velorne::Json::MakeObject();
 	Magic.Reset(); MagicTier = 0; MagicSlots.Reset(); SpinsSinceEpic = 0;
 	if (Monde) Monde->LoadSystems(velorne::Json::MakeObject());
@@ -1134,7 +1357,7 @@ void AVelorneCharacter::OpenTravel(int32 Page)
 		Opts.Add(TPair<FString, TFunction<void()>>(Dest.Name, [this, Dest]() {
 			Monde->LoadAround(Dest.At);
 			float Z = 0.f; Monde->GroundZ(Dest.At, Z);
-			Levitation = velorne::HeroLevitation(); GetCharacterMovement()->SetMovementMode(MOVE_Walking);
+			Aerial.Reset(); GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 			SetActorLocation(FVector(Dest.At.X, Dest.At.Y, Z + 120.f), false, nullptr, ETeleportType::TeleportPhysics);
 			RespawnPoint = GetActorLocation();
 			AddMessage(FString::Printf(TEXT("Arrivée : %s"), *Dest.Name), 3.f);

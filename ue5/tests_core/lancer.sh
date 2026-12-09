@@ -32,3 +32,5 @@ g++ $F -o test_animaux test_animaux.cpp $C/VelorneBruAnimals.cpp $C/VelorneJson.
 g++ $F -o test_progression test_progression.cpp $C/VelorneProgression.cpp $C/VelorneJson.cpp && ./test_progression
 g++ $F -o test_arsenal test_arsenal.cpp $C/VelorneArsenal.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_arsenal
 g++ -std=c++17 -O1 -Wall -Wextra -Wshadow -o test_arsenal_stress test_arsenal_stress.cpp $C/VelorneArsenal.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_arsenal_stress
+g++ $F -o test_nyx test_nyx.cpp $C/VelorneNyx.cpp $C/VelorneJson.cpp && ./test_nyx
+g++ $F -o test_aerien test_aerien.cpp $C/VelorneAerial.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_aerien

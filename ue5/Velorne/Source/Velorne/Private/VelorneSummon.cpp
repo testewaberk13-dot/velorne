@@ -121,5 +121,10 @@ void AVelorneSummon::Tick(float DeltaSeconds)
 	if (To.Size() > 20.f) { P += To.GetSafeNormal() * FMath::Min(To.Size(), static_cast<float>(T.MoveSpeed) * SumPx * DeltaSeconds); SetActorRotation(To.Rotation()); }
 	P.Z = Hero->GetActorLocation().Z - 40.f;
 	SetActorLocation(P);
-	if (TauntT > 0.f) DrawDebugCircle(GetWorld(), P, 90.f, 24, FColor(150, 230, 255), false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+	if (TauntT > 0.f)   // provocation : chevrons au-dessus de l'invocation (aucun anneau autour d'elle, dossier du combat aérien)
+	{
+		const FVector Top = GetActorLocation() + FVector(0, 0, 170.f);
+		DrawDebugLine(GetWorld(), Top + FVector(-30, 0, 20), Top, FColor(150, 230, 255), false, -1.f, 0, 3.f);
+		DrawDebugLine(GetWorld(), Top, Top + FVector(30, 0, 20), FColor(150, 230, 255), false, -1.f, 0, 3.f);
+	}
 }

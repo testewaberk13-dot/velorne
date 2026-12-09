@@ -9,6 +9,8 @@
 #include "VelorneHero.h"
 #include "VelorneSummons.h"
 #include "VelorneArsenal.h"
+#include "VelorneAerial.h"
+#include "VelorneNyx.h"
 #include "VelorneCharacter.generated.h"
 
 class UCameraComponent;
@@ -62,6 +64,18 @@ public:
 	const TArray<TPair<FString, float>>& GetMessages() const { return Messages; }
 	AVelorneDummy* GetLockTarget() const { return LockTarget; }
 	FString GetFlightState() const;
+	/** Combat aérien : secondes de vol restantes au rythme actuel (-1 : au sol) et nom du profil aérien. */
+	float FlightSecondsLeft() const;
+	FString AerialProfileName() const;
+	bool IsAirborneCombat() const { return Aerial.InAir(); }
+	/** Pierres de Nyx possédées. */
+	int32 GetNyxStones() const { return Nyx.Stones; }
+	/** Console de développement (touche ² ou ~) : ajoute des Pierres de Nyx pour tester les tirages. */
+	UFUNCTION(Exec) void VelorneNyx(int32 Count);
+	/** Console de développement : bascule le vol universel (règle à trancher) pour tester les deux règles. */
+	UFUNCTION(Exec) void VelorneVolUniversel();
+	/** Console de développement : fixe le niveau du personnage (tests du vol appris). */
+	UFUNCTION(Exec) void VelorneNiveau(int32 NewLevel);
 	/** Nom de la région où se trouve le héros. */
 	FString GetRegionName() const;
 	/** Objet le plus proche avec lequel interagir (pour l'invite à l'écran). */
@@ -171,6 +185,12 @@ public:
 	void SetMagic(const FString& Family, int32 Tier);
 	/** Magic Spin réel (taux du canon, garantie Épique au 5e tirage) : renvoie la rareté tirée. */
 	int32 RitualSpin(bool& bForced);
+	/** Menu Magie (touche P) : magie actuelle, Pierres de Nyx, tirages Épique et Légendaire, historique. */
+	void OpenMagic(int32 Page = 0);
+	/** Présentation d'un tirage (rareté garantie, coût, solde, magies admissibles, chances, règle de remplacement). */
+	void OpenNyx(const FString& Kind);
+	/** Décision sur un résultat de même rareté ou inférieur (accepter / conserver). */
+	void ShowNyxDecision();
 	bool IsDescendHeld() const { return bDescendHeld; }
 	/** Multiplicateur de vitesse du terrain (boue, eau peu profonde, tourbière) posé par le monde. */
 	float TerrainSpeed = 1.f;
@@ -235,7 +255,17 @@ private:
 	uint64 SpinSeed = 0;
 
 	velorne::HeroState Hero;
-	velorne::HeroLevitation Levitation;
+	velorne::AerialMotion Aerial;
+	velorne::AerialRules AirRules;
+	bool bAirRules = false;
+	velorne::NyxSystem Nyx;
+	bool bNyx = false;
+	float LockHiddenT = 0.f;     // cible masquée par un obstacle depuis ce temps
+	float AirDodgeSpeed = 0.f;
+	void LoadMagicSystems();
+	void RefreshAerialProfile();
+	/** Applique une magie obtenue par les Pierres de Nyx (remplace l'unique magie possédée). */
+	void ApplyNyxMagic(const velorne::NyxDraw& D);
 	TArray<TPair<FString, float>> Messages;
 	UPROPERTY() AVelorneDummy* LockTarget = nullptr;
 	bool bSprintHeld = false;

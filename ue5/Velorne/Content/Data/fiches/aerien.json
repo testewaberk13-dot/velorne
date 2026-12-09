@@ -1,0 +1,199 @@
+{
+ "version": "1.0",
+ "source": "Dossier « Système de combat aérien » V1.0 et « Commandes aériennes » V1.0 du créateur (09/12/2026)",
+ "statut": "PROPOSITION — toutes les valeurs chiffrées sont des propositions de Claude à valider (le dossier n'en donne aucune)",
+ "ressource": "énergie de lévitation existante (Intelligence) = énergie aérienne : aucun attribut nouveau",
+ "vol_universel": true,
+ "_vol_universel": "true (valeur actuelle, pour ne rien retirer) : tout le monde garde la lévitation d'avant (profil « universel ») ; les magies qui volent ont leur propre profil. false : règle du dossier (pas de vol universel ; vol appris au niveau niveau_vol_appris, profil « appris »). À trancher par le créateur.",
+ "niveau_vol_appris": 15,
+ "seuil_chute_m": 4.0,
+ "etourdissement_chute_s": 0.6,
+ "portee_verticale_corps_a_corps_m": 2.5,
+ "decollage_reserve_min": 0.25,
+ "profils": {
+  "aucun": {
+   "nom": "Saut et chute contrôlée",
+   "texte": "Étape 1 : saut, puis Espace maintenu pour freiner la chute.",
+   "vol": false,
+   "plane_chute_m_s": 3.0,
+   "conso": {
+    "plane": 4
+   },
+   "recuperation_chute": false
+  },
+  "appris": {
+   "nom": "Vol appris",
+   "texte": "Vol appris tardivement : maintien temporaire, puis perte progressive d'altitude.",
+   "vol": true,
+   "maintien": "temporaire",
+   "maintien_max_s": 8,
+   "perte_m_s": 1.0,
+   "plafond_m": 6,
+   "montee_m_s": 2.5,
+   "vitesse_m_s": 4.5,
+   "acceleration": 1.4,
+   "conso": {
+    "maintien": 6,
+    "deplacement": 9,
+    "acceleration": 16,
+    "montee": 9,
+    "plane": 3
+   },
+   "plane_chute_m_s": 2.5,
+   "plongee_m_s": 10,
+   "esquive": {
+    "cout": 18,
+    "distance_m": 4.5,
+    "duree_s": 0.3,
+    "protection_s": 0.18,
+    "recuperation_s": 0.8,
+    "montante": false,
+    "plongeante": true
+   },
+   "recuperation_chute": true,
+   "cout_recuperation": 20
+  },
+  "vent": {
+   "nom": "Portance du Vent",
+   "texte": "Courants et portance : maintien stable, fortes accélérations, impulsions dans toutes les directions.",
+   "vol": true,
+   "maintien": "stable",
+   "plafond_m": 9,
+   "montee_m_s": 4,
+   "vitesse_m_s": 6,
+   "acceleration": 2.0,
+   "conso": {
+    "maintien": 4,
+    "deplacement": 7,
+    "acceleration": 12,
+    "montee": 7,
+    "plane": 2
+   },
+   "plane_chute_m_s": 1.5,
+   "plongee_m_s": 13,
+   "esquive": {
+    "cout": 12,
+    "distance_m": 6,
+    "duree_s": 0.28,
+    "protection_s": 0.18,
+    "recuperation_s": 0.6,
+    "montante": true,
+    "plongeante": true
+   },
+   "recuperation_chute": true,
+   "cout_recuperation": 12
+  },
+  "dragon": {
+   "nom": "Plané draconique",
+   "texte": "Fiche du Dragon divin : planer, sans vol libre illimité. Maintien court, puis descente planée.",
+   "vol": true,
+   "maintien": "temporaire",
+   "maintien_max_s": 5,
+   "perte_m_s": 1.5,
+   "plafond_m": 6,
+   "montee_m_s": 3,
+   "vitesse_m_s": 5.5,
+   "acceleration": 1.6,
+   "conso": {
+    "maintien": 6,
+    "deplacement": 8,
+    "acceleration": 14,
+    "montee": 10,
+    "plane": 1.5
+   },
+   "plane_chute_m_s": 1.2,
+   "plongee_m_s": 14,
+   "esquive": {
+    "cout": 16,
+    "distance_m": 5,
+    "duree_s": 0.3,
+    "protection_s": 0.18,
+    "recuperation_s": 0.7,
+    "montante": false,
+    "plongeante": true
+   },
+   "recuperation_chute": true,
+   "cout_recuperation": 15
+  },
+  "phenix": {
+   "nom": "Mobilité du Phénix",
+   "texte": "Fiche du Phénix : mobilité aérienne, esquives en bonds aériens.",
+   "vol": true,
+   "maintien": "temporaire",
+   "maintien_max_s": 6,
+   "perte_m_s": 1.2,
+   "plafond_m": 7,
+   "montee_m_s": 3.5,
+   "vitesse_m_s": 5.5,
+   "acceleration": 1.7,
+   "conso": {
+    "maintien": 5,
+    "deplacement": 8,
+    "acceleration": 13,
+    "montee": 8,
+    "plane": 2
+   },
+   "plane_chute_m_s": 1.8,
+   "plongee_m_s": 12,
+   "esquive": {
+    "cout": 12,
+    "distance_m": 5.5,
+    "duree_s": 0.28,
+    "protection_s": 0.2,
+    "recuperation_s": 0.55,
+    "montante": true,
+    "plongeante": true
+   },
+   "recuperation_chute": true,
+   "cout_recuperation": 15
+  },
+  "gravite": {
+   "nom": "Contrôle de la chute",
+   "texte": "Gravité : pas de vol, mais chute très lente et rattrapage de n'importe quelle chute.",
+   "vol": false,
+   "plane_chute_m_s": 0.8,
+   "conso": {
+    "plane": 2
+   },
+   "recuperation_chute": true,
+   "cout_recuperation": 10
+  },
+  "universel": {
+   "nom": "Lévitation",
+   "texte": "Lévitation d'avant (tout le monde) : maintien stable, plafond 7 m, 5 d'énergie par seconde sur place, 8 en déplacement.",
+   "vol": true,
+   "maintien": "stable",
+   "plafond_m": 7,
+   "montee_m_s": 3,
+   "vitesse_m_s": 5,
+   "acceleration": 1.4,
+   "conso": {
+    "maintien": 5,
+    "deplacement": 8,
+    "acceleration": 14,
+    "montee": 8,
+    "plane": 0.5
+   },
+   "plane_chute_m_s": 2,
+   "plongee_m_s": 10,
+   "esquive": {
+    "cout": 18,
+    "distance_m": 4.5,
+    "duree_s": 0.3,
+    "protection_s": 0.18,
+    "recuperation_s": 0.8,
+    "montante": false,
+    "plongeante": true
+   },
+   "recuperation_chute": true,
+   "cout_recuperation": 20
+  }
+ },
+ "magies": {
+  "vent": "vent",
+  "dragon": "dragon",
+  "phenix": "phenix",
+  "gravite": "gravite"
+ },
+ "_magies": "Seules les magies dont la fiche décrit une mobilité aérienne ont un profil (Vent, Dragon divin, Phénix, Gravité). Foudre, Léviathan, Dix Ombres : aucun vol inventé. Démoniaque et Lumière gardent leurs compétences de « vol court » existantes."
+}

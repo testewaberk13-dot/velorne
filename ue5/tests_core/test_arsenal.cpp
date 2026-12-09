@@ -1,4 +1,4 @@
-// Tests de propriétés de l'Arsenal V1 (7 familles des dossiers d'armes du 09/12/2026). Pas de référence Godot : règles des dossiers.
+﻿// Tests de propriétés de l'Arsenal V1 (7 familles des dossiers d'armes du 09/12/2026). Pas de référence Godot : règles des dossiers.
 #include "../Velorne/Source/Velorne/Core/VelorneArsenal.h"
 #include "../Velorne/Source/Velorne/Core/VelorneHero.h"
 #include <cmath>
@@ -197,6 +197,12 @@ int main() {
 		}
 		CHECK(Played > 100 && Recognized == Played, ("tous les combos jouables et reconnus — manquants :" + Missing).c_str());
 		std::printf("(%d combos joués avec les commandes)\n", Played);
+	}
+	{ // combat aérien : en vol, une cible 6 m plus bas est hors de portée ; à 1 m elle est touchée (attaques aériennes A)
+		Bench B(Base, "epee"); B.Target(1.0); B.C.Airborne = true; B.C.Z = 6.0;
+		B.Light(); B.Run(0.6); CHECK(B.W.Targets[0].Hp == 1e6, "vol : cible au sol trop basse, pas touchée");
+		Bench B2(Base, "epee"); B2.Target(1.0); B2.C.Airborne = true; B2.C.Z = 1.0;
+		B2.Light(); B2.Run(0.6); CHECK(B2.W.Targets[0].Hp < 1e6, "vol bas : la cible est touchée");
 	}
 	std::printf("arsenal : %d ok, %d échec%s\n", ok, ko, ko > 1 ? "s" : "");
 	return ko ? 1 : 0;

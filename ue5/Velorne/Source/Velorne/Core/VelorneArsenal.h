@@ -94,7 +94,7 @@ struct ArsEvent {
 	bool Heavy = false;
 };
 
-struct ArsContext { Vec2 Pos; double Aim = 0; bool Airborne = false, Sprinting = false; };
+struct ArsContext { Vec2 Pos; double Aim = 0; bool Airborne = false, Sprinting = false; double Z = 0; double VerticalReach = 2.5; };
 
 class Arsenal {
 public:

@@ -61,6 +61,7 @@ int32 UVelorneCombatSubsystem::AddTarget(const FVector& Location, double Hp, con
 {
 	velorne::CombatTarget T;
 	T.Pos = ToGround(Location);
+	T.Z = Location.Z / 100.0;   // hauteur : portée verticale des coups en vol
 	T.Hp = Hp; T.MaxHp = Hp; T.IsBoss = bBoss; T.IsHeavy = bHeavy; T.RadiusM = 0.5;
 	for (const TPair<FString, double>& R : Resistances) T.Resistances[TCHAR_TO_UTF8(*R.Key)] = R.Value;
 	return State->World.AddTarget(T);
@@ -212,7 +213,7 @@ TArray<FVector> UVelorneCombatSubsystem::GetProjectiles(float Z) const
 
 void UVelorneCombatSubsystem::SetTargetLocation(int32 Target, const FVector& Location)
 {
-	if (Target >= 0 && Target < static_cast<int32>(State->World.Targets.size())) State->World.Targets[Target].Pos = ToGround(Location);
+	if (Target >= 0 && Target < static_cast<int32>(State->World.Targets.size())) { State->World.Targets[Target].Pos = ToGround(Location); State->World.Targets[Target].Z = Location.Z / 100.0; }
 }
 
 void UVelorneCombatSubsystem::SetTargetHp(int32 Target, double Hp, double MaxHp)

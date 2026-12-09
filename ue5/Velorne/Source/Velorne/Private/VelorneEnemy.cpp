@@ -57,6 +57,8 @@ void AVelorneEnemy::BeginPlay()
 	Brain.OnStrike = [this](const EnemyStrike& S) {
 		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
 		{
+			// combat aérien : un coup au corps à corps ne peut pas atteindre un héros nettement plus haut (les tirs, eux, l'atteignent)
+			if (Hero->GetActorLocation().Z - GetActorLocation().Z > 250.f) return;
 			// parade parfaite : l'attaquant est déséquilibré (ouverture de riposte) ; parade normale et déviation : petit déséquilibre
 			const FString R = Hero->ReceiveHit(S.Dmg, UTF8_TO_TCHAR(S.Color.c_str()), DisplayNameText());
 			if (R == TEXT("parade")) Brain.Stagger(velorne::ParryStagger, Brain.Stats.Boss);
@@ -121,6 +123,8 @@ void AVelorneEnemy::Tick(float DeltaSeconds)
 	// projectiles et zones
 	const float Z = GetActorLocation().Z;
 	Hazards.Step(DeltaSeconds, G(Hero->GetActorLocation()), 0.4, [this, Hero](const EnemyHazard& H) {
+		// zone au sol : sans effet sur un héros en vol au-dessus (les projectiles, eux, le touchent)
+		if (H.Kind != EnemyHazard::K::Projectile && Hero->GetActorLocation().Z - GroundZ(Hero->GetActorLocation()) > 350.f) return;
 		Hero->ReceiveHit(H.Dmg, UTF8_TO_TCHAR(H.Color.c_str()), DisplayNameText());
 	});
 	for (const EnemyHazard& H : Hazards.Items)
