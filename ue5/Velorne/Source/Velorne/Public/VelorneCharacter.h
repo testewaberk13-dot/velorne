@@ -123,6 +123,7 @@ private:
 	void InteractKey(const FInputActionValue& Value);
 	void TravelKey(const FInputActionValue& Value);
 	void MapKey(const FInputActionValue& Value);
+	void JournalKey(const FInputActionValue& Value);
 	void GrappleKey(const FInputActionValue& Value);
 	void OpenTravel(int32 Page);
 	void SummonKey(const FInputActionValue& Value);
@@ -138,6 +139,8 @@ private:
 public:
 	/** Carte du monde ouverte (touche N) : dessinée par le HUD. */
 	bool bMapOpen = false;
+	/** Journal de Brumeval (touche K ; J est le grappin). */
+	bool bJournalOpen = false;
 	/** Entrée de déplacement redirigée vers le bateau (poussée, gouvernail). */
 	FVector2D BoatInput = FVector2D::ZeroVector;
 	bool IsAscendHeld() const { return bAscendHeld; }
@@ -184,6 +187,7 @@ private:
 	UPROPERTY() UInputAction* InteractAction = nullptr;
 	UPROPERTY() UInputAction* TravelAction = nullptr;
 	UPROPERTY() UInputAction* MapAction = nullptr;
+	UPROPERTY() UInputAction* JournalAction = nullptr;
 	UPROPERTY() UInputAction* GrappleAction = nullptr;
 	UPROPERTY() UInputAction* SummonAction = nullptr;
 	UPROPERTY() UInputAction* AbilityAction = nullptr;

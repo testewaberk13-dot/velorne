@@ -16,5 +16,6 @@ public:
 
 private:
 	void DrawWorldMap(class AVelorneCharacter* H);
+	void DrawJournal(class AVelorneCharacter* H);
 	void Bar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color, const FString& Label);
 };

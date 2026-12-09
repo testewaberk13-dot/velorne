@@ -14,6 +14,7 @@
 #include "VelorneRegionQuests.h"
 #include "VelorneIntro.h"
 #include "VelorneBruLife.h"
+#include "VelorneBruAnimals.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -142,6 +143,12 @@ private:
 	void BuildMine(velorne::MineLevel& M);
 	void ClearMine();
 	void UpdateMines(float DeltaSeconds);
+	/** Animaux du village de Brumeval : créés à l'approche (moins de 100 m), retirés au-delà de 160 m. */
+	void UpdateAnimals(float DeltaSeconds);
+	velorne::BruAnimals Animals;
+	bool bAnimalsReady = false;
+	float CritterZTimer = 0.f;
+	UPROPERTY() TArray<class AVelorneCritter*> CritterActors;
 	void OpenMineShop();
 	// océan
 	struct FDock { FVector Water, Land; FString Region; };

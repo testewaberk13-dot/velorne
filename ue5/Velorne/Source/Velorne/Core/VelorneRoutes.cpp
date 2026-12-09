@@ -113,10 +113,12 @@ std::string Bounties::AmbushCleared(const std::string& faction, Vec2 hero) {
 std::string Bounties::LairNear(Vec2 hero) {
 	for (const auto& b : BountyList()) {
 		St& s = S[b.Id];
-		if (s.State == "repaire" && !s.ChiefOut && (b.At - hero).Length() <= LairRadius) { s.ChiefOut = true; return b.Id; }
+		if (!LairInMine(b.Id) && s.State == "repaire" && !s.ChiefOut && (b.At - hero).Length() <= LairRadius) { s.ChiefOut = true; return b.Id; }
 	}
 	return "";
 }
+bool Bounties::ChiefDue(const std::string& id) { auto it = S.find(id); if (it == S.end() || it->second.State != "repaire" || it->second.ChiefOut) return false; it->second.ChiefOut = true; return true; }
+void Bounties::ChiefLeft(const std::string& id) { auto it = S.find(id); if (it != S.end() && it->second.State == "repaire") it->second.ChiefOut = false; }
 void Bounties::ChiefDown(const std::string& id) { auto it = S.find(id); if (it != S.end() && it->second.State == "repaire") { it->second.State = "chef_vaincu"; it->second.ChiefOut = false; } }
 bool Bounties::Claim(const std::string& id, int& gold, std::string& relic) {
 	auto it = S.find(id); if (it == S.end() || it->second.State != "chef_vaincu") return false;

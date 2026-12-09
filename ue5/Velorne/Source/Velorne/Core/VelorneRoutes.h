@@ -58,6 +58,12 @@ public:
 	std::string AmbushCleared(const std::string& faction, Vec2 hero);
 	/** Repaire à portée : renvoie l'identifiant de la prime dont le chef doit apparaître. */
 	std::string LairNear(Vec2 hero);
+	/** Repaire au fond d'une mine (Q-CRIM-03, choix 79) : le chef n'apparaît pas en surface mais dans la salle d'alpha. */
+	static bool LairInMine(const std::string& id) { return id == "Q-CRIM-03"; }
+	/** Vrai (une seule fois) si la prime est en phase « repaire » et son chef pas encore sorti. */
+	bool ChiefDue(const std::string& id);
+	/** Le chef a disparu sans être vaincu (le héros a quitté la mine) : il pourra réapparaître. */
+	void ChiefLeft(const std::string& id);
 	void ChiefDown(const std::string& id);
 	/** Prime réclamée au tableau : or, relique, Écu Noir. Vrai si payée. */
 	bool Claim(const std::string& id, int& gold, std::string& relic);

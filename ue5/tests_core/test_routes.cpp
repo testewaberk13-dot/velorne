@@ -24,6 +24,13 @@ int main() {
 	  int g = 0; std::string rel; CHECK(!B.Claim("Q-CRIM-02", g, rel), "pas payée avant la mort du chef");
 	  B.ChiefDown("Q-CRIM-02"); CHECK(B.Claim("Q-CRIM-02", g, rel) && g == 1200 && rel == "rel_cimeterre_crochet" && B.BlackCoins == 1, "prime payée : or, relique, Écu Noir");
 	  Bounties C; C.FromJson(B.ToJson()); CHECK(C.S["Q-CRIM-02"].State == "terminee" && C.BlackCoins == 1, "sauvegarde des primes"); }
+	{ Bounties G; G.Accept("Q-CRIM-03"); G.AmbushCleared("scorie_noir", {0, 0}); G.AmbushCleared("scorie_noir", {200, 262});
+	  CHECK(G.S["Q-CRIM-03"].State == "repaire", "Garrik : repaire révélé");
+	  CHECK(G.LairNear({240, 262}).empty(), "Garrik : pas de chef en surface (repaire au fond de la mine)");
+	  CHECK(Bounties::LairInMine("Q-CRIM-03") && !Bounties::LairInMine("Q-CRIM-02"), "seul Q-CRIM-03 est dans une mine");
+	  CHECK(G.ChiefDue("Q-CRIM-03") && !G.ChiefDue("Q-CRIM-03"), "le chef du fond sort une seule fois");
+	  G.ChiefLeft("Q-CRIM-03"); CHECK(G.ChiefDue("Q-CRIM-03"), "il réapparaît si le héros quitte la mine sans le vaincre");
+	  G.ChiefDown("Q-CRIM-03"); CHECK(!G.ChiefDue("Q-CRIM-03"), "plus de chef une fois vaincu"); }
 	CHECK(DirectionWord({0, 1}) == "sud" && DirectionWord({-1, 0}) == "ouest", "directions (z vers le sud)");
 	std::printf("test_routes : %d vérifications réussies, %d échecs\n", ok, ko);
 	return ko ? 1 : 0;

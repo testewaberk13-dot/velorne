@@ -30,6 +30,14 @@ public:
 	std::string Discover(const std::string& Id, double Day);
 	/** Évolution du village (réparation de la maison des Vey en un jour de jeu, fête après 4 secrets) : messages. */
 	std::vector<std::string> CheckEvolution(double Now);
+	/** Vrai si le point (m, repère du village) est dans l'emprise d'un bâtiment (+ marge). */
+	bool InBuilding(double X, double Z, double Margin = 0.3) const;
+	/** Heure de fermeture des portes (day.lock_from à day.lock_to : 22 h 30 à 6 h). */
+	bool LockHour(double Hour) const;
+	/** Porte factice ou verrouillée la nuit (sauf auberge, chapelle et le bâtiment où l'on se trouve) à moins de 1,3 m du point « out » : texte, sinon vide. */
+	std::vector<std::string> ClosedDoor(double Lx, double Lz, double Hour, const std::string& InsideId = std::string()) const;
+	/** Journal de Brumeval (bruJournal) : secrets par niveau (✔ trouvé, … indice, ??? inconnu), objets, maison abandonnée, village. */
+	std::vector<std::string> Journal() const;
 	Json ToJson() const;
 	void FromJson(const Json& J);
 private:

@@ -24,4 +24,16 @@ int main() {
 	L.CheckEvolution(2.1); CHECK(L.Repair == 2, "maison réparée après un jour");
 	L.Discover("bibliotheque", 1); L.Discover("grenouille", 1); L.Discover("maison", 1); L.CheckEvolution(2.2); CHECK(L.Fete, "fête après 4 secrets");
 	BruLife P; P.FromJson(L.ToJson()); CHECK(P.Found.size() == L.Found.size() && P.Bookcase && P.Repair == 2 && P.Items.count("cle_aube"), "sauvegarde");
+	{ BruLife Q; Json Dd; Json::ParseFile("../Velorne/Content/Data/monde/brumeval_vie.json", Dd); Q.Data = Dd;
+	  CHECK(Q.LockHour(23) && Q.LockHour(3) && !Q.LockHour(12) && !Q.LockHour(6.0) && Q.LockHour(22.5) && !Q.LockHour(22.4), "portes fermées de 22 h 30 à 6 h");
+	  CHECK(Q.ClosedDoor(-7.71, -4.906, 23).empty(), "auberge ouverte la nuit");
+	  CHECK(!Q.ClosedDoor(7.921, 5.28, 23).empty() && Q.ClosedDoor(7.921, 5.28, 23)[0].find("verrouillée") != std::string::npos, "échoppe verrouillée la nuit");
+	  CHECK(Q.ClosedDoor(7.921, 5.28, 12).empty(), "échoppe ouverte de jour");
+	  CHECK(Q.ClosedDoor(7.921, 5.28, 23, "echoppe").empty(), "pas verrouillé de l'intérieur");
+	  CHECK(Q.ClosedDoor(13.273, -13.702, 12)[0].find("fermée à clé") != std::string::npos, "fausse porte : toujours fermée à clé");
+	  CHECK(Q.ClosedDoor(0, 0, 23).empty(), "pas de porte à moins de 1,3 m au centre de la place");
+	  auto J = Q.Journal(); CHECK(J.size() >= 9 && J[0] == "Journal de Brumeval" && J[1] == "Secrets : 0 / 7" && J[2].find("???") != std::string::npos, "journal : secrets inconnus");
+	  Q.Flags.insert("hint_chat"); Q.Discover("initiales", 1); Q.Items.insert("cle_aube"); Q.Story.insert("ab_lettre");
+	  std::string All; for (const std::string& Ln : Q.Journal()) All += Ln + "\n";
+	  CHECK(All.find("✔ Les initiales") != std::string::npos && All.find("… Gwenna") != std::string::npos && All.find("Secrets : 1 / 7") != std::string::npos && All.find("Clé de l'aube") != std::string::npos && All.find("1/4 indices") != std::string::npos, "journal : trouvé, indice, objet, maison"); }
 	std::printf("vie de Brumeval : %d ok, %d échec\n", ok, ko); return ko ? 1 : 0; }

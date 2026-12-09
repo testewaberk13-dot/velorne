@@ -27,6 +27,8 @@ public:
 	/** Rayon de détection (m) : la meute désorganisée ne détecte plus qu'à 2 m. */
 	void SetDetect(double Meters) { Brain.Prof.Detect = Meters; }
 	double GetDetect() const { return Brain.Prof.Detect; }
+	/** Déséquilibre l'ennemi (grappin : 0,5 s, comme EnemyAI.stagger de Godot). */
+	void StaggerFor(double Seconds) { Brain.Stagger(Seconds, false); }
 	/** Vrai si l'ennemi a reçu un coup dans la dernière demi-seconde (interrompt un signal d'alpha). */
 	bool RecentlyHit() const { return GetWorld() && GetWorld()->GetTimeSeconds() - LastDamageTime < 0.5f; }
 

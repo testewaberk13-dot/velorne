@@ -17,6 +17,23 @@ void AVelorneHUD::Bar(float X, float Y, float W, float H, float Ratio, const FLi
 	DrawText(Label, FLinearColor::White, X + 6.f, Y + 1.f, GEngine->GetSmallFont(), 1.f);
 }
 
+void AVelorneHUD::DrawJournal(AVelorneCharacter* H)
+{
+	AVelorneMonde* M = H->GetMonde();
+	UFont* Font = GEngine->GetSmallFont();
+	const float W = FMath::Min(Canvas->ClipX - 40.f, 760.f), X = (Canvas->ClipX - W) * 0.5f;
+	float Y = 60.f;
+	DrawRect(FLinearColor(0.05f, 0.04f, 0.03f, 0.88f), X - 14.f, Y - 12.f, W + 28.f, Canvas->ClipY - 2.f * Y + 24.f);
+	if (!M || !M->Life.Data.IsObject()) { DrawText(TEXT("Journal de Brumeval (K pour fermer) : rien à noter pour l'instant."), FLinearColor::White, X, Y, Font, 1.f); return; }
+	bool bFirst = true;
+	for (const std::string& Ln : M->Life.Journal())
+	{
+		const FString T(UTF8_TO_TCHAR(Ln.c_str()));
+		DrawText(bFirst ? T + TEXT("   (K pour fermer)") : T, bFirst ? FLinearColor(1.f, 0.85f, 0.4f) : FLinearColor(0.95f, 0.92f, 0.85f), X, Y, Font, bFirst ? 1.3f : 1.f);
+		Y += bFirst ? 30.f : 20.f; bFirst = false;
+	}
+}
+
 void AVelorneHUD::DrawWorldMap(AVelorneCharacter* H)
 {
 	AVelorneMonde* M = H->GetMonde();
@@ -67,6 +84,7 @@ void AVelorneHUD::DrawHUD()
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(GetOwningPawn());
 	if (!H || !Canvas) return;
 	if (H->bMapOpen) { DrawWorldMap(H); return; }
+	if (H->bJournalOpen) DrawJournal(H);
 	// obscurité des mines (0 à 3) : jamais totalement illisible
 	if (AVelorneMonde* Mo = H->GetMonde())
 	{

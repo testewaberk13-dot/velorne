@@ -17,6 +17,8 @@
 #include "VelorneCharacter.h"
 #include "VelorneChest.h"
 #include "VelorneAlphaPack.h"
+#include "VelorneCritter.h"
+#include <cmath>
 #include "Engine/StaticMeshActor.h"
 #include "Components/StaticMeshComponent.h"
 #include "Materials/MaterialInterface.h"
@@ -220,6 +222,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	UpdateRoads(DeltaSeconds);
 	UpdateSwamp(DeltaSeconds);
 	UpdateMines(DeltaSeconds);
+	UpdateAnimals(DeltaSeconds);
 	UpdateOcean(DeltaSeconds);
 	UpdateIntro(DeltaSeconds);
 	Timer -= DeltaSeconds;
@@ -729,6 +732,8 @@ namespace
 
 void AVelorneMonde::ClearMine()
 {
+	if (TWeakObjectPtr<AActor>* Gc = Chiefs.Find(TEXT("Q-CRIM-03")))   // le héros quitte la mine : Garrik n'est pas « vaincu », il reste au fond
+		if (!Gc->IsValid() || Cast<AVelorneDummy>(Gc->Get())->DeadTime < 0.f) { Chiefs.Remove(TEXT("Q-CRIM-03")); Bounties.ChiefLeft("Q-CRIM-03"); }
 	for (TWeakObjectPtr<AActor>& A : MineProps) if (A.IsValid()) A->Destroy();
 	MineProps.Reset(); MineVisuals.Reset(); MineSpots.Reset(); MineWagon.Reset(); MineRoomIndex = -1;
 	if (MineLantern.IsValid()) MineLantern->DestroyComponent();
@@ -885,6 +890,15 @@ void AVelorneMonde::BuildMine(velorne::MineLevel& M)
 			if ((Rm.Tpl == "galerie" || Rm.Tpl == "minage" || Rm.Tpl == "carrefour") && Rm.L >= 1)
 				if (AVelorneEnemy* E = SpawnFoe(UTF8_TO_TCHAR(Def->Enemy.c_str()), MU(Off(Rm.Center, 2, 0.1, 2))))
 				{ E->RespawnSeconds = 60.f; MineProps.Add(E); }
+	if (M.Id == "monts" && Bounties.ChiefDue("Q-CRIM-03"))   // Garrik Bras-d'Enclume au fond (prime Q-CRIM-03)
+		if (const velorne::Bounty* B = velorne::Bounties::Find("Q-CRIM-03"))
+			for (const velorne::CriminalFaction& F : velorne::CriminalList())
+				if (F.Id == B->Faction)
+				{
+					const FVector At = MU(Off(M.At(3, 2, 2).Center, 0, 0.2, 0));
+					if (AVelorneEnemy* C = SpawnFoe(UTF8_TO_TCHAR(F.Enemy.c_str()), At, FString::Printf(TEXT("%s (niv. %d)"), UTF8_TO_TCHAR(B->Chief.c_str()), B->Lvl), velorne::Bounties::ChiefHpMult))
+					{ Chiefs.Add(TEXT("Q-CRIM-03"), C); MineProps.Add(C); Toast(FString::Printf(TEXT("%s est là. %s"), UTF8_TO_TCHAR(B->Chief.c_str()), UTF8_TO_TCHAR(F.Name.c_str()))); }
+				}
 	if (M.Id == "mines")
 	{
 		const FVector Lair = MU(Off(M.At(3, 2, 2).Center, 0, 0.2, 0));
@@ -1130,7 +1144,7 @@ bool AVelorneMonde::Grapple()
 	const FVector Dir = (P - E).GetSafeNormal2D();
 	const bool bHeavy = Cast<AVelorneBoss>(Best) != nullptr || Best->HpMult >= 4.f || Best->EnemyId.Contains(TEXT("golem"));
 	if (bHeavy) H->SetActorLocation(FVector(E.X, E.Y, FMath::Max(E.Z, P.Z)) + Dir * 150.f, true, nullptr, ETeleportType::TeleportPhysics);
-	else Best->SetActorLocation(FVector(P.X, P.Y, E.Z) - Dir * 150.f, true, nullptr, ETeleportType::TeleportPhysics);
+	else { Best->SetActorLocation(FVector(P.X, P.Y, E.Z) - Dir * 150.f, true, nullptr, ETeleportType::TeleportPhysics); Best->StaggerFor(0.5); }   // cible légère attirée, puis étourdie 0,5 s (relic_effects.gd)
 	H->AddMessage(TEXT("Grappin !"), 1.5f);
 	return true;
 }
@@ -1613,6 +1627,75 @@ void AVelorneMonde::UpdateIntro(float)
 
 // ---------------------------------------------------------------- vie de Brumeval (B-04) : objets, secrets, évolution
 
+void AVelorneMonde::UpdateAnimals(float DeltaSeconds)
+{
+	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!Hero || !Life.Data.IsObject() || !GetWorld()) return;
+	const double Ox = Life.Data.Get("OX").ToFloat(), Oz = Life.Data.Get("OZ").ToFloat();
+	const FVector P = Hero->GetActorLocation();
+	const double Lx = P.X / 100.0 - Ox, Lz = P.Y / 100.0 - Oz, Far = std::hypot(Lx, Lz);
+	if (Far > 160.0)
+	{
+		for (AVelorneCritter* C : CritterActors) if (IsValid(C)) C->Destroy();
+		CritterActors.Reset();
+		return;
+	}
+	if (CritterActors.Num() == 0)
+	{
+		if (Far > 100.0) return;
+		if (!bAnimalsReady) { Animals.Setup(Life.Data); bAnimalsReady = true; }
+		const velorne::Json& An = Life.Data.Get("animaux");
+		for (const velorne::Critter& Cr : Animals.C)
+		{
+			const velorne::Json& A = An.Get(Cr.Kind);
+			const float W = static_cast<float>(A.Get("w").ToFloat() * A.Get("s").ToFloat() * 100.0 * Cr.Scale), Hh = static_cast<float>(A.Get("h").ToFloat() * A.Get("s").ToFloat() * 100.0 * Cr.Scale);
+			FLinearColor Col(0.6f, 0.5f, 0.4f);   // teintes provisoires en attendant les vrais modèles
+			if (Cr.Kind == "poule") Col = Cr.Tinted ? FLinearColor(0.7f, 0.42f, 0.2f) : FLinearColor(0.95f, 0.93f, 0.88f);
+			else if (Cr.Kind == "mouton") Col = Cr.Tinted ? FLinearColor(0.35f, 0.32f, 0.3f) : FLinearColor(0.92f, 0.92f, 0.9f);
+			else if (Cr.Kind == "cheval") Col = FLinearColor(0.42f, 0.27f, 0.14f);
+			else if (Cr.Kind == "canard") Col = Cr.Tinted ? FLinearColor(0.85f, 0.82f, 0.75f) : FLinearColor(0.35f, 0.3f, 0.2f);
+			else if (Cr.Kind == "oiseau") Col = FLinearColor(0.3f, 0.28f, 0.27f);
+			else if (Cr.Kind == "chat") Col = FLinearColor(0.97f, 0.97f, 0.97f);
+			else if (Cr.Kind == "chien") Col = FLinearColor(0.62f, 0.45f, 0.25f);
+			else if (Cr.Kind == "renard") Col = FLinearColor(0.95f, 0.95f, 1.f);
+			AVelorneCritter* C = GetWorld()->SpawnActor<AVelorneCritter>(AVelorneCritter::StaticClass(), FTransform(FRotator::ZeroRotator, FVector((Ox + Cr.Lx) * 100.0, (Oz + Cr.Lz) * 100.0, P.Z)));
+			if (C) { C->Setup(FVector(W, W * 0.6f, Hh), Col); C->GroundZCm = P.Z - 90.f; }
+			CritterActors.Add(C);
+		}
+		CritterZTimer = 0.f;
+	}
+	velorne::BruView V;
+	V.Px = Lx; V.Pz = Lz; V.Hour = Hour; V.HeroFace = FMath::Atan2(Hero->GetActorForwardVector().X, Hero->GetActorForwardVector().Y);
+	V.FoxFound = Life.Found.count("renard") > 0;
+	V.Walkable = [this](double X, double Z) { return !Life.InBuilding(X, Z); };
+	for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
+		if (It->Keys().Contains(TEXT("hugues")))
+		{
+			V.HasGuard = true; V.GuardShown = It->bShown;
+			V.Gx = It->GetActorLocation().X / 100.0 - Ox; V.Gz = It->GetActorLocation().Y / 100.0 - Oz; V.Gf = FMath::Atan2(It->GetActorForwardVector().X, It->GetActorForwardVector().Y);
+			break;
+		}
+	Animals.Update(DeltaSeconds, V);
+	if (Animals.FoxVanished) { Animals.FoxVanished = false; Life.Flags.insert("renard"); Toast(TEXT("Le renard blanc a disparu près d’une souche creuse…")); }
+	CritterZTimer -= DeltaSeconds;
+	const bool bRefreshZ = CritterZTimer <= 0.f;
+	if (bRefreshZ) CritterZTimer = 0.3f;
+	float VillageZ = P.Z - 90.f;
+	if (bRefreshZ) { float Zc = 0.f; if (GroundZ(FVector(Ox * 100.0, Oz * 100.0, P.Z), Zc)) VillageZ = Zc; }
+	for (int32 I = 0; I < CritterActors.Num() && I < static_cast<int32>(Animals.C.size()); ++I)
+	{
+		AVelorneCritter* C = CritterActors[I]; const velorne::Critter& Cr = Animals.C[static_cast<size_t>(I)];
+		if (!IsValid(C)) continue;
+		const FVector At((Ox + Cr.Lx) * 100.0, (Oz + Cr.Lz) * 100.0, 0.f);
+		if (bRefreshZ) { float Zc = 0.f; if (GroundZ(FVector(At.X, At.Y, P.Z), Zc)) C->GroundZCm = Zc; }
+		const float Half = C->Body->Bounds.BoxExtent.Z;
+		const float Z = Cr.Swim ? VillageZ - 68.f + Half : C->GroundZCm + Half + static_cast<float>(Cr.Fly) * 100.f;
+		C->SetActorLocation(FVector(At.X, At.Y, Z));
+		if (FMath::Abs(Cr.Vx) + FMath::Abs(Cr.Vz) > 0.05) C->SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(FMath::Atan2(Cr.Vz, Cr.Vx)), 0.f));
+		C->SetActorHiddenInGame(!Cr.Visible);
+	}
+}
+
 bool AVelorneMonde::LifeAction()
 {
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
@@ -1620,8 +1703,15 @@ bool AVelorneMonde::LifeAction()
 	const FVector P = H->GetActorLocation();
 	const double Lx = P.X / 100.0 - Life.Data.Get("OX").ToFloat(), Lz = P.Y / 100.0 - Life.Data.Get("OZ").ToFloat();
 	if (Lx * Lx + Lz * Lz > 90.0 * 90.0) return false;
+	if (bAnimalsReady && Animals.PetCat(Lx, Lz)) { SayLines(Life.Act("chat", Hour), 0); return true; }   // caresser Mousse (1,3 m)
 	const std::string Id = Life.Nearest(Lx, Lz);
-	if (Id.empty()) return false;
+	if (Id.empty())
+	{
+		const std::vector<std::string> Closed = Life.ClosedDoor(Lx, Lz, Hour);   // porte factice ou verrouillée la nuit
+		if (Closed.empty()) return false;
+		velorne::BruLife::Say S; S.Lines = Closed; SayLines(S, 0);
+		return true;
+	}
 	SayLines(Life.Act(Id, Hour), 0);
 	return true;
 }
