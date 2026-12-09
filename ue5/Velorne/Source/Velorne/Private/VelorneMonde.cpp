@@ -164,8 +164,12 @@ void AVelorneMonde::ApplyLowEndSettings()
 		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S[0])) V->Set(S[1], ECVF_SetByCode);
 	// Le niveau vide d'Unreal contient des nuages volumétriques : trop lourds pour une carte graphique intégrée (écran figé puis « HUNG »).
 	if (UWorld* Wd = GetWorld())
+	{
+		TArray<AActor*> Nuages;
 		for (TActorIterator<AActor> It(Wd); It; ++It)
-			if (It->GetClass()->GetName() == TEXT("VolumetricCloud")) It->Destroy();
+			if (It->GetClass()->GetName() == TEXT("VolumetricCloud")) Nuages.Add(*It);
+		for (AActor* Nu : Nuages) Nu->Destroy();
+	}
 }
 
 void AVelorneMonde::Tick(float DeltaSeconds)
@@ -184,8 +188,8 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (!Hero) return;
 	const FVector P = Hero->GetActorLocation();
-	bool bBusy = false;   // pas de nouvelle région tant que la précédente n'a pas fini de se construire
-	for (const auto& KV : Loaded) if (IsValid(KV.Value) && KV.Value->IsBuilding()) bBusy = true;
+	bool bBusy = false;   // pas de nouvelle région dans les 15 s qui suivent le début de la précédente (sinon le héros atteindrait un bord sans sol)
+	for (const auto& KV : Loaded) if (IsValid(KV.Value) && KV.Value->BuildAge() < 15.f) bBusy = true;
 	if (!bBusy && GetWorld()->GetTimeSeconds() - LastRegionLoad > 8.f) LoadAround(P);   // une région à la fois, 8 s pour que la carte graphique absorbe
 	// déchargement : régions au-delà de la grande marge (hystérésis : pas de va-et-vient en bordure)
 	const std::vector<std::string> Keep = Index.Wanted(P.X / 100.0, P.Y / 100.0, UnloadMargin);

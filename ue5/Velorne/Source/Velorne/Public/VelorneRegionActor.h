@@ -9,6 +9,7 @@
 #include "VelorneRegionActor.generated.h"
 
 class UProceduralMeshComponent;
+class UStaticMesh;
 class UInstancedStaticMeshComponent;
 class AVelorneDummy;
 
@@ -24,6 +25,8 @@ public:
 	const velorne::RegionData* GetData() const { return Data.Get(); }
 	/** Vrai tant que les objets de la région se construisent progressivement. */
 	bool IsBuilding() const { return bGroupsPending; }
+	/** Secondes depuis le début de la construction progressive (très grand si terminée). */
+	float BuildAge() const { return bGroupsPending ? GroupElapsed : 1.0e9f; }
 	/** Hauteur du sol (cm) au point donné (cm). */
 	float GroundZ(const FVector& At) const;
 	virtual void Destroyed() override;

@@ -224,3 +224,9 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 - Le journal exclut le nombre d'objets (voir `echanges/rapports/UE5/ANALYSE_CHARGEMENT_09-12.md`). Le village `Objets_brumeval` (maillage le plus lourd, ~70 matériaux) n'est plus affiché avec le sol : il apparaît 2,5 s après, seul, sans ombres propres ; les groupes d'objets suivent ensuite.
 - Nouveau `Outils\lancer_jeu.bat` : lance le jeu seul (fenêtre 1280×720, DX11), sans la charge de l'éditeur ; le réglage de résolution interne (70 %) y est respecté, contrairement au mode « Jouer » de l'éditeur.
 - Le jeu écrit « Image longue : N ms » dans `Saved\Logs\Velorne.log` quand une image dépasse 250 ms : le prochain plantage dira quelle étape était en cause.
+
+## 173 — Audit de génération avant la réinstallation (technique)
+- Erreur de compilation évitée : `UStaticMesh` n'était pas déclaré dans `VelorneRegionActor.h` (propriété du village différé) → ajouté.
+- Nuages : détruits après la boucle d'itération (et non pendant).
+- Régions voisines : le délai est de 15 s après le début de la construction de la précédente (et non « jusqu'à la fin », qui aurait pris près d'une minute et laissé le héros sans sol au bord d'une région).
+- Mesures sur les 21 régions : 17 938 à 42 485 objets chacune (Plaines 42 485, Jungle 40 528, Côte 33 015, Brumeval 32 517, Marais 32 420) ; jusqu'à 32 ennemis par région (Désert) ; Brumeval : 615 murs en un seul maillage ; Monde des Dragons sans instances (décors en primitives regroupées).
