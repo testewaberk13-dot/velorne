@@ -22,6 +22,8 @@ public:
 	/** Construit la région (données déjà lues). Manifeste : nom d'origine → objet Unreal ; Boss : ennemi → fichier de boss. */
 	void Build(TSharedPtr<velorne::RegionData> InData, const TMap<FString, FString>& Manifest, const TMap<FString, FString>& BossFiles, float CullDistance);
 	const velorne::RegionData* GetData() const { return Data.Get(); }
+	/** Vrai tant que les objets de la région se construisent progressivement. */
+	bool IsBuilding() const { return bGroupsPending; }
 	/** Hauteur du sol (cm) au point donné (cm). */
 	float GroundZ(const FVector& At) const;
 	virtual void Destroyed() override;

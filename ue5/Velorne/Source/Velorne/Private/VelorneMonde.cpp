@@ -157,9 +157,15 @@ void AVelorneMonde::ApplyLowEndSettings()
 		{TEXT("r.Shadow.DistanceScale"), TEXT("0.4")}, {TEXT("r.SSR.Quality"), TEXT("0")}, {TEXT("r.AmbientOcclusionLevels"), TEXT("0")},
 		{TEXT("r.BloomQuality"), TEXT("0")}, {TEXT("r.VolumetricFog"), TEXT("0")}, {TEXT("r.MaxAnisotropy"), TEXT("0")},
 		{TEXT("foliage.DensityScale"), TEXT("0.5")}, {TEXT("t.MaxFPS"), TEXT("30")},
+		{TEXT("r.VolumetricCloud"), TEXT("0")}, {TEXT("r.LightShaftQuality"), TEXT("0")}, {TEXT("r.DepthOfFieldQuality"), TEXT("0")}, {TEXT("r.MotionBlurQuality"), TEXT("0")},
+		{TEXT("r.SkyAtmosphere.AerialPerspectiveLUT.FastApplyOnOpaque"), TEXT("1")},
 	};
 	for (const auto& S : Settings)
 		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S[0])) V->Set(S[1], ECVF_SetByCode);
+	// Le niveau vide d'Unreal contient des nuages volumétriques : trop lourds pour une carte graphique intégrée (écran figé puis « HUNG »).
+	if (UWorld* Wd = GetWorld())
+		for (TActorIterator<AActor> It(Wd); It; ++It)
+			if (It->GetClass()->GetName() == TEXT("VolumetricCloud")) It->Destroy();
 }
 
 void AVelorneMonde::Tick(float DeltaSeconds)
@@ -177,7 +183,9 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (!Hero) return;
 	const FVector P = Hero->GetActorLocation();
-	if (GetWorld()->GetTimeSeconds() - LastRegionLoad > 2.f) LoadAround(P);   // une région à la fois, 2 s pour que la carte graphique absorbe
+	bool bBusy = false;   // pas de nouvelle région tant que la précédente n'a pas fini de se construire
+	for (const auto& KV : Loaded) if (IsValid(KV.Value) && KV.Value->IsBuilding()) bBusy = true;
+	if (!bBusy && GetWorld()->GetTimeSeconds() - LastRegionLoad > 8.f) LoadAround(P);   // une région à la fois, 8 s pour que la carte graphique absorbe
 	// déchargement : régions au-delà de la grande marge (hystérésis : pas de va-et-vient en bordure)
 	const std::vector<std::string> Keep = Index.Wanted(P.X / 100.0, P.Y / 100.0, UnloadMargin);
 	TArray<FString> Drop;

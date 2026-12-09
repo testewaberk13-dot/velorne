@@ -215,3 +215,7 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 ## 170 — Plantage GPU (DXGI HUNG) à Brumeval : décor construit progressivement et allégé (technique)
 - Cause lue dans le journal : Brumeval charge 32 517 instances d'un coup (dont 23 660 touffes `bru_kit_0`) ; la carte Intel HD 520 met plus de 4 s à dessiner la première image → Windows coupe le pilote graphique.
 - Correctif : les groupes d'instances sont créés quelques-uns par image (6 groupes ou 1 500 instances max par image) ; au-delà de 3 000 instances par maillage, on garde 1 sur N ; les petits objets disparaissent plus près (18 m, ou 35 m si taille moyenne) ; démarrage très lent : un groupe d'objets toutes les 0,4 s, accélération sur 40 s. **À valider** : l'herbe de Brumeval est éclaircie (≈ 1 touffe sur 8) tant que la machine reste celle-ci ; la constante `RgMaxPerMesh` (VelorneRegionActor.cpp) la remet à tout afficher sur une machine puissante.
+
+## 171 — Plantage GPU persistant : nuages volumétriques retirés, régions espacées (technique)
+- Le journal du 09/12 09 h 24 montre le même « HUNG » : la région voisine (marais, 32 420 objets) se chargeait 3 s après Brumeval, et le niveau vide d'Unreal contient des nuages volumétriques, trop lourds pour l'Intel HD 520 (pilote de 2017).
+- Correctif : les nuages volumétriques du niveau sont détruits au démarrage ; aucune région voisine ne se charge tant que la précédente n'a pas fini de se construire, ni avant 8 s. **À valider** : le ciel sera plus simple (atmosphère sans nuages) sur cette machine.
