@@ -1,4 +1,8 @@
 ﻿#include "VelorneRegionActor.h"
+#include "HAL/PlatformMisc.h"
+#include "Misc/Parse.h"
+#include "Misc/CommandLine.h"
+#include "Materials/Material.h"
 #include "VelorneBossActor.h"
 #include "VelorneEnemy.h"
 #include "VelorneNpc.h"
@@ -141,6 +145,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		UStaticMeshComponent* O = NewObject<UStaticMeshComponent>(this, TEXT("Decors"));
 		O->SetupAttachment(RootComponent); O->SetStaticMesh(PendingObjects); O->SetCollisionEnabled(ECollisionEnabled::NoCollision); O->SetCastShadow(false); O->RegisterComponent();
 		Village = O;
+		DeferMaterials(O);
 		if (DegradeLevel >= 3) O->SetVisibility(false);
 		UE_LOG(LogTemp, Log, TEXT("Vélorne : village affiché (%s) à %.1f s"), UTF8_TO_TCHAR(Data->Id.c_str()), GroupElapsed);
 		PendingObjects = nullptr;
@@ -182,6 +187,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		H->bAffectDistanceFieldLighting = false;
 		H->SetCastShadow(false);   // 30 000 objets avec ombres dynamiques font décrocher une carte graphique intégrée
 		H->RegisterComponent();
+		DeferMaterials(H);
 		Hisms.Add(H);
 		if (DegradeLevel >= 3) H->SetCullDistances(0, 1200);
 		if (DegradeLevel >= 4) H->SetVisibility(false);
@@ -205,7 +211,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 	if (NextGroup >= static_cast<int32>(Data->Groups.size()) && !PendingObjects)
 	{
 		bGroupsPending = false;
-		if (Flyers.Num() == 0) SetActorTickEnabled(false);
+		if (Flyers.Num() == 0 && PendingMaterialNext >= PendingMaterials.Num()) SetActorTickEnabled(false);
 		if (MeshWaits > 0) UE_LOG(LogTemp, Log, TEXT("Vélorne : région %s, %d attentes de maillages en préparation (sans bloquer l'image)"), UTF8_TO_TCHAR(Data->Id.c_str()), MeshWaits);
 		if (GroupsMissing > 0) UE_LOG(LogTemp, Warning, TEXT("Vélorne : région %s, %d objets non importés (lancer Outils/importer_monde.bat)"), UTF8_TO_TCHAR(Data->Id.c_str()), GroupsMissing);
 	}
@@ -493,6 +499,8 @@ void AVelorneRegionActor::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	if (bGroupsPending && Data) BuildGroupsStep(DeltaSeconds);
+	if (PendingMaterialNext < PendingMaterials.Num()) RestoreMaterialsStep(DeltaSeconds);
+	else if (!bGroupsPending && Flyers.Num() == 0) { SetActorTickEnabled(false); return; }
 	FlapT += DeltaSeconds;
 	for (FFlyer& F : Flyers)
 	{
@@ -503,5 +511,42 @@ void AVelorneRegionActor::Tick(float DeltaSeconds)
 		F.A += DeltaSeconds * F.V;
 		F.Pivot->SetWorldLocationAndRotation(FVector((F.Cx + std::cos(F.A) * F.R) * 100.0, (F.Cz + std::sin(F.A) * F.R) * 100.0, (F.H + std::sin(F.A * 2.0) * 1.5) * 100.0),
 			FRotator(0.f, FMath::RadiansToDegrees(static_cast<float>(F.A)) + 90.f, 0.f));
+	}
+}
+
+void AVelorneRegionActor::DeferMaterials(UMeshComponent* Comp)
+{
+	if (!Comp) return;
+	static const bool bIntegrated = [] {
+		const FString Gpu = FPlatformMisc::GetPrimaryGPUBrand();
+		return Gpu.Contains(TEXT("Intel")) && (Gpu.Contains(TEXT("HD Graphics")) || Gpu.Contains(TEXT("UHD Graphics")));
+	}();
+	if (!bIntegrated || FParse::Param(FCommandLine::Get(), TEXT("VelorneCielComplet"))) return;
+	UMaterialInterface* Plain = UMaterial::GetDefaultMaterial(MD_Surface);   // toujours prêt, partagé par tous
+	for (int32 i = 0; i < Comp->GetNumMaterials(); ++i)
+	{
+		UMaterialInterface* M = Comp->GetMaterial(i);
+		if (!M || M == Plain) continue;
+		FPendingMaterial P; P.Comp = Comp; P.Slot = i; P.Mat = M;
+		PendingMaterials.Add(P);
+		Comp->SetMaterial(i, Plain);
+	}
+	SetActorTickEnabled(true);
+}
+
+void AVelorneRegionActor::RestoreMaterialsStep(float DeltaSeconds)
+{
+	MaterialWait -= DeltaSeconds;
+	if (MaterialWait > 0.f) return;
+	MaterialWait = 0.2f;   // cinq matériaux par seconde : le pilote les prépare un à un
+	while (PendingMaterialNext < PendingMaterials.Num())
+	{
+		const FPendingMaterial& P = PendingMaterials[PendingMaterialNext++];
+		if (P.Comp.IsValid() && P.Mat.IsValid()) { P.Comp->SetMaterial(P.Slot, P.Mat.Get()); break; }
+	}
+	if (PendingMaterialNext >= PendingMaterials.Num())
+	{
+		UE_LOG(LogTemp, Log, TEXT("Vélorne : %d matériaux rendus un par un (carte intégrée)"), PendingMaterials.Num());
+		PendingMaterials.Empty(); PendingMaterialNext = 0;
 	}
 }

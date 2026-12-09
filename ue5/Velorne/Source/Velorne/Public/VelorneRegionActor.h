@@ -9,6 +9,8 @@
 #include "VelorneRegionActor.generated.h"
 
 class UProceduralMeshComponent;
+class UMeshComponent;
+class UMaterialInterface;
 class UStaticMesh;
 class UStaticMeshComponent;
 class UHierarchicalInstancedStaticMeshComponent;
@@ -65,6 +67,14 @@ private:
 	bool bGroupsPending = false;
 	UPROPERTY() UStaticMesh* PendingObjects = nullptr;
 	UPROPERTY() UStaticMeshComponent* Village = nullptr;
+	// carte intégrée : les matériaux d'origine sont rendus un par un (première utilisation d'un matériau = pic de travail
+	// du pilote ; tous à la fois, à l'apparition du village, la carte Intel décrochait : DXGI HUNG)
+	struct FPendingMaterial { TWeakObjectPtr<UMeshComponent> Comp; int32 Slot = 0; TWeakObjectPtr<UMaterialInterface> Mat; };
+	TArray<FPendingMaterial> PendingMaterials;
+	int32 PendingMaterialNext = 0;
+	float MaterialWait = 0.f;
+	void DeferMaterials(UMeshComponent* Comp);
+	void RestoreMaterialsStep(float DeltaSeconds);
 	UPROPERTY() TArray<UHierarchicalInstancedStaticMeshComponent*> Hisms;
 	int32 DegradeLevel = 0;   // village : posé après le sol, pas à la même image
 	float GroupWait = 0.f;      // temps avant le prochain groupe
