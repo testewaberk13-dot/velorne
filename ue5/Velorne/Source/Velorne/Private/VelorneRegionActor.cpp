@@ -99,11 +99,7 @@ void AVelorneRegionActor::BuildGround(const TMap<FString, FString>& Manifest)
 		Collision->SetMaterial(0, D);
 	}
 	const FString* ObjPath = Manifest.Find(FString::Printf(TEXT("Objets_%s"), UTF8_TO_TCHAR(R.Id.c_str())));
-	if (UStaticMesh* Obj = ObjPath ? LoadObject<UStaticMesh>(nullptr, **ObjPath) : nullptr)
-	{
-		UStaticMeshComponent* O = NewObject<UStaticMeshComponent>(this, TEXT("Decors"));
-		O->SetupAttachment(RootComponent); O->SetStaticMesh(Obj); O->SetCollisionEnabled(ECollisionEnabled::NoCollision); O->RegisterComponent();
-	}
+	PendingObjects = ObjPath ? LoadObject<UStaticMesh>(nullptr, **ObjPath) : nullptr;   // affiché plus tard (BuildGroupsStep)
 }
 
 void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest, float CullDistance)
@@ -115,7 +111,7 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 	GroupsMissing = 0;
 	GroupWait = LoadBudget::StartDelay;      // le temps que le héros apparaisse et que la première image soit dessinée
 	GroupElapsed = 0.f;
-	bGroupsPending = !Data->Groups.empty();
+	bGroupsPending = !Data->Groups.empty() || PendingObjects != nullptr;
 	if (bGroupsPending) SetActorTickEnabled(true);
 }
 
@@ -123,6 +119,13 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 {
 	// Démarrage très lent : un groupe toutes les 0,4 s, puis de plus en plus vite (≈ 1 groupe par image après 40 s).
 	GroupElapsed += DeltaSeconds;
+	if (PendingObjects && GroupElapsed > 2.5f)   // le village (maillage lourd) : seul, 2,5 s après le sol
+	{
+		UStaticMeshComponent* O = NewObject<UStaticMeshComponent>(this, TEXT("Decors"));
+		O->SetupAttachment(RootComponent); O->SetStaticMesh(PendingObjects); O->SetCollisionEnabled(ECollisionEnabled::NoCollision); O->SetCastShadow(false); O->RegisterComponent();
+		PendingObjects = nullptr;
+		GroupWait = FMath::Max(GroupWait, 1.5f);
+	}
 	GroupWait -= DeltaSeconds;
 	if (GroupWait > 0.f) return;
 	const LoadBudget::Pace Pc = LoadBudget::PaceAt(GroupElapsed);
@@ -161,7 +164,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		H->AddInstances(Xf, false);
 		++Made;
 	}
-	if (NextGroup >= static_cast<int32>(Data->Groups.size()))
+	if (NextGroup >= static_cast<int32>(Data->Groups.size()) && !PendingObjects)
 	{
 		bGroupsPending = false;
 		if (Flyers.Num() == 0) SetActorTickEnabled(false);

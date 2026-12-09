@@ -171,6 +171,7 @@ void AVelorneMonde::ApplyLowEndSettings()
 void AVelorneMonde::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (DeltaSeconds > 0.25f) UE_LOG(LogVelorneMonde, Warning, TEXT("Image longue : %.0f ms (%d régions chargées)"), DeltaSeconds * 1000.f, Loaded.Num());   // aide au diagnostic des plantages graphiques
 	UpdateDay(DeltaSeconds);
 	UpdateRoads(DeltaSeconds);
 	UpdateSwamp(DeltaSeconds);

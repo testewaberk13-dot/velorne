@@ -219,3 +219,8 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 ## 171 — Plantage GPU persistant : nuages volumétriques retirés, régions espacées (technique)
 - Le journal du 09/12 09 h 24 montre le même « HUNG » : la région voisine (marais, 32 420 objets) se chargeait 3 s après Brumeval, et le niveau vide d'Unreal contient des nuages volumétriques, trop lourds pour l'Intel HD 520 (pilote de 2017).
 - Correctif : les nuages volumétriques du niveau sont détruits au démarrage ; aucune région voisine ne se charge tant que la précédente n'a pas fini de se construire, ni avant 8 s. **À valider** : le ciel sera plus simple (atmosphère sans nuages) sur cette machine.
+
+## 172 — Plantage GPU : village posé séparément, lanceur du jeu seul, journal des images longues (technique)
+- Le journal exclut le nombre d'objets (voir `echanges/rapports/UE5/ANALYSE_CHARGEMENT_09-12.md`). Le village `Objets_brumeval` (maillage le plus lourd, ~70 matériaux) n'est plus affiché avec le sol : il apparaît 2,5 s après, seul, sans ombres propres ; les groupes d'objets suivent ensuite.
+- Nouveau `Outils\lancer_jeu.bat` : lance le jeu seul (fenêtre 1280×720, DX11), sans la charge de l'éditeur ; le réglage de résolution interne (70 %) y est respecté, contrairement au mode « Jouer » de l'éditeur.
+- Le jeu écrit « Image longue : N ms » dans `Saved\Logs\Velorne.log` quand une image dépasse 250 ms : le prochain plantage dira quelle étape était en cause.

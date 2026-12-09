@@ -55,6 +55,7 @@ private:
 	int32 GroupsMissing = 0;
 	float GroupCull = 6000.f;
 	bool bGroupsPending = false;
+	UPROPERTY() UStaticMesh* PendingObjects = nullptr;   // village : posé après le sol, pas à la même image
 	float GroupWait = 0.f;      // temps avant le prochain groupe
 	float GroupElapsed = 0.f;   // temps écoulé depuis le début de la construction
 	UPROPERTY() UProceduralMeshComponent* Collision = nullptr;
