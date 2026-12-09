@@ -9,6 +9,7 @@
 #include "VelorneRandom.h"
 #include "VelorneWorldNet.h"
 #include "VelorneSwamp.h"
+#include "VelorneMine.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -47,6 +48,9 @@ public:
 	velorne::SwampModel Swamp;
 	/** Action contextuelle (touche Parler) : perche pour sortir de la boue. Vrai si elle a servi. */
 	bool SwampAction();
+	/** Mines (Mithral, Monts de Fer, Cavernes de Lave) : entrée près du relais de la région, sortie au refuge. Vrai si l'action a servi. */
+	bool MineAction();
+	FString InsideMine;
 	/** Route nommée sous les pieds du héros (vide si aucune). */
 	FString CurrentRouteName;
 
@@ -92,6 +96,11 @@ private:
 	void UpdateSwamp(float DeltaSeconds);
 	void OpenSwampShop();
 	TWeakObjectPtr<AVelorneRegionActor> SwampRegion;
+	TMap<FString, velorne::MineLevel> Mines;
+	TArray<TWeakObjectPtr<AActor>> MineProps;
+	FVector SurfaceReturn = FVector::ZeroVector;
+	void BuildMineGeometry(const velorne::MineLevel& M);
+	void UpdateMines(float DeltaSeconds);
 	UPROPERTY() class ADirectionalLight* Sun = nullptr;
 public:
 	/** Heure du jour (0-24) : 24 h de jeu en 480 s réelles. */

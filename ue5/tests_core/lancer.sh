@@ -21,3 +21,4 @@ g++ $F -o test_routes test_routes.cpp $C/VelorneRoutes.cpp $C/VelorneCombat.cpp 
 g++ $F -o test_pack test_pack.cpp $C/VelornePack.cpp && ./test_pack
 g++ $F -o test_routes_nommees test_routes_nommees.cpp $C/VelorneWorldNet.cpp $C/VelorneJson.cpp && ./test_routes_nommees
 g++ $F -o test_marais test_marais.cpp $C/VelorneSwamp.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_marais
+g++ $F -o test_mines test_mines.cpp $C/VelorneMine.cpp $C/VelorneJson.cpp && ./test_mines

@@ -185,3 +185,8 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 ## 165 — Marais de Grisebrume (P11-M) côté Unreal (technique, décidé seul)
 - Noyau `VelorneSwamp` testé sur les vraies données du marais (`test_marais`, 11 vérifications, a révélé et corrigé une inversion dans le calcul des distances). Migré : marée (cycle 480 s), types de terrain (berge, eau peu profonde, boue, tourbière), enlisement, bottes, perche (touche Parler), sangsues, gaz, boutique de Gobo le passeur.
 - **Pas encore migré** : barque et pontons, île engloutie, passerelle à planche pourrie, feux-follets, bords des chenaux qui s'ouvrent physiquement à marée basse (la boue existe côté règles ; la collision reste fermée), retour au dernier point sûr.
+
+## 166 — Mines (P10) côté Unreal (technique, décidé seul)
+- Noyau `VelorneMine` testé (`test_mines`, 42 vérifications) : 3 mines × 36 salles, accessibles depuis l'entrée, ≥ 2 chemins vers le fond, raccourci du fond, ≥ 5 gabarits sans répétition, paroi fissurée (masse/explosif → accès Pioche-Éclat), filons qui réapparaissent après 3 jours, étais, lampes, huile, obscurité, éboulement signalé, leviers (ordre → Dague des Sceaux), ascenseur.
+- Côté Unreal (non compilé, non testé) : touche Parler près du relais des régions mines/monts/lave = entrée (téléportation sous terre), au centre du refuge = sortie. Décor provisoire (dalles de sol/plafond, blocs pour filons et étais) en attendant Blender. Sauvegarde dans les systèmes du monde (clé `mines`).
+- **Pas encore migré** : interactions au clic (piocher, briser la paroi, réparer un étai, leviers, lampes), ennemis de mine et Taupe-Fer, ascenseur visible, rails, obscurité à l'écran, lanterne/huile dans l'inventaire.

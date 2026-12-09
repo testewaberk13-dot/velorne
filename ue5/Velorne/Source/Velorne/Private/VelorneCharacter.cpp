@@ -760,6 +760,7 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 	if (!S) return;
 	if (S->IsDialogOpen()) { if (S->DialogOptions().Num() == 1) S->Choose(0); return; }   // Entrée : continuer
 	if (Hero.Dead()) return;
+	if (Monde && Monde->MineAction()) return;   // entrée et sortie des mines
 	if (Monde && Monde->SwampAction()) return;   // perche : se dégager de la boue
 	AActor* Best = nullptr; float BestD = TalkRange;
 	for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
