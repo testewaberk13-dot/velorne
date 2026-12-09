@@ -74,3 +74,11 @@ Pas encore porté : océan, marais, mines, alphas de meute, routes nommées et c
 ## 09/12 (nuit) — premier passage réussi
 - Compilation UE 5.0.3 réussie après 3 corrections (champ `Role` en conflit avec Actor, nom `UE` ambigu, `DeadTime` privé, variable `Hero` en double). 7 tests Unreal : 7 réussis. Import du monde : terminé sans erreur (814 maillages). **Le jeu n'a pas encore été lancé avec le monde.**
 - Ajouté : alphas de meute (Gorrak, Mère Grisebrume, Grand Cerf Cendré) — programmé, noyau testé hors Unreal, non compilé.
+
+## 09/12/2026 (nuit, suite) — crash carte graphique, mines, océan, dragons, marais, Brumeval
+- Crash du jeu : la carte Intel HD 520 décrochait (DXGI_ERROR_DEVICE_HUNG) quand ~65 000 objets apparaissaient avec leurs ombres. Régions chargées une à une (2 s d'écart), décor sans ombres et dessiné à 60 m, réglages minimum forcés (commit 13cdc06). **Programmé, non testé sur le PC.**
+- Mines complètes, grappin (touche J) — choix 167 (a26953f).
+- Océan, arène des dragons, décor du Monde des Dragons, fin du marais, quêtes de région — choix 168 (fdbc65e).
+- Brumeval : quête d'introduction, rituel du Magic Spin, vie du village et secrets — choix 169 (d0175b3).
+- Tests hors Unreal : tous verts (dont mines 42, océan 19, dragons 12, marais 17, quêtes de région 9, intro 12, vie de Brumeval 17). **Rien de tout cela n'est encore compilé dans Unreal** : prochaine étape, `installer_tout.bat` sur le PC, puis lecture des journaux et correction en une passe.
+- Bloc 7 (inventaire, équipement, fabrication, économie, compagnons) : non commencé, en attente des décisions du créateur (plan de migration §5).
