@@ -3,6 +3,7 @@
 #include "VelorneRandom.h"
 #include "VelorneSkills.h"
 #include "VelorneWeapons.h"
+#include "VelorneProgression.h"
 #include "VelorneJsonFiles.h"
 #include "Misc/Paths.h"
 #include "Misc/DateTime.h"
@@ -109,6 +110,14 @@ TArray<double> UVelorneCombatSubsystem::TakeNewDamage(int32 Target)
 void UVelorneCombatSubsystem::SetCasterStats(double Atk, double Mag, double Crit, double CritDmg)
 {
 	State->World.Caster.BaseAtk = Atk; State->World.Caster.BaseMag = Mag; State->World.Caster.Crit = Crit; State->World.Caster.CritDmg = CritDmg;
+}
+
+void UVelorneCombatSubsystem::ApplyProgression(double PhysBonus, double MagBonus, double MaxMana)
+{
+	velorne::CombatCaster& Cs = State->World.Caster;
+	Cs.PhysMult = 1.0 + PhysBonus * velorne::Progression::ForceAffinity(State->Weapons.Current);
+	Cs.MagMult = 1.0 + MagBonus;
+	Cs.MaxMp = MaxMana; Cs.Mp = FMath::Min(Cs.Mp, Cs.MaxMp);
 }
 
 FString UVelorneCombatSubsystem::CastSkill(const FString& SkillId, const FVector& From, int32 Target, const FVector& AimPoint, float AimYawRad)

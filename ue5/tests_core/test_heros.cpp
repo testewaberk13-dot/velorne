@@ -34,10 +34,10 @@ int main() {
 	  h.Status.Apply("slow", 1); CHECK(near(h.Status.SpeedMult(), 0.5), "ralenti : moitié"); h.Status.Apply("root", 1); CHECK(near(h.Status.SpeedMult(), 0), "enraciné : immobile"); }
 	{ HeroState h; h.Reward(250, 40); h.ReceiveHit(30, "rouge"); h.Stamina.Value = 55;
 	  HeroSave s; s.X = 12.5; s.Y = -3; s.Z = 1.2; s.Style = "lance"; s.SelectedSpell = 4; s.Mp = 61; s.Extra.Set("village", Json::MakeObject());
-	  Json j = SaveHero(h, s); CHECK(j.Get("key").Str() == "vel_td_save_v1" && near(j.Get("x").ToFloat(), 400) && j.Get("lvl").ToInt() == 3, "format web");
+	  Json j = SaveHero(h, s); CHECK(j.Get("key").Str() == "vel_td_save_v1" && near(j.Get("x").ToFloat(), 400) && j.Get("lvl").ToInt() == 2, "format web (courbe V1.0 : 250 XP = niveau 2)");
 	  Json back; CHECK(Json::Parse(j.Dump(), back), "relecture JSON");
 	  HeroState h2; HeroSave s2; CHECK(LoadHero(back, h2, s2), "chargement");
-	  CHECK(near(h2.Health.Value, 70) && near(h2.Stamina.Value, 55) && h2.Xp == 250 && h2.Gold == 40 && h2.Kills == 1, "jauges et progression rechargées");
+	  CHECK(near(h2.Health.Value, 70) && near(h2.Stamina.Value, 55) && h2.TotalXp() == 250 && h2.Level() == 2 && h2.Prog.AttrPoints == 1 && near(h2.Health.Max, 600) && h2.Gold == 40 && h2.Kills == 1, "jauges et progression rechargées");
 	  CHECK(near(s2.X, 12.5) && near(s2.Y, -3) && near(s2.Z, 1.2) && s2.Style == "lance" && s2.SelectedSpell == 4 && near(s2.Mp, 61), "position, arme, sort, mana");
 	  CHECK(s2.Extra.Has("village"), "données des autres systèmes conservées");
 	  Json bad = Json::MakeObject(); bad.Set("key", "autre"); CHECK(!LoadHero(bad, h2, s2), "autre clé refusée"); }
@@ -53,6 +53,13 @@ int main() {
 	  CHECK(L.VerticalVelocity(1.0 / 60.0, z, z, false, false, false, h.Stamina) < 0, "descente planée : chute lente");
 	  L.VerticalVelocity(1.0 / 60.0, 0, 0, true, false, false, h.Stamina); CHECK(!L.Active(), "atterrissage");
 	  HeroState h2; HeroLevitation L2; L2.Forbidden = true; L2.Toggle(true, 0, h2.Stamina); CHECK(!L2.Active(), "zone interdite au vol"); }
+	{ Json old = Json::MakeObject(); old.Set("key", SaveKey); old.Set("xp", 1050); old.Set("hp", 50); old.Set("sta", 100);
+	  HeroState h3; HeroSave s3; CHECK(LoadHero(old, h3, s3), "ancienne sauvegarde lisible");
+	  CHECK(h3.Level() == 11 && h3.Prog.AttrPoints == 10 && near(h3.Health.Max, 600) && near(h3.Health.Value, 300), "ancienne sauvegarde : niveau 11 gardé, 10 points, PV à la même proportion"); }
+	{ HeroState h4; h4.Prog.AttrPoints = 199; for (int i = 0; i < 199; ++i) h4.Prog.Invest(Attr::Agilite); h4.ApplyProgression(true);
+	  const double before = h4.Stamina.Value; CHECK(h4.Dodge(1.0) && near(before - h4.Stamina.Value, 20 * (1 - 0.16845)), "Agilité : esquive moins chère"); }
+	{ HeroState h5; h5.Prog.AttrPoints = 10; for (int i = 0; i < 10; ++i) h5.Prog.Invest(Attr::Vitalite); h5.ApplyProgression(true);
+	  CHECK(near(h5.Health.Max, 680) && near(h5.Health.Value, 680) && near(h5.Stamina.Max, 115) && near(h5.Lev.Max, 100), "Vitalité : PV et endurance recalculés"); }
 	std::printf("test_heros : %d vérifications réussies, %d échecs\n", ok, ko);
 	return ko ? 1 : 0;
 }

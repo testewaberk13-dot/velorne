@@ -33,6 +33,8 @@ public:
 
 	/** Statistiques du héros (à terme : attributs du Gameplay Ability System). */
 	void SetCasterStats(double Atk, double Mag, double Crit, double CritDmg);
+	/** Progression V1.0 : bonus de Force (selon l'affinité de l'arme équipée), bonus de Magie, mana maximum. */
+	void ApplyProgression(double PhysBonus, double MagBonus, double MaxMana);
 
 	// ---- magies (39 familles, 402 compétences) et armes (7 styles), règles testées contre Godot
 	/** Lance une compétence (mana, recharge, ultime). Renvoie "" si lancée, sinon la raison du refus. */

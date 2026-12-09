@@ -39,14 +39,15 @@ struct CombatCaster {
 	Vec2 Pos;
 	double BaseMag = 10, BaseAtk = 10, Crit = 0, CritDmg = 1.5;
 	double Mp = 100, MaxMp = 100, Ult = 0;
+	double PhysMult = 1.0, MagMult = 1.0;     // progression V1.0 : 1 + bonus de Force × affinité de l'arme ; 1 + bonus de Magie
 	std::map<std::string, double> Buffs;      // nom -> instant de fin
 	std::map<std::string, double> Cooldowns;
 	bool ManaThrift = false;
 	Vec2 DodgeVel;                            // vitesse d'esquive (m/s), pour les flammes de Cœur du volcan
 	double VolcanIcdUntil = -1.0;
 	bool HasBuff(const std::string& name, double now) const;
-	double Mag(double now) const { return BaseMag * (HasBuff("volcan", now) ? 1.2 : 1.0); }
-	double Atk(double now) const { return BaseAtk * (HasBuff("volcan", now) ? 1.25 : 1.0); }
+	double Mag(double now) const { return BaseMag * MagMult * (HasBuff("volcan", now) ? 1.2 : 1.0); }
+	double Atk(double now) const { return BaseAtk * PhysMult * (HasBuff("volcan", now) ? 1.25 : 1.0); }
 	void TickCooldowns(double dt);
 };
 

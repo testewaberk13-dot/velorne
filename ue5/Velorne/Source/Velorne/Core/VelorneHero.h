@@ -5,6 +5,7 @@
 #include <string>
 #include "VelorneHeroHit.h"
 #include "VelorneJson.h"
+#include "VelorneProgression.h"
 
 namespace velorne {
 
@@ -41,6 +42,8 @@ struct HeroStatus {
 struct HeroLevitation {
 	enum class State { Ground, Takeoff, Hover, Glide };
 	State St = State::Ground;
+	double DrainPerS = HeroStamina::CostFlight;   // jauge de vol : 15/s d'endurance (Godot) ; énergie de lévitation : 5/s, 8/s en déplacement
+	std::string ResourceName = "d'endurance";
 	double TakeoffHeight = 2, Ceiling = 7, ClimbSpeed = 3, AirSpeed = 5, GlideFall = 2, MinStaminaRatio = 0.25, TakeoffTime = 0.45;
 	bool Forbidden = false;
 	double T = 0, TakeoffZ = 0, Clock = 0;
@@ -58,6 +61,10 @@ private:
 
 struct HeroState {
 	HeroHealth Health; HeroStamina Stamina; HeroStatus Status;
+	/** Énergie de lévitation (4e ressource, liée à l'Intelligence) : 100 de base, 5 par seconde au repos. */
+	HeroStamina Lev{100, 100, 5, 0.5, 0.25};
+	/** Progression V1.0 : niveau, XP, points et cinq attributs. */
+	Progression Prog;
 	// esquive (PlayerController3D) : durée, invulnérabilité, recharge
 	double DodgeTime = 0.3, DodgeIframes = 0.35, DodgeCooldown = 0.6;
 	double DodgeT = 0, DodgeCd = 0, Iframes = 0;
@@ -67,9 +74,13 @@ struct HeroState {
 	// mort et reprise : 3 s après la mort, au point de reprise
 	double RespawnDelay = 3, RespawnT = -1;
 	int Deaths = 0;
-	// progression (champs du format web vel_td_save_v1)
-	int Xp = 0, Gold = 0, Kills = 0;
-	int Level() const { return 1 + Xp / 100; }
+	int Gold = 0, Kills = 0;
+	int Level() const { return Prog.Level; }
+	long long TotalXp() const { return Prog.TotalXp; }
+	/** Ajoute de l'XP (courbe 100 × L^1,25) ; renvoie les niveaux gagnés et met à jour les réserves. */
+	int GainXp(long long Xp);
+	/** Recalcule PV, endurance et lévitation maximum depuis les attributs. Refill : remplit les jauges. */
+	void ApplyProgression(bool Refill = false);
 
 	bool Dead() const { return Health.Dead(); }
 	bool CanAct() const { return !Dead() && !Status.Has("stun"); }

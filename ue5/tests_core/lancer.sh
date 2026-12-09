@@ -14,7 +14,7 @@ g++ $F -o test_apparence test_apparence.cpp $C/VelorneAppearance.cpp $C/VelorneJ
 g++ $F -o test_boss test_boss.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_boss
 g++ $F -o test_grakhul test_grakhul.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_grakhul
 g++ $F -o test_tous_boss test_tous_boss.cpp $C/VelorneBoss.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_tous_boss
-g++ $F -o test_heros test_heros.cpp $C/VelorneHero.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_heros
+g++ $F -o test_heros test_heros.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_heros
 g++ $F -o test_ennemis test_ennemis.cpp $C/VelorneEnemyAI.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_ennemis
 g++ $F -o test_monde test_monde.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_monde
 g++ $F -o test_routes test_routes.cpp $C/VelorneRoutes.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_routes
@@ -29,3 +29,4 @@ g++ $F -o test_intro test_intro.cpp $C/VelorneJson.cpp && ./test_intro
 g++ $F -o test_brumeval_vie test_brumeval_vie.cpp $C/VelorneBruLife.cpp $C/VelorneJson.cpp && ./test_brumeval_vie
 g++ $F -o test_chargement test_chargement.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_chargement
 g++ $F -o test_animaux test_animaux.cpp $C/VelorneBruAnimals.cpp $C/VelorneJson.cpp && ./test_animaux
+g++ $F -o test_progression test_progression.cpp $C/VelorneProgression.cpp $C/VelorneJson.cpp && ./test_progression

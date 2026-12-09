@@ -8,6 +8,7 @@
 #include "VelorneBoss.h"
 #include "VelorneJsonFiles.h"
 #include "VelorneLoadBudget.h"
+#include "VelorneProgression.h"
 #include "Misc/Paths.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -162,3 +163,18 @@ bool FVelorneChargementProgressifTest::RunTest(const FString& Parameters)
 }
 
 #endif
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneProgressionTest, "Velorne.Progression.Niveaux",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneProgressionTest::RunTest(const FString& Parameters)
+{
+	using velorne::Progression; using velorne::Attr;
+	TestEqual(TEXT("niveau 1 → 2 : 100 XP"), static_cast<int32>(Progression::XpToNext(1)), 100);
+	TestEqual(TEXT("niveau 199 → 200 : 74 742 XP"), static_cast<int32>(Progression::XpToNext(199)), 74742);
+	Progression P; P.AddXp(100 + 238 + 10);
+	TestEqual(TEXT("348 XP : niveau 3"), P.Level, 3);
+	TestEqual(TEXT("deux points d'attribut"), P.AttrPoints, 2);
+	TestTrue(TEXT("Vitalité : +8 PV"), P.Invest(Attr::Vitalite) && FMath::IsNearlyEqual(P.MaxHp(), 608.0));
+	TestTrue(TEXT("B(199) = 112,3"), FMath::IsNearlyEqual(Progression::Effective(199), 112.3, 1e-6));
+	return true;
+}

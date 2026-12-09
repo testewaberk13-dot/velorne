@@ -115,8 +115,13 @@ void AVelorneHUD::DrawHUD()
 	Bar(X, Y, W, 12.f, static_cast<float>(S.Stamina.Value / S.Stamina.Max), S.Stamina.Exhausted ? FLinearColor(0.4f, 0.4f, 0.4f) : FLinearColor(0.2f, 0.75f, 0.25f),
 		S.Stamina.Exhausted ? TEXT("Épuisé") : FString::Printf(TEXT("Endurance %.0f"), S.Stamina.Value));
 	Y += 22.f;
+	if (S.Lev.Value < S.Lev.Max - 0.5)   // énergie de lévitation : affichée quand elle n'est pas pleine
+	{
+		Bar(X, Y, W, 10.f, static_cast<float>(S.Lev.Value / S.Lev.Max), FLinearColor(0.55f, 0.75f, 1.f), FString::Printf(TEXT("Lévitation %.0f / %.0f"), S.Lev.Value, S.Lev.Max));
+		Y += 18.f;
+	}
 	UFont* Font = GEngine->GetSmallFont();
-	FString Line = FString::Printf(TEXT("Niveau %d  ·  XP %d  ·  Or %d"), S.Level(), S.Xp, S.Gold);
+	FString Line = FString::Printf(TEXT("Niveau %d  ·  XP %lld / %lld%s  ·  Or %d"), S.Level(), S.Prog.XpInLevel, velorne::Progression::XpToNext(S.Level()), S.Prog.AttrPoints > 0 ? *FString::Printf(TEXT("  ·  %d point(s) : touche I"), S.Prog.AttrPoints) : TEXT(""), S.Gold);
 	if (C)
 	{
 		const FString Spell = FString::Printf(TEXT("F%d"), H->GetSelectedSlot());

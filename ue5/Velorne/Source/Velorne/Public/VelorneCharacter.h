@@ -124,6 +124,13 @@ private:
 	void TravelKey(const FInputActionValue& Value);
 	void MapKey(const FInputActionValue& Value);
 	void JournalKey(const FInputActionValue& Value);
+	void AttributesKey(const FInputActionValue& Value);
+	/** Menu Personnage (touche I) : cinq attributs, aperçu puis confirmation avant de dépenser un point. */
+	void OpenAttributes();
+	/** Envoie les bonus d'attributs au combat (Force selon l'arme, Magie, mana max). */
+	void SyncProgression();
+	/** Message de montée de niveau. */
+	void AnnounceLevels(int32 Gained);
 	void GrappleKey(const FInputActionValue& Value);
 	void OpenTravel(int32 Page);
 	void SummonKey(const FInputActionValue& Value);
@@ -188,6 +195,7 @@ private:
 	UPROPERTY() UInputAction* TravelAction = nullptr;
 	UPROPERTY() UInputAction* MapAction = nullptr;
 	UPROPERTY() UInputAction* JournalAction = nullptr;
+	UPROPERTY() UInputAction* AttributesAction = nullptr;
 	UPROPERTY() UInputAction* GrappleAction = nullptr;
 	UPROPERTY() UInputAction* SummonAction = nullptr;
 	UPROPERTY() UInputAction* AbilityAction = nullptr;

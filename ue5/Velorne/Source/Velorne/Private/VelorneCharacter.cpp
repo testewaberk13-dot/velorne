@@ -85,13 +85,15 @@ void AVelorneCharacter::BeginPlay()
 		Combat->SetCasterStats(30.0, 40.0, 0.05, 1.6);   // valeurs du héros de la Phase 1 Godot (p1_combat_bridge.gd)
 		Combat->EquipStyle(TEXT("epee"));                 // puis l'arme fixe l'attaque et le critique (WeaponStyleSystem.equip)
 	}
+	Hero.ApplyProgression(true);   // 600 PV, 100 d'endurance, 100 de mana, 100 de lévitation au niveau 1
+	SyncProgression();
 	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
 	SpawnTrainingDummies();
 	for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) Monde = *It;
 	if (!Monde) Monde = GetWorld()->SpawnActor<AVelorneMonde>(AVelorneMonde::StaticClass(), FTransform::Identity);
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
 	else PlaceAtStart();
-	AddMessage(TEXT("ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace monter, X descendre) | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
+	AddMessage(TEXT("I : personnage (attributs) | K : journal de Brumeval | ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace monter, X descendre) | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
 }
 
 void AVelorneCharacter::EndPlay(const EEndPlayReason::Type Reason)
@@ -248,6 +250,7 @@ void AVelorneCharacter::BuildInput()
 	TravelAction = MakeAction(TEXT("Voyager"), EInputActionValueType::Boolean);
 	MapAction = MakeAction(TEXT("CarteDuMonde"), EInputActionValueType::Boolean);
 	JournalAction = MakeAction(TEXT("JournalDeBrumeval"), EInputActionValueType::Boolean);
+	AttributesAction = MakeAction(TEXT("Personnage"), EInputActionValueType::Boolean);
 	GrappleAction = MakeAction(TEXT("Grappin"), EInputActionValueType::Boolean);
 	SummonAction = MakeAction(TEXT("Invoquer"), EInputActionValueType::Boolean);
 	AbilityAction = MakeAction(TEXT("CapaciteInvocation"), EInputActionValueType::Boolean);
@@ -270,6 +273,7 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(TravelAction, EKeys::M);
 	Mapping->MapKey(MapAction, EKeys::N);
 	Mapping->MapKey(JournalAction, EKeys::K);
+	Mapping->MapKey(AttributesAction, EKeys::I);
 	Mapping->MapKey(GrappleAction, EKeys::J);
 	Mapping->MapKey(SummonAction, EKeys::B);
 	Mapping->MapKey(AbilityAction, EKeys::H);
@@ -346,6 +350,7 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(TravelAction, ETriggerEvent::Started, this, &AVelorneCharacter::TravelKey);
 	In->BindAction(MapAction, ETriggerEvent::Started, this, &AVelorneCharacter::MapKey);
 	In->BindAction(JournalAction, ETriggerEvent::Started, this, &AVelorneCharacter::JournalKey);
+	In->BindAction(AttributesAction, ETriggerEvent::Started, this, &AVelorneCharacter::AttributesKey);
 	In->BindAction(GrappleAction, ETriggerEvent::Started, this, &AVelorneCharacter::GrappleKey);
 	In->BindAction(SummonAction, ETriggerEvent::Started, this, &AVelorneCharacter::SummonKey);
 	In->BindAction(AbilityAction, ETriggerEvent::Started, this, &AVelorneCharacter::AbilityKey);
@@ -377,6 +382,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.f, AttackCooldown - DeltaSeconds);
+	SyncProgression();   // l'arme a pu changer : affinité Force
 	UpdateHero(DeltaSeconds);
 	UpdateSummons(DeltaSeconds);
 	UpdateFlight(DeltaSeconds);
@@ -396,7 +402,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	{
 		for (const FString& M : S->PendingMessages) AddMessage(M, 3.5f);
 		S->PendingMessages.Empty();
-		if (S->PendingGold || S->PendingXp) { Hero.Gold += S->PendingGold; Hero.Xp += S->PendingXp; AddMessage(FString::Printf(TEXT("+%d or, +%d XP"), S->PendingGold, S->PendingXp), 2.5f); S->PendingGold = S->PendingXp = 0; }
+		if (S->PendingGold || S->PendingXp) { Hero.Gold += S->PendingGold; const int32 Lv = Hero.GainXp(S->PendingXp); AddMessage(FString::Printf(TEXT("+%d or, +%d XP"), S->PendingGold, S->PendingXp), 2.5f); AnnounceLevels(Lv); S->PendingGold = S->PendingXp = 0; }
 		S->CheckPosition(GetActorLocation().X / 100.f, GetActorLocation().Y / 100.f);   // étapes « aller à »
 	}
 	AutosaveTimer += DeltaSeconds;
@@ -524,7 +530,7 @@ void AVelorneCharacter::Reward(int32 Xp, int32 Gold)
 	Hero.Reward(Xp, Gold);
 	if (Xp > 0) Summons.OnEnemyKilled();   // +15 d'énergie par ennemi vaincu
 	AddMessage(FString::Printf(TEXT("+%d XP, +%d or"), Xp, Gold), 2.5f);
-	if (Hero.Level() > Before) AddMessage(FString::Printf(TEXT("Niveau %d !"), Hero.Level()), 4.f);
+	AnnounceLevels(Hero.Level() - Before);
 }
 
 void AVelorneCharacter::UpdateHero(float DeltaSeconds)
@@ -535,7 +541,7 @@ void AVelorneCharacter::UpdateHero(float DeltaSeconds)
 	bool bSprint = bSprintHeld && bMoving && !Hero.Guarding && !bAiming && Move->IsMovingOnGround();
 	if (bSprint) bSprint = Hero.Stamina.Drain(velorne::HeroStamina::CostSprint, DeltaSeconds);
 	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * ((Hero.Guarding || bAiming) ? 0.45f : 1.f);
-	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult;
+	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult * static_cast<float>(1.0 + Hero.Prog.SpeedBonus());   // Agilité : +9 % au plus
 	Move->MaxFlySpeed = 500.f * Mult;   // 5 m/s en vol (lévitation)
 	// esquive : élan de 11 m/s pendant 0,3 s
 	if (Hero.DodgeT > 0.0)
@@ -637,7 +643,8 @@ void AVelorneCharacter::LevitatePressed(const FInputActionValue&)
 {
 	if (!Hero.CanAct()) return;
 	UCharacterMovementComponent* Move = GetCharacterMovement();
-	Levitation.Toggle(Move->IsMovingOnGround(), GetActorLocation().Z / 100.0, Hero.Stamina);
+	Levitation.ResourceName = "d'énergie de lévitation"; Levitation.DrainPerS = 5.0;
+	Levitation.Toggle(Move->IsMovingOnGround(), GetActorLocation().Z / 100.0, Hero.Lev);
 	if (Levitation.Active()) Move->SetMovementMode(MOVE_Flying);
 }
 
@@ -653,7 +660,9 @@ void AVelorneCharacter::UpdateFlight(float DeltaSeconds)
 		const float Feet = From.Z - GetCapsuleComponent()->GetScaledCapsuleHalfHeight();
 		const double Alt = bGround ? (Feet - Hit.Location.Z) / 100.0 : 50.0;
 		const bool bOnFloor = Alt < 0.05;
-		const double Vz = Levitation.VerticalVelocity(DeltaSeconds, From.Z / 100.0, Alt, bOnFloor, bAscendHeld, bDescendHeld, Hero.Stamina);
+		Levitation.ResourceName = "d'énergie de lévitation";
+		Levitation.DrainPerS = GetVelocity().Size2D() > 50.f ? 8.0 : 5.0;   // 5/s sur place, 8/s en déplacement (annexe V1.1)
+		const double Vz = Levitation.VerticalVelocity(DeltaSeconds, From.Z / 100.0, Alt, bOnFloor, bAscendHeld, bDescendHeld, Hero.Lev);
 		if (Levitation.Active()) { if (Move->MovementMode != MOVE_Flying) Move->SetMovementMode(MOVE_Flying); Move->Velocity.Z = static_cast<float>(Vz * 100.0); }
 		else Move->SetMovementMode(MOVE_Walking);
 	}
@@ -696,7 +705,7 @@ bool AVelorneCharacter::LoadGame()
 	GetCharacterMovement()->SetMovementMode(MOVE_Walking);
 	SetActorLocation(FVector(S.X * 100.0, S.Y * 100.0, S.Z * 100.0), false, nullptr, ETeleportType::TeleportPhysics);
 	if (Controller) Controller->SetControlRotation(FRotator(S.CamPitch, S.CamYaw, 0.f));
-	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); C->SetMana(static_cast<float>(S.Mp)); }
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); SyncProgression(); C->SetMana(static_cast<float>(S.Mp)); }
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
@@ -718,6 +727,9 @@ void AVelorneCharacter::NewGame()
 {
 	IFileManager::Get().Delete(*SavePath());
 	Hero = velorne::HeroState();
+	Hero.ApplyProgression(true);
+	SyncProgression();
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) C->SetMana(C->GetMaxMana());
 	SaveExtra = velorne::Json::MakeObject();
 	Magic.Reset(); MagicTier = 0; MagicSlots.Reset(); SpinsSinceEpic = 0;
 	if (Monde) Monde->LoadSystems(velorne::Json::MakeObject());
@@ -806,6 +818,49 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 void AVelorneCharacter::TravelKey(const FInputActionValue&) { OpenTravel(0); }
 void AVelorneCharacter::MapKey(const FInputActionValue&) { bMapOpen = !bMapOpen; }
 void AVelorneCharacter::JournalKey(const FInputActionValue&) { bJournalOpen = !bJournalOpen; }
+void AVelorneCharacter::AttributesKey(const FInputActionValue&) { OpenAttributes(); }
+
+void AVelorneCharacter::SyncProgression()
+{
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+		C->ApplyProgression(Hero.Prog.PhysBonus(), Hero.Prog.MagBonus(), Hero.Prog.MaxMana());
+}
+
+void AVelorneCharacter::AnnounceLevels(int32 Gained)
+{
+	if (Gained <= 0) return;
+	Hero.ApplyProgression(false);
+	AddMessage(FString::Printf(TEXT("Niveau %d ! +%d point%s d'attribut (touche I)"), Hero.Level(), Gained, Gained > 1 ? TEXT("s") : TEXT("")), 5.f);
+}
+
+void AVelorneCharacter::OpenAttributes()
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!N) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	const velorne::Progression& P = Hero.Prog;
+	FString T = FString::Printf(TEXT("Niveau %d  ·  XP %lld / %lld  ·  Points disponibles : %d\n"), P.Level, P.XpInLevel, velorne::Progression::XpToNext(P.Level), P.AttrPoints);
+	T += FString::Printf(TEXT("\nForce %d (%d investis) : dégâts physiques +%.2f %%"), P.Value(velorne::Attr::Force), P.Invested[0], P.PhysBonus() * 100.0);
+	T += FString::Printf(TEXT("\nMagie %d (%d investis) : puissance magique +%.2f %%"), P.Value(velorne::Attr::Magie), P.Invested[1], P.MagBonus() * 100.0);
+	T += FString::Printf(TEXT("\nIntelligence %d (%d investis) : mana %.0f, lévitation %.0f"), P.Value(velorne::Attr::Intelligence), P.Invested[2], P.MaxMana(), P.MaxLevitation());
+	T += FString::Printf(TEXT("\nVitalité %d (%d investis) : PV %.0f, endurance %.0f"), P.Value(velorne::Attr::Vitalite), P.Invested[3], P.MaxHp(), P.MaxStamina());
+	T += FString::Printf(TEXT("\nAgilité %d (%d investis) : vitesse +%.2f %%, esquive −%.2f %%, parade +%.2f %%"), P.Value(velorne::Attr::Agilite), P.Invested[4], P.SpeedBonus() * 100.0, P.DodgeCostReduction() * 100.0, P.ParryBonus() * 100.0);
+	TArray<FOpt> Opts;
+	if (P.AttrPoints > 0)
+		for (int32 A = 0; A < 5; ++A)
+		{
+			const velorne::Attr At = static_cast<velorne::Attr>(A);
+			Opts.Add(FOpt(FString::Printf(TEXT("Investir en %s"), UTF8_TO_TCHAR(velorne::Progression::Name(At))), [this, N, At]()
+			{
+				const FString Prev(UTF8_TO_TCHAR(Hero.Prog.Preview(At).c_str()));
+				N->ShowDialog(TEXT("Personnage — aperçu"), Prev, {
+					FOpt(TEXT("Confirmer (1 point)"), [this, At]() { if (Hero.Prog.Invest(At)) { Hero.ApplyProgression(false); SyncProgression(); } OpenAttributes(); }),
+					FOpt(TEXT("Retour"), [this]() { OpenAttributes(); })});
+			}));
+		}
+	Opts.Add(FOpt(TEXT("Fermer"), nullptr));
+	N->ShowDialog(TEXT("Personnage"), T, Opts);
+}
 
 void AVelorneCharacter::GrappleKey(const FInputActionValue&) { if (Monde && !Hero.Dead()) Monde->Grapple(); }
 

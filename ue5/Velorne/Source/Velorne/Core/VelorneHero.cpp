@@ -60,7 +60,7 @@ bool HeroLevitation::TryTakeoff(bool onFloor, double z, HeroStamina& sta) {
 	if (St != State::Ground) return false;
 	if (!onFloor) { Message = "Lévitation : il faut partir du sol"; return false; }
 	if (Forbidden) { Message = "Lévitation impossible ici"; return false; }
-	if (sta.Exhausted || sta.Value < sta.Max * MinStaminaRatio) { Message = "Pas assez d'endurance pour léviter"; return false; }
+	if (sta.Exhausted || sta.Value < sta.Max * MinStaminaRatio) { Message = "Pas assez " + ResourceName + " pour léviter"; return false; }
 	TakeoffZ = z; T = 0; Set(State::Takeoff);
 	return true;
 }
@@ -73,12 +73,12 @@ double HeroLevitation::VerticalVelocity(double dt, double z, double altitude, bo
 	switch (St) {
 	case State::Takeoff:
 		T += dt;
-		if (!sta.Drain(HeroStamina::CostFlight, dt) || Forbidden) { Set(State::Glide); return -GlideFall; }
+		if (!sta.Drain(DrainPerS, dt) || Forbidden) { Set(State::Glide); return -GlideFall; }
 		if (T >= TakeoffTime || z >= TakeoffZ + TakeoffHeight) { Set(State::Hover); return 0.0; }
 		return TakeoffHeight / TakeoffTime;
 	case State::Hover: {
 		if (Forbidden) { Set(State::Glide); Message = "Zone interdite au vol : descente"; return -GlideFall; }
-		if (!sta.Drain(HeroStamina::CostFlight, dt)) { Set(State::Glide); return -GlideFall; }
+		if (!sta.Drain(DrainPerS, dt)) { Set(State::Glide); return -GlideFall; }
 		if (onFloor && down) { Set(State::Ground); return 0.0; }
 		double v = 0.0;
 		if (up && altitude < Ceiling) v = ClimbSpeed; else if (down) v = -ClimbSpeed;
@@ -94,7 +94,7 @@ double HeroLevitation::VerticalVelocity(double dt, double z, double altitude, bo
 
 bool HeroState::Dodge(double costMult) {
 	if (!CanAct() || DodgeCd > 0.0) return false;
-	if (!Stamina.Spend(HeroStamina::CostDodge * costMult)) return false;
+	if (!Stamina.Spend(HeroStamina::CostDodge * costMult * (1.0 - Prog.DodgeCostReduction()))) return false;   // Agilité : jusqu'à −20 %
 	DodgeT = DodgeTime; Iframes = DodgeIframes; DodgeCd = DodgeCooldown;
 	return true;
 }
@@ -106,7 +106,7 @@ bool HeroState::Jump() { return CanAct() && Stamina.Spend(HeroStamina::CostJump)
 
 HeroHitResult HeroState::ReceiveHit(double dmg, const std::string& color) {
 	HeroDefense d;
-	d.Dead = Dead(); d.Iframes = Iframes; d.Guarding = Guarding; d.InParryWindow = Guarding && GuardT <= ParryWindow;
+	d.Dead = Dead(); d.Iframes = Iframes; d.Guarding = Guarding; d.InParryWindow = Guarding && GuardT <= ParryWindow * (1.0 + Prog.ParryBonus());   // Agilité : fenêtre +5 % au plus
 	d.GuardMult = GuardMult; d.Stamina = Stamina.Value; d.Exhausted = Stamina.Exhausted; d.DamageTakenMult = DamageTakenMult;
 	HeroHitResult r = ResolveHeroHit(d, dmg, color);
 	if (d.Dead) return r;
@@ -128,7 +128,7 @@ bool HeroState::Step(double dt) {
 	}
 	DodgeT = std::max(0.0, DodgeT - dt); DodgeCd = std::max(0.0, DodgeCd - dt); Iframes = std::max(0.0, Iframes - dt);
 	if (Guarding) GuardT += dt;
-	Health.Step(dt); Stamina.Step(dt); Status.Step(dt, Health);
+	Health.Step(dt); Stamina.Step(dt); Lev.Step(dt); Status.Step(dt, Health);
 	if (Dead() && RespawnT < 0.0) { RespawnT = RespawnDelay; ++Deaths; }   // mort par brûlure
 	return false;
 }
@@ -139,13 +139,21 @@ void HeroState::Respawn() {
 	Status.Effects.clear(); RespawnT = -1; DodgeT = DodgeCd = Iframes = 0; Guarding = false;
 }
 
-void HeroState::Reward(int xp, int gold) { Xp += xp; Gold += gold; ++Kills; }
+void HeroState::Reward(int xp, int gold) { GainXp(xp); Gold += gold; ++Kills; }
+
+int HeroState::GainXp(long long xp) { const int N = Prog.AddXp(xp); return N; }
+
+void HeroState::ApplyProgression(bool Refill) {
+	Health.Max = Prog.MaxHp(); Stamina.Max = Prog.MaxStamina(); Lev.Max = Prog.MaxLevitation();
+	if (Refill) { Health.Value = Health.Max; Stamina.Value = Stamina.Max; Lev.Value = Lev.Max; }
+	Health.Value = std::min(Health.Value, Health.Max); Stamina.Value = std::min(Stamina.Value, Stamina.Max); Lev.Value = std::min(Lev.Value, Lev.Max);
+}
 
 Json SaveHero(const HeroState& h, const HeroSave& s) {
 	Json j = Json::MakeObject();
 	j.Set("key", SaveKey); j.Set("v", 1); j.Set("moteur", "UE5");
 	j.Set("x", s.X * 32.0); j.Set("y", s.Y * 32.0);
-	j.Set("lvl", h.Level()); j.Set("xp", h.Xp); j.Set("gold", h.Gold); j.Set("kills", h.Kills);
+	j.Set("lvl", h.Level()); j.Set("xp", static_cast<double>(h.TotalXp())); j.Set("progression", h.Prog.ToJson()); j.Set("lev", h.Lev.Value); j.Set("gold", h.Gold); j.Set("kills", h.Kills);
 	j.Set("hp", h.Health.Value); j.Set("mp", s.Mp); j.Set("sta", h.Stamina.Value); j.Set("ult", s.Ult);
 	j.Set("style", s.Style); j.Set("magic", s.Magic);
 	Json p = Json::MakeArray(); p.Push(s.X); p.Push(s.Z); p.Push(s.Y); j.Set("pos3", p);   // ordre Godot : x, hauteur, z
@@ -161,9 +169,15 @@ bool LoadHero(const Json& j, HeroState& h, HeroSave& s) {
 	if (p.IsArray() && p.Size() == 3) { s.X = p[0].ToFloat(); s.Z = p[1].ToFloat(); s.Y = p[2].ToFloat(); }
 	else { s.X = j.Get("x").ToFloat() / 32.0; s.Y = j.Get("y").ToFloat() / 32.0; s.Z = 0.1; }
 	h.Respawn();
-	h.Health.Value = std::clamp(j.GetOr("hp", h.Health.Max).ToFloat(), 1.0, h.Health.Max);
+	// progression V1.0 ; ancienne sauvegarde (niveau = 1 + XP / 100) : niveau gardé, XP convertie, points accordés (décision du 09/12)
+	const bool Legacy = !j.Has("progression");
+	if (Legacy) h.Prog = Progression::FromLegacyXp(static_cast<long long>(j.Get("xp").ToFloat())); else h.Prog.FromJson(j.Get("progression"));
+	h.ApplyProgression(true);
+	const double Hp = j.GetOr("hp", h.Health.Max).ToFloat();
+	h.Health.Value = std::clamp(Legacy ? Hp / 100.0 * h.Health.Max : Hp, 1.0, h.Health.Max);   // ancienne jauge sur 100 : même proportion
+	h.Lev.Value = std::clamp(j.GetOr("lev", h.Lev.Max).ToFloat(), 0.0, h.Lev.Max);
 	h.Stamina.Value = std::clamp(j.GetOr("sta", h.Stamina.Max).ToFloat(), 0.0, h.Stamina.Max);
-	h.Xp = static_cast<int>(j.Get("xp").ToInt()); h.Gold = static_cast<int>(j.Get("gold").ToInt());
+	h.Gold = static_cast<int>(j.Get("gold").ToInt());
 	h.Kills = static_cast<int>(j.Get("kills").ToInt()); h.Deaths = static_cast<int>(j.Get("deaths").ToInt());
 	s.Mp = j.GetOr("mp", 100.0).ToFloat(); s.Ult = j.GetOr("ult", 0.0).ToFloat();
 	if (j.Has("style")) s.Style = j.Get("style").Str();
@@ -172,7 +186,7 @@ bool LoadHero(const Json& j, HeroState& h, HeroSave& s) {
 	const Json& c = j.Get("cam");
 	if (c.IsArray() && c.Size() == 2) { s.CamYaw = c[0].ToFloat(); s.CamPitch = c[1].ToFloat(); }
 	s.Date = j.Get("date").Str();
-	static const char* Known[] = {"key", "v", "moteur", "x", "y", "lvl", "xp", "gold", "kills", "hp", "mp", "sta", "ult", "style", "magic", "pos3", "cam", "selected_spell", "deaths", "date"};
+	static const char* Known[] = {"key", "v", "moteur", "x", "y", "lvl", "xp", "gold", "kills", "hp", "mp", "sta", "ult", "style", "magic", "pos3", "cam", "selected_spell", "deaths", "date", "progression", "lev"};
 	s.Extra = Json::MakeObject();
 	for (const auto& kv : j.Members())
 		if (std::find_if(std::begin(Known), std::end(Known), [&](const char* k) { return kv.first == k; }) == std::end(Known)) s.Extra.Set(kv.first, kv.second);
