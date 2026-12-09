@@ -36,7 +36,7 @@ private:
 	void BuildGround(const TMap<FString, FString>& Manifest);
 	void BuildInstances(const TMap<FString, FString>& Manifest, float CullDistance);
 	/** Construit quelques groupes d'instances par image (la carte graphique intégrée ne supporte pas tout d'un coup). */
-	void BuildGroupsStep();
+	void BuildGroupsStep(float DeltaSeconds);
 	void BuildWalls();
 	void BuildWater();
 	void Populate(const TMap<FString, FString>& BossFiles);
@@ -53,6 +53,8 @@ private:
 	int32 GroupsMissing = 0;
 	float GroupCull = 6000.f;
 	bool bGroupsPending = false;
+	float GroupWait = 0.f;      // temps avant le prochain groupe
+	float GroupElapsed = 0.f;   // temps écoulé depuis le début de la construction
 	UPROPERTY() UProceduralMeshComponent* Collision = nullptr;
 	UPROPERTY() TArray<AActor*> Spawned;
 };

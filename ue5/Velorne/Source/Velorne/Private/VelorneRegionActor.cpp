@@ -112,17 +112,24 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 	GroupCull = CullDistance;
 	NextGroup = 0;
 	GroupsMissing = 0;
+	GroupWait = 1.5f;      // le temps que le héros apparaisse et que la première image soit dessinée
+	GroupElapsed = 0.f;
 	bGroupsPending = !Data->Groups.empty();
 	if (bGroupsPending) SetActorTickEnabled(true);
 }
 
-void AVelorneRegionActor::BuildGroupsStep()
+void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 {
 	static constexpr int32 RgMaxPerMesh = 3000;     // au-delà, on garde une instance sur N (herbes : 23 000 touffes dans Brumeval)
-	static constexpr int32 RgStepInstances = 1500;  // budget d'instances par image
-	static constexpr int32 RgStepGroups = 6;
-	int32 Spent = 0, Made = 0;
-	while (NextGroup < static_cast<int32>(Data->Groups.size()) && Spent < RgStepInstances && Made < RgStepGroups)
+	// Démarrage très lent : un groupe toutes les 0,4 s, puis de plus en plus vite (≈ 1 groupe par image après 40 s).
+	GroupElapsed += DeltaSeconds;
+	GroupWait -= DeltaSeconds;
+	if (GroupWait > 0.f) return;
+	const float Ramp = FMath::Clamp(GroupElapsed / 40.f, 0.f, 1.f);
+	GroupWait = FMath::Lerp(0.4f, 0.f, Ramp);
+	const int32 RgStepGroups = 1 + static_cast<int32>(Ramp * 3.f);
+	int32 Made = 0;
+	while (NextGroup < static_cast<int32>(Data->Groups.size()) && Made < RgStepGroups)
 	{
 		const InstanceGroup& G = Data->Groups[NextGroup++];
 		const FString* Path = GroupManifest.Find(UTF8_TO_TCHAR(G.Mesh.c_str()));
@@ -152,7 +159,7 @@ void AVelorneRegionActor::BuildGroupsStep()
 			Xf.Add(FTransform(M));
 		}
 		H->AddInstances(Xf, false);
-		Spent += Xf.Num(); ++Made;
+		++Made;
 	}
 	if (NextGroup >= static_cast<int32>(Data->Groups.size()))
 	{
@@ -443,7 +450,7 @@ USceneComponent* AVelorneRegionActor::BuildDragon(const FVector& At, float Yaw, 
 void AVelorneRegionActor::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
-	if (bGroupsPending && Data) BuildGroupsStep();
+	if (bGroupsPending && Data) BuildGroupsStep(DeltaSeconds);
 	FlapT += DeltaSeconds;
 	for (FFlyer& F : Flyers)
 	{
