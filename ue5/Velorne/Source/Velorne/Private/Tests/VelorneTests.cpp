@@ -7,6 +7,7 @@
 #include "VelorneRandom.h"
 #include "VelorneBoss.h"
 #include "VelorneJsonFiles.h"
+#include "VelorneLoadBudget.h"
 #include "Misc/Paths.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -141,6 +142,22 @@ bool FVelorneBossGrakhulTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("Grakhul chargé, règles d'équité respectées"), Def.Load(J, &Err));
 	TestEqual(TEXT("9 patterns validés"), static_cast<int32>(Def.Patterns.size()), 9);
 	TestTrue(TEXT("garde frontale persistante"), Def.Garde.Active);
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneChargementProgressifTest, "Velorne.Monde.ChargementProgressif",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneChargementProgressifTest::RunTest(const FString& Parameters)
+{
+	using velorne::LoadBudget;
+	TestEqual(TEXT("23 660 touffes d'herbe : une sur 8"), LoadBudget::Stride(23660), 8);
+	TestEqual(TEXT("moins de 3 000 instances : tout est gardé"), LoadBudget::Stride(3000), 1);
+	TestEqual(TEXT("petits objets : disparition à 18 m"), LoadBudget::CullFor(20.f, 6000.f), 1800.f);
+	const LoadBudget::Pace Debut = LoadBudget::PaceAt(0.f), Fin = LoadBudget::PaceAt(40.f);
+	TestEqual(TEXT("début : un groupe à la fois"), Debut.Groups, 1);
+	TestTrue(TEXT("début : au moins 0,39 s entre deux groupes"), Debut.Wait > 0.39f);
+	TestEqual(TEXT("après 40 s : quatre groupes par image"), Fin.Groups, 4);
+	TestTrue(TEXT("après 40 s : sans attente"), Fin.Wait == 0.f);
 	return true;
 }
 

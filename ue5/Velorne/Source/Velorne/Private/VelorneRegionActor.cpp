@@ -4,6 +4,7 @@
 #include "VelorneNpc.h"
 #include "VelorneChest.h"
 #include "Components/HierarchicalInstancedStaticMeshComponent.h"
+#include "VelorneLoadBudget.h"
 #include "Components/StaticMeshComponent.h"
 #include "Engine/StaticMesh.h"
 #include "Engine/World.h"
@@ -112,7 +113,7 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 	GroupCull = CullDistance;
 	NextGroup = 0;
 	GroupsMissing = 0;
-	GroupWait = 1.5f;      // le temps que le héros apparaisse et que la première image soit dessinée
+	GroupWait = LoadBudget::StartDelay;      // le temps que le héros apparaisse et que la première image soit dessinée
 	GroupElapsed = 0.f;
 	bGroupsPending = !Data->Groups.empty();
 	if (bGroupsPending) SetActorTickEnabled(true);
@@ -120,14 +121,13 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 
 void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 {
-	static constexpr int32 RgMaxPerMesh = 3000;     // au-delà, on garde une instance sur N (herbes : 23 000 touffes dans Brumeval)
 	// Démarrage très lent : un groupe toutes les 0,4 s, puis de plus en plus vite (≈ 1 groupe par image après 40 s).
 	GroupElapsed += DeltaSeconds;
 	GroupWait -= DeltaSeconds;
 	if (GroupWait > 0.f) return;
-	const float Ramp = FMath::Clamp(GroupElapsed / 40.f, 0.f, 1.f);
-	GroupWait = FMath::Lerp(0.4f, 0.f, Ramp);
-	const int32 RgStepGroups = 1 + static_cast<int32>(Ramp * 3.f);
+	const LoadBudget::Pace Pc = LoadBudget::PaceAt(GroupElapsed);
+	GroupWait = Pc.Wait;
+	const int32 RgStepGroups = Pc.Groups;
 	int32 Made = 0;
 	while (NextGroup < static_cast<int32>(Data->Groups.size()) && Made < RgStepGroups)
 	{
@@ -136,7 +136,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		UStaticMesh* Mesh = Path ? LoadObject<UStaticMesh>(nullptr, **Path) : nullptr;
 		if (!Mesh) { ++GroupsMissing; continue; }
 		const float Rad = Mesh->GetBounds().SphereRadius;
-		const float Cull = Rad < 60.f ? FMath::Min(GroupCull, 1800.f) : (Rad < 250.f ? FMath::Min(GroupCull, 3500.f) : GroupCull);   // les petits objets disparaissent plus près
+		const float Cull = LoadBudget::CullFor(Rad, GroupCull);   // les petits objets disparaissent plus près
 		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
 		H->SetupAttachment(RootComponent);
 		H->SetStaticMesh(Mesh);
@@ -146,7 +146,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		H->SetCastShadow(false);   // 30 000 objets avec ombres dynamiques font décrocher une carte graphique intégrée
 		H->RegisterComponent();
 		const int32 Total = static_cast<int32>(G.Items.size());
-		const int32 Stride = Total > RgMaxPerMesh ? (Total + RgMaxPerMesh - 1) / RgMaxPerMesh : 1;
+		const int32 Stride = LoadBudget::Stride(Total);
 		TArray<FTransform> Xf; Xf.Reserve(Total / Stride + 1);
 		for (int32 k = 0; k < Total; k += Stride)
 		{

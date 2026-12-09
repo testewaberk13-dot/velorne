@@ -27,3 +27,4 @@ g++ $F -o test_dragons test_dragons.cpp $C/VelorneDragonArena.cpp $C/VelorneComb
 g++ $F -o test_quetes_region test_quetes_region.cpp $C/VelorneRegionQuests.cpp $C/VelorneJson.cpp && ./test_quetes_region
 g++ $F -o test_intro test_intro.cpp $C/VelorneJson.cpp && ./test_intro
 g++ $F -o test_brumeval_vie test_brumeval_vie.cpp $C/VelorneBruLife.cpp $C/VelorneJson.cpp && ./test_brumeval_vie
+g++ $F -o test_chargement test_chargement.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_chargement
