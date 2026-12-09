@@ -46,6 +46,11 @@ public:
 	void LoadAround(const FVector& At, bool bAll = false);
 	/** Réglages graphiques minimum (Intel HD) appliqués au lancement. */
 	void ApplyLowEndSettings();
+	/** Gouverneur graphique : si le jeu tombe sous ~7 images/s, coupe des effets par étapes (journalisé). */
+	void UpdateGovernor(float DeltaSeconds);
+	double GovLast = 0.0;
+	float GovSum = 0.f, GovFrames = 0.f, GovWindow = 0.f, GovCool = 10.f;
+	int32 GovLevel = 0;
 
 	// ---- géographie : régions de jeu3d, chemins, routes nommées (carte du monde)
 	velorne::WorldGeo Geo;

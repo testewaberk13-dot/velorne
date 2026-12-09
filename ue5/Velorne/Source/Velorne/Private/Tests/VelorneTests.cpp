@@ -150,8 +150,8 @@ IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneChargementProgressifTest, "Velorne.Mond
 bool FVelorneChargementProgressifTest::RunTest(const FString& Parameters)
 {
 	using velorne::LoadBudget;
-	TestEqual(TEXT("23 660 touffes d'herbe : une sur 8"), LoadBudget::Stride(23660), 8);
-	TestEqual(TEXT("moins de 3 000 instances : tout est gardé"), LoadBudget::Stride(3000), 1);
+	TestEqual(TEXT("23 660 touffes d'herbe : une sur 16"), LoadBudget::Stride(23660), 16);
+	TestEqual(TEXT("moins de 1 500 instances : tout est gardé"), LoadBudget::Stride(1500), 1);
 	TestEqual(TEXT("petits objets : disparition à 18 m"), LoadBudget::CullFor(20.f, 6000.f), 1800.f);
 	const LoadBudget::Pace Debut = LoadBudget::PaceAt(0.f), Fin = LoadBudget::PaceAt(40.f);
 	TestEqual(TEXT("début : un groupe à la fois"), Debut.Groups, 1);

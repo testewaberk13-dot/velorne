@@ -8,6 +8,8 @@
 #include "Engine/DirectionalLight.h"
 #include "Components/LightComponent.h"
 #include "EngineUtils.h"
+#include "HAL/PlatformTime.h"
+#include "Components/LightComponent.h"
 #include "Engine/GameInstance.h"
 #include "VelorneNarrativeSubsystem.h"
 #include "VelorneEnemy.h"
@@ -107,6 +109,7 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	if (!A) return;
 	A->Build(D, Manifest, BossFiles, CullDistance);
 	Loaded.Add(Id, A);
+	if (GovLevel >= 3) A->Degrade(GovLevel);
 	LastRegionLoad = GetWorld()->GetTimeSeconds();
 	if (Id == TEXT("marais")) { Swamp.Setup(*D); SwampRegion = A; }   // l'île engloutie doit être connue avant de placer la faux
 	PlaceHiddenWeapons(Id, A);
@@ -172,10 +175,47 @@ void AVelorneMonde::ApplyLowEndSettings()
 	}
 }
 
+void AVelorneMonde::UpdateGovernor(float DeltaSeconds)
+{
+	const double Now = FPlatformTime::Seconds();
+	const float Real = GovLast > 0.0 ? static_cast<float>(Now - GovLast) : 0.f;   // temps réel de l'image (DeltaSeconds est plafonné à 0,4 s)
+	GovLast = Now;
+	GovSum += Real; GovFrames += 1.f; GovWindow += Real; GovCool -= Real;
+	if (GovWindow < 4.f) return;
+	const float Avg = GovSum / FMath::Max(1.f, GovFrames);
+	UE_LOG(LogVelorneMonde, Log, TEXT("Fluidité : %.1f images/s (image moyenne %.0f ms), étape de secours %d, %d régions"), GovFrames / GovWindow, Avg * 1000.f, GovLevel, Loaded.Num());
+	GovSum = 0.f; GovFrames = 0.f; GovWindow = 0.f;
+	if (Avg < 0.15f || GovCool > 0.f || GovLevel >= 4) return;
+	++GovLevel; GovCool = 8.f;
+	UE_LOG(LogVelorneMonde, Warning, TEXT("Secours graphique : étape %d (image moyenne %.0f ms)"), GovLevel, Avg * 1000.f);
+	if (GovLevel == 1)
+	{
+		if (IConsoleVariable* Cv = IConsoleManager::Get().FindConsoleVariable(TEXT("r.SkyLight.RealTimeReflectionCapture"))) Cv->Set(TEXT("0"), ECVF_SetByCode);
+		if (UWorld* Wd = GetWorld())
+		{
+			TArray<AActor*> Lourds;
+			for (TActorIterator<AActor> It(Wd); It; ++It)
+			{
+				const FString Nom = It->GetClass()->GetName();
+				if (Nom == TEXT("SkyAtmosphere") || Nom == TEXT("ExponentialHeightFog") || Nom == TEXT("SkyLight") || Nom == TEXT("VolumetricCloud")) Lourds.Add(*It);
+			}
+			for (AActor* Lo : Lourds) { UE_LOG(LogVelorneMonde, Warning, TEXT("Secours : %s retiré"), *Lo->GetClass()->GetName()); Lo->Destroy(); }
+		}
+	}
+	else if (GovLevel == 2)
+	{
+		if (IConsoleVariable* Cv = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) Cv->Set(TEXT("50"), ECVF_SetByCode);
+		if (Sun && Sun->GetLightComponent()) Sun->GetLightComponent()->SetCastShadows(false);
+	}
+	else
+		for (const auto& Kv : Loaded) if (IsValid(Kv.Value)) Kv.Value->Degrade(GovLevel);
+}
+
 void AVelorneMonde::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
 	if (DeltaSeconds > 0.25f) UE_LOG(LogVelorneMonde, Warning, TEXT("Image longue : %.0f ms (%d régions chargées)"), DeltaSeconds * 1000.f, Loaded.Num());   // aide au diagnostic des plantages graphiques
+	UpdateGovernor(DeltaSeconds);
 	UpdateDay(DeltaSeconds);
 	UpdateRoads(DeltaSeconds);
 	UpdateSwamp(DeltaSeconds);

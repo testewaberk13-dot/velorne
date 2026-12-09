@@ -115,6 +115,18 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 	if (bGroupsPending) SetActorTickEnabled(true);
 }
 
+void AVelorneRegionActor::Degrade(int32 Level)
+{
+	DegradeLevel = Level;
+	if (Level >= 3 && Village) Village->SetVisibility(false);
+	for (UHierarchicalInstancedStaticMeshComponent* Hm : Hisms)
+	{
+		if (!IsValid(Hm)) continue;
+		if (Level >= 3) Hm->SetCullDistances(0, 1200);
+		if (Level >= 4) Hm->SetVisibility(false);
+	}
+}
+
 void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 {
 	// Démarrage très lent : un groupe toutes les 0,4 s, puis de plus en plus vite (≈ 1 groupe par image après 40 s).
@@ -123,6 +135,9 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 	{
 		UStaticMeshComponent* O = NewObject<UStaticMeshComponent>(this, TEXT("Decors"));
 		O->SetupAttachment(RootComponent); O->SetStaticMesh(PendingObjects); O->SetCollisionEnabled(ECollisionEnabled::NoCollision); O->SetCastShadow(false); O->RegisterComponent();
+		Village = O;
+		if (DegradeLevel >= 3) O->SetVisibility(false);
+		UE_LOG(LogTemp, Log, TEXT("Vélorne : village affiché (%s) à %.1f s"), UTF8_TO_TCHAR(Data->Id.c_str()), GroupElapsed);
 		PendingObjects = nullptr;
 		GroupWait = FMath::Max(GroupWait, 1.5f);
 	}
@@ -148,6 +163,9 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 		H->bAffectDistanceFieldLighting = false;
 		H->SetCastShadow(false);   // 30 000 objets avec ombres dynamiques font décrocher une carte graphique intégrée
 		H->RegisterComponent();
+		Hisms.Add(H);
+		if (DegradeLevel >= 3) H->SetCullDistances(0, 1200);
+		if (DegradeLevel >= 4) H->SetVisibility(false);
 		const int32 Total = static_cast<int32>(G.Items.size());
 		const int32 Stride = LoadBudget::Stride(Total);
 		TArray<FTransform> Xf; Xf.Reserve(Total / Stride + 1);
@@ -162,6 +180,7 @@ void AVelorneRegionActor::BuildGroupsStep(float DeltaSeconds)
 			Xf.Add(FTransform(M));
 		}
 		H->AddInstances(Xf, false);
+		UE_LOG(LogTemp, Log, TEXT("Vélorne : groupe %d/%d %s : %d objets, rayon %.0f cm, disparition %.0f m, à %.1f s"), NextGroup, static_cast<int32>(Data->Groups.size()), UTF8_TO_TCHAR(G.Mesh.c_str()), Xf.Num(), Rad, Cull / 100.f, GroupElapsed);
 		++Made;
 	}
 	if (NextGroup >= static_cast<int32>(Data->Groups.size()) && !PendingObjects)

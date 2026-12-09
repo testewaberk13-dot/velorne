@@ -10,6 +10,8 @@
 
 class UProceduralMeshComponent;
 class UStaticMesh;
+class UStaticMeshComponent;
+class UHierarchicalInstancedStaticMeshComponent;
 class UInstancedStaticMeshComponent;
 class AVelorneDummy;
 
@@ -23,6 +25,8 @@ public:
 	/** Construit la région (données déjà lues). Manifeste : nom d'origine → objet Unreal ; Boss : ennemi → fichier de boss. */
 	void Build(TSharedPtr<velorne::RegionData> InData, const TMap<FString, FString>& Manifest, const TMap<FString, FString>& BossFiles, float CullDistance);
 	const velorne::RegionData* GetData() const { return Data.Get(); }
+	/** Mode secours graphique (1 à 4) : 3 = village caché et objets proches seulement, 4 = objets cachés. */
+	void Degrade(int32 Level);
 	/** Vrai tant que les objets de la région se construisent progressivement. */
 	bool IsBuilding() const { return bGroupsPending; }
 	/** Secondes depuis le début de la construction progressive (très grand si terminée). */
@@ -58,7 +62,10 @@ private:
 	int32 GroupsMissing = 0;
 	float GroupCull = 6000.f;
 	bool bGroupsPending = false;
-	UPROPERTY() UStaticMesh* PendingObjects = nullptr;   // village : posé après le sol, pas à la même image
+	UPROPERTY() UStaticMesh* PendingObjects = nullptr;
+	UPROPERTY() UStaticMeshComponent* Village = nullptr;
+	UPROPERTY() TArray<UHierarchicalInstancedStaticMeshComponent*> Hisms;
+	int32 DegradeLevel = 0;   // village : posé après le sol, pas à la même image
 	float GroupWait = 0.f;      // temps avant le prochain groupe
 	float GroupElapsed = 0.f;   // temps écoulé depuis le début de la construction
 	UPROPERTY() UProceduralMeshComponent* Collision = nullptr;

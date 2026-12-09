@@ -230,3 +230,10 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 - Nuages : détruits après la boucle d'itération (et non pendant).
 - Régions voisines : le délai est de 15 s après le début de la construction de la précédente (et non « jusqu'à la fin », qui aurait pris près d'une minute et laissé le héros sans sol au bord d'une région).
 - Mesures sur les 21 régions : 17 938 à 42 485 objets chacune (Plaines 42 485, Jungle 40 528, Côte 33 015, Brumeval 32 517, Marais 32 420) ; jusqu'à 32 ennemis par région (Désert) ; Brumeval : 615 murs en un seul maillage ; Monde des Dragons sans instances (décors en primitives regroupées).
+
+## 174 — Plantage GPU : gouverneur graphique automatique, budget d'instances réduit, télémétrie (technique)
+- Le jeu tient désormais ~65 s avant le « HUNG » : images plafonnées à ~1 image/s dès que ~25 groupes d'objets de Brumeval existent. Cause exacte toujours non isolée (aucun profileur GPU sur l'Intel HD 520).
+- Gouverneur (`AVelorneMonde::UpdateGovernor`) : si l'image moyenne dépasse 150 ms sur 4 s, coupe par étapes (une toutes les 8 s) : 1) atmosphère, brouillard, SkyLight, nuages ; 2) résolution interne 50 % et ombres du soleil ; 3) village masqué, objets visibles à 12 m seulement ; 4) objets masqués. Appliqué aussi aux régions chargées ensuite. **À valider** : le rendu se dégrade seul sur cette machine ; une machine puissante n'est pas touchée (seuil non atteint).
+- Budget : 1 500 instances max par maillage (herbe de Brumeval : 1 touffe sur 16).
+- Télémétrie dans `Saved\Logs\Velorne.log` : « Fluidité » toutes les 4 s, « Secours graphique », une ligne par groupe d'objets construit (rayon, distance, instant), village affiché.
+- Testé : suites g++ du noyau (chargement 6068 contrôles, 0 échec). Non compilé sous Unreal ici.

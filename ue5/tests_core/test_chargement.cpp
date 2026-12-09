@@ -31,7 +31,7 @@ static Sim Run(const RegionData& R, float Dt) {
 }
 
 int main() {
-	CHECK(LoadBudget::Stride(10) == 1 && LoadBudget::Stride(3000) == 1 && LoadBudget::Stride(3001) == 2 && LoadBudget::Stride(23660) == 8, "pas d'échantillonnage");
+	CHECK(LoadBudget::Stride(10) == 1 && LoadBudget::Stride(1500) == 1 && LoadBudget::Stride(1501) == 2 && LoadBudget::Stride(23660) == 16, "pas d'échantillonnage");
 	CHECK(LoadBudget::CullFor(20.f, 6000.f) == 1800.f && LoadBudget::CullFor(100.f, 6000.f) == 3500.f && LoadBudget::CullFor(500.f, 6000.f) == 6000.f, "distances de disparition");
 	CHECK(LoadBudget::CullFor(20.f, 1000.f) == 1000.f, "jamais plus loin que la distance de la région");
 	const LoadBudget::Pace P0 = LoadBudget::PaceAt(0.f), P1 = LoadBudget::PaceAt(40.f);

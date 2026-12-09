@@ -7,7 +7,7 @@ namespace velorne {
 
 struct LoadBudget
 {
-	static constexpr int MaxPerMesh = 3000;        // au-delà, on garde une instance sur N
+	static constexpr int MaxPerMesh = 1500;        // au-delà, on garde une instance sur N
 	static constexpr float StartDelay = 1.5f;      // attente avant le premier groupe
 	static constexpr float RampSeconds = 40.f;     // durée de l'accélération
 	static constexpr float SlowWait = 0.4f;        // attente entre deux groupes au tout début
