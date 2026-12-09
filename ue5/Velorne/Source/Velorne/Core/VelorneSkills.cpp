@@ -4,8 +4,8 @@
 
 namespace velorne {
 
-static constexpr double Pi = 3.14159265358979323846;
-static double Px(double v) { return v / 32.0; }
+static constexpr double SkPi = 3.14159265358979323846;
+static double SkPx(double v) { return v / 32.0; }
 
 // ------------------------------------------------------------------ données
 Json SkillDef::Prm(const std::string& role, const std::string& key, const Json& def) const {
@@ -92,7 +92,7 @@ int FireArea(CombatWorld& w, Vec2 p, double r, double mult, double kb, double st
 }
 
 bool LineClear(CombatWorld& w, Vec2 a, Vec2 b) {
-	const int n = static_cast<int>(std::ceil(a.DistanceTo(b) / Px(8))) + 1;
+	const int n = static_cast<int>(std::ceil(a.DistanceTo(b) / SkPx(8))) + 1;
 	for (int i = 0; i <= n; ++i) if (w.Solid(a.Lerp(b, static_cast<double>(i) / std::max(1, n)))) return false;
 	return true;
 }
@@ -108,7 +108,7 @@ struct Brasier : FireSpell {
 		Spd = std::min(P("boule", "max_speed_mps"), Spd + P("boule", "accel_mps2") * dt);
 		double want = Ang;
 		if (Tgt >= 0 && !w.Targets[Tgt].Dead) want = std::atan2(w.Targets[Tgt].Pos.Y + P("boule", "aim_dy_m") - Pos.Y, w.Targets[Tgt].Pos.X - Pos.X);
-		const double d = std::fmod(want - Ang + Pi * 3.0, Pi * 2.0) - Pi;
+		const double d = std::fmod(want - Ang + SkPi * 3.0, SkPi * 2.0) - SkPi;
 		const double turn = P("boule", "turn_rad_s");
 		Ang += std::clamp(d, -turn * dt, turn * dt) + std::sin(T * P("boule", "wobble_freq") + Seed) * P("boule", "wobble") * dt;
 		Pos = Pos + Vec2{std::cos(Ang), std::sin(Ang)} * (Spd * dt);
@@ -130,7 +130,7 @@ struct Danse : FireSpell {
 			for (auto& e : w.Targets)
 				if (w.InCircle(e, Pos, P("danse", "radius_m"))) {
 					FireHit(w, e, Base(w, Pw, P("danse", "damage_mult")), P("danse", "kb"));
-					e.Kb = e.Kb + (Pos - e.Pos).Normalized() * Px(P("danse", "pull"));
+					e.Kb = e.Kb + (Pos - e.Pos).Normalized() * SkPx(P("danse", "pull"));
 				}
 		}
 	}
@@ -261,7 +261,7 @@ struct Soleil : FireSpell {
 		if (T > Charge && T < Charge + Pull) {
 			for (auto& e : w.Targets)
 				if (!e.Dead && Pos.DistanceTo(e.Pos) < P("soleil", "pull_radius_m"))
-					e.Kb = e.Kb + (Pos - e.Pos).Normalized() * (Px(P("soleil", "pull_accel")) * dt);
+					e.Kb = e.Kb + (Pos - e.Pos).Normalized() * (SkPx(P("soleil", "pull_accel")) * dt);
 			Tk -= dt;
 			if (Tk <= 0.0) {
 				Tk = P("soleil", "tick_s");
@@ -411,7 +411,7 @@ double Power(const SkillDef& sk) {
 
 namespace {
 double LerpAngle(double from, double to, double weight) {
-	const double tau = 2.0 * Pi;
+	const double tau = 2.0 * SkPi;
 	const double diff = std::fmod(to - from, tau);
 	const double dist = std::fmod(2.0 * diff, tau) - diff;
 	return from + dist * weight;

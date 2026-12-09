@@ -4,7 +4,7 @@
 
 namespace velorne {
 
-static constexpr double Pi = 3.14159265358979323846;
+static constexpr double WpPi = 3.14159265358979323846;
 namespace {
 struct Arrow : SpellInstance {
 	Vec2 Vel; bool Pierce = false; double Mult = 1.0; std::vector<int> Hit;
@@ -87,7 +87,7 @@ void WeaponSystem::NextStyle(CombatCaster& caster) {
 
 double WeaponSystem::SwingTime() const { return Style().Tune.Dur / std::max(0.3, Weapon().AttackSpeed); }
 double WeaponSystem::ReachM(bool heavy) const { return (Weapon().AttackRange * (heavy ? 1.4 : 1.0) + 8.0) / PxPerM; }
-double WeaponSystem::HalfArc(bool heavy) const { if (heavy) return Current == "lance" ? 0.6 : Pi; return Style().Arc; }
+double WeaponSystem::HalfArc(bool heavy) const { if (heavy) return Current == "lance" ? 0.6 : WpPi; return Style().Arc; }
 double WeaponSystem::Knockback(bool heavy) const { if (heavy) return 260.0; return Current == "bouclier" ? 220.0 : (Current == "faux" ? 150.0 : 110.0); }
 double WeaponSystem::Stun(bool heavy) const { return (Current == "bouclier" || heavy) ? 0.35 : 0.0; }
 
@@ -122,7 +122,7 @@ int WeaponSystem::MeleeHit(CombatWorld& w, Vec2 from, double a, bool heavy, doub
 		const Vec2 d = e.Pos - from;
 		const double dist = d.Length();
 		if (dist > ReachM(heavy) + e.RadiusM * 0.6) continue;
-		const double da = std::fabs(Wrapf(std::atan2(d.Y, d.X) - a, -Pi, Pi));
+		const double da = std::fabs(Wrapf(std::atan2(d.Y, d.X) - a, -WpPi, WpPi));
 		if (da > HalfArc(heavy) && dist > 14.0 / PxPerM) continue;
 		w.Strike(e, mult, false, "physique", Knockback(heavy), Stun(heavy));
 		++hits;

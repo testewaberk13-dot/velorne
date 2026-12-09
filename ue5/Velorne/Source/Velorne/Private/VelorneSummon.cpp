@@ -8,7 +8,7 @@
 #include "Materials/MaterialInstanceDynamic.h"
 #include "UObject/ConstructorHelpers.h"
 
-namespace { constexpr float Px = 100.f / 32.f; }   // px du prototype → cm
+namespace { constexpr float SumPx = 100.f / 32.f; }   // px du prototype → cm
 
 AVelorneSummon::AVelorneSummon()
 {
@@ -58,7 +58,7 @@ bool AVelorneSummon::UseAbility()
 	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	if (!C || AbilityCd > 0.f || IsDead()) return false;
 	if (T.Id == "Bouclier") { TauntT = 5.f; Shield = 30.0; AbilityCd = T.AbilityCooldown; return true; }   // provocation + bouclier
-	const int32 Tg = NearestTarget(T.Id == "Mage" ? 320.f * Px : 450.f * Px);
+	const int32 Tg = NearestTarget(T.Id == "Mage" ? 320.f * SumPx : 450.f * SumPx);
 	if (Tg == INDEX_NONE) return false;
 	const FVector At = C->TargetLocation(Tg);
 	if (T.Id == "Chasseur")
@@ -71,15 +71,15 @@ bool AVelorneSummon::UseAbility()
 			const FVector R = C->TargetLocation(i) - GetActorLocation();
 			const float Along = FVector::DotProduct(FVector(R.X, R.Y, 0.f), Dir);
 			const float Side = FMath::Abs(FVector::CrossProduct(Dir, FVector(R.X, R.Y, 0.f)).Z);
-			if (Along > 0.f && Along < 450.f * Px && Side < 22.f * Px) C->DamageFromAlly(i, 25.0);
+			if (Along > 0.f && Along < 450.f * SumPx && Side < 22.f * SumPx) C->DamageFromAlly(i, 25.0);
 		}
-		DrawDebugLine(GetWorld(), GetActorLocation(), GetActorLocation() + Dir * 450.f * Px, FColor(120, 190, 255), false, 0.4f, 0, 6.f);
+		DrawDebugLine(GetWorld(), GetActorLocation(), GetActorLocation() + Dir * 450.f * SumPx, FColor(120, 190, 255), false, 0.4f, 0, 6.f);
 	}
 	else
 	{
 		for (int32 i = 0; i < C->TargetCount(); ++i)
-			if (!C->IsDead(i) && FVector::Dist2D(C->TargetLocation(i), At) < 110.f * Px) C->DamageFromAlly(i, 40.0);   // explosion
-		DrawDebugSphere(GetWorld(), FVector(At.X, At.Y, GetActorLocation().Z), 110.f * Px, 16, FColor(220, 150, 255), false, 0.5f);
+			if (!C->IsDead(i) && FVector::Dist2D(C->TargetLocation(i), At) < 110.f * SumPx) C->DamageFromAlly(i, 40.0);   // explosion
+		DrawDebugSphere(GetWorld(), FVector(At.X, At.Y, GetActorLocation().Z), 110.f * SumPx, 16, FColor(220, 150, 255), false, 0.5f);
 	}
 	AbilityCd = T.AbilityCooldown;
 	return true;
@@ -101,15 +101,15 @@ void AVelorneSummon::Tick(float DeltaSeconds)
 	if (Tg != INDEX_NONE)
 	{
 		const FVector At = C->TargetLocation(Tg);
-		const float D = FVector::Dist2D(At, P), Range = static_cast<float>(T.AttackRange) * Px;
+		const float D = FVector::Dist2D(At, P), Range = static_cast<float>(T.AttackRange) * SumPx;
 		if (D <= Range + 40.f)
 		{
 			Goal = P;
-			if (T.Ranged && D < 70.f * Px) Goal = P + (P - At).GetSafeNormal2D() * 100.f;   // garde ses distances
+			if (T.Ranged && D < 70.f * SumPx) Goal = P + (P - At).GetSafeNormal2D() * 100.f;   // garde ses distances
 			if (AttackT <= 0.f)
 			{
 				AttackT = static_cast<float>(T.AttackInterval);
-				if (T.AoeRadius > 0.0) { for (int32 i = 0; i < C->TargetCount(); ++i) if (!C->IsDead(i) && FVector::Dist2D(C->TargetLocation(i), At) < T.AoeRadius * Px) C->DamageFromAlly(i, T.Damage); }
+				if (T.AoeRadius > 0.0) { for (int32 i = 0; i < C->TargetCount(); ++i) if (!C->IsDead(i) && FVector::Dist2D(C->TargetLocation(i), At) < T.AoeRadius * SumPx) C->DamageFromAlly(i, T.Damage); }
 				else C->DamageFromAlly(Tg, T.Damage, static_cast<float>(T.SlowOnHit));
 				if (T.Ranged) DrawDebugLine(GetWorld(), P, FVector(At.X, At.Y, P.Z), FColor(255, 230, 150), false, 0.15f, 0, 3.f);
 			}
@@ -118,7 +118,7 @@ void AVelorneSummon::Tick(float DeltaSeconds)
 	}
 	else Goal = Hero->GetActorLocation() + Hero->GetActorRightVector() * (Slot == 0 ? -150.f : 150.f) - Hero->GetActorForwardVector() * 120.f;
 	const FVector To = FVector(Goal.X - P.X, Goal.Y - P.Y, 0.f);
-	if (To.Size() > 20.f) { P += To.GetSafeNormal() * FMath::Min(To.Size(), static_cast<float>(T.MoveSpeed) * Px * DeltaSeconds); SetActorRotation(To.Rotation()); }
+	if (To.Size() > 20.f) { P += To.GetSafeNormal() * FMath::Min(To.Size(), static_cast<float>(T.MoveSpeed) * SumPx * DeltaSeconds); SetActorRotation(To.Rotation()); }
 	P.Z = Hero->GetActorLocation().Z - 40.f;
 	SetActorLocation(P);
 	if (TauntT > 0.f) DrawDebugCircle(GetWorld(), P, 90.f, 24, FColor(150, 230, 255), false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
