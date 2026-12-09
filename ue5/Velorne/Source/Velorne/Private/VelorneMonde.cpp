@@ -25,6 +25,7 @@
 #include "Engine/StaticMesh.h"
 #include "HAL/IConsoleManager.h"
 #include "Misc/CommandLine.h"
+#include "HAL/PlatformMisc.h"
 #include "Misc/Parse.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
@@ -57,6 +58,19 @@ void AVelorneMonde::BeginPlay()
 		GovLevel = FMath::Clamp(Secours, 1, 4);
 		for (int32 L = 1; L <= GovLevel; ++L) ApplyGovStep(L);
 		UE_LOG(LogVelorneMonde, Warning, TEXT("Mode secours demandé : étape %d dès le départ"), GovLevel);
+	}
+	else if (!FParse::Param(FCommandLine::Get(), TEXT("VelorneCielComplet")))
+	{
+		// essais du 09/12 : l'Intel HD 520 (pilote de 2017) décroche (DXGI HUNG) avec le ciel détaillé (atmosphère, lumière du ciel,
+		// brouillard), et tient 30 images/s sans lui, village affiché. Carte Intel intégrée : ciel simple dès le départ.
+		// Une carte puissante garde le ciel complet ; -VelorneCielComplet le force partout.
+		const FString Gpu = FPlatformMisc::GetPrimaryGPUBrand();
+		if (Gpu.Contains(TEXT("Intel")) && (Gpu.Contains(TEXT("HD Graphics")) || Gpu.Contains(TEXT("UHD Graphics"))))
+		{
+			GovLevel = 1;
+			ApplyGovStep(1);
+			UE_LOG(LogVelorneMonde, Warning, TEXT("Carte graphique intégrée (%s) : ciel simple (plantage évité)"), *Gpu);
+		}
 	}
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("monde"));
 	Json Idx;
