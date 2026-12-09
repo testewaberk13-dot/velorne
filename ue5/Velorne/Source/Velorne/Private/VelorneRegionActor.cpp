@@ -91,6 +91,7 @@ void AVelorneRegionActor::BuildGround(const TMap<FString, FString>& Manifest)
 	Collision->CreateMeshSection_LinearColor(0, V, T, N, UV, C, Tg, true);
 	const FString* SolPath = Manifest.Find(FString::Printf(TEXT("Sol_%s"), UTF8_TO_TCHAR(R.Id.c_str())));
 	UStaticMesh* Sol = SolPath ? LoadObject<UStaticMesh>(nullptr, **SolPath) : nullptr;
+	if (VelorneGpu::Without(TEXT("sol"))) Sol = nullptr;   // essai de diagnostic : sol simple
 	if (Sol)
 	{
 		Collision->SetMeshSectionVisible(0, false);
@@ -104,7 +105,7 @@ void AVelorneRegionActor::BuildGround(const TMap<FString, FString>& Manifest)
 		Collision->SetMaterial(0, D);
 	}
 	const FString* ObjPath = Manifest.Find(FString::Printf(TEXT("Objets_%s"), UTF8_TO_TCHAR(R.Id.c_str())));
-	PendingObjects = ObjPath ? LoadObject<UStaticMesh>(nullptr, **ObjPath) : nullptr;   // affiché plus tard (BuildGroupsStep)
+	PendingObjects = (ObjPath && !VelorneGpu::Without(TEXT("village"))) ? LoadObject<UStaticMesh>(nullptr, **ObjPath) : nullptr;   // affiché plus tard (BuildGroupsStep)
 }
 
 void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest, float CullDistance)
@@ -112,11 +113,11 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 	// Les groupes sont construits quelques-uns par image (BuildGroupsStep) : tout créer d'un coup fait « décrocher » la carte graphique.
 	GroupManifest = Manifest;
 	GroupCull = CullDistance;
-	NextGroup = 0;
+	NextGroup = VelorneGpu::Without(TEXT("kits")) ? static_cast<int32>(Data->Groups.size()) : 0;   // essai de diagnostic : sans les objets
 	GroupsMissing = 0;
 	GroupWait = LoadBudget::StartDelay;      // le temps que le héros apparaisse et que la première image soit dessinée
 	GroupElapsed = 0.f;
-	bGroupsPending = !Data->Groups.empty() || PendingObjects != nullptr;
+	bGroupsPending = NextGroup < static_cast<int32>(Data->Groups.size()) || PendingObjects != nullptr;
 	if (bGroupsPending) SetActorTickEnabled(true);
 }
 
@@ -271,6 +272,7 @@ void AVelorneRegionActor::BuildWalls()
 
 void AVelorneRegionActor::BuildWater()
 {
+	if (VelorneGpu::Without(TEXT("eau"))) return;
 	const auto Tiles = Data->WaterTiles();
 	if (Tiles.empty()) return;
 	const double Y = Data->WaterKind == "lava" ? -0.25 : -0.35;
@@ -300,6 +302,7 @@ void AVelorneRegionActor::BuildWater()
 
 void AVelorneRegionActor::Populate(const TMap<FString, FString>& BossFiles)
 {
+	if (VelorneGpu::Without(TEXT("pnj"))) return;   // essai de diagnostic : sans monstres ni boss
 	const RegionData& R = *Data;
 	FRandomStream Rng(GetTypeHash(FString(UTF8_TO_TCHAR(R.Id.c_str()))));
 	auto Place = [&](double X, double Y) { return UeVec(X, Y, R.Height(X, Y) + 1.0); };
@@ -402,6 +405,7 @@ namespace
 
 void AVelorneRegionActor::BuildDecor()
 {
+	if (VelorneGpu::Without(TEXT("decor"))) return;
 	const velorne::Json& L = Data->Extra.Get("decor");
 	if (!L.IsArray()) return;
 	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));

@@ -9,6 +9,13 @@
 
 namespace VelorneGpu
 {
+	// Essais de diagnostic : -VelorneSans=sol,village,kits,eau,decor,pnj retire ces éléments du monde (voir Outils\essais_graphiques.bat).
+	inline bool Without(const TCHAR* Part)
+	{
+		static const FString List = [] { FString V; FParse::Value(FCommandLine::Get(), TEXT("VelorneSans="), V); return V.ToLower(); }();
+		return !List.IsEmpty() && List.Contains(Part);
+	}
+
 	inline bool UltraLight()
 	{
 		static const bool bLight = [] {
