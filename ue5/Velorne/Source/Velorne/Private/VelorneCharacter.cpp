@@ -247,6 +247,7 @@ void AVelorneCharacter::BuildInput()
 	InteractAction = MakeAction(TEXT("Interagir"), EInputActionValueType::Boolean);
 	TravelAction = MakeAction(TEXT("Voyager"), EInputActionValueType::Boolean);
 	MapAction = MakeAction(TEXT("CarteDuMonde"), EInputActionValueType::Boolean);
+	GrappleAction = MakeAction(TEXT("Grappin"), EInputActionValueType::Boolean);
 	SummonAction = MakeAction(TEXT("Invoquer"), EInputActionValueType::Boolean);
 	AbilityAction = MakeAction(TEXT("CapaciteInvocation"), EInputActionValueType::Boolean);
 	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
@@ -267,6 +268,7 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(InteractAction, EKeys::G);               Mapping->MapKey(InteractAction, EKeys::Enter); Mapping->MapKey(InteractAction, EKeys::Gamepad_Special_Left);   // Sélection (Godot : p1_interact)
 	Mapping->MapKey(TravelAction, EKeys::M);
 	Mapping->MapKey(MapAction, EKeys::N);
+	Mapping->MapKey(GrappleAction, EKeys::J);
 	Mapping->MapKey(SummonAction, EKeys::B);
 	Mapping->MapKey(AbilityAction, EKeys::H);
 	Mapping->MapKey(SaveAction, EKeys::F5);
@@ -341,6 +343,7 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(InteractAction, ETriggerEvent::Started, this, &AVelorneCharacter::InteractKey);
 	In->BindAction(TravelAction, ETriggerEvent::Started, this, &AVelorneCharacter::TravelKey);
 	In->BindAction(MapAction, ETriggerEvent::Started, this, &AVelorneCharacter::MapKey);
+	In->BindAction(GrappleAction, ETriggerEvent::Started, this, &AVelorneCharacter::GrappleKey);
 	In->BindAction(SummonAction, ETriggerEvent::Started, this, &AVelorneCharacter::SummonKey);
 	In->BindAction(AbilityAction, ETriggerEvent::Started, this, &AVelorneCharacter::AbilityKey);
 }
@@ -778,6 +781,8 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 
 void AVelorneCharacter::TravelKey(const FInputActionValue&) { OpenTravel(0); }
 void AVelorneCharacter::MapKey(const FInputActionValue&) { bMapOpen = !bMapOpen; }
+
+void AVelorneCharacter::GrappleKey(const FInputActionValue&) { if (Monde && !Hero.Dead()) Monde->Grapple(); }
 
 void AVelorneCharacter::OpenTravel(int32 Page)
 {

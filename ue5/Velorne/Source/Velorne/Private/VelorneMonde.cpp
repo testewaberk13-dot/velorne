@@ -20,6 +20,10 @@
 #include "Materials/MaterialInterface.h"
 #include "Engine/StaticMesh.h"
 #include "HAL/IConsoleManager.h"
+#include "Components/InstancedStaticMeshComponent.h"
+#include "Components/PointLightComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "VelorneBossActor.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -158,12 +162,14 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	for (const FString& Id : Drop) { if (IsValid(Loaded[Id])) Loaded[Id]->Destroy(); Loaded.Remove(Id); UE_LOG(LogVelorneMonde, Log, TEXT("Région déchargée : %s"), *Id); }
 	// sécurité : héros tombé sous le sol d'une région chargée → remis dessus
 	float Z = 0.f;
-	if (GroundZ(P, Z) && P.Z < Z - 500.f) Hero->SetActorLocation(FVector(P.X, P.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
+	if (InsideMine.IsEmpty() && GroundZ(P, Z) && P.Z < Z - 500.f) Hero->SetActorLocation(FVector(P.X, P.Y, Z + 150.f), false, nullptr, ETeleportType::TeleportPhysics);
 }
 
 void AVelorneMonde::UpdateDay(float DeltaSeconds)
 {
-	Hour = FMath::Fmod(Hour + DeltaSeconds * HoursPerSecond, 24.f);
+	const float NewHour = Hour + DeltaSeconds * HoursPerSecond;
+	if (NewHour >= 24.f) { ++Day; for (auto& KV : Mines) for (velorne::MiningNode& Nd : KV.Value.Nodes) Nd.OnDay(Day); }
+	Hour = FMath::Fmod(NewHour, 24.f);
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) N->Hour = Hour;
 	if (!Sun) for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { Sun = *It; break; }
 	if (!Sun) return;
@@ -188,7 +194,8 @@ void AVelorneMonde::Toast(const FString& Text)
 
 AVelorneEnemy* AVelorneMonde::SpawnFoe(const FString& Kind, const FVector& At, const FString& Name, float HpMult)
 {
-	float Z = At.Z; GroundZ(At, Z);
+	float Z = At.Z;
+	if (At.Z > -3000.f) GroundZ(At, Z); else Z = At.Z - 100.f;   // sous terre : le point donné est déjà sur le sol de la mine
 	const FTransform T(FVector(At.X, At.Y, Z + 100.f));
 	AVelorneEnemy* E = GetWorld()->SpawnActorDeferred<AVelorneEnemy>(AVelorneEnemy::StaticClass(), T);
 	if (!E) return nullptr;
@@ -267,6 +274,7 @@ void AVelorneMonde::OpenBountyBoard()
 void AVelorneMonde::UpdateRoads(float DeltaSeconds)
 {
 	SpawnBoard();
+	if (!InsideMine.IsEmpty()) return;   // sous terre : pas d'embuscade ni de route
 	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (!Hero) return;
 	const FVector P = Hero->GetActorLocation();
@@ -386,6 +394,7 @@ velorne::Json AVelorneMonde::SaveSystems() const
 	J.Set("alphas_vaincus", Al);
 	velorne::Json Mj = velorne::Json::MakeObject(); for (const auto& KV : Mines) Mj.Set(std::string(TCHAR_TO_UTF8(*KV.Key)), KV.Value.ToJson());
 	J.Set("mines", Mj);
+	J.Set("jour", Day);
 	return J;
 }
 
@@ -395,6 +404,7 @@ void AVelorneMonde::LoadSystems(const velorne::Json& J)
 	for (const auto& KV : J.Get("factions").Members()) Factions.Rep[KV.first] = static_cast<int>(KV.second.ToInt());
 	if (J.Has("primes")) Bounties.FromJson(J.Get("primes"));
 	AlphasDead.Empty(); for (const velorne::Json& A : J.Get("alphas_vaincus").Items()) AlphasDead.Add(UTF8_TO_TCHAR(A.Str().c_str()));
+	Day = static_cast<int32>(J.Get("jour").ToInt());
 	for (const auto& KV : J.Get("mines").Members())
 	{
 		const FString Key = UTF8_TO_TCHAR(KV.first.c_str());
@@ -413,6 +423,7 @@ void AVelorneMonde::PlaceHiddenWeapons(const FString& Id, AVelorneRegionActor* A
 	for (const velorne::Json& W : Hidden.Items())
 	{
 		if (W.Get("region").Str() != TCHAR_TO_UTF8(*Id)) continue;
+		{ bool bMine = false; for (const velorne::MineDef& Md : velorne::MineDefs()) if (!Md.Hidden.empty() && Md.Hidden == W.Get("id").Str()) bMine = true; if (bMine) continue; }   // dans la salle secrète de la mine
 		double X = (D->RectX0 + D->RectX1) * 0.5, Y = (D->RectY0 + D->RectY1) * 0.5;
 		const velorne::Json& XY = W.Get("xy");
 		if (XY.IsArray() && (XY[0].ToFloat() != 0.0 || XY[1].ToFloat() != 0.0)) { X = XY[0].ToFloat(); Y = XY[1].ToFloat(); }
@@ -536,68 +547,340 @@ void AVelorneMonde::OpenSwampShop()
 
 // ---------------------------------------------------------------- mines (P10)
 
-void AVelorneMonde::BuildMineGeometry(const velorne::MineLevel& M)
+namespace
 {
-	for (TWeakObjectPtr<AActor>& P : MineProps) if (P.IsValid()) P->Destroy();
-	MineProps.Reset();
+	FVector MU(const velorne::V3& V, double Up = 0.0) { return FVector(V.X * 100.0, V.Z * 100.0, (V.Y + Up) * 100.0); }
+	velorne::V3 Off(const velorne::V3& V, double X, double Y, double Z) { return {V.X + X, V.Y + Y, V.Z + Z}; }
+}
+
+void AVelorneMonde::ClearMine()
+{
+	for (TWeakObjectPtr<AActor>& A : MineProps) if (A.IsValid()) A->Destroy();
+	MineProps.Reset(); MineVisuals.Reset(); MineSpots.Reset(); MineWagon.Reset(); MineRoomIndex = -1;
+	if (MineLantern.IsValid()) MineLantern->DestroyComponent();
+	MineLantern.Reset();
+	if (AVelorneAlphaPack** P = Packs.Find(TEXT("taupe_fer")))
+		if (IsValid(*P) && (*P)->GetActorLocation().Z < -3000.f) { for (AActor* E : (*P)->Everything()) if (IsValid(E)) E->Destroy(); (*P)->Destroy(); Packs.Remove(TEXT("taupe_fer")); }
+}
+
+void AVelorneMonde::BuildMine(velorne::MineLevel& M)
+{
+	ClearMine();
 	UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
-	UMaterialInterface* Mat = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
 	if (!Cube) return;
-	auto Box = [&](const velorne::V3& C, const FVector& SizeM)
+	auto Mat = [&](const FLinearColor& Col) -> UMaterialInterface* {
+		if (!Base) return nullptr;
+		UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Base, this); D->SetVectorParameterValue(TEXT("Color"), Col); return D; };
+	// roche (murs, plafonds) et sols : deux composants instanciés avec collision, un seul acteur
+	AActor* Rock = GetWorld()->SpawnActor<AActor>(AActor::StaticClass(), FTransform::Identity);
+	if (!Rock) return;
+	USceneComponent* Root = NewObject<USceneComponent>(Rock, TEXT("Racine")); Rock->SetRootComponent(Root); Root->RegisterComponent();
+	auto MakeIsm = [&](const TCHAR* Name, const FLinearColor& Col) {
+		UInstancedStaticMeshComponent* I = NewObject<UInstancedStaticMeshComponent>(Rock, Name);
+		I->SetupAttachment(Root); I->SetStaticMesh(Cube); I->SetCollisionProfileName(TEXT("BlockAll")); I->SetCastShadow(false);
+		if (UMaterialInterface* Mi = Mat(Col)) I->SetMaterial(0, Mi);
+		I->RegisterComponent(); return I; };
+	UInstancedStaticMeshComponent* RockI = MakeIsm(TEXT("Roche"), FLinearColor(0.3f, 0.27f, 0.24f));
+	UInstancedStaticMeshComponent* FloorI = MakeIsm(TEXT("Sol"), FLinearColor(0.25f, 0.22f, 0.2f));
+	MineProps.Add(Rock);
+	auto Add = [](UInstancedStaticMeshComponent* I, const velorne::V3& C, double Sx, double Sy, double Sz) { I->AddInstance(FTransform(FRotator::ZeroRotator, MU(C), FVector(Sx, Sz, Sy))); };
+	const double R = velorne::MineLevel::Room, In = R - 2.0;
+	for (const velorne::MineRoom& Rm : M.Rooms)
 	{
-		AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform(FRotator::ZeroRotator, FVector(C.X * 100.0, C.Z * 100.0, C.Y * 100.0), SizeM));
-		if (!A) return;
-		A->SetMobility(EComponentMobility::Movable);
-		A->GetStaticMeshComponent()->SetStaticMesh(Cube);
-		if (Mat) A->GetStaticMeshComponent()->SetMaterial(0, Mat);
-		A->SetActorScale3D(SizeM);
-		MineProps.Add(A);
-	};
-	for (const velorne::MineRoom& R : M.Rooms)
-	{
-		// sol de la salle (12 m, 0,5 m d'épaisseur) et plafond bas ; les couloirs sont les salles contiguës
-		Box({R.Center.X, R.Center.Y - 0.25, R.Center.Z}, FVector(velorne::MineLevel::Room, velorne::MineLevel::Room, 0.5));
-		Box({R.Center.X, R.Center.Y + 4.5, R.Center.Z}, FVector(velorne::MineLevel::Room, velorne::MineLevel::Room, 0.5));
+		const velorne::V3 C = Rm.Center;
+		Add(FloorI, Off(C, 0, -0.25, 0), In, 0.5, In);
+		Add(RockI, Off(C, 0, 4.2, 0), In, 0.4, In);
+		const int Dirs[4][2] = {{1, 0}, {-1, 0}, {0, 1}, {0, -1}};
+		for (const auto& D : Dirs)
+		{
+			const int Nc = Rm.C + D[0], Nr = Rm.R + D[1];
+			bool bOpen = false;
+			if (Nc >= 0 && Nc < velorne::MineLevel::Cols && Nr >= 0 && Nr < velorne::MineLevel::Rows)
+			{ const int Nb = velorne::MineLevel::Index(Nc, Nr, Rm.L); for (int L : Rm.Links) if (L == Nb) bOpen = true; }
+			const velorne::V3 Wc = Off(C, D[0] * In * 0.5, 2.0, D[1] * In * 0.5);
+			if (bOpen)
+				for (double S : {-1.0, 1.0})
+				{
+					if (D[0] != 0) Add(RockI, Off(Wc, 0, 0, S * 3.25), 0.5, 4.0, 3.5);
+					else Add(RockI, Off(Wc, S * 3.25, 0, 0), 3.5, 4.0, 0.5);
+				}
+			else if (D[0] != 0) Add(RockI, Wc, 0.5, 4.0, In);
+			else Add(RockI, Wc, In, 4.0, 0.5);
+			if ((D[0] == 1 || D[1] == 1) && bOpen)
+				Add(FloorI, Off(C, D[0] * R * 0.5, -0.25, D[1] * R * 0.5), D[0] != 0 ? 2.4 : 2.6, 0.5, D[0] != 0 ? 2.6 : 2.4);
+		}
 	}
-	for (const velorne::MiningNode& N : M.Nodes) if (!N.Depleted) Box(N.At, FVector(0.8, 0.8, 0.8));
-	for (const velorne::MineProp& P : M.Props) Box(P.At, FVector(0.3, 0.3, 3.0));
+	// objets visibles (retirables) : un cube coloré par point
+	auto Prop = [&](const FString& Id, const FVector& At, const FVector& Size, const FLinearColor& Col, bool bCollide) -> AActor* {
+		AStaticMeshActor* A = GetWorld()->SpawnActor<AStaticMeshActor>(AStaticMeshActor::StaticClass(), FTransform(FRotator::ZeroRotator, At, Size));
+		if (!A) return nullptr;
+		A->SetMobility(EComponentMobility::Movable);
+		UStaticMeshComponent* Sm = A->GetStaticMeshComponent();
+		Sm->SetStaticMesh(Cube); Sm->SetCastShadow(false);
+		if (UMaterialInterface* Mi = Mat(Col)) Sm->SetMaterial(0, Mi);
+		Sm->SetCollisionProfileName(bCollide ? TEXT("BlockAll") : TEXT("NoCollision"));
+		A->SetActorScale3D(Size);
+		MineProps.Add(A); if (!Id.IsEmpty()) MineVisuals.Add(Id, A);
+		return A; };
+	auto Spot = [&](const TCHAR* Kind, const FString& Id, const FVector& At, int32 Index = 0, const FVector& Dest = FVector::ZeroVector) {
+		FMineSpot S; S.Kind = Kind; S.Id = Id; S.At = At; S.Index = Index; S.Dest = Dest; MineSpots.Add(S); };
+	const velorne::MineDef* Def = velorne::FindMine(M.Id);
+	// sortie et marchand du refuge
+	const velorne::V3 Ref = M.At(0, 0, 0).Center;
+	Prop(TEXT("sortie"), MU(Off(Ref, -3.5, 1.5, -3.5)), FVector(1.2, 0.3, 3.0), FLinearColor(0.85f, 0.75f, 0.35f), false);
+	Spot(TEXT("sortie"), TEXT("sortie"), MU(Off(Ref, -3.5, 0.5, -3.5)));
+	Prop(TEXT("marchand"), MU(Off(Ref, 3.5, 0.9, -3.5)), FVector(1.5, 0.7, 1.8), FLinearColor(0.4f, 0.55f, 0.3f), true);
+	Spot(TEXT("marchand"), TEXT("marchand"), MU(Off(Ref, 3.5, 0.5, -3.5)));
+	// échelles, puits, ascenseur (dans les deux sens) et raccourci (du fond vers l'entrée, à sens unique)
+	for (const velorne::MineLink& L : M.Links)
+	{
+		if (L.Kind == "couloir") continue;
+		const velorne::MineRoom& A = M.Rooms[static_cast<size_t>(L.A)];
+		const velorne::MineRoom& B = M.Rooms[static_cast<size_t>(L.B)];
+		const double Ox = L.Kind == "ascenseur" ? 3.5 : -3.5, Oz = L.Kind == "ascenseur" ? -3.5 : 3.5;
+		const FVector Pa = MU(Off(A.Center, Ox, 0.5, Oz)), Pb = MU(Off(B.Center, Ox, 0.5, Oz));
+		const FString Kind = UTF8_TO_TCHAR(L.Kind.c_str());
+		const FLinearColor Col = L.Kind == "ascenseur" ? FLinearColor(0.6f, 0.6f, 0.65f) : L.Kind == "raccourci" ? FLinearColor(0.3f, 0.6f, 0.9f) : FLinearColor(0.5f, 0.35f, 0.2f);
+		Prop(FString(), MU(Off(A.Center, Ox, 0.0, Oz)), L.Kind == "ascenseur" ? FVector(3.0, 3.0, 0.2) : FVector(0.6, 0.6, 3.5), Col, false);
+		Spot(*Kind, Kind, Pa, 0, L.Kind == "raccourci" ? MU(Off(Ref, 0, 0.5, 0)) : Pb);
+		if (L.Kind != "raccourci")
+		{
+			Prop(FString(), MU(Off(B.Center, Ox, 0.0, Oz)), L.Kind == "ascenseur" ? FVector(3.0, 3.0, 0.2) : FVector(0.6, 0.6, 3.5), Col, false);
+			Spot(*Kind, Kind, Pb, 0, Pa);
+		}
+	}
+	// lampes
+	for (const velorne::MineLamp& L : M.Lamps)
+	{
+		const FString Id = UTF8_TO_TCHAR(L.Id.c_str());
+		Prop(Id, MU(L.At), FVector(0.3, 0.3, 0.5), L.Lit ? FLinearColor(1.f, 0.8f, 0.3f) : FLinearColor(0.15f, 0.15f, 0.15f), false);
+		if (!L.Lit) Spot(TEXT("lampe"), Id, MU(L.At, -2.0));
+		else if (UPointLightComponent* Pl = NewObject<UPointLightComponent>(Rock)) { Pl->SetupAttachment(Root); Pl->SetWorldLocation(MU(L.At)); Pl->SetIntensity(3000.f); Pl->SetAttenuationRadius(900.f); Pl->SetCastShadows(false); Pl->RegisterComponent(); }
+	}
+	// paroi fissurée vers la salle secrète
+	for (const velorne::MineCracked& W : M.Cracked)
+		if (!W.Broken) { const FString Id = UTF8_TO_TCHAR(W.Id.c_str()); Prop(Id, MU(W.At), FVector(3.0, 0.6, 4.0), FLinearColor(0.42f, 0.36f, 0.3f), true); Spot(TEXT("paroi"), Id, MU(W.At, -1.5)); }
+	// filons
+	for (const velorne::MiningNode& N : M.Nodes)
+		if (!N.Depleted) { const FString Id = UTF8_TO_TCHAR(N.Id.c_str()); Prop(Id, MU(N.At), FVector(0.9, 0.9, 0.9), FLinearColor(0.55f, 0.65f, 0.8f), true); Spot(TEXT("filon"), Id, MU(N.At)); }
+	// étais
+	for (const velorne::MineProp& P : M.Props)
+	{
+		const FString Id = UTF8_TO_TCHAR(P.Id.c_str());
+		Prop(Id, MU(P.At), FVector(0.3, 0.3, 3.6), P.Broken ? FLinearColor(0.6f, 0.2f, 0.1f) : FLinearColor(0.45f, 0.32f, 0.2f), false);
+		Spot(TEXT("etai"), Id, MU(P.At, -1.3));
+	}
+	// leviers (salle mécanisme du niveau 1, ou de n'importe quel niveau) et levier du circuit ferroviaire
+	int32 Mech = -1;
+	for (int32 k = 0; k < static_cast<int32>(M.Rooms.size()); ++k) if (M.Rooms[static_cast<size_t>(k)].Tpl == "mecanisme" && (Mech < 0 || M.Rooms[static_cast<size_t>(k)].L == 1)) Mech = k;
+	if (Mech >= 0)
+		for (int32 i = 0; i < 3; ++i)
+		{
+			const velorne::V3 Lp = Off(M.Rooms[static_cast<size_t>(Mech)].Center, -3.0 + 3.0 * i, 0.8, 4.0);
+			Prop(FString::Printf(TEXT("levier_%d"), i), MU(Lp), FVector(0.25, 0.25, 1.2), FLinearColor(0.7f, 0.7f, 0.2f), false);
+			Spot(TEXT("levier"), FString::Printf(TEXT("levier_%d"), i), MU(Lp, -0.3), i);
+		}
+	{
+		const velorne::V3 Rl = Off(M.At(1, 0, 0).Center, 0, 0.8, -4.0);
+		Prop(TEXT("rails"), MU(Rl), FVector(0.25, 0.25, 1.2), FLinearColor(0.3f, 0.3f, 0.9f), false);
+		Spot(TEXT("rails"), TEXT("rails"), MU(Rl, -0.3));
+		MineWagon = Prop(TEXT("wagon"), MU(Off(M.At(1, 0, 0).Center, 0, 0.6, 0)), FVector(1.6, 1.0, 1.0), FLinearColor(0.35f, 0.25f, 0.2f), false);
+	}
+	// salle secrète : arme cachée de la mine (ouverte par la paroi ou par les leviers)
+	if (Def && !Def->Hidden.empty())
+		for (const velorne::Json& W : Hidden.Items())
+		{
+			if (W.Get("id").Str() != Def->Hidden) continue;
+			const FTransform T(MU(Off(M.At(1, 2, 1).Center, 0, 1.0, 0)));
+			AVelorneChest* Ch = GetWorld()->SpawnActorDeferred<AVelorneChest>(AVelorneChest::StaticClass(), T);
+			if (!Ch) break;
+			const std::string Wid = Def->Hidden;
+			Ch->ChestId = UTF8_TO_TCHAR(Wid.c_str()); Ch->Items.Add(Ch->ChestId); Ch->DisplayLabel = UTF8_TO_TCHAR(W.Get("nom").Str().c_str());
+			Ch->Gate = [this, Wid]() -> FString {
+				const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+				return (N && N->HasFlag(UTF8_TO_TCHAR(("acces_" + Wid).c_str()))) ? FString() : FString(TEXT("Un mécanisme ou une paroi garde encore cette salle."));
+			};
+			Ch->FinishSpawning(T);
+			MineProps.Add(Ch);
+			break;
+		}
+	// ennemis de mine (niveaux 1 et 2) et alpha du fond
+	if (Def)
+		for (const velorne::MineRoom& Rm : M.Rooms)
+			if ((Rm.Tpl == "galerie" || Rm.Tpl == "minage" || Rm.Tpl == "carrefour") && Rm.L >= 1)
+				if (AVelorneEnemy* E = SpawnFoe(UTF8_TO_TCHAR(Def->Enemy.c_str()), MU(Off(Rm.Center, 2, 0.1, 2))))
+				{ E->RespawnSeconds = 60.f; MineProps.Add(E); }
+	if (M.Id == "mines")
+	{
+		const FVector Lair = MU(Off(M.At(3, 2, 2).Center, 0, 0.2, 0));
+		if (AVelorneAlphaPack* P = GetWorld()->SpawnActor<AVelorneAlphaPack>(AVelorneAlphaPack::StaticClass(), Lair, FRotator::ZeroRotator))
+		{ P->Setup(this, TEXT("taupe_fer"), Lair, 900.f); P->SpawnPack(); Packs.Add(TEXT("taupe_fer"), P); }
+	}
+}
+
+int32 AVelorneMonde::MineToolLevel() const
+{
+	const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!N) return 0;
+	auto Has = [N](const TCHAR* I) { return N->Inventory.FindRef(I) > 0; };
+	if (Has(TEXT("hid_pioche_eclat"))) return 4;
+	if (Has(TEXT("pioche_mithril"))) return 3;
+	if (Has(TEXT("pioche_acier"))) return 2;
+	if (Has(TEXT("pioche"))) return 1;
+	return 0;
+}
+
+void AVelorneMonde::OpenMineShop()
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H) return;
+	struct FShopItem { const TCHAR* Key; int32 Value; };
+	static const FShopItem Items[] = {
+		{TEXT("pioche"), 50}, {TEXT("pioche_acier"), 200}, {TEXT("pioche_mithril"), 600}, {TEXT("huile"), 10},
+		{TEXT("masse"), 150}, {TEXT("explosif"), 40}, {TEXT("planche"), 15}, {TEXT("lanterne"), 60} };
+	TArray<TPair<FString, TFunction<void()>>> Opts;
+	for (const auto& It : Items)
+	{
+		const FString Item = It.Key; const int32 Price = It.Value;
+		Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("%s (%d or)"), *Item, Price), [this, N, H, Item, Price]()
+		{
+			if (H->GetHeroState().Gold < Price) { H->AddMessage(TEXT("Pas assez d'or."), 3.f); return; }
+			H->GetHeroStateMutable().Gold -= Price;
+			if (Item == TEXT("huile")) { if (velorne::MineLevel* M = Mines.Find(InsideMine)) M->RefillOil(); H->AddMessage(TEXT("Lanterne remplie."), 3.f); return; }
+			N->Give(Item); H->AddMessage(FString::Printf(TEXT("Acheté : %s"), *Item), 3.f);
+		}));
+	}
+	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Au revoir"), nullptr));
+	const velorne::MineDef* D = velorne::FindMine(std::string(TCHAR_TO_UTF8(*InsideMine)));
+	N->ShowDialog(D ? FString(UTF8_TO_TCHAR(D->Refuge.c_str())) : FString(TEXT("Refuge")), TEXT("Pioches, huile, masses, explosifs, planches pour les étais… Ici, on ne descend pas les mains vides."), Opts);
 }
 
 bool AVelorneMonde::MineAction()
 {
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
-	if (!H) return false;
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	if (!H || !N) return false;
 	const FVector P = H->GetActorLocation();
-	if (!InsideMine.IsEmpty())
+	if (InsideMine.IsEmpty())
 	{
-		velorne::MineLevel* M = Mines.Find(InsideMine);
-		if (!M) { InsideMine.Reset(); return false; }
-		const velorne::V3 E = M->At(0, 0, 0).Center;
-		if (FVector::Dist2D(P, FVector(E.X * 100.0, E.Z * 100.0, 0.f)) > 300.f) return false;   // la sortie est au centre du refuge
-		for (TWeakObjectPtr<AActor>& A : MineProps) if (A.IsValid()) A->Destroy();
-		MineProps.Reset();
+		for (const FTravel& T : TravelPoints)
+		{
+			if ((T.Region != TEXT("mines") && T.Region != TEXT("monts") && T.Region != TEXT("lave")) || FVector::Dist2D(T.At, P) > 400.f) continue;
+			velorne::MineLevel& M = Mines.FindOrAdd(T.Region);
+			const velorne::Json Saved = M.Rooms.empty() ? velorne::Json::MakeObject() : M.ToJson();
+			M.Build(std::string(TCHAR_TO_UTF8(*T.Region)), T.At.X / 100.0, T.At.Y / 100.0);
+			M.FromJson(Saved);
+			SurfaceReturn = P;
+			InsideMine = T.Region;
+			BuildMine(M);
+			H->SetActorLocation(MU(Off(M.At(0, 0, 0).Center, 0, 1.0, 0)), false, nullptr, ETeleportType::TeleportPhysics);
+			if (!MineLantern.IsValid())
+				if (UPointLightComponent* L = NewObject<UPointLightComponent>(H))
+				{ L->SetupAttachment(H->GetRootComponent()); L->SetRelativeLocation(FVector(0, 0, 120)); L->SetAttenuationRadius(1400.f); L->SetCastShadows(false); L->RegisterComponent(); MineLantern = L; }
+			const velorne::MineDef* D = velorne::FindMine(M.Id);
+			H->AddMessage(FString::Printf(TEXT("Tu entres dans %s. Refuge : %s. La sortie est au fond du refuge."), D ? UTF8_TO_TCHAR(D->Name.c_str()) : TEXT("la mine"), D ? UTF8_TO_TCHAR(D->Refuge.c_str()) : TEXT("")), 4.f);
+			return true;
+		}
+		return false;
+	}
+	velorne::MineLevel* M = Mines.Find(InsideMine);
+	if (!M) { InsideMine.Reset(); return false; }
+	const FMineSpot* Best = nullptr; float BestD = 260.f;
+	for (const FMineSpot& S : MineSpots) { const float D = FVector::Dist(S.At, P); if (D < BestD) { BestD = D; Best = &S; } }
+	if (!Best) return false;
+	const FMineSpot S = *Best;
+	auto Recolor = [this](const FString& Id, const FLinearColor& Col) {
+		if (TWeakObjectPtr<AActor>* A = MineVisuals.Find(Id)) if (AStaticMeshActor* Sm = Cast<AStaticMeshActor>(A->Get()))
+			if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(Sm->GetStaticMeshComponent()->GetMaterial(0))) D->SetVectorParameterValue(TEXT("Color"), Col); };
+	auto Hide = [this](const FString& Id) { if (TWeakObjectPtr<AActor>* A = MineVisuals.Find(Id)) if (A->IsValid()) (*A)->Destroy(); MineVisuals.Remove(Id); };
+	auto Say = [H](const std::vector<std::string>& Ms) { for (const std::string& Mm : Ms) H->AddMessage(UTF8_TO_TCHAR(Mm.c_str()), 3.5f); };
+	if (S.Kind == TEXT("sortie"))
+	{
+		ClearMine();
 		H->SetActorLocation(SurfaceReturn, false, nullptr, ETeleportType::TeleportPhysics);
 		InsideMine.Reset();
 		H->AddMessage(TEXT("Tu remontes à la surface."), 3.f);
 		return true;
 	}
-	for (const FTravel& T : TravelPoints)
+	if (S.Kind == TEXT("marchand")) { OpenMineShop(); return true; }
+	if (S.Kind == TEXT("echelle") || S.Kind == TEXT("puits") || S.Kind == TEXT("ascenseur") || S.Kind == TEXT("raccourci"))
 	{
-		if ((T.Region != TEXT("mines") && T.Region != TEXT("monts") && T.Region != TEXT("lave")) || FVector::Dist2D(T.At, P) > 400.f) continue;
-		velorne::MineLevel& M = Mines.FindOrAdd(T.Region);
-		velorne::Json Saved = M.Rooms.empty() ? velorne::Json::MakeObject() : M.ToJson();
-		M.Build(std::string(TCHAR_TO_UTF8(*T.Region)), T.At.X / 100.0, T.At.Y / 100.0);
-		M.FromJson(Saved);
-		SurfaceReturn = P;
-		BuildMineGeometry(M);
-		const velorne::V3 C = M.At(0, 0, 0).Center;
-		H->SetActorLocation(FVector((C.X + 3.0) * 100.0, C.Z * 100.0, (C.Y + 1.5) * 100.0), false, nullptr, ETeleportType::TeleportPhysics);
-		InsideMine = T.Region;
-		const velorne::MineDef* D = velorne::FindMine(std::string(TCHAR_TO_UTF8(*T.Region)));
-		H->AddMessage(FString::Printf(TEXT("Tu entres dans %s. Reviens au centre du refuge pour sortir."), D ? UTF8_TO_TCHAR(D->Name.c_str()) : TEXT("la mine")), 4.f);
+		H->SetActorLocation(S.Dest + FVector(0, 0, 60), false, nullptr, ETeleportType::TeleportPhysics);
+		H->AddMessage(S.Kind == TEXT("ascenseur") ? TEXT("L'ascenseur grince et t'emporte.") : S.Kind == TEXT("raccourci") ? TEXT("Un vieux conduit te ramène au refuge.") : TEXT("Tu changes de niveau."), 2.5f);
 		return true;
 	}
+	if (S.Kind == TEXT("lampe"))
+	{
+		if (M->LightLamp(TCHAR_TO_UTF8(*S.Id))) { Recolor(S.Id, FLinearColor(1.f, 0.8f, 0.3f)); H->AddMessage(TEXT("Tu rallumes la lampe."), 2.5f); }
+		MineSpots.RemoveAll([&S](const FMineSpot& X) { return X.Id == S.Id; });
+		return true;
+	}
+	if (S.Kind == TEXT("paroi"))
+	{
+		std::string Tool = "main";
+		if (N->Inventory.FindRef(TEXT("rel_broyeroche")) > 0) Tool = "brise_paroi";
+		else if (N->Inventory.FindRef(TEXT("masse")) > 0) Tool = "masse";
+		else if (N->Inventory.FindRef(TEXT("explosif")) > 0) { Tool = "explosif"; N->Inventory.Add(TEXT("explosif"), N->Inventory.FindRef(TEXT("explosif")) - 1); }
+		const velorne::MineLevel::Result Rs = M->BreakWall(TCHAR_TO_UTF8(*S.Id), Tool);
+		Say(Rs.Messages);
+		if (Rs.Ok)
+		{
+			Hide(S.Id); MineSpots.RemoveAll([&S](const FMineSpot& X) { return X.Id == S.Id; });
+			if (!Rs.OpenAccess.empty()) N->SetFlag(UTF8_TO_TCHAR(("acces_" + Rs.OpenAccess).c_str()));
+		}
+		return true;
+	}
+	if (S.Kind == TEXT("filon"))
+	{
+		for (velorne::MiningNode& Nd : M->Nodes)
+		{
+			if (Nd.Id != TCHAR_TO_UTF8(*S.Id)) continue;
+			const int32 Tool = MineToolLevel();
+			if (Tool < Nd.ToolLevel) { H->AddMessage(FString::Printf(TEXT("Ce filon demande une pioche de niveau %d (la tienne : %d)."), Nd.ToolLevel, Tool), 3.f); return true; }
+			if (Nd.Hit(Tool, Day))
+			{
+				for (const std::string& Dr : Nd.Drops) { N->Give(UTF8_TO_TCHAR(Dr.c_str())); H->AddMessage(FString::Printf(TEXT("Tu récoltes : %s"), UTF8_TO_TCHAR(Dr.c_str())), 3.f); }
+				Hide(S.Id); MineSpots.RemoveAll([&S](const FMineSpot& X) { return X.Id == S.Id; });
+			}
+			else H->AddMessage(FString::Printf(TEXT("Tu frappes le filon (%d / %d)."), Nd.Hits, Nd.HitsToMine), 1.5f);
+			return true;
+		}
+		return true;
+	}
+	if (S.Kind == TEXT("etai"))
+	{
+		for (velorne::MineProp& Pr : M->Props)
+		{
+			if (Pr.Id != TCHAR_TO_UTF8(*S.Id)) continue;
+			if (!Pr.Broken) { H->AddMessage(Pr.Repaired ? TEXT("L'étai tient bon : tu l'as réparé.") : TEXT("Un vieil étai. Il craque un peu."), 2.5f); return true; }
+			if (N->Inventory.FindRef(TEXT("planche")) <= 0) { H->AddMessage(TEXT("Il faut une planche pour réparer cet étai (marchand du refuge)."), 3.f); return true; }
+			N->Inventory.Add(TEXT("planche"), N->Inventory.FindRef(TEXT("planche")) - 1);
+			M->RepairProp(Pr.Id); Recolor(S.Id, FLinearColor(0.45f, 0.32f, 0.2f));
+			H->AddMessage(TEXT("Tu cales l'étai avec une planche : le plafond tiendra."), 3.f);
+			return true;
+		}
+		return true;
+	}
+	if (S.Kind == TEXT("levier"))
+	{
+		Recolor(S.Id, FLinearColor(0.9f, 0.3f, 0.1f));
+		const velorne::MineLevel::Result Rs = M->Lever(S.Index);
+		Say(Rs.Messages);
+		if (M->LeverSeq.empty()) for (int32 i = 0; i < 3; ++i) Recolor(FString::Printf(TEXT("levier_%d"), i), FLinearColor(0.7f, 0.7f, 0.2f));
+		if (!Rs.OpenAccess.empty()) N->SetFlag(UTF8_TO_TCHAR(("acces_" + Rs.OpenAccess).c_str()));
+		return true;
+	}
+	if (S.Kind == TEXT("rails")) { Say(M->ActivateRails().Messages); return true; }
 	return false;
+}
+
+int32 AVelorneMonde::MineDarkness() const
+{
+	if (InsideMine.IsEmpty() || MineRoomIndex < 0) return -1;
+	const velorne::MineLevel* M = Mines.Find(InsideMine);
+	return M ? M->DarknessAt(MineRoomIndex) : -1;
 }
 
 void AVelorneMonde::UpdateMines(float Dt)
@@ -607,6 +890,73 @@ void AVelorneMonde::UpdateMines(float Dt)
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
 	if (!M || !H) return;
 	const FVector P = H->GetActorLocation();
+	if (P.Z > -3000.f) { ClearMine(); InsideMine.Reset(); return; }   // mort ou voyage : le héros est revenu en surface
+	// salle courante
+	const double Mx = P.X / 100.0, Mz = P.Y / 100.0, My = P.Z / 100.0;
+	const int C = FMath::Clamp(FMath::RoundToInt(static_cast<float>((Mx - M->Origin.X) / velorne::MineLevel::Room)), 0, velorne::MineLevel::Cols - 1);
+	const int R = FMath::Clamp(FMath::RoundToInt(static_cast<float>((Mz - M->Origin.Z) / velorne::MineLevel::Room)), 0, velorne::MineLevel::Rows - 1);
+	const int L = FMath::Clamp(FMath::RoundToInt(static_cast<float>((M->Origin.Y - My + 1.0) / velorne::MineLevel::LevelH)), 0, velorne::MineLevel::Levels - 1);
+	const int32 Room = velorne::MineLevel::Index(C, R, L);
+	if (Room != MineRoomIndex)
+	{
+		MineRoomIndex = Room;
+		const velorne::MineRoom& Rm = M->Rooms[static_cast<size_t>(Room)];
+		if (Rm.Tpl == "refuge" && M->Oil < 100.0) M->RefillOil();
+		// étai fatigué : il peut céder quand on passe (éboulement signalé 2,5 s avant)
+		if (Rm.Tpl == "galerie" && Rm.L >= 1 && !M->Fall.Active && FMath::FRand() < 0.2f)
+			for (velorne::MineProp& Pr : M->Props)
+				if (!Pr.Repaired && !Pr.Broken && FMath::Abs(Pr.At.X - Rm.Center.X) < 1.0 && FMath::Abs(Pr.At.Z - Rm.Center.Z) < 1.0 && FMath::Abs(Pr.At.Y - Rm.Center.Y - 1.8) < 0.5)
+				{
+					Pr.Broken = true;
+					const FString Id = UTF8_TO_TCHAR(Pr.Id.c_str());
+					if (TWeakObjectPtr<AActor>* A = MineVisuals.Find(Id)) if (AStaticMeshActor* Sm = Cast<AStaticMeshActor>(A->Get()))
+						if (UMaterialInstanceDynamic* D = Cast<UMaterialInstanceDynamic>(Sm->GetStaticMeshComponent()->GetMaterial(0))) D->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.6f, 0.2f, 0.1f));
+					for (const std::string& Mm : M->StartRockfall({Mx, My, Mz}).Messages) H->AddMessage(UTF8_TO_TCHAR(Mm.c_str()), 3.f);
+					break;
+				}
+	}
 	const double Dmg = M->Step(Dt, true, FVector::Dist(P, FVector(M->Fall.At.X * 100.0, M->Fall.At.Z * 100.0, M->Fall.At.Y * 100.0)) / 100.0);
-	if (Dmg > 0.0) H->GetHeroStateMutable().Health.Damage(Dmg);
+	if (Dmg > 0.0) { H->GetHeroStateMutable().Health.Damage(Dmg); H->AddMessage(TEXT("Des pierres s'abattent sur toi !"), 2.f); }
+	// lanterne portée : plus faible quand l'huile est vide
+	if (MineLantern.IsValid())
+	{
+		const UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+		const bool bLantern = N && N->Inventory.FindRef(TEXT("lanterne")) > 0;
+		MineLantern->SetIntensity(bLantern && M->Oil > 0.0 ? 5000.f : 1200.f);
+	}
+	if (MineWagon.IsValid() && M->RailsOn)
+	{
+		const velorne::V3 C0 = M->At(1, 0, 0).Center;
+		MineWagon->SetActorLocation(MU(Off(C0, FMath::Sin(GetWorld()->GetTimeSeconds() * 0.5f) * 10.0, 0.6, 0)));
+	}
+}
+
+// ---------------------------------------------------------------- reliques (P5) : grappin
+
+bool AVelorneMonde::Grapple()
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H) return false;
+	if (N->Inventory.FindRef(TEXT("rel_harpon_abysses")) <= 0) { H->AddMessage(TEXT("Il te faudrait le Harpon des Abysses Côtières."), 2.5f); return false; }
+	const FVector P = H->GetActorLocation(), Fwd = H->GetActorForwardVector();
+	AVelorneEnemy* Best = nullptr; float BestScore = 1e9f;
+	for (TActorIterator<AVelorneEnemy> It(GetWorld()); It; ++It)
+	{
+		if (It->DeadTime >= 0.f) continue;
+		const FVector D = It->GetActorLocation() - P; const float Dist = D.Size();
+		if (Dist > 1200.f || Dist < 1.f) continue;
+		const float Facing = FVector::DotProduct(D / Dist, Fwd);
+		if (Facing < 0.3f) continue;
+		const float Score = Dist * (2.f - Facing);
+		if (Score < BestScore) { BestScore = Score; Best = *It; }
+	}
+	if (!Best) { H->AddMessage(TEXT("Aucune cible à portée du grappin (12 m)."), 2.f); return false; }
+	const FVector E = Best->GetActorLocation();
+	const FVector Dir = (P - E).GetSafeNormal2D();
+	const bool bHeavy = Cast<AVelorneBoss>(Best) != nullptr || Best->HpMult >= 4.f || Best->EnemyId.Contains(TEXT("golem"));
+	if (bHeavy) H->SetActorLocation(FVector(E.X, E.Y, FMath::Max(E.Z, P.Z)) + Dir * 150.f, true, nullptr, ETeleportType::TeleportPhysics);
+	else Best->SetActorLocation(FVector(P.X, P.Y, E.Z) - Dir * 150.f, true, nullptr, ETeleportType::TeleportPhysics);
+	H->AddMessage(TEXT("Grappin !"), 1.5f);
+	return true;
 }

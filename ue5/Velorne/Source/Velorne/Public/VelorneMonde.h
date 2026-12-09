@@ -54,6 +54,12 @@ public:
 	/** Mines (Mithral, Monts de Fer, Cavernes de Lave) : entrée près du relais de la région, sortie au refuge. Vrai si l'action a servi. */
 	bool MineAction();
 	FString InsideMine;
+	/** Obscurité de la salle de mine où se tient le héros (0 à 3), -1 hors des mines. */
+	int32 MineDarkness() const;
+	/** Grappin (Harpon des Abysses Côtières) : attire une cible légère, ou tire le héros vers une cible lourde. */
+	bool Grapple();
+	/** Jour de jeu (les filons réapparaissent au bout de 3 jours). */
+	int32 Day = 0;
 	/** Route nommée sous les pieds du héros (vide si aucune). */
 	FString CurrentRouteName;
 
@@ -68,6 +74,7 @@ public:
 	TSet<FString> HintsHeard;
 	/** Alphas de meute vaincus (ils ne reviennent pas) ; sauvegardés avec les systèmes du monde. */
 	TSet<FString> AlphasDead;
+	/** Fait apparaître un ennemi ; posé sur le sol de la région, sauf sous terre (mines : Z < -30 m). */
 	AVelorneEnemy* SpawnFoe(const FString& Kind, const FVector& At, const FString& Name = FString(), float HpMult = 1.f);
 
 protected:
@@ -101,10 +108,20 @@ private:
 	void OpenSwampShop();
 	TWeakObjectPtr<AVelorneRegionActor> SwampRegion;
 	TMap<FString, velorne::MineLevel> Mines;
+	/** Points d'interaction de la mine courante : sortie, échelles, ascenseur, raccourci, leviers, lampes, paroi, filons, étais, marchand. */
+	struct FMineSpot { FString Kind, Id; FVector At; int32 Index = 0; FVector Dest = FVector::ZeroVector; };
+	TArray<FMineSpot> MineSpots;
 	TArray<TWeakObjectPtr<AActor>> MineProps;
+	TMap<FString, TWeakObjectPtr<AActor>> MineVisuals;
+	TWeakObjectPtr<AActor> MineWagon;
+	TWeakObjectPtr<class UPointLightComponent> MineLantern;
 	FVector SurfaceReturn = FVector::ZeroVector;
-	void BuildMineGeometry(const velorne::MineLevel& M);
+	int32 MineRoomIndex = -1;
+	void BuildMine(velorne::MineLevel& M);
+	void ClearMine();
 	void UpdateMines(float DeltaSeconds);
+	void OpenMineShop();
+	int32 MineToolLevel() const;
 	UPROPERTY() class ADirectionalLight* Sun = nullptr;
 public:
 	/** Heure du jour (0-24) : 24 h de jeu en 480 s réelles. */

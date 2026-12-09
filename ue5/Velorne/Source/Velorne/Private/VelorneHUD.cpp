@@ -67,6 +67,12 @@ void AVelorneHUD::DrawHUD()
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(GetOwningPawn());
 	if (!H || !Canvas) return;
 	if (H->bMapOpen) { DrawWorldMap(H); return; }
+	// obscurité des mines (0 à 3) : jamais totalement illisible
+	if (AVelorneMonde* Mo = H->GetMonde())
+	{
+		const int32 Dk = Mo->MineDarkness();
+		if (Dk > 0) DrawRect(FLinearColor(0.f, 0.f, 0.f, Dk == 1 ? 0.25f : Dk == 2 ? 0.45f : 0.65f), 0.f, 0.f, Canvas->ClipX, Canvas->ClipY);
+	}
 	const velorne::HeroState& S = H->GetHeroState();
 	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	const float X = 30.f, W = 280.f;
