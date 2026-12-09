@@ -48,6 +48,7 @@ public:
 	/** Réglages graphiques minimum (Intel HD) appliqués au lancement. */
 	void ApplyLowEndSettings();
 	/** Gouverneur graphique : si le jeu tombe sous ~7 images/s, coupe des effets par étapes (journalisé). */
+	void ApplyGovStep(int32 Level);   // une étape du secours graphique (gouverneur ou mode secours)
 	void UpdateGovernor(float DeltaSeconds);
 	double GovLast = 0.0;
 	float GovSum = 0.f, GovFrames = 0.f, GovWindow = 0.f, GovCool = 10.f;

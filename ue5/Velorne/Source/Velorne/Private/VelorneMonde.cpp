@@ -24,6 +24,8 @@
 #include "Materials/MaterialInterface.h"
 #include "Engine/StaticMesh.h"
 #include "HAL/IConsoleManager.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "Components/InstancedStaticMeshComponent.h"
 #include "Components/PointLightComponent.h"
 #include "Materials/MaterialInstanceDynamic.h"
@@ -47,6 +49,15 @@ void AVelorneMonde::BeginPlay()
 {
 	Super::BeginPlay();
 	ApplyLowEndSettings();
+	// mode secours (Outils\lancer_jeu_secours.bat) : démarre directement à l'étape N du gouverneur graphique
+	// (1 ciel simple, 2 résolution 50 % sans ombres, 3 village masqué et objets à 12 m, 4 objets masqués)
+	int32 Secours = 0;
+	if (FParse::Value(FCommandLine::Get(), TEXT("VelorneSecours="), Secours) && Secours > 0)
+	{
+		GovLevel = FMath::Clamp(Secours, 1, 4);
+		for (int32 L = 1; L <= GovLevel; ++L) ApplyGovStep(L);
+		UE_LOG(LogVelorneMonde, Warning, TEXT("Mode secours demandé : étape %d dès le départ"), GovLevel);
+	}
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("monde"));
 	Json Idx;
 	if (IFileManager::Get().FileExists(*FPaths::Combine(Dir, TEXT("regions_index.json"))) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("regions_index.json")), Idx))
@@ -194,7 +205,12 @@ void AVelorneMonde::UpdateGovernor(float DeltaSeconds)
 	if (Avg < 0.15f || GovCool > 0.f || GovLevel >= 4) return;
 	++GovLevel; GovCool = 8.f;
 	UE_LOG(LogVelorneMonde, Warning, TEXT("Secours graphique : étape %d (image moyenne %.0f ms)"), GovLevel, Avg * 1000.f);
-	if (GovLevel == 1)
+	ApplyGovStep(GovLevel);
+}
+
+void AVelorneMonde::ApplyGovStep(int32 Level)
+{
+	if (Level == 1)
 	{
 		if (IConsoleVariable* Cv = IConsoleManager::Get().FindConsoleVariable(TEXT("r.SkyLight.RealTimeReflectionCapture"))) Cv->Set(TEXT("0"), ECVF_SetByCode);
 		if (UWorld* Wd = GetWorld())
@@ -208,13 +224,13 @@ void AVelorneMonde::UpdateGovernor(float DeltaSeconds)
 			for (AActor* Lo : Lourds) { UE_LOG(LogVelorneMonde, Warning, TEXT("Secours : %s retiré"), *Lo->GetClass()->GetName()); Lo->Destroy(); }
 		}
 	}
-	else if (GovLevel == 2)
+	else if (Level == 2)
 	{
 		if (IConsoleVariable* Cv = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) Cv->Set(TEXT("50"), ECVF_SetByCode);
 		if (Sun && Sun->GetLightComponent()) Sun->GetLightComponent()->SetCastShadows(false);
 	}
 	else
-		for (const auto& Kv : Loaded) if (IsValid(Kv.Value)) Kv.Value->Degrade(GovLevel);
+		for (const auto& Kv : Loaded) if (IsValid(Kv.Value)) Kv.Value->Degrade(Level);
 }
 
 void AVelorneMonde::Tick(float DeltaSeconds)
