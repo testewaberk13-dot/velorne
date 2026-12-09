@@ -67,9 +67,12 @@ void AVelorneMonde::BeginPlay()
 		const FString Gpu = FPlatformMisc::GetPrimaryGPUBrand();
 		if (Gpu.Contains(TEXT("Intel")) && (Gpu.Contains(TEXT("HD Graphics")) || Gpu.Contains(TEXT("UHD Graphics"))))
 		{
-			GovLevel = 1;
+			// 09/12 15 h 39 : le plantage revient au hasard (pendant un combat) même sans le ciel : la carte est à bout.
+			// On allège aussi chaque image : résolution interne 50 %, sans ombre du soleil (étape 2).
+			GovLevel = 2;
 			ApplyGovStep(1);
-			UE_LOG(LogVelorneMonde, Warning, TEXT("Carte graphique intégrée (%s) : ciel simple (plantage évité)"), *Gpu);
+			ApplyGovStep(2);
+			UE_LOG(LogVelorneMonde, Warning, TEXT("Carte graphique intégrée (%s) : ciel simple, résolution 50 %%, sans ombre du soleil"), *Gpu);
 		}
 	}
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("monde"));
@@ -241,6 +244,7 @@ void AVelorneMonde::ApplyGovStep(int32 Level)
 	else if (Level == 2)
 	{
 		if (IConsoleVariable* Cv = IConsoleManager::Get().FindConsoleVariable(TEXT("r.ScreenPercentage"))) Cv->Set(TEXT("50"), ECVF_SetByCode);
+		if (!Sun) for (TActorIterator<ADirectionalLight> It(GetWorld()); It; ++It) { Sun = *It; break; }   // appelé dès le départ (mode secours)
 		if (Sun && Sun->GetLightComponent()) Sun->GetLightComponent()->SetCastShadows(false);
 	}
 	else

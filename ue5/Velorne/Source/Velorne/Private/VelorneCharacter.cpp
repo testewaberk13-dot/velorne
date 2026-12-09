@@ -89,7 +89,9 @@ void AVelorneCharacter::BeginPlay()
 	SyncProgression();
 	LoadMagicSystems();
 	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
-	SpawnTrainingDummies();
+	// arènes et camp d'essai (prototype d'avant le monde) : seulement sans monde chargé. Dans le monde, ils apparaissaient
+	// autour du point de départ et attaquaient le héros dès l'arrivée à Brumeval. Commande VelorneCampEssai pour les faire venir.
+	if (!IFileManager::Get().FileExists(*FPaths::Combine(VelorneFiles::DataDir(), TEXT("monde"), TEXT("regions_index.json")))) SpawnTrainingDummies();
 	for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) Monde = *It;
 	if (!Monde) Monde = GetWorld()->SpawnActor<AVelorneMonde>(AVelorneMonde::StaticClass(), FTransform::Identity);
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
@@ -940,6 +942,12 @@ void AVelorneCharacter::VelorneVolUniversel()
 	AirRules.Universal = !AirRules.Universal; RefreshAerialProfile();
 	AddMessage(FString::Printf(TEXT("[dev] Vol universel : %s (profil : %s)"), AirRules.Universal ? TEXT("oui") : TEXT("non"), *AerialProfileName()), 4.f);
 }
+void AVelorneCharacter::VelorneCampEssai()
+{
+	SpawnTrainingDummies();
+	AddMessage(TEXT("Camp d'essai : boss, créatures et mannequins placés autour de toi."), 3.f);
+}
+
 void AVelorneCharacter::VelorneNiveau(int32 NewLevel)
 {
 	Hero.Prog.Level = FMath::Clamp(NewLevel, 1, static_cast<int32>(velorne::Progression::MaxLevel)); Hero.Prog.XpInLevel = 0;

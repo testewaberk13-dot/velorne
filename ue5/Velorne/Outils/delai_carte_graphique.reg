@@ -1,0 +1,8 @@
+Windows Registry Editor Version 5.00
+
+; Velorne - OPTIONNEL : laisse 10 s (au lieu de 2 s) a la carte graphique avant que Windows la coupe (DXGI HUNG).
+; A lancer soi-meme (double-clic, accepter), puis redemarrer le PC. Pour revenir en arriere : supprimer ces deux valeurs.
+
+[HKEY_LOCAL_MACHINE\SYSTEM\CurrentControlSet\Control\GraphicsDrivers]
+"TdrDelay"=dword:0000000a
+"TdrDdiDelay"=dword:00000014

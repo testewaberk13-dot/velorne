@@ -207,7 +207,8 @@ void AVelorneEnemy::StepAirShots(float DeltaSeconds, AVelorneCharacter* Hero)
 
 void AVelorneEnemy::TickAir(float DeltaSeconds, UVelorneCombatSubsystem* Combat, AVelorneCharacter* Hero)
 {
-	const bool bAlive = !Hero->GetHeroState().Dead();
+	// zone sûre (village) : comme les ennemis au sol, les volants n'y poursuivent pas le héros
+	const bool bAlive = !Hero->GetHeroState().Dead() && !(SafeZone && SafeZone(Hero->GetActorLocation()));
 	double Stun = 0, Root = 0, Slow = 0;
 	Combat->GetTargetStatus(CombatIndex, Stun, Root, Slow);
 	const bool bDead = Combat->IsDead(CombatIndex);

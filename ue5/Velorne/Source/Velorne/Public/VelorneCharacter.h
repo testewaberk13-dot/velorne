@@ -76,6 +76,8 @@ public:
 	UFUNCTION(Exec) void VelorneVolUniversel();
 	/** Console de développement : fixe le niveau du personnage (tests du vol appris). */
 	UFUNCTION(Exec) void VelorneNiveau(int32 NewLevel);
+	/** Console : fait venir les arènes de boss, le camp de créatures et les mannequins d'essai autour du héros. */
+	UFUNCTION(Exec) void VelorneCampEssai();
 	/** Nom de la région où se trouve le héros. */
 	FString GetRegionName() const;
 	/** Objet le plus proche avec lequel interagir (pour l'invite à l'écran). */
