@@ -27,7 +27,7 @@ public:
 	UPROPERTY(EditAnywhere, Category = "Velorne") float LoadMargin = 25.f;
 	UPROPERTY(EditAnywhere, Category = "Velorne") float UnloadMargin = 60.f;
 	/** Distance d'affichage des objets (cm) : basse pour un portable. */
-	UPROPERTY(EditAnywhere, Category = "Velorne") float CullDistance = 12000.f;
+	UPROPERTY(EditAnywhere, Category = "Velorne") float CullDistance = 6000.f;
 	bool HasWorldData() const { return Index.Regions.size() > 0; }
 	/** Nom de la région où se trouve le point (cm), ou vide. */
 	FString RegionNameAt(const FVector& At) const;
@@ -37,8 +37,11 @@ public:
 	/** Hauteur du sol (cm) si une région chargée couvre le point. */
 	bool GroundZ(const FVector& At, float& OutZ) const;
 	AVelorneRegionActor* RegionActorAt(const FVector& At) const;
-	/** Charge tout de suite les régions autour d'un point (téléportation, voyage). */
-	void LoadAround(const FVector& At);
+	/** Charge la région sous le point, puis (bAll) ses voisines. Sans bAll, une seule région par appel : la carte graphique
+	 *  intégrée ne supporte pas 60 000 objets créés dans la même image. */
+	void LoadAround(const FVector& At, bool bAll = false);
+	/** Réglages graphiques minimum (Intel HD) appliqués au lancement. */
+	static void ApplyLowEndSettings();
 
 	// ---- géographie : régions de jeu3d, chemins, routes nommées (carte du monde)
 	velorne::WorldGeo Geo;
@@ -81,6 +84,7 @@ private:
 	UPROPERTY() TMap<FString, AVelorneRegionActor*> Loaded;
 	TArray<FTravel> TravelPoints;
 	float Timer = 0.f;
+	float LastRegionLoad = -100.f;
 	void UpdateRoads(float DeltaSeconds);
 	void SpawnBoard();
 	void Toast(const FString& Text);

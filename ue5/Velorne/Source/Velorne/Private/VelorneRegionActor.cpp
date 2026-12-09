@@ -115,7 +115,7 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);   // les obstacles viennent du masque des cases bloquées (comme Godot)
 		H->SetCullDistances(0, static_cast<int32>(CullDistance));
 		H->bAffectDistanceFieldLighting = false;
-		H->SetCastShadow(true);
+		H->SetCastShadow(false);   // 30 000 objets avec ombres dynamiques font décrocher une carte graphique intégrée
 		H->RegisterComponent();
 		TArray<FTransform> Xf; Xf.Reserve(G.Items.size());
 		for (const InstanceXf& I : G.Items)

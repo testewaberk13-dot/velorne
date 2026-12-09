@@ -19,6 +19,7 @@
 #include "Components/StaticMeshComponent.h"
 #include "Materials/MaterialInterface.h"
 #include "Engine/StaticMesh.h"
+#include "HAL/IConsoleManager.h"
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneMonde, Log, All);
 using namespace velorne;
@@ -32,6 +33,7 @@ AVelorneMonde::AVelorneMonde()
 void AVelorneMonde::BeginPlay()
 {
 	Super::BeginPlay();
+	ApplyLowEndSettings();
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("monde"));
 	Json Idx;
 	if (IFileManager::Get().FileExists(*FPaths::Combine(Dir, TEXT("regions_index.json"))) && VelorneFiles::Read(FPaths::Combine(Dir, TEXT("regions_index.json")), Idx))
@@ -95,6 +97,7 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	if (!A) return;
 	A->Build(D, Manifest, BossFiles, CullDistance);
 	Loaded.Add(Id, A);
+	LastRegionLoad = GetWorld()->GetTimeSeconds();
 	PlaceHiddenWeapons(Id, A);
 	PlacePacks(Id, A);
 	if (Id == TEXT("marais"))
@@ -103,13 +106,34 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	UE_LOG(LogVelorneMonde, Log, TEXT("Région chargée : %s (%d objets)"), *Id, static_cast<int32>(D->InstanceCount()));
 }
 
-void AVelorneMonde::LoadAround(const FVector& At)
+void AVelorneMonde::LoadAround(const FVector& At, bool bAll)
 {
+	// d'abord la région sous le point (le héros doit avoir un sol), puis les voisines
+	if (const velorne::RegionRect* Here = Index.At(At.X / 100.0, At.Y / 100.0))
+	{
+		const FString F = UTF8_TO_TCHAR(Here->Id.c_str());
+		if (!Loaded.Contains(F)) { LoadRegion(F); if (!bAll) return; }
+	}
 	for (const std::string& Id : Index.Wanted(At.X / 100.0, At.Y / 100.0, LoadMargin))
 	{
 		const FString F = UTF8_TO_TCHAR(Id.c_str());
-		if (!Loaded.Contains(F)) LoadRegion(F);
+		if (!Loaded.Contains(F)) { LoadRegion(F); if (!bAll) return; }
 	}
+}
+
+void AVelorneMonde::ApplyLowEndSettings()
+{
+	static const TCHAR* const Settings[][2] = {
+		{TEXT("sg.ShadowQuality"), TEXT("0")}, {TEXT("sg.PostProcessQuality"), TEXT("0")}, {TEXT("sg.EffectsQuality"), TEXT("0")},
+		{TEXT("sg.FoliageQuality"), TEXT("0")}, {TEXT("sg.TextureQuality"), TEXT("0")}, {TEXT("sg.ViewDistanceQuality"), TEXT("0")},
+		{TEXT("sg.ReflectionQuality"), TEXT("0")}, {TEXT("sg.GlobalIlluminationQuality"), TEXT("0")}, {TEXT("sg.AntiAliasingQuality"), TEXT("0")},
+		{TEXT("r.ScreenPercentage"), TEXT("70")}, {TEXT("r.Shadow.CSM.MaxCascades"), TEXT("1")}, {TEXT("r.Shadow.MaxResolution"), TEXT("512")},
+		{TEXT("r.Shadow.DistanceScale"), TEXT("0.4")}, {TEXT("r.SSR.Quality"), TEXT("0")}, {TEXT("r.AmbientOcclusionLevels"), TEXT("0")},
+		{TEXT("r.BloomQuality"), TEXT("0")}, {TEXT("r.VolumetricFog"), TEXT("0")}, {TEXT("r.MaxAnisotropy"), TEXT("0")},
+		{TEXT("foliage.DensityScale"), TEXT("0.5")}, {TEXT("t.MaxFPS"), TEXT("30")},
+	};
+	for (const auto& S : Settings)
+		if (IConsoleVariable* V = IConsoleManager::Get().FindConsoleVariable(S[0])) V->Set(S[1], ECVF_SetByCode);
 }
 
 void AVelorneMonde::Tick(float DeltaSeconds)
@@ -125,7 +149,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
 	if (!Hero) return;
 	const FVector P = Hero->GetActorLocation();
-	LoadAround(P);
+	if (GetWorld()->GetTimeSeconds() - LastRegionLoad > 2.f) LoadAround(P);   // une région à la fois, 2 s pour que la carte graphique absorbe
 	// déchargement : régions au-delà de la grande marge (hystérésis : pas de va-et-vient en bordure)
 	const std::vector<std::string> Keep = Index.Wanted(P.X / 100.0, P.Y / 100.0, UnloadMargin);
 	TArray<FString> Drop;
