@@ -8,6 +8,7 @@
 #include "InputActionValue.h"
 #include "VelorneHero.h"
 #include "VelorneSummons.h"
+#include "VelorneArsenal.h"
 #include "VelorneCharacter.generated.h"
 
 class UCameraComponent;
@@ -98,6 +99,18 @@ private:
 	void AimOff(const FInputActionValue& Value);
 	void Attack(const FInputActionValue& Value);
 	void HeavyAttack(const FInputActionValue& Value);
+	void HeavyRelease(const FInputActionValue& Value);
+	void GripKey(const FInputActionValue& Value);
+	void DrawKey(const FInputActionValue& Value);
+	void TechniqueKey(const FInputActionValue& Value);
+	void ArsenalKey(const FInputActionValue& Value);
+	/** Menu Armes (touche L) : maîtrise, combos, techniques, arbres. */
+	void OpenArsenal(int32 Page = 0);
+	/** Recopie dans le héros les fenêtres de parade, la garde et le bouclier de la famille équipée. */
+	void ConfigureDefense();
+	/** Contexte de l'arsenal : position, visée, en l'air, course. */
+	velorne::ArsContext ArsenalContext() const;
+	void HandleArsenalEvents();
 	void NextWeapon(const FInputActionValue& Value);
 	void FireSpell(const FInputActionValue& Value);
 	void SpellSlotKey(const FInputActionValue& Value);
@@ -199,6 +212,13 @@ private:
 	UPROPERTY() UInputAction* GrappleAction = nullptr;
 	UPROPERTY() UInputAction* SummonAction = nullptr;
 	UPROPERTY() UInputAction* AbilityAction = nullptr;
+	UPROPERTY() UInputAction* GripAction = nullptr;
+	UPROPERTY() UInputAction* DrawAction = nullptr;
+	UPROPERTY() UInputAction* TechniqueAction = nullptr;
+	UPROPERTY() UInputAction* ArsenalAction = nullptr;
+	FVector LungeDir = FVector::ZeroVector;
+	float LungeSpeed = 0.f, LungeT = 0.f;
+	bool bShieldWas = false;
 	UPROPERTY() class AVelorneSummon* Summoned[velorne::SummonSlots::MaxSlots] = {nullptr, nullptr};
 	int32 NextAbilitySlot = 0;
 	UPROPERTY() class AVelorneMonde* Monde = nullptr;

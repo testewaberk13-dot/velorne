@@ -1,4 +1,4 @@
-#include "VelorneHero.h"
+﻿#include "VelorneHero.h"
 #include <algorithm>
 #include <cmath>
 
@@ -99,7 +99,12 @@ bool HeroState::Dodge(double costMult) {
 	return true;
 }
 void HeroState::SetGuard(bool on) {
-	if (on && !Guarding) GuardT = 0;
+	if (on && !Guarding) {
+		if (ParryLockT > 0.0) return;      // récupération après une parade ratée
+		GuardT = 0; GuardHit = false;
+	}
+	if (!on && Guarding && !GuardHit && ParryRecovery > 0.0 && GuardT < std::max(ParryWindow, ParryNormalWindow))
+		ParryLockT = ParryRecovery;         // parade dans le vide : parade ratée, pas de nouvelle garde tout de suite
 	Guarding = on && CanAct();
 }
 bool HeroState::Jump() { return CanAct() && Stamina.Spend(HeroStamina::CostJump); }
@@ -108,11 +113,26 @@ HeroHitResult HeroState::ReceiveHit(double dmg, const std::string& color) {
 	HeroDefense d;
 	d.Dead = Dead(); d.Iframes = Iframes; d.Guarding = Guarding; d.InParryWindow = Guarding && GuardT <= ParryWindow * (1.0 + Prog.ParryBonus());   // Agilité : fenêtre +5 % au plus
 	d.GuardMult = GuardMult; d.Stamina = Stamina.Value; d.Exhausted = Stamina.Exhausted; d.DamageTakenMult = DamageTakenMult;
+	const double Window = ParryWindow * (1.0 + Prog.ParryBonus());
+	d.InNormalParryWindow = Guarding && ParryNormalWindow > 0.0 && GuardT > Window && GuardT <= ParryNormalWindow * (1.0 + Prog.ParryBonus());
+	d.ParryCostPerfect = ParryCostPerfect; d.ParryCostNormal = ParryCostNormal;
+	d.ShieldMode = ShieldMode; d.Stability = Stability;
+	// la garde du bouclier dépense la stabilité, pas l'endurance ; les autres armes : coût de garde selon les nœuds
+	if (Guarding && !ShieldMode && GuardCostMult != 1.0) d.Stamina = Stamina.Value / std::max(0.1, GuardCostMult);
 	HeroHitResult r = ResolveHeroHit(d, dmg, color);
 	if (d.Dead) return r;
-	if (r.Result == "garde" || r.Result == "garde_brisee") {
-		Stamina.Value = r.StaminaAfter; Stamina.Exhausted = r.ExhaustedAfter; Stamina.SinceUse = 0;
+	if (Guarding) GuardHit = true;
+	if (r.Result == "garde" || r.Result == "garde_brisee" || r.Result == "parade" || r.Result == "parade_normale" || r.Result == "deviation") {
+		if (!ShieldMode || r.Result != "garde") {
+			const double spent = d.Stamina - r.StaminaAfter;
+			double after = Stamina.Value - spent;                                   // parades : coût fixe
+			if (r.Result == "garde") after = Stamina.Value - spent * GuardCostMult;   // garde : 0,8 × dégâts, selon les nœuds
+			if (r.Result == "garde_brisee") after = ShieldMode ? Stamina.Value : 0.0;
+			Stamina.Value = std::max(0.0, after); Stamina.Exhausted = r.ExhaustedAfter || Stamina.Value <= 0.0; Stamina.SinceUse = 0;
+		}
 	}
+	if (ShieldMode && (r.Result == "garde" || r.Result == "garde_brisee" || r.Result == "deviation")) { Stability = std::max(0.0, r.StabilityAfter); SinceBlock = 0; }
+	if (r.Result != "touche" && r.Result != "esquive") LastParry = r.Result;
 	if (r.StunApplied > 0.0) { Status.Apply("stun", r.StunApplied); Guarding = false; }
 	if (r.Dmg > 0.0) {
 		Health.Damage(r.Dmg);
@@ -128,6 +148,9 @@ bool HeroState::Step(double dt) {
 	}
 	DodgeT = std::max(0.0, DodgeT - dt); DodgeCd = std::max(0.0, DodgeCd - dt); Iframes = std::max(0.0, Iframes - dt);
 	if (Guarding) GuardT += dt;
+	ParryLockT = std::max(0.0, ParryLockT - dt);
+	SinceBlock += dt;
+	if (ShieldMode && SinceBlock >= StabilityDelay) Stability = std::min(StabilityMax, Stability + StabilityRegen * dt);
 	Health.Step(dt); Stamina.Step(dt); Lev.Step(dt); Status.Step(dt, Health);
 	if (Dead() && RespawnT < 0.0) { RespawnT = RespawnDelay; ++Deaths; }   // mort par brûlure
 	return false;

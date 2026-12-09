@@ -30,3 +30,4 @@ g++ $F -o test_brumeval_vie test_brumeval_vie.cpp $C/VelorneBruLife.cpp $C/Velor
 g++ $F -o test_chargement test_chargement.cpp $C/VelorneRegion.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_chargement
 g++ $F -o test_animaux test_animaux.cpp $C/VelorneBruAnimals.cpp $C/VelorneJson.cpp && ./test_animaux
 g++ $F -o test_progression test_progression.cpp $C/VelorneProgression.cpp $C/VelorneJson.cpp && ./test_progression
+g++ $F -o test_arsenal test_arsenal.cpp $C/VelorneArsenal.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_arsenal

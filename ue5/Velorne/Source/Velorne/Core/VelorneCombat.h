@@ -32,6 +32,8 @@ struct CombatTarget {
 	bool IsBoss = false, IsHeavy = false, Dead = false;
 	double Burn = 0, BurnTick = 0, SlowT = 0, RootT = 0, Stun = 0, CurseUntil = -1;
 	double Poison = 0, ReactUntil = -1;
+	bool Harmless = false;   // mannequin d'entraînement (maîtrise d'arme réduite)
+	bool Winding = false;    // arme une attaque (interception de la lance)
 	Vec2 Kb;
 };
 

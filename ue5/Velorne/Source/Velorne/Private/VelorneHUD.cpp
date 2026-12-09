@@ -9,6 +9,7 @@
 #include "Engine/GameInstance.h"
 #include "VelorneNarrativeSubsystem.h"
 #include "VelorneMonde.h"
+#include "VelorneArsenal.h"
 
 void AVelorneHUD::Bar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color, const FString& Label)
 {
@@ -114,6 +115,8 @@ void AVelorneHUD::DrawHUD()
 	Y += 22.f;
 	Bar(X, Y, W, 12.f, static_cast<float>(S.Stamina.Value / S.Stamina.Max), S.Stamina.Exhausted ? FLinearColor(0.4f, 0.4f, 0.4f) : FLinearColor(0.2f, 0.75f, 0.25f),
 		S.Stamina.Exhausted ? TEXT("Épuisé") : FString::Printf(TEXT("Endurance %.0f"), S.Stamina.Value));
+	if (S.ShieldMode && S.StabilityMax > 0.0)   // bouclier : stabilité défensive, à droite de l'endurance
+		Bar(X + W + 12.f, Y, 180.f, 12.f, static_cast<float>(S.Stability / S.StabilityMax), FLinearColor(0.85f, 0.7f, 0.3f), FString::Printf(TEXT("Stabilité %.0f"), S.Stability));
 	Y += 22.f;
 	if (S.Lev.Value < S.Lev.Max - 0.5)   // énergie de lévitation : affichée quand elle n'est pas pleine
 	{
@@ -136,6 +139,9 @@ void AVelorneHUD::DrawHUD()
 	const FString Vol = H->GetFlightState();
 	if (Vol != TEXT("au sol")) Etats += FString::Printf(TEXT("Vol : %s"), *Vol);
 	if (!Etats.IsEmpty()) DrawText(Etats, FLinearColor(1.f, 0.85f, 0.4f), X, Canvas->ClipY - 152.f, Font, 1.f);
+	// arsenal : famille, maîtrise, prise, posture, élan, rythme, charge, riposte, technique (touche L : menu Armes)
+	if (C && C->ArsenalEquipped())
+		DrawText(UTF8_TO_TCHAR(C->GetArsenal()->HudLine().c_str()), FLinearColor(0.75f, 0.9f, 1.f), X, Canvas->ClipY - 172.f, Font, 1.f);
 	// cible verrouillée
 	if (AVelorneDummy* T = H->GetLockTarget(); T && C)
 	{

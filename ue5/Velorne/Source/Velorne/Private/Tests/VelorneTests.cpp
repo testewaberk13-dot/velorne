@@ -9,6 +9,8 @@
 #include "VelorneJsonFiles.h"
 #include "VelorneLoadBudget.h"
 #include "VelorneProgression.h"
+#include "VelorneArsenal.h"
+#include "VelorneHero.h"
 #include "Misc/Paths.h"
 
 #if WITH_DEV_AUTOMATION_TESTS
@@ -159,6 +161,27 @@ bool FVelorneChargementProgressifTest::RunTest(const FString& Parameters)
 	TestTrue(TEXT("début : au moins 0,39 s entre deux groupes"), Debut.Wait > 0.39f);
 	TestEqual(TEXT("après 40 s : quatre groupes par image"), Fin.Groups, 4);
 	TestTrue(TEXT("après 40 s : sans attente"), Fin.Wait == 0.f);
+	return true;
+}
+
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(FVelorneArsenalTest, "Velorne.Arsenal.SeptFamilles",
+	EAutomationTestFlags::ApplicationContextMask | EAutomationTestFlags::EngineFilter)
+bool FVelorneArsenalTest::RunTest(const FString& Parameters)
+{
+	velorne::Json J;
+	if (!TestTrue(TEXT("arsenal.json lisible"), VelorneFiles::Read(FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"), TEXT("arsenal.json")), J))) return false;
+	velorne::Arsenal A; std::string Err;
+	TestTrue(TEXT("7 familles chargées"), A.LoadJson(J, &Err) && A.Families.size() == 7);
+	A.Equip("epee");
+	velorne::HeroState H; H.ApplyProgression(true);
+	velorne::CombatWorld W; velorne::FixedRandom R(0.5); W.Rng = &R; W.Caster.BaseAtk = 30;
+	velorne::CombatTarget T; T.Pos = velorne::Vec2{1.0, 0.0}; T.Hp = T.MaxHp = 1e6; W.AddTarget(T);
+	velorne::ArsContext C;
+	A.Light(H, C);
+	for (int32 i = 0; i < 60; ++i) A.Step(1.0 / 60.0, W, H, C);
+	TestTrue(TEXT("épée : la légère touche après sa préparation"), W.Targets[0].Hp < 1e6);
+	TestTrue(TEXT("épée : 6 d'endurance"), FMath::IsNearlyEqual(H.Stamina.Value, 94.0, 1e-6));
 	return true;
 }
 

@@ -2,6 +2,7 @@
 #include "VelorneCharacter.h"
 #include "VelorneCombatSubsystem.h"
 #include "VelorneDataSubsystem.h"
+#include "VelorneHeroHit.h"
 #include "Components/StaticMeshComponent.h"
 #include "DrawDebugHelpers.h"
 #include "Engine/GameInstance.h"
@@ -55,7 +56,13 @@ void AVelorneEnemy::BeginPlay()
 	Brain.SafeZone = [this](const Vec2& P) { return SafeZone && SafeZone(FVector(P.X * 100.0, P.Y * 100.0, 0.0)); };
 	Brain.OnStrike = [this](const EnemyStrike& S) {
 		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
-			Hero->ReceiveHit(S.Dmg, UTF8_TO_TCHAR(S.Color.c_str()), DisplayNameText());
+		{
+			// parade parfaite : l'attaquant est déséquilibré (ouverture de riposte) ; parade normale et déviation : petit déséquilibre
+			const FString R = Hero->ReceiveHit(S.Dmg, UTF8_TO_TCHAR(S.Color.c_str()), DisplayNameText());
+			if (R == TEXT("parade")) Brain.Stagger(velorne::ParryStagger, Brain.Stats.Boss);
+			else if (R == TEXT("deviation")) Brain.Stagger(velorne::DeviationStagger, Brain.Stats.Boss);
+			else if (R == TEXT("parade_normale")) Brain.Stagger(velorne::NormalParryStagger, Brain.Stats.Boss);
+		}
 	};
 	Brain.OnShoot = [this](Vec2 From, Vec2 Dir) { Hazards.Shoot(From, Dir, Brain.Stats.Damage, Brain.Prof.Color); };
 	Brain.OnSlam = [this](Vec2 At, double R, double Delay) { Hazards.Area(At, R, Delay, Brain.Stats.Damage * 1.4, Brain.Prof.Color); };
@@ -90,6 +97,7 @@ void AVelorneEnemy::Tick(float DeltaSeconds)
 	Combat->GetTargetStatus(CombatIndex, T.Stun, T.RootT, T.SlowT);
 	Brain.Pos = G(GetActorLocation());
 	const Vec2 V = Brain.Step(DeltaSeconds, T, G(Hero->GetActorLocation()), bAlive);
+	Combat->SetTargetWinding(CombatIndex, Brain.Telegraphing());   // lance : interception d'une attaque en train de s'armer
 	if (!T.Dead)
 	{
 		FVector Next = GetActorLocation() + FVector(V.X, V.Y, 0.0) * 100.0 * DeltaSeconds;

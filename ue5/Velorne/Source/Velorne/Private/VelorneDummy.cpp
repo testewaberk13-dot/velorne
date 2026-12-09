@@ -57,7 +57,10 @@ void AVelorneDummy::BeginPlay()
 		}
 	}
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+	{
 		CombatIndex = Combat->AddTarget(GetActorLocation(), Hp, Res, bBoss, bHeavy);
+		Combat->SetTargetHarmless(CombatIndex, IsTrainingTarget());
+	}
 }
 
 void AVelorneDummy::Tick(float DeltaSeconds)

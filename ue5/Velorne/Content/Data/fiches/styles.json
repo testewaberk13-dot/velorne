@@ -137,5 +137,25 @@
 		},
 		"Name": "lance",
 		"_source": "res://data/res/styles/lance.tres"
+	},
+	{
+		"_type": "WeaponStyleData",
+		"id": "epee_lourde",
+		"display_name": "Épée lourde",
+		"combos": [
+			"slash",
+			"backslash",
+			"slash"
+		],
+		"heavy": "slash",
+		"arc": 1.1,
+		"ranged": false,
+		"technique": "jugement_colosse",
+		"description": "Puissance, engagement, inertie et domination de l'espace (dossier Épée lourde V1.0).",
+		"extra": {
+			"icon": "SabreSteel"
+		},
+		"Name": "epee_lourde",
+		"_source": "arsenal V1 (09/12/2026)"
 	}
 ]

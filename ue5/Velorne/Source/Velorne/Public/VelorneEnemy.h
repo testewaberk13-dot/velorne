@@ -33,6 +33,7 @@ public:
 	bool RecentlyHit() const { return GetWorld() && GetWorld()->GetTimeSeconds() - LastDamageTime < 0.5f; }
 
 protected:
+	virtual bool IsTrainingTarget() const override { return false; }
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 	virtual void OnTookDamage(double Damage) override;

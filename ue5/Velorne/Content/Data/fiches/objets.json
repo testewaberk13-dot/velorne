@@ -440,9 +440,7 @@
 			"icon": "CapSteel",
 			"lpc": "helm_barbuta",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -479,9 +477,7 @@
 			"icon": "BootsLeatherSoft",
 			"lpc": "boots",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"spd": 0.04,
 			"stack": 1,
 			"tradeRules": "tradable",
@@ -519,9 +515,7 @@
 			"icon": "GlovesSteel",
 			"lpc": "arms_plate",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -558,9 +552,7 @@
 			"icon": "CapLeather",
 			"lpc": "hood",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"spd": 0.03,
 			"stack": 1,
 			"tradeRules": "tradable",
@@ -633,9 +625,7 @@
 			"icon": "ArmorChainMail",
 			"lpc": "chainmail",
 			"mdef": 3,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -673,9 +663,7 @@
 			"icon": "ArmorLeatherSoft",
 			"lpc": "leather",
 			"mdef": 2,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -873,9 +861,7 @@
 			"icon": "GlovesLeatherSoft",
 			"lpc": "gloves",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -913,9 +899,7 @@
 			"lpc": "gloves",
 			"mag": 4,
 			"mdef": 4,
-			"res": {
-
-			},
+			"res": {},
 			"set": "arcaniste",
 			"stack": 1,
 			"tradeRules": "tradable",
@@ -953,9 +937,7 @@
 			"icon": "ArmorPlatemailPartial",
 			"lpc": "legs_plate",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -1031,9 +1013,7 @@
 			"icon": "BootsLeatherHard",
 			"lpc": "boots",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"set": "ombre",
 			"spd": 0.06,
 			"stack": 1,
@@ -1156,9 +1136,7 @@
 			"icon": "GlovesLeatherHard",
 			"lpc": "gloves",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"set": "ombre",
 			"stack": 1,
 			"tradeRules": "tradable",
@@ -1196,9 +1174,7 @@
 			"icon": "RobePurple",
 			"lpc": "pants",
 			"mdef": 1,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -1235,9 +1211,7 @@
 			"icon": "ArmorPlatemailFull",
 			"lpc": "plate",
 			"mdef": 3,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -1317,9 +1291,7 @@
 			"icon": "BootsMetal",
 			"lpc": "feet_plate",
 			"mdef": 0,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -1356,9 +1328,7 @@
 			"icon": "RobeBlue",
 			"lpc": "shirt",
 			"mdef": 2,
-			"res": {
-
-			},
+			"res": {},
 			"stack": 1,
 			"tradeRules": "tradable",
 			"weight": 2
@@ -5642,5 +5612,49 @@
 		},
 		"Name": "tonique",
 		"_source": "res://data/res/objets/tonique.tres"
+	},
+	{
+		"_type": "ItemData",
+		"id": "el_garde",
+		"display_name": "Épée lourde de la garde",
+		"kind": "weapon",
+		"slot": "weapon",
+		"style": "epee_lourde",
+		"rarity": 1,
+		"rank": "",
+		"price": 0,
+		"base_damage": 16,
+		"attack_speed": 0.8,
+		"attack_range": 46,
+		"critical_chance": 0.05,
+		"critical_damage": 1.6,
+		"stackable": false,
+		"unique": false,
+		"description": "PROPOSITION — Arme de départ de la famille Épée lourde : lame à deux mains, impacts lourds.",
+		"lore": "PROPOSITION — Lame d'exercice des gardes de Brumeval.",
+		"extra": {
+			"acquisition": "Équipement de départ.",
+			"activeSkills": [],
+			"audioAssets": {
+				"hit": "hit",
+				"swing": "swing"
+			},
+			"awakening": null,
+			"category": "Épée lourde",
+			"combatStyle": "epee_lourde",
+			"durability": 200,
+			"icon": "Sword03",
+			"magicSynergies": [],
+			"passiveEffects": [],
+			"rank": null,
+			"stack": 1,
+			"tradeRules": "tradable",
+			"upgradePaths": null,
+			"vis": "w_longsword_alt",
+			"weaponId": "el_garde",
+			"weight": 5
+		},
+		"Name": "el_garde",
+		"_source": "arsenal V1 (09/12/2026)"
 	}
 ]

@@ -29,14 +29,15 @@ SpellInstance* WeaponSystem::Shoot(CombatWorld& w, Vec2 from, double aim, bool h
 	return w.AddSpell(std::move(a));
 }
 
-const char* const WeaponSystem::Order[7] = {"katana", "epee", "arc", "faux", "bouclier", "dagues", "lance"};
+const char* const WeaponSystem::Order[8] = {"katana", "epee", "epee_lourde", "arc", "faux", "bouclier", "dagues", "lance"};
 
 // Paramètres de test par style (repris tels quels de WeaponStyleSystem.TUNE ; pas d'équilibrage définitif).
 static const std::map<std::string, StyleTuning>& Tunings() {
 	static const std::map<std::string, StyleTuning> T = {
 		{"epee", {0.42, 70.0, 1.0, 0.3, 0.2, 0.5}}, {"katana", {0.36, 70.0, 0.9, 0.35, 0.25, 0.5}}, {"arc", {0.45, 0.0, 1.0, 0.5, 0.0, 0.8}},
 		{"faux", {0.55, 70.0, 1.1, 0.35, 0.15, 0.6}}, {"bouclier", {0.45, 70.0, 1.2, 0.15, 0.3, 0.5}}, {"dagues", {0.3, 90.0, 0.5, 0.4, 0.2, 0.4}},
-		{"lance", {0.5, 70.0, 1.0, 0.3, 0.2, 0.6}}};
+		{"lance", {0.5, 70.0, 1.0, 0.3, 0.2, 0.6}},
+		{"epee_lourde", {0.6, 70.0, 1.15, 0.3, 0.1, 0.7}}};   // 8e famille (dossier Épée lourde V1.0) : réglages de prototypage
 	return T;
 }
 
@@ -70,7 +71,7 @@ bool WeaponSystem::LoadJson(const Json& styles, const Json& objets, const Json& 
 		s.ManaCost = static_cast<int>(r.Get("mana_cost").ToInt()); s.InternalCooldownS = r.Get("internal_cooldown_s").ToFloat();
 		Synergies[s.Id] = s;
 	}
-	return Styles.size() == 7 && StartWeapons.size() == 7;
+	return Styles.size() >= 7 && StartWeapons.size() >= 7;
 }
 
 void WeaponSystem::Equip(const std::string& id, CombatCaster& caster) {
@@ -81,8 +82,8 @@ void WeaponSystem::Equip(const std::string& id, CombatCaster& caster) {
 }
 
 void WeaponSystem::NextStyle(CombatCaster& caster) {
-	int i = 0; for (; i < 7; ++i) if (Current == Order[i]) break;
-	Equip(Order[(i + 1) % 7], caster);
+	int i = 0; for (; i < 8; ++i) if (Current == Order[i]) break;
+	for (int k = 1; k <= 8; ++k) { const char* Next = Order[(i + k) % 8]; if (Styles.count(Next) && StartWeapons.count(Next)) { Equip(Next, caster); return; } }
 }
 
 double WeaponSystem::SwingTime() const { return Style().Tune.Dur / std::max(0.3, Weapon().AttackSpeed); }

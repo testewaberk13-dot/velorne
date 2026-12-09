@@ -1,4 +1,4 @@
-// État du héros, indépendant d'Unreal : équivalent de Gauges (HealthComponent, StaminaComponent, StatusEffectComponent),
+﻿// État du héros, indépendant d'Unreal : équivalent de Gauges (HealthComponent, StaminaComponent, StatusEffectComponent),
 // de la mort / reprise de PlayerController3D et de la sauvegarde SaveSystem (godot/scripts/phase1/).
 #pragma once
 #include <map>
@@ -13,7 +13,7 @@ struct HeroStamina {
 	double Max = 100, Value = 100, Regen = 18, RegenDelay = 0.8, RecoverRatio = 0.25;
 	bool Exhausted = false;
 	double SinceUse = 99; bool Draining = false;
-	static constexpr double CostSprint = 12, CostJump = 10, CostDodge = 20, CostFlight = 15;
+	static constexpr double CostSprint = 6, CostJump = 10, CostDodge = 25, CostFlight = 15;   // sprint et esquive : Partie 3 § 13 (valeurs de travail)
 	bool Spend(double c);                 // dépense ponctuelle : refusée si épuisé ou insuffisant
 	bool Drain(double perS, double dt);   // dépense continue : faux quand il n'y a plus rien
 	void Step(double dt);
@@ -71,6 +71,13 @@ struct HeroState {
 	// garde et parade (fenêtre selon l'arme)
 	bool Guarding = false; double GuardT = 0, ParryWindow = 0.2, GuardMult = GuardMultDefault;
 	double DamageTakenMult = 1.0;
+	// Arsenal V1 : parade de précision (parfaite, normale, ratée) et défense active du bouclier
+	double ParryNormalWindow = 0, ParryRecovery = 0, ParryLockT = 0;   // fenêtre normale (0 = absente), récupération après une parade ratée
+	double ParryCostPerfect = 8, ParryCostNormal = 12, GuardCostMult = 1.0;
+	bool GuardHit = false;                // la garde en cours a reçu un coup
+	bool ShieldMode = false;
+	double Stability = 0, StabilityMax = 0, StabilityRegen = 25, StabilityDelay = 1.0, SinceBlock = 99;
+	std::string LastParry;                // dernier résultat défensif (affichage)
 	// mort et reprise : 3 s après la mort, au point de reprise
 	double RespawnDelay = 3, RespawnT = -1;
 	int Deaths = 0;

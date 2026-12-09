@@ -55,7 +55,9 @@ double Progression::ForceAffinity(const std::string& S)
 	if (S == "katana" || S == "faux") return 0.70;
 	if (S == "arc") return 0.55;
 	if (S == "dagues") return 0.45;
-	return 0.0;   // bouclier : affinité Force non chiffrée dans la référence (à valider avec les 7 styles)
+	if (S == "epee_lourde") return 1.00;   // dossiers d'armes (09/12) : Force principale — valeur proposée (CHOIX 177)
+	if (S == "bouclier") return 0.50;      // dossiers d'armes : « Force et Vitalité » — valeur proposée (CHOIX 177)
+	return 0.0;
 }
 
 const char* Progression::Name(Attr A)

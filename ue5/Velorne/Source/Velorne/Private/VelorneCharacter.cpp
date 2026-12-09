@@ -254,6 +254,10 @@ void AVelorneCharacter::BuildInput()
 	GrappleAction = MakeAction(TEXT("Grappin"), EInputActionValueType::Boolean);
 	SummonAction = MakeAction(TEXT("Invoquer"), EInputActionValueType::Boolean);
 	AbilityAction = MakeAction(TEXT("CapaciteInvocation"), EInputActionValueType::Boolean);
+	GripAction = MakeAction(TEXT("ChangerPrise"), EInputActionValueType::Boolean);
+	DrawAction = MakeAction(TEXT("PostureDegainage"), EInputActionValueType::Boolean);
+	TechniqueAction = MakeAction(TEXT("TechniqueArme"), EInputActionValueType::Boolean);
+	ArsenalAction = MakeAction(TEXT("MenuArmes"), EInputActionValueType::Boolean);
 	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
 	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);   // Croix
 	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);    // L3
@@ -277,6 +281,10 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(GrappleAction, EKeys::J);
 	Mapping->MapKey(SummonAction, EKeys::B);
 	Mapping->MapKey(AbilityAction, EKeys::H);
+	Mapping->MapKey(GripAction, EKeys::Y);                  // katana : une main / deux mains
+	Mapping->MapKey(DrawAction, EKeys::LeftAlt);            // katana : posture de dégainage
+	Mapping->MapKey(TechniqueAction, EKeys::O);
+	Mapping->MapKey(ArsenalAction, EKeys::L);
 	Mapping->MapKey(SaveAction, EKeys::F5);
 	Mapping->MapKey(LoadAction, EKeys::F9);
 	Mapping->MapKey(NewGameAction, EKeys::F8);
@@ -331,6 +339,11 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(SpellAction, ETriggerEvent::Started, this, &AVelorneCharacter::FireSpell);
 	In->BindAction(SpinAction, ETriggerEvent::Started, this, &AVelorneCharacter::MagicSpin);
 	In->BindAction(HeavyAction, ETriggerEvent::Started, this, &AVelorneCharacter::HeavyAttack);
+	In->BindAction(HeavyAction, ETriggerEvent::Completed, this, &AVelorneCharacter::HeavyRelease);
+	In->BindAction(GripAction, ETriggerEvent::Started, this, &AVelorneCharacter::GripKey);
+	In->BindAction(DrawAction, ETriggerEvent::Started, this, &AVelorneCharacter::DrawKey);
+	In->BindAction(TechniqueAction, ETriggerEvent::Started, this, &AVelorneCharacter::TechniqueKey);
+	In->BindAction(ArsenalAction, ETriggerEvent::Started, this, &AVelorneCharacter::ArsenalKey);
 	In->BindAction(WeaponAction, ETriggerEvent::Started, this, &AVelorneCharacter::NextWeapon);
 	In->BindAction(SlotKeyAction, ETriggerEvent::Started, this, &AVelorneCharacter::SpellSlotKey);
 	In->BindAction(SlotSelectAction, ETriggerEvent::Started, this, &AVelorneCharacter::SpellSelect);
@@ -383,6 +396,9 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	AttackCooldown = FMath::Max(0.f, AttackCooldown - DeltaSeconds);
 	SyncProgression();   // l'arme a pu changer : affinité Force
+	ConfigureDefense();  // fenêtres de parade, garde, bouclier de la famille équipée
+	if (UVelorneCombatSubsystem* Ars = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { if (!Hero.Dead()) Ars->StepArsenal(Hero, ArsenalContext(), DeltaSeconds); }
+	HandleArsenalEvents();
 	UpdateHero(DeltaSeconds);
 	UpdateSummons(DeltaSeconds);
 	UpdateFlight(DeltaSeconds);
@@ -433,8 +449,18 @@ AVelorneDummy* AVelorneCharacter::FindAimTarget(float MaxDistance) const
 void AVelorneCharacter::DoAttack(bool bHeavy)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	if (!Combat || !Hero.CanAct() || Hero.Guarding || DialogOpen()) return;
-	const int32 Hits = Combat->WeaponAttack(GetActorLocation(), AimYaw(), bHeavy);   // règles des 7 styles (WeaponStyleSystem)
+	if (!Combat || !Hero.CanAct() || DialogOpen()) return;
+	if (Combat->ArsenalEquipped())
+	{
+		velorne::Arsenal* Ars = Combat->GetArsenal();
+		if (Hero.Guarding) { if (!Ars->CanAttackFromGuard()) return; Hero.SetGuard(false); }   // riposte : la garde tombe
+		if (bHeavy) { Ars->HeavyDown(ArsenalContext()); return; }                            // lourde au relâchement (chargée si maintenue)
+		const std::string Why = Ars->Light(Hero, ArsenalContext());
+		if (!Why.empty() && Why != "Pas assez d'endurance") AddMessage(UTF8_TO_TCHAR(Why.c_str()), 1.5f);
+		return;
+	}
+	if (Hero.Guarding) return;
+	const int32 Hits = Combat->WeaponAttack(GetActorLocation(), AimYaw(), bHeavy);   // arc : règles d'avant (WeaponStyleSystem)
 	if (Hits < 0) return;   // coup déjà en cours
 	if (bHumanMesh)
 	{
@@ -447,13 +473,124 @@ void AVelorneCharacter::DoAttack(bool bHeavy)
 void AVelorneCharacter::Attack(const FInputActionValue&) { DoAttack(false); }
 void AVelorneCharacter::HeavyAttack(const FInputActionValue&) { DoAttack(true); }
 
+void AVelorneCharacter::HeavyRelease(const FInputActionValue&)
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!Combat || !Combat->ArsenalEquipped()) return;
+	velorne::Arsenal* Ars = Combat->GetArsenal();
+	if (!Ars->Charging()) return;
+	if (!Hero.CanAct() || DialogOpen()) { Ars->HeavyUp(Hero, ArsenalContext()); return; }
+	const std::string Why = Ars->HeavyUp(Hero, ArsenalContext());
+	if (!Why.empty() && Why != "Pas assez d'endurance") AddMessage(UTF8_TO_TCHAR(Why.c_str()), 1.5f);
+}
+
+velorne::ArsContext AVelorneCharacter::ArsenalContext() const
+{
+	velorne::ArsContext C;
+	const FVector P = GetActorLocation();
+	C.Pos = velorne::Vec2{P.X / 100.0, P.Y / 100.0};
+	C.Aim = AimYaw();
+	const UCharacterMovementComponent* Move = GetCharacterMovement();
+	C.Airborne = Move && Move->IsFalling() && !Levitation.Active();
+	C.Sprinting = bSprintHeld && GetVelocity().Size2D() > 10.f && Move && Move->IsMovingOnGround();
+	return C;
+}
+
+void AVelorneCharacter::HandleArsenalEvents()
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	velorne::Arsenal* Ars = Combat ? Combat->GetArsenal() : nullptr;
+	if (!Ars) return;
+	for (const velorne::ArsEvent& E : Ars->TakeEvents())
+	{
+		const FString Text = UTF8_TO_TCHAR(E.Text.c_str());
+		switch (E.Kind)
+		{
+		case velorne::ArsEvent::K::Start:
+		{
+			// élan de l'attaque (avancée ou recul) pendant la préparation et la frappe ; collisions gérées par le déplacement
+			if (FMath::Abs(E.Lunge) > 0.01 && E.LungeTime > 0.01)
+			{
+				const float Yaw = AimYaw();
+				LungeDir = FVector(FMath::Cos(Yaw), FMath::Sin(Yaw), 0.f) * (E.Lunge > 0 ? 1.f : -1.f);
+				LungeSpeed = static_cast<float>(FMath::Abs(E.Lunge) * 100.0 / E.LungeTime);
+				LungeT = static_cast<float>(E.LungeTime);
+			}
+			if (Text.Contains(TEXT("parfait"))) AddMessage(Text, 1.5f);
+			if (bHumanMesh)
+			{
+				const FString Coup = E.Heavy ? TEXT("attaque2") : (FMath::RandBool() ? TEXT("attaque") : TEXT("attaque2"));
+				CurrentAnim.Empty();
+				float Rate = E.Heavy ? 1.2f : 1.6f;
+				if (UAnimSequence** A = Anims.Find(Coup))
+					if (*A && E.Duration > 0.05) Rate = FMath::Clamp(static_cast<float>((*A)->GetPlayLength() / E.Duration), 0.6f, 2.5f);
+				PlayAnim(Coup, false, Rate);
+				ActionTime = static_cast<float>(E.Duration);
+			}
+			break;
+		}
+		case velorne::ArsEvent::K::Combo: AddMessage(FString::Printf(TEXT("Combo : %s"), *Text), 2.f); break;
+		case velorne::ArsEvent::K::Rank: AddMessage(Text + TEXT(" (touche L)"), 5.f); break;
+		case velorne::ArsEvent::K::Message: AddMessage(Text, 1.8f); break;
+		default: break;
+		}
+	}
+}
+
+void AVelorneCharacter::ConfigureDefense()
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!Combat) return;
+	Hero.GuardMult = Combat->GuardMult(); Hero.ParryWindow = Combat->ParryWindow();
+	velorne::Arsenal* Ars = Combat->ArsenalEquipped() ? Combat->GetArsenal() : nullptr;
+	if (!Ars)
+	{
+		Hero.ParryNormalWindow = 0; Hero.ParryRecovery = 0; Hero.ShieldMode = false; Hero.GuardCostMult = 1.0;
+		Hero.ParryCostPerfect = 8; Hero.ParryCostNormal = 12; bShieldWas = false;
+		return;
+	}
+	const double PCost = Ars->ParryCostMult();
+	Hero.ParryNormalWindow = Ars->NormalWindow(); Hero.ParryRecovery = Ars->ParryRecovery();
+	Hero.ParryCostPerfect = 8.0 * PCost; Hero.ParryCostNormal = 12.0 * PCost; Hero.GuardCostMult = Ars->GuardCostMult();
+	Hero.ShieldMode = Ars->ShieldMode();
+	const double Max = Ars->StabilityMax();
+	if (Hero.ShieldMode && !bShieldWas) Hero.Stability = Max;   // le bouclier arrive avec sa stabilité pleine
+	Hero.StabilityMax = Max; Hero.Stability = FMath::Min(Hero.Stability, Max);
+	Hero.StabilityRegen = 25.0 * Ars->StabilityRegenMult();
+	bShieldWas = Hero.ShieldMode;
+}
+
+void AVelorneCharacter::GripKey(const FInputActionValue&)
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (Combat && Combat->GetArsenal() && !DialogOpen()) AddMessage(UTF8_TO_TCHAR(Combat->GetArsenal()->ToggleGrip().c_str()), 1.5f);
+}
+
+void AVelorneCharacter::DrawKey(const FInputActionValue&)
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (Combat && Combat->GetArsenal() && !DialogOpen() && Hero.CanAct()) AddMessage(UTF8_TO_TCHAR(Combat->GetArsenal()->ToggleDraw().c_str()), 1.5f);
+}
+
+void AVelorneCharacter::TechniqueKey(const FInputActionValue&)
+{
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	if (!Combat || !Combat->ArsenalEquipped() || DialogOpen()) { if (Combat && !Combat->ArsenalEquipped()) AddMessage(TEXT("Pas de technique d'arme pour l'arc"), 1.5f); return; }
+	velorne::Arsenal* Ars = Combat->GetArsenal();
+	if (Hero.Guarding) { if (!Ars->CanAttackFromGuard()) return; Hero.SetGuard(false); }
+	const std::string Why = Ars->Special(Hero, ArsenalContext());
+	if (!Why.empty()) AddMessage(UTF8_TO_TCHAR(Why.c_str()), 2.f);
+}
+
+void AVelorneCharacter::ArsenalKey(const FInputActionValue&) { OpenArsenal(0); }
+
 void AVelorneCharacter::NextWeapon(const FInputActionValue&)
 {
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
 	{
 		Combat->NextStyle();
 		AddMessage(FString::Printf(TEXT("Arme : %s"), *Combat->CurrentStyleName()), 2.f);
-		Hero.GuardMult = Combat->GuardMult(); Hero.ParryWindow = Combat->ParryWindow();
+		ConfigureDefense();
 	}
 }
 
@@ -516,9 +653,15 @@ void AVelorneCharacter::AddMessage(const FString& Text, float Seconds)
 
 FString AVelorneCharacter::ReceiveHit(double Damage, const FString& Color, const FString& Source)
 {
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	velorne::Arsenal* Ars = (Combat && Combat->ArsenalEquipped()) ? Combat->GetArsenal() : nullptr;
+	if (Ars) Damage *= Ars->HeroDamageTakenMult();   // coup de protection du bouclier
 	const velorne::HeroHitResult R = Hero.ReceiveHit(Damage, TCHAR_TO_UTF8(*Color));
 	const FString Res = UTF8_TO_TCHAR(R.Result.c_str());
-	if (Res == TEXT("parade")) AddMessage(FString::Printf(TEXT("Parade ! (%s)"), *Source), 1.5f);
+	if (Ars) Ars->OnDefense(R.Result);   // riposte, interruption, maîtrise
+	if (Res == TEXT("parade")) AddMessage(FString::Printf(TEXT("Parade parfaite ! (%s)"), *Source), 1.5f);
+	else if (Res == TEXT("parade_normale")) AddMessage(TEXT("Parade"), 1.2f);
+	else if (Res == TEXT("deviation")) AddMessage(TEXT("Déviation !"), 1.2f);
 	else if (Res == TEXT("garde_brisee")) AddMessage(TEXT("Garde brisée !"), 1.5f);
 	if (Hero.Dead() && !bWasDead) Die();
 	return Res;
@@ -540,13 +683,22 @@ void AVelorneCharacter::UpdateHero(float DeltaSeconds)
 	// course : 12 d'endurance par seconde ; impossible en garde, en visée ou épuisé
 	bool bSprint = bSprintHeld && bMoving && !Hero.Guarding && !bAiming && Move->IsMovingOnGround();
 	if (bSprint) bSprint = Hero.Stamina.Drain(velorne::HeroStamina::CostSprint, DeltaSeconds);
-	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * ((Hero.Guarding || bAiming) ? 0.45f : 1.f);
+	velorne::Arsenal* Ars = nullptr;
+	if (UVelorneCombatSubsystem* Cs = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) Ars = Cs->ArsenalEquipped() ? Cs->GetArsenal() : nullptr;
+	const float GuardSpeed = Ars ? static_cast<float>(Ars->GuardMove()) : 0.45f;   // bouclier : selon sa catégorie
+	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * (Hero.Guarding ? GuardSpeed : (bAiming ? 0.45f : 1.f)) * (Ars ? static_cast<float>(Ars->MoveMult()) : 1.f);
 	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult * static_cast<float>(1.0 + Hero.Prog.SpeedBonus());   // Agilité : +9 % au plus
 	Move->MaxFlySpeed = 500.f * Mult;   // 5 m/s en vol (lévitation)
 	// esquive : élan de 11 m/s pendant 0,3 s
 	if (Hero.DodgeT > 0.0)
 	{
 		const FVector V = DodgeDir * DodgeSpeed;
+		Move->Velocity.X = V.X; Move->Velocity.Y = V.Y;
+	}
+	else if (LungeT > 0.f)
+	{
+		LungeT -= DeltaSeconds;   // élan d'une attaque (percée, charge, retrait)
+		const FVector V = LungeDir * LungeSpeed;
 		Move->Velocity.X = V.X; Move->Velocity.Y = V.Y;
 	}
 	if (Hero.Step(DeltaSeconds)) RespawnHero();
@@ -583,6 +735,8 @@ void AVelorneCharacter::DodgePressed(const FInputActionValue&)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	const float Cost = Combat ? Combat->DodgeCostMult() : 1.f;
+	velorne::Arsenal* Ars = (Combat && Combat->ArsenalEquipped()) ? Combat->GetArsenal() : nullptr;
+	if (Ars && !Ars->CanDodge()) return;   // attaque engagée : pas d'annulation par l'esquive
 	if (!Hero.Dodge(Cost))
 	{
 		if (Hero.CanAct() && Hero.DodgeCd <= 0.0) AddMessage(TEXT("Pas assez d'endurance pour esquiver"), 1.5f);
@@ -593,11 +747,15 @@ void AVelorneCharacter::DodgePressed(const FInputActionValue&)
 	DodgeDir = Dir;
 	Hero.Guarding = false;
 	if (Combat) Combat->OnDodge(GetActorLocation(), DodgeDir * DodgeSpeed);
+	if (Ars) Ars->OnDodge();
+	LungeT = 0.f;
 }
 
 void AVelorneCharacter::GuardOn(const FInputActionValue&)
 {
-	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { Hero.GuardMult = Combat->GuardMult(); Hero.ParryWindow = Combat->ParryWindow(); }
+	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
+		if (Combat->ArsenalEquipped() && !Combat->GetArsenal()->CanGuard()) return;   // pas de garde au milieu d'une attaque
+	ConfigureDefense();
 	Hero.SetGuard(true);
 }
 void AVelorneCharacter::GuardOff(const FInputActionValue&) { Hero.SetGuard(false); }
@@ -685,6 +843,7 @@ bool AVelorneCharacter::SaveGame()
 	S.Extra = SaveExtra;
 	if (Monde) { S.Extra.Set("heure", static_cast<double>(Monde->Hour)); S.Extra.Set("monde", Monde->SaveSystems()); }
 	S.Extra.Set("magie", std::string(TCHAR_TO_UTF8(*Magic))); S.Extra.Set("magie_rang", MagicTier); S.Extra.Set("spin_pity", SpinsSinceEpic);
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) S.Extra.Set("arsenal", C->GetArsenal()->Save());
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -707,6 +866,7 @@ bool AVelorneCharacter::LoadGame()
 	if (Controller) Controller->SetControlRotation(FRotator(S.CamPitch, S.CamYaw, 0.f));
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); SyncProgression(); C->SetMana(static_cast<float>(S.Mp)); }
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) { C->GetArsenal()->LoadSave(S.Extra.Get("arsenal")); ConfigureDefense(); }
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
 	if (Monde && S.Extra.Has("monde")) Monde->LoadSystems(S.Extra.Get("monde"));
@@ -729,7 +889,7 @@ void AVelorneCharacter::NewGame()
 	Hero = velorne::HeroState();
 	Hero.ApplyProgression(true);
 	SyncProgression();
-	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) C->SetMana(C->GetMaxMana());
+	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->SetMana(C->GetMaxMana()); if (C->GetArsenal()) C->GetArsenal()->LoadSave(velorne::Json::MakeObject()); }
 	SaveExtra = velorne::Json::MakeObject();
 	Magic.Reset(); MagicTier = 0; MagicSlots.Reset(); SpinsSinceEpic = 0;
 	if (Monde) Monde->LoadSystems(velorne::Json::MakeObject());
@@ -860,6 +1020,102 @@ void AVelorneCharacter::OpenAttributes()
 		}
 	Opts.Add(FOpt(TEXT("Fermer"), nullptr));
 	N->ShowDialog(TEXT("Personnage"), T, Opts);
+}
+
+void AVelorneCharacter::OpenArsenal(int32 Page)
+{
+	// Menu Armes : page 0 = résumé, 1 = combos, 2 = techniques, 3 à 5 = branches de l'arbre, 6 = maîtrise de toutes les armes
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+	velorne::Arsenal* Ars = Combat ? Combat->GetArsenal() : nullptr;
+	if (!N || !Ars) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	auto U = [](const std::string& X) { return FString(UTF8_TO_TCHAR(X.c_str())); };
+	TArray<FOpt> Opts;
+	const velorne::ArsFamily* F = Ars->Family();
+	if (!F && Page != 6)
+	{
+		N->ShowDialog(TEXT("Armes"), TEXT("L'arc garde ses règles d'avant : il n'a pas encore de dossier (combos, maîtrise, arbre).\nChangez d'arme avec T."),
+			{FOpt(TEXT("Maîtrise de toutes les armes"), [this]() { OpenArsenal(6); }), FOpt(TEXT("Fermer"), nullptr)});
+		return;
+	}
+	const std::string Fam = Ars->Current;
+	const int32 Points = Ars->SkillPointsAvailable(Hero.Prog);
+	FString T;
+	if (Page == 0)
+	{
+		T = FString::Printf(TEXT("%s — maîtrise %d/5 : %s (%.0f %% vers le rang suivant)\n"), *U(F->Name), Ars->Rank(Fam), *U(Ars->RankName(Fam)), Ars->RankProgress(Fam) * 100.0);
+		T += U(F->Identity) + TEXT("\nSignature : ") + U(F->Signature) + TEXT("\nForces : ") + U(F->Strengths) + TEXT("\nFaiblesses : ") + U(F->Weaknesses);
+		T += FString::Printf(TEXT("\nAffinité Force %.2f%s  ·  Points de compétence : %d"), F->ForceAffinity, F->Secondary.empty() ? TEXT("") : *(TEXT(" (et ") + U(F->Secondary) + TEXT(")")), Points);
+		if (Fam == "katana") T += Ars->TwoHanded ? TEXT("\nPrise : deux mains (Y pour changer)  ·  Alt : posture de dégainage") : TEXT("\nPrise : une main (Y pour changer)  ·  Alt : posture de dégainage");
+		if (const velorne::ArsShield* Sh = Ars->Shield()) T += FString::Printf(TEXT("\nBouclier : %s — stabilité %.0f, dégâts bloqués %.0f %%"), *U(Sh->Name), Ars->StabilityMax(), (1.0 - Ars->GuardMult()) * 100.0);
+		T += TEXT("\n\nCommandes : clic gauche légère · R lourde (maintenir = chargée) · O technique · F garde/parade · Ctrl esquive");
+		Opts.Add(FOpt(TEXT("Combos"), [this]() { OpenArsenal(1); }));
+		Opts.Add(FOpt(TEXT("Techniques spéciales"), [this]() { OpenArsenal(2); }));
+		for (int32 B = 0; B < static_cast<int32>(F->Branches.size()); ++B) { const int32 Pg = 3 + B; Opts.Add(FOpt(TEXT("Arbre : ") + U(F->Branches[B]), [this, Pg]() { OpenArsenal(Pg); })); }
+		Opts.Add(FOpt(TEXT("Maîtrise de toutes les armes"), [this]() { OpenArsenal(6); }));
+		Opts.Add(FOpt(TEXT("Fermer"), nullptr));
+		N->ShowDialog(TEXT("Armes"), T, Opts);
+		return;
+	}
+	if (Page == 1)
+	{
+		T = TEXT("L légère · H lourde · C chargée · R en courant · A/J en l'air (légère/lourde) · D après esquive · P après parade parfaite · V après déviation · B après blocage · G posture de dégainage\n");
+		for (const velorne::ArsCombo& C : F->Combos)
+		{
+			FString Seq; for (const std::string& Tk : C.Tokens) Seq += (Seq.IsEmpty() ? TEXT("") : TEXT("-")) + U(Tk);
+			const bool Ok = Ars->ComboAvailable(*F, C);
+			FString Why;
+			if (!Ok) { if (Ars->Rank(Fam) < C.Rank) Why = FString::Printf(TEXT(" — maîtrise %d"), C.Rank); else if (!C.Node.empty() && !Ars->Owns(Fam, C.Node)) Why = TEXT(" — nœud ") + U(C.Node); else Why = TEXT(" — autre prise"); }
+			T += FString::Printf(TEXT("\n%s %s : %s (%s)%s"), Ok ? TEXT("[X]") : TEXT("[ ]"), *Seq, *U(C.Name), *U(C.Category), *Why);
+		}
+	}
+	else if (Page == 2)
+	{
+		const velorne::ArsTechnique* Eq = Ars->EquippedTechnique();
+		T = TEXT("Technique équipée (touche O) : ") + (Eq ? U(Eq->Name) : FString(TEXT("aucune")));
+		for (const velorne::ArsTechnique& Tq : F->Techniques)
+		{
+			const bool Ok = Ars->Rank(Fam) >= Tq.Rank;
+			T += FString::Printf(TEXT("\n%s %s — %.0f endurance, recharge %.0f s%s : %s"), Ok ? TEXT("[X]") : TEXT("[ ]"), *U(Tq.Name), Tq.Cost, Tq.Cooldown, Ok ? TEXT("") : *FString::Printf(TEXT(" (maîtrise %d)"), Tq.Rank), *U(Tq.Text));
+			if (Ok && (!Eq || Eq->Id != Tq.Id)) { const std::string Id = Tq.Id; Opts.Add(FOpt(TEXT("Équiper : ") + U(Tq.Name), [this, Ars, Id]() { Ars->EquipTechnique(Id); OpenArsenal(2); })); }
+		}
+	}
+	else if (Page >= 3 && Page <= 5)
+	{
+		const int32 B = Page - 3;
+		if (B >= static_cast<int32>(F->Branches.size())) { OpenArsenal(0); return; }
+		const std::string Branch = F->Branches[B];
+		T = FString::Printf(TEXT("Branche %s  ·  Points disponibles : %d\n(rythme provisoire : 1 point de compétence par niveau, en attendant ta décision)\n"), *U(Branch), Points);
+		for (const velorne::ArsNode& Nd : F->Nodes)
+		{
+			if (Nd.Branch != Branch) continue;
+			const std::string St = Ars->NodeStatus(Fam, Nd, Hero.Prog);
+			T += FString::Printf(TEXT("\n%s %s — %s [%s]"), Ars->Owns(Fam, Nd.Id) ? TEXT("[X]") : TEXT("[ ]"), *U(Nd.Name), *U(Nd.Text), *U(St));
+			if (St.rfind("disponible", 0) == 0)
+			{
+				const std::string Id = Nd.Id; const std::string Fm = Fam;
+				Opts.Add(FOpt(TEXT("Apprendre : ") + U(Nd.Name), [this, Ars, Id, Fm, Page]() {
+					const std::string R = Ars->BuyNode(Fm, Id, Hero.Prog);
+					if (!R.empty()) AddMessage(UTF8_TO_TCHAR(R.c_str()), 2.f);
+					ConfigureDefense(); OpenArsenal(Page); }));
+			}
+		}
+	}
+	else if (Page == 6)
+	{
+		T = TEXT("Maîtrise par arme (indépendante du niveau du personnage) :");
+		for (const std::string& Id : Ars->Order)
+		{
+			const velorne::ArsFamily& Fa = Ars->Families[Id];
+			T += FString::Printf(TEXT("\n%s — rang %d %s"), *U(Fa.Name), Ars->Rank(Id), *U(Ars->RankName(Id)));
+			if (Ars->Rank(Id) < 5) T += FString::Printf(TEXT(" (%.0f %%)"), Ars->RankProgress(Id) * 100.0);
+		}
+		T += TEXT("\nArc : règles d'avant, sans dossier.");
+	}
+	Opts.Add(FOpt(TEXT("Retour"), [this]() { OpenArsenal(0); }));
+	Opts.Add(FOpt(TEXT("Fermer"), nullptr));
+	N->ShowDialog(TEXT("Armes"), T, Opts);
 }
 
 void AVelorneCharacter::GrappleKey(const FInputActionValue&) { if (Monde && !Hero.Dead()) Monde->Grapple(); }

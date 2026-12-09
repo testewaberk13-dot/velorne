@@ -26,6 +26,7 @@ public:
 	int32 HitsOnHero = 0;
 
 protected:
+	virtual bool IsTrainingTarget() const override { return false; }
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
 

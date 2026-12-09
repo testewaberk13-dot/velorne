@@ -40,7 +40,7 @@ int main()
 	{ Progression P; P.AttrPoints = 51; for (int i = 0; i < 50; ++i) P.Invest(Attr::Force);
 	  const std::string S = P.Preview(Attr::Force); CHECK(S.find("50.00 → 50.65") != std::string::npos && S.find("17.50 % → +17.73 %") != std::string::npos && S.find("65 %") != std::string::npos, "aperçu : exemple de la section 49");
 	  CHECK(P.Invested[0] == 50 && P.AttrPoints == 1, "l'aperçu ne dépense rien"); }
-	CHECK(Near(Progression::ForceAffinity("epee"), 0.85) && Near(Progression::ForceAffinity("dagues"), 0.45) && Progression::ForceAffinity("bouclier") == 0.0, "affinités Force des styles");
+	CHECK(Near(Progression::ForceAffinity("epee"), 0.85) && Near(Progression::ForceAffinity("dagues"), 0.45) && Near(Progression::ForceAffinity("bouclier"), 0.50) && Near(Progression::ForceAffinity("epee_lourde"), 1.0), "affinités Force des styles (bouclier et épée lourde proposés)");
 	{ Progression P; P.AddXp(5000); P.Invest(Attr::Magie); P.Invest(Attr::Agilite);
 	  Progression Q; Q.FromJson(P.ToJson()); CHECK(Q.Level == P.Level && Q.XpInLevel == P.XpInLevel && Q.AttrPoints == P.AttrPoints && Q.Invested == P.Invested && Q.TotalXp == 5000, "sauvegarde et chargement");
 	  Json J = P.ToJson(); Json I = Json::MakeArray(); for (int k = 0; k < 5; ++k) I.Push(50); J.Set("investis", I);

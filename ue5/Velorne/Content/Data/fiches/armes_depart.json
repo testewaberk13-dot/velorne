@@ -33,5 +33,10 @@
 		"Name": "lance",
 		"style": "lance",
 		"weapon": "la_soldat"
+	},
+	{
+		"Name": "epee_lourde",
+		"style": "epee_lourde",
+		"weapon": "el_garde"
 	}
 ]

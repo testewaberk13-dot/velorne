@@ -35,6 +35,8 @@ public:
 protected:
 	virtual void BeginPlay() override;
 	virtual void Tick(float DeltaSeconds) override;
+	/** Mannequin d'entraînement inoffensif : la maîtrise d'arme y progresse peu (anti-abus des dossiers d'armes). */
+	virtual bool IsTrainingTarget() const { return true; }
 	/** Appelé pour chaque coup reçu (arme ou sort). */
 	virtual void OnTookDamage(double Damage) {}
 	/** Appelé à la mort, puis à la réapparition. */

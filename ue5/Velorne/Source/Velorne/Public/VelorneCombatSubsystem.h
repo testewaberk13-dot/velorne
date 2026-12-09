@@ -6,6 +6,7 @@
 #include "VelorneCombatSubsystem.generated.h"
 
 struct FVelorneCombatState;   // contient velorne::CombatWorld (défini dans le .cpp)
+namespace velorne { class Arsenal; struct HeroState; struct ArsContext; }
 
 UCLASS()
 class VELORNE_API UVelorneCombatSubsystem : public UWorldSubsystem
@@ -73,6 +74,17 @@ public:
 	float DodgeCostMult() const;
 	void SetMana(float Mp);
 	float ParryWindow() const;
+
+	// ---- Arsenal V1 : 7 familles d'armes des dossiers du créateur (katana, épée, épée lourde, dagues, lance, faux, bouclier)
+	/** Arsenal (combos, maîtrise, arbres) ; null si les données n'ont pas pu être chargées. */
+	velorne::Arsenal* GetArsenal() const;
+	/** Vrai si l'arme équipée suit les dossiers (l'arc garde ses règles d'avant). */
+	bool ArsenalEquipped() const;
+	/** Avance l'arsenal (préparation, frappe, récupération, combos) avec la position et la visée du héros. */
+	void StepArsenal(velorne::HeroState& Hero, const velorne::ArsContext& Ctx, float DeltaSeconds);
+	/** Mannequin d'entraînement (maîtrise réduite) ; ennemi qui arme une attaque (interception). */
+	void SetTargetHarmless(int32 Target, bool bHarmless);
+	void SetTargetWinding(int32 Target, bool bWinding);
 
 private:
 	TSharedPtr<FVelorneCombatState> State;

@@ -27,7 +27,7 @@ struct SynergyDef { std::string Id, Trigger, DisplayName; int ManaCost = 0; doub
 
 class WeaponSystem {
 public:
-	static const char* const Order[7];
+	static const char* const Order[8];   // 7 styles d'origine + épée lourde (arsenal V1)
 	static constexpr double ComboWindow = 0.6, AtkBase = 18.0, PxPerM = 32.0, Hitstop = 0.06;
 
 	std::map<std::string, WeaponStyleDef> Styles;
