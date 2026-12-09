@@ -93,6 +93,9 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 	Loaded.Add(Id, A);
 	PlaceHiddenWeapons(Id, A);
 	PlacePacks(Id, A);
+	if (Id == TEXT("marais"))
+		for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
+			if (It->NpcName.StartsWith(TEXT("Gobo")) && !It->OnTalk) It->OnTalk = [this]() { OpenSwampShop(); };
 	UE_LOG(LogVelorneMonde, Log, TEXT("Région chargée : %s (%d objets)"), *Id, static_cast<int32>(D->InstanceCount()));
 }
 
@@ -110,6 +113,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	UpdateDay(DeltaSeconds);
 	UpdateRoads(DeltaSeconds);
+	UpdateSwamp(DeltaSeconds);
 	Timer -= DeltaSeconds;
 	if (Timer > 0.f || !HasWorldData()) return;
 	Timer = 0.5f;
@@ -437,4 +441,57 @@ void AVelorneMonde::PlacePacks(const FString& RegionId, AVelorneRegionActor* A)
 		for (AActor* E : P->Everything()) A->Adopt(E);
 		Packs.Add(Aid, P);
 	}
+}
+
+// ---------------------------------------------------------------- marais (P11-M)
+
+void AVelorneMonde::UpdateSwamp(float Dt)
+{
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!H) return;
+	const FVector P = H->GetActorLocation();
+	AVelorneRegionActor* A = RegionActorAt(P);
+	const velorne::RegionData* D = A ? A->GetData() : nullptr;
+	if (!D || D->Id != "marais") { H->TerrainSpeed = 1.f; return; }
+	if (SwampRegion.Get() != A) { Swamp.Setup(*D); SwampRegion = A; }
+	if (!Swamp.Ready()) return;
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	auto Has = [N](const TCHAR* Item) { return N && N->Inventory.FindRef(Item) > 0; };
+	velorne::SwampModel::In In;
+	In.X = P.X / 100.0; In.Z = P.Y / 100.0; In.Dt = Dt; In.Hour = Hour;
+	In.Moving = H->GetVelocity().Size2D() > 5.f;
+	In.Bottes = Has(TEXT("bottes")); In.Sels = Has(TEXT("sels")); In.Perche = Has(TEXT("perche"));
+	const velorne::SwampModel::Out O = Swamp.Step(In);
+	H->TerrainSpeed = static_cast<float>(O.Speed);
+	if (O.Damage > 0.0) H->GetHeroStateMutable().Health.Damage(O.Damage);
+	for (const std::string& M : O.Messages) H->AddMessage(FString(UTF8_TO_TCHAR(M.c_str())), 3.f);
+}
+
+bool AVelorneMonde::SwampAction()
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H || !Swamp.Ready() || N->Inventory.FindRef(TEXT("perche")) <= 0 || !Swamp.UsePole()) return false;
+	H->AddMessage(TEXT("Tu t'appuies sur la perche et te dégages de la boue."), 3.f);
+	return true;
+}
+
+void AVelorneMonde::OpenSwampShop()
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H) return;
+	TArray<TPair<FString, TFunction<void()>>> Opts;
+	for (const auto& It : velorne::SwampModel::Shop())
+	{
+		const FString Item(UTF8_TO_TCHAR(It.first.c_str())); const int32 Price = It.second;
+		FString Label = Item; if (Label.Len() > 0) Label[0] = FChar::ToUpper(Label[0]);
+		Opts.Add(TPair<FString, TFunction<void()>>(FString::Printf(TEXT("%s (%d or)"), *Label, Price), [N, H, Item, Price]()
+		{
+			if (H->GetHeroState().Gold < Price) { H->AddMessage(TEXT("Pas assez d'or."), 3.f); return; }
+			H->GetHeroStateMutable().Gold -= Price; N->Give(Item); H->AddMessage(FString::Printf(TEXT("Acheté : %s"), *Item), 3.f);
+		}));
+	}
+	Opts.Add(TPair<FString, TFunction<void()>>(TEXT("Au revoir"), nullptr));
+	N->ShowDialog(TEXT("Gobo le passeur"), TEXT("Bottes, sels contre les sangsues, perches, lanternes, planches… Tout ce qu'il faut pour le marais."), Opts);
 }

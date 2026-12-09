@@ -137,6 +137,8 @@ private:
 public:
 	/** Carte du monde ouverte (touche N) : dessinée par le HUD. */
 	bool bMapOpen = false;
+	/** Multiplicateur de vitesse du terrain (boue, eau peu profonde, tourbière) posé par le monde. */
+	float TerrainSpeed = 1.f;
 	class AVelorneMonde* GetMonde() const { return Monde; }
 private:
 	FString SavePath() const;

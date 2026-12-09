@@ -181,3 +181,7 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 - Noyau `VelorneWorldNet` (régions, passages, plus court chemin des chemins, 5 routes nommées) : test `test_routes_nommees`, 45 vérifications dont les assertions du test Godot `test_p3_routes` (Royale entièrement sur les chemins, (48,80) sur la Royale, cimetière sans route, Brumeval → Port-Épave).
 - Carte du monde : touche **N** (M reste le voyage rapide). Message « Tu es sur la … » en entrant sur une route nommée ; les bandes criminelles de route (P4) lisent maintenant la vraie route sous les pieds.
 - Correction : les événements de route ne sont plus coupés dans toute la région Brumeval, seulement dans la zone sûre du village (comme Godot).
+
+## 165 — Marais de Grisebrume (P11-M) côté Unreal (technique, décidé seul)
+- Noyau `VelorneSwamp` testé sur les vraies données du marais (`test_marais`, 11 vérifications, a révélé et corrigé une inversion dans le calcul des distances). Migré : marée (cycle 480 s), types de terrain (berge, eau peu profonde, boue, tourbière), enlisement, bottes, perche (touche Parler), sangsues, gaz, boutique de Gobo le passeur.
+- **Pas encore migré** : barque et pontons, île engloutie, passerelle à planche pourrie, feux-follets, bords des chenaux qui s'ouvrent physiquement à marée basse (la boue existe côté règles ; la collision reste fermée), retour au dernier point sûr.

@@ -514,7 +514,7 @@ void AVelorneCharacter::UpdateHero(float DeltaSeconds)
 	// course : 12 d'endurance par seconde ; impossible en garde, en visée ou épuisé
 	bool bSprint = bSprintHeld && bMoving && !Hero.Guarding && !bAiming && Move->IsMovingOnGround();
 	if (bSprint) bSprint = Hero.Stamina.Drain(velorne::HeroStamina::CostSprint, DeltaSeconds);
-	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * ((Hero.Guarding || bAiming) ? 0.45f : 1.f);
+	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * ((Hero.Guarding || bAiming) ? 0.45f : 1.f);
 	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult;
 	Move->MaxFlySpeed = 500.f * Mult;   // 5 m/s en vol (lévitation)
 	// esquive : élan de 11 m/s pendant 0,3 s
@@ -760,6 +760,7 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 	if (!S) return;
 	if (S->IsDialogOpen()) { if (S->DialogOptions().Num() == 1) S->Choose(0); return; }   // Entrée : continuer
 	if (Hero.Dead()) return;
+	if (Monde && Monde->SwampAction()) return;   // perche : se dégager de la boue
 	AActor* Best = nullptr; float BestD = TalkRange;
 	for (TActorIterator<AVelorneNpc> It(GetWorld()); It; ++It)
 	{ const float D = FVector::Dist(It->GetActorLocation(), GetActorLocation()); if (It->bShown && D < BestD) { BestD = D; Best = *It; } }

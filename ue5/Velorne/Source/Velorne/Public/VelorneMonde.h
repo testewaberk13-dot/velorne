@@ -8,6 +8,7 @@
 #include "VelorneRoutes.h"
 #include "VelorneRandom.h"
 #include "VelorneWorldNet.h"
+#include "VelorneSwamp.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -42,6 +43,10 @@ public:
 	velorne::WorldGeo Geo;
 	velorne::RoadNet Net;
 	velorne::NamedRoutes Named;
+	/** Marais de Grisebrume : marée, boue, sangsues, gaz. */
+	velorne::SwampModel Swamp;
+	/** Action contextuelle (touche Parler) : perche pour sortir de la boue. Vrai si elle a servi. */
+	bool SwampAction();
 	/** Route nommée sous les pieds du héros (vide si aucune). */
 	FString CurrentRouteName;
 
@@ -84,6 +89,9 @@ private:
 	UPROPERTY() TMap<FString, AVelorneAlphaPack*> Packs;
 	void PlacePacks(const FString& RegionId, AVelorneRegionActor* A);
 	void UpdateDay(float DeltaSeconds);
+	void UpdateSwamp(float DeltaSeconds);
+	void OpenSwampShop();
+	TWeakObjectPtr<AVelorneRegionActor> SwampRegion;
 	UPROPERTY() class ADirectionalLight* Sun = nullptr;
 public:
 	/** Heure du jour (0-24) : 24 h de jeu en 480 s réelles. */
