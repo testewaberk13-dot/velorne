@@ -107,23 +107,43 @@ void AVelorneRegionActor::BuildGround(const TMap<FString, FString>& Manifest)
 
 void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest, float CullDistance)
 {
-	int32 Missing = 0;
-	for (const InstanceGroup& G : Data->Groups)
+	// Les groupes sont construits quelques-uns par image (BuildGroupsStep) : tout créer d'un coup fait « décrocher » la carte graphique.
+	GroupManifest = Manifest;
+	GroupCull = CullDistance;
+	NextGroup = 0;
+	GroupsMissing = 0;
+	bGroupsPending = !Data->Groups.empty();
+	if (bGroupsPending) SetActorTickEnabled(true);
+}
+
+void AVelorneRegionActor::BuildGroupsStep()
+{
+	static constexpr int32 RgMaxPerMesh = 3000;     // au-delà, on garde une instance sur N (herbes : 23 000 touffes dans Brumeval)
+	static constexpr int32 RgStepInstances = 1500;  // budget d'instances par image
+	static constexpr int32 RgStepGroups = 6;
+	int32 Spent = 0, Made = 0;
+	while (NextGroup < static_cast<int32>(Data->Groups.size()) && Spent < RgStepInstances && Made < RgStepGroups)
 	{
-		const FString* Path = Manifest.Find(UTF8_TO_TCHAR(G.Mesh.c_str()));
+		const InstanceGroup& G = Data->Groups[NextGroup++];
+		const FString* Path = GroupManifest.Find(UTF8_TO_TCHAR(G.Mesh.c_str()));
 		UStaticMesh* Mesh = Path ? LoadObject<UStaticMesh>(nullptr, **Path) : nullptr;
-		if (!Mesh) { ++Missing; continue; }
+		if (!Mesh) { ++GroupsMissing; continue; }
+		const float Rad = Mesh->GetBounds().SphereRadius;
+		const float Cull = Rad < 60.f ? FMath::Min(GroupCull, 1800.f) : (Rad < 250.f ? FMath::Min(GroupCull, 3500.f) : GroupCull);   // les petits objets disparaissent plus près
 		UHierarchicalInstancedStaticMeshComponent* H = NewObject<UHierarchicalInstancedStaticMeshComponent>(this);
 		H->SetupAttachment(RootComponent);
 		H->SetStaticMesh(Mesh);
 		H->SetCollisionEnabled(ECollisionEnabled::NoCollision);   // les obstacles viennent du masque des cases bloquées (comme Godot)
-		H->SetCullDistances(0, static_cast<int32>(CullDistance));
+		H->SetCullDistances(0, static_cast<int32>(Cull));
 		H->bAffectDistanceFieldLighting = false;
 		H->SetCastShadow(false);   // 30 000 objets avec ombres dynamiques font décrocher une carte graphique intégrée
 		H->RegisterComponent();
-		TArray<FTransform> Xf; Xf.Reserve(G.Items.size());
-		for (const InstanceXf& I : G.Items)
+		const int32 Total = static_cast<int32>(G.Items.size());
+		const int32 Stride = Total > RgMaxPerMesh ? (Total + RgMaxPerMesh - 1) / RgMaxPerMesh : 1;
+		TArray<FTransform> Xf; Xf.Reserve(Total / Stride + 1);
+		for (int32 k = 0; k < Total; k += Stride)
 		{
+			const InstanceXf& I = G.Items[k];
 			FMatrix M = FMatrix::Identity;
 			M.SetAxis(0, FVector(I.AxisX.X, I.AxisX.Y, I.AxisX.Z));
 			M.SetAxis(1, FVector(I.AxisY.X, I.AxisY.Y, I.AxisY.Z));
@@ -132,8 +152,14 @@ void AVelorneRegionActor::BuildInstances(const TMap<FString, FString>& Manifest,
 			Xf.Add(FTransform(M));
 		}
 		H->AddInstances(Xf, false);
+		Spent += Xf.Num(); ++Made;
 	}
-	if (Missing > 0) UE_LOG(LogTemp, Warning, TEXT("Vélorne : région %s, %d objets non importés (lancer Outils/importer_monde.bat)"), UTF8_TO_TCHAR(Data->Id.c_str()), Missing);
+	if (NextGroup >= static_cast<int32>(Data->Groups.size()))
+	{
+		bGroupsPending = false;
+		if (Flyers.Num() == 0) SetActorTickEnabled(false);
+		if (GroupsMissing > 0) UE_LOG(LogTemp, Warning, TEXT("Vélorne : région %s, %d objets non importés (lancer Outils/importer_monde.bat)"), UTF8_TO_TCHAR(Data->Id.c_str()), GroupsMissing);
+	}
 }
 
 void AVelorneRegionActor::BuildWalls()
@@ -417,6 +443,7 @@ USceneComponent* AVelorneRegionActor::BuildDragon(const FVector& At, float Yaw, 
 void AVelorneRegionActor::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (bGroupsPending && Data) BuildGroupsStep();
 	FlapT += DeltaSeconds;
 	for (FFlyer& F : Flyers)
 	{

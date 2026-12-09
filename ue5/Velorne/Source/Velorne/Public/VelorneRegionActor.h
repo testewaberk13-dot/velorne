@@ -35,6 +35,8 @@ public:
 private:
 	void BuildGround(const TMap<FString, FString>& Manifest);
 	void BuildInstances(const TMap<FString, FString>& Manifest, float CullDistance);
+	/** Construit quelques groupes d'instances par image (la carte graphique intégrée ne supporte pas tout d'un coup). */
+	void BuildGroupsStep();
 	void BuildWalls();
 	void BuildWater();
 	void Populate(const TMap<FString, FString>& BossFiles);
@@ -46,6 +48,11 @@ private:
 	float FlapT = 0.f;
 
 	TSharedPtr<velorne::RegionData> Data;
+	TMap<FString, FString> GroupManifest;
+	int32 NextGroup = 0;
+	int32 GroupsMissing = 0;
+	float GroupCull = 6000.f;
+	bool bGroupsPending = false;
 	UPROPERTY() UProceduralMeshComponent* Collision = nullptr;
 	UPROPERTY() TArray<AActor*> Spawned;
 };
