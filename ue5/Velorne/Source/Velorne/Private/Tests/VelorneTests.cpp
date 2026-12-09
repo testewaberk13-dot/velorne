@@ -64,8 +64,9 @@ bool FVelorneDataTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("39 familles de magie"), Data->CountRows(TEXT("familles")), 39);
 	TestEqual(TEXT("125 ennemis"), Data->CountRows(TEXT("ennemis")), 125);
 	TestEqual(TEXT("96 PNJ"), Data->CountRows(TEXT("pnj")), 96);
-	TestEqual(TEXT("7 styles d'armes"), Data->CountRows(TEXT("styles")), 7);
-	TestEqual(TEXT("985 lignes au total (978 fiches + 7 armes de depart)"), Total, 985);
+	TestEqual(TEXT("8 styles d'armes (epee lourde ajoutee)"), Data->CountRows(TEXT("styles")), 8);
+	TestEqual(TEXT("988 lignes au total (980 fiches + 8 armes de depart)"), Total, 988);
+	TestEqual(TEXT("arsenal.json n'est pas une table"), Data->CountRows(TEXT("arsenal")), 0);
 	TestTrue(TEXT("Le loup brute existe"), Data->FindRow(TEXT("ennemis"), TEXT("wolf_brute")).IsValid());
 	return true;
 }

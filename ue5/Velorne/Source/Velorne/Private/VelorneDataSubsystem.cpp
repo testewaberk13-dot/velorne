@@ -39,6 +39,10 @@ int32 UVelorneDataSubsystem::LoadFromDirectory(const FString& Directory)
 		const TSharedRef<TJsonReader<>> Reader = TJsonReaderFactory<>::Create(Text);
 		if (!FJsonSerializer::Deserialize(Reader, Values))
 		{
+			// fichier de règles (objet JSON, ex. arsenal.json) : lu par son propre système, ce n'est pas une table de lignes
+			TSharedPtr<FJsonObject> Rules;
+			const TSharedRef<TJsonReader<>> ObjReader = TJsonReaderFactory<>::Create(Text);
+			if (FJsonSerializer::Deserialize(ObjReader, Rules) && Rules.IsValid()) continue;
 			UE_LOG(LogVelorneData, Error, TEXT("JSON invalide : %s"), *File);
 			continue;
 		}
