@@ -53,7 +53,7 @@ private:
 	// combat aérien V1.0 : ennemis volants et tirs en 3D
 	bool bAir = false;
 	velorne::AirBrain Air;
-	velorne::AirShots AirShots;
+	velorne::AirShots Shots3D;   // tirs en 3D (nom distinct du type : MSVC refuse un membre homonyme de sa classe)
 	void TickAir(float DeltaSeconds, class UVelorneCombatSubsystem* Combat, class AVelorneCharacter* Hero);
 	void StepAirShots(float DeltaSeconds, class AVelorneCharacter* Hero);
 	void ApplyParry(const FString& R);

@@ -73,7 +73,7 @@ void AVelorneEnemy::BeginPlay()
 		if (Hero && Hero->GetActorLocation().Z - GroundZ(Hero->GetActorLocation()) > 250.f)
 		{
 			const Vec3 F = G3(GetActorLocation() + FVector(0, 0, 60));
-			AirShots.Shoot(F, G3(Hero->GetActorLocation()) - F, 9.0, Brain.Stats.Damage, Brain.Prof.Color);
+			Shots3D.Shoot(F, G3(Hero->GetActorLocation()) - F, 9.0, Brain.Stats.Damage, Brain.Prof.Color);
 			return;
 		}
 		Hazards.Shoot(From, Dir, Brain.Stats.Damage, Brain.Prof.Color);
@@ -102,7 +102,7 @@ void AVelorneEnemy::BeginPlay()
 				if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
 					ApplyParry(Hero->ReceiveHit(S.Dmg, UTF8_TO_TCHAR(S.Color.c_str()), DisplayNameText()));
 			};
-			Air.OnShoot = [this](Vec3 From, Vec3 Dir, double Speed) { AirShots.Shoot(From, Dir, Speed, Air.Damage, Air.P.Color); };
+			Air.OnShoot = [this](Vec3 From, Vec3 Dir, double Speed) { Shots3D.Shoot(From, Dir, Speed, Air.Damage, Air.P.Color); };
 		}
 	if (HpMult != 1.f)
 		if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
@@ -135,7 +135,7 @@ void AVelorneEnemy::OnRespawned()
 		const FVector Start(Home.X, Home.Y, GroundZ(Home) + Air.P.Altitude * 100.f);
 		SetActorLocation(Start);
 		Air.Setup(Air.P, G3(Start), Air.Damage / FMath::Max(0.1, Air.P.DamageMult), Air.MaxHp, false);
-		AirShots.Items.clear();
+		Shots3D.Items.clear();
 		return;
 	}
 	SetActorLocation(FVector(Home.X, Home.Y, GroundZ(Home) + HalfHeight));
@@ -194,11 +194,11 @@ void AVelorneEnemy::Tick(float DeltaSeconds)
 
 void AVelorneEnemy::StepAirShots(float DeltaSeconds, AVelorneCharacter* Hero)
 {
-	if (AirShots.Items.empty()) return;
-	AirShots.Step(DeltaSeconds, G3(Hero->GetActorLocation()), 0.4, 0.9, [this, Hero](const AirShot& S) {
+	if (Shots3D.Items.empty()) return;
+	Shots3D.Step(DeltaSeconds, G3(Hero->GetActorLocation()), 0.4, 0.9, [this, Hero](const AirShot& S) {
 		ApplyParry(Hero->ReceiveHit(S.Dmg, UTF8_TO_TCHAR(S.Color.c_str()), DisplayNameText()));
 	});
-	for (const AirShot& S : AirShots.Items)   // tir lisible : un trait lumineux dans le sens du vol (aucun cercle)
+	for (const AirShot& S : Shots3D.Items)   // tir lisible : un trait lumineux dans le sens du vol (aucun cercle)
 	{
 		const FVector Head = U3(S.Pos), Tail = U3(S.Pos - S.Vel.Normalized() * 0.7);
 		DrawDebugLine(GetWorld(), Tail, Head, TelegraphColor(S.Color), false, -1.f, 0, 5.f);
