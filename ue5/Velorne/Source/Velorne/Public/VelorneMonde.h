@@ -45,7 +45,7 @@ public:
 	 *  intégrée ne supporte pas 60 000 objets créés dans la même image. */
 	void LoadAround(const FVector& At, bool bAll = false);
 	/** Réglages graphiques minimum (Intel HD) appliqués au lancement. */
-	static void ApplyLowEndSettings();
+	void ApplyLowEndSettings();
 
 	// ---- géographie : régions de jeu3d, chemins, routes nommées (carte du monde)
 	velorne::WorldGeo Geo;
