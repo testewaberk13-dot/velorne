@@ -122,6 +122,7 @@ private:
 	void NewGameKey(const FInputActionValue& Value);
 	void InteractKey(const FInputActionValue& Value);
 	void TravelKey(const FInputActionValue& Value);
+	void MapKey(const FInputActionValue& Value);
 	void OpenTravel(int32 Page);
 	void SummonKey(const FInputActionValue& Value);
 	void AbilityKey(const FInputActionValue& Value);
@@ -133,6 +134,11 @@ private:
 	void UpdateFlight(float DeltaSeconds);
 	void Die();
 	void RespawnHero();
+public:
+	/** Carte du monde ouverte (touche N) : dessinée par le HUD. */
+	bool bMapOpen = false;
+	class AVelorneMonde* GetMonde() const { return Monde; }
+private:
 	FString SavePath() const;
 	void SpawnTrainingDummies();
 	void SetupHumanMesh();
@@ -163,6 +169,7 @@ private:
 	UPROPERTY() UInputAction* NewGameAction = nullptr;
 	UPROPERTY() UInputAction* InteractAction = nullptr;
 	UPROPERTY() UInputAction* TravelAction = nullptr;
+	UPROPERTY() UInputAction* MapAction = nullptr;
 	UPROPERTY() UInputAction* SummonAction = nullptr;
 	UPROPERTY() UInputAction* AbilityAction = nullptr;
 	UPROPERTY() class AVelorneSummon* Summoned[velorne::SummonSlots::MaxSlots] = {nullptr, nullptr};

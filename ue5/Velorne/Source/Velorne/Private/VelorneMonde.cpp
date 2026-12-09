@@ -49,6 +49,12 @@ void AVelorneMonde::BeginPlay()
 		Json B; if (VelorneFiles::Read(F, B) && B.Has("ennemi")) BossFiles.Add(UTF8_TO_TCHAR(B.Get("ennemi").Str().c_str()), FPaths::GetCleanFilename(F));
 	}
 	{ const FString HP = FPaths::Combine(Dir, TEXT("armes_cachees.json")); if (IFileManager::Get().FileExists(*HP)) VelorneFiles::Read(HP, Hidden); }
+	{
+		Json G, Rd; const FString GP = FPaths::Combine(Dir, TEXT("regions.json")), RP = FPaths::Combine(Dir, TEXT("roads.json"));
+		if (IFileManager::Get().FileExists(*GP) && VelorneFiles::Read(GP, G) && Geo.Load(G)
+			&& IFileManager::Get().FileExists(*RP) && VelorneFiles::Read(RP, Rd) && Net.Load(Rd, &Geo))
+			Named.Build(Geo, Net);
+	}
 	UE_LOG(LogVelorneMonde, Log, TEXT("Monde : %d régions, %d objets importés, %d boss, %d relais"),
 		static_cast<int32>(Index.Regions.size()), Manifest.Num(), BossFiles.Num(), TravelPoints.Num());
 }
@@ -233,7 +239,12 @@ void AVelorneMonde::UpdateRoads(float DeltaSeconds)
 	const FVector P = Hero->GetActorLocation();
 	const velorne::RegionRect* R = Index.At(P.X / 100.0, P.Y / 100.0);
 	const std::string Rid = R ? R->Id : "";
-	const bool bSafe = Rid.empty() || Rid == "brumeval" || AVelorneRegionActor::InSafeZone(P.X / 100.0, P.Y / 100.0);
+	const bool bSafe = Rid.empty() || AVelorneRegionActor::InSafeZone(P.X / 100.0, P.Y / 100.0);
+	// route nommée sous les pieds du héros
+	const std::vector<std::string> OnRoutes = Named.RoutesAt(velorne::P2{P.X / 100.0, P.Y / 100.0});
+	FString RouteName;
+	if (!OnRoutes.empty()) for (const velorne::NamedRoute& NR : Named.Built) if (NR.Id == OnRoutes.front()) RouteName = UTF8_TO_TCHAR(NR.Name.c_str());
+	if (RouteName != CurrentRouteName) { CurrentRouteName = RouteName; if (!RouteName.IsEmpty()) Toast(FString::Printf(TEXT("Tu es sur la %s."), *RouteName)); }
 	bool bCalm = true;
 	for (TActorIterator<AVelorneEnemy> It(GetWorld()); It; ++It) if (It->IsAlerted() && FVector::Dist(It->GetActorLocation(), P) < 1312.f) { bCalm = false; break; }
 	const bool bNight = Hour < 6.f || Hour >= 20.f;
@@ -301,7 +312,7 @@ void AVelorneMonde::UpdateRoads(float DeltaSeconds)
 		}
 		return;
 	}
-	const velorne::RoadEvent E = Events.Step(DeltaSeconds, Rng, bSafe, bCalm, velorne::CriminalsAt(Rid, {}, bNight));
+	const velorne::RoadEvent E = Events.Step(DeltaSeconds, Rng, bSafe, bCalm, velorne::CriminalsAt(Rid, OnRoutes, bNight));
 	if (E.Kind == velorne::RoadEvent::K::None) return;
 	Ev.Kind = E.Kind; Ev.Faction = UTF8_TO_TCHAR(E.Faction.c_str()); Ev.At = P + Hero->GetActorForwardVector() * 1200.f;
 	if (E.Kind == velorne::RoadEvent::K::Ambush)

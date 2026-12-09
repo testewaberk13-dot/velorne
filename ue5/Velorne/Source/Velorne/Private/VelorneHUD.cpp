@@ -8,6 +8,7 @@
 #include "Engine/World.h"
 #include "Engine/GameInstance.h"
 #include "VelorneNarrativeSubsystem.h"
+#include "VelorneMonde.h"
 
 void AVelorneHUD::Bar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color, const FString& Label)
 {
@@ -16,11 +17,56 @@ void AVelorneHUD::Bar(float X, float Y, float W, float H, float Ratio, const FLi
 	DrawText(Label, FLinearColor::White, X + 6.f, Y + 1.f, GEngine->GetSmallFont(), 1.f);
 }
 
+void AVelorneHUD::DrawWorldMap(AVelorneCharacter* H)
+{
+	AVelorneMonde* M = H->GetMonde();
+	if (!M || M->Geo.MapW <= 0.0) return;
+	const float Top = 44.f, Left = 24.f;
+	const float K = FMath::Min((Canvas->ClipX - 2.f * Left) / static_cast<float>(M->Geo.MapW), (Canvas->ClipY - Top - 70.f) / static_cast<float>(M->Geo.MapH));
+	UFont* Font = GEngine->GetSmallFont();
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.78f), 0.f, 0.f, Canvas->ClipX, Canvas->ClipY);
+	DrawText(TEXT("Carte de Vélorne (N pour fermer)"), FLinearColor::White, Left, 12.f, Font, 1.4f);
+	const FVector HP = H->GetActorLocation();
+	const FString Here(UTF8_TO_TCHAR(M->Geo.RegionAt(velorne::P2{HP.X / 100.0, HP.Y / 100.0}).c_str()));
+	for (const velorne::GeoRegion& R : M->Geo.Regions)
+	{
+		const bool bHere = UTF8_TO_TCHAR(R.Id.c_str()) == Here;
+		const float X = Left + static_cast<float>(R.X0) * K, Y = Top + static_cast<float>(R.Y0) * K, W = static_cast<float>(R.X1 - R.X0) * K, Ht = static_cast<float>(R.Y1 - R.Y0) * K;
+		DrawRect(bHere ? FLinearColor(0.35f, 0.5f, 0.3f, 0.95f) : FLinearColor(0.25f, 0.32f, 0.25f, 0.9f), X, Y, W, Ht);
+		DrawLine(X, Y, X + W, Y, FLinearColor(0.1f, 0.1f, 0.1f)); DrawLine(X, Y, X, Y + Ht, FLinearColor(0.1f, 0.1f, 0.1f));
+		DrawText(UTF8_TO_TCHAR(R.Name.c_str()), FLinearColor(1.f, 1.f, 0.9f), X + 4.f, Y + 3.f, Font, 0.9f);
+	}
+	auto Pt = [&](double X, double Y) { return FVector2D(Left + X * K, Top + Y * K); };
+	for (const velorne::RoadNet::Road& Rd : M->Net.Roads)
+		for (size_t i = 0; i + 1 < Rd.Pts.size(); ++i)
+		{ const FVector2D A = Pt(Rd.Pts[i].X, Rd.Pts[i].Y), B = Pt(Rd.Pts[i + 1].X, Rd.Pts[i + 1].Y); DrawLine(A.X, A.Y, B.X, B.Y, FLinearColor(0.78f, 0.66f, 0.45f), FMath::Max(1.5f, static_cast<float>(Rd.W) * K)); }
+	const FLinearColor Cols[5] = {FLinearColor(1.f, 0.82f, 0.3f), FLinearColor(1.f, 0.55f, 0.25f), FLinearColor(0.75f, 0.75f, 0.82f), FLinearColor(0.95f, 0.95f, 0.95f), FLinearColor(0.6f, 0.45f, 0.85f)};
+	int32 Ci = 0;
+	for (const velorne::NamedRoute& NR : M->Named.Built)
+	{
+		const FLinearColor C = Cols[Ci++ % 5];
+		for (const velorne::NamedLeg& L : NR.Legs)
+			for (size_t i = 0; i + 1 < L.Path.size(); ++i)
+			{ if (!L.Road && (i % 2)) continue; const FVector2D A = Pt(L.Path[i].X, L.Path[i].Y), B = Pt(L.Path[i + 1].X, L.Path[i + 1].Y); DrawLine(A.X, A.Y, B.X, B.Y, C, 3.f); }
+	}
+	for (const velorne::GeoPassage& P : M->Geo.Passages)
+	{
+		const FVector2D A = P.Axis == "x" ? Pt(P.At, P.From) : Pt(P.From, P.At), B = P.Axis == "x" ? Pt(P.At, P.To) : Pt(P.To, P.At);
+		DrawLine(A.X, A.Y, B.X, B.Y, P.Gate ? FLinearColor(1.f, 0.4f, 0.3f) : FLinearColor(1.f, 0.85f, 0.4f), 3.f);
+	}
+	for (const velorne::GeoTravel& T : M->Geo.Travel) { const FVector2D A = Pt(T.X, T.Y); DrawRect(FLinearColor(0.55f, 0.8f, 1.f), A.X - 2.5f, A.Y - 2.5f, 5.f, 5.f); }
+	const FVector2D Me = Pt(HP.X / 100.0, HP.Y / 100.0); DrawRect(FLinearColor::White, Me.X - 4.f, Me.Y - 4.f, 8.f, 8.f);
+	const float Ly = Top + static_cast<float>(M->Geo.MapH) * K + 8.f;
+	DrawText(TEXT("bleu : destination de voyage   jaune : passage   rouge : porte   beige : chemin   blanc : toi"), FLinearColor(0.9f, 0.9f, 0.9f), Left, Ly, Font, 1.f);
+	DrawText(TEXT("Routes : Royale (or), Caravanes d'Arkhan (orange), Métaux (gris), Sel (blanc), Souterrains (violet) ; pointillés : piste"), FLinearColor(0.9f, 0.9f, 0.9f), Left, Ly + 16.f, Font, 1.f);
+}
+
 void AVelorneHUD::DrawHUD()
 {
 	Super::DrawHUD();
 	AVelorneCharacter* H = Cast<AVelorneCharacter>(GetOwningPawn());
 	if (!H || !Canvas) return;
+	if (H->bMapOpen) { DrawWorldMap(H); return; }
 	const velorne::HeroState& S = H->GetHeroState();
 	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	const float X = 30.f, W = 280.f;

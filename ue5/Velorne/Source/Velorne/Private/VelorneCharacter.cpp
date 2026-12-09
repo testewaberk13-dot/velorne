@@ -246,6 +246,7 @@ void AVelorneCharacter::BuildInput()
 	NewGameAction = MakeAction(TEXT("NouvellePartie"), EInputActionValueType::Boolean);
 	InteractAction = MakeAction(TEXT("Interagir"), EInputActionValueType::Boolean);
 	TravelAction = MakeAction(TEXT("Voyager"), EInputActionValueType::Boolean);
+	MapAction = MakeAction(TEXT("CarteDuMonde"), EInputActionValueType::Boolean);
 	SummonAction = MakeAction(TEXT("Invoquer"), EInputActionValueType::Boolean);
 	AbilityAction = MakeAction(TEXT("CapaciteInvocation"), EInputActionValueType::Boolean);
 	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
@@ -265,6 +266,7 @@ void AVelorneCharacter::BuildInput()
 	Mapping->MapKey(SpinAction, EKeys::P);
 	Mapping->MapKey(InteractAction, EKeys::G);               Mapping->MapKey(InteractAction, EKeys::Enter); Mapping->MapKey(InteractAction, EKeys::Gamepad_Special_Left);   // Sélection (Godot : p1_interact)
 	Mapping->MapKey(TravelAction, EKeys::M);
+	Mapping->MapKey(MapAction, EKeys::N);
 	Mapping->MapKey(SummonAction, EKeys::B);
 	Mapping->MapKey(AbilityAction, EKeys::H);
 	Mapping->MapKey(SaveAction, EKeys::F5);
@@ -338,6 +340,7 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(NewGameAction, ETriggerEvent::Started, this, &AVelorneCharacter::NewGameKey);
 	In->BindAction(InteractAction, ETriggerEvent::Started, this, &AVelorneCharacter::InteractKey);
 	In->BindAction(TravelAction, ETriggerEvent::Started, this, &AVelorneCharacter::TravelKey);
+	In->BindAction(MapAction, ETriggerEvent::Started, this, &AVelorneCharacter::MapKey);
 	In->BindAction(SummonAction, ETriggerEvent::Started, this, &AVelorneCharacter::SummonKey);
 	In->BindAction(AbilityAction, ETriggerEvent::Started, this, &AVelorneCharacter::AbilityKey);
 }
@@ -772,6 +775,7 @@ void AVelorneCharacter::InteractKey(const FInputActionValue&)
 }
 
 void AVelorneCharacter::TravelKey(const FInputActionValue&) { OpenTravel(0); }
+void AVelorneCharacter::MapKey(const FInputActionValue&) { bMapOpen = !bMapOpen; }
 
 void AVelorneCharacter::OpenTravel(int32 Page)
 {

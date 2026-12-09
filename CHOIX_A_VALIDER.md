@@ -176,3 +176,8 @@ Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant q
 
 ## 163 — Blender (décidé par le créateur le 09/12)
 - Le créateur liera Claude à Blender plus tard pour les designs (personnages, décors). En attendant : formes provisoires, aucune dépendance bloquante.
+
+## 164 — Routes nommées et carte du monde (P3) côté Unreal (technique, décidé seul)
+- Noyau `VelorneWorldNet` (régions, passages, plus court chemin des chemins, 5 routes nommées) : test `test_routes_nommees`, 45 vérifications dont les assertions du test Godot `test_p3_routes` (Royale entièrement sur les chemins, (48,80) sur la Royale, cimetière sans route, Brumeval → Port-Épave).
+- Carte du monde : touche **N** (M reste le voyage rapide). Message « Tu es sur la … » en entrant sur une route nommée ; les bandes criminelles de route (P4) lisent maintenant la vraie route sous les pieds.
+- Correction : les événements de route ne sont plus coupés dans toute la région Brumeval, seulement dans la zone sûre du village (comme Godot).

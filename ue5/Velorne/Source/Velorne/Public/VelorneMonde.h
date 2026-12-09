@@ -7,6 +7,7 @@
 #include "VelorneRegion.h"
 #include "VelorneRoutes.h"
 #include "VelorneRandom.h"
+#include "VelorneWorldNet.h"
 #include "VelorneMonde.generated.h"
 
 class AVelorneRegionActor;
@@ -36,6 +37,13 @@ public:
 	AVelorneRegionActor* RegionActorAt(const FVector& At) const;
 	/** Charge tout de suite les régions autour d'un point (téléportation, voyage). */
 	void LoadAround(const FVector& At);
+
+	// ---- géographie : régions de jeu3d, chemins, routes nommées (carte du monde)
+	velorne::WorldGeo Geo;
+	velorne::RoadNet Net;
+	velorne::NamedRoutes Named;
+	/** Route nommée sous les pieds du héros (vide si aucune). */
+	FString CurrentRouteName;
 
 	// ---- systèmes de la route (P4) : factions, dangers de voyage, embuscades, traques
 	velorne::Factions Factions;
