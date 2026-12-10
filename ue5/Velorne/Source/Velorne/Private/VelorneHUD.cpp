@@ -479,32 +479,57 @@ void AVelorneHUD::ScreenSheet(AVelorneCharacter* H, float X, float Y, float W)
 
 void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem* C, float X, float Y, float W)
 {
+	velorne::Inventory& P = H->Pack;
+	auto U = [](const std::string& S) { return FString(UTF8_TO_TCHAR(S.c_str())); };
+	auto Stats = [&](const velorne::ItemDef& D) {
+		FString T;
+		if (D.Hp > 0) T += FString::Printf(TEXT("+%.0f PV  "), D.Hp);
+		if (D.PhysPct > 0) T += FString::Printf(TEXT("+%.1f %% dégâts  "), D.PhysPct);
+		if (D.MagPct > 0) T += FString::Printf(TEXT("+%.1f %% magie  "), D.MagPct);
+		return T.IsEmpty() ? FString(TEXT("matériau")) : T;
+	};
 	Txt(TEXT("Inventaire et équipement"), X, Y, Gold, 1.5f, true);
-	Txt(TEXT("Aucun objet réel pour l'instant : le système d'objets, de butin et d'économie n'est pas encore programmé. Rien n'est affiché de fictif."), X, Y + 32.f * Ui, GoldDim, 0.95f);
-	// équipement réel : l'arme active et la magie
-	float Ry = Y + 70.f * Ui;
-	Panel(X, Ry, W * 0.40f, 150.f * Ui, 0.7f);
-	Txt(TEXT("Équipé (réel)"), X + 12.f * Ui, Ry + 8.f * Ui, Gold, 1.1f, true);
-	Txt(FString::Printf(TEXT("Arme : %s"), C ? *C->CurrentStyleName() : TEXT("—")), X + 12.f * Ui, Ry + 40.f * Ui, Mist, 1.f);
-	if (C && C->ArsenalEquipped()) Txt(UTF8_TO_TCHAR(C->GetArsenal()->HudLine().c_str()), X + 12.f * Ui, Ry + 64.f * Ui, FLinearColor(0.75f, 0.9f, 1.f), 0.9f);
-	Txt(H->Magic.IsEmpty() ? FString(TEXT("Magie : aucune")) : FString::Printf(TEXT("Magie : %s"), C ? *C->FamilyName(H->Magic) : TEXT("")), X + 12.f * Ui, Ry + 92.f * Ui, ArcaneBlue, 1.f);
-	Txt(TEXT("Changer d'arme : T   ·   menu des armes : L"), X + 12.f * Ui, Ry + 120.f * Ui, GoldDim, 0.85f);
-	// emplacements d'équipement et grille : vides, explicitement
-	const TCHAR* Slots[] = {TEXT("Casque"), TEXT("Plastron"), TEXT("Gants"), TEXT("Jambières"), TEXT("Bottes"), TEXT("Anneau"), TEXT("Amulette"), TEXT("Cape")};
-	const float Gx = X + W * 0.44f;
-	Txt(TEXT("Emplacements (vides : système à venir)"), Gx, Ry, Gold, 1.f);
-	for (int32 i = 0; i < 8; ++i)
+	Txt(FString::Printf(TEXT("Or : %d   ·   places libres : %d / %d   ·   clic sur un objet du sac : équiper   ·   clic sur un emplacement : retirer"), H->GetHeroState().Gold, P.FreeSlots(), velorne::Inventory::Capacity), X, Y + 32.f * Ui, GoldDim, 0.9f);
+	FString Tip;
+	float Ry = Y + 64.f * Ui;
+	// équipé
+	Txt(TEXT("Équipement"), X, Ry, Gold, 1.f);
+	for (int32 i = 0; i < velorne::SlotCount; ++i)
 	{
-		const float Bx = Gx + (i % 4) * 120.f * Ui, By = Ry + 28.f * Ui + (i / 4) * 66.f * Ui;
-		Panel(Bx, By, 110.f * Ui, 56.f * Ui, 0.6f);
-		Txt(Slots[i], Bx + 8.f * Ui, By + 18.f * Ui, GoldDim, 0.85f);
+		const float Bx = X + (i % 4) * 150.f * Ui, By = Ry + 26.f * Ui + (i / 4) * 62.f * Ui;
+		const std::string& Id = P.Worn[static_cast<size_t>(i)];
+		const velorne::ItemDef* D = Id.empty() ? nullptr : velorne::FindItem(Id);
+		const bool bHover = Mx >= Bx && Mx <= Bx + 140.f * Ui && My >= By && My <= By + 54.f * Ui;
+		Panel(Bx, By, 140.f * Ui, 54.f * Ui, bHover ? 0.95f : 0.7f);
+		Txt(U(velorne::SlotName(static_cast<velorne::Slot>(i + 1))), Bx + 8.f * Ui, By + 4.f * Ui, GoldDim, 0.8f);
+		Txt(D ? U(D->Name) : FString(TEXT("vide")), Bx + 8.f * Ui, By + 26.f * Ui, D ? Mist : GoldDim, 0.9f);
+		if (D && bHover) { Tip = U(D->Name) + TEXT(" : ") + Stats(*D); if (bClick && P.Unequip(static_cast<velorne::Slot>(i + 1))) H->RefreshEquipment(); }
 	}
-	Txt(TEXT("Sac"), X, Ry + 170.f * Ui, Gold, 1.f);
-	for (int32 i = 0; i < 24; ++i)
+	// arme et magie réelles, et bonus total
+	const float Rx = X + 4.f * 150.f * Ui + 20.f * Ui;
+	Txt(FString::Printf(TEXT("Arme : %s"), C ? *C->CurrentStyleName() : TEXT("—")), Rx, Ry + 26.f * Ui, Mist, 0.95f);
+	Txt(H->Magic.IsEmpty() ? FString(TEXT("Magie : aucune")) : FString::Printf(TEXT("Magie : %s"), C ? *C->FamilyName(H->Magic) : TEXT("")), Rx, Ry + 48.f * Ui, ArcaneBlue, 0.95f);
+	const velorne::Bonus B = P.Total();
+	Txt(FString::Printf(TEXT("Bonus d'équipement : +%.0f PV, +%.1f %% dégâts, +%.1f %% magie"), B.Hp, B.PhysPct, B.MagPct), Rx, Ry + 70.f * Ui, GoldDim, 0.9f);
+	// sac
+	Ry += 170.f * Ui;
+	Txt(TEXT("Sac"), X, Ry, Gold, 1.f);
+	for (int32 i = 0; i < velorne::Inventory::Capacity; ++i)
 	{
-		const float Bx = X + (i % 12) * 58.f * Ui, By = Ry + 194.f * Ui + (i / 12) * 58.f * Ui;
-		Panel(Bx, By, 52.f * Ui, 52.f * Ui, 0.5f);
+		const float Bx = X + (i % 12) * 66.f * Ui, By = Ry + 26.f * Ui + (i / 12) * 60.f * Ui;
+		const velorne::Inventory::Stack& St = P.Bag[static_cast<size_t>(i)];
+		const bool bHover = Mx >= Bx && Mx <= Bx + 60.f * Ui && My >= By && My <= By + 54.f * Ui;
+		Panel(Bx, By, 60.f * Ui, 54.f * Ui, bHover ? 0.95f : 0.55f);
+		if (St.N <= 0) continue;
+		const velorne::ItemDef* D = velorne::FindItem(St.Id);
+		if (!D) continue;
+		const FString Nm = U(D->Name);
+		Txt(Nm.Left(8), Bx + 4.f * Ui, By + 6.f * Ui, Mist, 0.75f);
+		if (St.N > 1) Txt(FString::Printf(TEXT("x%d"), St.N), Bx + 4.f * Ui, By + 32.f * Ui, Gold, 0.85f);
+		if (bHover) { Tip = Nm + TEXT(" : ") + Stats(*D) + FString::Printf(TEXT("  ·  valeur %d or"), D->Value); if (bClick && P.Equip(i)) H->RefreshEquipment(); }
 	}
+	if (!Tip.IsEmpty()) Txt(Tip, X, Ry + 26.f * Ui + 3.f * 60.f * Ui + 8.f * Ui, FLinearColor(1.f, 0.95f, 0.65f), 1.f);
+	Txt(TEXT("Objets et valeurs provisoires, à valider par le créateur."), X, Ry + 26.f * Ui + 3.f * 60.f * Ui + 34.f * Ui, GoldDim, 0.8f);
 }
 
 void AVelorneHUD::ScreenMagic(AVelorneCharacter* H, UVelorneCombatSubsystem* C, float X, float Y, float W)
@@ -550,11 +575,40 @@ void AVelorneHUD::ScreenSocial(AVelorneCharacter* H, float X, float Y, float W)
 		TEXT("Aucun raid : même raison. Ce panneau montrera les groupes du raid, les rôles et les marqueurs."),
 		TEXT("Aucune guilde : même raison. Ce panneau montrera le registre, les rangs et le canal de guilde."),
 		TEXT(""),
-		TEXT("Aucun échange en cours : il faut un autre joueur et un système d'objets. Ce panneau montrera les deux offres et la double confirmation."),
-		TEXT("Aucun marchand programmé : l'économie (prix, monnaie, stocks) n'existe pas encore. Rien n'est affiché de fictif.")};
+		TEXT("Aucun échange en cours : il faut un autre joueur (serveur). Le sac et l'équipement, eux, fonctionnent (onglet Inventaire)."),
+		TEXT("")};
 	const float Bw = (W - 5.f * 8.f * Ui) / 6.f;
 	for (int32 i = 0; i < 6; ++i) if (Button(Names[i], X + i * (Bw + 8.f * Ui), Y + 40.f * Ui, Bw, 30.f * Ui, SocialTab == i)) SocialTab = i;
 	float Ry = Y + 90.f * Ui;
+	if (SocialTab == 5)
+	{
+		velorne::Inventory& P = H->Pack;
+		int& Gld = H->GetHeroStateMutable().Gold;
+		Txt(FString::Printf(TEXT("Marchand de démonstration (emplacement des vrais marchands à valider)   ·   Or : %d"), Gld), X, Ry, GoldDim, 0.95f);
+		Ry += 28.f * Ui;
+		Txt(TEXT("Acheter"), X, Ry, Gold, 1.1f, true); Txt(TEXT("Vendre (40 % de la valeur)"), X + W * 0.5f, Ry, Gold, 1.1f, true);
+		float Ay = Ry + 30.f * Ui;
+		for (const std::string& Id : H->Shop.Stock)
+		{
+			const velorne::ItemDef* D = velorne::FindItem(Id);
+			if (!D) continue;
+			Txt(FString::Printf(TEXT("%s  —  %d or"), UTF8_TO_TCHAR(D->Name.c_str()), D->Value), X, Ay + 4.f * Ui, Mist, 0.9f);
+			if (Button(TEXT("Acheter"), X + W * 0.36f, Ay, 90.f * Ui, 24.f * Ui)) { if (H->Shop.Buy(P, Gld, Id, 1)) H->RefreshEquipment(); else H->AddMessage(TEXT("Achat impossible (or ou place insuffisants)"), 2.f); }
+			Ay += 28.f * Ui;
+		}
+		float Sy = Ry + 30.f * Ui;
+		for (const velorne::Inventory::Stack& St : P.Bag)
+		{
+			if (St.N <= 0) continue;
+			const velorne::ItemDef* D = velorne::FindItem(St.Id);
+			if (!D) continue;
+			Txt(FString::Printf(TEXT("%s x%d  —  %d or"), UTF8_TO_TCHAR(D->Name.c_str()), St.N, velorne::Merchant::SellPrice(*D, 1)), X + W * 0.5f, Sy + 4.f * Ui, Mist, 0.9f);
+			if (Button(TEXT("Vendre 1"), X + W * 0.5f + W * 0.36f, Sy, 90.f * Ui, 24.f * Ui)) { velorne::Merchant::Sell(P, Gld, St.Id, 1); break; }
+			Sy += 28.f * Ui;
+			if (Sy > Canvas->ClipY - 120.f * Ui) break;
+		}
+		return;
+	}
 	if (SocialTab != 3) { Txt(Info[SocialTab], X, Ry, Mist, 1.f); return; }
 	// chat : seul le journal des messages du jeu est réel (aucun autre joueur)
 	Txt(TEXT("Journal des messages du jeu (aucun autre joueur connecté)"), X, Ry, GoldDim, 0.95f);

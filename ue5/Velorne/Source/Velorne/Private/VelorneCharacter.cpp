@@ -89,6 +89,7 @@ void AVelorneCharacter::BeginPlay()
 	}
 	Hero.ApplyProgression(true);   // 600 PV, 100 d'endurance, 100 de mana, 100 de lévitation au niveau 1
 	SyncProgression();
+	for (const velorne::ItemDef& D : velorne::Catalogue()) Shop.Stock.push_back(D.Id);   // marchand de démonstration : tout le catalogue provisoire
 	LoadMagicSystems();
 	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
 	// arènes et camp d'essai (prototype d'avant le monde) : seulement sans monde chargé. Dans le monde, ils apparaissaient
@@ -700,6 +701,11 @@ void AVelorneCharacter::Reward(int32 Xp, int32 Gold)
 	Hero.Reward(Xp, Gold);
 	if (Xp > 0) Summons.OnEnemyKilled();   // +15 d'énergie par ennemi vaincu
 	AddMessage(FString::Printf(TEXT("+%d XP, +%d or"), Xp, Gold), 2.5f);
+	if (Xp > 0)   // butin provisoire : 30 % une peau, 15 % du minerai (taux à valider)
+	{
+		if (FMath::FRand() < 0.30f && Pack.Add("peau_bete", 1)) AddMessage(TEXT("+1 Peau de bête"), 2.5f);
+		if (FMath::FRand() < 0.15f && Pack.Add("minerai_fer", 1)) AddMessage(TEXT("+1 Minerai de fer"), 2.5f);
+	}
 	AnnounceLevels(Hero.Level() - Before);
 }
 
@@ -969,7 +975,7 @@ void AVelorneCharacter::VelorneCampEssai()
 void AVelorneCharacter::VelorneNiveau(int32 NewLevel)
 {
 	Hero.Prog.Level = FMath::Clamp(NewLevel, 1, static_cast<int32>(velorne::Progression::MaxLevel)); Hero.Prog.XpInLevel = 0;
-	Hero.ApplyProgression(false); SyncProgression(); RefreshAerialProfile();
+	RefreshEquipment(); RefreshAerialProfile();
 	AddMessage(FString::Printf(TEXT("[dev] Niveau %d (profil aérien : %s)"), Hero.Level(), *AerialProfileName()), 4.f);
 }
 
@@ -1099,6 +1105,7 @@ bool AVelorneCharacter::SaveGame()
 	S.Extra.Set("magie", std::string(TCHAR_TO_UTF8(*Magic))); S.Extra.Set("magie_rang", MagicTier); S.Extra.Set("spin_pity", SpinsSinceEpic);
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) S.Extra.Set("arsenal", C->GetArsenal()->Save());
 	if (bNyx) S.Extra.Set("nyx", Nyx.Save());
+	S.Extra.Set("objets", Pack.ToJson());
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -1122,7 +1129,9 @@ bool AVelorneCharacter::LoadGame()
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->EquipStyle(UTF8_TO_TCHAR(S.Style.c_str())); SyncProgression(); C->SetMana(static_cast<float>(S.Mp)); }
 	SelectedSlot = FMath::Clamp(S.SelectedSpell, 1, 10);
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) { C->GetArsenal()->LoadSave(S.Extra.Get("arsenal")); ConfigureDefense(); }
-	Nyx.LoadSave(S.Extra.Get("nyx"));   // ancienne sauvegarde : 0 Pierre, rien en attente
+	Nyx.LoadSave(S.Extra.Get("nyx"));
+	Pack.FromJson(S.Extra.Get("objets"));   // ancienne sauvegarde : sac vide
+	RefreshEquipment();   // ancienne sauvegarde : 0 Pierre, rien en attente
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
 	if (Monde && S.Extra.Has("monde")) Monde->LoadSystems(S.Extra.Get("monde"));
@@ -1144,6 +1153,7 @@ void AVelorneCharacter::NewGame()
 {
 	IFileManager::Get().Delete(*SavePath());
 	Hero = velorne::HeroState();
+	Pack = velorne::Inventory();   // nouvelle partie : sac et équipement vides
 	Hero.ApplyProgression(true);
 	SyncProgression();
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->SetMana(C->GetMaxMana()); if (C->GetArsenal()) C->GetArsenal()->LoadSave(velorne::Json::MakeObject()); }
@@ -1176,8 +1186,7 @@ bool AVelorneCharacter::DialogOpen() const
 bool AVelorneCharacter::InvestAttribute(int32 A)
 {
 	if (A < 0 || A > 4 || !Hero.Prog.Invest(static_cast<velorne::Attr>(A))) return false;
-	Hero.ApplyProgression(false);
-	SyncProgression();
+	RefreshEquipment();
 	return true;
 }
 
@@ -1250,13 +1259,20 @@ void AVelorneCharacter::AttributesKey(const FInputActionValue&) { OpenAttributes
 void AVelorneCharacter::SyncProgression()
 {
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
-		C->ApplyProgression(Hero.Prog.PhysBonus(), Hero.Prog.MagBonus(), Hero.Prog.MaxMana());
+		C->ApplyProgression(Hero.Prog.PhysBonus() + Pack.Total().PhysPct / 100.0, Hero.Prog.MagBonus() + Pack.Total().MagPct / 100.0, Hero.Prog.MaxMana());
+}
+
+void AVelorneCharacter::RefreshEquipment()
+{
+	Hero.ApplyProgression(false);
+	Hero.Health.Max += Pack.Total().Hp;   // bonus de vie de l'équipement
+	SyncProgression();
 }
 
 void AVelorneCharacter::AnnounceLevels(int32 Gained)
 {
 	if (Gained <= 0) return;
-	Hero.ApplyProgression(false);
+	RefreshEquipment();
 	AddMessage(FString::Printf(TEXT("Niveau %d ! +%d point%s d'attribut (touche I)"), Hero.Level(), Gained, Gained > 1 ? TEXT("s") : TEXT("")), 5.f);
 }
 
@@ -1281,7 +1297,7 @@ void AVelorneCharacter::OpenAttributes()
 			{
 				const FString Prev(UTF8_TO_TCHAR(Hero.Prog.Preview(At).c_str()));
 				N->ShowDialog(TEXT("Personnage — aperçu"), Prev, {
-					FOpt(TEXT("Confirmer (1 point)"), [this, At]() { if (Hero.Prog.Invest(At)) { Hero.ApplyProgression(false); SyncProgression(); } OpenAttributes(); }),
+					FOpt(TEXT("Confirmer (1 point)"), [this, At]() { if (Hero.Prog.Invest(At)) { RefreshEquipment(); } OpenAttributes(); }),
 					FOpt(TEXT("Retour"), [this]() { OpenAttributes(); })});
 			}));
 		}

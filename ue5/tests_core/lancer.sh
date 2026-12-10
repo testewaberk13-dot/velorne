@@ -35,3 +35,4 @@ g++ -std=c++17 -O1 -Wall -Wextra -Wshadow -o test_arsenal_stress test_arsenal_st
 g++ $F -o test_nyx test_nyx.cpp $C/VelorneNyx.cpp $C/VelorneJson.cpp && ./test_nyx
 g++ $F -o test_aerien test_aerien.cpp $C/VelorneAerial.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_aerien
 g++ $F -o test_air_combat test_air_combat.cpp $C/VelorneTrajectory.cpp $C/VelorneAirEnemy.cpp $C/VelorneAirBoss.cpp $C/VelorneBoss.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_air_combat
+g++ $F -o test_objets test_objets.cpp $C/VelorneItems.cpp $C/VelorneJson.cpp && ./test_objets

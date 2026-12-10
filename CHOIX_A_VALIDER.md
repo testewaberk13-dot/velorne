@@ -1,4 +1,4 @@
-# CHOIX À VALIDER — décisions prises par Claude sans consigne explicite
+﻿# CHOIX À VALIDER — décisions prises par Claude sans consigne explicite
 
 Chaque ligne : choix fait, raison, où le changer. Rien ici n'est validé tant que le créateur ne l'a pas dit.
 
@@ -342,6 +342,11 @@ Sources : dossiers du créateur « Système de combat aérien » V1.0 (propositi
 ## 183 — Interfaces : lots 2 à 4, écrans plein cadre (10/12/2026)
 - **Fait (programmé, NON compilé, NON testé)** : écrans dans le HUD, ouverts par Échap (menu), C (personnage), U (inventaire), F3 (magies), K (quêtes), F4 (social), F10 (paramètres) ; onglets au clavier (PageHaut/PageBas), à la manette (L1/R1, Options, Rond) et à la souris. Un écran ouvert bloque les actions du héros (`bUiOpen`).
 - **Personnage** : niveau, XP, points d'attribut (+1 par clic, via la vraie progression), points de compétence séparés (aucun accordé), statistiques dérivées réelles. **Magies** : famille, palier, 10 raccourcis, recharges. **Quêtes** : journal de Brumeval. **Paramètres** : taille de l'interface, du texte, opacité (session seulement). **Menu** : reprendre, sauvegarder, charger, nouvelle partie, quitter, aperçu de création.
-- **Volontairement vides (aucune donnée fictive, règle du dossier)** : inventaire, équipement hors arme/magie, marchands, échanges, groupe, raid, guilde, chat entre joueurs : les systèmes (objets, économie, serveur) n'existent pas ; chaque écran le dit.
+- **Volontairement vides (aucune donnée fictive, règle du dossier)** : échanges, groupe, raid, guilde, chat entre joueurs (il faut un serveur). Inventaire, équipement et marchand : voir l'entrée 184, ils sont maintenant réels.
 - **Non fait** : création de personnage réellement reliée (race, apparence, nom), sélection de personnage, remappage des touches, sauvegarde des réglages, transitions animées, vibrations manette.
 - **À valider** : noms d'affichage des compétences ; touches d'ouverture ; rythme des points de compétence.
+
+## 184 — Objets, inventaire, équipement, or et marchand (10/12/2026)
+- **Fait** : `Core/VelorneItems` (piles, 36 cases, 8 emplacements d'équipement, bonus PV / % dégâts / % magie, achat et vente, sauvegarde `objets`), test `test_objets` (19 vérifications **réussies** sous Linux). Branché au héros (bonus appliqués, sauvegarde, nouvelle partie), aux écrans Inventaire (clic : équiper / retirer) et Social > Marchands (acheter / vendre). **Pas compilé sous Unreal, pas testé en jeu.**
+- **À valider (provisoire, proposé par moi)** : le catalogue (10 objets : minerai de fer, peau de bête, 5 pièces de cuir, anneau de force, amulette arcanique, cape de voyageur), leurs valeurs et bonus ; la revente à 40 % ; le butin (30 % peau de bête, 15 % minerai de fer par ennemi) ; la capacité du sac (36) ; l'emplacement et le stock des vrais marchands (aujourd'hui un marchand de démonstration accessible depuis l'écran Social).
+- **Pas fait** : consommables (potions), armes et armures en tant qu'objets (l'arme reste gérée par l'arsenal), rareté, artisanat, compagnons.

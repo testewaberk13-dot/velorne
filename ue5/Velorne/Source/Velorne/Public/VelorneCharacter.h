@@ -11,6 +11,7 @@
 #include "VelorneArsenal.h"
 #include "VelorneAerial.h"
 #include "VelorneNyx.h"
+#include "VelorneItems.h"
 #include "VelorneCharacter.generated.h"
 
 class UCameraComponent;
@@ -181,6 +182,12 @@ public:
 
 	/** Vrai tant qu'un écran plein cadre du HUD est ouvert (fiche, menu…) : le héros n'agit plus. */
 	bool bUiOpen = false;
+
+	/** Sac et équipement du héros ; marchand (catalogue provisoire, à valider). L'or est celui du héros (GetHeroState().Gold). */
+	velorne::Inventory Pack;
+	velorne::Merchant Shop;
+	/** Recalcule vie maximale et bonus d'équipement après un changement d'équipement, de niveau ou d'attribut. */
+	void RefreshEquipment();
 	/** Investit un point dans l'attribut A (0 à 4) si possible ; renvoie vrai si c'est fait. */
 	bool InvestAttribute(int32 A);
 	/** Entrée de déplacement redirigée vers le bateau (poussée, gouvernail). */
