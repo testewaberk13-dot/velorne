@@ -10,5 +10,5 @@ if not exist "%UE%\Engine\Binaries\Win64\UnrealEditor.exe" (
   echo Unreal Engine 5.0 introuvable dans "%UE%".
   pause & exit /b 1
 )
-echo Lancement du jeu (fenetre 1280x720)... Si ca plante, le journal est dans Saved\Logs\Velorne.log
-"%UE%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJET%" -game -windowed -ResX=1280 -ResY=720 -dx11 -nosplash -log
+echo Lancement du jeu en Direct3D 12 (fenetre 1280x720)... Si ca plante, le journal est dans Saved\Logs\Velorne.log
+"%UE%\Engine\Binaries\Win64\UnrealEditor.exe" "%PROJET%" -game -windowed -ResX=1280 -ResY=720 -dx12 -nosplash -log
