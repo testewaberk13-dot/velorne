@@ -6,6 +6,7 @@
 
 #include "CoreMinimal.h"
 #include "GameFramework/HUD.h"
+#include "Engine/Texture2D.h"
 #include "VelorneHUD.generated.h"
 
 UCLASS()
@@ -36,6 +37,15 @@ private:
 	void Txt(const FString& S, float X, float Y, const FLinearColor& Color, float Scale = 1.f, bool bMedium = false);
 	float TextW(const FString& S, float Scale = 1.f, bool bMedium = false);
 	void Badge(const FString& Key, float X, float Y, float Size);
+	void DrawCompass(class AVelorneCharacter* H);
+	void DrawTracker(class AVelorneCharacter* H);
+	void DrawShortcuts(class AVelorneCharacter* H);
+	void Corners(float X, float Y, float W, float H);
+	/** Icône PNG du dossier Interface/ (provisoire, générée par Outils/generer_icones.py), chargée une fois ; nullptr si absente. */
+	UTexture2D* Icon(const FString& Name);
+	void Pic(const FString& Name, float X, float Y, float W, float H, const FLinearColor& Tint = FLinearColor::White);
+	UPROPERTY() TMap<FString, UTexture2D*> Icons;
+	TSet<FString> MissingIcons;
 
 	// écrans plein cadre (lots 2 à 4)
 	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation };
@@ -55,6 +65,7 @@ private:
 	bool bClick = false;
 	float Mx = 0.f, My = 0.f;
 
+	float PlayerFrameBottom = 0.f;
 	float Ui = 1.f;        // échelle générale (résolution × réglage)
 	float Tx = 1.f;        // échelle du texte
 	float Opacity = 0.82f; // opacité des panneaux
