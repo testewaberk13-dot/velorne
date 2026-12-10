@@ -24,3 +24,7 @@ test_arsenal_stress
 test_nyx
 test_aerien
 test_air_combat
+test_camp
+test_objets
+test_races
+test_touches
