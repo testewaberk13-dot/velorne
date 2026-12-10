@@ -1170,7 +1170,15 @@ void AVelorneCharacter::DescendOff(const FInputActionValue&) { bDescendHeld = fa
 bool AVelorneCharacter::DialogOpen() const
 {
 	const UVelorneNarrativeSubsystem* S = GetGameInstance() ? GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>() : nullptr;
-	return S && S->IsDialogOpen();
+	return bUiOpen || (S && S->IsDialogOpen());   // un écran du HUD ouvert bloque aussi les actions du héros
+}
+
+bool AVelorneCharacter::InvestAttribute(int32 A)
+{
+	if (A < 0 || A > 4 || !Hero.Prog.Invest(static_cast<velorne::Attr>(A))) return false;
+	Hero.ApplyProgression(false);
+	SyncProgression();
+	return true;
 }
 
 void AVelorneCharacter::PlaceAtStart()

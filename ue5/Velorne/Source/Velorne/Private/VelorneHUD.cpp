@@ -14,6 +14,8 @@
 #include "VelorneNpc.h"
 #include "EngineUtils.h"
 #include "HAL/IConsoleManager.h"
+#include "GameFramework/PlayerController.h"
+#include "InputCoreTypes.h"
 
 namespace
 {
@@ -359,6 +361,265 @@ void AVelorneHUD::DrawDeath(AVelorneCharacter* H)
 	Txt(Sub, (Canvas->ClipX - TextW(Sub, 1.2f)) * 0.5f, Y + 52.f * Ui, Mist, 1.2f);
 }
 
+// ─────────────────────────── Écrans plein cadre (lots 2 à 4) ───────────────────────────
+// Règle du dossier : aucune donnée fictive. Là où un système n'existe pas encore (objets, économie, serveur), l'écran le dit.
+
+bool AVelorneHUD::Button(const FString& Label, float X, float Y, float W, float H, bool bActive)
+{
+	const bool bHover = Mx >= X && Mx <= X + W && My >= Y && My <= Y + H;
+	DrawRect(bActive ? FLinearColor(0.20f, 0.15f, 0.06f, 0.95f) : FLinearColor(Ink.R, Ink.G, Ink.B, bHover ? 0.98f : 0.85f), X, Y, W, H);
+	Frame(X, Y, W, H, (bActive || bHover) ? Gold : GoldDim, FMath::Max(1.f, Ui));
+	Txt(Label, X + (W - TextW(Label, 0.95f)) * 0.5f, Y + (H - 14.f * Tx) * 0.5f, bActive ? Gold : Mist, 0.95f);
+	return bClick && bHover;
+}
+
+void AVelorneHUD::OpenScreen(AVelorneCharacter* H, EScreen S)
+{
+	APlayerController* PC = GetOwningPlayerController();
+	if (S == Screen) S = EScreen::None;   // même touche : fermeture
+	Screen = S;
+	H->bUiOpen = S != EScreen::None;
+	if (PC)
+	{
+		PC->bShowMouseCursor = H->bUiOpen;
+		if (H->bUiOpen) { PC->SetInputMode(FInputModeGameAndUI()); } else { PC->SetInputMode(FInputModeGameOnly()); }
+	}
+}
+
+void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
+{
+	APlayerController* PC = GetOwningPlayerController();
+	if (!PC) return;
+	// ouverture par touches ; les manettes utilisent Options (menu), L1/R1 (onglets)
+	struct FKeyScreen { FKey Key; EScreen S; };
+	static const FKeyScreen Keys[] = {
+		{EKeys::Escape, EScreen::Menu}, {EKeys::Gamepad_Special_Right, EScreen::Menu},
+		{EKeys::C, EScreen::Sheet}, {EKeys::U, EScreen::Inventory}, {EKeys::F3, EScreen::Magic},
+		{EKeys::F4, EScreen::Social}, {EKeys::F10, EScreen::Settings}};
+	if ((PC->WasInputKeyJustPressed(EKeys::Escape) || PC->WasInputKeyJustPressed(EKeys::Gamepad_Special_Right)) && Screen != EScreen::None && Screen != EScreen::Menu) { OpenScreen(H, Screen); return; }   // Échap ferme l'écran ouvert
+	if (!H->GetHeroState().Dead())
+		for (const FKeyScreen& K : Keys) if (PC->WasInputKeyJustPressed(K.Key)) { OpenScreen(H, K.S); break; }
+	if (PC->WasInputKeyJustPressed(EKeys::K)) { OpenScreen(H, EScreen::Quests); }
+	if (Screen == EScreen::None) return;
+	// onglets au clavier/manette
+	static const EScreen Order[] = {EScreen::Sheet, EScreen::Inventory, EScreen::Magic, EScreen::Quests, EScreen::Social, EScreen::Settings, EScreen::Menu};
+	int32 Cur = 0; for (int32 i = 0; i < UE_ARRAY_COUNT(Order); ++i) if (Order[i] == Screen) Cur = i;
+	if (PC->WasInputKeyJustPressed(EKeys::PageDown) || PC->WasInputKeyJustPressed(EKeys::Gamepad_RightShoulder)) { Screen = Order[(Cur + 1) % UE_ARRAY_COUNT(Order)]; }
+	if (PC->WasInputKeyJustPressed(EKeys::PageUp) || PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftShoulder)) { Screen = Order[(Cur + UE_ARRAY_COUNT(Order) - 1) % UE_ARRAY_COUNT(Order)]; }
+	if (PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right)) { OpenScreen(H, Screen); return; }   // Rond : fermer
+	PC->GetMousePosition(Mx, My);
+	bClick = PC->WasInputKeyJustPressed(EKeys::LeftMouseButton) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom);
+
+	DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.62f), 0.f, 0.f, Canvas->ClipX, Canvas->ClipY);
+	const float W = FMath::Min(Canvas->ClipX - 60.f * Ui, 1180.f * Ui), Hh = Canvas->ClipY - 80.f * Ui;
+	const float X = (Canvas->ClipX - W) * 0.5f, Y = 40.f * Ui;
+	Panel(X, Y, W, Hh, 0.94f);
+	struct FTab { const TCHAR* Name; EScreen S; };
+	static const FTab Tabs[] = {{TEXT("Personnage"), EScreen::Sheet}, {TEXT("Inventaire"), EScreen::Inventory}, {TEXT("Magies"), EScreen::Magic}, {TEXT("Quêtes"), EScreen::Quests},
+		{TEXT("Social"), EScreen::Social}, {TEXT("Paramètres"), EScreen::Settings}, {TEXT("Menu"), EScreen::Menu}};
+	const float Tw = (W - 24.f * Ui) / UE_ARRAY_COUNT(Tabs);
+	EScreen Next = Screen;
+	for (int32 i = 0; i < UE_ARRAY_COUNT(Tabs); ++i)
+		if (Button(Tabs[i].Name, X + 12.f * Ui + i * Tw, Y + 10.f * Ui, Tw - 6.f * Ui, 30.f * Ui, Screen == Tabs[i].S || (Screen == EScreen::Creation && Tabs[i].S == EScreen::Menu))) Next = Tabs[i].S;
+	DrawRect(GoldDim, X + 12.f * Ui, Y + 48.f * Ui, W - 24.f * Ui, 1.f);
+	const float Cx = X + 24.f * Ui, Cy = Y + 62.f * Ui, Cw = W - 48.f * Ui;
+	switch (Screen)
+	{
+	case EScreen::Sheet: ScreenSheet(H, Cx, Cy, Cw); break;
+	case EScreen::Inventory: ScreenInventory(H, C, Cx, Cy, Cw); break;
+	case EScreen::Magic: ScreenMagic(H, C, Cx, Cy, Cw); break;
+	case EScreen::Quests: ScreenQuests(H, Cx, Cy, Cw); break;
+	case EScreen::Social: ScreenSocial(H, Cx, Cy, Cw); break;
+	case EScreen::Settings: ScreenSettings(Cx, Cy, Cw); break;
+	case EScreen::Menu: ScreenMenu(H, Cx, Cy, Cw); break;
+	case EScreen::Creation: ScreenCreation(Cx, Cy, Cw); break;
+	default: break;
+	}
+	Txt(TEXT("Échap ou touche de l'écran : fermer   ·   PageHaut/PageBas ou L1/R1 : changer d'onglet   ·   clic ou Croix : choisir"), X + 16.f * Ui, Y + Hh - 22.f * Ui, GoldDim, 0.8f);
+	if (Next != Screen) Screen = Next;
+}
+
+void AVelorneHUD::ScreenSheet(AVelorneCharacter* H, float X, float Y, float W)
+{
+	velorne::Progression& P = H->GetHeroStateMutable().Prog;
+	Txt(FString::Printf(TEXT("Niveau %d / %d"), P.Level, velorne::Progression::MaxLevel), X, Y, Gold, 1.6f, true);
+	const double Need = static_cast<double>(velorne::Progression::XpToNext(P.Level));
+	Bar(X, Y + 34.f * Ui, 420.f * Ui, 16.f * Ui, Need > 0.0 ? static_cast<float>(static_cast<double>(P.XpInLevel) / Need) : 1.f, Gold, FString::Printf(TEXT("XP %lld / %.0f"), P.XpInLevel, Need));
+	Txt(FString::Printf(TEXT("Points d'attribut : %d"), P.AttrPoints), X, Y + 62.f * Ui, P.AttrPoints > 0 ? Gold : Mist, 1.1f);
+	Txt(FString::Printf(TEXT("Points de compétence : %d  (aucun n'est encore accordé : rythme à définir)"), P.SkillPoints), X, Y + 84.f * Ui, GoldDim, 0.95f);
+	const TCHAR* Names[5] = {TEXT("Force"), TEXT("Magie"), TEXT("Intelligence"), TEXT("Vitalité"), TEXT("Agilité")};
+	float Ry = Y + 126.f * Ui;
+	for (int32 A = 0; A < 5; ++A)
+	{
+		const velorne::Attr At = static_cast<velorne::Attr>(A);
+		Panel(X, Ry, W * 0.62f, 52.f * Ui, 0.7f);
+		Txt(FString::Printf(TEXT("%s   %d"), Names[A], P.Value(At)), X + 14.f * Ui, Ry + 6.f * Ui, Mist, 1.1f, true);
+		Txt(FString::Printf(TEXT("%d point(s) investi(s)"), P.Invested[A]), X + 14.f * Ui, Ry + 28.f * Ui, GoldDim, 0.85f);
+		if (P.AttrPoints > 0 && P.Invested[A] < velorne::Progression::MaxInvest && Button(TEXT("+ 1"), X + W * 0.62f - 74.f * Ui, Ry + 10.f * Ui, 60.f * Ui, 32.f * Ui))
+			H->InvestAttribute(A);
+		Ry += 60.f * Ui;
+	}
+	// statistiques dérivées (réelles, calculées par la progression)
+	const float Sx = X + W * 0.66f;
+	Panel(Sx, Y + 126.f * Ui, W * 0.34f, 300.f * Ui, 0.7f);
+	float Sy = Y + 136.f * Ui;
+	auto Line = [&](const FString& S) { Txt(S, Sx + 12.f * Ui, Sy, Mist, 0.95f); Sy += 22.f * Ui; };
+	Txt(TEXT("Statistiques"), Sx + 12.f * Ui, Sy, Gold, 1.1f, true); Sy += 30.f * Ui;
+	Line(FString::Printf(TEXT("Vie maximale : %.0f"), P.MaxHp()));
+	Line(FString::Printf(TEXT("Endurance maximale : %.0f"), P.MaxStamina()));
+	Line(FString::Printf(TEXT("Mana maximal : %.0f"), P.MaxMana()));
+	Line(FString::Printf(TEXT("Lévitation maximale : %.0f"), P.MaxLevitation()));
+	Line(FString::Printf(TEXT("Dégâts physiques : +%.1f %%"), P.PhysBonus() * 100.0));
+	Line(FString::Printf(TEXT("Puissance magique : +%.1f %%"), P.MagBonus() * 100.0));
+	Line(FString::Printf(TEXT("Vitesse : +%.1f %%"), P.SpeedBonus() * 100.0));
+	Line(FString::Printf(TEXT("Coût d'esquive : −%.1f %%"), P.DodgeCostReduction() * 100.0));
+	Line(FString::Printf(TEXT("Parade : +%.1f %%"), P.ParryBonus() * 100.0));
+	Line(FString::Printf(TEXT("XP totale reçue : %lld"), P.TotalXp));
+}
+
+void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem* C, float X, float Y, float W)
+{
+	Txt(TEXT("Inventaire et équipement"), X, Y, Gold, 1.5f, true);
+	Txt(TEXT("Aucun objet réel pour l'instant : le système d'objets, de butin et d'économie n'est pas encore programmé. Rien n'est affiché de fictif."), X, Y + 32.f * Ui, GoldDim, 0.95f);
+	// équipement réel : l'arme active et la magie
+	float Ry = Y + 70.f * Ui;
+	Panel(X, Ry, W * 0.40f, 150.f * Ui, 0.7f);
+	Txt(TEXT("Équipé (réel)"), X + 12.f * Ui, Ry + 8.f * Ui, Gold, 1.1f, true);
+	Txt(FString::Printf(TEXT("Arme : %s"), C ? *C->CurrentStyleName() : TEXT("—")), X + 12.f * Ui, Ry + 40.f * Ui, Mist, 1.f);
+	if (C && C->ArsenalEquipped()) Txt(UTF8_TO_TCHAR(C->GetArsenal()->HudLine().c_str()), X + 12.f * Ui, Ry + 64.f * Ui, FLinearColor(0.75f, 0.9f, 1.f), 0.9f);
+	Txt(H->Magic.IsEmpty() ? FString(TEXT("Magie : aucune")) : FString::Printf(TEXT("Magie : %s"), C ? *C->FamilyName(H->Magic) : TEXT("")), X + 12.f * Ui, Ry + 92.f * Ui, ArcaneBlue, 1.f);
+	Txt(TEXT("Changer d'arme : T   ·   menu des armes : L"), X + 12.f * Ui, Ry + 120.f * Ui, GoldDim, 0.85f);
+	// emplacements d'équipement et grille : vides, explicitement
+	const TCHAR* Slots[] = {TEXT("Casque"), TEXT("Plastron"), TEXT("Gants"), TEXT("Jambières"), TEXT("Bottes"), TEXT("Anneau"), TEXT("Amulette"), TEXT("Cape")};
+	const float Gx = X + W * 0.44f;
+	Txt(TEXT("Emplacements (vides : système à venir)"), Gx, Ry, Gold, 1.f);
+	for (int32 i = 0; i < 8; ++i)
+	{
+		const float Bx = Gx + (i % 4) * 120.f * Ui, By = Ry + 28.f * Ui + (i / 4) * 66.f * Ui;
+		Panel(Bx, By, 110.f * Ui, 56.f * Ui, 0.6f);
+		Txt(Slots[i], Bx + 8.f * Ui, By + 18.f * Ui, GoldDim, 0.85f);
+	}
+	Txt(TEXT("Sac"), X, Ry + 170.f * Ui, Gold, 1.f);
+	for (int32 i = 0; i < 24; ++i)
+	{
+		const float Bx = X + (i % 12) * 58.f * Ui, By = Ry + 194.f * Ui + (i / 12) * 58.f * Ui;
+		Panel(Bx, By, 52.f * Ui, 52.f * Ui, 0.5f);
+	}
+}
+
+void AVelorneHUD::ScreenMagic(AVelorneCharacter* H, UVelorneCombatSubsystem* C, float X, float Y, float W)
+{
+	Txt(TEXT("Magies"), X, Y, Gold, 1.5f, true);
+	const FString Fam = H->Magic.IsEmpty() ? FString(TEXT("aucune")) : (C ? C->FamilyName(H->Magic) : H->Magic);
+	Txt(FString::Printf(TEXT("Magie active : %s   ·   palier %d"), *Fam, H->MagicTier), X, Y + 34.f * Ui, ArcaneBlue, 1.15f);
+	Txt(TEXT("Une seule magie à la fois. Les Pierres de Nyx : 10 = relance garantie épique, 50 = relance garantie légendaire (accepter ou refuser, jamais de remplacement automatique)."), X, Y + 62.f * Ui, GoldDim, 0.9f);
+	Txt(TEXT("Raccourcis des compétences (touches 1 à 0)"), X, Y + 100.f * Ui, Gold, 1.1f);
+	for (int32 i = 1; i <= 10; ++i)
+	{
+		const FString Id = H->MagicSlots.IsValidIndex(i - 1) ? H->MagicSlots[i - 1] : FString::Printf(TEXT("F%d"), i);
+		const float Cd = C ? C->GetCooldown(Id) : 0.f;
+		const float Bx = X + ((i - 1) % 5) * (W * 0.19f), By = Y + 132.f * Ui + ((i - 1) / 5) * 70.f * Ui;
+		Panel(Bx, By, W * 0.18f, 60.f * Ui, 0.7f);
+		Txt(FString::Printf(TEXT("%d  ·  %s"), i % 10, *Id), Bx + 10.f * Ui, By + 8.f * Ui, H->GetSelectedSlot() == i ? Gold : Mist, 1.f);
+		Txt(Cd > 0.f ? FString::Printf(TEXT("recharge %.1f s"), Cd) : FString(TEXT("prête")), Bx + 10.f * Ui, By + 32.f * Ui, Cd > 0.f ? FLinearColor(1.f, 0.85f, 0.5f) : GoldDim, 0.85f);
+	}
+	Txt(TEXT("Les noms d'affichage des compétences sont à valider par le créateur ; les identifiants ci-dessus sont ceux du jeu."), X, Y + 290.f * Ui, GoldDim, 0.85f);
+}
+
+void AVelorneHUD::ScreenQuests(AVelorneCharacter* H, float X, float Y, float W)
+{
+	Txt(TEXT("Quêtes et journal"), X, Y, Gold, 1.5f, true);
+	AVelorneMonde* M = H->GetMonde();
+	if (!M || !M->Life.Data.IsObject()) { Txt(TEXT("Rien à noter pour l'instant."), X, Y + 40.f * Ui, Mist, 1.f); return; }
+	float Ry = Y + 40.f * Ui;
+	bool bFirst = true;
+	for (const std::string& Ln : M->Life.Journal())
+	{
+		if (Ry > Canvas->ClipY - 130.f * Ui) { Txt(TEXT("…"), X, Ry, GoldDim, 1.f); break; }
+		Txt(UTF8_TO_TCHAR(Ln.c_str()), X, Ry, bFirst ? Gold : Mist, bFirst ? 1.15f : 0.95f);
+		Ry += bFirst ? 30.f * Ui : 20.f * Ui; bFirst = false;
+	}
+}
+
+void AVelorneHUD::ScreenSocial(AVelorneCharacter* H, float X, float Y, float W)
+{
+	Txt(TEXT("Social et échanges"), X, Y, Gold, 1.5f, true);
+	const TCHAR* Names[] = {TEXT("Groupe"), TEXT("Raid"), TEXT("Guilde"), TEXT("Chat"), TEXT("Échanges"), TEXT("Marchands")};
+	const TCHAR* Info[] = {
+		TEXT("Aucun groupe : le jeu n'a pas encore de serveur ni de joueurs en ligne. Ce panneau montrera les membres, leur vie et leur rôle."),
+		TEXT("Aucun raid : même raison. Ce panneau montrera les groupes du raid, les rôles et les marqueurs."),
+		TEXT("Aucune guilde : même raison. Ce panneau montrera le registre, les rangs et le canal de guilde."),
+		TEXT(""),
+		TEXT("Aucun échange en cours : il faut un autre joueur et un système d'objets. Ce panneau montrera les deux offres et la double confirmation."),
+		TEXT("Aucun marchand programmé : l'économie (prix, monnaie, stocks) n'existe pas encore. Rien n'est affiché de fictif.")};
+	const float Bw = (W - 5.f * 8.f * Ui) / 6.f;
+	for (int32 i = 0; i < 6; ++i) if (Button(Names[i], X + i * (Bw + 8.f * Ui), Y + 40.f * Ui, Bw, 30.f * Ui, SocialTab == i)) SocialTab = i;
+	float Ry = Y + 90.f * Ui;
+	if (SocialTab != 3) { Txt(Info[SocialTab], X, Ry, Mist, 1.f); return; }
+	// chat : seul le journal des messages du jeu est réel (aucun autre joueur)
+	Txt(TEXT("Journal des messages du jeu (aucun autre joueur connecté)"), X, Ry, GoldDim, 0.95f);
+	Ry += 28.f * Ui;
+	const TArray<TPair<FString, float>>& Ms = H->GetMessages();
+	if (Ms.Num() == 0) Txt(TEXT("Aucun message récent."), X, Ry, Mist, 1.f);
+	for (int32 i = Ms.Num() - 1; i >= 0; --i) { Txt(Ms[i].Key, X, Ry, Mist, 0.95f); Ry += 20.f * Ui; }
+}
+
+void AVelorneHUD::ScreenSettings(float X, float Y, float W)
+{
+	Txt(TEXT("Paramètres"), X, Y, Gold, 1.5f, true);
+	Txt(TEXT("Interface et accessibilité (valables pour la session ; jamais d'information critique par la seule couleur)"), X, Y + 34.f * Ui, GoldDim, 0.9f);
+	struct FRow { const TCHAR* Name; IConsoleVariable* Var; float Step, Min, Max; };
+	IConsoleVariable* Vs = IConsoleManager::Get().FindConsoleVariable(TEXT("velorne.HudEchelle"));
+	IConsoleVariable* Vt = IConsoleManager::Get().FindConsoleVariable(TEXT("velorne.HudTexte"));
+	IConsoleVariable* Vo = IConsoleManager::Get().FindConsoleVariable(TEXT("velorne.HudOpacite"));
+	const FRow Rows[] = {{TEXT("Taille de l'interface"), Vs, 0.1f, 0.6f, 2.f}, {TEXT("Taille du texte"), Vt, 0.1f, 0.7f, 2.f}, {TEXT("Opacité des panneaux"), Vo, 0.05f, 0.3f, 1.f}};
+	float Ry = Y + 80.f * Ui;
+	for (const FRow& R : Rows)
+	{
+		if (!R.Var) continue;
+		const float V = R.Var->GetFloat();
+		Txt(R.Name, X, Ry + 6.f * Ui, Mist, 1.f);
+		if (Button(TEXT("−"), X + 300.f * Ui, Ry, 40.f * Ui, 30.f * Ui)) R.Var->Set(FMath::Max(R.Min, V - R.Step), ECVF_SetByConsole);
+		Txt(FString::Printf(TEXT("%.2f"), V), X + 352.f * Ui, Ry + 6.f * Ui, Gold, 1.f);
+		if (Button(TEXT("+"), X + 420.f * Ui, Ry, 40.f * Ui, 30.f * Ui)) R.Var->Set(FMath::Min(R.Max, V + R.Step), ECVF_SetByConsole);
+		Ry += 50.f * Ui;
+	}
+	Txt(TEXT("Commandes (clavier / manette) : voir le dossier des commandes. Le remappage des touches n'est pas encore programmé."), X, Ry + 10.f * Ui, GoldDim, 0.9f);
+}
+
+void AVelorneHUD::ScreenMenu(AVelorneCharacter* H, float X, float Y, float W)
+{
+	Txt(TEXT("Menu"), X, Y, Gold, 1.5f, true);
+	const float Bw = 360.f * Ui, Bh = 40.f * Ui;
+	float Ry = Y + 50.f * Ui;
+	if (Button(TEXT("Reprendre"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); return; }
+	Ry += Bh + 10.f * Ui;
+	if (Button(TEXT("Sauvegarder (F5)"), X, Ry, Bw, Bh)) { H->SaveGame(); H->AddMessage(TEXT("Partie sauvegardée"), 3.f); }
+	Ry += Bh + 10.f * Ui;
+	if (Button(TEXT("Charger la sauvegarde (F9)"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); H->LoadGame(); return; }
+	Ry += Bh + 10.f * Ui;
+	if (Button(TEXT("Nouvelle partie (F8)"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); H->NewGame(); return; }
+	Ry += Bh + 10.f * Ui;
+	if (Button(TEXT("Création du personnage (aperçu)"), X, Ry, Bw, Bh)) { Screen = EScreen::Creation; return; }
+	Ry += Bh + 10.f * Ui;
+	if (Button(TEXT("Quitter le jeu"), X, Ry, Bw, Bh)) { if (APlayerController* PC = GetOwningPlayerController()) PC->ConsoleCommand(TEXT("quit")); }
+	Txt(TEXT("Sélection de personnage : une seule sauvegarde pour l'instant (pas de comptes ni de serveur)."), X, Ry + Bh + 20.f * Ui, GoldDim, 0.9f);
+}
+
+void AVelorneHUD::ScreenCreation(float X, float Y, float W)
+{
+	Txt(TEXT("Création du personnage (aperçu)"), X, Y, Gold, 1.5f, true);
+	Txt(TEXT("Cinq races : Humain, Elfe, Orc, Homme-lézard, Demi-démon. Cinq attributs : Force, Magie, Intelligence, Vitalité, Agilité. Niveau maximal 200."), X, Y + 34.f * Ui, Mist, 0.95f);
+	const TCHAR* Races[] = {TEXT("Humain"), TEXT("Elfe"), TEXT("Orc"), TEXT("Homme-lézard"), TEXT("Demi-démon")};
+	for (int32 i = 0; i < 5; ++i)
+	{
+		Panel(X + i * (W / 5.f), Y + 80.f * Ui, W / 5.f - 10.f * Ui, 90.f * Ui, 0.7f);
+		Txt(Races[i], X + i * (W / 5.f) + 12.f * Ui, Y + 100.f * Ui, Gold, 1.2f, true);
+	}
+	Txt(TEXT("Le choix de race, d'apparence et de nom n'est pas encore relié au jeu : ses effets et ses valeurs ne sont pas définis, donc aucun chiffre n'est affiché."), X, Y + 190.f * Ui, GoldDim, 0.95f);
+	if (Button(TEXT("Retour au menu"), X, Y + 230.f * Ui, 260.f * Ui, 38.f * Ui)) Screen = EScreen::Menu;
+}
+
 void AVelorneHUD::DrawHUD()
 {
 	Super::DrawHUD();
@@ -368,7 +629,6 @@ void AVelorneHUD::DrawHUD()
 	Tx = FMath::Clamp(CVarHudText.GetValueOnGameThread(), 0.7f, 2.f) * FMath::Clamp(Canvas->ClipY / 1080.f, 0.8f, 1.6f) * 1.15f;
 	Opacity = FMath::Clamp(CVarHudOpacity.GetValueOnGameThread(), 0.3f, 1.f);
 	if (H->bMapOpen) { DrawWorldMap(H); return; }
-	if (H->bJournalOpen) DrawJournal(H);
 	// obscurité des mines (0 à 3) : jamais totalement illisible
 	if (AVelorneMonde* Mo = H->GetMonde())
 	{
@@ -395,4 +655,5 @@ void AVelorneHUD::DrawHUD()
 	DrawPrompt(H);
 	DrawDialogue();
 	DrawDeath(H);
+	DrawScreens(H, C);
 }

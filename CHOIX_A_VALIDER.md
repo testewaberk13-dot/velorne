@@ -338,3 +338,10 @@ Sources : dossiers du créateur « Système de combat aérien » V1.0 (propositi
 - **Contradiction déjà connue (choix 178)** : le dossier répète « le vol n'est pas universel » ; le jeu garde `vol_universel = true` tant que le créateur n'a pas tranché. Le HUD n'affiche l'énergie de vol qu'en vol ou quand elle n'est pas pleine.
 - **À valider** : noms affichés des compétences (identifiants provisoires dans la barre), disposition exacte, présence de la minicarte carrée ou ronde.
 - **Ordre prévu** : lot 2 (fiche personnage, carte, quêtes, magies, paramètres), lot 3 (menu, sélection, création), lot 4 (inventaire, équipement, marchands, échanges, groupe, raid, guilde, chat : écrans avec données de démonstration, les systèmes n'existent pas encore).
+
+## 183 — Interfaces : lots 2 à 4, écrans plein cadre (10/12/2026)
+- **Fait (programmé, NON compilé, NON testé)** : écrans dans le HUD, ouverts par Échap (menu), C (personnage), U (inventaire), F3 (magies), K (quêtes), F4 (social), F10 (paramètres) ; onglets au clavier (PageHaut/PageBas), à la manette (L1/R1, Options, Rond) et à la souris. Un écran ouvert bloque les actions du héros (`bUiOpen`).
+- **Personnage** : niveau, XP, points d'attribut (+1 par clic, via la vraie progression), points de compétence séparés (aucun accordé), statistiques dérivées réelles. **Magies** : famille, palier, 10 raccourcis, recharges. **Quêtes** : journal de Brumeval. **Paramètres** : taille de l'interface, du texte, opacité (session seulement). **Menu** : reprendre, sauvegarder, charger, nouvelle partie, quitter, aperçu de création.
+- **Volontairement vides (aucune donnée fictive, règle du dossier)** : inventaire, équipement hors arme/magie, marchands, échanges, groupe, raid, guilde, chat entre joueurs : les systèmes (objets, économie, serveur) n'existent pas ; chaque écran le dit.
+- **Non fait** : création de personnage réellement reliée (race, apparence, nom), sélection de personnage, remappage des touches, sauvegarde des réglages, transitions animées, vibrations manette.
+- **À valider** : noms d'affichage des compétences ; touches d'ouverture ; rythme des points de compétence.

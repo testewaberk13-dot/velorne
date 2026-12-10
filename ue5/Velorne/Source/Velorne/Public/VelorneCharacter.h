@@ -178,6 +178,11 @@ public:
 	bool bMapOpen = false;
 	/** Journal de Brumeval (touche K ; J est le grappin). */
 	bool bJournalOpen = false;
+
+	/** Vrai tant qu'un écran plein cadre du HUD est ouvert (fiche, menu…) : le héros n'agit plus. */
+	bool bUiOpen = false;
+	/** Investit un point dans l'attribut A (0 à 4) si possible ; renvoie vrai si c'est fait. */
+	bool InvestAttribute(int32 A);
 	/** Entrée de déplacement redirigée vers le bateau (poussée, gouvernail). */
 	FVector2D BoatInput = FVector2D::ZeroVector;
 	bool IsAscendHeld() const { return bAscendHeld; }

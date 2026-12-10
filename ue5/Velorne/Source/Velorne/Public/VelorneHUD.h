@@ -37,6 +37,24 @@ private:
 	float TextW(const FString& S, float Scale = 1.f, bool bMedium = false);
 	void Badge(const FString& Key, float X, float Y, float Size);
 
+	// écrans plein cadre (lots 2 à 4)
+	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation };
+	void DrawScreens(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
+	void ScreenSheet(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenInventory(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C, float X, float Y, float W);
+	void ScreenMagic(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C, float X, float Y, float W);
+	void ScreenQuests(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenSocial(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenSettings(float X, float Y, float W);
+	void ScreenMenu(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenCreation(float X, float Y, float W);
+	bool Button(const FString& Label, float X, float Y, float W, float H, bool bActive = false);
+	void OpenScreen(class AVelorneCharacter* H, EScreen S);
+	EScreen Screen = EScreen::None;
+	int32 SocialTab = 0;
+	bool bClick = false;
+	float Mx = 0.f, My = 0.f;
+
 	float Ui = 1.f;        // échelle générale (résolution × réglage)
 	float Tx = 1.f;        // échelle du texte
 	float Opacity = 0.82f; // opacité des panneaux
