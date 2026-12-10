@@ -1,6 +1,6 @@
 ﻿# Velorne - essais graphiques automatiques : lance le jeu plusieurs fois, chaque fois avec un element du monde en moins,
 # et note lesquels font planter la carte graphique. Aucune action n'est necessaire pendant les essais (ne touche pas au clavier).
-param([string]$Moteur = "")
+param([string]$Moteur = "", [string]$Serie = "")
 $ErrorActionPreference = "Continue"
 $ue = $Moteur
 if (-not $ue) {
@@ -15,7 +15,7 @@ $projet = Join-Path $racine "Velorne.uproject"
 $dossier = Join-Path $PSScriptRoot "essais"
 New-Item -ItemType Directory -Force -Path $dossier | Out-Null
 $resume = Join-Path $PSScriptRoot "resultat_essais.txt"
-"Essais graphiques du " + (Get-Date -Format "dd/MM/yyyy HH:mm") | Out-File $resume -Encoding utf8
+"Essais graphiques ($Serie) du " + (Get-Date -Format "dd/MM/yyyy HH:mm") | Out-File $resume -Encoding utf8
 
 $essais = @(
   @{ Nom = "01-normal";              Args = "";                                              Duree = 100 },
@@ -28,6 +28,15 @@ $essais = @(
   @{ Nom = "08-direct3d12";          Args = "-dx12";                                         Duree = 200 }
 )
 
+if ($Serie -eq "combat") {
+  $essais = @(
+    @{ Nom = "c1-combat-normal";            Args = "-VelorneBot";                                  Duree = 120 },
+    @{ Nom = "c2-combat-sans-village";      Args = "-VelorneBot -VelorneSans=village";             Duree = 120 },
+    @{ Nom = "c3-combat-sans-objets";       Args = "-VelorneBot -VelorneSans=kits";                Duree = 120 },
+    @{ Nom = "c4-combat-sans-village-objets"; Args = "-VelorneBot -VelorneSans=village,kits";       Duree = 120 },
+    @{ Nom = "c5-combat-direct3d12";        Args = "-VelorneBot -dx12";                            Duree = 200 }
+  )
+}
 $n = 0
 foreach ($e in $essais) {
   $n++

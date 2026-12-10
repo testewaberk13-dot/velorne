@@ -1,4 +1,6 @@
 ﻿#include "VelorneCharacter.h"
+#include "Misc/CommandLine.h"
+#include "Misc/Parse.h"
 #include "VelorneCombatSubsystem.h"
 #include "VelorneDummy.h"
 #include "VelorneBossActor.h"
@@ -97,11 +99,13 @@ void AVelorneCharacter::BeginPlay()
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
 	else PlaceAtStart();
 	AddMessage(TEXT("I : personnage (attributs) | K : journal de Brumeval | ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace maintenu monter, C descendre, Maj accélérer, C+Maj plonger, Ctrl esquive aérienne) | P : magie et Pierres de Nyx | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
+	bBot = FParse::Param(FCommandLine::Get(), TEXT("VelorneBot"));
+	if (bBot) { VelorneNiveau(20); SpawnTrainingDummies(); UE_LOG(LogTemp, Warning, TEXT("Vélorne : héros automatique (essai) : monstres et boss placés, combat sans clavier")); }
 }
 
 void AVelorneCharacter::EndPlay(const EEndPlayReason::Type Reason)
 {
-	if (!Hero.Dead()) SaveGame();   // sauvegarde à la fermeture (SaveSystem Godot)
+	if (!bBot && !Hero.Dead()) SaveGame();   // sauvegarde à la fermeture (SaveSystem Godot)
 	Super::EndPlay(Reason);
 }
 
@@ -405,6 +409,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	UpdateHero(DeltaSeconds);
 	UpdateSummons(DeltaSeconds);
 	UpdateFlight(DeltaSeconds);
+	BotStep(DeltaSeconds);
 	UpdateLock(DeltaSeconds);
 	UpdateAnimation(DeltaSeconds);
 	if (UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) Combat->Step(DeltaSeconds);
@@ -430,7 +435,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 		S->CheckPosition(GetActorLocation().X / 100.f, GetActorLocation().Y / 100.f);   // étapes « aller à »
 	}
 	AutosaveTimer += DeltaSeconds;
-	if (AutosaveTimer >= AutosaveSeconds) { AutosaveTimer = 0.f; if (!Hero.Dead()) SaveGame(); }   // sauvegarde automatique toutes les 15 s
+	if (AutosaveTimer >= AutosaveSeconds) { AutosaveTimer = 0.f; if (!bBot && !Hero.Dead()) SaveGame(); }   // sauvegarde automatique toutes les 15 s
 }
 
 float AVelorneCharacter::AimYaw() const
@@ -614,6 +619,18 @@ void AVelorneCharacter::CastSlot(int32 Slot)
 	const FVector Point = T ? T->GetActorLocation() : GetActorLocation() + FRotator(0.f, FMath::RadiansToDegrees(AimYaw()), 0.f).Vector() * 600.f;
 	const FString Refus = Combat->CastSkill(Id, GetActorLocation(), T ? T->CombatIndex : INDEX_NONE, Point, AimYaw());
 	if (!Refus.IsEmpty()) AddMessage(FString::Printf(TEXT("%s : %s"), *Id, *Refus), 2.f);
+}
+
+void AVelorneCharacter::BotStep(float Dt)
+{
+	if (!bBot || Hero.Dead()) return;
+	BotClock += Dt;
+	if (BotClock < 5.f) return;   // laisse le monde apparaître
+	BotCast -= Dt; BotHit -= Dt; BotMove -= Dt;
+	if (BotCast <= 0.f) { BotCast = 0.7f; CastSlot(FMath::RandRange(1, 10)); }
+	if (BotHit <= 0.f) { BotHit = 0.5f; DoAttack(FMath::RandBool()); }
+	if (BotMove <= 0.f) { BotMove = 1.5f; BotDir = FRotator(0.f, FMath::FRandRange(0.f, 360.f), 0.f).Vector(); }
+	AddMovementInput(BotDir, 1.f);
 }
 
 void AVelorneCharacter::FireSpell(const FInputActionValue&) { CastSlot(SelectedSlot); }

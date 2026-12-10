@@ -132,6 +132,7 @@ private:
 	void SpellSlotKey(const FInputActionValue& Value);
 	void SpellSelect(const FInputActionValue& Value);
 	void CastSlot(int32 Slot);
+	void BotStep(float Dt);   // essai automatique (-VelorneBot) : le héros se bat seul, pour tester sans clavier
 	void DoAttack(bool bHeavy);
 	float AimYaw() const;
 	AVelorneDummy* FindAimTarget(float MaxDistance) const;
@@ -253,6 +254,7 @@ private:
 	bool bHumanMesh = false;
 	bool bAiming = false;
 	float AttackCooldown = 0.f;
+	bool bBot = false; float BotClock = 0.f, BotCast = 0.f, BotHit = 0.f, BotMove = 0.f; FVector BotDir = FVector::ForwardVector;
 	int32 SpinsSinceEpic = 0;
 	uint64 SpinSeed = 0;
 
