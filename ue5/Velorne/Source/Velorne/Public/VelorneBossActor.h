@@ -26,6 +26,9 @@ public:
 	/** Nombre de coups reçus par le héros (en attendant les points de vie du héros). */
 	int32 HitsOnHero = 0;
 
+	/** Phase courante du boss (0 si le cerveau n'est pas prêt) : affichée par le HUD, jamais inventée. */
+	int32 CurrentPhase() const;
+
 protected:
 	virtual bool IsTrainingTarget() const override { return false; }
 	virtual void BeginPlay() override;

@@ -1,5 +1,7 @@
-﻿// Interface du héros (équivalent de p1_hud.gd / hud_phase1.gd) : vie, mana, endurance, arme, sort choisi, niveau, or,
-// cible verrouillée, état du vol, messages, écran de mort. Dessinée dans le code (aucun fichier .uasset).
+﻿// Interface du héros (équivalent de p1_hud.gd / hud_phase1.gd) selon le « Dossier évolutif des interfaces » v1.1 :
+// cadre du joueur, minicarte, barre de compétences, cible, boss, dialogues, invites, notifications.
+// Dessinée dans le code (aucun fichier .uasset). Réglages : velorne.HudEchelle, velorne.HudTexte, velorne.HudOpacite.
+// Règle du dossier : aucune donnée fictive. Seules les ressources et informations réelles du jeu sont affichées.
 #pragma once
 
 #include "CoreMinimal.h"
@@ -15,7 +17,27 @@ public:
 	virtual void DrawHUD() override;
 
 private:
+	// écrans plein cadre
 	void DrawWorldMap(class AVelorneCharacter* H);
 	void DrawJournal(class AVelorneCharacter* H);
+	// modules du HUD
+	void DrawPlayerFrame(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
+	void DrawMinimap(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
+	void DrawSkillBar(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
+	void DrawTarget(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
+	void DrawNotifications(class AVelorneCharacter* H);
+	void DrawPrompt(class AVelorneCharacter* H);
+	void DrawDialogue();
+	void DrawDeath(class AVelorneCharacter* H);
+	// éléments de style
 	void Bar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color, const FString& Label);
+	void Panel(float X, float Y, float W, float H, float Alpha = -1.f);
+	void Frame(float X, float Y, float W, float H, const FLinearColor& Color, float Thick = 1.f);
+	void Txt(const FString& S, float X, float Y, const FLinearColor& Color, float Scale = 1.f, bool bMedium = false);
+	float TextW(const FString& S, float Scale = 1.f, bool bMedium = false);
+	void Badge(const FString& Key, float X, float Y, float Size);
+
+	float Ui = 1.f;        // échelle générale (résolution × réglage)
+	float Tx = 1.f;        // échelle du texte
+	float Opacity = 0.82f; // opacité des panneaux
 };

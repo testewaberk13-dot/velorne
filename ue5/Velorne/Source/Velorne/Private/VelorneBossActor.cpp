@@ -201,3 +201,5 @@ double AVelorneBoss::HeroAltitude() const
 	const APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
 	return Hero ? FMath::Max(0.0, (Hero->GetActorLocation().Z - ArenaOrigin.Z) / 100.0) : 0.0;
 }
+
+int32 AVelorneBoss::CurrentPhase() const { return Brain ? Brain->Phase() : 0; }
