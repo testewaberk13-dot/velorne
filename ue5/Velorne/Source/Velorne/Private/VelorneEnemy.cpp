@@ -56,7 +56,21 @@ void AVelorneEnemy::BeginPlay()
 			if (Row->TryGetNumberField(TEXT("scale"), Scale) && Scale > 0.0) { SetActorScale3D(FVector(0.6 * Scale, 0.6 * Scale, 1.8 * Scale)); HalfHeight = 90.f * Scale; }
 		}
 	if (St.Boss) RespawnSeconds = -1.f;
-	Brain.Setup(St, EnemyProfile::ForKind(TCHAR_TO_UTF8(*(ProfileKind.IsEmpty() ? EnemyId : ProfileKind)), St.Boss), G(Home));
+	EnemyProfile Profile = EnemyProfile::ForKind(TCHAR_TO_UTF8(*(ProfileKind.IsEmpty() ? EnemyId : ProfileKind)), St.Boss);
+	// fiche de pattern (patterns_creatures.json) : forme d'attaque, télégraphie et nom du coup signature ; géométrie proposée « à valider »
+	if (!St.Boss)
+		if (UVelorneDataSubsystem* PatData = GetGameInstance() ? GetGameInstance()->GetSubsystem<UVelorneDataSubsystem>() : nullptr)
+			if (TSharedPtr<FJsonObject> PRow = PatData->FindRow(TEXT("patterns_creatures"), EnemyId))
+			{
+				CreaturePattern Pat; FString Tmp;
+				Pat.Id = St.Id;
+				if (PRow->TryGetStringField(TEXT("attaque"), Tmp)) Pat.Attack = TCHAR_TO_UTF8(*Tmp);
+				if (PRow->TryGetStringField(TEXT("forme"), Tmp)) Pat.Forme = TCHAR_TO_UTF8(*Tmp);
+				if (PRow->TryGetStringField(TEXT("rang"), Tmp)) Pat.Rank = TCHAR_TO_UTF8(*Tmp);
+				bool PatFly = false; if (PRow->TryGetBoolField(TEXT("volant"), PatFly)) Pat.Flying = PatFly;
+				Profile = ApplyPattern(Profile, Pat, St);
+			}
+	Brain.Setup(St, Profile, G(Home));
 	Brain.SafeZone = [this](const Vec2& P) { return SafeZone && SafeZone(FVector(P.X * 100.0, P.Y * 100.0, 0.0)); };
 	Brain.OnStrike = [this](const EnemyStrike& S) {
 		if (AVelorneCharacter* Hero = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0)))
@@ -168,12 +182,32 @@ void AVelorneEnemy::Tick(float DeltaSeconds)
 			const FColor C = TelegraphColor(Brain.Prof.Color);
 			const FVector Base(GetActorLocation().X, GetActorLocation().Y, GroundZ(GetActorLocation()) + 4.f);
 			const FVector Fwd(Brain.Facing.X, Brain.Facing.Y, 0.f);
-			if (Brain.Prof.Kind == "melee") DrawDebugCircle(GetWorld(), Base, Brain.RangeM * 100.f, 24, C, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
-			else if (Brain.Prof.Kind == "charge") DrawDebugBox(GetWorld(), Base + Fwd * 200.f, FVector(200.f, 45.f, 2.f), FRotationMatrix::MakeFromX(Fwd).ToQuat(), C, false, -1.f, 0, 3.f);
+			const FVector Up(0, 0, 1);
+			if (Brain.Prof.Kind == "melee")
+			{
+				const float ArcLen = Brain.RangeM * 100.f;
+				if (Brain.Prof.Centered || Brain.Prof.ArcDeg <= 0.f)
+					DrawDebugCircle(GetWorld(), Base, ArcLen, 24, C, false, -1.f, 0, 3.f, FVector(0, 1, 0), FVector(1, 0, 0), false);
+				else
+				{
+					// secteur orienté devant la créature (arc de la fiche) : deux bords et l'arc extérieur
+					const float Half = FMath::DegreesToRadians(Brain.Prof.ArcDeg * 0.5f);
+					const FVector EdgeL = Fwd.RotateAngleAxis(-FMath::RadiansToDegrees(Half), Up), EdgeR = Fwd.RotateAngleAxis(FMath::RadiansToDegrees(Half), Up);
+					DrawDebugLine(GetWorld(), Base, Base + EdgeL * ArcLen, C, false, -1.f, 0, 3.f);
+					DrawDebugLine(GetWorld(), Base, Base + EdgeR * ArcLen, C, false, -1.f, 0, 3.f);
+					FVector ArcPrev = Base + EdgeL * ArcLen;
+					for (int32 K = 1; K <= 8; ++K)
+					{
+						const FVector ArcPt = Base + Fwd.RotateAngleAxis(FMath::Lerp(-FMath::RadiansToDegrees(Half), FMath::RadiansToDegrees(Half), K / 8.f), Up) * ArcLen;
+						DrawDebugLine(GetWorld(), ArcPrev, ArcPt, C, false, -1.f, 0, 3.f); ArcPrev = ArcPt;
+					}
+				}
+			}
+			else if (Brain.Prof.Kind == "charge") { const float Len = (Brain.Prof.Reach > 0.f ? Brain.Prof.Reach : 4.f) * 100.f, Wid = (Brain.Prof.Width > 0.f ? Brain.Prof.Width : 0.9f) * 50.f; DrawDebugBox(GetWorld(), Base + Fwd * Len * 0.5f, FVector(Len * 0.5f, Wid, 2.f), FRotationMatrix::MakeFromX(Fwd).ToQuat(), C, false, -1.f, 0, 3.f); }
 			else if (Brain.Prof.Kind == "shoot") DrawDebugLine(GetWorld(), Base, Base + Fwd * Brain.RangeM * 100.f, C, false, -1.f, 0, 3.f);
 		}
 		if (Brain.St != EnemyBrain::S::Patrol)
-			DrawDebugString(GetWorld(), GetActorLocation() + FVector(0, 0, 175 + LabelOffset), UTF8_TO_TCHAR(EnemyBrain::Name(Brain.St)), nullptr, FColor(200, 200, 200), 0.f, true);
+			DrawDebugString(GetWorld(), GetActorLocation() + FVector(0, 0, 175 + LabelOffset), UTF8_TO_TCHAR(Brain.Telegraphing() && !Brain.Prof.AttackName.empty() ? Brain.Prof.AttackName.c_str() : EnemyBrain::Name(Brain.St)), nullptr, FColor(200, 200, 200), 0.f, true);
 	}
 	// projectiles et zones
 	const float Z = GetActorLocation().Z;

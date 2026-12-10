@@ -1,4 +1,4 @@
-#include "VelorneEnemyAI.h"
+﻿#include "VelorneEnemyAI.h"
 #include <algorithm>
 #include <cmath>
 
@@ -34,9 +34,42 @@ const char* EnemyBrain::Name(S s) {
 	return N[static_cast<int>(s)];
 }
 
+CreaturePattern CreaturePattern::FromRow(const Json& r) {
+	CreaturePattern p;
+	p.Id = r.Get("id").Str(); p.Name = r.Get("nom").Str(); p.Rank = r.Get("rang").Str(); p.Attack = r.Get("attaque").Str();
+	p.Forme = r.Get("forme").Str(); p.Telegraph = r.Get("telegraphie").Str(); p.Zone = r.Get("zone").Str();
+	p.Flying = r.Get("volant").Truthy();
+	return p;
+}
+
+EnemyProfile ApplyPattern(const EnemyProfile& base, const CreaturePattern& pt, const EnemyStats& st) {
+	EnemyProfile p = base;
+	if (st.Boss || pt.Forme.empty()) return p;
+	const bool elite = pt.Rank == "elite";
+	const double rm = std::max(1.0, st.AttackRange / 32.0 + 0.6);   // portée historique (m)
+	auto clampd = [](double v, double a, double b) { return std::max(a, std::min(b, v)); };
+	p.Forme = pt.Forme; p.AttackName = pt.Attack;
+	p.ArcDeg = p.Reach = p.Width = p.MarkerR = 0; p.Hits = 1; p.HitMult = 1.0; p.Centered = false;
+	const std::string keep = p.Color == "rouge" ? "rouge" : "";
+	if (pt.Forme == "arc_melee") { p.Kind = "melee"; p.Color = "jaune"; p.ArcDeg = 100; p.Reach = clampd(rm, 1.6, 3.0); }
+	else if (pt.Forme == "secteur") { p.Kind = "melee"; p.Color = "jaune"; p.ArcDeg = 70; p.Reach = clampd(rm * 1.6, 3.0, 5.0); }
+	else if (pt.Forme == "zone_centree") { p.Kind = "melee"; p.Color = "bleu"; p.Centered = true; p.Reach = clampd(rm * 1.4, 2.2, 3.5); }
+	else if (pt.Forme == "sequence") { p.Kind = "melee"; p.Color = elite ? "rouge" : "jaune"; p.ArcDeg = 90; p.Reach = clampd(rm, 1.8, 3.0); p.Hits = elite ? 3 : 2; p.HitMult = elite ? 0.55 : 0.65; }
+	else if (pt.Forme == "generique") { p.Kind = "melee"; p.Color = "jaune"; p.ArcDeg = 60; p.Reach = clampd(rm, 1.4, 3.0); }
+	else if (pt.Forme == "charge") { p.Kind = "charge"; p.Color = "bleu"; p.Reach = elite ? 5.5 : 4.5; p.Width = 1.2; }
+	else if (pt.Forme == "projectile") { p.Kind = "shoot"; p.Color = "bleu"; if (p.Keep <= 0.0 && rm > 3.0) p.Keep = 3.0; }
+	else if (pt.Forme == "marquage_sol") { p.Kind = "slam"; p.Color = "bleu"; p.MarkerR = elite ? 2.0 : 1.6; }
+	else { p.Forme.clear(); return p; }
+	if (!keep.empty()) p.Color = keep;
+	p.WindupK = std::max(p.WindupK, elite ? 1.9 : 1.6);   // télégraphie toujours lisible avant le coup
+	return p;
+}
+
 void EnemyBrain::Setup(const EnemyStats& st, const EnemyProfile& p, Vec2 home) {
 	Stats = st; Prof = p; Home = home; Pos = home;
 	RangeM = p.Kind != "shoot" ? std::max(1.0, st.AttackRange / 32.0 + 0.6) : std::max(3.0, st.AttackRange / 32.0);
+	if (p.Kind == "melee" && p.Reach > 0.0) RangeM = p.Reach;
+	if (p.Kind == "charge" && p.Reach > 0.0) RangeM = std::min(p.Reach, 6.0) * 0.8;
 	Windup = std::max(0.35, st.Windup * p.WindupK);
 	Cooldown = std::max(0.8, st.AttackCooldown);
 	PatrolPts.clear();
@@ -101,27 +134,35 @@ Vec2 EnemyBrain::Step(double dt, const CombatTarget& t, Vec2 hero, bool heroAliv
 }
 
 void EnemyBrain::BeginAttack(Vec2 to) {
-	Set(S::Attack); ChargeHit = false; ChargeDir = to.Normalized();
-	if (Prof.Kind == "slam" && OnSlam) OnSlam(Pos + to, 2.0, Windup + 0.15);   // zone au sol sur la position du héros
+	Set(S::Attack); ChargeHit = false; HitsDone = 0; ChargeDir = to.Normalized();
+	if (Prof.Kind == "slam" && OnSlam) OnSlam(Pos + to, Prof.MarkerR > 0.0 ? Prof.MarkerR : 2.0, Windup + 0.15);   // zone au sol sur la position du héros
 }
 
 Vec2 EnemyBrain::AttackStep(Vec2 to, double dist) {
 	if (T < Windup) { if (Prof.Kind != "charge") Face(to); return Vec2{}; }
+	double endT = Windup + 0.45;
 	if (Prof.Kind == "melee") {
-		if (!ChargeHit) {
-			ChargeHit = true; ++AttacksDone;
-			if (dist <= RangeM + 0.4 && Facing.Dot(to.Normalized()) > 0.3 && OnStrike) OnStrike(EnemyStrike{Stats.Damage, Prof.Color, "melee"});
+		// une frappe par « coup » de la fiche : un seul test par frappe, au moment où la zone est active
+		const int hits = std::max(1, Prof.Hits);
+		endT = Windup + (hits - 1) * Prof.HitGap + 0.45;
+		while (HitsDone < hits && T >= Windup + HitsDone * Prof.HitGap) {
+			++HitsDone; if (HitsDone == hits) { ChargeHit = true; ++AttacksDone; }
+			const double reach = Prof.Reach > 0.0 ? Prof.Reach + 0.4 : RangeM + 0.4;
+			const double cosHalf = Prof.ArcDeg > 0.0 ? std::cos(Prof.ArcDeg * 0.5 * 3.14159265358979 / 180.0) : 0.3;
+			const bool inArc = Prof.Centered || Facing.Dot(to.Normalized()) > cosHalf;
+			if (dist <= reach && inArc && OnStrike) OnStrike(EnemyStrike{Stats.Damage * Prof.HitMult, Prof.Color, "melee"});
 		}
 	} else if (Prof.Kind == "charge") {
-		if (T < Windup + 0.4) {
-			if (!ChargeHit && dist < 1.0) { ChargeHit = true; if (OnStrike) OnStrike(EnemyStrike{Stats.Damage, Prof.Color, "charge"}); }
+		const double dur = Prof.Reach > 0.0 ? Prof.Reach / 9.0 : 0.4; endT = Windup + dur + 0.05;
+		if (T < Windup + dur) {
+			if (!ChargeHit && dist < (Prof.Width > 0.0 ? Prof.Width * 0.5 + 0.5 : 1.0)) { ChargeHit = true; if (OnStrike) OnStrike(EnemyStrike{Stats.Damage, Prof.Color, "charge"}); }
 			return ChargeDir * 9.0;
 		}
 		if (!ChargeHit) { ChargeHit = true; ++AttacksDone; }
 	} else if (Prof.Kind == "shoot") {
 		if (!ChargeHit) { ChargeHit = true; ++AttacksDone; if (OnShoot) OnShoot(Pos, to.Normalized()); }
 	} else if (!ChargeHit) { ChargeHit = true; ++AttacksDone; }
-	if (T >= Windup + 0.45) { Cd = Cooldown; Set(S::Chase); }
+	if (T >= endT) { Cd = Cooldown; Set(S::Chase); }
 	return Vec2{};
 }
 

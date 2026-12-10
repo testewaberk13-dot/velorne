@@ -1,4 +1,4 @@
-// IA de combat des ennemis (EnemyAI, P1-09) indépendante d'Unreal : patrouille, alerte, poursuite, attaque télégraphiée
+﻿// IA de combat des ennemis (EnemyAI, P1-09) indépendante d'Unreal : patrouille, alerte, poursuite, attaque télégraphiée
 // (mêlée, charge, tir, frappe au sol), repli, fuite, déséquilibre, mort ; équilibre (poise) ; projectiles et zones ennemis.
 // Référence : godot/scripts/phase1/enemy_ai.gd, p1_enemy.gd, damage_system.gd ; profils : brumeval_world.gd WILD_PROFILES.
 #pragma once
@@ -14,7 +14,19 @@ struct EnemyProfile {
 	std::string Kind = "melee";   // melee | charge | shoot | slam
 	std::string Color = "jaune";  // rouge (non gardable) | jaune (parable) | bleu (esquivable)
 	double Detect = 9, WindupK = 1.6, Keep = 0, Flee = 0, Patrol = 2.5, Leash = 20;
+	// forme d'attaque issue d'une fiche de pattern (valeurs proposées, « à valider ») ; 0 / vide = comportement historique
+	std::string Forme, AttackName;   // arc_melee | charge | projectile | sequence | marquage_sol | secteur | generique | zone_centree
+	double ArcDeg = 0, Reach = 0, Width = 0, MarkerR = 0, HitGap = 0.35, HitMult = 1.0;
+	int Hits = 1;
+	bool Centered = false;           // zone centrée sur la créature (aucun test de direction)
 	static EnemyProfile ForKind(const std::string& kind, bool boss);   // WILD_PROFILES ; boss : frappe au sol rouge
+};
+
+/** Fiche de pattern d'une créature hors boss (patterns_creatures.json, 101 fiches). */
+struct CreaturePattern {
+	std::string Id, Name, Rank, Attack, Forme, Telegraph, Zone;
+	bool Flying = false;
+	static CreaturePattern FromRow(const Json& row);
 };
 
 /** Fiche utile d'un ennemi (table « ennemis » ; distances en px du jeu web, 32 px = 1 m). */
@@ -25,6 +37,9 @@ struct EnemyStats {
 	bool Boss = false, Elite = false;
 	static EnemyStats FromRow(const Json& row);
 };
+
+/** Applique la forme d'attaque d'une fiche au profil (géométrie proposée à partir de la portée et de la vitesse de la fiche d'ennemi). */
+EnemyProfile ApplyPattern(const EnemyProfile& base, const CreaturePattern& p, const EnemyStats& st);
 
 /** Coup porté au héros par un ennemi (le moteur applique ReceiveHit). */
 struct EnemyStrike { double Dmg; std::string Color; std::string Kind; };
@@ -41,7 +56,7 @@ public:
 	double T = 0, Cd = 0, StaggerT = 0, PoiseAcc = 0, PoiseT = 0, PoiseRatio = 0.2;
 	bool HurtAggro = false, Fled = false, ChargeHit = false;
 	Vec2 ChargeDir;
-	int AttacksDone = 0;
+	int AttacksDone = 0, HitsDone = 0;
 	std::vector<Vec2> PatrolPts; int PatrolI = 0; double PatrolWait = 0;
 	std::function<bool(const Vec2&)> SafeZone;           // zone sûre (aucune poursuite)
 	std::function<void(const EnemyStrike&)> OnStrike;     // coup direct (mêlée, charge)

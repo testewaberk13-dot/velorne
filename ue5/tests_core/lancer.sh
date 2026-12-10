@@ -39,3 +39,4 @@ g++ $F -o test_objets test_objets.cpp $C/VelorneItems.cpp $C/VelorneJson.cpp && 
 g++ $F -o test_races test_races.cpp $C/VelorneRace.cpp $C/VelorneJson.cpp && ./test_races
 g++ $F -o test_touches test_touches.cpp $C/VelorneBindings.cpp $C/VelorneJson.cpp && ./test_touches
 g++ $F -o test_camp test_camp.cpp $C/VelorneCamp.cpp $C/VelorneItems.cpp $C/VelorneJson.cpp && ./test_camp
+g++ $F -o test_creatures test_creatures.cpp $C/VelorneEnemyAI.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_creatures
