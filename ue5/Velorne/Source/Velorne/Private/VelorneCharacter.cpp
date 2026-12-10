@@ -99,6 +99,7 @@ void AVelorneCharacter::BeginPlay()
 	if (!Monde) Monde = GetWorld()->SpawnActor<AVelorneMonde>(AVelorneMonde::StaticClass(), FTransform::Identity);
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
 	else { PlaceAtStart(); PendingScreen = 3; }   // première partie : écran de création du personnage
+	if (PendingScreen == 0) PendingScreen = 4;     // chaque lancement arrive sur le menu
 	AddMessage(TEXT("I : personnage (attributs) | K : journal de Brumeval | ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace maintenu monter, C descendre, Maj accélérer, C+Maj plonger, Ctrl esquive aérienne) | P : magie et Pierres de Nyx | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
 	bBot = FParse::Param(FCommandLine::Get(), TEXT("VelorneBot"));
 	if (bBot) { VelorneNiveau(20); SpawnTrainingDummies(); UE_LOG(LogTemp, Warning, TEXT("Vélorne : héros automatique (essai) : monstres et boss placés, combat sans clavier")); }

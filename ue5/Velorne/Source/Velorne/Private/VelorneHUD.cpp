@@ -561,6 +561,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 		if (P == 1) { CraftStation = H->PendingStation; CraftSel = 0; bCraftUpgrade = false; OpenScreen(H, EScreen::Craft); }
 		else if (P == 2) { SocialTab = 5; OpenScreen(H, EScreen::Social); }
 		else if (P == 3) { bCreaInit = false; OpenScreen(H, EScreen::Creation); }
+		else if (P == 4) OpenScreen(H, EScreen::Menu);   // lancement du jeu : on arrive sur le menu
 	}
 	const bool bCapturing = !RemapId.IsEmpty();
 	const bool bForcedCreation = Screen == EScreen::Creation && !H->bCreated;   // la création initiale ne se ferme pas avant d'être terminée
@@ -591,6 +592,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 	static const FTab Tabs[] = {{TEXT("Personnage"), EScreen::Sheet}, {TEXT("Inventaire"), EScreen::Inventory}, {TEXT("Magies"), EScreen::Magic}, {TEXT("Quêtes"), EScreen::Quests},
 		{TEXT("Social"), EScreen::Social}, {TEXT("Paramètres"), EScreen::Settings}, {TEXT("Menu"), EScreen::Menu}};
 	const float Tw = (W - 24.f * Ui) / UE_ARRAY_COUNT(Tabs);
+	const EScreen Entry = Screen;   // écran affiché au début de l'image : si un bouton l'a fermé ou changé, on ne le rouvre pas
 	EScreen Next = Screen;
 	for (int32 i = 0; i < UE_ARRAY_COUNT(Tabs); ++i)
 		if (Button(Tabs[i].Name, X + 12.f * Ui + i * Tw, Y + 10.f * Ui, Tw - 6.f * Ui, 30.f * Ui, Screen == Tabs[i].S || (Screen == EScreen::Creation && Tabs[i].S == EScreen::Menu))) { if (!bForcedCreation) Next = Tabs[i].S; }
@@ -610,7 +612,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 	default: break;
 	}
 	Txt(FString::Printf(TEXT("%s : fermer   ·   PageHaut/PageBas ou L1/R1 : changer d'onglet   ·   clic ou Croix : choisir"), *BindLabel(H, "ecran_menu", 0)), X + 16.f * Ui, Y + Hh - 22.f * Ui, GoldDim, 0.8f);
-	if (Next != Screen) Screen = Next;
+	if (Screen == Entry && Next != Entry) Screen = Next;
 }
 
 void AVelorneHUD::ScreenSheet(AVelorneCharacter* H, float X, float Y, float W)
@@ -1048,7 +1050,7 @@ void AVelorneHUD::ScreenMenu(AVelorneCharacter* H, float X, float Y, float W)
 	Txt(TEXT("Menu"), X, Y, HudGold, 1.5f, true);
 	const float Bw = 360.f * Ui, Bh = 40.f * Ui;
 	float Ry = Y + 50.f * Ui;
-	if (Button(TEXT("Reprendre"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); return; }
+	if (Button(H->GetHeroState().Kills == 0 && H->GetHeroState().Level() <= 1 ? TEXT("Jouer") : TEXT("Reprendre"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); return; }
 	Ry += Bh + 10.f * Ui;
 	if (Button(TEXT("Sauvegarder (F5)"), X, Ry, Bw, Bh)) { H->SaveGame(); H->AddMessage(TEXT("Partie sauvegardée"), 3.f); }
 	Ry += Bh + 10.f * Ui;
