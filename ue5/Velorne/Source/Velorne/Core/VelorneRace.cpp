@@ -3,14 +3,14 @@
 
 namespace velorne {
 
-static std::vector<RaceDef>& Mut() { static std::vector<RaceDef> R; return R; }
-const std::vector<RaceDef>& Races() { return Mut(); }
+static std::vector<RaceDef>& RacesMut() { static std::vector<RaceDef> R; return R; }
+const std::vector<RaceDef>& Races() { return RacesMut(); }
 std::string DefaultRaceId() { return "humain"; }
 
 int LoadRaces(const std::string& Text)
 {
 	Json J; if (!Json::Parse(Text, J) || !J.IsArray()) return 0;
-	std::vector<RaceDef>& V = Mut(); V.clear();
+	std::vector<RaceDef>& V = RacesMut(); V.clear();
 	for (const Json& E : J.Items()) {
 		RaceDef R; R.Id = E.Get("id").AsString(); if (R.Id.empty()) continue;
 		R.Name = E.Get("display_name").AsString(); R.Origin = E.Get("origin").AsString();
@@ -33,7 +33,7 @@ int LoadRaces(const std::string& Text)
 	return static_cast<int>(V.size());
 }
 
-const RaceDef* FindRace(const std::string& Id) { for (const RaceDef& R : Mut()) if (R.Id == Id) return &R; return nullptr; }
+const RaceDef* FindRace(const std::string& Id) { for (const RaceDef& R : RacesMut()) if (R.Id == Id) return &R; return nullptr; }
 
 RaceBonus BonusFor(const RaceDef& R)
 {

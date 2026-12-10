@@ -18,8 +18,8 @@
 
 namespace
 {
-	FString U(const std::string& S) { return FString(UTF8_TO_TCHAR(S.c_str())); }
-	bool ReadText(const FString& File, std::string& Out)
+	FString RpgU(const std::string& S) { return FString(UTF8_TO_TCHAR(S.c_str())); }
+	bool RpgReadText(const FString& File, std::string& Out)
 	{
 		FString T; if (!FFileHelper::LoadFileToString(T, *FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"), File))) return false;
 		Out = TCHAR_TO_UTF8(*T); return true;
@@ -29,8 +29,8 @@ namespace
 void AVelorneCharacter::LoadRpgData()
 {
 	std::string T;
-	if (velorne::Catalogue().empty()) { if (ReadText(TEXT("objets.json"), T)) velorne::LoadCatalogue(T); else AddMessage(TEXT("objets.json introuvable : aucun objet"), 6.f); }
-	if (velorne::Races().empty()) { if (ReadText(TEXT("races.json"), T)) velorne::LoadRaces(T); else AddMessage(TEXT("races.json introuvable : aucune race"), 6.f); }
+	if (velorne::Catalogue().empty()) { if (RpgReadText(TEXT("objets.json"), T)) velorne::LoadCatalogue(T); else AddMessage(TEXT("objets.json introuvable : aucun objet"), 6.f); }
+	if (velorne::Races().empty()) { if (RpgReadText(TEXT("races.json"), T)) velorne::LoadRaces(T); else AddMessage(TEXT("races.json introuvable : aucune race"), 6.f); }
 	Shop = velorne::Merchant::General();
 	LoadBindings();
 }
@@ -110,7 +110,7 @@ bool AVelorneCharacter::UseItem(const FString& Id)
 	if (E.CurePoison) { Hero.Status.Effects.erase("burn"); Hero.Status.Effects.erase("slow"); Hero.Status.Effects.erase("root"); }
 	Buff.Apply(E);
 	const velorne::ItemDef* D = velorne::FindItem(S);
-	AddMessage(FString::Printf(TEXT("%s utilisé"), D ? *U(D->Name) : *Id), 2.f);
+	AddMessage(FString::Printf(TEXT("%s utilisé"), D ? *RpgU(D->Name) : *Id), 2.f);
 	return true;
 }
 
@@ -125,7 +125,7 @@ void AVelorneCharacter::QuickOther()
 		if (!strcmp(Id, "elixir_force") && Buff.AtkT > 0.0) continue;
 		if (!strcmp(Id, "elixir_garde") && Buff.DefT > 0.0) continue;
 		if (!strcmp(Id, "tonique") && Buff.InfStaT > 0.0) continue;
-		if (UseItem(U(Id))) return;
+		if (UseItem(RpgU(Id))) return;
 	}
 	AddMessage(TEXT("Aucun tonique, antidote ou élixir utilisable"), 2.f);
 }
@@ -146,9 +146,9 @@ void AVelorneCharacter::ActivateRace()
 	if (RaceSt.Activate(Cost))
 	{
 		if (Cost > 0) Hero.Health.Value = FMath::Max(1.0, Hero.Health.Value - Hero.Health.Max * Cost / 100.0);
-		AddMessage(FString::Printf(TEXT("%s !"), R ? *U(R->ActiveName) : TEXT("Capacité")), 3.f);
+		AddMessage(FString::Printf(TEXT("%s !"), R ? *RpgU(R->ActiveName) : TEXT("Capacité")), 3.f);
 	}
-	else AddMessage(RaceSt.Active() ? FString(TEXT("Capacité déjà active")) : FString::Printf(TEXT("%s : prête dans %.0f s"), R ? *U(R->ActiveName) : TEXT("Capacité"), RaceSt.CdT), 2.f);
+	else AddMessage(RaceSt.Active() ? FString(TEXT("Capacité déjà active")) : FString::Printf(TEXT("%s : prête dans %.0f s"), R ? *RpgU(R->ActiveName) : TEXT("Capacité"), RaceSt.CdT), 2.f);
 }
 
 void AVelorneCharacter::ChooseRace(const FString& Id)
@@ -181,7 +181,7 @@ bool AVelorneCharacter::DangerNear(float Radius) const
 bool AVelorneCharacter::RestAtCamp()
 {
 	const std::string Why = Camp.CanRest(DangerNear());
-	if (!Why.empty()) { AddMessage(U(Why), 3.f); return false; }
+	if (!Why.empty()) { AddMessage(RpgU(Why), 3.f); return false; }
 	Hero.Health.Value = Hero.Health.Max;
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) C->SetMana(C->GetMaxMana());
 	Camp.StartRest();
@@ -193,7 +193,7 @@ bool AVelorneCharacter::CookMeal(const FString& MealId)
 {
 	if (DangerNear()) { AddMessage(TEXT("Impossible de cuisiner : des ennemis sont trop proches."), 3.f); return false; }
 	const std::string Why = Camp.Cook(Pack, TCHAR_TO_UTF8(*MealId));
-	if (!Why.empty()) { AddMessage(U(Why), 3.f); return false; }
+	if (!Why.empty()) { AddMessage(RpgU(Why), 3.f); return false; }
 	RefreshEquipment();
 	AddMessage(TEXT("Repas préparé."), 3.f);
 	return true;
@@ -207,7 +207,7 @@ bool AVelorneCharacter::CraftRecipe(const FString& RecipeId, FString& Msg)
 	const int32 LevelBefore = Craft.Lvl[static_cast<size_t>(R->Station)];
 	int& Gold = Hero.Gold;
 	const std::string Why = velorne::Craft(Pack, Gold, Craft, Id);
-	if (!Why.empty()) { Msg = U(Why); return false; }
+	if (!Why.empty()) { Msg = RpgU(Why); return false; }
 	Msg = FString::Printf(TEXT("Fabriqué : %s"), UTF8_TO_TCHAR(R->Name.c_str()));
 	if (R->Station == 2 && FMath::FRand() < 0.05f * LevelBefore && Pack.Add(R->Result, 1)) Msg += TEXT(" (une de plus !)");
 	if (Craft.Lvl[static_cast<size_t>(R->Station)] > LevelBefore) Msg += FString::Printf(TEXT(" — %s : niveau %d"), UTF8_TO_TCHAR(velorne::StationName(R->Station)), Craft.Lvl[static_cast<size_t>(R->Station)]);
@@ -217,7 +217,7 @@ bool AVelorneCharacter::CraftRecipe(const FString& RecipeId, FString& Msg)
 bool AVelorneCharacter::UpgradeItem(int32 Index, FString& Msg)
 {
 	const std::string Why = velorne::Upgrade(Pack, Hero.Gold, Index, 3 * (Craft.Lvl[0] - 1));
-	if (!Why.empty()) { Msg = U(Why); return false; }
+	if (!Why.empty()) { Msg = RpgU(Why); return false; }
 	Msg = TEXT("Objet amélioré."); RefreshEquipment(); return true;
 }
 
@@ -225,7 +225,7 @@ bool AVelorneCharacter::CompanionUnlocked(const FString& Id) const
 {
 	const velorne::CompanionDef* D = velorne::FindCompanion(TCHAR_TO_UTF8(*Id)); if (!D) return false;
 	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
-	return N && N->IsQuestDone(U(D->QuestId));
+	return N && N->IsQuestDone(RpgU(D->QuestId));
 }
 
 void AVelorneCharacter::CycleCompanionOrder()
@@ -238,8 +238,8 @@ void AVelorneCharacter::CycleCompanionOrder()
 void AVelorneCharacter::SyncCompanion()
 {
 	const velorne::CompanionDef* D = Camp.Comp.empty() ? nullptr : velorne::FindCompanion(Camp.Comp);
-	if (D && !CompanionUnlocked(U(D->Id))) D = nullptr;
-	if (CompanionActor && (!D || CompanionActor->CompanionId != U(D->Id))) { CompanionActor->Destroy(); CompanionActor = nullptr; }
+	if (D && !CompanionUnlocked(RpgU(D->Id))) D = nullptr;
+	if (CompanionActor && (!D || CompanionActor->CompanionId != RpgU(D->Id))) { CompanionActor->Destroy(); CompanionActor = nullptr; }
 	if (D && !CompanionActor && !Hero.Dead())
 	{
 		CompanionActor = GetWorld()->SpawnActor<AVelorneCompanion>(AVelorneCompanion::StaticClass(), FTransform(GetActorLocation() - GetActorForwardVector() * 150.f));
@@ -264,7 +264,7 @@ void AVelorneCharacter::LoadRpg(const velorne::Json& Extra)
 	ResetRpg();
 	const velorne::Json J = Extra.Get("rpg");
 	if (!J.IsObject()) { bCreated = true; return; }   // ancienne sauvegarde : personnage déjà en jeu (Humain)
-	RaceSt.FromJson(J.Get("race")); HeroName = U(J.Get("nom").AsString()); if (HeroName.IsEmpty()) HeroName = TEXT("Voyageur");
+	RaceSt.FromJson(J.Get("race")); HeroName = RpgU(J.Get("nom").AsString()); if (HeroName.IsEmpty()) HeroName = TEXT("Voyageur");
 	bCreated = J.Has("cree") ? J.Get("cree").AsBool() : true;
 	Craft.FromJson(J.Get("metiers")); Camp.FromJson(J.Get("camp"));
 	const velorne::Json A = J.Get("apparence");
@@ -291,7 +291,7 @@ void AVelorneCharacter::LoadBindings()
 
 void AVelorneCharacter::SaveBindings() const
 {
-	FFileHelper::SaveStringToFile(U(Binds.ToJson().Dump()), *BindPath(), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
+	FFileHelper::SaveStringToFile(RpgU(Binds.ToJson().Dump()), *BindPath(), FFileHelper::EEncodingOptions::ForceUTF8WithoutBOM);
 }
 
 void AVelorneCharacter::ApplyBindings()

@@ -17,8 +17,8 @@ const char* RarityName(int R)
 	return N[std::max(0, std::min(6, R))];
 }
 
-static std::vector<ItemDef>& Mut() { static std::vector<ItemDef> C; return C; }
-const std::vector<ItemDef>& Catalogue() { return Mut(); }
+static std::vector<ItemDef>& ItemsMut() { static std::vector<ItemDef> C; return C; }
+const std::vector<ItemDef>& Catalogue() { return ItemsMut(); }
 
 static Slot SlotFromText(const std::string& S)
 {
@@ -29,7 +29,7 @@ static Slot SlotFromText(const std::string& S)
 int LoadCatalogue(const std::string& Text)
 {
 	Json J; if (!Json::Parse(Text, J) || !J.IsArray()) return 0;
-	std::vector<ItemDef>& C = Mut(); C.clear();
+	std::vector<ItemDef>& C = ItemsMut(); C.clear();
 	for (const Json& E : J.Items()) {
 		ItemDef D; D.Id = E.Get("id").AsString(); if (D.Id.empty()) continue;
 		D.Name = E.Get("display_name").AsString(); D.Kind = E.Get("kind").AsString(); D.Style = E.Get("style").AsString(); D.Desc = E.Get("description").AsString();
@@ -49,7 +49,7 @@ int LoadCatalogue(const std::string& Text)
 
 const ItemDef* FindItem(const std::string& Id)
 {
-	for (const ItemDef& D : Mut()) if (D.Id == Id) return &D;
+	for (const ItemDef& D : ItemsMut()) if (D.Id == Id) return &D;
 	return nullptr;
 }
 
