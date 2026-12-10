@@ -170,6 +170,8 @@ private:
 	// marais : barque, pontons, île engloutie, planche pourrie, feux-follets, racines de vase
 	void BuildSwampExtras(AVelorneRegionActor* A);
 	void TalkRegionNpc(const FString& Npc, bool bShop);
+	/** Forgeron, marchande, herboriste de Brumeval : conversation et services (forge, artisanat, alchimie, boutique). */
+	void TalkService(class AVelorneNpc* Npc);
 	void SpawnRoots();
 	void SetBoatCollision(bool bOnWater);
 	// Brumeval : PNJ de l'introduction, rituel, initiation

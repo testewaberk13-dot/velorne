@@ -89,7 +89,7 @@ void AVelorneCharacter::BeginPlay()
 	}
 	Hero.ApplyProgression(true);   // 600 PV, 100 d'endurance, 100 de mana, 100 de lévitation au niveau 1
 	SyncProgression();
-	for (const velorne::ItemDef& D : velorne::Catalogue()) Shop.Stock.push_back(D.Id);   // marchand de démonstration : tout le catalogue provisoire
+	LoadRpgData();   // objets, races, touches ; marchand général (boutique du jeu 3D)
 	LoadMagicSystems();
 	if (RespawnPoint.IsZero()) RespawnPoint = GetActorLocation();
 	// arènes et camp d'essai (prototype d'avant le monde) : seulement sans monde chargé. Dans le monde, ils apparaissaient
@@ -98,7 +98,7 @@ void AVelorneCharacter::BeginPlay()
 	for (TActorIterator<AVelorneMonde> It(GetWorld()); It; ++It) Monde = *It;
 	if (!Monde) Monde = GetWorld()->SpawnActor<AVelorneMonde>(AVelorneMonde::StaticClass(), FTransform::Identity);
 	if (IFileManager::Get().FileExists(*SavePath())) LoadGame();   // « Continuer » (Godot : menu Continuer / Nouvelle partie)
-	else PlaceAtStart();
+	else { PlaceAtStart(); PendingScreen = 3; }   // première partie : écran de création du personnage
 	AddMessage(TEXT("I : personnage (attributs) | K : journal de Brumeval | ZQSD : bouger | Maj : courir | Espace : sauter | Ctrl/C : esquiver | F : garde | clic gauche : frapper | R : coup lourd | E : sort | 1-0 / molette : choisir le sort | T : arme | Tab : verrouiller | V : voler (Espace maintenu monter, C descendre, Maj accélérer, C+Maj plonger, Ctrl esquive aérienne) | P : magie et Pierres de Nyx | F5 sauver, F9 charger, F8 nouvelle partie"), 14.f);
 	bBot = FParse::Param(FCommandLine::Get(), TEXT("VelorneBot"));
 	if (bBot) { VelorneNiveau(20); SpawnTrainingDummies(); UE_LOG(LogTemp, Warning, TEXT("Vélorne : héros automatique (essai) : monstres et boss placés, combat sans clavier")); }
@@ -228,23 +228,6 @@ void AVelorneCharacter::BuildInput()
 	SlotKeyAction = MakeAction(TEXT("SortNumero"), EInputActionValueType::Axis1D);
 	SlotSelectAction = MakeAction(TEXT("ChoisirSort"), EInputActionValueType::Axis1D);
 
-	// Clavier : avant/arrière sur Y, gauche/droite sur X (ZQSD pour clavier français, WASD et flèches aussi).
-	auto MapDir = [this](const FKey& Key, bool bSwizzle, bool bNegate) {
-		FEnhancedActionKeyMapping& M = Mapping->MapKey(MoveAction, Key);
-		if (bSwizzle) { UInputModifierSwizzleAxis* S = NewObject<UInputModifierSwizzleAxis>(this); S->Order = EInputAxisSwizzle::YXZ; M.Modifiers.Add(S); }
-		if (bNegate) { M.Modifiers.Add(NewObject<UInputModifierNegate>(this)); }
-	};
-	for (const FKey& K : {EKeys::Z, EKeys::W, EKeys::Up}) MapDir(K, true, false);
-	for (const FKey& K : {EKeys::S, EKeys::Down}) MapDir(K, true, true);
-	for (const FKey& K : {EKeys::D, EKeys::Right}) MapDir(K, false, false);
-	for (const FKey& K : {EKeys::Q, EKeys::A, EKeys::Left}) MapDir(K, false, true);
-	Mapping->MapKey(MoveAction, EKeys::Gamepad_Left2D);
-	{
-		Mapping->MapKey(LookAction, EKeys::Mouse2D);
-		FEnhancedActionKeyMapping& Pad = Mapping->MapKey(LookAction, EKeys::Gamepad_Right2D);
-		UInputModifierScalar* Speed = NewObject<UInputModifierScalar>(this); Speed->Scalar = FVector(2.6, 2.6, 1.0); Pad.Modifiers.Add(Speed);
-		UInputModifierNegate* InvY = NewObject<UInputModifierNegate>(this); InvY->bX = false; InvY->bY = true; InvY->bZ = false; Pad.Modifiers.Add(InvY);
-	}
 	DodgeAction = MakeAction(TEXT("Esquiver"), EInputActionValueType::Boolean);
 	GuardAction = MakeAction(TEXT("Garde"), EInputActionValueType::Boolean);
 	LockAction = MakeAction(TEXT("Verrouiller"), EInputActionValueType::Boolean);
@@ -266,52 +249,15 @@ void AVelorneCharacter::BuildInput()
 	DrawAction = MakeAction(TEXT("PostureDegainage"), EInputActionValueType::Boolean);
 	TechniqueAction = MakeAction(TEXT("TechniqueArme"), EInputActionValueType::Boolean);
 	ArsenalAction = MakeAction(TEXT("MenuArmes"), EInputActionValueType::Boolean);
-	// Commandes de la Phase 1 Godot validée par le créateur (p1_input.gd, D-004 : L2 viser, R3 verrouiller, L3 courir).
-	Mapping->MapKey(JumpAction, EKeys::SpaceBar);           Mapping->MapKey(JumpAction, EKeys::Gamepad_FaceButton_Bottom);   // Croix
-	Mapping->MapKey(SprintAction, EKeys::LeftShift);        Mapping->MapKey(SprintAction, EKeys::Gamepad_LeftThumbstick);    // L3
-	Mapping->MapKey(DodgeAction, EKeys::LeftControl);       Mapping->MapKey(DodgeAction, EKeys::Gamepad_FaceButton_Right);   // C : descente contrôlée (dossier des commandes aériennes)   // Rond
-	Mapping->MapKey(GuardAction, EKeys::F);                 Mapping->MapKey(GuardAction, EKeys::Gamepad_LeftShoulder);       // L1
-	Mapping->MapKey(AimAction, EKeys::RightMouseButton);    Mapping->MapKey(AimAction, EKeys::Gamepad_LeftTrigger);          // L2
-	Mapping->MapKey(AttackAction, EKeys::LeftMouseButton);  Mapping->MapKey(AttackAction, EKeys::Gamepad_FaceButton_Left);   // Carré
-	Mapping->MapKey(HeavyAction, EKeys::R);                 Mapping->MapKey(HeavyAction, EKeys::Gamepad_FaceButton_Top);     // Triangle
-	Mapping->MapKey(SpellAction, EKeys::E);                 Mapping->MapKey(SpellAction, EKeys::Gamepad_RightTrigger);       // R2
-	Mapping->MapKey(WeaponAction, EKeys::T);                Mapping->MapKey(WeaponAction, EKeys::Gamepad_RightShoulder);     // R1
-	Mapping->MapKey(LockAction, EKeys::Tab);                Mapping->MapKey(LockAction, EKeys::MiddleMouseButton); Mapping->MapKey(LockAction, EKeys::Gamepad_RightThumbstick);   // R3
-	Mapping->MapKey(LevitateAction, EKeys::V);              Mapping->MapKey(LevitateAction, EKeys::Gamepad_DPad_Up);
-	Mapping->MapKey(AscendAction, EKeys::SpaceBar);         Mapping->MapKey(AscendAction, EKeys::Gamepad_FaceButton_Bottom);
-	Mapping->MapKey(DescendAction, EKeys::C);               Mapping->MapKey(DescendAction, EKeys::X); Mapping->MapKey(DescendAction, EKeys::Gamepad_DPad_Down);
-	Mapping->MapKey(SpinAction, EKeys::P);
-	Mapping->MapKey(InteractAction, EKeys::G);               Mapping->MapKey(InteractAction, EKeys::Enter); Mapping->MapKey(InteractAction, EKeys::Gamepad_Special_Left);   // Sélection (Godot : p1_interact)
-	Mapping->MapKey(TravelAction, EKeys::M);
-	Mapping->MapKey(MapAction, EKeys::N);
-	Mapping->MapKey(JournalAction, EKeys::K);
-	Mapping->MapKey(AttributesAction, EKeys::I);
-	Mapping->MapKey(GrappleAction, EKeys::J);
-	Mapping->MapKey(SummonAction, EKeys::B);
-	Mapping->MapKey(AbilityAction, EKeys::H);
-	Mapping->MapKey(GripAction, EKeys::Y);                  // katana : une main / deux mains
-	Mapping->MapKey(DrawAction, EKeys::LeftAlt);            // katana : posture de dégainage
-	Mapping->MapKey(TechniqueAction, EKeys::O);
-	Mapping->MapKey(ArsenalAction, EKeys::L);
-	Mapping->MapKey(SaveAction, EKeys::F5);
-	Mapping->MapKey(LoadAction, EKeys::F9);
-	Mapping->MapKey(NewGameAction, EKeys::F8);
-	// touches 1 à 0 : la valeur de l'action donne le numéro du sort (1..10)
-	const FKey Numbers[10] = {EKeys::One, EKeys::Two, EKeys::Three, EKeys::Four, EKeys::Five, EKeys::Six, EKeys::Seven, EKeys::Eight, EKeys::Nine, EKeys::Zero};
-	for (int32 i = 0; i < 10; ++i)
-	{
-		FEnhancedActionKeyMapping& M = Mapping->MapKey(SlotKeyAction, Numbers[i]);
-		UInputModifierScalar* Sc = NewObject<UInputModifierScalar>(this); Sc->Scalar = FVector(i + 1, 1.0, 1.0); M.Modifiers.Add(Sc);
-	}
-	// sort suivant / précédent : molette, croix droite / gauche
-	Mapping->MapKey(SlotSelectAction, EKeys::MouseScrollDown);
-	Mapping->MapKey(SlotSelectAction, EKeys::Gamepad_DPad_Right);
-	for (const FKey& K : {EKeys::MouseScrollUp, EKeys::Gamepad_DPad_Left})
-	{
-		FEnhancedActionKeyMapping& Prev = Mapping->MapKey(SlotSelectAction, K);
-		Prev.Modifiers.Add(NewObject<UInputModifierNegate>(this));
-	}
+	RaceAction = MakeAction(TEXT("CapaciteRace"), EInputActionValueType::Boolean);
+	PotionAction = MakeAction(TEXT("PotionDeSoin"), EInputActionValueType::Boolean);
+	EtherAction = MakeAction(TEXT("Ether"), EInputActionValueType::Boolean);
+	OtherConsoAction = MakeAction(TEXT("AutreConsommable"), EInputActionValueType::Boolean);
+	CompanionAction = MakeAction(TEXT("OrdreCompagnon"), EInputActionValueType::Boolean);
+	LoadBindings();
+	ApplyBindings();   // touches par défaut ou choisies par le joueur (Saved/Velorne_touches.json) : VelorneCharacterRpg.cpp
 }
+
 
 void AVelorneCharacter::PawnClientRestart()
 {
@@ -375,6 +321,11 @@ void AVelorneCharacter::SetupPlayerInputComponent(UInputComponent* PlayerInputCo
 	In->BindAction(GrappleAction, ETriggerEvent::Started, this, &AVelorneCharacter::GrappleKey);
 	In->BindAction(SummonAction, ETriggerEvent::Started, this, &AVelorneCharacter::SummonKey);
 	In->BindAction(AbilityAction, ETriggerEvent::Started, this, &AVelorneCharacter::AbilityKey);
+	In->BindAction(RaceAction, ETriggerEvent::Started, this, &AVelorneCharacter::RaceKey);
+	In->BindAction(PotionAction, ETriggerEvent::Started, this, &AVelorneCharacter::PotionKey);
+	In->BindAction(EtherAction, ETriggerEvent::Started, this, &AVelorneCharacter::EtherKey);
+	In->BindAction(OtherConsoAction, ETriggerEvent::Started, this, &AVelorneCharacter::OtherConsoKey);
+	In->BindAction(CompanionAction, ETriggerEvent::Started, this, &AVelorneCharacter::CompanionKey);
 }
 
 void AVelorneCharacter::Move(const FInputActionValue& Value)
@@ -410,6 +361,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	HandleArsenalEvents();
 	UpdateHero(DeltaSeconds);
 	UpdateSummons(DeltaSeconds);
+	TickRpg(DeltaSeconds);
 	UpdateFlight(DeltaSeconds);
 	BotStep(DeltaSeconds);
 	UpdateLock(DeltaSeconds);
@@ -698,13 +650,15 @@ FString AVelorneCharacter::ReceiveHit(double Damage, const FString& Color, const
 void AVelorneCharacter::Reward(int32 Xp, int32 Gold)
 {
 	const int32 Before = Hero.Level();
+	if (Xp > 0) Xp = FMath::RoundToInt(Xp * static_cast<float>(velorne::FindRace(RaceSt.Id) ? velorne::BonusFor(*velorne::FindRace(RaceSt.Id)).XpMul : 1.0));   // Humain : +10 % d'XP
 	Hero.Reward(Xp, Gold);
-	if (Xp > 0) Summons.OnEnemyKilled();   // +15 d'énergie par ennemi vaincu
+	if (Xp > 0) { Summons.OnEnemyKilled(); OnEnemyDefeated(); }   // +15 d'énergie par ennemi vaincu
 	AddMessage(FString::Printf(TEXT("+%d XP, +%d or"), Xp, Gold), 2.5f);
 	if (Xp > 0)   // butin provisoire : 30 % une peau, 15 % du minerai (taux à valider)
 	{
-		if (FMath::FRand() < 0.30f && Pack.Add("peau_bete", 1)) AddMessage(TEXT("+1 Peau de bête"), 2.5f);
-		if (FMath::FRand() < 0.15f && Pack.Add("minerai_fer", 1)) AddMessage(TEXT("+1 Minerai de fer"), 2.5f);
+		// butin provisoire (taux à valider) : matériaux réels de objets.json, ceux qui servent aux recettes
+		static const char* Loot[][3] = {{"cuir", "0.30", "Cuir épais"}, {"fer", "0.15", "Minerai de fer"}, {"herbe", "0.20", "Herbe"}, {"gelee", "0.10", "Gelée verte"}, {"croc", "0.08", "Croc de bête"}};
+		for (const auto& Lt : Loot) if (FMath::FRand() < FCString::Atof(UTF8_TO_TCHAR(Lt[1])) && Pack.Add(Lt[0], 1)) AddMessage(FString::Printf(TEXT("+1 %s"), UTF8_TO_TCHAR(Lt[2])), 2.5f);
 	}
 	AnnounceLevels(Hero.Level() - Before);
 }
@@ -720,7 +674,7 @@ void AVelorneCharacter::UpdateHero(float DeltaSeconds)
 	if (UVelorneCombatSubsystem* Cs = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) Ars = Cs->ArsenalEquipped() ? Cs->GetArsenal() : nullptr;
 	const float GuardSpeed = Ars ? static_cast<float>(Ars->GuardMove()) : 0.45f;   // bouclier : selon sa catégorie
 	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * (Hero.Guarding ? GuardSpeed : (bAiming ? 0.45f : 1.f)) * (Ars ? static_cast<float>(Ars->MoveMult()) : 1.f);
-	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult * static_cast<float>(1.0 + Hero.Prog.SpeedBonus());   // Agilité : +9 % au plus
+	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult * static_cast<float>(1.0 + Hero.Prog.SpeedBonus() + SpeedExtra);   // Agilité : +9 % au plus ; race (Elfe, Pas sylvestre)
 	Move->MaxFlySpeed = 500.f * Mult;   // 5 m/s en vol (lévitation)
 	// esquive : élan de 11 m/s pendant 0,3 s
 	if (Hero.DodgeT > 0.0)
@@ -767,7 +721,7 @@ void AVelorneCharacter::JumpPressed(const FInputActionValue&)
 void AVelorneCharacter::DodgePressed(const FInputActionValue&)
 {
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
-	const float Cost = Combat ? Combat->DodgeCostMult() : 1.f;
+	const float Cost = RaceSt.DodgeFree() ? 0.f : (Combat ? Combat->DodgeCostMult() : 1.f);   // Elfe, Pas sylvestre : esquives gratuites
 	velorne::Arsenal* Ars = (Combat && Combat->ArsenalEquipped()) ? Combat->GetArsenal() : nullptr;
 	if (Ars && !Ars->CanDodge()) return;   // attaque engagée : pas d'annulation par l'esquive
 	if (Aerial.Flying())
@@ -1106,6 +1060,7 @@ bool AVelorneCharacter::SaveGame()
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) S.Extra.Set("arsenal", C->GetArsenal()->Save());
 	if (bNyx) S.Extra.Set("nyx", Nyx.Save());
 	S.Extra.Set("objets", Pack.ToJson());
+	SaveRpg(S.Extra);
 	if (UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>())
 	{
 		velorne::Json Saga; if (velorne::Json::Parse(TCHAR_TO_UTF8(*N->SaveToString()), Saga)) S.Extra.Set("narr", Saga);
@@ -1131,6 +1086,7 @@ bool AVelorneCharacter::LoadGame()
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) if (C->GetArsenal()) { C->GetArsenal()->LoadSave(S.Extra.Get("arsenal")); ConfigureDefense(); }
 	Nyx.LoadSave(S.Extra.Get("nyx"));
 	Pack.FromJson(S.Extra.Get("objets"));   // ancienne sauvegarde : sac vide
+	LoadRpg(S.Extra);   // race, métiers, camp, compagnon (anciennes sauvegardes : Humain, rien)
 	RefreshEquipment();   // ancienne sauvegarde : 0 Pierre, rien en attente
 	SaveExtra = S.Extra;
 	if (Monde && S.Extra.Has("heure")) Monde->Hour = static_cast<float>(S.Extra.Get("heure").ToFloat());
@@ -1154,6 +1110,7 @@ void AVelorneCharacter::NewGame()
 	IFileManager::Get().Delete(*SavePath());
 	Hero = velorne::HeroState();
 	Pack = velorne::Inventory();   // nouvelle partie : sac et équipement vides
+	ResetRpg(); PendingScreen = 3;   // métiers, camp, race remis à zéro ; l'écran de création s'ouvre
 	Hero.ApplyProgression(true);
 	SyncProgression();
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) { C->SetMana(C->GetMaxMana()); if (C->GetArsenal()) C->GetArsenal()->LoadSave(velorne::Json::MakeObject()); }
@@ -1259,13 +1216,13 @@ void AVelorneCharacter::AttributesKey(const FInputActionValue&) { OpenAttributes
 void AVelorneCharacter::SyncProgression()
 {
 	if (UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>())
-		C->ApplyProgression(Hero.Prog.PhysBonus() + Pack.Total().PhysPct / 100.0, Hero.Prog.MagBonus() + Pack.Total().MagPct / 100.0, Hero.Prog.MaxMana());
+		C->ApplyProgression(Hero.Prog.PhysBonus() + RpgPhysPct(), Hero.Prog.MagBonus() + RpgMagPct(), Hero.Prog.MaxMana() + MaxManaBonus);
 }
 
 void AVelorneCharacter::RefreshEquipment()
 {
 	Hero.ApplyProgression(false);
-	Hero.Health.Max += Pack.Total().Hp;   // bonus de vie de l'équipement
+	ApplyRpgStats();   // PV, défense, vitesse, régénération : équipement, race, repas
 	SyncProgression();
 }
 

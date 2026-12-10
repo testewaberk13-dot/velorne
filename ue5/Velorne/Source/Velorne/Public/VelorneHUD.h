@@ -40,6 +40,7 @@ private:
 	void DrawCompass(class AVelorneCharacter* H);
 	void DrawTracker(class AVelorneCharacter* H);
 	void DrawShortcuts(class AVelorneCharacter* H);
+	void DrawQuickUse(class AVelorneCharacter* H);
 	void Corners(float X, float Y, float W, float H);
 	/** Icône PNG du dossier Interface/ (provisoire, générée par Outils/generer_icones.py), chargée une fois ; nullptr si absente. */
 	UTexture2D* Icon(const FString& Name);
@@ -48,16 +49,32 @@ private:
 	TSet<FString> MissingIcons;
 
 	// écrans plein cadre (lots 2 à 4)
-	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation };
+	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation, Craft };
 	void DrawScreens(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
 	void ScreenSheet(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenInventory(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C, float X, float Y, float W);
 	void ScreenMagic(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C, float X, float Y, float W);
 	void ScreenQuests(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenSocial(class AVelorneCharacter* H, float X, float Y, float W);
-	void ScreenSettings(float X, float Y, float W);
+	void ScreenSettings(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenMenu(class AVelorneCharacter* H, float X, float Y, float W);
-	void ScreenCreation(float X, float Y, float W);
+	void ScreenCreation(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenCraft(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenMerchant(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenCamp(class AVelorneCharacter* H, float X, float Y, float W);
+	void ScreenControls(class AVelorneCharacter* H, float X, float Y, float W);
+	/** Touche réglée (clavier ou manette) de l'action d'écran ou de raccourci, pressée à cet instant. */
+	bool BindPressed(class APlayerController* PC, class AVelorneCharacter* H, const char* Id) const;
+	FString BindLabel(class AVelorneCharacter* H, const char* Id, int32 Dev) const;
+	// état des écrans
+	int32 CraftStation = 0, CraftSel = 0, SettingsTab = 0;
+	bool bCraftUpgrade = false;
+	FString ItemTip;
+	// remappage
+	FString RemapId; int32 RemapDev = 0; uint64 RemapFrame = 0; FString RemapMsg;
+	// création
+	FString CreaRace = TEXT("humain"); bool bCreaName = false; bool bCreaInit = false;
+	int32 ControlsScroll = 0;
 	bool Button(const FString& Label, float X, float Y, float W, float H, bool bActive = false);
 	void OpenScreen(class AVelorneCharacter* H, EScreen S);
 	EScreen Screen = EScreen::None;

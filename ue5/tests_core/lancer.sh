@@ -36,3 +36,6 @@ g++ $F -o test_nyx test_nyx.cpp $C/VelorneNyx.cpp $C/VelorneJson.cpp && ./test_n
 g++ $F -o test_aerien test_aerien.cpp $C/VelorneAerial.cpp $C/VelorneHero.cpp $C/VelorneProgression.cpp $C/VelorneHeroHit.cpp $C/VelorneJson.cpp && ./test_aerien
 g++ $F -o test_air_combat test_air_combat.cpp $C/VelorneTrajectory.cpp $C/VelorneAirEnemy.cpp $C/VelorneAirBoss.cpp $C/VelorneBoss.cpp $C/VelorneSkills.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_air_combat
 g++ $F -o test_objets test_objets.cpp $C/VelorneItems.cpp $C/VelorneJson.cpp && ./test_objets
+g++ $F -o test_races test_races.cpp $C/VelorneRace.cpp $C/VelorneJson.cpp && ./test_races
+g++ $F -o test_touches test_touches.cpp $C/VelorneBindings.cpp $C/VelorneJson.cpp && ./test_touches
+g++ $F -o test_camp test_camp.cpp $C/VelorneCamp.cpp $C/VelorneItems.cpp $C/VelorneJson.cpp && ./test_camp

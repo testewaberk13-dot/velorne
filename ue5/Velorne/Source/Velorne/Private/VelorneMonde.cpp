@@ -163,6 +163,9 @@ void AVelorneMonde::LoadRegion(const FString& Id)
 			static const TCHAR* Keys[] = {TEXT("theobald"), TEXT("orvael"), TEXT("kaelen"), TEXT("aldric"), TEXT("isolde")};
 			for (const TCHAR* K : Keys)
 				if (It->NpcKey == K) { TWeakObjectPtr<AVelorneNpc> W = *It; It->OnTalk = [this, W]() { if (W.IsValid()) TalkIntro(W.Get()); }; }
+			static const TCHAR* Services[] = {TEXT("borin"), TEXT("maelys"), TEXT("liora")};   // forge, boutique et artisanat, alchimie
+			for (const TCHAR* K : Services)
+				if (It->NpcKey == K) { TWeakObjectPtr<AVelorneNpc> W = *It; It->OnTalk = [this, W]() { if (W.IsValid()) TalkService(W.Get()); }; }
 		}
 	if (Id == TEXT("marais"))
 	{
@@ -1510,6 +1513,37 @@ void AVelorneMonde::TalkIntro(AVelorneNpc* Npc)
 	const FString Key = Npc->NpcKey, Name = Npc->NpcName;
 	// la saga parle d'abord (étape ou scène de ce PNJ) ; tant que l'introduction n'est pas finie, la réplique habituelle passe avant ses offres
 	N->Talk(Npc->Keys(), Name, TEXT("Brumeval"), [this, Key, Name]() { return IntroDialog(Key, Name); }, !Intro.HasStyle());
+}
+
+void AVelorneMonde::TalkService(AVelorneNpc* Npc)
+{
+	UVelorneNarrativeSubsystem* N = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>();
+	AVelorneCharacter* H = Cast<AVelorneCharacter>(UGameplayStatics::GetPlayerPawn(this, 0));
+	if (!N || !H || !Npc) return;
+	using FOpt = TPair<FString, TFunction<void()>>;
+	const FString Key = Npc->NpcKey, Name = Npc->NpcName;
+	TWeakObjectPtr<AVelorneNpc> W = Npc;
+	TArray<FOpt> Opts;
+	FString Text;
+	if (Key == TEXT("borin"))
+	{
+		Text = TEXT("Bienvenue à la forge. Je répare, j'améliore et je fabrique : armes, armures, lingots. Apporte-moi du fer et de l'or.");   // réplique provisoire
+		Opts.Add(FOpt(TEXT("Forge : améliorer et fabriquer"), [H]() { H->PendingStation = 0; H->PendingScreen = 1; }));
+	}
+	else if (Key == TEXT("maelys"))
+	{
+		Text = TEXT("Bienvenue à mon échoppe ! Potions, matériaux, un peu d'équipement. Et je couds des tenues d'ombre et des bijoux sur commande.");   // réplique provisoire
+		Opts.Add(FOpt(TEXT("Acheter et vendre"), [H]() { H->PendingScreen = 2; }));
+		Opts.Add(FOpt(TEXT("Artisanat : accessoires et tenues"), [H]() { H->PendingStation = 1; H->PendingScreen = 1; }));
+	}
+	else
+	{
+		Text = TEXT("Les herbes de la forêt soignent bien des maux, si on sait les préparer. Je peux t'apprendre des potions et des élixirs.");   // réplique provisoire
+		Opts.Add(FOpt(TEXT("Alchimie : potions et élixirs"), [H]() { H->PendingStation = 2; H->PendingScreen = 1; }));
+	}
+	Opts.Add(FOpt(TEXT("Discuter"), [this, W]() { if (W.IsValid()) TalkIntro(W.Get()); }));
+	Opts.Add(FOpt(TEXT("Au revoir"), nullptr));
+	N->ShowDialog(Name, Text, Opts);
 }
 
 bool AVelorneMonde::IntroDialog(const FString& Key, const FString& Name)

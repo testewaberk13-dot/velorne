@@ -12,6 +12,9 @@
 #include "VelorneAerial.h"
 #include "VelorneNyx.h"
 #include "VelorneItems.h"
+#include "VelorneRace.h"
+#include "VelorneCamp.h"
+#include "VelorneBindings.h"
 #include "VelorneCharacter.generated.h"
 
 class UCameraComponent;
@@ -188,6 +191,49 @@ public:
 	velorne::Merchant Shop;
 	/** Recalcule vie maximale et bonus d'équipement après un changement d'équipement, de niveau ou d'attribut. */
 	void RefreshEquipment();
+
+	// ---- RPG : race, consommables, métiers, camp, compagnons, commandes (VelorneCharacterRpg.cpp) ----
+	velorne::RaceState RaceSt;
+	FString HeroName = TEXT("Voyageur");
+	bool bCreated = false;                 // création du personnage faite (sinon l'écran de création s'ouvre)
+	velorne::Buffs Buff;                   // élixirs et toniques
+	velorne::CraftState Craft;             // niveaux de métier et recettes apprises
+	velorne::CampState Camp;               // compagnon emmené, lien, repas, repos
+	velorne::Bindings Binds;               // touches modifiées par le joueur
+	/** Demande faite par un PNJ ou le menu : 1 artisanat (PendingStation 0 forge, 1 artisan, 2 alchimie), 2 marchand, 3 création. Lue puis remise à 0 par le HUD. */
+	int32 PendingScreen = 0, PendingStation = 0;
+	UPROPERTY() class AVelorneCompanion* CompanionActor = nullptr;
+	double MaxManaBonus = 0;   // équipement, race, repas
+	float SpeedExtra = 0.f;    // vitesse de race (fraction)
+	void LoadRpgData();
+	void ApplyRpgStats();                  // PV, mana, défense, vitesse, régénération : race, équipement, repas, élixirs
+	double RpgPhysPct() const;             // bonus de dégâts physiques hors progression (en fraction)
+	double RpgMagPct() const;
+	bool UseItem(const FString& Id);       // consommable du sac (touche rapide ou clic)
+	void QuickPotion(); void QuickEther(); void QuickOther();
+	void ActivateRace();
+	void CycleCompanionOrder();
+	void SyncCompanion();
+	bool CompanionUnlocked(const FString& Id) const;
+	bool DangerNear(float Radius = 1400.f) const;
+	bool RestAtCamp();
+	bool CookMeal(const FString& MealId);
+	/** Fabrique une recette (métier : Alchimiste +5 % de chance par niveau d'une potion de plus) ; renvoie vrai si fait, Msg = résultat ou raison. */
+	bool CraftRecipe(const FString& RecipeId, FString& Msg);
+	/** Améliore un objet (Index : case du sac, ou -1 - emplacement porté) chez le forgeron : -3 % d'or par niveau de forgeron. */
+	bool UpgradeItem(int32 Index, FString& Msg);
+	void ChooseRace(const FString& Id);
+	void FinishCreation();
+	void ApplyBindings();                  // reconstruit le contexte de commandes depuis Binds
+	void SaveBindings() const;
+	void LoadBindings();
+	void TickRpg(float Dt);
+	void OnEnemyDefeated();
+	void SaveRpg(velorne::Json& Extra) const;
+	void LoadRpg(const velorne::Json& Extra);
+	void ResetRpg();
+	void RaceKey(const FInputActionValue& V); void PotionKey(const FInputActionValue& V); void EtherKey(const FInputActionValue& V);
+	void OtherConsoKey(const FInputActionValue& V); void CompanionKey(const FInputActionValue& V);
 	/** Investit un point dans l'attribut A (0 à 4) si possible ; renvoie vrai si c'est fait. */
 	bool InvestAttribute(int32 A);
 	/** Entrée de déplacement redirigée vers le bateau (poussée, gouvernail). */
@@ -218,6 +264,11 @@ private:
 	void PlayAnim(const FString& Name, bool bLoop, float Rate = 1.f);
 
 	UPROPERTY() UInputMappingContext* Mapping = nullptr;
+	UPROPERTY() UInputAction* RaceAction = nullptr;
+	UPROPERTY() UInputAction* PotionAction = nullptr;
+	UPROPERTY() UInputAction* EtherAction = nullptr;
+	UPROPERTY() UInputAction* OtherConsoAction = nullptr;
+	UPROPERTY() UInputAction* CompanionAction = nullptr;
 	UPROPERTY() UInputAction* MoveAction = nullptr;
 	UPROPERTY() UInputAction* LookAction = nullptr;
 	UPROPERTY() UInputAction* JumpAction = nullptr;
