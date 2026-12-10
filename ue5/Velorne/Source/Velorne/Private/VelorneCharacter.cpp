@@ -401,6 +401,7 @@ void AVelorneCharacter::AimOff(const FInputActionValue&) { bAiming = false; GetC
 void AVelorneCharacter::Tick(float DeltaSeconds)
 {
 	Super::Tick(DeltaSeconds);
+	if (bStartPending && Monde && Monde->HasWorldData()) PlaceAtStart();
 	AttackCooldown = FMath::Max(0.f, AttackCooldown - DeltaSeconds);
 	SyncProgression();   // l'arme a pu changer : affinité Force
 	ConfigureDefense();  // fenêtres de parade, garde, bouclier de la famille équipée
@@ -1133,6 +1134,7 @@ bool AVelorneCharacter::LoadGame()
 		N->Inventory.Empty();
 		for (const auto& KV : S.Extra.Get("inventory").Members()) N->Inventory.Add(UTF8_TO_TCHAR(KV.first.c_str()), static_cast<int32>(KV.second.ToInt()));
 	}
+	if (FMath::Abs(S.X) < 1.0 && FMath::Abs(S.Y) < 1.0) PlaceAtStart();   // sauvegarde faite à l'origine du monde (héros coincé dans le décor) : retour au départ de Brumeval
 	if (Monde) Monde->LoadAround(GetActorLocation());
 	AddMessage(FString::Printf(TEXT("Partie chargée (%s)"), UTF8_TO_TCHAR(S.Date.c_str())), 3.f);
 	return true;
@@ -1174,7 +1176,8 @@ bool AVelorneCharacter::DialogOpen() const
 void AVelorneCharacter::PlaceAtStart()
 {
 	// départ : Brumeval, devant l'auberge (hero_spawn de brumeval_world.gd : 48,5 ; 66)
-	if (!Monde || !Monde->HasWorldData()) return;
+	if (!Monde || !Monde->HasWorldData()) { bStartPending = true; return; }   // monde pas encore lu : on réessaie à chaque image (héros coincé à l'origine sinon)
+	bStartPending = false;
 	for (const AVelorneMonde::FTravel& T : Monde->Travels())
 		if (T.Id == TEXT("brumeval"))
 		{
