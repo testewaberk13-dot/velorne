@@ -317,6 +317,7 @@ private:
 	bool bHumanMesh = false;
 	bool bAiming = false;
 	float AttackCooldown = 0.f;
+	float DodgeBuffer = 0.f; bool bDodgeRetry = false;   // esquive mémorisée
 	bool bStartPending = false;   // départ de Brumeval à placer dès que les données du monde sont lues
 	bool bBot = false; float BotClock = 0.f, BotCast = 0.f, BotHit = 0.f, BotMove = 0.f; FVector BotDir = FVector::ForwardVector;
 	int32 SpinsSinceEpic = 0;

@@ -362,6 +362,11 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 	UpdateHero(DeltaSeconds);
 	UpdateSummons(DeltaSeconds);
 	TickRpg(DeltaSeconds);
+	if (DodgeBuffer > 0.f)
+	{
+		DodgeBuffer -= DeltaSeconds;
+		if (DodgeBuffer > 0.f) { bDodgeRetry = true; DodgePressed(FInputActionValue()); bDodgeRetry = false; }
+	}
 	UpdateFlight(DeltaSeconds);
 	BotStep(DeltaSeconds);
 	UpdateLock(DeltaSeconds);
@@ -397,6 +402,24 @@ float AVelorneCharacter::AimYaw() const
 	// angle de visée sur le plan du sol (radians) : direction de la caméra en visée, sinon celle du héros
 	if (LockTarget) { const FVector To = LockTarget->GetActorLocation() - GetActorLocation(); return FMath::Atan2(To.Y, To.X); }
 	const float Yaw = bAiming ? GetControlRotation().Yaw : GetActorRotation().Yaw;
+	// aide à la visée au corps à corps : sans verrouillage ni visée, l'attaque se tourne vers l'ennemi vivant le plus proche
+	// devant le héros (portée 5 m, cône de ±60°), pour que les coups ne partent pas dans le vide
+	if (!bAiming)
+	{
+		UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
+		const FVector Fwd = FVector(FMath::Cos(FMath::DegreesToRadians(Yaw)), FMath::Sin(FMath::DegreesToRadians(Yaw)), 0.f);
+		float Best = 500.f; float BestYaw = Yaw; bool bFound = false;
+		for (TActorIterator<AVelorneDummy> It(GetWorld()); It; ++It)
+		{
+			if (Combat && Combat->IsDead(It->CombatIndex)) continue;
+			const FVector To = (It->GetActorLocation() - GetActorLocation()) * FVector(1.f, 1.f, 0.f);
+			const float D = To.Size();
+			if (D > Best || D < 1.f) continue;
+			if (FVector::DotProduct(Fwd, To / D) < 0.5f) continue;   // plus de 60° : pas d'aide
+			Best = D; BestYaw = FMath::RadiansToDegrees(FMath::Atan2(To.Y, To.X)); bFound = true;
+		}
+		if (bFound) return FMath::DegreesToRadians(BestYaw);
+	}
 	return FMath::DegreesToRadians(Yaw);
 }
 
@@ -478,6 +501,7 @@ void AVelorneCharacter::HandleArsenalEvents()
 		case velorne::ArsEvent::K::Start:
 		{
 			// élan de l'attaque (avancée ou recul) pendant la préparation et la frappe ; collisions gérées par le déplacement
+			if (!bAiming) SetActorRotation(FRotator(0.f, FMath::RadiansToDegrees(AimYaw()), 0.f));   // le héros se tourne vers sa cible : coup franc, animation lisible
 			if (FMath::Abs(E.Lunge) > 0.01 && E.LungeTime > 0.01)
 			{
 				const float Yaw = AimYaw();
@@ -723,7 +747,13 @@ void AVelorneCharacter::DodgePressed(const FInputActionValue&)
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	const float Cost = RaceSt.DodgeFree() ? 0.f : (Combat ? Combat->DodgeCostMult() : 1.f);   // Elfe, Pas sylvestre : esquives gratuites
 	velorne::Arsenal* Ars = (Combat && Combat->ArsenalEquipped()) ? Combat->GetArsenal() : nullptr;
-	if (Ars && !Ars->CanDodge()) return;   // attaque engagée : pas d'annulation par l'esquive
+	// entrée mémorisée : une esquive demandée un peu trop tôt (fin d'attaque, recharge) part dès que c'est possible (0,25 s)
+	if ((Ars && !Ars->CanDodge()) || Hero.DodgeT > 0.0 || (Hero.DodgeCd > 0.0 && Hero.DodgeCd < 0.25))
+	{
+		if (!bDodgeRetry && Hero.CanAct() && !Aerial.Flying()) DodgeBuffer = 0.25f;
+		return;   // attaque engagée : pas d'annulation par l'esquive
+	}
+	DodgeBuffer = 0.f;
 	if (Aerial.Flying())
 	{
 		// esquive aérienne : direction du déplacement (sinon vers l'avant), Espace = ascendante, C = plongeante ; coûte de l'énergie de lévitation
