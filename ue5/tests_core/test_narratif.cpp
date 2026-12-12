@@ -53,6 +53,10 @@ int main() {
 	};
 	NarrQuests q(&st, &lg); q.LoadDir(DATA + "quetes", "narr");
 	NarrDialogues d(&st, &lg); d.LoadDir(DATA + "dialogues");
+	// ajout du créateur (12/12/2026) hors référence Godot : mission du vol « Le premier envol » (arc 9) et son dialogue
+	VERIF(q.Defs.count("a9_envol") == 1 && d.Defs.count("a9_envol") == 1, "mission du vol a9_envol présente");
+	VERIF(q.Defs["a9_envol"].Get("fin_effets").Dump().find("vol_appris") != std::string::npos, "a9_envol : donne le drapeau vol_appris");
+	q.Defs.erase("a9_envol"); d.Defs.erase("a9_envol");
 	VERIF((int)q.Defs.size() == ref.Get("nb_quetes").ToInt(), "%zu quêtes chargées (Godot %lld)", q.Defs.size(), ref.Get("nb_quetes").ToInt());
 	VERIF((int)d.Defs.size() == ref.Get("nb_dialogues").ToInt(), "%zu dialogues chargés", d.Defs.size());
 

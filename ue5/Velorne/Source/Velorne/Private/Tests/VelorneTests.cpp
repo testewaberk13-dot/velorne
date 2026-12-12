@@ -94,8 +94,8 @@ bool FVelorneSagaTest::RunTest(const FString& Parameters)
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("narratif"));
 	for (const FString& F : VelorneFiles::List(FPaths::Combine(Dir, TEXT("quetes")))) { velorne::Json J; if (VelorneFiles::Read(F, J)) Q.LoadJson(J, "narr"); }
 	for (const FString& F : VelorneFiles::List(FPaths::Combine(Dir, TEXT("dialogues")))) { velorne::Json J; if (VelorneFiles::Read(F, J)) D.LoadJson(J); }
-	TestEqual(TEXT("134 quetes jouees par le moteur narratif"), static_cast<int32>(Q.Defs.size()), 134);
-	TestEqual(TEXT("129 dialogues"), static_cast<int32>(D.Defs.size()), 129);
+	TestEqual(TEXT("135 quetes jouees par le moteur narratif"), static_cast<int32>(Q.Defs.size()), 135);
+	TestEqual(TEXT("130 dialogues"), static_cast<int32>(D.Defs.size()), 130);
 	return true;
 }
 

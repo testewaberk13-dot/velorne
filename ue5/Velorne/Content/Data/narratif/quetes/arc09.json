@@ -260,6 +260,77 @@
    "principale": true
   },
   {
+   "id": "a9_envol",
+   "titre": "Le premier envol",
+   "donneur": [
+    "Miriel, gardienne des éclats"
+   ],
+   "offre": "Les sylphes ne chantent pas pour rien. Si tu sais les écouter, elles t'apprendront ce que les cimes gardent depuis toujours : tenir dans le vent.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      270,
+      205
+     ],
+     "r": 4.0,
+     "texte": "Rejoindre le cercle des sylphes",
+     "trouve": "Le vent passe dans les cristaux. Une note de plus s'ajoute à la mélodie, comme une invitation.",
+     "lieu": "Le cercle des sylphes"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "sylphe_cristal"
+     ],
+     "n": 3,
+     "texte": "Mettre à l'épreuve les sylphes de cristal",
+     "apparition": {
+      "at": [
+       270,
+       205
+      ],
+      "kind": "sylphe_cristal"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Miriel, gardienne des éclats",
+     "texte": "Retourner voir Miriel",
+     "dialogue": "a9_envol"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "vol_appris"
+    },
+    {
+     "log": "Tu as appris à voler.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Tu as appris à voler (touche V, Espace maintenu en l'air)"
+    }
+   ],
+   "source": "PROPOSITION de Claude (12/12/2026) : mission spéciale du vol, demandée par le créateur (vol appris vers le milieu du jeu)",
+   "arc": 9,
+   "runtime": "narr",
+   "niveau": 36,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc08_termine"
+     },
+     {
+      "quest": "a9_galerie",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
    "id": "q042",
    "titre": "Le cœur de la forêt",
    "donneur": [

@@ -51,6 +51,19 @@
      "texte": "La forêt ne t'a pas révélé tous ses chemins. Elle t'a appris à reconnaître ceux que tu ne connais pas."
     }
    }
+  },
+  {
+   "id": "a9_envol",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Miriel, gardienne des éclats",
+     "texte": "Elles t'ont laissé passer. Le vent ne te portera pas pour toujours : il tient quelques instants, puis il te rend au sol. Garde ton souffle, et ne monte jamais plus haut que ce que ton retour peut payer."
+    }
+   }
   }
  ],
  "noms": {}
