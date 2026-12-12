@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 5,
  "titre": "Le cœur qui brûle",
  "quetes": [
@@ -20,6 +20,16 @@
      "texte": "Repérer la fissure et installer une dérivation",
      "trouve": "La dérivation tient. Pyra note la pression, sans un mot de trop.",
      "lieu": "Repérer la fissure et installer une dérivation"
+    },
+    {
+     "type": "go",
+     "at": [
+      127,
+      102
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Ouvrir les deux vannes dans l'ordre",
+     "trouve": "Deux vannes : la première relâche la pression, la seconde ouvre la dérivation."
     },
     {
      "type": "kill",
@@ -68,6 +78,36 @@
      "texte": "Suivre la suie jusqu'à la galerie abandonnée",
      "trouve": "Le marteau est là. Un mineur l'avait emporté pour étayer un abri.",
      "lieu": "Suivre la suie jusqu'à la galerie abandonnée"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "chauve_ardente"
+     ],
+     "n": 2,
+     "texte": "Acte I — Chauves-souris ardentes dans la galerie",
+     "apparition": {
+      "at": [
+       141,
+       91
+      ],
+      "kind": "chauve_ardente"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "orc_forge"
+     ],
+     "n": 2,
+     "texte": "Acte II — Deux orcs de la forge squattent la galerie",
+     "apparition": {
+      "at": [
+       143,
+       92
+      ],
+      "kind": "orc_forge"
+     }
     },
     {
      "type": "choice",
@@ -126,6 +166,16 @@
      "lieu": "L'enclume brisée"
     },
     {
+     "type": "go",
+     "at": [
+      152,
+      97
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Suivre la trace du basalte brisé",
+     "trouve": "Un sillon de basalte fendu : quelque chose de lourd est passé."
+    },
+    {
      "type": "kill",
      "cible": [
       "elementaire"
@@ -139,6 +189,16 @@
       ],
       "kind": "elementaire"
      }
+    },
+    {
+     "type": "go",
+     "at": [
+      153,
+      98
+     ],
+     "r": 4.0,
+     "texte": "Acte IV — Ramasser les débris étrangers",
+     "trouve": "Une pièce métallique qui n'est pas d'ici."
     }
    ],
    "fin_effets": [
@@ -183,6 +243,36 @@
      "lieu": "La coulée pétrifiée"
     },
     {
+     "type": "kill",
+     "cible": [
+      "salamandre"
+     ],
+     "n": 2,
+     "texte": "Acte II — Salamandres dans la galerie des disparus",
+     "apparition": {
+      "at": [
+       178,
+       132
+      ],
+      "kind": "salamandre"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "mage_cendre"
+     ],
+     "n": 1,
+     "texte": "Acte II — Un mage de cendre garde la salle",
+     "apparition": {
+      "at": [
+       180,
+       134
+      ],
+      "kind": "mage_cendre"
+     }
+    },
+    {
      "type": "talk",
      "cible": "Dorn, maître de forge",
      "texte": "Confronter Dorn",
@@ -219,6 +309,16 @@
      "cible": "Ember, maître runique",
      "texte": "Rattraper Ember",
      "dialogue": "a5_ember"
+    },
+    {
+     "type": "go",
+     "at": [
+      135,
+      96
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Poursuivre Ember sur les ponts de lave",
+     "trouve": "Ember file devant vous, la forge menace de surchauffer."
     },
     {
      "type": "kill",
@@ -277,6 +377,16 @@
      }
     },
     {
+     "type": "go",
+     "at": [
+      138,
+      118
+     ],
+     "r": 4.0,
+     "texte": "Acte II — L'atelier clandestin",
+     "trouve": "Plans, pièces étrangères : un atelier caché sous la chambre thermique."
+    },
+    {
      "type": "talk",
      "cible": "Pyra la marchande",
      "texte": "Montrer la pièce à Pyra",
@@ -314,6 +424,46 @@
    ],
    "offre": "<b>Ignaroth</b>, gardien de braise, forge les armes de l'armée démoniaque. Il se tient au fond du cratère, au sud-est. Sa lave ne pardonne pas : reste sur les chemins !",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      165,
+      112
+     ],
+     "r": 4.0,
+     "texte": "Acte I — La route du cratère : le pont de lave",
+     "trouve": "Le pont de lave s'étire au-dessus de la coulée ; des salamandres rôdent."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "salamandre"
+     ],
+     "n": 3,
+     "texte": "Acte I — Salamandres du cratère",
+     "apparition": {
+      "at": [
+       166,
+       112
+      ],
+      "kind": "salamandre"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "elementaire"
+     ],
+     "n": 2,
+     "texte": "Acte II — Galeries : élémentaires de braise",
+     "apparition": {
+      "at": [
+       168,
+       114
+      ],
+      "kind": "elementaire"
+     }
+    },
     {
      "type": "kill",
      "cible": [

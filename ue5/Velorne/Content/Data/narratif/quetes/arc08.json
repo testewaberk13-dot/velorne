@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 8,
  "titre": "L'or n'efface pas les dettes",
  "quetes": [
@@ -20,6 +20,16 @@
      "texte": "Inspecter le convoi arrêté",
      "trouve": "Roues brisées, sacs éventrés. Rien ne prouve à lui seul une attaque organisée.",
      "lieu": "Inspecter le convoi arrêté"
+    },
+    {
+     "type": "go",
+     "at": [
+      152,
+      177
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Fouiller les registres de la maison de commerce",
+     "trouve": "Un registre double, signé d'une main qui n'est pas la sienne."
     },
     {
      "type": "talk",
@@ -65,6 +75,21 @@
      "texte": "Livrer le relais isolé",
      "trouve": "Les familles prennent les colis. La gratitude est mesurée, individuelle.",
      "lieu": "Livrer le relais isolé"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 3,
+     "texte": "Acte II — Brigands qui rançonnent les familles",
+     "apparition": {
+      "at": [
+       112,
+       202
+      ],
+      "kind": "brigand"
+     }
     },
     {
      "type": "kill",
@@ -117,6 +142,21 @@
      "texte": "Relever les traces autour des écuries",
      "trouve": "Une partie des pertes vient d'animaux attirés par les réserves. Une autre a été déplacée par un employé qui voulait éviter une saisie injuste.",
      "lieu": "Relever les traces autour des écuries"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 3,
+     "texte": "Acte II — Défendre le relais contre les brigands",
+     "apparition": {
+      "at": [
+       146,
+       154
+      ],
+      "kind": "brigand"
+     }
     },
     {
      "type": "choice",
@@ -344,6 +384,31 @@
    ],
    "offre": "<b>Bralok</b>, qui se dit roi des brigands, campe au sud-est des plaines. Mets fin à son règne.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      130,
+      210
+     ],
+     "r": 4.0,
+     "texte": "Acte I — La route du camp : tours de guet",
+     "trouve": "Des patrouilles de brigands sur la route."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "brigand"
+     ],
+     "n": 4,
+     "texte": "Acte II — Garde du camp",
+     "apparition": {
+      "at": [
+       132,
+       212
+      ],
+      "kind": "brigand"
+     }
+    },
     {
      "type": "kill",
      "cible": [

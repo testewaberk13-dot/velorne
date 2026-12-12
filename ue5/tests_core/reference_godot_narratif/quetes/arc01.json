@@ -1,0 +1,966 @@
+{
+ "arc": 1,
+ "titre": "Les jours de Brumeval",
+ "quetes": [
+  {
+   "id": "q001",
+   "arc": 1,
+   "titre": "Le registre d'Édran",
+   "niveau": 2,
+   "donneur": "edran",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": []
+   },
+   "contexte": "Les gobelins du camp de l'est ont pillé la maison d'Édran, l'archiviste. Les pages du registre de Brumeval ont été dispersées dans la forêt.",
+   "but": "Retrouver trois pages du registre dans la forêt.",
+   "etapes": [
+    {
+     "texte": "Une page près de l'étang, à l'ouest de la forêt",
+     "type": "inspect",
+     "cible": "p_etang",
+     "trouve": "Coincée sous la pierre gravée, une page du registre : « An 187 — Naissance de Néria, fille du fossoyeur. La brume est montée du cimetière cette nuit-là. »"
+    },
+    {
+     "texte": "Une page au Chêne des serments, au cœur de la forêt",
+     "type": "inspect",
+     "cible": "p_chene",
+     "trouve": "Prise dans les rubans, une page : « An 201 — Torven et Liora se promettent l'un à l'autre. Mariage reporté : la brume. »"
+    },
+    {
+     "texte": "Une page près de la borne de la route de l'est",
+     "type": "inspect",
+     "cible": "p_borne",
+     "trouve": "Au pied de la borne, une page piétinée : « An 214 — L'étranger au sceau noir a demandé la route du désert. Nous la lui avons indiquée. Que l'Aube nous pardonne. »"
+    },
+    {
+     "texte": "Rapporter les pages à Édran",
+     "type": "talk",
+     "cible": "edran",
+     "dit": "Trois pages… Et celle-ci — l'étranger au sceau noir. Je l'avais oubliée. Ou j'ai voulu l'oublier. Merci, voyageur. Si tu veux comprendre ce qui arrive à Brumeval, parle à ceux dont les noms sont sur ces pages : <b>Néria</b>, <b>Torven</b>, <b>Liora</b>. Et va voir <b>Maëlys</b> : elle se plaint de ses lanternes."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q001 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q002",
+   "arc": 1,
+   "titre": "Les lanternes éteintes",
+   "niveau": 3,
+   "donneur": "Maëlys l'artisane",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q001"
+     }
+    ]
+   },
+   "contexte": "Chaque nuit, les lanternes des portes de Brumeval s'éteignent toutes seules. Maëlys, qui les fabrique, est persuadée qu'il ne s'agit pas du vent.",
+   "but": "Examiner les trois lanternes des portes de Brumeval.",
+   "etapes": [
+    {
+     "texte": "Examiner la lanterne de la porte nord",
+     "type": "inspect",
+     "cible": "p_lant_n",
+     "trouve": "De la poussière grise, froide, au fond du verre."
+    },
+    {
+     "texte": "Examiner la lanterne de la porte ouest",
+     "type": "inspect",
+     "cible": "p_lant_o",
+     "trouve": "La même poussière. Elle glisse entre tes doigts comme de la brume."
+    },
+    {
+     "texte": "Examiner la lanterne du chemin de l'est",
+     "type": "inspect",
+     "cible": "p_lant_e",
+     "trouve": "Une traînée de poussière part vers le nord-ouest. Soudain, une lueur pâle s'élève au-dessus du chemin…"
+    },
+    {
+     "texte": "Dissiper les feux follets de brume près du chemin de l'est",
+     "type": "kill",
+     "cible": [
+      "feu_brume"
+     ],
+     "n": 3
+    },
+    {
+     "texte": "Prévenir Maëlys",
+     "type": "talk",
+     "cible": "Maëlys l'artisane",
+     "dit": "Des feux follets… faits de brume ? Alors ce n'est pas le vent. Ce qui monte du cimetière vient jusqu'ici. Je vais graver des runes sur le verre : Thalor m'a appris. Tiens, prends ceci pour ta peine."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q002 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q003",
+   "arc": 1,
+   "titre": "Ce que Torven a vu",
+   "niveau": 4,
+   "donneur": "torven",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q001"
+     }
+    ]
+   },
+   "contexte": "Torven, le bûcheron, a cessé de travailler du jour au lendemain. Il refuse d'expliquer pourquoi.",
+   "but": "Trouver la souche noire et découvrir qui est « l'homme sans visage ».",
+   "etapes": [
+    {
+     "texte": "Trouver la souche noire, quelque part entre l'étang et le vieux cimetière (au nord-ouest)",
+     "type": "inspect",
+     "cible": "p_souche",
+     "trouve": "Un cercle brisé, tracé à la cendre. Derrière toi, la brume s'épaissit…"
+    },
+    {
+     "texte": "Affronter l'homme sans visage",
+     "type": "kill",
+     "cible": [
+      "sans_visage"
+     ],
+     "n": 1
+    },
+    {
+     "texte": "Raconter à Torven ce que tu as trouvé",
+     "type": "talk",
+     "cible": "torven",
+     "dit": "Il s'est dissous en brume quand tu l'as frappé ? Et il a laissé ça — un éclat de cire noire. Ce cercle brisé… Grakhul portait le même sur son bouclier. Peut-être que je retournerai couper du bois, finalement. Liora va être contente."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q003 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q004",
+   "arc": 1,
+   "titre": "La source amère",
+   "niveau": 4,
+   "donneur": "liora",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q001"
+     }
+    ]
+   },
+   "contexte": "Les remèdes de Liora perdent leur effet : l'eau de la source de la forêt a pris un goût de cendre.",
+   "but": "Examiner la source et rapporter trois herbes médicinales.",
+   "etapes": [
+    {
+     "texte": "Examiner la source, au sud-ouest de l'étang",
+     "type": "inspect",
+     "cible": "p_source",
+     "trouve": "L'eau a un reflet gris. Des gelées s'agitent dans les flaques autour."
+    },
+    {
+     "texte": "Éliminer les gelées corrompues autour de la source",
+     "type": "kill",
+     "cible": [
+      "gelee_brume"
+     ],
+     "n": 4
+    },
+    {
+     "texte": "Réunir 3 herbes médicinales (touffes brillantes de la forêt)",
+     "type": "collect",
+     "cible": "herbe",
+     "n": 3
+    },
+    {
+     "texte": "Apporter les herbes à Liora",
+     "type": "talk",
+     "cible": "liora",
+     "dit": "Elles sont parfaites. Je vais préparer le remède et le verser moi-même dans la source. Torven m'accompagnera… s'il ose. Prends ces potions : elles sont faites avec l'eau d'avant."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q004 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q005",
+   "arc": 1,
+   "titre": "Le coffre de Bérick",
+   "niveau": 5,
+   "donneur": "berick",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q001"
+     }
+    ]
+   },
+   "contexte": "Bérick, un marchand ambulant, a été dépouillé par les gobelins du camp de l'est. Il a tout perdu, sauf un secret : son coffre contient plus que des marchandises.",
+   "but": "Récupérer le coffre de Bérick au camp gobelin.",
+   "etapes": [
+    {
+     "texte": "Trouver le coffre de Bérick au camp gobelin, à l'est de la forêt",
+     "type": "inspect",
+     "cible": "p_coffre",
+     "trouve": "Le coffre est intact. Il est lourd : de l'or, des étoffes… et, dans un double fond, un médaillon d'argent gravé d'une couronne fendue."
+    },
+    {
+     "texte": "Rapporter le coffre à Bérick",
+     "type": "choice",
+     "cible": "berick",
+     "cle": "berick",
+     "question": "Tu tends le coffre à Bérick. Ses yeux tombent tout de suite sur le double fond. « Tu… tu as vu le médaillon ? »",
+     "options": [
+      [
+       "Tout lui rendre, médaillon compris",
+       "rendu",
+       "Bérick serre le médaillon contre lui. « Il était à ma mère. Elle disait que notre famille gardait quelque chose, autrefois. Je n'ai jamais su quoi. » Il insiste pour te donner ta part, et un peu plus."
+      ],
+      [
+       "Garder une part de l'or, comme convenu",
+       "part",
+       "Bérick compte ta part sans un mot, puis glisse le médaillon dans sa chemise. « Nous sommes quittes. » Il ne te regarde plus tout à fait de la même façon."
+      ],
+      [
+       "Lui demander d'où vient le médaillon",
+       "question",
+       "Bérick hésite, puis soupire. « De ma mère. Elle venait d'une famille de gardiens, à Brumeval. Gardiens de quoi ? Elle parlait d'une tombe. » Il te laisse le choix de ta récompense, et te remercie de ta franchise."
+      ]
+     ]
+    }
+   ],
+   "source": "jeu3d MISSIONS.q005 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q006",
+   "arc": 1,
+   "titre": "Les noms du cimetière",
+   "niveau": 6,
+   "donneur": "neria",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q003"
+     }
+    ]
+   },
+   "contexte": "Néria est la fille du fossoyeur qui entretenait le cimetière oublié. Depuis que les squelettes l'occupent, elle ne peut plus y aller.",
+   "but": "Lire trois lieux du cimetière oublié.",
+   "etapes": [
+    {
+     "texte": "Lire la tombe sans nom, au fond du cimetière (nord-ouest)",
+     "type": "inspect",
+     "cible": "p_tombe",
+     "trouve": "La couronne fendue, la même que sur le médaillon de Bérick."
+    },
+    {
+     "texte": "Lire la stèle de l'Éclipse",
+     "type": "inspect",
+     "cible": "p_stele",
+     "trouve": "La stèle parle des Cent Nuits — l'Éclipse, quand le soleil a disparu."
+    },
+    {
+     "texte": "Lire l'inscription de l'ossuaire",
+     "type": "inspect",
+     "cible": "p_ossuaire",
+     "trouve": "« Le roi est tombé ici. Le souffle est resté. »"
+    },
+    {
+     "texte": "Revenir voir Néria",
+     "type": "talk",
+     "cible": "neria",
+     "dit": "« Le souffle est resté »… Le roi Aldaran est mort ici, à Brumeval. Et ce qui l'a tué n'est jamais vraiment parti. La brume, c'est ça : un reste de Nyx, accroché à l'endroit où le roi est tombé. Il faut en parler à <b>Selyne</b>. Elle seule sait comment on apaise un souffle."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q006 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q007",
+   "arc": 1,
+   "titre": "La page manquante d'Orlan",
+   "niveau": 5,
+   "donneur": "orlan",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q001"
+     }
+    ]
+   },
+   "contexte": "Orlan, ancien cartographe, n'a jamais terminé sa carte de la forêt : un lieu dont il a entendu parler n'y figure pas.",
+   "but": "Trouver le Puits d'Aube, sans autre indication que l'énigme d'Orlan.",
+   "etapes": [
+    {
+     "texte": "« Là où le soleil se lève le premier », au bout du monde connu de la forêt",
+     "type": "visit",
+     "cible": "p_puits",
+     "trouve": "Le Puits d'Aube existe vraiment."
+    },
+    {
+     "texte": "Raconter ta découverte à Orlan",
+     "type": "talk",
+     "cible": "orlan",
+     "dit": "Au nord-est, tout au bout… Bien sûr. Le soleil se lève à l'est, et le nord-est est le premier coin de forêt qu'il touche. Je vais enfin pouvoir finir ma carte. Les Cartographes de l'Aube sauront ton nom."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q007 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q008",
+   "arc": 1,
+   "titre": "Le souffle du roi",
+   "niveau": 7,
+   "donneur": "selyne",
+   "runtime": "p2_narr",
+   "dispo": {
+    "all": [
+     {
+      "fact": "narr_done",
+      "arg": "q006"
+     },
+     {
+      "fact": "narr_done",
+      "arg": "q002"
+     },
+     {
+      "fact": "narr_done",
+      "arg": "q004"
+     }
+    ]
+   },
+   "contexte": "La brume est un souffle de Nyx resté là où Aldaran est tombé. Les sceaux noirs l'ont réveillé.",
+   "but": "Affronter ce qui se cache dans le cercle de la brume.",
+   "etapes": [
+    {
+     "texte": "Entrer dans le cercle de la brume, au cœur du cimetière",
+     "type": "inspect",
+     "cible": "p_cercle",
+     "trouve": "Les pierres se mettent à vibrer. La brume se rassemble, prend la forme d'un chevalier sans visage, une couronne brisée sur la tête…"
+    },
+    {
+     "texte": "Vaincre l'Écho de la Brume",
+     "type": "kill",
+     "cible": [
+      "echo_brume"
+     ],
+     "n": 1
+    },
+    {
+     "texte": "Revenir voir Selyne",
+     "type": "talk",
+     "cible": "selyne",
+     "dit": "C'est fini. Pour Brumeval, du moins. Ce que tu as vaincu n'était qu'un écho : la peur qu'a laissée la mort d'Aldaran, nourrie par Nyx. Tant que les sceaux noirs existeront, d'autres échos s'éveilleront ailleurs. Aux Hurlevents, une femme nommée <b>Ysold</b> veille sur ce genre de choses. Le jour où tu iras là-bas, dis-lui que Selyne t'envoie."
+    }
+   ],
+   "source": "jeu3d MISSIONS.q008 ; jouée par P2Narr (migration prévue)"
+  },
+  {
+   "id": "q057",
+   "arc": 1,
+   "titre": "Les rubans du chêne",
+   "type": "Personnage",
+   "niveau": 8,
+   "donneur": [
+    "liora"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q008"
+       },
+       {
+        "quest": "q008",
+        "st": "done"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q003"
+       },
+       {
+        "quest": "q003",
+        "st": "done"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q004"
+       },
+       {
+        "quest": "q004",
+        "st": "done"
+       }
+      ]
+     }
+    ]
+   },
+   "declencheur": "Liora te parle avec un sourire inhabituel.",
+   "contexte": "Le registre de Brumeval le disait : en l'an 201, le mariage de Torven et Liora a été reporté à cause de la brume. La brume n'est plus.",
+   "offre": "Tu te souviens de la page du registre ? « Mariage reporté : la brume. » Eh bien… la brume est partie. Torven n'ose pas le dire, alors je le dis : nous voulons nous marier au <b>Chêne des serments</b>. Va lui parler, puis demande à <b>Édran</b> d'apporter le registre.",
+   "but": "Préparer le mariage de Torven et Liora au Chêne des serments.",
+   "etapes": [
+    {
+     "texte": "Parler à Torven",
+     "type": "talk",
+     "cible": "torven",
+     "dit": "Elle t'a demandé de venir me chercher, hein ? Trente ans que j'attends ce jour. Je ne vais pas reculer devant un arbre."
+    },
+    {
+     "texte": "Demander à Édran d'apporter le registre",
+     "type": "talk",
+     "cible": "edran",
+     "dit": "Une page heureuse ! Il était temps. J'apporte le registre et ma plus belle plume."
+    },
+    {
+     "texte": "Se rendre au Chêne des serments",
+     "type": "visit",
+     "cible": "p_chene",
+     "trouve": "Le village entier est là. Torven et Liora nouent un ruban neuf aux racines du chêne. Édran écrit : « An 214 — Torven et Liora se promettent l'un à l'autre. Mariage célébré. » Puis il te tend la plume : « Signe comme témoin. »"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 300,
+      "xp": 800,
+      "items": [
+       [
+        "potion",
+        3
+       ]
+      ],
+      "rel": [
+       "liora",
+       80
+      ],
+      "rep": [
+       "archives",
+       80
+      ],
+      "ws": "mariage"
+     }
+    },
+    {
+     "log": "Torven et Liora sont mariés.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Le registre de Brumeval porte ta signature. Le village réagit.",
+   "source": "jeu3d MISSIONS.q057 (texte repris mot pour mot)",
+   "adaptation": "Bible scène F : la cérémonie est jouée en cinématique (evenements/arc01.json, a1_ev_mariage) à la fin de la quête."
+  },
+  {
+   "id": "q058",
+   "arc": 1,
+   "titre": "Le médaillon de Bérick",
+   "type": "Choix",
+   "niveau": 10,
+   "donneur": [
+    "berick2",
+    "Bérick, marchand ambulant"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q005"
+       },
+       {
+        "quest": "q005",
+        "st": "done"
+       }
+      ]
+     },
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q006"
+       },
+       {
+        "quest": "q006",
+        "st": "done"
+       }
+      ]
+     }
+    ]
+   },
+   "declencheur": "Bérick a appris ce que tu as découvert au cimetière.",
+   "contexte": "Le médaillon de Bérick porte la couronne fendue de la tombe sans nom. Sa famille gardait une tombe à Brumeval.",
+   "offre": "On m'a raconté, pour la tombe sans nom. Ma mère gardait quelque chose, et je n'ai jamais su quoi. Je n'ose pas y retourner. Emporte le médaillon à <b>Néria</b>, à Brumeval : elle connaît chaque tombe. Décidez ensemble de ce qu'il faut en faire.",
+   "but": "Rapporter le médaillon de Bérick au cimetière de Brumeval.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": [
+      "neria",
+      "Néria, fille du fossoyeur"
+     ],
+     "dialogue": "a1_scene_g",
+     "texte": "Montrer le médaillon à Néria"
+    },
+    {
+     "texte": "Poser le médaillon sur la tombe sans nom",
+     "type": "inspect",
+     "cible": "p_tombe",
+     "trouve": "La couronne du médaillon s'emboîte exactement dans celle gravée sur la pierre. Un déclic : une petite niche s'ouvre, vide, couverte de poussière."
+    },
+    {
+     "texte": "Raconter à Néria ce que tu as trouvé",
+     "type": "choice",
+     "cible": "neria",
+     "cle": "medaillon",
+     "question": "Néria écoute, les yeux brillants. « La famille de Bérick gardait la clé de cette tombe. Que faisons-nous du médaillon ? »",
+     "options": [
+      [
+       "Le laisser dans la niche, sur la tombe",
+       "tombe",
+       "Néria referme doucement la niche. « Les gardiens ont fini leur garde. » Bérick, quand il l'apprendra, pleurera un peu, puis rira beaucoup."
+      ],
+      [
+       "Le rapporter à Bérick",
+       "berick",
+       "Néria acquiesce. « C'est son histoire. » Bérick portera désormais le médaillon au cou, en racontant à ses clients qu'il descend d'une lignée de gardiens."
+      ],
+      [
+       "Le confier à Séraphine, la spécialiste des reliques",
+       "relique",
+       "Néria hésite, puis accepte. « Séraphine saura ce qu'il vaut. » Séraphine découvre que la couronne fendue est une clé d'Aether, et te remercie par un présent."
+      ]
+     ]
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 500,
+      "xp": 1200,
+      "rel": [
+       "berick2",
+       60
+      ],
+      "rep": [
+       "archives",
+       60
+      ],
+      "choice": {
+       "tombe": {
+        "rep": [
+         "voile",
+         80
+        ]
+       },
+       "berick": {
+        "rel": [
+         "berick2",
+         80
+        ],
+        "gold": 300
+       },
+       "relique": {
+        "items": [
+         [
+          "eclat_exception",
+          1
+         ]
+        ]
+       }
+      }
+     }
+    },
+    {
+     "log": "L'histoire de la famille de Bérick est connue.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Selon ton choix, le médaillon reste sur la tombe, revient à Bérick ou devient une relique étudiée.",
+   "source": "jeu3d MISSIONS.q058 (texte repris mot pour mot)",
+   "adaptation": "Bible scène G ajoutée en première étape : Néria compare de mémoire (« pas exactement ») avant l'épreuve de la tombe (« s'emboîte exactement »)."
+  },
+  {
+   "id": "q061",
+   "arc": 1,
+   "titre": "La dernière garde du fossoyeur",
+   "type": "Personnage",
+   "niveau": 10,
+   "donneur": [
+    "neria"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q058"
+       },
+       {
+        "quest": "q058",
+        "st": "done"
+       }
+      ]
+     }
+    ]
+   },
+   "declencheur": "Néria a les yeux cernés.",
+   "contexte": "Le père de Néria est mort en gardant le cimetière. Depuis que la brume est partie, Néria rêve de lui chaque nuit, debout près du cercle de pierres.",
+   "offre": "Chaque nuit, je le vois près du <b>cercle de la brume</b>. Il me fait signe. Je n'ose pas y aller seule. Viens avec moi… enfin, vas-y d'abord. Lis la <b>stèle de l'Éclipse</b> en passant : c'est là qu'il priait.",
+   "but": "Retrouver la trace du père de Néria au cimetière.",
+   "etapes": [
+    {
+     "texte": "Lire la stèle de l'Éclipse",
+     "type": "inspect",
+     "cible": "p_stele",
+     "trouve": "Au pied de la stèle, une pelle de fossoyeur, posée bien droite, comme une sentinelle."
+    },
+    {
+     "texte": "Aller au cercle de la brume",
+     "type": "visit",
+     "cible": "p_cercle",
+     "trouve": "Une silhouette pâle, une pelle à la main, se tourne vers toi. « Dis à ma fille que la garde est finie. Qu'elle vive. » Puis il s'efface dans le matin."
+    },
+    {
+     "texte": "Revenir voir Néria",
+     "type": "talk",
+     "cible": "neria",
+     "dit": "« La garde est finie »… Il a dit ça ? Alors je peux partir. Voir le monde. Mon père n'est jamais sorti de ce cimetière. Moi, je verrai la mer."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 600,
+      "xp": 1600,
+      "items": [
+       [
+        "potion",
+        3
+       ]
+      ],
+      "rel": [
+       "neria",
+       80
+      ],
+      "ws": "neria_voyage"
+     }
+    },
+    {
+     "log": "Néria décide de voyager.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Néria part pour Port-Épave (elle y apparaît désormais).",
+   "source": "jeu3d MISSIONS.q061 (texte repris mot pour mot)",
+   "dialogue_offre": "a1_scene_h",
+   "adaptation": "Bible scène H jouée comme dialogue d'offre ; étapes et apparition du fossoyeur reprises de jeu3d."
+  },
+  {
+   "id": "q064",
+   "arc": 1,
+   "titre": "Kaël le chasseur",
+   "type": "Personnage",
+   "niveau": 9,
+   "donneur": [
+    "kael"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q008"
+       },
+       {
+        "quest": "q008",
+        "st": "done"
+       }
+      ]
+     }
+    ]
+   },
+   "declencheur": "Kaël est arrivé à Brumeval après la fin de la brume.",
+   "contexte": "Kaël, un chasseur de la forêt, cherche quelqu'un avec qui chasser depuis que la brume a emporté son compagnon de route.",
+   "offre": "On raconte que c'est toi qui as chassé la brume. Moi, je chasse les loups-garous qui rôdent encore à l'ouest de la forêt. Abats-en <b>trois</b> avec moi, et on verra si on chasse bien ensemble.",
+   "but": "Chasser trois loups-garous avec Kaël.",
+   "etapes": [
+    {
+     "texte": "Abattre 3 loups-garous dans la forêt de Sylvemousse",
+     "type": "kill",
+     "cible": [
+      "werewolf",
+      "loup_garou",
+      "wolf_brute"
+     ],
+     "n": 3
+    },
+    {
+     "texte": "Revenir voir Kaël",
+     "type": "talk",
+     "cible": "kael",
+     "dit": "Pas mal du tout. Écoute : je n'ai plus de compagnon de route. Si tu veux de moi, appelle-moi depuis ton camp. Mon arc est à toi."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 300,
+      "xp": 900,
+      "rel": [
+       "kael",
+       80
+      ],
+      "rep": [
+       "garde",
+       60
+      ],
+      "ws": "compagnon_kael"
+     }
+    },
+    {
+     "log": "Kaël rejoint le héros.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Compagnon disponible au camp : Kaël, archer.",
+   "source": "jeu3d MISSIONS.q064 (texte repris mot pour mot)",
+   "adaptation": "Kaël est placé par la saga après Q008 (saga.json, pnj_a_placer)."
+  },
+  {
+   "id": "q059",
+   "arc": 1,
+   "titre": "La carte d'Orlan",
+   "type": "Secret",
+   "niveau": 12,
+   "donneur": [
+    "orlan"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q007"
+       },
+       {
+        "quest": "q007",
+        "st": "done"
+       }
+      ]
+     }
+    ]
+   },
+   "declencheur": "Orlan déroule un parchemin presque vide.",
+   "contexte": "Orlan a fini la carte de la forêt. Il rêve maintenant d'une carte de tout Vélorne, mais ses yeux ne le portent plus.",
+   "offre": "Une carte de tout Vélorne. Le rêve de tous les Cartographes de l'Aube. Moi, je ne peux plus voyager. Toi, si. Découvre <b>30 lieux</b> à travers le monde et reviens me les raconter. Je les dessinerai.",
+   "but": "Découvrir 30 lieux de Vélorne.",
+   "etapes": [
+    {
+     "texte": "Découvrir 30 lieux à travers Vélorne",
+     "type": "wait",
+     "quand": {
+      "fact": "places_count_gte",
+      "arg": 30
+     }
+    },
+    {
+     "texte": "Raconter tes voyages à Orlan",
+     "type": "talk",
+     "cible": "orlan",
+     "dit": "Trente lieux ! Attends, attends, laisse-moi tout noter… Voilà. La première carte de Vélorne depuis l'Éclipse. Elle porte deux noms : le mien, et le tien."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 2000,
+      "xp": 6000,
+      "items": [
+       [
+        "eclat_exception",
+        1
+       ]
+      ],
+      "rel": [
+       "orlan",
+       80
+      ],
+      "rep": [
+       "cartographes",
+       300
+      ],
+      "ws": "grande_carte"
+     }
+    },
+    {
+     "log": "Orlan dessine la carte de Vélorne.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Toute la carte des lieux découverts est révélée ; titre « le Cartographe ».",
+   "source": "jeu3d MISSIONS.q059 (texte repris mot pour mot)"
+  },
+  {
+   "id": "q060",
+   "arc": 1,
+   "titre": "Les voix de Vélorne",
+   "type": "Personnage",
+   "niveau": 22,
+   "donneur": [
+    "edran"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "any": [
+       {
+        "fact": "narr_done",
+        "arg": "q001"
+       },
+       {
+        "quest": "q001",
+        "st": "done"
+       }
+      ]
+     }
+    ]
+   },
+   "declencheur": "Édran a rempli son encrier.",
+   "contexte": "Édran veut écrire la chronique de la chute des quatre gardiens, avec les mots de ceux qui les ont vus tomber.",
+   "offre": "Une chronique n'a de valeur que si les témoins parlent. Va recueillir les paroles de <b>Nadir</b> (désert), <b>Mère Odile</b> (marais), <b>Orélia</b> (cimes) et <b>Kaïra</b> (cratère). Je mettrai tout dans le registre.",
+   "but": "Recueillir quatre témoignages pour la chronique d'Édran.",
+   "etapes": [
+    {
+     "texte": "Recueillir le témoignage de Nadir (camp d'Arkhan)",
+     "type": "talk",
+     "cible": "Nadir, chef caravanier",
+     "dit": "Écris ceci : « Zahrak n'était pas cruel. Il avait peur. Et quelqu'un lui a vendu un remède contre la peur. »"
+    },
+    {
+     "texte": "Recueillir le témoignage de Mère Odile (Vasebourg)",
+     "type": "talk",
+     "cible": "Mère Odile, guérisseuse",
+     "dit": "« Grisebrume a soigné tout le marais pendant cinquante ans. Le jour où elle a accepté le sceau, elle voulait seulement soigner plus vite. »"
+    },
+    {
+     "texte": "Recueillir le témoignage d'Orélia (village des cimes)",
+     "type": "talk",
+     "cible": "Orélia, veilleuse des cimes",
+     "dit": "« Kragh protégeait sa meute. On lui a promis qu'avec le sceau, plus aucun louveteau ne mourrait de froid. »"
+    },
+    {
+     "texte": "Recueillir le témoignage de Kaïra (forge de Cendrefeu)",
+     "type": "talk",
+     "cible": "Kaïra, gardienne de la forge",
+     "dit": "« Ignaroth voulait un feu qui ne s'éteigne jamais. Le sceau le lui a donné. Il a tout brûlé avec. »"
+    },
+    {
+     "texte": "Rapporter les témoignages à Édran",
+     "type": "talk",
+     "cible": "edran",
+     "dit": "Quatre gardiens, quatre peurs, quatre promesses. Et chaque fois, quelqu'un pour leur offrir un sceau. Le Sans-Nom, déjà. Cette chronique s'appellera « Ceux qui ont dit oui »."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1500,
+      "xp": 4500,
+      "items": [
+       [
+        "chronique",
+        1
+       ]
+      ],
+      "rel": [
+       "edran",
+       60
+      ],
+      "rep": [
+       "archives",
+       200
+      ]
+     }
+    },
+    {
+     "log": "Édran écrit « Ceux qui ont dit oui ».",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "La trame principale prend un sens nouveau ; les quatre gardiens sont reliés au Sans-Nom.",
+   "source": "jeu3d MISSIONS.q060 (texte repris mot pour mot)",
+   "adaptation": "Les quatre témoignages confirment dans le jeu le motif du « don » (Bible et dossier structure_monde, P3)."
+  },
+  {
+   "id": "a1_fin",
+   "arc": 1,
+   "titre": "La route d'Arkhan",
+   "type": "Principale",
+   "niveau": 8,
+   "donneur": [
+    "theobald"
+   ],
+   "runtime": "narr",
+   "dispo": {
+    "fact": "narr_done",
+    "arg": "q008"
+   },
+   "offre": "",
+   "dialogue_offre": "a1_fin_offre",
+   "but": "Quitter Brumeval par la route de l'est.",
+   "etapes": [
+    {
+     "type": "visit",
+     "cible": "p_borne",
+     "texte": "Rejoindre Orlan à la borne de la route de l'est",
+     "dialogue": "a1_cloture"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "arc01_termine"
+    },
+    {
+     "log": "Arc 1 terminé : Les jours de Brumeval. La route d'Arkhan s'ouvre.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 1 terminé — Les jours de Brumeval"
+    }
+   ],
+   "source": "Bible scénaristique, arc 1, 1.17 et scène de clôture (référence principale)."
+  }
+ ]
+}

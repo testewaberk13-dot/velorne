@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 6,
  "titre": "Les épaves n'ont pas oublié",
  "quetes": [
@@ -28,6 +28,21 @@
      "lieu": "Rejoindre le bateau sans équipage"
     },
     {
+     "type": "kill",
+     "cible": [
+      "pirate_noye"
+     ],
+     "n": 3,
+     "texte": "Acte II — Pirates noyés à bord du bateau sans équipage",
+     "apparition": {
+      "at": [
+       22,
+       190
+      ],
+      "kind": "pirate_noye"
+     }
+    },
+    {
      "type": "go",
      "at": [
       10,
@@ -37,6 +52,16 @@
      "texte": "Sauver le marin réfugié sur un îlot",
      "trouve": "Le marin refuse de rentrer tant qu'il ne sait pas qui l'a trahi.",
      "lieu": "Sauver le marin réfugié sur un îlot"
+    },
+    {
+     "type": "go",
+     "at": [
+      12,
+      198
+     ],
+     "r": 4.0,
+     "texte": "Acte IV — Rentrer avec le marin : il parle d'un navire aux voiles grises",
+     "trouve": "Il parle d'un navire aux voiles grises, sans pavillon."
     }
    ],
    "source": "Bible A6-01",
@@ -132,6 +157,41 @@
      "texte": "Inspecter l'épave récente",
      "trouve": "Une cloison cache des outils d'atelier et des caisses vides. Sous le goudron, un cercle brisé, de forme proche, de facture différente.",
      "lieu": "Inspecter l'épave récente"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "crabe_epave"
+     ],
+     "n": 3,
+     "texte": "Acte II — Crabes des épaves dans l'épave récente",
+     "apparition": {
+      "at": [
+       56,
+       206
+      ],
+      "kind": "crabe_epave"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      22,
+      158
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Lire le registre du phare éteint",
+     "trouve": "Un registre où certains manifestes ont été grattés."
+    },
+    {
+     "type": "go",
+     "at": [
+      60,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Acte IV — Comparer les manifestes",
+     "trouve": "Les manifestes ne concordent pas. Aucun nom de signataire."
     }
    ],
    "fin_effets": [
@@ -165,6 +225,31 @@
    ],
    "offre": "Le <b>Capitaine Morne</b> commande les noyés depuis l'épave à l'est du port. Libère la baie.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      60,
+      196
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Naviguer vers l'épave à l'est du port",
+     "trouve": "Récifs et brume : le port est loin derrière."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "pirate_noye"
+     ],
+     "n": 4,
+     "texte": "Acte II — Les noyés sur le pont",
+     "apparition": {
+      "at": [
+       62,
+       198
+      ],
+      "kind": "pirate_noye"
+     }
+    },
     {
      "type": "kill",
      "cible": [
@@ -316,11 +401,26 @@
       "pirate_noye"
      ],
      "n": 3,
-     "texte": "Repousser ceux qui veulent capturer le témoin",
+     "texte": "Acte III — Embuscades pendant l'escorte",
      "apparition": {
       "at": [
        24,
        160
+      ],
+      "kind": "pirate_noye"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "pirate_noye"
+     ],
+     "n": 3,
+     "texte": "Acte IV — Défendre l'escalier du phare",
+     "apparition": {
+      "at": [
+       22,
+       158
       ],
       "kind": "pirate_noye"
      }
@@ -393,6 +493,26 @@
      "cible": "Corven le marin",
      "texte": "Rassembler les derniers indices avec Corven",
      "dialogue": "a6_seraphel"
+    },
+    {
+     "type": "go",
+     "at": [
+      22,
+      190
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Prendre la carte des courants de Sira",
+     "trouve": "Sira trace une route vers le sud-est."
+    },
+    {
+     "type": "go",
+     "at": [
+      10,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Acte III — La note qui parle de Séraphel et de l'île noire",
+     "trouve": "Une note : « le dernier gardien d'Aether désigne l'île noire au sud-est »."
     }
    ],
    "source": "Bible 6.40-6.52",

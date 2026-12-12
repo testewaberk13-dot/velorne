@@ -1,0 +1,396 @@
+{
+ "arc": 5,
+ "titre": "Le cœur qui brûle",
+ "quetes": [
+  {
+   "id": "a5_conduite",
+   "titre": "La conduite fendue",
+   "donneur": [
+    "Kaïra, gardienne de la forge"
+   ],
+   "offre": "Tu suis des caisses jusqu'ici ? Commence par ne pas faire exploser mes conduites. Pyra en a une qui fuit.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      125,
+      100
+     ],
+     "r": 4.0,
+     "texte": "Repérer la fissure et installer une dérivation",
+     "trouve": "La dérivation tient. Pyra note la pression, sans un mot de trop.",
+     "lieu": "Repérer la fissure et installer une dérivation"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "salamandre"
+     ],
+     "n": 4,
+     "texte": "Chasser les salamandres des conduites",
+     "apparition": {
+      "at": [
+       130,
+       110
+      ],
+      "kind": "salamandre"
+     }
+    }
+   ],
+   "source": "Bible A5-01 ; jeu3d « Salamandres »",
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 19,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a5_marteau",
+   "titre": "Retrouver le marteau",
+   "donneur": [
+    "Dorn, maître de forge"
+   ],
+   "offre": "Un marteau a disparu et la réparation s'est arrêtée. Je n'ai pas le temps de chercher. Toi, si.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      140,
+      90
+     ],
+     "r": 4.0,
+     "texte": "Suivre la suie jusqu'à la galerie abandonnée",
+     "trouve": "Le marteau est là. Un mineur l'avait emporté pour étayer un abri.",
+     "lieu": "Suivre la suie jusqu'à la galerie abandonnée"
+    },
+    {
+     "type": "choice",
+     "cible": "Dorn, maître de forge",
+     "cle": "a5_marteau",
+     "question": "La forge attend le marteau ; l'abri menace de céder.",
+     "options": [
+      [
+       "Rendre le marteau à la forge",
+       "forge",
+       "La forge reprend."
+      ],
+      [
+       "Sécuriser d'abord l'abri",
+       "abri",
+       "L'abri tient. La forge a perdu une journée."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible A5-02",
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 19,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "a5_conduite",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a5_scorie",
+   "titre": "Les traces dans la scorie",
+   "donneur": [
+    "Kaïra, gardienne de la forge"
+   ],
+   "offre": "Les ouvriers parlent d'Ignaroth et d'un sceau fondu. Je ne lancerai pas mes mineurs sur une rumeur. Rapporte-moi une preuve.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      150,
+      95
+     ],
+     "r": 4.0,
+     "texte": "Examiner l'enclume brisée",
+     "trouve": "Une enclume gigantesque, fendue en deux. Les forgerons de Cendrefeu disent qu'Ignaroth l'a brisée le jour où il a accepté le sceau.",
+     "lieu": "L'enclume brisée"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "elementaire"
+     ],
+     "n": 1,
+     "texte": "Affronter le Fendeur de basalte (forme provisoire : modèle à créer)",
+     "apparition": {
+      "at": [
+       160,
+       115
+      ],
+      "kind": "elementaire"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "a5_preuve_ignaroth"
+    }
+   ],
+   "source": "Bible A5-03 ; lieu jeu3d « L'enclume brisée »",
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 20,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "a5_marteau",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a5_noms",
+   "titre": "Les noms effacés",
+   "donneur": [
+    "Pyra la marchande"
+   ],
+   "offre": "Un vieux registre d'accidents. Des noms rayés. Je veux savoir pourquoi.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      176,
+      130
+     ],
+     "r": 4.0,
+     "texte": "Comparer les noms aux traces de la coulée pétrifiée",
+     "trouve": "Une vague de lave figée en plein élan. Dans l'obsidienne, on distingue des silhouettes de soldats qui fuyaient.",
+     "lieu": "La coulée pétrifiée"
+    },
+    {
+     "type": "talk",
+     "cible": "Dorn, maître de forge",
+     "texte": "Confronter Dorn",
+     "dialogue": "a5_dorn"
+    }
+   ],
+   "source": "Bible A5-04",
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 20,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "a5_scorie",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a5_sabotage",
+   "titre": "Éteindre sans détruire",
+   "donneur": [
+    "Kaïra, gardienne de la forge"
+   ],
+   "offre": "Ember est parti vers la forge avec de quoi la faire sauter. Rattrape-le.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Ember, maître runique",
+     "texte": "Rattraper Ember",
+     "dialogue": "a5_ember"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "chauve_ardente"
+     ],
+     "n": 4,
+     "texte": "Stabiliser la forge pendant la surchauffe",
+     "apparition": {
+      "at": [
+       118,
+       104
+      ],
+      "kind": "chauve_ardente"
+     }
+    }
+   ],
+   "source": "Bible A5-05",
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 21,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "a5_noms",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a5_coeur",
+   "titre": "Le cœur de la conduite",
+   "donneur": [
+    "Pyra la marchande"
+   ],
+   "offre": "Une pièce étrangère dérègle la chambre thermique. Il faut l'extraire sans tout faire sauter.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "mage_cendre"
+     ],
+     "n": 3,
+     "texte": "Descendre à la chambre thermique",
+     "apparition": {
+      "at": [
+       150,
+       100
+      ],
+      "kind": "mage_cendre"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "Pyra la marchande",
+     "texte": "Montrer la pièce à Pyra",
+     "dialogue": "a5_piece"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "indice_piece_reparee"
+    }
+   ],
+   "source": "Bible A5-06",
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 21,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "a5_sabotage",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "saga_volcan",
+   "titre": "Le sceau de Cratère de Cendrefeu",
+   "niveau": 22,
+   "donneur": [
+    "Kaïra, gardienne de la forge"
+   ],
+   "offre": "<b>Ignaroth</b>, gardien de braise, forge les armes de l'armée démoniaque. Il se tient au fond du cratère, au sud-est. Sa lave ne pardonne pas : reste sur les chemins !",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_volcan"
+     ],
+     "n": 1,
+     "texte": "Vaincre le porteur du sceau : au sud du désert ou à l'est du marais, au cœur du cratère"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "La forge s'éteint… Les armées de Malvorak n'auront plus d'acier. Tiens, tu l'as mérité.",
+     "kind": "histoire"
+    },
+    {
+     "set": "sceau_volcan_brise"
+    }
+   ],
+   "source": "jeu3d SAGA.volcan",
+   "arc": 5,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "a5_coeur",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a5_route",
+   "titre": "Vers la Côte des Épaves",
+   "donneur": [
+    "Kaïra, gardienne de la forge"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Kaïra, gardienne de la forge",
+     "texte": "Parler à Kaïra",
+     "dialogue": "a5_route"
+    }
+   ],
+   "arc": 5,
+   "runtime": "narr",
+   "niveau": 22,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc04_termine"
+     },
+     {
+      "quest": "saga_volcan",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc05_termine"
+    },
+    {
+     "log": "Arc 5 terminé : Le cœur qui brûle.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 5 terminé — Le cœur qui brûle"
+    }
+   ]
+  }
+ ]
+}

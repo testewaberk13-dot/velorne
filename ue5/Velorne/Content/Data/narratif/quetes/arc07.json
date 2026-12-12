@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 7,
  "titre": "Les voix sous les vagues",
  "quetes": [
@@ -19,6 +19,21 @@
      "r": 8,
      "texte": "Accoster à l'archipel",
      "dialogue": "a7_chant"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "serpent_mer"
+     ],
+     "n": 2,
+     "texte": "Acte II — Serpents de mer sur la route des courants",
+     "apparition": {
+      "at": [
+       38,
+       396
+      ],
+      "kind": "serpent_mer"
+     }
     },
     {
      "type": "talk",
@@ -53,6 +68,16 @@
      "cible": "Neroth le pêcheur de perles",
      "texte": "Écouter Neroth sur les courants",
      "dialogue": "a7_neroth"
+    },
+    {
+     "type": "go",
+     "at": [
+      36,
+      388
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Suivre le courant ouest : repérer la balise",
+     "trouve": "Le courant tire à l'ouest ; la balise clignote à intervalles réguliers."
     },
     {
      "type": "go",
@@ -159,14 +184,24 @@
       "crabe_geant"
      ],
      "n": 2,
-     "texte": "Repousser ce qui garde la grotte",
+     "texte": "Acte II — Crabes géants dans la grotte à marée",
      "apparition": {
       "at": [
        31,
-       428
+       426
       ],
       "kind": "crabe_geant"
      }
+    },
+    {
+     "type": "go",
+     "at": [
+      32,
+      428
+     ],
+     "r": 4.0,
+     "texte": "Acte III — La salle basse : traverser à marée basse",
+     "trouve": "La marée remonte : il faut agir vite."
     },
     {
      "type": "talk",
@@ -195,7 +230,7 @@
   {
    "id": "q024",
    "titre": "Le chant de la conque",
-   "niveau": 56,
+   "niveau": 48,
    "donneur": [
     "Vess, cheffe de l'archipel"
    ],
@@ -274,7 +309,7 @@
    "dispo": {
     "all": [
      {
-      "flag": "arc06_termine"
+      "flag": "arc12_termine"
      }
     ]
    },
@@ -288,6 +323,31 @@
    ],
    "offre": "<b>Nérissa</b>, reine des sirènes, attire les marins sur l'île du sud-est. Brise son chant.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      38,
+      412
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Atteindre l'île du boss, courants contraires",
+     "trouve": "La marée change la route."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "sirene"
+     ],
+     "n": 2,
+     "texte": "Acte II — Sirènes qui brouillent la passe",
+     "apparition": {
+      "at": [
+       40,
+       414
+      ],
+      "kind": "sirene"
+     }
+    },
     {
      "type": "kill",
      "cible": [

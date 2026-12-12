@@ -1,0 +1,310 @@
+{
+ "arc": 17,
+ "titre": "Le Premier Souffle",
+ "quetes": [
+  {
+   "id": "a17_verite",
+   "titre": "Le seuil de la vérité",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      12,
+      294
+     ],
+     "r": 8,
+     "texte": "Réunir les témoins au seuil",
+     "dialogue": "a17_seuil"
+    },
+    {
+     "type": "go",
+     "at": [
+      246,
+      472
+     ],
+     "r": 4.0,
+     "texte": "Contempler la fresque des deux puissances, au Temple Enfoui",
+     "dialogue": "a17_souffle",
+     "trouve": "Une fresque presque intacte : une figure de lumière et une figure d'ombre se tendent la main au-dessus d'un monde en formation. Ni l'une ni l'autre n'a l'air menaçante.",
+     "lieu": "La fresque des deux puissances"
+    },
+    {
+     "type": "go",
+     "at": [
+      176,
+      275
+     ],
+     "r": 4.0,
+     "texte": "Relire la lampe d'Azhar",
+     "dialogue": "a17_deux",
+     "trouve": "Une lampe de cuivre à demi enterrée. Elle est vide. Sur son flanc : « Azhar — prisonnier d'Aether, libéré par Nyx ».",
+     "lieu": "La lampe oubliée"
+    }
+   ],
+   "arc": 17,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc16_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a17_preuves",
+   "titre": "La Couronne, les sceaux et le premier oui",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      240,
+      165
+     ],
+     "r": 4.0,
+     "texte": "Comparer les fragments à l'éclat de la Couronne",
+     "dialogue": "a17_couronne",
+     "trouve": "Un cristal plus grand que les autres, en forme de pointe brisée. Aelion pense que c'est ici que l'onde de la Couronne d'Aube a frappé, la nuit où la forêt s'est cristallisée.",
+     "lieu": "L'éclat de la Couronne"
+    },
+    {
+     "type": "go",
+     "at": [
+      175,
+      348
+     ],
+     "r": 4.0,
+     "texte": "Revenir à l'autel renversé",
+     "dialogue": "a17_sceaux",
+     "trouve": "Un autel couché sur le flanc. Son socle porte un cercle brisé, le même symbole que sur la souche noire de Sylvemousse.",
+     "lieu": "L'autel renversé"
+    },
+    {
+     "type": "go",
+     "at": [
+      215,
+      100
+     ],
+     "r": 4.0,
+     "texte": "Revenir à la Citadelle",
+     "dialogue": "a17_oui",
+     "trouve": "Une bannière en lambeaux, aux couleurs effacées. On devine encore un soleil levant : la Citadelle fut une forteresse de la Couronne d'Aube avant d'être celle de Malvorak.",
+     "lieu": "La bannière déchirée"
+    },
+    {
+     "type": "go",
+     "at": [
+      240,
+      108
+     ],
+     "r": 6,
+     "texte": "Retrouver Kaelor",
+     "dialogue": "a17_aldaran"
+    },
+    {
+     "type": "go",
+     "at": [
+      268,
+      418
+     ],
+     "r": 4.0,
+     "texte": "Descendre à la crypte du dernier bastion",
+     "dialogue": "a17_sans_nom",
+     "trouve": "Une crypte creusée sous le bastion. Sur chaque tombe, le même nom a été gratté au couteau. Au fond, une odeur de cire chaude.",
+     "lieu": "La crypte du dernier bastion"
+    }
+   ],
+   "arc": 17,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc16_termine"
+     },
+     {
+      "quest": "a17_verite",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a17_combat",
+   "titre": "La dernière menace",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      246,
+      400
+     ],
+     "r": 10,
+     "texte": "Rejoindre les alliés aux Terres Corrompues",
+     "dialogue": "a17_veille"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "horreur"
+     ],
+     "n": 3,
+     "texte": "Première phase : tenir",
+     "apparition": {
+      "at": [
+       250,
+       404
+      ],
+      "kind": "horreur"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "cultiste_nyx"
+     ],
+     "n": 3,
+     "texte": "Deuxième phase : s'adapter",
+     "apparition": {
+      "at": [
+       256,
+       410
+      ],
+      "kind": "cultiste_nyx"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_corrompu"
+     ],
+     "n": 3,
+     "texte": "Troisième phase : choisir ses appuis",
+     "apparition": {
+      "at": [
+       262,
+       414
+      ],
+      "kind": "loup_corrompu"
+     }
+    }
+   ],
+   "arc": 17,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc16_termine"
+     },
+     {
+      "quest": "a17_preuves",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a17_choix",
+   "titre": "Le choix du monde",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      262,
+      414
+     ],
+     "r": 12,
+     "texte": "Décider de l'avenir du système",
+     "dialogue": "a17_choix"
+    }
+   ],
+   "arc": 17,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc16_termine"
+     },
+     {
+      "quest": "a17_combat",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a17_retour",
+   "titre": "Le dernier souffle",
+   "donneur": [
+    "odran"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      48,
+      58
+     ],
+     "r": 14,
+     "texte": "Revenir à Brumeval",
+     "dialogue": "a17_brumeval"
+    }
+   ],
+   "fin_effets": [
+    {
+     "set": "saga_conclue"
+    },
+    {
+     "set": "arc17_termine"
+    },
+    {
+     "log": "Arc 17 terminé : Le Premier Souffle.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 17 terminé — Le Premier Souffle"
+    }
+   ],
+   "arc": 17,
+   "runtime": "narr",
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc16_termine"
+     },
+     {
+      "quest": "a17_choix",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  }
+ ]
+}

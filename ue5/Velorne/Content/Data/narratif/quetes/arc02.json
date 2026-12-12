@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 2,
  "titre": "Les sables qui se souviennent",
  "quetes": [
@@ -15,6 +15,31 @@
      "cible": "edran",
      "texte": "Recevoir le paquet d'Édran",
      "dialogue": "a2_paquet"
+    },
+    {
+     "type": "go",
+     "at": [
+      118,
+      20
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Traverser les dunes jusqu'au camp d'Arkhan",
+     "trouve": "Une tempête de sable courte : seuls les cairns indiquent la route. Les pas d'un chacal creusent le sable derrière vous."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "chacal"
+     ],
+     "n": 3,
+     "texte": "Repousser les chacals de poursuite",
+     "apparition": {
+      "at": [
+       116,
+       28
+      ],
+      "kind": "chacal"
+     }
     },
     {
      "type": "go",
@@ -60,7 +85,7 @@
       "pillard"
      ],
      "n": 3,
-     "texte": "Chasser les pillards de la caravane ensablée",
+     "texte": "Acte I — Chasser les pillards de la caravane ensablée",
      "apparition": {
       "at": [
        132,
@@ -72,13 +97,42 @@
     {
      "type": "go",
      "at": [
-      132,
-      30
+      126,
+      26
      ],
      "r": 4.0,
-     "texte": "Récupérer les trois outres dispersées",
-     "trouve": "Des jarres brisées, des ossements de chameaux, un drapeau aux couleurs d'Arkhan à moitié enterré. Les pillards ne laissent jamais rien de valeur.",
-     "lieu": "La caravane ensablée"
+     "texte": "Acte II — Première outre, derrière la dune (sable mouvant)",
+     "trouve": "Une outre éventrée, à demi enfouie ; le sable se dérobe sous les pieds."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "serpent_sable"
+     ],
+     "n": 3,
+     "texte": "Acte II — Deuxième outre : un nid de serpents des sables",
+     "apparition": {
+      "at": [
+       134,
+       34
+      ],
+      "kind": "serpent_sable"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "guerrier_sable"
+     ],
+     "n": 1,
+     "texte": "Acte II — Troisième outre : un guerrier des sables la garde",
+     "apparition": {
+      "at": [
+       138,
+       28
+      ],
+      "kind": "guerrier_sable"
+     }
     },
     {
      "type": "talk",
@@ -157,6 +211,46 @@
      "lieu": "Examiner la borne renversée"
     },
     {
+     "type": "go",
+     "at": [
+      128,
+      44
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Fouiller les traces autour de la borne",
+     "trouve": "Des marques de pioche et les traces larges d'une charrette de fouille. Quelqu'un a déplacé la borne à dessein."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "pillard"
+     ],
+     "n": 2,
+     "texte": "Acte II — Une embuscade payée pour se taire",
+     "apparition": {
+      "at": [
+       130,
+       46
+      ],
+      "kind": "pillard"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "guerrier_sable"
+     ],
+     "n": 1,
+     "texte": "Acte II — Le guerrier qui commande l'embuscade",
+     "apparition": {
+      "at": [
+       132,
+       46
+      ],
+      "kind": "guerrier_sable"
+     }
+    },
+    {
      "type": "talk",
      "cible": "Hakim le forgeron",
      "texte": "Montrer la plaque à Hakim",
@@ -209,6 +303,16 @@
      "lieu": "Descendre au fond du puits asséché"
     },
     {
+     "type": "go",
+     "at": [
+      146,
+      52
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Explorer la réserve souterraine",
+     "trouve": "Des jarres vides alignées, d'autres cachées derrière un éboulis. Des traces humaines récentes."
+    },
+    {
      "type": "kill",
      "cible": [
       "serpent_sable"
@@ -221,6 +325,21 @@
        24
       ],
       "kind": "serpent_sable"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "guerrier_sable"
+     ],
+     "n": 1,
+     "texte": "Acte III — Un guerrier embusqué dans le coin sombre",
+     "apparition": {
+      "at": [
+       150,
+       54
+      ],
+      "kind": "guerrier_sable"
      }
     },
     {
@@ -369,6 +488,21 @@
      "lieu": "Deuxième route : la piste du nord"
     },
     {
+     "type": "kill",
+     "cible": [
+      "pillard"
+     ],
+     "n": 3,
+     "texte": "Acte II — Embuscade sur la corniche du nord",
+     "apparition": {
+      "at": [
+       170,
+       14
+      ],
+      "kind": "pillard"
+     }
+    },
+    {
      "type": "go",
      "at": [
       108,
@@ -378,6 +512,21 @@
      "texte": "Troisième route : les relevés du sud",
      "trouve": "Des relevés topographiques : on cherchait un accès sous les dunes. Une page manque, arrachée proprement.",
      "lieu": "Troisième route : les relevés du sud"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "djinn"
+     ],
+     "n": 2,
+     "texte": "Acte II — Deux djinns dans les marais de sel du sud",
+     "apparition": {
+      "at": [
+       110,
+       62
+      ],
+      "kind": "djinn"
+     }
     },
     {
      "type": "talk",
@@ -430,6 +579,46 @@
      "texte": "Descendre dans la chambre enfouie",
      "trouve": "Des outils de relevé, une fresque trop érodée pour dire qui elle montre, et sur une pièce rapportée, un cercle brisé. Tu fais copier la fresque plutôt que de l'emporter.",
      "lieu": "Descendre dans la chambre enfouie"
+    },
+    {
+     "type": "go",
+     "at": [
+      172,
+      47
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Fouiller les salles de fouilles illégales",
+     "trouve": "Outils, plans et cartes de fouille. La chambre est ancienne : ses gardes ne le sont pas des pillards."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "momie_archere"
+     ],
+     "n": 4,
+     "texte": "Acte II — Les gardes anciennes de la chambre",
+     "apparition": {
+      "at": [
+       174,
+       48
+      ],
+      "kind": "momie_archere"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "pillard"
+     ],
+     "n": 3,
+     "texte": "Acte III — Poursuite sur les toits du relais : les renforts",
+     "apparition": {
+      "at": [
+       176,
+       40
+      ],
+      "kind": "pillard"
+     }
     },
     {
      "type": "choice",
@@ -491,6 +680,56 @@
     {
      "type": "kill",
      "cible": [
+      "guerrier_sable"
+     ],
+     "n": 4,
+     "texte": "Acte I — La patrouille de la route du palais",
+     "apparition": {
+      "at": [
+       180,
+       30
+      ],
+      "kind": "guerrier_sable"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "djinn"
+     ],
+     "n": 1,
+     "texte": "Acte I — Un djinn garde le portail",
+     "apparition": {
+      "at": [
+       184,
+       28
+      ],
+      "kind": "djinn"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      188,
+      26
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Les cours du palais en ruines : rallumer les fontaines",
+     "trouve": "Trois fontaines taries. Quand l'eau revient, la peur des gardes diminue."
+    },
+    {
+     "type": "go",
+     "at": [
+      190,
+      22
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Les cachots : mettre les civils à l'abri",
+     "trouve": "Des civils captifs, un convoi de matériel. Nadir couvre l'un d'eux d'un geste sec, et prend le coup à sa place."
+    },
+    {
+     "type": "kill",
+     "cible": [
       "boss_sultan"
      ],
      "n": 1,
@@ -531,7 +770,7 @@
   {
    "id": "q063",
    "titre": "Les dettes de Bérick",
-   "niveau": 12,
+   "niveau": 10,
    "donneur": [
     "Bérick, marchand ambulant"
    ],

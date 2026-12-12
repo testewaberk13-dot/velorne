@@ -1,0 +1,436 @@
+{
+ "arc": 4,
+ "titre": "La brume des dettes",
+ "quetes": [
+  {
+   "id": "a4_lanternes",
+   "titre": "Les lanternes noyées",
+   "donneur": [
+    "Gobo le passeur"
+   ],
+   "offre": "Trois lanternes de balisage ont disparu sous l'eau. Sans elles, on se perd. Retrouve leurs supports.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      36,
+      100
+     ],
+     "r": 4.0,
+     "texte": "Chercher le premier support",
+     "trouve": "Le support a été arraché, pas rongé.",
+     "lieu": "Chercher le premier support"
+    },
+    {
+     "type": "go",
+     "at": [
+      60,
+      110
+     ],
+     "r": 4.0,
+     "texte": "Chercher le deuxième support",
+     "trouve": "Même chose : une main, pas l'eau.",
+     "lieu": "Chercher le deuxième support"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "lezard_marais"
+     ],
+     "n": 3,
+     "texte": "Écarter les lézards du troisième support",
+     "apparition": {
+      "at": [
+       40,
+       120
+      ],
+      "kind": "lezard_marais"
+     }
+    }
+   ],
+   "source": "Bible A4-01",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 15,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a4_source",
+   "titre": "La source trouble",
+   "donneur": [
+    "Mère Odile, guérisseuse"
+   ],
+   "offre": "Les herbes se raréfient près d'un bras d'eau. Prélève l'eau à trois endroits et rapporte-moi les échantillons.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      25,
+      95
+     ],
+     "r": 4.0,
+     "texte": "Premier prélèvement"
+    },
+    {
+     "type": "go",
+     "at": [
+      55,
+      125
+     ],
+     "r": 4.0,
+     "texte": "Deuxième prélèvement"
+    },
+    {
+     "type": "go",
+     "at": [
+      75,
+      105
+     ],
+     "r": 4.0,
+     "texte": "Troisième prélèvement"
+    },
+    {
+     "type": "talk",
+     "cible": "Mère Odile, guérisseuse",
+     "texte": "Remettre les échantillons à Mère Odile",
+     "dialogue": "a4_odile_remede"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Contamination confirmée. Mère Odile garde un remède incomplet.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A4-02",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 15,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     },
+     {
+      "quest": "a4_lanternes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a4_pieux",
+   "titre": "Les pieux sous l'eau",
+   "donneur": [
+    "Brin l'alchimiste"
+   ],
+   "offre": "J'ai noté chaque planche remplacée. Certaines l'ont été avant les premières plaintes. Va voir les pieux sous la passerelle, à marée basse.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      48,
+      115
+     ],
+     "r": 4.0,
+     "texte": "Examiner les pieux à marée basse",
+     "trouve": "Les pieux détournent un courant. Dans une barque abandonnée, des outils de prélèvement et de la cire noire.",
+     "lieu": "Examiner les pieux à marée basse"
+    },
+    {
+     "type": "talk",
+     "cible": "Brin l'alchimiste",
+     "texte": "Montrer les pieux à Brin",
+     "dialogue": "a4_brin"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Cire noire dans la barque sans nom. Indice matériel, pas une preuve d'appartenance.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A4-03",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 16,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     },
+     {
+      "quest": "a4_source",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a4_veilleur",
+   "titre": "La chasse au Veilleur des vasières",
+   "donneur": [
+    "Gobo le passeur"
+   ],
+   "offre": "Une bête cuirassée attaque les pêcheurs dans les roseaux. Je connais un passage pour l'approcher. Ne le montre à personne.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Gobo le passeur",
+     "texte": "Écouter Gobo",
+     "dialogue": "a4_gobo"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "ombre_marais"
+     ],
+     "n": 1,
+     "texte": "Affronter le Veilleur des vasières (forme provisoire : modèle à créer)",
+     "apparition": {
+      "at": [
+       70,
+       128
+      ],
+      "kind": "ombre_marais"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Gobo le passeur",
+     "cle": "a4_veilleur",
+     "question": "La bête défendait une zone de ponte.",
+     "options": [
+      [
+       "La tuer",
+       "tuer",
+       "Les pêcheurs reprennent la zone. Certaines espèces pulluleront."
+      ],
+      [
+       "Détruire ce qui l'attirait et protéger les pêcheurs",
+       "repousser",
+       "La bête s'éloigne. Gobo sourit, pour une fois."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible A4-04 (PROPOSITION de monstre)",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 16,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a4_remedes",
+   "titre": "Le registre des remèdes",
+   "donneur": [
+    "Mère Odile, guérisseuse"
+   ],
+   "offre": "Mon registre de soins. Une livraison a été détournée. Compare les dates, les lieux, les remèdes.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      30,
+      110
+     ],
+     "r": 4.0,
+     "texte": "Comparer le registre dans la cabane de la guérisseuse",
+     "trouve": "Des pots alignés, la même écriture soignée. Le dernier pot est vide : « pour moi ».",
+     "lieu": "Comparer le registre dans la cabane de la guérisseuse"
+    },
+    {
+     "type": "talk",
+     "cible": "Mère Odile, guérisseuse",
+     "texte": "Décider avec Mère Odile",
+     "dialogue": "a4_registre"
+    }
+   ],
+   "source": "Bible A4-05 ; lieu jeu3d « la cabane de la guérisseuse »",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 17,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     },
+     {
+      "quest": "a4_pieux",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a4_digue",
+   "titre": "L'attaque sur la digue",
+   "donneur": [
+    "Brin l'alchimiste"
+   ],
+   "offre": "Des hommes armés veulent détruire la digue pour effacer les traces. Les ouvriers sont dessus.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "revenant"
+     ],
+     "n": 4,
+     "texte": "Défendre la digue",
+     "apparition": {
+      "at": [
+       58,
+       100
+      ],
+      "kind": "revenant"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "Brin l'alchimiste",
+     "cle": "a4_passeur",
+     "question": "Le passeur a transporté les caisses sans connaître leur contenu. Un habitant veut le frapper.",
+     "options": [
+      [
+       "L'en empêcher",
+       "proteger",
+       "Le passeur te devra une information. Sa responsabilité reste entière."
+      ],
+      [
+       "Le laisser répondre seul devant le village",
+       "village",
+       "Le village décidera. Le passeur ne te regarde plus."
+      ]
+     ],
+     "texte": "Décider"
+    }
+   ],
+   "source": "Bible 4.28-4.36",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 17,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     },
+     {
+      "quest": "a4_remedes",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "saga_marais",
+   "titre": "Le sceau de Marais de Grisebrume",
+   "niveau": 18,
+   "donneur": [
+    "Mère Odile, guérisseuse"
+   ],
+   "offre": "<b>Mère Grisebrume</b> était guérisseuse avant que le sceau noir ne la ronge. Son marais empoisonne tout. Va au bout du chemin de pilotis, vers le sud : emporte des antidotes.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_marais"
+     ],
+     "n": 1,
+     "texte": "Vaincre le porteur du sceau : au sud de la forêt, au fond du marais"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Elle repose enfin… Merci, voyageur. Le marais pourra guérir. Prends ceci.",
+     "kind": "histoire"
+    },
+    {
+     "set": "sceau_marais_brise"
+    }
+   ],
+   "source": "jeu3d SAGA.marais",
+   "arc": 4,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     },
+     {
+      "quest": "a4_digue",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a4_veille",
+   "titre": "Un soir de veille",
+   "donneur": [
+    "Mère Odile, guérisseuse"
+   ],
+   "offre": "Les habitants veillent sur la digue réparée. Viens.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      50,
+      95
+     ],
+     "r": 4.0,
+     "texte": "Rejoindre la veille sur la digue",
+     "dialogue": "a4_veille"
+    }
+   ],
+   "source": "Bible 4.44, 4.51",
+   "arc": 4,
+   "runtime": "narr",
+   "niveau": 18,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc03_termine"
+     },
+     {
+      "quest": "saga_marais",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc04_termine"
+    },
+    {
+     "log": "Arc 4 terminé : La brume des dettes.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 4 terminé — La brume des dettes"
+    }
+   ]
+  }
+ ]
+}

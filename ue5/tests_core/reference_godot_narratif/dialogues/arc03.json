@@ -1,0 +1,103 @@
+{
+ "arc": 3,
+ "titre": "Le col des serments",
+ "dialogues": [
+  {
+   "id": "a3_orelia",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Orélia, veilleuse des cimes",
+     "texte": "Montre-moi tes chaussures. Tes cordes. Ton arme. Ta réputation ne m'intéresse pas : la montagne ne la lira pas.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Orélia, veilleuse des cimes",
+     "texte": "La montagne ne se soucie pas de ton courage. Elle vérifie seulement si tu as préparé tes appuis."
+    }
+   },
+   "fonction": "Bible 3.03 et réplique repère d'Orélia."
+  },
+  {
+   "id": "a3_tavik",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Tavik le colporteur",
+     "texte": "J'ai couru parce que j'ai cru entendre quelqu'un appeler. Je ne veux plus qu'un autre coureur arrive trop tard."
+    }
+   }
+  },
+  {
+   "id": "a3_brume",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Sœur Brume",
+     "texte": "Soigner quelqu'un ne signifie pas approuver ce qu'il a fait. Cela signifie qu'il est encore vivant."
+    }
+   }
+  },
+  {
+   "id": "a3_registre",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Orélia, veilleuse des cimes",
+     "texte": "Le registre des passages : plusieurs convois avec des outils de fouille et des caisses scellées.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Orélia, veilleuse des cimes",
+     "texte": "Une ligne dit « Grisebrume ». Une direction. Pas une explication.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Tavik le colporteur",
+     "texte": "Brûlons-le. Ce registre attirera une autre attaque.",
+     "suite": "n3"
+    },
+    "n3": {
+     "qui": "Orélia, veilleuse des cimes",
+     "texte": "Non. On le garde.",
+     "choix": [
+      {
+       "label": "Garder une copie et montrer le registre aux personnes concernées",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a3_registre",
+         "v": "copie"
+        }
+       ]
+      },
+      {
+       "label": "Laisser Tavik le brûler",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a3_registre",
+         "v": "brule"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 3.43-3.46, 3.52."
+  }
+ ],
+ "noms": {}
+}

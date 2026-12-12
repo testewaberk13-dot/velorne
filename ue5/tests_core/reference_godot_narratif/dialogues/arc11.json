@@ -1,0 +1,82 @@
+{
+ "arc": 11,
+ "titre": "Les mirages ont une mémoire",
+ "dialogues": [
+  {
+   "id": "a11_ilyane",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Ilyane, gardienne de l'oasis",
+     "texte": "L'eau ne devient pas juste parce qu'elle coule. Il faut encore décider comment on la partage."
+    }
+   }
+  },
+  {
+   "id": "a11_kharim",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Kharim le caravanier",
+     "texte": "Une route effacée n'est pas forcément une route perdue. Mais il faut cesser de prétendre qu'on la voit encore."
+    }
+   }
+  },
+  {
+   "id": "a11_mirage",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Un enfant",
+     "texte": "C'est lui ! C'est mon oncle, là, au-dessus du bassin !",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Ilyane, gardienne de l'oasis",
+     "texte": "La lumière basse déplace l'image. Je peux expliquer ce qu'on voit. Je ne peux pas expliquer ce qu'il ressent.",
+     "choix": [
+      {
+       "label": "(Rester près de l'enfant et écouter.)",
+       "va": ""
+      }
+     ]
+    }
+   },
+   "fonction": "Bible 11.31-11.35 : ne pas confirmer une apparition."
+  },
+  {
+   "id": "a11_conseil",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Ilyane, gardienne de l'oasis",
+     "texte": "Contrôle partagé des vannes. Registre consultable par tous les quartiers. Révision dans une saison.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Un habitant",
+     "texte": "On n'a pas réparé toutes nos disputes. Pour la première fois, au moins, on sait où les regarder.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Kharim le caravanier",
+     "texte": "La route des Monts de Fer est praticable jusqu'au pied des montagnes. Méfie-toi du vent dans les cols."
+    }
+   },
+   "fonction": "Bible 11.46-11.58 ; réplique repère d'un habitant (bible)."
+  }
+ ],
+ "noms": {}
+}

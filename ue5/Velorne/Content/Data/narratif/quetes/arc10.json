@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 10,
  "titre": "La jungle ne pardonne pas l'orgueil",
  "quetes": [
@@ -34,6 +34,21 @@
      ],
      "n": 3,
      "texte": "Dégager l'accès à la plateforme",
+     "apparition": {
+      "at": [
+       28,
+       232
+      ],
+      "kind": "serpent_jungle"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "serpent_jungle"
+     ],
+     "n": 2,
+     "texte": "Acte III — Serpents du sous-bois autour des cueilleurs",
      "apparition": {
       "at": [
        28,
@@ -350,6 +365,21 @@
      "texte": "Explorer les ruines sous les racines",
      "trouve": "Une inscription fragmentaire évoque « un passage » et « une veille ». Le sujet de la phrase manque. Thalwen refuse de deviner.",
      "lieu": "Explorer les ruines sous les racines"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "serpent_jungle"
+     ],
+     "n": 2,
+     "texte": "Acte II — Désamorcer les pièges, serpents en embuscade",
+     "apparition": {
+      "at": [
+       22,
+       262
+      ],
+      "kind": "serpent_jungle"
+     }
     }
    ],
    "source": "Bible 10.36-10.50",
@@ -377,6 +407,31 @@
    ],
    "offre": "<b>Ssyrath</b> règne sur le sud-ouest de la jungle. Les Gardiens du Vivant veulent qu'on l'arrête.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      36,
+      252
+     ],
+     "r": 4.0,
+     "texte": "Acte I — La route vers le gardien de la jungle",
+     "trouve": "Lianes lourdes, sol meuble."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "panthere"
+     ],
+     "n": 2,
+     "texte": "Acte II — Panthères du sous-bois",
+     "apparition": {
+      "at": [
+       38,
+       254
+      ],
+      "kind": "panthere"
+     }
+    },
     {
      "type": "kill",
      "cible": [

@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 3,
  "titre": "Le col des serments",
  "quetes": [
@@ -20,6 +20,21 @@
      "texte": "Réparer les volets du relais",
      "trouve": "Les volets tiennent. Le relais te laisse une place près du feu.",
      "lieu": "Réparer les volets du relais"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_neiges"
+     ],
+     "n": 2,
+     "texte": "Acte I — Deux loups attirés par la lumière du relais",
+     "apparition": {
+      "at": [
+       212,
+       42
+      ],
+      "kind": "loup_neiges"
+     }
     },
     {
      "type": "talk",
@@ -60,18 +75,43 @@
      "lieu": "Récupérer les cordes de la corniche"
     },
     {
+     "type": "go",
+     "at": [
+      232,
+      24
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Grimper sur la corniche glacée",
+     "trouve": "La glace est lisse : chaque pas compte."
+    },
+    {
      "type": "kill",
      "cible": [
       "loup_neiges"
      ],
      "n": 3,
-     "texte": "Repousser les loups attirés par le bruit",
+     "texte": "Acte II — Repousser les loups attirés par le bruit",
+     "apparition": {
+      "at": [
+       230,
+       22
+      ],
+      "kind": "loup_neiges"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "harpie"
+     ],
+     "n": 1,
+     "texte": "Acte II — Une harpie plonge depuis les hauteurs",
      "apparition": {
       "at": [
        232,
-       24
+       18
       ],
-      "kind": "loup_neiges"
+      "kind": "harpie"
      }
     },
     {
@@ -131,16 +171,31 @@
      "lieu": "Le cairn des éclaireurs"
     },
     {
+     "type": "go",
+     "at": [
+      226,
+      32
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Comparer la seconde série de cairns",
+     "trouve": "Les pierres ont été déplacées à la main, pas par l'avalanche."
+    },
+    {
+     "type": "talk",
+     "cible": "Tavik le colporteur",
+     "texte": "Acte II — Interroger Tavik, gardien de la cloche"
+    },
+    {
      "type": "kill",
      "cible": [
       "squelette_gele"
      ],
      "n": 3,
-     "texte": "Défendre les vivres pendant le faux signal",
+     "texte": "Acte III — Défendre les vivres pendant le faux signal",
      "apparition": {
       "at": [
-       238,
-       34
+       228,
+       30
       ],
       "kind": "squelette_gele"
      }
@@ -193,6 +248,21 @@
      "texte": "Fouiller la cavité",
      "trouve": "Une partie des vivres a gelé. Le reste est récupérable.",
      "lieu": "Fouiller la cavité"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "mage_givre"
+     ],
+     "n": 2,
+     "texte": "Acte I — Deux mages du givre dans la cavité",
+     "apparition": {
+      "at": [
+       250,
+       47
+      ],
+      "kind": "mage_givre"
+     }
     },
     {
      "type": "talk",
@@ -308,6 +378,41 @@
    "offre": "<b>Kragh</b>, l'Alpha blanc, mène les loups des neiges depuis qu'il porte le sceau. Il se tient au nord-est des cimes. Couvre-toi : le froid ralentit.",
    "etapes": [
     {
+     "type": "go",
+     "at": [
+      236,
+      20
+     ],
+     "r": 4.0,
+     "texte": "Acte I — La traque dans les cimes",
+     "trouve": "Des traces de grande meute ; les loups rôdent."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_neiges"
+     ],
+     "n": 3,
+     "texte": "Acte I — La meute de Kragh",
+     "apparition": {
+      "at": [
+       238,
+       22
+      ],
+      "kind": "loup_neiges"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      240,
+      26
+     ],
+     "r": 4.0,
+     "texte": "Acte II — La tanière : ponts de glace",
+     "trouve": "Un pont de glace luisant ; au fond de la tanière, une forme blanche se redresse."
+    },
+    {
      "type": "kill",
      "cible": [
       "boss_neige"
@@ -361,10 +466,50 @@
      "lieu": "Dégager le convoi enseveli"
     },
     {
+     "type": "kill",
+     "cible": [
+      "ours_glace"
+     ],
+     "n": 1,
+     "texte": "Acte I — Un ours des glaces attiré par l'avalanche",
+     "apparition": {
+      "at": [
+       222,
+       62
+      ],
+      "kind": "ours_glace"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      221,
+      61
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Fouiller le convoi : le registre des passages",
+     "trouve": "Le registre mentionne une destination : Grisebrume."
+    },
+    {
      "type": "talk",
      "cible": "Orélia, veilleuse des cimes",
      "texte": "Décider du registre avec Orélia et Tavik",
      "dialogue": "a3_registre"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "echo_givre"
+     ],
+     "n": 1,
+     "texte": "Acte IV — L'écho sous la glace",
+     "apparition": {
+      "at": [
+       218,
+       58
+      ],
+      "kind": "echo_givre"
+     }
     }
    ],
    "fin_effets": [

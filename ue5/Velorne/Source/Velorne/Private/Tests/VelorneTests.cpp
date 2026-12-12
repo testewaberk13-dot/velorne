@@ -71,7 +71,7 @@ bool FVelorneDataTest::RunTest(const FString& Parameters)
 	TestEqual(TEXT("96 PNJ"), Data->CountRows(TEXT("pnj")), 96);
 	TestEqual(TEXT("8 styles d'armes (epee lourde ajoutee)"), Data->CountRows(TEXT("styles")), 8);
 	TestEqual(TEXT("101 patterns de creatures (hors boss)"), Data->CountRows(TEXT("patterns_creatures")), 101);
-	TestEqual(TEXT("1089 lignes au total (980 fiches + 8 armes de depart + 101 patterns de creatures)"), Total, 1089);
+	TestEqual(TEXT("1090 lignes au total (981 fiches + 8 armes de depart + 101 patterns de creatures)"), Total, 1090);
 	TestEqual(TEXT("arsenal.json n'est pas une table"), Data->CountRows(TEXT("arsenal")), 0);
 	TestTrue(TEXT("Le loup brute existe"), Data->FindRow(TEXT("ennemis"), TEXT("wolf_brute")).IsValid());
 	return true;
@@ -94,7 +94,7 @@ bool FVelorneSagaTest::RunTest(const FString& Parameters)
 	const FString Dir = FPaths::Combine(VelorneFiles::DataDir(), TEXT("narratif"));
 	for (const FString& F : VelorneFiles::List(FPaths::Combine(Dir, TEXT("quetes")))) { velorne::Json J; if (VelorneFiles::Read(F, J)) Q.LoadJson(J, "narr"); }
 	for (const FString& F : VelorneFiles::List(FPaths::Combine(Dir, TEXT("dialogues")))) { velorne::Json J; if (VelorneFiles::Read(F, J)) D.LoadJson(J); }
-	TestEqual(TEXT("135 quetes jouees par le moteur narratif"), static_cast<int32>(Q.Defs.size()), 135);
+	TestEqual(TEXT("142 quetes jouees par le moteur narratif"), static_cast<int32>(Q.Defs.size()), 142);
 	TestEqual(TEXT("130 dialogues"), static_cast<int32>(D.Defs.size()), 130);
 	return true;
 }

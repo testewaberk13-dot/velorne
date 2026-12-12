@@ -1,4 +1,4 @@
-{
+﻿{
  "source": "Bible scénaristique Vélorne, arcs 1 à 17 (référence principale, décision du créateur du 02/12/2026). Conditions d'entrée et de sortie : socle N1.",
  "arcs": [
   {
@@ -234,7 +234,11 @@
   {
    "n": 17,
    "titre": "Le Premier Souffle",
-   "regions": [],
+   "regions": [
+    "corrompues",
+    "temple",
+    "confins"
+   ],
    "entree": {
     "flag": "arc16_termine"
    },

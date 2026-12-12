@@ -8,6 +8,7 @@ C=../Velorne/Source/Velorne/Core
 F="-std=c++17 -O2 -Wall -Wextra -Wshadow"
 g++ $F -o test_regles test_regles.cpp $C/VelorneSpin.cpp $C/VelorneCombat.cpp $C/VelorneHeroHit.cpp && ./test_regles
 g++ $F -o test_narratif test_narratif.cpp $C/VelorneJson.cpp $C/VelorneNarrative.cpp && ./test_narratif
+g++ $F -o test_refonte test_refonte.cpp $C/VelorneJson.cpp $C/VelorneNarrative.cpp && ./test_refonte
 g++ $F -o test_magies test_magies.cpp $C/VelorneSkills.cpp $C/VelorneTrajectory.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_magies
 g++ $F -o test_armes test_armes.cpp $C/VelorneWeapons.cpp $C/VelorneCombat.cpp $C/VelorneJson.cpp && ./test_armes
 g++ $F -o test_apparence test_apparence.cpp $C/VelorneAppearance.cpp $C/VelorneJson.cpp && ./test_apparence

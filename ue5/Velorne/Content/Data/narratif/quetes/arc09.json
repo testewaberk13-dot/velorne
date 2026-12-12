@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 9,
  "titre": "Le reflet qui se brise",
  "quetes": [
@@ -42,6 +42,16 @@
       ],
       "kind": "oeil_prisme"
      }
+    },
+    {
+     "type": "go",
+     "at": [
+      240,
+      168
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Aligner les balises au centre de la galerie",
+     "trouve": "Les prismes s'accordent : un chemin de lumière s'ouvre."
     }
    ],
    "source": "Bible 9.06-9.10",
@@ -171,6 +181,21 @@
      "lieu": "Suivre la piste des récolteurs"
     },
     {
+     "type": "kill",
+     "cible": [
+      "golem_cristal"
+     ],
+     "n": 2,
+     "texte": "Acte II — Golems de cristal gardent les veines",
+     "apparition": {
+      "at": [
+       256,
+       202
+      ],
+      "kind": "golem_cristal"
+     }
+    },
+    {
      "type": "choice",
      "cible": "Elyndra, gardienne des maîtrises",
      "cle": "a9_recolteurs",
@@ -273,57 +298,62 @@
       262,
       205
      ],
-     "r": 2.5,
-     "texte": "Première note : se tenir au pied du cristal grave",
-     "trouve": "Une note basse, presque un souffle. Le cristal vibre sous ta main, puis se tait.",
-     "lieu": "Le cercle des sylphes"
-    },
-    {
-     "type": "go",
-     "at": [
-      270,
-      213
-     ],
-     "r": 2.5,
-     "texte": "Deuxième note : monter au cristal du nord",
-     "trouve": "La note monte d'un cran. Quelque chose, dans l'air, attend la suivante.",
-     "lieu": "Le cercle des sylphes"
-    },
-    {
-     "type": "go",
-     "at": [
-      278,
-      205
-     ],
-     "r": 2.5,
-     "texte": "Troisième note : contourner le cristal fendu",
-     "trouve": "Elle sonne faux. Tu comprends qu'il faut la laisser résonner jusqu'au bout, sans la forcer.",
-     "lieu": "Le cercle des sylphes"
-    },
-    {
-     "type": "go",
-     "at": [
-      270,
-      197
-     ],
-     "r": 2.5,
-     "texte": "Quatrième note : rejoindre le cristal clair, à l'est du cercle",
-     "trouve": "Les quatre notes se répondent. Le cercle chante seul, et le vent se lève autour de toi.",
-     "lieu": "Le cercle des sylphes"
+     "r": 4.0,
+     "texte": "Acte I — Se présenter au cercle des sylphes",
+     "trouve": "Le cercle des sylphes : un anneau de cristal ouvert sur le ciel. Les sylphes célestes vous observent, sans parole."
     },
     {
      "type": "kill",
      "cible": [
-      "sylphe_cristal"
+      "sylphe_celeste"
      ],
-     "n": 3,
-     "texte": "Tenir face aux sylphes qui éprouvent ton souffle",
+     "n": 2,
+     "texte": "Acte II — Épreuve du vent : repousser les sylphes célestes",
      "apparition": {
       "at": [
        270,
        205
       ],
-      "kind": "sylphe_cristal"
+      "kind": "sylphe_celeste"
+     }
+    },
+    {
+     "type": "choice",
+     "cible": "sylphe",
+     "cle": "envol",
+     "texte": "Acte III — Choisir ce que vous donnez au ciel",
+     "question": "Les sylphes se placent en cercle autour de vous. Le vent attend votre réponse.",
+     "options": [
+      [
+       "Offrir un souffle de courage",
+       "courage",
+       "Le vent s'ouvre sans bruit."
+      ],
+      [
+       "Promettre de revenir",
+       "promesse",
+       "Les sylphes s'inclinent ; le ciel vous reconnaît."
+      ],
+      [
+       "Demander ce que le ciel garde",
+       "question",
+       "Un sylphe murmure un nom que vous n'entendrez qu'une fois."
+      ]
+     ]
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "sylphe_celeste"
+     ],
+     "n": 3,
+     "texte": "Acte IV — Épreuve finale : la danse des sylphes célestes",
+     "apparition": {
+      "at": [
+       270,
+       213
+      ],
+      "kind": "sylphe_celeste"
      }
     },
     {

@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 14,
  "titre": "Le Pacte des peuples libres",
  "quetes": [
@@ -81,6 +81,16 @@
    ],
    "offre": "Une expédition civile a disparu près de la Vallée. Une balise, et au loin un porteur de fragment.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      130,
+      310
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Les ruelles de l'ombre",
+     "trouve": "Des cris venus d'un entrepôt."
+    },
     {
      "type": "choice",
      "cible": "Morwen, veilleuse du Voile",
@@ -358,6 +368,16 @@
    ],
    "offre": "",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      150,
+      322
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Le mur extérieur",
+     "trouve": "Les chevaliers déchus attaquent par la brèche."
+    },
     {
      "type": "kill",
      "cible": [

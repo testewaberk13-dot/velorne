@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 17,
  "titre": "Le Premier Souffle",
  "quetes": [
@@ -141,6 +141,250 @@
    "principale": true
   },
   {
+   "id": "a17_breche",
+   "titre": "La brèche des cendres",
+   "donneur": [
+    "selyne"
+   ],
+   "principale": true,
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "quest": "a17_preuves",
+      "st": "done"
+     }
+    ]
+   },
+   "contexte": "Au sud du Temple enfoui, une brèche mène à une région que personne n'a cartographiée.",
+   "but": "Franchir la brèche.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      240,
+      480
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Entrer dans la brèche au sud du Temple enfoui",
+     "trouve": "Une faille de cendres blanches ; au-delà, l'air est immobile."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "horreur"
+     ],
+     "n": 3,
+     "texte": "Acte II — Les horreurs de la lisière",
+     "apparition": {
+      "at": [
+       240,
+       500
+      ],
+      "kind": "horreur"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      240,
+      512
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Atteindre le Seuil des Cendres blanches",
+     "trouve": "Le Seuil : une plaine de cendres blanches sans vent."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 900,
+      "xp": 6000
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 17, dossier arc17_refonte.md, arc17_region_confins.md)",
+   "arc": 17,
+   "runtime": "narr"
+  },
+  {
+   "id": "a17_confins",
+   "titre": "La mer des reflets",
+   "donneur": [
+    "selyne"
+   ],
+   "principale": true,
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "quest": "a17_breche",
+      "st": "done"
+     }
+    ]
+   },
+   "contexte": "La mer des reflets défie les voyageurs avec leurs propres victoires.",
+   "but": "Traverser la mer des reflets.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      214,
+      538
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Traverser la Mer des Reflets",
+     "trouve": "L'eau montre ce que vous avez affronté."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "ombre_errante"
+     ],
+     "n": 3,
+     "texte": "Acte II — Des reflets d'ombres errantes sortent de l'eau",
+     "apparition": {
+      "at": [
+       216,
+       540
+      ],
+      "kind": "ombre_errante"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "cultiste_nyx"
+     ],
+     "n": 3,
+     "texte": "Acte III — Des reflets de cultistes",
+     "apparition": {
+      "at": [
+       218,
+       542
+      ],
+      "kind": "cultiste_nyx"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      262,
+      545
+     ],
+     "r": 4.0,
+     "texte": "Acte IV — Rejoindre l'Escalier des Sceaux",
+     "trouve": "Un escalier de pierre noire, quatre paliers."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 900,
+      "xp": 6000
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 17, dossier arc17_refonte.md, arc17_region_confins.md)",
+   "arc": 17,
+   "runtime": "narr"
+  },
+  {
+   "id": "a17_escalier",
+   "titre": "L'escalier des sceaux",
+   "donneur": [
+    "selyne"
+   ],
+   "principale": true,
+   "niveau": 90,
+   "dispo": {
+    "all": [
+     {
+      "quest": "a17_confins",
+      "st": "done"
+     }
+    ]
+   },
+   "contexte": "L'escalier des Sceaux monte au Foyer du Premier Souffle, où Nyrathos est né.",
+   "but": "Gravir l'escalier.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      262,
+      548
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Premier palier : les premiers sceaux",
+     "trouve": "Un sceau noir fendu, encore tiède."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_corrompu"
+     ],
+     "n": 3,
+     "texte": "Acte II — Deuxième palier : la meute des sceaux",
+     "apparition": {
+      "at": [
+       264,
+       552
+      ],
+      "kind": "loup_corrompu"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      262,
+      558
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Troisième palier : la porte à quatre notes",
+     "trouve": "Une porte aux quatre notes : l'écho répond quand la bonne est jouée."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "horreur"
+     ],
+     "n": 2,
+     "texte": "Acte IV — Quatrième palier : les gardiens du Foyer",
+     "apparition": {
+      "at": [
+       250,
+       564
+      ],
+      "kind": "horreur"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      240,
+      566
+     ],
+     "r": 4.0,
+     "texte": "Acte V — Atteindre le Foyer",
+     "trouve": "Le Foyer : l'origine des sceaux noirs. Quelque chose y attend."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 900,
+      "xp": 6000
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 17, dossier arc17_refonte.md, arc17_region_confins.md)",
+   "arc": 17,
+   "runtime": "narr"
+  },
+  {
    "id": "a17_combat",
    "titre": "La dernière menace",
    "donneur": [
@@ -151,11 +395,12 @@
     {
      "type": "go",
      "at": [
-      246,
-      400
+      240,
+      566
      ],
-     "r": 10,
-     "texte": "Rejoindre les alliés aux Terres Corrompues",
+     "r": 4.0,
+     "texte": "Acte I — Le Foyer : se préparer",
+     "trouve": "Le Foyer attend.",
      "dialogue": "a17_veille"
     },
     {
@@ -213,7 +458,7 @@
       "flag": "arc16_termine"
      },
      {
-      "quest": "a17_preuves",
+      "quest": "a17_escalier",
       "st": "done"
      }
     ]
@@ -305,6 +550,77 @@
     ]
    },
    "principale": true
+  },
+  {
+   "id": "a17_oracle",
+   "titre": "L'Oracle enfoui",
+   "donneur": [
+    "selyne"
+   ],
+   "principale": false,
+   "niveau": 92,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc15_termine"
+     },
+     {
+      "quest": "a17_combat",
+      "st": "done"
+     }
+    ]
+   },
+   "contexte": "Une épreuve facultative réservée à ceux qui ont tout vu.",
+   "but": "Vaincre l'Oracle enfoui.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      59,
+      410
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Retrouver l'Oracle enfoui",
+     "trouve": "L'Oracle enfoui dort sous le Temple."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "boss_temple"
+     ],
+     "n": 1,
+     "texte": "Acte II — Affronter l'Oracle enfoui",
+     "apparition": {
+      "at": [
+       59,
+       410
+      ],
+      "kind": "boss_temple"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      206,
+      560
+     ],
+     "r": 4.0,
+     "texte": "Acte III — La Salle des Absents",
+     "trouve": "Les mains des donneurs de dons, gravées dans la pierre."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 3000,
+      "xp": 20000
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 17, dossier arc17_refonte.md, arc17_region_confins.md)",
+   "arc": 17,
+   "runtime": "narr"
   }
  ]
 }

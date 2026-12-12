@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 12,
  "titre": "Le tournoi des peuples libres",
  "quetes": [
@@ -80,6 +80,21 @@
       "at": [
        150,
        178
+      ],
+      "kind": "loup_dore"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_dore"
+     ],
+     "n": 2,
+     "texte": "Acte III — Deuxième vague de l'arène",
+     "apparition": {
+      "at": [
+       146,
+       184
       ],
       "kind": "loup_dore"
      }
@@ -405,7 +420,7 @@
    "dispo": {
     "all": [
      {
-      "flag": "arc11_termine"
+      "flag": "arc08_termine"
      }
     ]
    },
@@ -419,6 +434,31 @@
    ],
    "offre": "<b>Gorvak</b>, golem-roi, s'est réveillé au fond des forges du sud-est. Arrête-le avant qu'il ne forge une armée.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      240,
+      252
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Monter vers le boss des monts",
+     "trouve": "Vent froid, pente raide."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "harpie"
+     ],
+     "n": 3,
+     "texte": "Acte II — Harpies sur la crête",
+     "apparition": {
+      "at": [
+       242,
+       254
+      ],
+      "kind": "harpie"
+     }
+    },
     {
      "type": "kill",
      "cible": [

@@ -1,0 +1,112 @@
+{
+ "arc": 4,
+ "titre": "La brume des dettes",
+ "dialogues": [
+  {
+   "id": "a4_odile_remede",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Mère Odile, guérisseuse",
+     "texte": "Ce remède soulage. Il ne guérit pas. Je ne le présenterai pas comme une guérison.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Mère Odile, guérisseuse",
+     "texte": "Celui-ci, je l'ai gardé de ma maîtresse. Sa dernière préparation. Je n'ai jamais osé l'ouvrir."
+    }
+   },
+   "fonction": "Bible 4.11 ; raccord avec le « remède inachevé » de Mère Grisebrume (jeu3d) — PROPOSITION de raccord, à valider."
+  },
+  {
+   "id": "a4_brin",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Brin l'alchimiste",
+     "texte": "Le bois ne ment pas. Mais il ne raconte pas tout non plus. Il faut regarder qui l'a posé et pourquoi."
+    }
+   }
+  },
+  {
+   "id": "a4_gobo",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Gobo le passeur",
+     "texte": "Un chemin n'est pas à moi. Mais si tout le monde l'emprunte, demain il n'existera plus."
+    }
+   }
+  },
+  {
+   "id": "a4_registre",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Mère Odile, guérisseuse",
+     "texte": "J'ai voulu éviter la peur. J'ai seulement laissé les autres porter une peur qu'ils ne pouvaient pas comprendre.",
+     "choix": [
+      {
+       "label": "Rendre publique la chaîne de livraison, noms des patients protégés",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a4_divulgation",
+         "v": "chaine"
+        }
+       ]
+      },
+      {
+       "label": "Tout publier",
+       "va": "",
+       "effets": [
+        {
+         "choose": "a4_divulgation",
+         "v": "tout"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "fonction": "Bible A4-05 et réplique repère de Mère Odile."
+  },
+  {
+   "id": "a4_veille",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Mère Odile, guérisseuse",
+     "texte": "Le remède de ma maîtresse… Elle le tenait encore dans sa main. Je comprends maintenant pourquoi je n'osais pas l'ouvrir.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Brin l'alchimiste",
+     "texte": "Une caisse vide, une trace de métal fondu. Les livraisons vont vers Cendrefeu.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Gobo le passeur",
+     "texte": "La brume se lève. Regarde : on voit le cratère d'ici."
+    }
+   },
+   "fonction": "Bible 4.44-4.51 ; raccord claude avec la chute de Grisebrume."
+  }
+ ],
+ "noms": {}
+}

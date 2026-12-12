@@ -8,7 +8,7 @@ using namespace velorne;
 
 static int echecs = 0, verifs = 0;
 #define VERIF(cond, ...) do { ++verifs; if (!(cond)) { ++echecs; if (echecs < 30) { std::printf("ÉCHEC l.%d : ", __LINE__); std::printf(__VA_ARGS__); std::printf("\n"); } } } while (0)
-static const std::string DATA = "../Velorne/Content/Data/narratif/";
+static const std::string DATA = "reference_godot_narratif/"; // données figées (avant la refonte du 12/12/2026) : parité avec Godot
 
 // Compare deux valeurs JSON : nombres par valeur (Godot écrit 1 pour 1.0), objets sans tenir compte de l'ordre.
 static bool Egal(const Json& a, const Json& b) {

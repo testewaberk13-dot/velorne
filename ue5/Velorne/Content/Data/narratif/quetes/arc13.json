@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 13,
  "titre": "La Citadelle de Malvorak",
  "quetes": [
@@ -55,6 +55,16 @@
      "texte": "Passer la bannière déchirée",
      "trouve": "Une bannière en lambeaux, aux couleurs effacées. On devine encore un soleil levant : la Citadelle fut une forteresse de la Couronne d'Aube avant d'être celle de Malvorak.",
      "lieu": "La bannière déchirée"
+    },
+    {
+     "type": "go",
+     "at": [
+      216,
+      102
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Le vieux couloir des chevaliers",
+     "trouve": "Des armures à genoux dans l'ombre."
     },
     {
      "type": "choice",
@@ -161,6 +171,16 @@
    "offre": "Certains couloirs réagissent aux traces des sceaux. Magique ou mécanique, je ne sais pas.",
    "etapes": [
     {
+     "type": "go",
+     "at": [
+      228,
+      98
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Entrer dans la nécropole : écho de pas",
+     "trouve": "Votre propre pas vous revient avec un décalage."
+    },
+    {
      "type": "kill",
      "cible": [
       "garde_ossements"
@@ -249,6 +269,16 @@
    ],
    "offre": "",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      244,
+      106
+     ],
+     "r": 4.0,
+     "texte": "Acte I — L'antichambre de Malvorak",
+     "trouve": "Un silence de pierre."
+    },
     {
      "type": "kill",
      "cible": [

@@ -1,0 +1,429 @@
+{
+ "arc": 6,
+ "titre": "Les épaves n'ont pas oublié",
+ "quetes": [
+  {
+   "id": "a6_signal",
+   "titre": "Le signal dans la brume",
+   "donneur": [
+    "Nyméa, capitaine du port"
+   ],
+   "offre": "Un feu de détresse près des récifs. Prends une corde et vérifie la marée avant de partir.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Nyméa, capitaine du port",
+     "texte": "Écouter Nyméa",
+     "dialogue": "a6_nymea"
+    },
+    {
+     "type": "go",
+     "at": [
+      22,
+      190
+     ],
+     "r": 4.0,
+     "texte": "Rejoindre le bateau sans équipage",
+     "trouve": "Des traces de lutte, aucune victime. Les cordages ont été coupés de l'intérieur. Un carnet de cargaison, une liste de noms à demi effacée.",
+     "lieu": "Rejoindre le bateau sans équipage"
+    },
+    {
+     "type": "go",
+     "at": [
+      10,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Sauver le marin réfugié sur un îlot",
+     "trouve": "Le marin refuse de rentrer tant qu'il ne sait pas qui l'a trahi.",
+     "lieu": "Sauver le marin réfugié sur un îlot"
+    }
+   ],
+   "source": "Bible A6-01",
+   "arc": 6,
+   "runtime": "narr",
+   "niveau": 23,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q017",
+   "titre": "Les noyés de la baie",
+   "donneur": [
+    "Nyméa, capitaine du port"
+   ],
+   "offre": "Les pirates noyés remontent des épaves la nuit. Renvoie-en <b>6</b> au fond.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "pirate_noye"
+     ],
+     "n": 6,
+     "texte": "Les pirates noyés remontent des épaves la nuit. Renvoie-en <b>6</b> au fond.",
+     "apparition": {
+      "at": [
+       40,
+       190
+      ],
+      "kind": "pirate_noye"
+     }
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 600,
+      "xp": 900,
+      "items": [
+       [
+        "potion",
+        3
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q017",
+   "arc": 6,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a6_epaves",
+   "titre": "Les trois épaves",
+   "donneur": [
+    "Corven le marin"
+   ],
+   "offre": "Trois épaves, trois époques. Une seule a été réparée comme la caisse que tu traînes depuis Cendrefeu.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      70,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Inspecter l'épave de la Fortune grise",
+     "trouve": "Une coque retournée, à moitié enfouie dans le sable. Sur la proue, un nom : « La Fortune grise ». C'était le navire du Capitaine Morne, avant qu'il ne refuse de mourir.",
+     "lieu": "L'épave de la Fortune grise"
+    },
+    {
+     "type": "go",
+     "at": [
+      55,
+      205
+     ],
+     "r": 4.0,
+     "texte": "Inspecter l'épave récente",
+     "trouve": "Une cloison cache des outils d'atelier et des caisses vides. Sous le goudron, un cercle brisé, de forme proche, de facture différente.",
+     "lieu": "Inspecter l'épave récente"
+    }
+   ],
+   "fin_effets": [
+    {
+     "log": "Deux marques, deux artisans : le signe commun ne suffit pas à établir un lien.",
+     "kind": "indice"
+    }
+   ],
+   "source": "Bible A6-02",
+   "arc": 6,
+   "runtime": "narr",
+   "niveau": 23,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     },
+     {
+      "quest": "a6_signal",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q018",
+   "titre": "Le capitaine qui ne meurt pas",
+   "donneur": [
+    "Nyméa, capitaine du port"
+   ],
+   "offre": "Le <b>Capitaine Morne</b> commande les noyés depuis l'épave à l'est du port. Libère la baie.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "boss_cote"
+     ],
+     "n": 1,
+     "texte": "Le <b>Capitaine Morne</b> commande les noyés depuis l'épave à l'est du port. Libère la baie."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1500,
+      "xp": 2500,
+      "items": [
+       [
+        "mithril",
+        2
+       ]
+      ]
+     }
+    }
+   ],
+   "source": "jeu3d SIDEQ.q018",
+   "arc": 6,
+   "runtime": "narr",
+   "niveau": 24,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     },
+     {
+      "quest": "a6_epaves",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "q023",
+   "titre": "Le journal de la Fortune grise",
+   "niveau": 20,
+   "donneur": [
+    "Nyméa, capitaine du port"
+   ],
+   "offre": "Morne et moi, on a commencé sur le même pont. Il n'était pas mauvais homme. Quelque chose l'a changé. Retrouve l'<b>épave de la Fortune grise</b>, au sud-est de la côte, et lis le registre du <b>phare éteint</b>. Puis va voir <b>Maelor</b>, au Fjord des Baleines : il achetait la cargaison de Morne.",
+   "contexte": "Le Capitaine Morne est tombé, mais personne ne sait pourquoi il refusait de mourir. Son navire, la Fortune grise, gît quelque part sur la côte.",
+   "etapes": [
+    {
+     "type": "go",
+     "at": [
+      70,
+      200
+     ],
+     "r": 4.0,
+     "texte": "Trouver l'épave de la Fortune grise, au sud-est de la côte",
+     "trouve": "Dans la cale, une caisse vide marquée d'un cercle brisé, et un livre de bord trempé : « Cargaison pour l'étranger. Ne pas ouvrir. »",
+     "lieu": "L'épave de la Fortune grise"
+    },
+    {
+     "type": "go",
+     "at": [
+      22,
+      158
+     ],
+     "r": 4.0,
+     "texte": "Lire le registre du phare éteint, à l'ouest de la côte",
+     "trouve": "Une dernière ligne, d'une autre main : « Le capitaine a ouvert la caisse. Il ne dort plus. »",
+     "lieu": "Le phare éteint"
+    },
+    {
+     "type": "talk",
+     "cible": "Maelor, maître du port",
+     "texte": "Interroger Maelor, au port du Fjord des Baleines",
+     "dit": "Morne ? Il me vendait des épaves, pas des secrets. Mais la dernière fois, il voulait aller vers l'archipel des Sirènes, livrer « quelque chose qui chante ». Je lui ai dit qu'il était fou. Vess, là-bas, en saura plus."
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 1200,
+      "xp": 3200,
+      "items": [
+       [
+        "potion",
+        4
+       ]
+      ],
+      "rel": [
+       "Nyméa, capitaine du port",
+       60
+      ],
+      "rep": [
+       "navigateurs",
+       100
+      ]
+     }
+    },
+    {
+     "log": "La piste mène à l'archipel des Sirènes.",
+     "kind": "histoire"
+    }
+   ],
+   "consequence": "Vess propose « Le chant de la conque » (niveau 54 conseillé, Nérissa vaincue).",
+   "source": "jeu3d MISSIONS.q023",
+   "arc": 6,
+   "runtime": "narr",
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a6_neria",
+   "titre": "Le doute envers Néria",
+   "donneur": [
+    "Nyméa, capitaine du port"
+   ],
+   "offre": "Le capitaine capturé parle d'itinéraires connus d'une voyageuse. Le port veut expulser Néria. Interroge-la d'abord.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Néria, voyageuse",
+     "texte": "Interroger Néria sans l'accuser",
+     "dialogue": "a6_neria"
+    },
+    {
+     "type": "go",
+     "at": [
+      22,
+      158
+     ],
+     "r": 4.0,
+     "texte": "Escorter le témoin jusqu'au phare et le rallumer",
+     "trouve": "Le phare était éteint volontairement. Tu remplaces la lentille fissurée. La lumière revient.",
+     "lieu": "Escorter le témoin jusqu'au phare et le rallumer"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "pirate_noye"
+     ],
+     "n": 3,
+     "texte": "Repousser ceux qui veulent capturer le témoin",
+     "apparition": {
+      "at": [
+       24,
+       160
+      ],
+      "kind": "pirate_noye"
+     }
+    }
+   ],
+   "source": "Bible A6-04, 6.29-6.31",
+   "arc": 6,
+   "runtime": "narr",
+   "niveau": 25,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     },
+     {
+      "quest": "q018",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true
+  },
+  {
+   "id": "a6_croc",
+   "titre": "La chasse au Croc-de-marée",
+   "donneur": [
+    "Sira la charpentière"
+   ],
+   "offre": "Une bête à carapace plate se fixe sous les coques. Observe les marées avant de l'affronter.",
+   "etapes": [
+    {
+     "type": "kill",
+     "cible": [
+      "crabe_epave"
+     ],
+     "n": 1,
+     "texte": "Affronter le Croc-de-marée entre les rochers (forme provisoire)",
+     "apparition": {
+      "at": [
+       30,
+       205
+      ],
+      "kind": "crabe_epave"
+     }
+    }
+   ],
+   "source": "Bible A6-05 (PROPOSITION de monstre)",
+   "arc": 6,
+   "runtime": "narr",
+   "niveau": 25,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     }
+    ]
+   },
+   "principale": false
+  },
+  {
+   "id": "a6_cap",
+   "titre": "Le cap vers l'archipel",
+   "donneur": [
+    "Sira la charpentière"
+   ],
+   "offre": "",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "Corven le marin",
+     "texte": "Rassembler les derniers indices avec Corven",
+     "dialogue": "a6_seraphel"
+    }
+   ],
+   "source": "Bible 6.40-6.52",
+   "arc": 6,
+   "runtime": "narr",
+   "niveau": 26,
+   "dispo": {
+    "all": [
+     {
+      "flag": "arc05_termine"
+     },
+     {
+      "quest": "a6_neria",
+      "st": "done"
+     }
+    ]
+   },
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "arc06_termine"
+    },
+    {
+     "log": "Arc 6 terminé : Les épaves n'ont pas oublié.",
+     "kind": "histoire"
+    },
+    {
+     "do": "message",
+     "arg": "Arc 6 terminé — Les épaves n'ont pas oublié"
+    }
+   ]
+  }
+ ]
+}

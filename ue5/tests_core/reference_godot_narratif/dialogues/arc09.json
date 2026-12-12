@@ -1,0 +1,70 @@
+{
+ "arc": 9,
+ "titre": "Le reflet qui se brise",
+ "dialogues": [
+  {
+   "id": "a9_miriel",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Miriel, gardienne des éclats",
+     "texte": "Ce reflet montre une forme. Il ne te dit ni son nom, ni son intention, ni ce qui s'est passé avant."
+    }
+   }
+  },
+  {
+   "id": "a9_galerie",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Elyndra, gardienne des maîtrises",
+     "texte": "Si nous remplissons chaque morceau manquant avec notre imagination, nous ne restaurons pas l'histoire. Nous la remplaçons.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Miriel, gardienne des éclats",
+     "texte": "Deux silhouettes qui tendent les mains au-dessus d'un monde en formation. Je décris ce que je vois. Rien de plus.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Elyndra, gardienne des maîtrises",
+     "texte": "Un panneau est brisé. Ce qui manque, nous ne le reconstituerons pas."
+    }
+   },
+   "fonction": "Bible 9.41-9.45 ; réplique repère d'Elyndra. Aucune morale imposée à Aether ou Nyx."
+  },
+  {
+   "id": "a9_depart",
+   "auteur": "bible",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Aelion, archéologue",
+     "texte": "La forêt ne t'a pas révélé tous ses chemins. Elle t'a appris à reconnaître ceux que tu ne connais pas."
+    }
+   }
+  },
+  {
+   "id": "a9_envol",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Miriel, gardienne des éclats",
+     "texte": "Elles t'ont laissé passer. Le vent ne te portera pas pour toujours : il tient quelques instants, puis il te rend au sol. Garde ton souffle, et ne monte jamais plus haut que ce que ton retour peut payer."
+    }
+   }
+  }
+ ],
+ "noms": {}
+}

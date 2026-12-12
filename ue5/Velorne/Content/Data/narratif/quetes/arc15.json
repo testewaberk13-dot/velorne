@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 15,
  "titre": "Les trois lumières et les cinq épreuves",
  "quetes": [
@@ -109,7 +109,7 @@
    ],
    "arc": 15,
    "runtime": "narr",
-   "niveau": 78,
+   "niveau": 60,
    "dispo": {
     "all": [
      {
@@ -122,6 +122,183 @@
     ]
    },
    "principale": true
+  },
+  {
+   "id": "a15_odran_e3",
+   "titre": "Entraînement d'Odran : le souffle",
+   "donneur": [
+    "odran"
+   ],
+   "principale": false,
+   "niveau": 68,
+   "dispo": {
+    "all": [
+     {
+      "quest": "a15_odran",
+      "st": "done"
+     }
+    ]
+   },
+   "repetable": true,
+   "contexte": "Odran propose un entraînement facultatif et répétable.",
+   "but": "Terminer l'entraînement.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Parler à Odran"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "horreur"
+     ],
+     "n": 2,
+     "texte": "Combattre : Entraînement d'Odran : le souffle",
+     "apparition": {
+      "at": [
+       22,
+       300
+      ],
+      "kind": "horreur"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Rendre compte à Odran"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 300,
+      "xp": 1200
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 15, dossier arc15_refonte.md)",
+   "arc": 15,
+   "runtime": "narr"
+  },
+  {
+   "id": "a15_odran_e2",
+   "titre": "Entraînement d'Odran : l'ombre",
+   "donneur": [
+    "odran"
+   ],
+   "principale": false,
+   "niveau": 64,
+   "dispo": {
+    "all": [
+     {
+      "quest": "a15_odran",
+      "st": "done"
+     }
+    ]
+   },
+   "repetable": true,
+   "contexte": "Odran propose un entraînement facultatif et répétable.",
+   "but": "Terminer l'entraînement.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Parler à Odran"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "ombre_errante"
+     ],
+     "n": 3,
+     "texte": "Combattre : Entraînement d'Odran : l'ombre",
+     "apparition": {
+      "at": [
+       20,
+       298
+      ],
+      "kind": "ombre_errante"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Rendre compte à Odran"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 240,
+      "xp": 800
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 15, dossier arc15_refonte.md)",
+   "arc": 15,
+   "runtime": "narr"
+  },
+  {
+   "id": "a15_odran_e1",
+   "titre": "Entraînement d'Odran : la meute",
+   "donneur": [
+    "odran"
+   ],
+   "principale": false,
+   "niveau": 60,
+   "dispo": {
+    "all": [
+     {
+      "quest": "a15_odran",
+      "st": "done"
+     }
+    ]
+   },
+   "repetable": true,
+   "contexte": "Odran propose un entraînement facultatif et répétable.",
+   "but": "Terminer l'entraînement.",
+   "etapes": [
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Parler à Odran"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "loup_corrompu"
+     ],
+     "n": 4,
+     "texte": "Combattre : Entraînement d'Odran : la meute",
+     "apparition": {
+      "at": [
+       18,
+       296
+      ],
+      "kind": "loup_corrompu"
+     }
+    },
+    {
+     "type": "talk",
+     "cible": "odran",
+     "texte": "Rendre compte à Odran"
+    }
+   ],
+   "fin_effets": [
+    {
+     "do": "reward",
+     "arg": {
+      "gold": 180,
+      "xp": 400
+     }
+    }
+   ],
+   "source": "Refonte missions 12/12/2026 (arc 15, dossier arc15_refonte.md)",
+   "arc": 15,
+   "runtime": "narr"
   },
   {
    "id": "a15_grand_dragon",
@@ -163,7 +340,7 @@
    ],
    "arc": 15,
    "runtime": "narr",
-   "niveau": 78,
+   "niveau": 62,
    "dispo": {
     "all": [
      {
@@ -180,7 +357,7 @@
   {
    "id": "q067",
    "titre": "L'épreuve du givre",
-   "niveau": 80,
+   "niveau": 66,
    "donneur": [
     "odran"
    ],
@@ -252,7 +429,7 @@
   {
    "id": "q068",
    "titre": "L'épreuve des sables",
-   "niveau": 82,
+   "niveau": 70,
    "donneur": [
     "odran"
    ],
@@ -324,7 +501,7 @@
   {
    "id": "q069",
    "titre": "L'épreuve des âmes",
-   "niveau": 84,
+   "niveau": 74,
    "donneur": [
     "odran"
    ],
@@ -462,7 +639,7 @@
    ],
    "arc": 15,
    "runtime": "narr",
-   "niveau": 86,
+   "niveau": 80,
    "dispo": {
     "all": [
      {
@@ -483,7 +660,7 @@
   {
    "id": "q070",
    "titre": "L'épreuve du volcan",
-   "niveau": 86,
+   "niveau": 82,
    "donneur": [
     "odran"
    ],
@@ -559,7 +736,7 @@
   {
    "id": "q071",
    "titre": "L'épreuve des astres",
-   "niveau": 88,
+   "niveau": 85,
    "donneur": [
     "odran"
    ],
@@ -696,7 +873,7 @@
    ],
    "arc": 15,
    "runtime": "narr",
-   "niveau": 89,
+   "niveau": 88,
    "dispo": {
     "all": [
      {

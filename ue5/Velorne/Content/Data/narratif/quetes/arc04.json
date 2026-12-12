@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 4,
  "titre": "La brume des dettes",
  "quetes": [
@@ -20,6 +20,21 @@
      "texte": "Chercher le premier support",
      "trouve": "Le support a été arraché, pas rongé.",
      "lieu": "Chercher le premier support"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "moustique"
+     ],
+     "n": 3,
+     "texte": "Acte I — Nuée de moustiques au premier support",
+     "apparition": {
+      "at": [
+       37,
+       100
+      ],
+      "kind": "moustique"
+     }
     },
     {
      "type": "go",
@@ -79,6 +94,21 @@
      "texte": "Premier prélèvement"
     },
     {
+     "type": "kill",
+     "cible": [
+      "ombre_marais"
+     ],
+     "n": 2,
+     "texte": "Acte I — Deux ombres du marais dans la clairière",
+     "apparition": {
+      "at": [
+       26,
+       96
+      ],
+      "kind": "ombre_marais"
+     }
+    },
+    {
      "type": "go",
      "at": [
       55,
@@ -86,6 +116,21 @@
      ],
      "r": 4.0,
      "texte": "Deuxième prélèvement"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "sirene_brume"
+     ],
+     "n": 2,
+     "texte": "Acte II — Des sirènes des brumes brouillent l'étang",
+     "apparition": {
+      "at": [
+       56,
+       126
+      ],
+      "kind": "sirene_brume"
+     }
     },
     {
      "type": "go",
@@ -144,6 +189,16 @@
      "texte": "Examiner les pieux à marée basse",
      "trouve": "Les pieux détournent un courant. Dans une barque abandonnée, des outils de prélèvement et de la cire noire.",
      "lieu": "Examiner les pieux à marée basse"
+    },
+    {
+     "type": "go",
+     "at": [
+      50,
+      116
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Examiner les marques : de la cire noire sur les pieux",
+     "trouve": "De la cire noire, fondue puis durcie ; une barque abandonnée avec un témoin qui ne dit rien."
     },
     {
      "type": "talk",
@@ -257,6 +312,16 @@
      "lieu": "Comparer le registre dans la cabane de la guérisseuse"
     },
     {
+     "type": "go",
+     "at": [
+      32,
+      112
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Fouiller la cave de la cabane",
+     "trouve": "Un registre retiré, des remèdes incomplets."
+    },
+    {
      "type": "talk",
      "cible": "Mère Odile, guérisseuse",
      "texte": "Décider avec Mère Odile",
@@ -289,18 +354,43 @@
    "offre": "Des hommes armés veulent détruire la digue pour effacer les traces. Les ouvriers sont dessus.",
    "etapes": [
     {
+     "type": "go",
+     "at": [
+      50,
+      95
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Renforcer la digue (trois postes)",
+     "trouve": "Trois postes à garnir ; Brin pose des pièges à sel."
+    },
+    {
      "type": "kill",
      "cible": [
       "revenant"
      ],
      "n": 4,
-     "texte": "Défendre la digue",
+     "texte": "Acte II — Première et deuxième vagues contre la digue",
      "apparition": {
       "at": [
-       58,
-       100
+       50,
+       93
       ],
       "kind": "revenant"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "ombre_marais"
+     ],
+     "n": 2,
+     "texte": "Acte II — Troisième vague : des ombres du marais",
+     "apparition": {
+      "at": [
+       52,
+       92
+      ],
+      "kind": "ombre_marais"
      }
     },
     {
@@ -349,6 +439,41 @@
    ],
    "offre": "<b>Mère Grisebrume</b> était guérisseuse avant que le sceau noir ne la ronge. Son marais empoisonne tout. Va au bout du chemin de pilotis, vers le sud : emporte des antidotes.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      30,
+      130
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Le chemin du sud : vase et brume",
+     "trouve": "La brume réduit tout ; des lanternes anciennes marquent la route."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "lezard_marais"
+     ],
+     "n": 3,
+     "texte": "Acte I — Chasseurs des marais embusqués",
+     "apparition": {
+      "at": [
+       32,
+       128
+      ],
+      "kind": "lezard_marais"
+     }
+    },
+    {
+     "type": "go",
+     "at": [
+      34,
+      134
+     ],
+     "r": 4.0,
+     "texte": "Acte II — Rallumer les lanternes anciennes",
+     "trouve": "Chaque lanterne rallumée affaiblit la brume autour de la reine."
+    },
     {
      "type": "kill",
      "cible": [

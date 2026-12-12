@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 11,
  "titre": "Les mirages ont une mémoire",
  "quetes": [
@@ -20,6 +20,21 @@
      "texte": "Dégager la vanne ensablée",
      "trouve": "La vanne a été manipulée récemment. Rien ne dit par qui.",
      "lieu": "Dégager la vanne ensablée"
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "scorpion_mirage"
+     ],
+     "n": 2,
+     "texte": "Acte II — Scorpions des mirages près du canal",
+     "apparition": {
+      "at": [
+       152,
+       237
+      ],
+      "kind": "scorpion_mirage"
+     }
     },
     {
      "type": "talk",
@@ -168,6 +183,21 @@
      "lieu": "Le puits de sel"
     },
     {
+     "type": "kill",
+     "cible": [
+      "serpent_sable"
+     ],
+     "n": 3,
+     "texte": "Acte II — Serpents dans les jarres",
+     "apparition": {
+      "at": [
+       122,
+       234
+      ],
+      "kind": "serpent_sable"
+     }
+    },
+    {
      "type": "choice",
      "cible": "Ilyane, gardienne de l'oasis",
      "cle": "a11_jarres",
@@ -295,6 +325,31 @@
    ],
    "offre": "<b>Azhar</b> fait boire aux voyageurs l'eau de ses mirages. Il se cache au sud-est de l'oasis.",
    "etapes": [
+    {
+     "type": "go",
+     "at": [
+      130,
+      262
+     ],
+     "r": 4.0,
+     "texte": "Acte I — Traverser le mirage de l'oasis",
+     "trouve": "Les dunes bougent : fiez-vous aux cairns."
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "scorpion_mirage"
+     ],
+     "n": 3,
+     "texte": "Acte II — Gardes de l'oasis",
+     "apparition": {
+      "at": [
+       132,
+       264
+      ],
+      "kind": "scorpion_mirage"
+     }
+    },
     {
      "type": "kill",
      "cible": [
