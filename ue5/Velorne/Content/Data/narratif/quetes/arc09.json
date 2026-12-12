@@ -265,17 +265,50 @@
    "donneur": [
     "Miriel, gardienne des éclats"
    ],
-   "offre": "Les sylphes ne chantent pas pour rien. Si tu sais les écouter, elles t'apprendront ce que les cimes gardent depuis toujours : tenir dans le vent.",
+   "offre": "Les sylphes ne chantent pas pour rien. Leur cercle joue quatre notes ; si tu les joues dans l'ordre, sans les forcer, elles t'apprendront ce que les cimes gardent depuis toujours : tenir dans le vent.",
    "etapes": [
     {
      "type": "go",
      "at": [
-      270,
+      262,
       205
      ],
-     "r": 4.0,
-     "texte": "Rejoindre le cercle des sylphes",
-     "trouve": "Le vent passe dans les cristaux. Une note de plus s'ajoute à la mélodie, comme une invitation.",
+     "r": 2.5,
+     "texte": "Première note : se tenir au pied du cristal grave",
+     "trouve": "Une note basse, presque un souffle. Le cristal vibre sous ta main, puis se tait.",
+     "lieu": "Le cercle des sylphes"
+    },
+    {
+     "type": "go",
+     "at": [
+      270,
+      213
+     ],
+     "r": 2.5,
+     "texte": "Deuxième note : monter au cristal du nord",
+     "trouve": "La note monte d'un cran. Quelque chose, dans l'air, attend la suivante.",
+     "lieu": "Le cercle des sylphes"
+    },
+    {
+     "type": "go",
+     "at": [
+      278,
+      205
+     ],
+     "r": 2.5,
+     "texte": "Troisième note : contourner le cristal fendu",
+     "trouve": "Elle sonne faux. Tu comprends qu'il faut la laisser résonner jusqu'au bout, sans la forcer.",
+     "lieu": "Le cercle des sylphes"
+    },
+    {
+     "type": "go",
+     "at": [
+      270,
+      197
+     ],
+     "r": 2.5,
+     "texte": "Quatrième note : rejoindre le cristal clair, à l'est du cercle",
+     "trouve": "Les quatre notes se répondent. Le cercle chante seul, et le vent se lève autour de toi.",
      "lieu": "Le cercle des sylphes"
     },
     {
@@ -284,7 +317,7 @@
       "sylphe_cristal"
      ],
      "n": 3,
-     "texte": "Mettre à l'épreuve les sylphes de cristal",
+     "texte": "Tenir face aux sylphes qui éprouvent ton souffle",
      "apparition": {
       "at": [
        270,
@@ -292,6 +325,30 @@
       ],
       "kind": "sylphe_cristal"
      }
+    },
+    {
+     "type": "choice",
+     "cible": "Miriel, gardienne des éclats",
+     "cle": "a9_envol",
+     "texte": "Répondre à Miriel",
+     "question": "Miriel : « Elles te laissent passer. Le vent ne se laisse pas posséder, il se laisse suivre. Que feras-tu de ce don ? »",
+     "options": [
+      [
+       "Le garder pour les cimes que personne n'atteint",
+       "cimes",
+       "« Alors tu y arriveras seul. Ne l'oublie pas en redescendant. »"
+      ],
+      [
+       "Le mettre au service de ceux qui restent au sol",
+       "sol",
+       "« Les sylphes diront que tu as compris le vent mieux que la plupart. »"
+      ],
+      [
+       "Le comprendre d'abord, avant de t'en servir",
+       "savoir",
+       "« Tu poseras les bonnes questions. Le vent y répond rarement, mais il écoute. »"
+      ]
+     ]
     },
     {
      "type": "talk",

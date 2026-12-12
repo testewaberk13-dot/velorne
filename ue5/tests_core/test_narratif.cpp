@@ -56,6 +56,24 @@ int main() {
 	// ajout du créateur (12/12/2026) hors référence Godot : mission du vol « Le premier envol » (arc 9) et son dialogue
 	VERIF(q.Defs.count("a9_envol") == 1 && d.Defs.count("a9_envol") == 1, "mission du vol a9_envol présente");
 	VERIF(q.Defs["a9_envol"].Get("fin_effets").Dump().find("vol_appris") != std::string::npos, "a9_envol : donne le drapeau vol_appris");
+	{   // la mission du vol, jouée seule : disponible après la galerie, déroulée étape par étape, donne vol_appris
+		NarrState s2; NarrLogic l2(&s2); l2.Fact = lg.Fact; NarrQuests q2(&s2, &l2); q2.LoadDir(DATA + "quetes", "narr");
+		s2.SetFlag("arc08_termine");
+		VERIF(!q2.Available("a9_envol"), "a9_envol indisponible avant la galerie des images");
+		s2.SetQuest("a9_galerie", NarrState::Done);
+		VERIF(q2.Available("a9_envol"), "a9_envol disponible après la galerie des images");
+		q2.Start("a9_envol"); int steps = 0, g2 = 0;
+		while (s2.QuestSt("a9_envol") != NarrState::Done && g2++ < 50) {
+			const Json s = q2.CurStep("a9_envol"); const std::string ty = s.Get("type").Str(); ++steps;
+			if (ty == "talk") q2.Notify("talk", s.Get("cible"));
+			else if (ty == "go") q2.CheckPosition(s.Get("at")[0].ToFloat(), s.Get("at")[1].ToFloat());
+			else if (ty == "kill") { for (long long i = 0; i < s.GetOr("n", 1).ToInt(); ++i) q2.Notify("kill", s.Get("cible")[0]); }
+			else if (ty == "choice") { s2.Choose(s.Get("cle").Str(), s.Get("options")[0][1]); q2.Advance("a9_envol"); }
+			else q2.Advance("a9_envol");
+		}
+		VERIF(s2.IsDone("a9_envol") && s2.HasFlag("vol_appris"), "a9_envol terminée : le drapeau vol_appris est posé");
+		VERIF(steps >= 7, "a9_envol : mission en plusieurs étapes (4 notes, épreuve, choix, retour)");
+	}
 	q.Defs.erase("a9_envol"); d.Defs.erase("a9_envol");
 	VERIF((int)q.Defs.size() == ref.Get("nb_quetes").ToInt(), "%zu quêtes chargées (Godot %lld)", q.Defs.size(), ref.Get("nb_quetes").ToInt());
 	VERIF((int)d.Defs.size() == ref.Get("nb_dialogues").ToInt(), "%zu dialogues chargés", d.Defs.size());
