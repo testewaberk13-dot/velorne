@@ -381,3 +381,9 @@ Sources : dossiers du créateur « Système de combat aérien » V1.0 (propositi
 - **Livré (PROPOSITION, rien de canon)** : `narratif/arcs/arc01_DOSSIER_RECONSTRUCTION_MISSIONS.md` — audit, 9 missions en 2 à 5 actes (dont « Le camp de Grakhul » en 5 actes, relié au boss existant), fiches à 16 points, vérification.
 - **À valider** : tout le dossier ; en particulier la fuite des gobelins à ~30 % PV, les deux chemins du camp, le lieutenant élite (guerrier orc existant), la mécanique des pierres du cercle (Q008), l'absence d'archers au camp, l'ordre conseillé (niveau 6 pour Grakhul).
 - **Non fait** : implémentation dans `arc01.json`, tests, compilation. `a9_envol` reste provisoire (refonte avec l'arc 9).
+
+## 190 — Refonte des missions principales, arcs 2 à 17 (12/12/2026)
+- **Livré (PROPOSITION, rien de canon)** : `narratif/refonte/` — conventions + incohérences (`00_CONVENTIONS_ET_INCOHERENCES.md`) et un dossier par arc (`arc02_refonte.md` … `arc17_refonte.md`) : missions en 2 à 6 actes, combats par créature existante, événements dynamiques, boss avec mécaniques, notes multijoueur. Arc 1 : dossier séparé (n° 189).
+- **À valider** : tout ; en particulier mécaniques neuves (froid, marée, chaleur, courants, canopée, monture, mirage), mission du vol `a9_envol` refaite sans notes (épreuve aérienne contre sylphes célestes), cercle des sylphes comme clé de donjon, Nyrathos comme boss final de l'arc 17, Oracle enfoui optionnel.
+- **Incohérences à arbitrer** (détail dans les conventions) : courbe de PV des boss non monotone (Grisebrume 5 200 < Kragh 7 600 ; Nérissa 37 950), niveaux des secondaires hors tranche, saut de niveaux de l'arc 15, arc 17 sans région.
+- **Non fait** : implémentation dans les `arcNN.json`, tests, compilation ; modèles/biomes (en attente de tes envois).
