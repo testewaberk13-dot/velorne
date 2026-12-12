@@ -31,7 +31,7 @@ Niveaux 46–48 `[ÉTABLI]`. Entrée `arc11_termine` → sortie `arc12_termine`.
 
 ## M5 — Le roi de fer : Gorvak (`q030`) — 5 actes
 - *I — Les cols :* harpies ; mineurs.
-- *II — Le péage de fer (236,262) :* le Collecteur (élite 6 200 PV, marque de prélèvement) ; la mission secondaire q032 s'y rattache.
+- *II — Le péage de fer (236,262) :* **simple passage** (le Collecteur a été traité par q032, disponible depuis l'arc 8 ; s'il vit encore, il peut réapparaître comme élite de zone) `[VALIDÉ 12/12]`.
 - *III — La forteresse :* golems de fer et ogres des forges ; mécanique de **forges** (chaleur).
 - *IV — Gorvak (boss, 24 150 PV `[ÉTABLI]`) :* golem-roi ; 3 phases : (1) poings ; (2) forge qui répare ; (3) sceau-rivet exposé au dos ; **mécanique** : saboter 3 forges pour couper la réparation.
 - *V — Le sceau-rivet `[ÉTABLI]` :* indice vers la piste ; Haldor reçoit.
@@ -41,4 +41,4 @@ Niveaux 46–48 `[ÉTABLI]`. Entrée `arc11_termine` → sortie `arc12_termine`.
 - *II — Dialogue `a12_champion`.*
 
 ## Secondaires et vérification
-- `q029` (8 harpies), `q032` (péage ; élite). **Dépendances :** M1→M2→M3→(M4,M5)→M6. **Vérification :** rival non nommé ✔ ; fragment volé ✔ ; Gorvak sceau-rivet ✔.
+- `q029` (8 harpies), `q032` (péage ; **déplacée** vers l'arc 8–10, niveau 38). **Dépendances :** M1→M2→M3→(M4,M5)→M6. **Vérification :** rival non nommé ✔ ; fragment volé ✔ ; Gorvak sceau-rivet ✔.

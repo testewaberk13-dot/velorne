@@ -39,5 +39,5 @@ Niveaux 31–34 `[ÉTABLI]`. Entrée `arc07_termine` → sortie `arc08_termine`.
 - *III — Transition :* Forêt de Cristal (arc 9).
 
 ## Secondaires `[HÉRITÉ]`
-- `q025` (8 brigands), `a8_tournoi` (3 manches), `a8_bete` (loup des plaines provisoire), `q031` (route du sel), `q032` (Collecteur : élite 6 200 PV, mécanique « marque de prélèvement » ; à replacer à un niveau cohérent).
+- `q025` (8 brigands), `a8_tournoi` (3 manches), `a8_bete` (loup des plaines provisoire), `q031` (route du sel), `q032` (Collecteur : élite 6 200 PV, « marque de prélèvement ») : **niveau 38, disponible après `arc08_termine`** (tranche de l'arc 10, 38–41) ; elle est **retirée de l'arc 12** (46–48) `[VALIDÉ 12/12]`.
 - **Dépendances :** M1→(M2/M3)→M4→M5→M6. **Vérification :** les habitants décident ✔ ; combats : brigands, loups, élite, boss ✔.

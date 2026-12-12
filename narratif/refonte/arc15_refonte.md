@@ -1,5 +1,5 @@
 # Arc 15 — Les trois lumières et les cinq épreuves — refonte `[PROPOSITION]`
-Niveaux 56–90 `[ÉTABLI]` (saut de niveaux : voir conventions). Entrée `arc14_termine` → sortie `arc15_termine`.
+Niveaux **56–90, lissés** (voir « Progression et garde-fous » ci-dessous) `[VALIDÉ 12/12]`. Entrée `arc14_termine` → sortie `arc15_termine`.
 **Existant `[ÉTABLI]` :** les trois lumières (Glaçâme, Sable Rouge, Forêt Astrale), Maître Odran, Ysgarath (négociation, décision créateur 02/12), épreuves Q067–Q071, dragons Varkharys et Néragor (obligatoires, texte PROPOSITION), seuil du Monde des Dragons (Q072).
 **Bestiaire :** gardiens de Glaçâme 42 000, Sable Rouge 46 000, Âmes 50 000, Volcan 54 000, Astres 58 000 ; dragon du seuil 90 000 ; Varkharys 150 000 ; Néragor 165 000.
 **Lieux :** Glaçâme (212,50), Sable Rouge (150,62), Forêt Astrale (278,152), Brumeval (Odran), hauteurs de Hurlevents (18,300), Cendrefeu (150,100), Archipel (45,402), seuil (12,294).
@@ -61,3 +61,23 @@ Niveaux 56–90 `[ÉTABLI]` (saut de niveaux : voir conventions). Entrée `arc14
 ## Dépendances et vérification
 - M1→M2→M3→(M4,M5,M6)→M7→M8→M9→M10→M11 ; M7 et M10 « obligatoires » `[ÉTABLI]`.
 - **Vérification :** les dragons ne sont pas le mal ; les frères sont influencés ✔ ; niveaux à reconcilier (saut 56→78) ✔.
+
+## Progression et garde-fous (décision du 12/12) `[VALIDÉ]`
+Le saut 56 → 78 des données est remplacé par une montée lissée. Les PV des boss ne changent pas ici : ils sont équilibrés boss par boss (conventions §Boss).
+| Mission | Niveau (données) | Niveau recommandé (refonte) | Prérequis | Récompense (non chiffrée) |
+|---|---|---|---|---|
+| `q062` Les trois lumières | 56 | 56 | `arc14_termine` | palier d'équipement 1 |
+| `a15_odran` | 78 | **60** | `q062` | accès aux entraînements d'Odran |
+| `a15_grand_dragon` | 78 | **62** | `a15_odran` | première alliance draconique |
+| `q067` givre | 80 | **66** | `a15_grand_dragon` | palier d'équipement 2 |
+| `q068` sables | 82 | **70** | `q067` | palier 3 |
+| `q069` âmes | 84 | **74** | `q068` | palier 4 |
+| `dr_varkharys` | 86 | **80** | `q069` | déblocage de `q070` |
+| `q070` volcan | 86 | **82** | `dr_varkharys` | palier 5 |
+| `q071` astres | 88 | **85** | `q070` | palier 6 |
+| `dr_neragor` | 89 | **88** | `q071` | déblocage `q072` |
+| `q072` seuil | 90 | **90** | `dr_neragor` | accès au Monde des Dragons |
+- **Pas de blocage brutal :** aucun verrou dur de niveau. Chaque mission affiche un **conseil de niveau** ; en dessous, un avertissement (« difficulté extrême ») mais l'accès reste libre ; **sauf** les prérequis de chaîne ci-dessus.
+- **Entraînements d'Odran** `[PROPOSITION]` : 3 missions optionnelles et rejouables (arène de maîtrise : vagues d'ennemis des régions précédentes mis à l'échelle) pour rattraper un retard de niveau sans refaire tout le monde ; elles donnent de l'expérience et des matériaux, jamais d'objets uniques.
+- **Dragons :** `dr_varkharys` (150 000 PV) et `dr_neragor` (165 000 PV) sont déclarés « difficulté ultime » : leurs PV seront **recalculés pour le niveau recommandé** (80 / 88) selon la durée cible (voir conventions), et non conservés aveuglément.
+- **Arcs 16–17 :** niveau maximal 90 ; la progression passe par l'équipement et les maîtrises, pas par le niveau.

@@ -47,3 +47,51 @@ Chaque mission : **1** id/titre · **2** place dans la campagne · **3** objecti
 | 15 | `arc15_refonte.md` |
 | 16 | `arc16_refonte.md` |
 | 17 | `arc17_refonte.md` |
+
+---
+# Décisions du créateur du 12/12/2026 (15:24) — intégrées
+Direction générale validée ; propositions narratives et structures de missions validées « pour la suite du projet ». Sans confirmation à redemander.
+1. **PV des boss :** pas d'augmentation systématique ; équilibrage **boss par boss** (niveau recommandé, difficulté réelle, mécaniques, mobilité/résistance, durée cible, place dans la progression). Grisebrume peut avoir moins de PV que Kragh. **Nérissa à vérifier** (pic artificiel).
+2. **Niveaux :** changements de tranche autorisés s'ils restent cohérents ; arc 15 justifié (voir dossier : montée lissée 56 → 90 + garde-fous) ; secondaires hors tranche corrigées (q063, q024, q032).
+3. **Arc 17 :** libre choix ; **création d'une région autorisée** → décision : région inédite **« Les Confins du Premier Souffle »** (`arc17_region_confins.md`).
+4. **Mécaniques validées :** froid, marées, chaleur, courants, montures, mirages — à garder **simples**, pensées UE5, multijoueur, performances (voir « Cahier technique des mécaniques » plus bas).
+5. **Boss final Nyrathos** et **boss optionnel Oracle enfoui** validés ; intégrés à la continuité (`boss_nyrathos_oracle.md`).
+6. **Vol et donjons :** mission du vol (sylphes célestes, sans notes) validée ; cercle des sylphes = clé de la galerie validé ; **distinction conservée** : épreuves aériennes ≠ énigmes musicales de donjon.
+7. **Consigne de procédure :** ne pas modifier les données de jeu avant que les dossiers et leurs dépendances soient propres → fait ici (aucune donnée de jeu modifiée) ; préparation de l'intégration dans `INTEGRATION_PREPARATION.md`.
+
+## Équilibrage des boss — méthode et tableau
+**Méthode :** `PV = DPS_de_référence(niveau recommandé) × durée_cible × part_de_temps_où_le_boss_est_touchable`. Le DPS de référence se **mesure au test** (aucun chiffre inventé ici). Durées cibles `[PROPOSITION]` : boss d'arc 4–6 min (arcs 2–6), 6–9 min (arcs 7–14), 9–14 min (dragons, Nyrathos). Mécaniques qui font perdre du temps de dégâts (garde de Grakhul, phases d'invulnérabilité, fuites) autorisent *moins* de PV, pas plus.
+| Boss | Niveau rec. | PV données | Statut |
+|---|---|---|---|
+| Grakhul | ~8 | 1 100 | cohérent (garde persistante) — à tester |
+| Zahrak | 10 | 3 200 | OK |
+| Kragh | 14 | 7 600 | OK |
+| Mère Grisebrume | 18 | 5 200 | OK si mécanique des lanternes |
+| Ignaroth | 22 | 10 500 | OK |
+| Capitaine Morne | 24 | 10 350 | OK (noyés relèvent) |
+| **Nérissa** | **29** | **37 950** | **À VÉRIFIER : ×3 par rapport aux voisins ; ordre de grandeur cible proposé 15 000–19 000 (interpolation Morne/Bralok + 3 phases)** — à confirmer au test |
+| Bralok | 34 | 13 225 | OK |
+| Lumenor | 37 | 16 675 | OK |
+| Ssyrath | 40 | 18 975 | OK |
+| Azhar | 44 | 20 125 | OK |
+| Gorvak | 48 | 24 150 | OK |
+| Malvorak | 51 | 16 000 | à vérifier : plus bas que Gorvak ; compensé par 3 phases + adds ? |
+| Vaelor | 54 | 31 050 | OK |
+| Skald | à fixer | 27 600 | à placer (secondaire q010) |
+| Gardiens d'épreuve | 66–85 | 42 000–58 000 | à calibrer |
+| Varkharys / Néragor | 80 / 88 | 150 000 / 165 000 | **recalculés** au niveau rec. |
+| Tharz'ul | 90 | 175 000 | à calibrer |
+| Nyrathos | 90 | 46 000 | **à recalculer** (plusieurs phases, 9–14 min) |
+| Oracle enfoui | 88 | 59 800 | à calibrer (optionnel) |
+
+## Cahier technique des mécaniques validées (UE5, multijoueur, performances)
+Principe : **un paramètre de monde + un effet sur le personnage**, jamais une simulation lourde.
+| Mécanique | Implémentation légère | Multijoueur | Performance |
+|---|---|---|---|
+| Froid (arc 3) | volumes « zone froide » + valeur de froid par joueur (récupération d'endurance −x %) ; abris = volumes inverses | état par joueur, réplication d'un float | 0 simulation ; volumes statiques |
+| Marées (arcs 4, 7) | cycle de temps serveur → hauteur d'eau (matériau + collision par paliers) | cycle **déterministe** depuis l'heure serveur | un seul paramètre de matériau global |
+| Chaleur (arc 5) | volumes de chaleur + dégâts continus à intervalle ; abris de refroidissement | par joueur | dégâts toutes les 0,5 s, pas à chaque frame |
+| Courants (arc 7) | volumes avec vecteur de poussée appliqué au mouvement | prédiction côté client ; vecteur constant | vecteurs constants, pas de fluide |
+| Montures (arc 8) | personnage secondaire (capsule) avec mouvement dédié | propriétaire = joueur ; réplication standard | une mesh + une capsule |
+| Mirages (arc 11) | faux décors activés/désactivés par heure + réaction à la proximité (marqueur « réel » au toucher) | décor purement visuel côté client ; vérité serveur | matériau/LOD, pas d'acteur supplémentaire lourd |
+| Alternance des deux lumières (Confins) | cycle serveur → paramètre global lumière/ombre → règles de combat | cycle déterministe | un paramètre de collection de matériaux |

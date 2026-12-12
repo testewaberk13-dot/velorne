@@ -56,6 +56,6 @@ Niveaux 6–10 `[ÉTABLI]`. Entrée : `arc01_termine`. Sortie : `arc02_termine` 
 - *II — Le départ :* Tarek signale une caravane de matériel vers les cols. Transition arc 3 (flag `arc02_termine`). Dialogues `a2_reserves` `[HÉRITÉ]`.
 
 ## Secondaires `[HÉRITÉ]` (courtes) et dépendances
-- `a2_bete` (bête des dunes rouges, guerrier des sables provisoire, choix plaques/corps) ; `q063` (dettes de Bérick, 3 pillards, choix 500 or / médaillon / paix).
+- `a2_bete` (bête des dunes rouges, guerrier des sables provisoire, choix plaques/corps) ; `q063` (dettes de Bérick, 3 pillards, choix 500 or / médaillon / paix) — **niveau corrigé 12 → 10** (tranche de l'arc 2 : 6–10) `[VALIDÉ 12/12]`.
 - Dépendances : M1→M2/M3→M4→M5→M6→M7→M8. M2 et M3 parallèles.
 - **Vérification :** chaînage ✔ ; lore ✔ (masqué non identifié, Sans-Nom non nommé) ; combats variés (pillards, serpents, djinns, momies, boss) ✔ ; durée proportionnée ✔.

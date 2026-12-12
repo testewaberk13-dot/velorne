@@ -22,13 +22,13 @@ Niveaux 35–37 `[ÉTABLI]`. Entrée `arc08_termine` → sortie `arc09_termine` 
 - *IV — Le choix `[ÉTABLI]` :* les laisser partir sans outils / les remettre au village.
 
 ## M4 — La galerie des images (`a9_galerie`) — 5 actes
-- *I — Le cercle des sylphes (270,205) :* **plus de puzzle de notes en mission** `[décision 12/12]` : le cercle est un lieu à franchir en combat : 3 sylphes de cristal (vol, éclats prismatiques). Les « quatre notes » deviennent l'**ambiance sonore** du lieu et une **clé de donjon** pour la galerie (la porte de la galerie s'ouvre quand les quatre pierres du cercle sont éclairées par les sylphes vaincus) `[PROPOSITION]`.
+- *I — Le cercle des sylphes (270,205) :* **plus de puzzle de notes en mission** `[décision 12/12]` : le cercle est un lieu à franchir en combat : 3 sylphes de cristal (vol, éclats prismatiques). Les « quatre notes » deviennent l'**ambiance sonore** du lieu et une **clé de donjon** pour la galerie (la porte de la galerie s'ouvre quand les quatre pierres du cercle sont éclairées par les sylphes vaincus) `[VALIDÉ 12/12]`.
 - *II — La galerie (262,175) :* donjon court : salles de miroirs, 4 pièges de lumière.
 - *III — Les images :* panneau des deux puissances (écho du Temple Enfoui) `[ÉTABLI]` ; **aucune morale imposée à Aether ou Nyx**.
 - *IV — La créature de verre :* élite (golem de cristal comme base, rôle élite) dans la dernière salle.
 - *V — Elyndra :* réplique repère.
 
-## M5 — Le premier envol (`a9_envol`) — 5 actes (refonte)
+## M5 — Le premier envol (`a9_envol`) — 5 actes (refonte) `[VALIDÉ 12/12 : sylphes célestes, sans notes]`
 - *Raison :* le vol est appris vers le milieu du jeu `[décision créateur 12/12]` ; pas de notes.
 - *I — La demande de Miriel :* elle accepte d'enseigner si le joueur prouve qu'il sait **tenir en l'air**.
 - *II — Le saut :* épreuve de plateformes aériennes avec **levitation** limitée ; chutes mortelles évitées (récupération).

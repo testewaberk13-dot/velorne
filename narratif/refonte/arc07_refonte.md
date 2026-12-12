@@ -23,7 +23,7 @@ Niveaux 27–30 `[ÉTABLI]`. Entrée `arc06_termine` → sortie `arc07_termine`.
 - *V — La dispute des filets `[ÉTABLI]` :* conflit entre pêcheurs ; dialogue, pas de combat.
 
 ## M4 — Le chant de Nérissa (`q022`) — 6 actes
-- *I — La conque (50,400) :* **l'écho de la marée** (11 000 PV, reflux puis vague) peut être retardé à plus tard (mission secondaire q024).
+- *I — La conque (50,400) :* écouter la conque ; **l'écho de la marée n'apparaît pas ici** (il est traité par la revisite `q024`, après l'arc 12) ; à la place, une brève séquence de 2 sirènes (vague chantée) protège la conque.
 - *II — La route de l'île :* 3 sirènes (vague chantée, sons qui désorientent), serpents des mers.
 - *III — L'île du sud-est :* ruines, chant continu ; **mécanique** : se boucher les oreilles = perdre les indices sonores mais ignorer le désorientement (consommable ou compétence).
 - *IV — Nérissa (boss, 37 950 PV `[ÉTABLI]`) :* 3 phases `[PROPOSITION]` : (1) vagues chantées ; (2) invocation de sirènes ; (3) le chant s'étend à toute l'arène, la conque (cire noire) est brisée pour l'affaiblir.
@@ -35,5 +35,5 @@ Niveaux 27–30 `[ÉTABLI]`. Entrée `arc06_termine` → sortie `arc07_termine`.
 - *II — Le manifeste incomplet :* part vers l'arc 8.
 
 ## Secondaires `[HÉRITÉ]` et vérification
-- `q021` corsaires, `q024` écho de la marée (déplacé à la fin d'arc 12 ou à un niveau 56 : à arbitrer).
+- `q021` corsaires, `q024` écho de la marée : **devient une revisite de l'Archipel, disponible après `arc12_termine`, niveau 48** (11 000 PV cohérents avec ce niveau) ; hors de la tranche 27–30 de l'arc 7 `[VALIDÉ 12/12]`.
 - **Dépendances :** M1→M2→M3→M4→M5. **Vérification :** chant = conque scellée ✔ ; niveaux à arbitrer.
