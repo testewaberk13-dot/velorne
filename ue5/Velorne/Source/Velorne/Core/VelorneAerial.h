@@ -30,7 +30,9 @@ struct AerialProfile {
 /** Règles générales et profils (aerien.json). */
 struct AerialRules {
 	bool Universal = false;           // vrai : tout le monde vole avec le profil « appris » (comportement d'avant)
-	int LearnLevel = 15;              // vol appris tardivement (proposition)
+	int LearnLevel = 15;              // repli si aucune mission de vol n'est définie (proposition)
+	std::string LearnQuest;           // mission spéciale (milieu du jeu) qui apprend le vol ; vide = niveau LearnLevel
+	bool Learned = false;             // la mission de vol est terminée (renseigné par le jeu)
 	double FallStunHeight = 4.0, FallStun = 0.6, MeleeVerticalReach = 2.5, TakeoffRatio = 0.25;
 	std::map<std::string, AerialProfile> Profiles;
 	std::map<std::string, std::string> MagicProfile;   // famille de magie -> profil

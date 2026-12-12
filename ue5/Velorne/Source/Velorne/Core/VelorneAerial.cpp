@@ -39,6 +39,7 @@ bool AerialRules::LoadJson(const Json& J, std::string* Error) {
 	if (!J.IsObject()) { if (Error) *Error = "aerien.json : objet attendu"; return false; }
 	Universal = AirBool(J, "vol_universel", false);
 	LearnLevel = static_cast<int>(AirNum(J, "niveau_vol_appris", 15));
+	LearnQuest = J.Has("mission_vol") ? J.Get("mission_vol").Str() : std::string();
 	FallStunHeight = AirNum(J, "seuil_chute_m", 4.0); FallStun = AirNum(J, "etourdissement_chute_s", 0.6);
 	MeleeVerticalReach = AirNum(J, "portee_verticale_corps_a_corps_m", 2.5); TakeoffRatio = AirNum(J, "decollage_reserve_min", 0.25);
 	for (const auto& KV : J.Get("profils").Members()) if (KV.second.IsObject()) Profiles[KV.first] = ReadProfile(KV.first, KV.second);
@@ -58,7 +59,8 @@ AerialProfile AerialRules::ProfileFor(const std::string& Magic, int Level) const
 		if (Own.Recovery) { U.Recovery = true; U.RecoveryCost = std::min(U.RecoveryCost, Own.RecoveryCost); }
 		return U;
 	}
-	if (Magic.empty() || Level < LearnLevel) return Own;
+	const bool CanLearn = LearnQuest.empty() ? Level >= LearnLevel : Learned;   // vol appris par la mission spéciale (sinon par le niveau)
+	if (Magic.empty() || !CanLearn) return Own;
 	// vol appris : la magie garde ses particularités (plané, rattrapage de chute) ; le vol vient de l'apprentissage
 	AerialProfile L = Get("appris");
 	L.GlideFall = std::min(L.GlideFall, Own.GlideFall);

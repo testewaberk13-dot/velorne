@@ -885,6 +885,12 @@ void AVelorneCharacter::LoadMagicSystems()
 void AVelorneCharacter::RefreshAerialProfile()
 {
 	if (!bAirRules) return;
+	if (!AirRules.LearnQuest.empty())
+	{
+		const UGameInstance* GI = GetGameInstance();
+		const UVelorneNarrativeSubsystem* Narr = GI ? GI->GetSubsystem<UVelorneNarrativeSubsystem>() : nullptr;
+		AirRules.Learned = Narr && Narr->IsQuestDone(UTF8_TO_TCHAR(AirRules.LearnQuest.c_str()));
+	}
 	const velorne::AerialProfile Want = AirRules.ProfileFor(TCHAR_TO_UTF8(*Magic), Hero.Level());
 	Aerial.TakeoffRatio = AirRules.TakeoffRatio;
 	if (Want.Id != Aerial.P.Id) Aerial.SetProfile(Want);

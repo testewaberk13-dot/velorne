@@ -1,4 +1,4 @@
-// Tests de propriétés du combat aérien V1.0 (proposition) : états, ressources, esquives, chutes, profils par magie.
+﻿// Tests de propriétés du combat aérien V1.0 (proposition) : états, ressources, esquives, chutes, profils par magie.
 #include "../Velorne/Source/Velorne/Core/VelorneAerial.h"
 #include "../Velorne/Source/Velorne/Core/VelorneHero.h"
 #include <cmath>
@@ -26,14 +26,20 @@ struct Sim {   // simulation verticale simple : gravité 9,8 m/s² hors vol, sol
 int main() {
 	AerialRules R; Json J; std::string Err;
 	CHECK(Json::ParseFile("../Velorne/Content/Data/fiches/aerien.json", J, &Err) && R.LoadJson(J, &Err), "chargement d'aerien.json");
-	CHECK(R.Universal, "vol universel actif par défaut (rien de retiré en attendant la décision)");
+	CHECK(!R.Universal, "pas de vol universel (décision du créateur du 12/12)");
+	CHECK(!R.LearnQuest.empty(), "le vol s'apprend par une mission spéciale");
 	// profils : magie qui vole, magie sans vol, vol appris
 	R.Universal = false;
 	CHECK(R.ProfileFor("vent", 1).Flight && R.ProfileFor("vent", 1).Id == "vent", "Vent : vol propre dès le niveau 1");
 	CHECK(!R.ProfileFor("feu", 1).Flight, "Feu au niveau 1 sans vol universel : pas de vol");
-	CHECK(R.ProfileFor("feu", 15).Flight && R.ProfileFor("feu", 15).Id == "appris", "Feu au niveau 15 : vol appris");
+	CHECK(!R.ProfileFor("feu", 50).Flight, "Feu, niveau 50 mais mission de vol non faite : pas de vol");
+	R.Learned = true;
+	CHECK(R.ProfileFor("feu", 1).Flight && R.ProfileFor("feu", 1).Id == "appris", "Feu après la mission de vol : vol appris");
+	R.Learned = false;
 	CHECK(!R.ProfileFor("", 50).Flight, "sans magie éveillée : pas de vol");
+	R.Learned = true;
 	{ AerialProfile G = R.ProfileFor("gravite", 20); CHECK(G.Flight && G.GlideFall <= 0.8 + 1e-9 && G.Recovery, "Gravité + vol appris : garde sa chute lente et son rattrapage"); }
+	R.Learned = false;
 	CHECK(!R.ProfileFor("leviathan", 1).Flight && !R.ProfileFor("dixombres", 1).Flight && !R.ProfileFor("foudre", 1).Flight, "Léviathan, Dix Ombres, Foudre : aucun vol inventé");
 	R.Universal = true;
 	CHECK(R.ProfileFor("feu", 1).Id == "universel" && R.ProfileFor("feu", 1).StableHover, "vol universel : lévitation d'avant pour Feu");
