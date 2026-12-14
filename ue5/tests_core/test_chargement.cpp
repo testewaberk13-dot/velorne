@@ -38,7 +38,7 @@ int main() {
 	CHECK(P0.Groups == 1 && P0.Wait > 0.39f, "début très lent : un groupe toutes les 0,4 s");
 	CHECK(P1.Groups == 4 && P1.Wait == 0.f, "après 40 s : plein rythme");
 	CHECK(LoadBudget::PaceAt(20.f).Wait < P0.Wait && LoadBudget::PaceAt(20.f).Groups >= P0.Groups, "accélération progressive");
-	const char* ids[] = {"aether","archipel","brumeval","citadelle","corrompues","cote","cristal","desert","dragons","fjord","hurlevents","jungle","lave","marais","mines","monts","neige","oasis","ombres","plaines","temple","volcan"};
+	const char* ids[] = {"aether","archipel","brumeval","citadelle","corrompues","cote","cristal","desert","dragons","fjord","hurlevents","jungle","lave","marais","mines","monts","neige","oasis","ombres","plaines","temple","volcan","confins"};
 	const std::string D = "../Velorne/Content/Data/monde/regions/";
 	long worst10 = 0; int worstInst = 0; float worstTime = 0; int n = 0;
 	for (const char* id : ids) {
@@ -53,7 +53,7 @@ int main() {
 			if (Dt > 0.03f && Dt < 0.04f) { worst10 = std::max(worst10, S.First10); worstInst = std::max(worstInst, S.MaxFrameInst); worstTime = std::max(worstTime, S.TimeEnd); }
 		}
 	}
-	CHECK(n >= 21, "régions testées (%d)", n);
+	CHECK(n >= 22, "régions testées (%d)", n);
 	CHECK(worst10 < 9000, "10 premières secondes : moins de 9 000 instances (pire région : %ld)", worst10);
 	std::printf("régions %d, pire pic/image %d, pire fin %.0f s, pire 10 s %ld\n", n, worstInst, worstTime, worst10);
 	std::printf("chargement : %d ok, %d échec\n", ok, ko); return ko ? 1 : 0; }

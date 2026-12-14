@@ -1,6 +1,7 @@
 ﻿// Test d'équivalence du moteur narratif : la saga jouée par le portage C++ doit aboutir exactement au même état
 // que dans Godot (reference_saga.json, produit par godot/tools/ue5/reference_saga.gd).
 #include "../Velorne/Source/Velorne/Core/VelorneNarrative.h"
+#include "../Velorne/Source/Velorne/Core/VelorneRegion.h"
 #include <cmath>
 #include <cstdio>
 #include <set>
@@ -21,7 +22,7 @@ int main() {
 	NarrQuests q(&st, &lg); q.LoadDir(DATA + "quetes", "narr");
 	NarrDialogues d(&st, &lg); d.LoadDir(DATA + "dialogues");
 	VERIF(q.Defs.size() == 142, "142 quêtes (%zu)", q.Defs.size());
-	VERIF(d.Defs.size() == 130, "130 dialogues (%zu)", d.Defs.size());
+	VERIF(d.Defs.size() == 139, "139 dialogues (%zu)", d.Defs.size());
 	auto niv = [&](const char* id) { return q.Def(id).Get("niveau").ToInt(); };
 	VERIF(niv("q063") == 10 && niv("q024") == 48 && niv("q032") == 38, "niveaux corrigés q063/q024/q032");
 	VERIF(niv("q062") == 56 && niv("a15_odran") == 60 && niv("q067") == 66 && niv("q072") == 90 && niv("dr_neragor") == 88, "niveaux arc 15 lissés");
@@ -51,6 +52,7 @@ int main() {
 			if (s.Has("dialogue")) { NarrPresent first = [](const std::string&, const std::string&, const std::vector<NarrOption>& o) { o[0].Choose(); }; d.Run(s.Get("dialogue").Str(), first); }
 			q.CheckPosition(s.Get("at")[0].ToFloat(), s.Get("at")[1].ToFloat());
 		}
+		else if (type == "defend") { q.Hold(s.Get("at")[0].ToFloat(), s.Get("at")[1].ToFloat(), s.GetOr("duree", 30.0).ToFloat() + 1.0); }
 		else if (type == "kill") { for (long long i = 0; i < s.GetOr("n", 1).ToInt(); ++i) q.Notify("kill", s.Get("cible")[0]); }
 		else if (type == "choice") { st.Choose(s.Get("cle").Str(), s.Get("options")[0][1]); q.Advance(id); }
 		else q.Advance(id);
@@ -69,6 +71,24 @@ int main() {
 	Json a9 = q.Def("a9_envol").Get("etapes"); int notes = 0, syl = 0;
 	for (size_t i = 0; i < a9.Size(); ++i) { if (a9[i].Get("type").Str() == "kill" && a9[i].Get("cible")[0].Str() == "sylphe_celeste") ++syl; if (a9[i].Get("texte").Str().find("note") != std::string::npos) ++notes; }
 	VERIF(syl >= 2 && notes == 0, "a9_envol v2 : épreuve aérienne contre les sylphes célestes, sans notes (%d,%d)", syl, notes);
+	// région Confins : relief, masques, apparitions, Nyrathos déplacé, points de quête atteignables
+	{
+		Json rj, cj; std::string e2; RegionData R, C;
+		VERIF(Json::ParseFile("../Velorne/Content/Data/monde/regions/confins/region.json", rj, &e2) && R.Load(rj, &e2), "confins : région chargée");
+		VERIF(Json::ParseFile("../Velorne/Content/Data/monde/regions/corrompues/region.json", cj, &e2) && C.Load(cj, &e2), "corrompues chargée");
+		VERIF((int)R.H.size() == R.Nx * R.Nz && R.Blocked.size() == R.H.size() && R.Reach.size() == R.H.size(), "confins : masques à la taille de la grille");
+		long reach = 0; for (unsigned char c : R.Reach) reach += c;
+		VERIF(reach == rj.Get("reach_count").ToInt() && reach > 10000, "confins : %ld cases atteignables", reach);
+		auto boss = [](const RegionData& r) { int n = 0; for (const auto& s : r.Spawns) if (s.Kind == "boss_corrompues") ++n; return n; };
+		VERIF(boss(R) == 1 && boss(C) == 0, "Nyrathos déplacé : 1 aux Confins, 0 aux Terres Corrompues");
+		VERIF(R.Travel.Present && R.Travel.Id == "confins", "point de voyage des Confins");
+		int hors = 0;
+		for (const char* id : {"a17_breche", "a17_confins", "a17_escalier", "a17_combat"}) { const Json& e = q.Def(id).Get("etapes");
+			for (size_t i = 0; i < e.Size(); ++i) if (e[i].Get("type").Str() == "go" && id != std::string("a17_breche")) {
+				if (!R.IsReachable(e[i].Get("at")[0].ToFloat(), e[i].Get("at")[1].ToFloat())) { ++hors; std::printf("  point inatteignable %s %zu\n", id, i); } } }
+		VERIF(hors == 0, "points de quête des Confins atteignables");
+		VERIF(R.IsReachable(206, 560) && R.IsReachable(240, 566), "Salle des Absents et Foyer atteignables");
+	}
 	std::printf("%d vérifications, %d échecs\n", verifs, echecs);
 	return echecs ? 1 : 0;
 }

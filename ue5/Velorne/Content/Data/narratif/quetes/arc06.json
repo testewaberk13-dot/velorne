@@ -424,6 +424,16 @@
       ],
       "kind": "pirate_noye"
      }
+    },
+    {
+     "type": "defend",
+     "at": [
+      22,
+      158
+     ],
+     "r": 8.0,
+     "duree": 45,
+     "texte": "Acte IV — Tenir l'escalier du phare jusqu'à l'aube"
     }
    ],
    "source": "Bible A6-04, 6.29-6.31",

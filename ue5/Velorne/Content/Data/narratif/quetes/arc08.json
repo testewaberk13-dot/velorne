@@ -159,6 +159,16 @@
      }
     },
     {
+     "type": "defend",
+     "at": [
+      146,
+      154
+     ],
+     "r": 8.0,
+     "duree": 35,
+     "texte": "Acte II — Tenir le relais jusqu'au départ des brigands"
+    },
+    {
      "type": "choice",
      "cible": "Odo, éleveur des Plaines",
      "cle": "a8_employe",
@@ -193,7 +203,16 @@
      }
     ]
    },
-   "principale": true
+   "principale": true,
+   "fin_effets": [
+    {
+     "set": "monture_apprise"
+    },
+    {
+     "log": "Tu peux désormais monter à dos de monture en courant en terrain ouvert.",
+     "kind": "histoire"
+    }
+   ]
   },
   {
    "id": "q025",

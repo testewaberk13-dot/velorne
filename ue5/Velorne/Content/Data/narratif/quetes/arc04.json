@@ -379,6 +379,16 @@
      }
     },
     {
+     "type": "defend",
+     "at": [
+      50,
+      94
+     ],
+     "r": 8.0,
+     "duree": 40,
+     "texte": "Acte II — Tenir la digue jusqu'à la fin de la marée"
+    },
+    {
      "type": "kill",
      "cible": [
       "ombre_marais"

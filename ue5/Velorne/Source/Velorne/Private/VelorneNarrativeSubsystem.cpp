@@ -52,6 +52,7 @@ FString UVelorneNarrativeSubsystem::QuestHint(const FString& Id) const { return 
 bool UVelorneNarrativeSubsystem::IsQuestDone(const FString& Id) const { return N && N->S.IsDone(U8(Id)); }
 TArray<FString> UVelorneNarrativeSubsystem::Notify(const FString& Type, const FString& Arg, int32 Count) { return N ? ToArray(N->Q.Notify(U8(Type), velorne::Json(U8(Arg)), Count)) : TArray<FString>(); }
 TArray<FString> UVelorneNarrativeSubsystem::CheckPosition(float X, float Z) { return N ? ToArray(N->Q.CheckPosition(X, Z)) : TArray<FString>(); }
+TArray<FString> UVelorneNarrativeSubsystem::HoldPosition(float X, float Z, float Dt) { return N ? ToArray(N->Q.Hold(X, Z, Dt)) : TArray<FString>(); }
 bool UVelorneNarrativeSubsystem::HasFlag(const FString& Flag) const { return N && N->S.HasFlag(U8(Flag)); }
 void UVelorneNarrativeSubsystem::SetFlag(const FString& Flag) { if (N) N->S.SetFlag(U8(Flag)); }
 FString UVelorneNarrativeSubsystem::SaveToString() const { return N ? FromU8(N->S.ToJson().Dump()) : FString(); }

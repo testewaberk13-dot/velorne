@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 17,
  "titre": "Le Premier Souffle",
  "dialogues": [
@@ -339,6 +339,130 @@
     }
    },
    "fonction": "Bible 17.59-17.60 ; dernière phrase (bible)."
+  },
+  {
+   "id": "a17_breche_seuil",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Au sud du Temple enfoui, la pierre s'ouvre sur une faille de cendres blanches. Aucun vent n'y souffle.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Cette faille n'est sur aucune carte. Si elle mène où je le crains, ce que tu y trouveras ne ressemble à rien de connu.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Narration",
+     "texte": "Le Seuil des Cendres blanches s'étend devant toi, immobile."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (a17_breche)"
+  },
+  {
+   "id": "a17_reflets",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "L'eau de la mer des reflets ne montre pas le ciel : elle montre ce que tu as affronté.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Des silhouettes se lèvent de la surface. Ce ne sont pas des morts. Ce sont des souvenirs qui ont appris à frapper."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (a17_confins)"
+  },
+  {
+   "id": "a17_escalier_porte",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Quatre pierres gravées entourent la porte du troisième palier. Chacune porte un signe, et l'écho de la porte répond quand l'ordre est juste.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "La porte s'ouvre sans bruit. Au-delà, l'air est chaud comme un souffle."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (a17_escalier, porte à quatre notes)"
+  },
+  {
+   "id": "a17_foyer",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "Le Foyer. Des sceaux noirs fendus entourent une cuvette de cendres encore tièdes.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Ce que les sceaux retenaient s'est levé. Il n'a pas de visage, seulement ceux qu'il emprunte.",
+     "suite": "n2"
+    },
+    "n2": {
+     "qui": "Maître Odran",
+     "texte": "Si tu tombes, le monde ne tombe pas avec toi. Mais tu dois savoir ce que tu laisses derrière."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (a17_combat : le Foyer, Nyrathos)"
+  },
+  {
+   "id": "a17_oracle",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "L'Oracle enfoui",
+     "texte": "Tu as vu ce que personne ne devait voir. Je l'ai vu avant toi, et je me suis tu.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "L'Oracle enfoui",
+     "texte": "Prends ce que j'ai gardé. Dans la Salle des Absents, il y a des mains gravées : ce sont celles qui ont donné les dons."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (a17_oracle)"
+  },
+  {
+   "id": "a17_absents",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Narration",
+     "texte": "La Salle des Absents. Des mains de pierre, ouvertes, alignées sur les murs. Chacune a donné quelque chose, et chacune manque.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Narration",
+     "texte": "Tu en reconnais certaines. Tu ne dis pas lesquelles."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (a17_oracle, salle secrète)"
   }
  ],
  "noms": {}

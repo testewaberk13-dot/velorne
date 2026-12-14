@@ -369,6 +369,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 		if (DodgeBuffer > 0.f) { bDodgeRetry = true; DodgePressed(FInputActionValue()); bDodgeRetry = false; }
 	}
 	UpdateFlight(DeltaSeconds);
+	UpdateMecaniques(DeltaSeconds);
 	BotStep(DeltaSeconds);
 	UpdateLock(DeltaSeconds);
 	UpdateAnimation(DeltaSeconds);
@@ -393,6 +394,7 @@ void AVelorneCharacter::Tick(float DeltaSeconds)
 		S->PendingMessages.Empty();
 		if (S->PendingGold || S->PendingXp) { Hero.Gold += S->PendingGold; const int32 Lv = Hero.GainXp(S->PendingXp); AddMessage(FString::Printf(TEXT("+%d or, +%d XP"), S->PendingGold, S->PendingXp), 2.5f); AnnounceLevels(Lv); S->PendingGold = S->PendingXp = 0; }
 		S->CheckPosition(GetActorLocation().X / 100.f, GetActorLocation().Y / 100.f);   // étapes « aller à »
+		S->HoldPosition(GetActorLocation().X / 100.f, GetActorLocation().Y / 100.f, DeltaSeconds);   // étapes « tenir la position »
 	}
 	AutosaveTimer += DeltaSeconds;
 	if (AutosaveTimer >= AutosaveSeconds) { AutosaveTimer = 0.f; if (!bBot && !Hero.Dead()) SaveGame(); }   // sauvegarde automatique toutes les 15 s
@@ -661,6 +663,7 @@ FString AVelorneCharacter::ReceiveHit(double Damage, const FString& Color, const
 	UVelorneCombatSubsystem* Combat = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	velorne::Arsenal* Ars = (Combat && Combat->ArsenalEquipped()) ? Combat->GetArsenal() : nullptr;
 	if (Ars) Damage *= Ars->HeroDamageTakenMult();   // coup de protection du bouclier
+	if (bMeca) Damage *= MecaFx.DegatsSubis;          // Ombre des Confins : +12 % de dégâts subis
 	const velorne::HeroHitResult R = Hero.ReceiveHit(Damage, TCHAR_TO_UTF8(*Color));
 	const FString Res = UTF8_TO_TCHAR(R.Result.c_str());
 	if (Ars) Ars->OnDefense(R.Result);   // riposte, interruption, maîtrise
@@ -698,7 +701,7 @@ void AVelorneCharacter::UpdateHero(float DeltaSeconds)
 	velorne::Arsenal* Ars = nullptr;
 	if (UVelorneCombatSubsystem* Cs = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>()) Ars = Cs->ArsenalEquipped() ? Cs->GetArsenal() : nullptr;
 	const float GuardSpeed = Ars ? static_cast<float>(Ars->GuardMove()) : 0.45f;   // bouclier : selon sa catégorie
-	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * (Hero.Guarding ? GuardSpeed : (bAiming ? 0.45f : 1.f)) * (Ars ? static_cast<float>(Ars->MoveMult()) : 1.f);
+	const float Mult = static_cast<float>(Hero.Status.SpeedMult()) * TerrainSpeed * (Hero.Guarding ? GuardSpeed : (bAiming ? 0.45f : 1.f)) * (Ars ? static_cast<float>(Ars->MoveMult()) : 1.f) * static_cast<float>(bMeca ? MecaFx.VitesseMult : 1.0);
 	Move->MaxWalkSpeed = (bSprint ? SprintSpeed : WalkSpeed) * Mult * static_cast<float>(1.0 + Hero.Prog.SpeedBonus() + SpeedExtra);   // Agilité : +9 % au plus ; race (Elfe, Pas sylvestre)
 	Move->MaxFlySpeed = 500.f * Mult;   // 5 m/s en vol (lévitation)
 	// esquive : élan de 11 m/s pendant 0,3 s
@@ -903,6 +906,35 @@ void AVelorneCharacter::LevitatePressed(const FInputActionValue&)
 	RefreshAerialProfile();
 	Aerial.Toggle(Move->IsMovingOnGround(), GetActorLocation().Z / 100.0, Hero.Lev);
 	if (Aerial.Flying()) Move->SetMovementMode(MOVE_Flying);
+}
+
+void AVelorneCharacter::UpdateMecaniques(float DeltaSeconds)
+{
+	if (!bMeca)
+	{
+		static bool bTried = false;
+		if (bTried) return;
+		bTried = true;
+		bMeca = Meca.LoadFile(TCHAR_TO_UTF8(*FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"), TEXT("mecaniques.json"))));
+		if (!bMeca) UE_LOG(LogTemp, Warning, TEXT("Mécaniques de zone : mecaniques.json illisible"));
+		return;
+	}
+	if (Hero.Dead()) return;
+	MecaClock += DeltaSeconds;
+	const double X = GetActorLocation().X / 100.0, Y = GetActorLocation().Y / 100.0;
+	const bool bConfins = X >= 192.0 && X < 288.0 && Y >= 504.0 && Y < 576.0;
+	bool bMonte = false;
+	if (bSprintHeld) if (UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) bMonte = S->HasFlag(TEXT("monture_apprise"));
+	MecaFx = Meca.Evaluer(X, Y, MecaClock, bMonte, bConfins ? "confins" : "");
+	if (MecaFx.Froid) Hero.Stamina.Drain(MecaFx.EnduranceDrainPs, DeltaSeconds);   // froid : l'endurance ne remonte plus
+	if (MecaFx.Chaleur)                                                            // chaleur : dégâts par pas de 0,5 s
+	{
+		MecaHeatAcc += DeltaSeconds;
+		if (MecaHeatAcc >= 0.5) { Hero.Health.Damage(Hero.Health.Max * MecaFx.PvPertePs * MecaHeatAcc); MecaHeatAcc = 0; }
+	}
+	else MecaHeatAcc = 0;
+	if (MecaFx.Courant) AddActorWorldOffset(FVector(MecaFx.PousseX, MecaFx.PousseY, 0.0) * 100.0 * DeltaSeconds, true);   // courants : poussée constante
+	if (MecaFx.RegenPvPs > 0.0) Hero.Health.Heal(MecaFx.RegenPvPs * DeltaSeconds);   // Lumière : régénération
 }
 
 void AVelorneCharacter::UpdateFlight(float DeltaSeconds)

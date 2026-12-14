@@ -335,6 +335,22 @@ std::vector<std::string> NarrQuests::CheckPosition(double x, double z) {
 	return hit;
 }
 
+std::vector<std::string> NarrQuests::Hold(double x, double z, double dt) {
+	std::vector<std::string> hit;
+	for (size_t i = 0; i < Order.size(); ++i) {
+		const std::string id = Order[i];
+		if (!State->IsActive(id)) continue;
+		const Json s = CurStep(id);
+		if (s.Empty() || s.GetOr("type", Json("")).Str() != "defend" || !s.Has("at")) continue;
+		const double dx = x - s.Get("at")[0].ToFloat(), dz = z - s.Get("at")[1].ToFloat();
+		double& t = HoldT[id];
+		if (std::sqrt(dx * dx + dz * dz) > s.GetOr("r", 8.0).ToFloat()) { t = 0; continue; }   // le héros a quitté la position : on recommence
+		t += dt;
+		if (t >= s.GetOr("duree", 30.0).ToFloat()) { t = 0; hit.push_back(id); Advance(id); }
+	}
+	return hit;
+}
+
 std::string NarrQuests::Hint(const std::string& id) const { const Json s = CurStep(id); return s.Empty() ? "" : s.GetOr("texte", Json("")).Str(); }
 
 std::vector<std::string> NarrQuests::ActiveIds() const {

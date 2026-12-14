@@ -18,9 +18,11 @@ def arc08():
     a = Q(8); v = a.vieux
     o = v('a8_comptes'); a.set('a8_comptes', [o[0], G((152, 177), "Acte II — Fouiller les registres de la maison de commerce", "Un registre double, signé d'une main qui n'est pas la sienne."), o[1]])
     o = v('a8_familles'); a.set('a8_familles', [o[0], K('brigand', 3, "Acte II — Brigands qui rançonnent les familles", (112, 202)), o[1]])
-    o = v('a8_relais'); a.set('a8_relais', [o[0], K('brigand', 3, "Acte II — Défendre le relais contre les brigands", (146, 154)), o[1]])
+    o = v('a8_relais'); a.set('a8_relais', [o[0], K('brigand', 3, "Acte II — Défendre le relais contre les brigands", (146, 154)),
+        DEF((146, 154), "Acte II — Tenir le relais jusqu'au départ des brigands", 35), o[1]])
     o = v('q026'); a.set('q026', [G((130, 210), "Acte I — La route du camp : tours de guet", "Des patrouilles de brigands sur la route."),
         K('brigand', 4, "Acte II — Garde du camp", (132, 212)), o[0]])
+    a.par_id['a8_relais']['fin_effets'] = a.par_id['a8_relais'].get('fin_effets', []) + [{'set': 'monture_apprise'}, {'log': 'Tu peux désormais monter à dos de monture en courant en terrain ouvert.', 'kind': 'histoire'}]
     a.fin()
 
 def arc09():
@@ -93,7 +95,7 @@ def arc15():
         a.ajouter({"id": "a15_odran_e%d" % i, "titre": t, "donneur": ["odran"], "principale": False, "niveau": 60 + 4 * (i - 1),
                    "dispo": {"all": [{"quest": "a15_odran", "st": "done"}]}, "repetable": True,
                    "contexte": "Odran propose un entraînement facultatif et répétable.", "but": "Terminer l'entraînement.",
-                   "etapes": [T("odran", "Parler à Odran"), K(kind, n, "Combattre : " + t, at), T("odran", "Rendre compte à Odran")],
+                   "etapes": [T("odran", "Parler à Odran", dialogue="a15_odran_e%d" % i), K(kind, n, "Combattre : " + t, at), T("odran", "Rendre compte à Odran")],
                    "fin_effets": [{"do": "reward", "arg": {"gold": 120 + 60 * i, "xp": 400 * i}}],
                    "source": "Refonte missions 12/12/2026 (arc 15, dossier arc15_refonte.md)"}, apres='a15_odran')
     a.fin()
@@ -110,31 +112,56 @@ def arc17():
              "source": "Refonte missions 12/12/2026 (arc 17, dossier arc17_refonte.md, arc17_region_confins.md)"}
         d.update(kw); return d
     a.ajouter(Q_("a17_breche", "La brèche des cendres", 90, apres("a17_preuves"),
-        [G((240, 480), "Acte I — Entrer dans la brèche au sud du Temple enfoui", "Une faille de cendres blanches ; au-delà, l'air est immobile."),
+        [G((240, 480), "Acte I — Entrer dans la brèche au sud du Temple enfoui", "Une faille de cendres blanches ; au-delà, l'air est immobile.", dialogue="a17_breche_seuil"),
          K('horreur', 3, "Acte II — Les horreurs de la lisière", (240, 500)),
          G((240, 512), "Acte III — Atteindre le Seuil des Cendres blanches", "Le Seuil : une plaine de cendres blanches sans vent.")],
         "Au sud du Temple enfoui, une brèche mène à une région que personne n'a cartographiée.", "Franchir la brèche."), apres='a17_preuves')
     a.ajouter(Q_("a17_confins", "La mer des reflets", 90, apres("a17_breche"),
-        [G((214, 538), "Acte I — Traverser la Mer des Reflets", "L'eau montre ce que vous avez affronté."),
+        [G((214, 538), "Acte I — Traverser la Mer des Reflets", "L'eau montre ce que vous avez affronté.", dialogue="a17_reflets"),
          K('ombre_errante', 3, "Acte II — Des reflets d'ombres errantes sortent de l'eau", (216, 540)),
-         K('cultiste_nyx', 3, "Acte III — Des reflets de cultistes", (218, 542)),
+         K('cultiste_nyx', 3, "Acte III — Des reflets de cultistes", (220, 548)),
          G((262, 545), "Acte IV — Rejoindre l'Escalier des Sceaux", "Un escalier de pierre noire, quatre paliers.")],
         "La mer des reflets défie les voyageurs avec leurs propres victoires.", "Traverser la mer des reflets."), apres='a17_breche')
     a.ajouter(Q_("a17_escalier", "L'escalier des sceaux", 90, apres("a17_confins"),
         [G((262, 548), "Acte I — Premier palier : les premiers sceaux", "Un sceau noir fendu, encore tiède."),
          K('loup_corrompu', 3, "Acte II — Deuxième palier : la meute des sceaux", (264, 552)),
-         G((262, 558), "Acte III — Troisième palier : la porte à quatre notes", "Une porte aux quatre notes : l'écho répond quand la bonne est jouée."),
+         G((258, 556), "Acte III — Pierre gravée 1 : le signe du seuil", "Le premier signe : un trait horizontal."),
+         G((254, 558), "Acte III — Pierre gravée 2 : le signe du souffle", "Le deuxième signe : un cercle ouvert."),
+         G((250, 560), "Acte III — Pierre gravée 3 : le signe du sceau", "Le troisième signe : deux lignes brisées."),
+         G((246, 562), "Acte III — Pierre gravée 4 : le signe du Foyer", "Le quatrième signe : un cercle plein. La porte répond.", dialogue="a17_escalier_porte"),
          K('horreur', 2, "Acte IV — Quatrième palier : les gardiens du Foyer", (250, 564)),
          G((240, 566), "Acte V — Atteindre le Foyer", "Le Foyer : l'origine des sceaux noirs. Quelque chose y attend.")],
         "L'escalier des Sceaux monte au Foyer du Premier Souffle, où Nyrathos est né.", "Gravir l'escalier."), apres='a17_confins')
     a.ajouter(Q_("a17_oracle", "L'Oracle enfoui", 92, flag_et("arc15_termine", "a17_combat"),
-        [G((59, 410), "Acte I — Retrouver l'Oracle enfoui", "L'Oracle enfoui dort sous le Temple."),
-         K('boss_temple', 1, "Acte II — Affronter l'Oracle enfoui", (59, 410)),
-         G((206, 560), "Acte III — La Salle des Absents", "Les mains des donneurs de dons, gravées dans la pierre.")],
+        [G((272, 480), "Acte I — Retrouver l'Oracle enfoui au Temple", "L'Oracle enfoui dort sous le Temple.", dialogue="a17_oracle"),
+         K('boss_temple', 1, "Acte II — Affronter l'Oracle enfoui", (272, 484)),
+         G((206, 560), "Acte III — La Salle des Absents (Confins)", "Les mains des donneurs de dons, gravées dans la pierre.", dialogue="a17_absents")],
         "Une épreuve facultative réservée à ceux qui ont tout vu.", "Vaincre l'Oracle enfoui.", principale=False,
         fin_effets=[{"do": "reward", "arg": {"gold": 3000, "xp": 20000}}]), apres='a17_retour')
-    # chaîne : a17_combat dépend de a17_escalier
     c = a.par_id['a17_combat']
     c['dispo'] = {"all": [{"flag": "arc16_termine"}, {"quest": "a17_escalier", "st": "done"}]}
-    c['etapes'][0] = G((240, 566), "Acte I — Le Foyer : se préparer", "Le Foyer attend.", dialogue=c['etapes'][0].get('dialogue'))
+    c['etapes'] = [G((240, 566), "Acte I — Le Foyer : se préparer", "Le Foyer attend.", dialogue="a17_foyer"),
+                   DEF((240, 564), "Acte II — Tenir le Foyer pendant que les sceaux se rouvrent", 30, 10),
+                   K('horreur', 3, "Acte II — Les horreurs du Foyer", (244, 562)),
+                   K('cultiste_nyx', 3, "Acte II — Les cultistes du Foyer", (236, 562)),
+                   K('loup_corrompu', 3, "Acte II — La meute du Foyer", (240, 558)),
+                   K('boss_corrompues', 1, "Acte III — Affronter Nyrathos : Le Voilé, La Rupture, Les Visages, Le Sans-Visage", (240, 566))]
+    a.fin()
+
+def arc01():
+    a = Q(1); v = a.vieux
+    o = v('q005')
+    a.set('q005', [G((74, 33), "Acte I — Remonter vers la lisière est de la forêt", "Des traces de charrette et de bottes ferrées : le camp est proche."),
+        K('goblin_rogue', 3, "Acte II — Éclaireurs gobelins sur la piste", (76, 33)),
+        K('orc_warrior', 3, "Acte III — Le camp fortifié : la garde de Grakhul", (80, 33)),
+        o[0],
+        G((48, 7), "Acte IV — La clairière du chef", "Le chef orque vous attend dans la clairière."),
+        K('boss_orc_chief', 1, "Acte IV — Affronter Grakhul", (48, 8)),
+        G((49, 9), "Acte V — Fouiller les restes de Grakhul", "Sur le bouclier, un cercle brisé gravé ; à côté, une fiole vide : quelqu'un lui avait donné du courage en bouteille."),
+        o[1]])
+    o = v('q008')
+    a.set('q008', [G((21, 15), "Acte I — La stèle de l'Éclipse", "La brume y est plus dense."), G((9, 19), "Acte II — L'ossuaire : la brume se resserre", "Les pierres vibrent faiblement."),
+        o[0], o[1], o[2]])
+    for st in a.par_id['q064']['etapes']:
+        if st['type'] == 'kill': st['cible'] = ['wolf_brute']
     a.fin()

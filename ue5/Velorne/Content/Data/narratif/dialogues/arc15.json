@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 15,
  "titre": "Les trois lumières et les cinq épreuves",
  "dialogues": [
@@ -288,6 +288,63 @@
      "texte": "Tu as trouvé le passage. Il te reste à comprendre pourquoi tu voulais le franchir."
     }
    }
+  },
+  {
+   "id": "a15_odran_e1",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "La meute ne pense pas : elle pousse. Apprends à la laisser venir, et à sortir de son chemin avant qu'elle ne te le demande.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Reviens quand tu veux. Je ne compte pas tes échecs."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (entraînement 1)"
+  },
+  {
+   "id": "a15_odran_e2",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Une ombre ne frappe que là où tu regardes mal. Regarde partout, sans te précipiter.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Respire. Tu peux recommencer autant de fois que tu veux."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (entraînement 2)"
+  },
+  {
+   "id": "a15_odran_e3",
+   "auteur": "claude",
+   "pnj": [],
+   "unique": true,
+   "priorite": 0,
+   "noeuds": {
+    "debut": {
+     "qui": "Maître Odran",
+     "texte": "Le souffle est la dernière leçon : savoir quand tenir, quand rendre. Les horreurs n'en ont aucun.",
+     "suite": "n1"
+    },
+    "n1": {
+     "qui": "Maître Odran",
+     "texte": "Quand tu tiendras sans trembler, tu seras prêt pour la suite."
+    }
+   },
+   "fonction": "Refonte missions 12/12/2026 (entraînement 3)"
   }
  ],
  "noms": {}

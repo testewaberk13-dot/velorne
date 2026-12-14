@@ -201,6 +201,16 @@
      }
     },
     {
+     "type": "defend",
+     "at": [
+      228,
+      30
+     ],
+     "r": 8.0,
+     "duree": 30,
+     "texte": "Acte III — Tenir les vivres jusqu'à la fin du faux signal"
+    },
+    {
      "type": "talk",
      "cible": "Tavik le colporteur",
      "texte": "Parler à Tavik",

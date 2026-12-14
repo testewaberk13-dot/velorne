@@ -1,4 +1,4 @@
-{
+﻿{
  "arc": 9,
  "titre": "Le reflet qui se brise",
  "dialogues": [
@@ -61,7 +61,7 @@
    "noeuds": {
     "debut": {
      "qui": "Miriel, gardienne des éclats",
-     "texte": "Elles t'ont laissé passer. Le vent ne te portera pas pour toujours : il tient quelques instants, puis il te rend au sol. Garde ton souffle, et ne monte jamais plus haut que ce que ton retour peut payer."
+     "texte": "Les sylphes célestes t'ont laissé passer. Le vent ne te portera pas pour toujours : il tient quelques instants, puis il te rend au sol. Garde ton souffle, et ne monte jamais plus haut que ce que ton retour peut payer."
     }
    }
   }

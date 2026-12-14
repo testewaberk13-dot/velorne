@@ -1,0 +1,19 @@
+{
+ "source": "Refonte missions 12/12/2026 — cahier technique des mécaniques (00_CONVENTIONS_ET_INCOHERENCES.md)",
+ "alternance": {"periode": 480, "part_lumiere": 0.5, "regions": ["confins"],
+  "lumiere": {"degats_subis": 1.0, "degats_infliges": 1.0, "regen_pv": 1.0},
+  "ombre": {"degats_subis": 1.12, "degats_infliges": 0.9, "regen_pv": 0.0}},
+ "maree": {"periode": 720, "seuil_bas": 0.25},
+ "mirage": {"de": 11, "a": 16, "revelation": 4},
+ "monture": {"vitesse": 1.6},
+ "zones": [
+  {"id": "neige_froid", "type": "froid", "rect": [192, 0, 288, 72], "valeur": 2.5},
+  {"id": "volcan_chaleur", "type": "chaleur", "rect": [96, 72, 192, 144], "valeur": 0.006},
+  {"id": "archipel_courant_nord", "type": "courant", "rect": [28, 376, 52, 408], "pousse": [0.9, -0.4]},
+  {"id": "archipel_courant_sud", "type": "courant", "rect": [28, 408, 52, 432], "pousse": [-0.6, 0.5]},
+  {"id": "marais_sans_monture", "type": "sans_monture", "rect": [0, 72, 96, 144]},
+  {"id": "temple_sans_monture", "type": "sans_monture", "rect": [192, 432, 288, 576]}
+ ],
+ "abris": [[210, 40, 6], [230, 22, 5], [250, 46, 6], [220, 61, 5],
+           [127, 102, 6], [140, 91, 5], [152, 97, 5], [138, 118, 6], [176, 130, 6]]
+}

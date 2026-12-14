@@ -10,6 +10,7 @@
 #include "VelorneSummons.h"
 #include "VelorneArsenal.h"
 #include "VelorneAerial.h"
+#include "VelorneMecaniques.h"
 #include "VelorneNyx.h"
 #include "VelorneItems.h"
 #include "VelorneRace.h"
@@ -175,6 +176,7 @@ private:
 	void UpdateHero(float DeltaSeconds);
 	void UpdateLock(float DeltaSeconds);
 	void UpdateFlight(float DeltaSeconds);
+	void UpdateMecaniques(float DeltaSeconds);   // froid, chaleur, courants, monture, alternance Lumière/Ombre (fiches/mecaniques.json)
 	void Die();
 	void RespawnHero();
 public:
@@ -327,6 +329,7 @@ private:
 	velorne::AerialMotion Aerial;
 	velorne::AerialRules AirRules;
 	bool bAirRules = false;
+	velorne::Mecaniques Meca; bool bMeca = false; double MecaClock = 0, MecaHeatAcc = 0; velorne::MecEffets MecaFx;
 	velorne::NyxSystem Nyx;
 	bool bNyx = false;
 	float LockHiddenT = 0.f;     // cible masquée par un obstacle depuis ce temps

@@ -167,7 +167,8 @@
      ],
      "r": 4.0,
      "texte": "Acte I — Entrer dans la brèche au sud du Temple enfoui",
-     "trouve": "Une faille de cendres blanches ; au-delà, l'air est immobile."
+     "trouve": "Une faille de cendres blanches ; au-delà, l'air est immobile.",
+     "dialogue": "a17_breche_seuil"
     },
     {
      "type": "kill",
@@ -235,7 +236,8 @@
      ],
      "r": 4.0,
      "texte": "Acte I — Traverser la Mer des Reflets",
-     "trouve": "L'eau montre ce que vous avez affronté."
+     "trouve": "L'eau montre ce que vous avez affronté.",
+     "dialogue": "a17_reflets"
     },
     {
      "type": "kill",
@@ -261,8 +263,8 @@
      "texte": "Acte III — Des reflets de cultistes",
      "apparition": {
       "at": [
-       218,
-       542
+       220,
+       548
       ],
       "kind": "cultiste_nyx"
      }
@@ -338,12 +340,43 @@
     {
      "type": "go",
      "at": [
-      262,
+      258,
+      556
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Pierre gravée 1 : le signe du seuil",
+     "trouve": "Le premier signe : un trait horizontal."
+    },
+    {
+     "type": "go",
+     "at": [
+      254,
       558
      ],
      "r": 4.0,
-     "texte": "Acte III — Troisième palier : la porte à quatre notes",
-     "trouve": "Une porte aux quatre notes : l'écho répond quand la bonne est jouée."
+     "texte": "Acte III — Pierre gravée 2 : le signe du souffle",
+     "trouve": "Le deuxième signe : un cercle ouvert."
+    },
+    {
+     "type": "go",
+     "at": [
+      250,
+      560
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Pierre gravée 3 : le signe du sceau",
+     "trouve": "Le troisième signe : deux lignes brisées."
+    },
+    {
+     "type": "go",
+     "at": [
+      246,
+      562
+     ],
+     "r": 4.0,
+     "texte": "Acte III — Pierre gravée 4 : le signe du Foyer",
+     "trouve": "Le quatrième signe : un cercle plein. La porte répond.",
+     "dialogue": "a17_escalier_porte"
     },
     {
      "type": "kill",
@@ -401,7 +434,17 @@
      "r": 4.0,
      "texte": "Acte I — Le Foyer : se préparer",
      "trouve": "Le Foyer attend.",
-     "dialogue": "a17_veille"
+     "dialogue": "a17_foyer"
+    },
+    {
+     "type": "defend",
+     "at": [
+      240,
+      564
+     ],
+     "r": 10,
+     "duree": 30,
+     "texte": "Acte II — Tenir le Foyer pendant que les sceaux se rouvrent"
     },
     {
      "type": "kill",
@@ -409,11 +452,11 @@
       "horreur"
      ],
      "n": 3,
-     "texte": "Première phase : tenir",
+     "texte": "Acte II — Les horreurs du Foyer",
      "apparition": {
       "at": [
-       250,
-       404
+       244,
+       562
       ],
       "kind": "horreur"
      }
@@ -424,11 +467,11 @@
       "cultiste_nyx"
      ],
      "n": 3,
-     "texte": "Deuxième phase : s'adapter",
+     "texte": "Acte II — Les cultistes du Foyer",
      "apparition": {
       "at": [
-       256,
-       410
+       236,
+       562
       ],
       "kind": "cultiste_nyx"
      }
@@ -439,13 +482,28 @@
       "loup_corrompu"
      ],
      "n": 3,
-     "texte": "Troisième phase : choisir ses appuis",
+     "texte": "Acte II — La meute du Foyer",
      "apparition": {
       "at": [
-       262,
-       414
+       240,
+       558
       ],
       "kind": "loup_corrompu"
+     }
+    },
+    {
+     "type": "kill",
+     "cible": [
+      "boss_corrompues"
+     ],
+     "n": 1,
+     "texte": "Acte III — Affronter Nyrathos : Le Voilé, La Rupture, Les Visages, Le Sans-Visage",
+     "apparition": {
+      "at": [
+       240,
+       566
+      ],
+      "kind": "boss_corrompues"
      }
     }
    ],
@@ -576,12 +634,13 @@
     {
      "type": "go",
      "at": [
-      59,
-      410
+      272,
+      480
      ],
      "r": 4.0,
-     "texte": "Acte I — Retrouver l'Oracle enfoui",
-     "trouve": "L'Oracle enfoui dort sous le Temple."
+     "texte": "Acte I — Retrouver l'Oracle enfoui au Temple",
+     "trouve": "L'Oracle enfoui dort sous le Temple.",
+     "dialogue": "a17_oracle"
     },
     {
      "type": "kill",
@@ -592,8 +651,8 @@
      "texte": "Acte II — Affronter l'Oracle enfoui",
      "apparition": {
       "at": [
-       59,
-       410
+       272,
+       484
       ],
       "kind": "boss_temple"
      }
@@ -605,8 +664,9 @@
       560
      ],
      "r": 4.0,
-     "texte": "Acte III — La Salle des Absents",
-     "trouve": "Les mains des donneurs de dons, gravées dans la pierre."
+     "texte": "Acte III — La Salle des Absents (Confins)",
+     "trouve": "Les mains des donneurs de dons, gravées dans la pierre.",
+     "dialogue": "a17_absents"
     }
    ],
    "fin_effets": [

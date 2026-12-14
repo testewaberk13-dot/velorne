@@ -95,6 +95,9 @@ public:
 	std::vector<std::string> Notify(const std::string& type, const Json& arg, int count = 1);
 	static bool Matches(const Json& step, const Json& arg);
 	std::vector<std::string> CheckPosition(double x, double z);
+	/** Étapes « tenir la position » (type defend : at, r, duree en secondes) : le chronomètre avance tant que le héros reste dans le rayon. */
+	std::vector<std::string> Hold(double x, double z, double dt);
+	std::map<std::string, double> HoldT;   // chronomètres des étapes defend (non sauvegardés : reprise à zéro au chargement)
 	/** Première quête active dont l'étape en cours est de ce type et vise l'un de ces arguments (narr_quests.gd peek). */
 	bool Peek(const std::string& type, const std::vector<std::string>& args, std::string& id, Json& step) const;
 	std::string Hint(const std::string& id) const;

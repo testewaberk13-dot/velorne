@@ -62,7 +62,8 @@ def arc03():
     a.set('a3_signaux', [o[0], G((226, 32), "Acte I — Comparer la seconde série de cairns",
           "Les pierres ont été déplacées à la main, pas par l'avalanche."),
           T('Tavik le colporteur', "Acte II — Interroger Tavik, gardien de la cloche"),
-          K('squelette_gele', 3, "Acte III — Défendre les vivres pendant le faux signal", (228, 30)), o[2]])
+          K('squelette_gele', 3, "Acte III — Défendre les vivres pendant le faux signal", (228, 30)),
+          DEF((228, 30), "Acte III — Tenir les vivres jusqu'à la fin du faux signal", 30), o[2]])
     o = v('a3_vivres')
     a.set('a3_vivres', [o[0], K('mage_givre', 2, "Acte I — Deux mages du givre dans la cavité", (250, 47)), o[1], o[2]])
     o = v('a3_brisecrete')
@@ -94,6 +95,7 @@ def arc04():
     o = v('a4_digue')
     a.set('a4_digue', [G((50, 95), "Acte I — Renforcer la digue (trois postes)", "Trois postes à garnir ; Brin pose des pièges à sel."),
           K('revenant', 4, "Acte II — Première et deuxième vagues contre la digue", (50, 93)),
+          DEF((50, 94), "Acte II — Tenir la digue jusqu'à la fin de la marée", 40),
           K('ombre_marais', 2, "Acte II — Troisième vague : des ombres du marais", (52, 92)), o[1]])
     o = v('saga_marais')
     a.set('saga_marais', [G((30, 130), "Acte I — Le chemin du sud : vase et brume", "La brume réduit tout ; des lanternes anciennes marquent la route."),
@@ -136,7 +138,8 @@ def arc06():
           G((60, 200), "Acte IV — Comparer les manifestes", "Les manifestes ne concordent pas. Aucun nom de signataire.")])
     o = v('a6_neria')
     a.set('a6_neria', [o[0], o[1], K('pirate_noye', 3, "Acte III — Embuscades pendant l'escorte", (24, 160)),
-          K('pirate_noye', 3, "Acte IV — Défendre l'escalier du phare", (22, 158))])
+          K('pirate_noye', 3, "Acte IV — Défendre l'escalier du phare", (22, 158)),
+          DEF((22, 158), "Acte IV — Tenir l'escalier du phare jusqu'à l'aube", 45)])
     o = v('q018')
     a.set('q018', [G((60, 196), "Acte I — Naviguer vers l'épave à l'est du port", "Récifs et brume : le port est loin derrière."),
           K('pirate_noye', 4, "Acte II — Les noyés sur le pont", (62, 198)), o[0]])

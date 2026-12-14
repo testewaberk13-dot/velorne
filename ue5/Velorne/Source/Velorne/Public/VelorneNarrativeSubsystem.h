@@ -29,6 +29,7 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") TArray<FString> Notify(const FString& Type, const FString& Arg, int32 Count = 1);
 	/** Position du héros (coordonnées du monde de jeu, mètres) pour les étapes « aller à ». */
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") TArray<FString> CheckPosition(float X, float Z);
+	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") TArray<FString> HoldPosition(float X, float Z, float Dt);   // étapes « tenir la position »
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") bool HasFlag(const FString& Flag) const;
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") void SetFlag(const FString& Flag);
 	/** Sauvegarde de l'état narratif (même format que NarrState.to_dict de Godot). */

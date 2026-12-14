@@ -64,3 +64,6 @@ def verifier(arcs):
                         if k not in ok: err.append((q['id'], k))
                     if 'apparition' in e and e['apparition']['kind'] not in ok: err.append((q['id'], e['apparition']['kind']))
     return err
+
+def DEF(at, texte, duree, r=8.0):
+    return {"type": "defend", "at": list(at), "r": r, "duree": duree, "texte": texte}
