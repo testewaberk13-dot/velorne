@@ -27,11 +27,19 @@ bool Mecaniques::Load(const Json& d) {
 		Zones.push_back(m);
 	}
 	for (const Json& a : d.Get("abris").Items()) Abris.push_back(LireAbri(a));
+	Mirages.clear();
+	for (const Json& m : d.Get("mirages_sites").Items()) {
+		MirageSite s; s.Id = m.Get("id").Str(); s.X = m.Get("x").ToFloat(); s.Y = m.Get("y").ToFloat();
+		s.Lx = m.Get("taille")[0].ToFloat(); s.Ly = m.Get("taille")[1].ToFloat(); s.Lz = m.Get("taille")[2].ToFloat();
+		s.R = static_cast<float>(m.Get("couleur")[0].ToFloat()); s.G = static_cast<float>(m.Get("couleur")[1].ToFloat()); s.B = static_cast<float>(m.Get("couleur")[2].ToFloat());
+		Mirages.push_back(s);
+	}
 	return AltPeriode > 0 && MareePeriode > 0;
 }
 
 bool Mecaniques::Lumiere(double t) const { const double u = std::fmod(t, AltPeriode) / AltPeriode; return (u < 0 ? u + 1 : u) < AltLumiere; }
-double Mecaniques::Maree(double t) const { return 0.5 + 0.5 * std::sin(2.0 * 3.14159265358979 * t / MareePeriode); }
+double Mecaniques::MareeDe(double t, double periode) { return 0.5 + 0.5 * std::sin(2.0 * 3.14159265358979 * t / periode); }
+double Mecaniques::Maree(double t) const { return MareeDe(t, MareePeriode); }
 
 MecEffets Mecaniques::Evaluer(double x, double y, double t, bool monte, const std::string& region) const {
 	MecEffets e;

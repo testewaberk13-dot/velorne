@@ -329,6 +329,7 @@ private:
 	velorne::AerialMotion Aerial;
 	velorne::AerialRules AirRules;
 	bool bAirRules = false;
+	UPROPERTY() UStaticMeshComponent* MountMesh = nullptr;
 	velorne::Mecaniques Meca; bool bMeca = false; double MecaClock = 0, MecaHeatAcc = 0; velorne::MecEffets MecaFx;
 	velorne::NyxSystem Nyx;
 	bool bNyx = false;

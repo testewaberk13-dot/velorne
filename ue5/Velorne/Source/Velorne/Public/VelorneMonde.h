@@ -5,6 +5,8 @@
 #include "CoreMinimal.h"
 #include "GameFramework/Actor.h"
 #include "VelorneRegion.h"
+#include "VelorneMecaniques.h"
+#include "Engine/StaticMeshActor.h"
 #include "VelorneRoutes.h"
 #include "VelorneRandom.h"
 #include "VelorneWorldNet.h"
@@ -129,6 +131,10 @@ private:
 	void PlacePacks(const FString& RegionId, AVelorneRegionActor* A);
 	void UpdateDay(float DeltaSeconds);
 	void UpdateSwamp(float DeltaSeconds);
+	/** Mirages du désert et de l'oasis : faux décors visibles de 11 h à 16 h, qui s'évanouissent à moins de 4 m. */
+	void UpdateMirages(float DeltaSeconds);
+	velorne::Mecaniques MirageDef; bool bMirageLoaded = false, bMirageTried = false;
+	UPROPERTY() TArray<AStaticMeshActor*> MirageActors;
 	void OpenSwampShop();
 	TWeakObjectPtr<AVelorneRegionActor> SwampRegion;
 	TMap<FString, velorne::MineLevel> Mines;

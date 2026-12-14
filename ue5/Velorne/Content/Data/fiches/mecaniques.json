@@ -6,6 +6,12 @@
  "maree": {"periode": 720, "seuil_bas": 0.25},
  "mirage": {"de": 11, "a": 16, "revelation": 4},
  "monture": {"vitesse": 1.6},
+ "mirages_sites": [
+  {"id": "lac_desert", "x": 140, "y": 22, "taille": [12, 8, 0.15], "couleur": [0.35, 0.65, 0.95]},
+  {"id": "tour_desert", "x": 160, "y": 48, "taille": [3, 3, 9], "couleur": [0.85, 0.75, 0.55]},
+  {"id": "lac_oasis", "x": 128, "y": 244, "taille": [10, 7, 0.15], "couleur": [0.30, 0.70, 0.90]},
+  {"id": "palmes_oasis", "x": 150, "y": 250, "taille": [2, 2, 7], "couleur": [0.25, 0.65, 0.30]},
+  {"id": "caravane_oasis", "x": 140, "y": 262, "taille": [6, 2, 2.5], "couleur": [0.60, 0.40, 0.22]}],
  "zones": [
   {"id": "neige_froid", "type": "froid", "rect": [192, 0, 288, 72], "valeur": 2.5},
   {"id": "volcan_chaleur", "type": "chaleur", "rect": [96, 72, 192, 144], "valeur": 0.006},

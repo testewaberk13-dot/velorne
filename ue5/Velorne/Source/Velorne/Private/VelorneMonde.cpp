@@ -274,6 +274,7 @@ void AVelorneMonde::Tick(float DeltaSeconds)
 	UpdateDay(DeltaSeconds);
 	UpdateRoads(DeltaSeconds);
 	UpdateSwamp(DeltaSeconds);
+	UpdateMirages(DeltaSeconds);
 	UpdateMines(DeltaSeconds);
 	UpdateAnimals(DeltaSeconds);
 	UpdateOcean(DeltaSeconds);
@@ -1826,4 +1827,40 @@ void AVelorneMonde::SayLines(const velorne::BruLife::Say& S, int32 I)
 		return;
 	}
 	N->ShowDialog(TEXT("Brumeval"), Line, {FOpt(TEXT("Fermer"), Finish)});
+}
+
+// ---------------------------------------------------------------- mirages (mécaniques de zone)
+
+void AVelorneMonde::UpdateMirages(float)
+{
+	if (!bMirageLoaded)
+	{
+		if (bMirageTried) return;
+		bMirageTried = true;
+		bMirageLoaded = MirageDef.LoadFile(TCHAR_TO_UTF8(*FPaths::Combine(VelorneFiles::DataDir(), TEXT("fiches"), TEXT("mecaniques.json"))));
+		if (!bMirageLoaded) return;
+		MirageActors.SetNum(MirageDef.Mirages.size());
+	}
+	APawn* Hero = UGameplayStatics::GetPlayerPawn(this, 0);
+	if (!Hero) return;
+	const FVector P = Hero->GetActorLocation();
+	const bool bHeure = MirageDef.MirageActif(velorne::Mecaniques::HeureJeu(GetWorld()->GetTimeSeconds()));
+	for (int32 i = 0; i < MirageActors.Num(); ++i)
+	{
+		const velorne::MirageSite& S = MirageDef.Mirages[static_cast<size_t>(i)];
+		const double Dx = P.X / 100.0 - S.X, Dy = P.Y / 100.0 - S.Y;
+		const double Dist = std::sqrt(Dx * Dx + Dy * Dy);
+		AStaticMeshActor*& A = MirageActors[i];
+		if (!A)
+		{
+			if (!bHeure || Dist > 70.0) continue;   // créé seulement quand le héros approche, aux heures de mirage
+			float Z = 0.f;
+			if (!GroundZ(FVector(S.X * 100.0, S.Y * 100.0, P.Z), Z)) continue;
+			A = SeaBox(GetWorld(), this, FVector(S.X * 100.0, S.Y * 100.0, Z + static_cast<float>(S.Lz) * 50.f), FVector(S.Lx, S.Ly, S.Lz), FLinearColor(S.R, S.G, S.B), false);
+			if (!A) continue;
+		}
+		// vrai tant que le héros est loin ; il disparaît quand on s'approche à portée de révélation (le décor n'a jamais été réel)
+		const bool bVisible = bHeure && !MirageDef.MirageReel(Dist);
+		A->SetActorHiddenInGame(!bVisible);
+	}
 }

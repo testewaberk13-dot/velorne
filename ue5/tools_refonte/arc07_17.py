@@ -81,6 +81,7 @@ def arc14():
     o = v('a14_sauvetage'); a.set('a14_sauvetage', [G((130, 310), "Acte I — Les ruelles de l'ombre", "Des cris venus d'un entrepôt."), o[0], o[1]])
     o = v('a14_vaelor'); a.set('a14_vaelor', o)
     o = v('a14_attaque'); a.set('a14_attaque', [G((150, 322), "Acte I — Le mur extérieur", "Les chevaliers déchus attaquent par la brèche."), o[0], o[1]])
+    a.par_id['q010']['niveau'] = 58   # Skald des Hurlevents : niveau ajouté pour l'équilibrage
     a.fin()
 
 def arc15():

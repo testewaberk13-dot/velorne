@@ -51,6 +51,8 @@ private:
 	void BuildGroupsStep(float DeltaSeconds);
 	void BuildWalls();
 	void BuildWater();
+	UPROPERTY() UProceduralMeshComponent* WaterComp = nullptr;   // eau : monte et descend avec la marée sur les côtes
+	bool bTide = false;
 	void Populate(const TMap<FString, FString>& BossFiles);
 	/** Décors en primitives des régions procédurales (Monde des Dragons : falaises, rochers, nids, stèles, dragons perchés ou en vol). */
 	void BuildDecor();

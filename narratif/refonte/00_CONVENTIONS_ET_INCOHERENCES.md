@@ -69,19 +69,19 @@ Direction générale validée ; propositions narratives et structures de mission
 | Mère Grisebrume | 18 | 5 200 | OK si mécanique des lanternes |
 | Ignaroth | 22 | 10 500 | OK |
 | Capitaine Morne | 24 | 10 350 | OK (noyés relèvent) |
-| **Nérissa** | **29** | **37 950** | **À VÉRIFIER : ×3 par rapport aux voisins ; ordre de grandeur cible proposé 15 000–19 000 (interpolation Morne/Bralok + 3 phases)** — à confirmer au test |
+| **Nérissa** | **29** | **16 500** | corrigé le 14/12 (ancien 37 950) : régression PV ≈ −2388 + 549,6 × niveau ; à confirmer au test |
 | Bralok | 34 | 13 225 | OK |
 | Lumenor | 37 | 16 675 | OK |
 | Ssyrath | 40 | 18 975 | OK |
 | Azhar | 44 | 20 125 | OK |
 | Gorvak | 48 | 24 150 | OK |
-| Malvorak | 51 | 16 000 | à vérifier : plus bas que Gorvak ; compensé par 3 phases + adds ? |
+| Malvorak | 51 | 24 000 | corrigé le 14/12 (ancien 16 000) ; à confirmer au test |
 | Vaelor | 54 | 31 050 | OK |
 | Skald | à fixer | 27 600 | à placer (secondaire q010) |
 | Gardiens d'épreuve | 66–85 | 42 000–58 000 | à calibrer |
 | Varkharys / Néragor | 80 / 88 | 150 000 / 165 000 | **recalculés** au niveau rec. |
 | Tharz'ul | 90 | 175 000 | à calibrer |
-| Nyrathos | 90 | 46 000 | **à recalculer** (plusieurs phases, 9–14 min) |
+| Nyrathos | 90 | 64 000 | recalculé le 14/12 (ancien 46 000) ; à confirmer au test |
 | Oracle enfoui | 88 | 59 800 | à calibrer (optionnel) |
 
 ## Cahier technique des mécaniques validées (UE5, multijoueur, performances)

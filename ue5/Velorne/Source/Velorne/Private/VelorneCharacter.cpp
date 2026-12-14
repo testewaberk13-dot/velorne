@@ -21,6 +21,8 @@
 #include "Camera/CameraComponent.h"
 #include "Components/CapsuleComponent.h"
 #include "Components/StaticMeshComponent.h"
+#include "Materials/MaterialInstanceDynamic.h"
+#include "Materials/MaterialInterface.h"
 #include "EngineUtils.h"
 #include "EnhancedInputComponent.h"
 #include "EnhancedInputSubsystems.h"
@@ -920,12 +922,30 @@ void AVelorneCharacter::UpdateMecaniques(float DeltaSeconds)
 		return;
 	}
 	if (Hero.Dead()) return;
-	MecaClock += DeltaSeconds;
+	MecaClock = GetWorld()->GetTimeSeconds();   // même horloge que l'eau et les mirages
 	const double X = GetActorLocation().X / 100.0, Y = GetActorLocation().Y / 100.0;
 	const bool bConfins = X >= 192.0 && X < 288.0 && Y >= 504.0 && Y < 576.0;
 	bool bMonte = false;
 	if (bSprintHeld) if (UVelorneNarrativeSubsystem* S = GetGameInstance()->GetSubsystem<UVelorneNarrativeSubsystem>()) bMonte = S->HasFlag(TEXT("monture_apprise"));
 	MecaFx = Meca.Evaluer(X, Y, MecaClock, bMonte, bConfins ? "confins" : "");
+	{   // monture : un volume brun sous le héros, visible seulement quand il court monté (aucun modèle fourni : à remplacer par un cheval)
+		const bool bShow = bMonte && MecaFx.VitesseMult > 1.0 && GetVelocity().Size2D() > 50.f;
+		if (bShow && !MountMesh)
+		{
+			UStaticMesh* Cube = LoadObject<UStaticMesh>(nullptr, TEXT("/Engine/BasicShapes/Cube.Cube"));
+			UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
+			if (Cube)
+			{
+				MountMesh = NewObject<UStaticMeshComponent>(this, TEXT("Monture"));
+				MountMesh->SetupAttachment(GetRootComponent()); MountMesh->RegisterComponent();
+				MountMesh->SetStaticMesh(Cube); MountMesh->SetCastShadow(false);
+				MountMesh->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+				MountMesh->SetRelativeLocation(FVector(0.f, 0.f, -70.f)); MountMesh->SetRelativeScale3D(FVector(1.6f, 0.55f, 0.8f));
+				if (Base) { UMaterialInstanceDynamic* D = UMaterialInstanceDynamic::Create(Base, this); D->SetVectorParameterValue(TEXT("Color"), FLinearColor(0.35f, 0.22f, 0.12f)); MountMesh->SetMaterial(0, D); }
+			}
+		}
+		if (MountMesh) MountMesh->SetVisibility(bShow);
+	}
 	if (MecaFx.Froid) Hero.Stamina.Drain(MecaFx.EnduranceDrainPs, DeltaSeconds);   // froid : l'endurance ne remonte plus
 	if (MecaFx.Chaleur)                                                            // chaleur : dégâts par pas de 0,5 s
 	{

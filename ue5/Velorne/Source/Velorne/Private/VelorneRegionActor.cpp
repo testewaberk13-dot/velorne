@@ -1,5 +1,6 @@
 ﻿#include "VelorneRegionActor.h"
 #include "VelorneGpu.h"
+#include "VelorneMecaniques.h"
 #include "HAL/PlatformMisc.h"
 #include "Misc/Parse.h"
 #include "Misc/CommandLine.h"
@@ -288,6 +289,8 @@ void AVelorneRegionActor::BuildWater()
 	W->SetupAttachment(RootComponent); W->RegisterComponent();
 	W->CreateMeshSection_LinearColor(0, V, T, N, {}, {}, {}, false);
 	W->SetCollisionEnabled(ECollisionEnabled::NoCollision);
+	WaterComp = W; bTide = Data->Id == "cote" || Data->Id == "archipel" || Data->Id == "fjord";   // marées sur les côtes (cycle déterministe de 12 min)
+	if (bTide) SetActorTickEnabled(true);
 	UMaterialInterface* Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Game/Monde/Materiaux/M_Eau.M_Eau"));
 	const bool bOwn = Base != nullptr;
 	if (!Base) Base = LoadObject<UMaterialInterface>(nullptr, TEXT("/Engine/BasicShapes/BasicShapeMaterial.BasicShapeMaterial"));
@@ -507,7 +510,9 @@ void AVelorneRegionActor::Tick(float DeltaSeconds)
 	Super::Tick(DeltaSeconds);
 	if (bGroupsPending && Data) BuildGroupsStep(DeltaSeconds);
 	if (PendingMaterialNext < PendingMaterials.Num()) RestoreMaterialsStep(DeltaSeconds);
-	else if (!bGroupsPending && Flyers.Num() == 0) { SetActorTickEnabled(false); return; }
+	else if (!bGroupsPending && Flyers.Num() == 0 && !bTide) { SetActorTickEnabled(false); return; }
+	if (bTide && WaterComp)   // ±45 cm autour du niveau moyen
+		WaterComp->SetRelativeLocation(FVector(0.f, 0.f, static_cast<float>((velorne::Mecaniques::MareeDe(GetWorld()->GetTimeSeconds(), 720.0) - 0.5) * 90.0)));
 	FlapT += DeltaSeconds;
 	for (FFlyer& F : Flyers)
 	{
