@@ -1892,11 +1892,11 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 	DrawRect(FLinearColor::Black, 0.f, 0.f, Cw, Ch);
 	Img(TEXT("titre_fond"), 0.f, 0.f, RefW, RefH, Lb, FLinearColor::White, BLEND_Translucent);
 	// soleil : lueur et rais qui tournent lentement
-	Glow(722.f, 330.f, 280.f, 280.f, Lb, FLinearColor(1.f, 0.78f, 0.45f, 0.40f + 0.18f * FMath::Sin(T * 0.9f)));
+	Glow(722.f, 330.f, 240.f, 240.f, Lb, FLinearColor(1.f, 0.78f, 0.45f, 0.16f + 0.05f * FMath::Sin(T * 0.9f)));
 	if (Q >= 1)
 	{
-		Img(TEXT("titre_rais"), 722.f - 750.f, 330.f - 750.f, 1500.f, 1500.f, Lb, FLinearColor(1.f, 1.f, 1.f, 0.55f), BLEND_Additive, T * 1.6f);
-		if (Q >= 2) Img(TEXT("titre_rais"), 722.f - 650.f, 330.f - 650.f, 1300.f, 1300.f, Lb, FLinearColor(1.f, 1.f, 1.f, 0.35f), BLEND_Additive, -T * 1.2f + 40.f);
+		Img(TEXT("titre_rais"), 722.f - 750.f, 330.f - 750.f, 1500.f, 1500.f, Lb, FLinearColor(1.f, 0.95f, 0.85f, 0.20f), BLEND_Additive, T * 1.6f);
+		if (Q >= 2) Img(TEXT("titre_rais"), 722.f - 650.f, 330.f - 650.f, 1300.f, 1300.f, Lb, FLinearColor(1.f, 0.95f, 0.85f, 0.12f), BLEND_Additive, -T * 1.2f + 40.f);
 	}
 	// brume qui glisse dans les vallées
 	if (Q >= 1)
