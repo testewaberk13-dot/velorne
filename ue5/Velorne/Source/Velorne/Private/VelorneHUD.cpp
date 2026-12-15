@@ -1909,7 +1909,7 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 			const FFog& F = Fogs[i];
 			const float U = TiFrac((T + F.Delay) / F.Dur), En = U < 0.18f ? U / 0.18f : (U > 0.82f ? (1.f - U) / 0.18f : 1.f);
 			const float Hy = F.Ht * (0.9f + 0.2f * U);
-			Img(TEXT("titre_halo"), F.Left + (-0.14f + 0.32f * U) * 1300.f, F.Top + F.Ht * 0.5f - Hy * 0.5f, 1300.f, Hy, Lb, FLinearColor(0.84f, 0.89f, 0.96f, 0.42f * En), BLEND_Additive);
+			Img(TEXT("titre_halo"), F.Left + (-0.14f + 0.32f * U) * 1300.f, F.Top + F.Ht * 0.5f - Hy * 0.5f, 1300.f, Hy, Lb, FLinearColor(0.84f, 0.89f, 0.96f, 0.28f * En), BLEND_Additive);
 		}
 	}
 	// cascades : filets d'eau qui défilent + embruns
@@ -2015,7 +2015,10 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 	const FLinearColor Gold(0.91f, 0.78f, 0.45f, 1.f);
 	UFont* Ft = LoadFont(TEXT("Cinzel-SemiBold.ttf"), 16);
 	if (!Ft) Ft = GEngine->GetMediumFont();
-	const float TextSc = 1.2f * Sc;
+	// Taille du texte : la plus longue entrée (« Charger une sauvegarde ») doit tenir dans le panneau (x 174 → 430 de l'image de référence)
+	float MaxW1 = 1.f;
+	for (int32 i = 0; i < 9; ++i) { float W1 = 0.f, H1 = 0.f; GetTextSize(RowName[i], W1, H1, Ft, 1.f); MaxW1 = FMath::Max(MaxW1, W1); }
+	const float TextSc = FMath::Min(1.2f * Sc, 250.f * Sc / MaxW1);
 	const bool bMoved = FMath::Abs(Mx - TitlePrevMx) > 1.f || FMath::Abs(My - TitlePrevMy) > 1.f;
 	TitlePrevMx = Mx; TitlePrevMy = My;
 	int32 Hover = -1;
