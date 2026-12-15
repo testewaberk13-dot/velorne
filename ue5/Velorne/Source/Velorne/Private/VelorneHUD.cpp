@@ -775,7 +775,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 	const float Cw0 = Canvas->ClipX, Ch0 = Canvas->ClipY;
 	const float Tb = 58.f * Ui, Bb = 44.f * Ui;
 	if (Screen == EScreen::Sheet) DrawModel(H, 0.f, 0.f, Cw0, Ch0);
-	else if (Icon(TEXT("ui_fond"))) Tex(TEXT("ui_fond"), 0.f, 0.f, Cw0, Ch0, FLinearColor(1.f, 1.f, 1.f, 0.97f));
+	else if (Icon(TEXT("ui_fond"))) Tex(TEXT("ui_fond"), 0.f, 0.f, Cw0, Ch0, FLinearColor(0.62f, 0.64f, 0.70f, 1.f));   // fond peint assombri : les panneaux restent lisibles
 	else Fill(0.f, 0.f, Cw0, Ch0, FLinearColor(0.045f, 0.05f, 0.068f, 0.97f), FLinearColor(0.012f, 0.014f, 0.02f, 0.98f));
 	// barre du haut : logo, onglets, accès au menu
 	Fill(0.f, 0.f, Cw0, Tb, FLinearColor(0.05f, 0.055f, 0.075f, 0.92f), FLinearColor(0.02f, 0.022f, 0.03f, 0.80f));
