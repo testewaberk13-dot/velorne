@@ -9,7 +9,8 @@ public class Velorne : ModuleRules
 		PublicIncludePaths.Add(ModuleDirectory + "/Core");
 		PublicDependencyModuleNames.AddRange(new string[] {
 			"Core", "CoreUObject", "Engine", "InputCore", "EnhancedInput",
-			"Json", "JsonUtilities", "ProceduralMeshComponent", "GameplayAbilities", "GameplayTags", "GameplayTasks"
+			"Json", "JsonUtilities", "ProceduralMeshComponent", "GameplayAbilities", "GameplayTags", "GameplayTasks",
+			"SlateCore"
 		});
 	}
 }
