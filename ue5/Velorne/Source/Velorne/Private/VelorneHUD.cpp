@@ -872,7 +872,7 @@ void AVelorneHUD::EquipSlot(AVelorneCharacter* H, int32 I, float X, float Y, flo
 	const bool bHover = Mx >= X && Mx <= X + Sz && My >= Y && My <= Y + Sz;
 	const FLinearColor Rc = D ? HudRarity(D->Rarity) : GoldDim;
 	Cell(X, Y, Sz, D ? Rc : (bHover ? HudGold : FLinearColor(0.f, 0.f, 0.f, 0.f)), bHover);
-	Tex(HudSlotIcon(I), X + Sz * 0.12f, Y + Sz * 0.12f, Sz * 0.76f, Sz * 0.76f, D ? FLinearColor(0.55f + 0.45f * Rc.R, 0.55f + 0.45f * Rc.G, 0.55f + 0.45f * Rc.B, 1.f) : FLinearColor(0.7f, 0.7f, 0.7f, 0.45f));
+	Tex(HudSlotIcon(I), X + Sz * 0.12f, Y + Sz * 0.12f, Sz * 0.76f, Sz * 0.76f, D ? FLinearColor::White : FLinearColor(0.7f, 0.7f, 0.7f, 0.45f));
 	if (D && In.Lvl > 0) Txt(FString::Printf(TEXT("+%d"), In.Lvl), X + 4.f * Ui, Y + 3.f * Ui, HudGold, 0.7f);
 	if (bHover)
 	{
@@ -1239,7 +1239,7 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 			Cell(Bx, By, CellSz, D ? Rc : FLinearColor(0.f, 0.f, 0.f, 0.f), bSel);
 			if (D)
 			{
-				Tex(HudItemIcon(D), Bx + CellSz * 0.14f, By + CellSz * 0.10f, CellSz * 0.72f, CellSz * 0.72f, FLinearColor(0.55f + 0.45f * Rc.R, 0.55f + 0.45f * Rc.G, 0.55f + 0.45f * Rc.B, 1.f));
+				Tex(HudItemIcon(D), Bx + CellSz * 0.14f, By + CellSz * 0.10f, CellSz * 0.72f, CellSz * 0.72f);   // couleurs propres de l'icône ; la rareté passe par le liseré de la case
 				if (St.N > 1) { const FString Cn = FString::Printf(TEXT("%d"), St.N); Txt(Cn, Bx + CellSz - TextW(Cn, 0.85f) - 5.f * Ui, By + CellSz - 17.f * Ui, Ivory, 0.85f); }
 				else if (St.Lvl > 0) Txt(FString::Printf(TEXT("+%d"), St.Lvl), Bx + 5.f * Ui, By + 4.f * Ui, HudGold, 0.8f);
 			}
@@ -1282,7 +1282,7 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 	{
 		TArray<FString> Parts; Full.ParseIntoArray(Parts, TEXT("  ·  "), true);
 		const FLinearColor Nc = (Tip.IsEmpty() && SD) ? HudRarity(SD->Rarity) : Ivory;
-		if (Tip.IsEmpty() && SD) Tex(HudItemIcon(SD), Rx + 14.f * Ui, Ty, 52.f * Ui, 52.f * Ui, Nc);
+		if (Tip.IsEmpty() && SD) Tex(HudItemIcon(SD), Rx + 14.f * Ui, Ty, 52.f * Ui, 52.f * Ui);
 		const float Nx = Rx + 14.f * Ui + ((Tip.IsEmpty() && SD) ? 62.f * Ui : 0.f);
 		if (Parts.Num() > 0) Txt(Parts[0], Nx, Ty, Nc, 1.4f, true);
 		if (Parts.Num() > 1) Txt(Parts[1], Nx, Ty + 32.f * Ui, Mist, 1.05f);
