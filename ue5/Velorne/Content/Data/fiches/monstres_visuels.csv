@@ -1,0 +1,126 @@
+﻿id;nom;apparence_source;ia;element;echelle;boss;archetype_visuel;pack_candidat;versions_moteur;disponibilite_ou_remarque;skin_par_materiau
+bat;Chauve-souris;bat;flyer;;1;;CHAUVE_SOURIS;Stylized Fantasy Forest Creatures (N-Hance : chauve-souris, serpent, araignée, guêpe, teintes variables);5.0 à 5.4 (page Marketplace);à confirmer : disponibilité sur Fab;teinte naturelle
+bee;Frelon géant;bee;swooper;poison;1;;INSECTE_VOLANT;"Même pack (guêpe) ; ou Animalia Honeybee (réaliste)";5.0 à 5.4 / non vérifié;à confirmer;vert toxique
+boss_aether;Séraphel, gardien des îles d'Aether;king_specter;boss;lumiere;2;oui;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);doré lumineux
+boss_archipel;Nérissa, reine des sirènes;dark_mage;boss;eau;2;oui;SIRENE;Aucun équivalent trouvé;—;sur mesure (Blender);bleu-vert mouillé
+boss_corrompues;Nyrathos, rejeton de Nyx;demon_brute;boss;ombre;2;oui;DEMON_BRUTE;"Paragon : Grux / Sevarog (gratuits, Epic) ; Mythforge Mutant Brute ; Existence Demon Troll";"UE4 (Paragon) ; 5.0 à 5.8 (Mutant Brute)";Paragon gratuit;violet sombre, translucide
+boss_cote;Capitaine Morne, le noyé;skeleton_archer;boss;eau;2;oui;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;bleu-vert mouillé
+boss_cristal;Lumenor, colosse de cristal;demon_brute;boss;lumiere;2;oui;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;doré lumineux
+boss_fjord;Hrafn, roi des pillards du fjord;wolf_brute;boss;glace;2;oui;BETE_GEANTE;"Paragon : Khaimera (gratuit, Epic) pour bêtes bipèdes ; loup agrandi pour Kragh / Hrafn";UE4, importable en 5.0;gratuit;bleu givre, reflets froids
+boss_hurlevents;Skald, géant des vents;orc_warrior;boss;;2;oui;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+boss_jungle;Ssyrath, reine-serpent;lizard_spearman;boss;poison;2;oui;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;vert toxique
+boss_lave;Pyrrhos, cœur de magma;demon_brute;boss;feu;2;oui;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;rouge braise, émissif orange
+boss_malvorak;Malvorak, Seigneur démon;king_specter;boss;ombre;2.6;oui;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+boss_marais;Mère Grisebrume, reine du marais;dark_mage;boss;poison;2;oui;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";vert toxique
+boss_mines;Durgrim, roi des mines;orc_warrior;boss;;2;oui;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+boss_monts;Gorvak, golem-roi des forges;demon_brute;boss;;2;oui;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;teinte naturelle
+boss_neige;Kragh l'Alpha blanc;wolf_brute;boss;glace;2.2;oui;BETE_GEANTE;"Paragon : Khaimera (gratuit, Epic) pour bêtes bipèdes ; loup agrandi pour Kragh / Hrafn";UE4, importable en 5.0;gratuit;bleu givre, reflets froids
+boss_neragor;Néragor, le Fléau des abysses;demon_brute;dragon;eau;2.6;oui;DRAGON;"Aucun dragon trouvé compatible 5.0.3 : les packs récents exigent 5.5 à 5.8 ; N-Hance Stylized Fantasy Dragon (Epic skeleton) à vérifier";5.5+ pour les récents;point bloquant pour 4 monstres;bleu-vert mouillé
+boss_oasis;Azhar, djinn des mirages;dark_mage;boss;feu;2;oui;DJINN;Aucun équivalent trouvé (humanoïde à queue de fumée);—;sur mesure (Blender) ou effet de particules;rouge braise, émissif orange
+boss_ombres;Vaelor le Déchu;king_specter;boss;ombre;2;oui;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+boss_orc_chief;Grakhul, Chef de guerre orc;orc_chief;boss;;2;oui;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+boss_plaines;Bralok, roi des brigands;orc_warrior;boss;;2;oui;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+boss_sultan;Sultan Zahrak, roi des sables;lizard_spearman;boss;feu;2;oui;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;rouge braise, émissif orange
+boss_temple;L'Oracle enfoui;king_specter;boss;ombre;2;oui;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+boss_tharzul;Tharz'ul, le Briseur des cieux;demon_brute;dragon;foudre;2.6;oui;DRAGON;"Aucun dragon trouvé compatible 5.0.3 : les packs récents exigent 5.5 à 5.8 ; N-Hance Stylized Fantasy Dragon (Epic skeleton) à vérifier";5.5+ pour les récents;point bloquant pour 4 monstres;jaune électrique, arcs
+boss_varkharys;Varkharys, le Dévoreur de soleils;demon_brute;dragon;feu;2.6;oui;DRAGON;"Aucun dragon trouvé compatible 5.0.3 : les packs récents exigent 5.5 à 5.8 ; N-Hance Stylized Fantasy Dragon (Epic skeleton) à vérifier";5.5+ pour les récents;point bloquant pour 4 monstres;rouge braise, émissif orange
+boss_volcan;Ignaroth, gardien de braise;demon_brute;boss;feu;2.3;oui;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;rouge braise, émissif orange
+braise_vive;Braise vivante;bat;flyer;feu;1;;CHAUVE_SOURIS;Stylized Fantasy Forest Creatures (N-Hance : chauve-souris, serpent, araignée, guêpe, teintes variables);5.0 à 5.4 (page Marketplace);à confirmer : disponibilité sur Fab;rouge braise, émissif orange
+brigand;Brigand des routes;goblin_rogue;melee;;1;;GOBELIN_BRIGAND;"Fantasy Enemy Pack (gobelins) ; 3Devils Orc Warrior and Goblin";5.0+ (3Devils, Nanite);à vérifier;teinte naturelle
+chacal;Chacal des dunes;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
+chauve_ardente;Chauve-souris ardente;bat;flyer;feu;1;;CHAUVE_SOURIS;Stylized Fantasy Forest Creatures (N-Hance : chauve-souris, serpent, araignée, guêpe, teintes variables);5.0 à 5.4 (page Marketplace);à confirmer : disponibilité sur Fab;rouge braise, émissif orange
+chauve_lave;Chauve-souris de lave;bat;flyer;feu;1;;CHAUVE_SOURIS;Stylized Fantasy Forest Creatures (N-Hance : chauve-souris, serpent, araignée, guêpe, teintes variables);5.0 à 5.4 (page Marketplace);à confirmer : disponibilité sur Fab;rouge braise, émissif orange
+chauve_mithral;Chauve-souris de mithral;bat;flyer;;1;;CHAUVE_SOURIS;Stylized Fantasy Forest Creatures (N-Hance : chauve-souris, serpent, araignée, guêpe, teintes variables);5.0 à 5.4 (page Marketplace);à confirmer : disponibilité sur Fab;teinte naturelle
+chevalier_dechu;Chevalier déchu;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+chevalier_demon;Chevalier démon;demon_brute;melee;;1;;DEMON_BRUTE;"Paragon : Grux / Sevarog (gratuits, Epic) ; Mythforge Mutant Brute ; Existence Demon Troll";"UE4 (Paragon) ; 5.0 à 5.8 (Mutant Brute)";Paragon gratuit;teinte naturelle
+collecteur;Le Collecteur;orc_warrior;melee;;1.25;;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+corsaire;Corsaire des sirènes;goblin_rogue;melee;;1;;GOBELIN_BRIGAND;"Fantasy Enemy Pack (gobelins) ; 3Devils Orc Warrior and Goblin";5.0+ (3Devils, Nanite);à vérifier;teinte naturelle
+crabe_epave;Crabe des épaves;slime;hopper;;1;;CRABE;Creatures Pack (crabe, insectes, araignée) ou Red-Clawed Crab (réaliste);non vérifié;payant ? à vérifier;teinte naturelle
+crabe_geant;Crabe géant;slime;hopper;;1;;CRABE;Creatures Pack (crabe, insectes, araignée) ou Red-Clawed Crab (réaliste);non vérifié;payant ? à vérifier;teinte naturelle
+cultiste;Cultiste de Malvorak;dark_mage;caster;;1;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";teinte naturelle
+cultiste_nyx;Cultiste de Nyx;dark_mage;caster;ombre;1;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";violet sombre, translucide
+dark_mage;Nécromancien;dark_mage;caster;;1;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";teinte naturelle
+demon_brute;Démon des ronces;demon_brute;melee;;1;;DEMON_BRUTE;"Paragon : Grux / Sevarog (gratuits, Epic) ; Mythforge Mutant Brute ; Existence Demon Troll";"UE4 (Paragon) ; 5.0 à 5.8 (Mutant Brute)";Paragon gratuit;teinte naturelle
+djinn;Djinn des sables;dark_mage;caster;feu;1;;DJINN;Aucun équivalent trouvé (humanoïde à queue de fumée);—;sur mesure (Blender) ou effet de particules;rouge braise, émissif orange
+dragon_seuil;Dragon du seuil;demon_brute;melee;feu;2;;DRAGON;"Aucun dragon trouvé compatible 5.0.3 : les packs récents exigent 5.5 à 5.8 ; N-Hance Stylized Fantasy Dragon (Epic skeleton) à vérifier";5.5+ pour les récents;point bloquant pour 4 monstres;rouge braise, émissif orange
+dummy;Mannequin d'entraînement;;static;;1;;MANNEQUIN;Mannequin Unreal (déjà fourni avec le moteur);5.0;gratuit;teinte naturelle
+echo_brume;Écho de la Brume;king_specter;melee;ombre;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+echo_givre;Écho du givre;king_specter;melee;glace;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);bleu givre, reflets froids
+echo_magma;Écho de la fournaise;demon_brute;melee;feu;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;rouge braise, émissif orange
+echo_maree;Écho de la marée;dark_mage;caster;eau;1.3;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";bleu-vert mouillé
+echo_ombre;Écho de l'Éclipse;king_specter;melee;ombre;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+elementaire;Élémentaire de braise;demon_brute;melee;feu;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;rouge braise, émissif orange
+elementaire_magma;Élémentaire de magma;demon_brute;melee;feu;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;rouge braise, émissif orange
+eyeball;Œil errant;eyeball;eye;;1;;OEIL;Monster eye 2 (low poly, 21 animations);5.0 à 5.4;à confirmer;teinte naturelle
+feu_brume;Feu follet de brume;eyeball;eye;;1;;OEIL;Monster eye 2 (low poly, 21 animations);5.0 à 5.4;à confirmer;teinte naturelle
+forgeron_sceaux;Forgeron des sceaux;demon_brute;melee;ombre;1.3;;DEMON_BRUTE;"Paragon : Grux / Sevarog (gratuits, Epic) ; Mythforge Mutant Brute ; Existence Demon Troll";"UE4 (Paragon) ; 5.0 à 5.8 (Mutant Brute)";Paragon gratuit;violet sombre, translucide
+frelon_dore;Frelon doré;bee;swooper;poison;1;;INSECTE_VOLANT;"Même pack (guêpe) ; ou Animalia Honeybee (réaliste)";5.0 à 5.4 / non vérifié;à confirmer;vert toxique
+garde_ossements;Garde d'ossements;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+gardien_aether;Gardien d'Aether;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+gardien_ames;Gardien des Âmes;king_specter;melee;ombre;1.6;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+gardien_astral;Gardien des Astres;dark_mage;caster;lumiere;1.6;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";doré lumineux
+gardien_givre;Gardien de Glaçâme;wolf_brute;charger;glace;1.6;;BETE_GEANTE;"Paragon : Khaimera (gratuit, Epic) pour bêtes bipèdes ; loup agrandi pour Kragh / Hrafn";UE4, importable en 5.0;gratuit;bleu givre, reflets froids
+gardien_sable;Gardien du Sable Rouge;lizard_spearman;melee;terre;1.6;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;brun pierre
+gardien_silence;Gardien du Silence;king_specter;melee;ombre;1.45;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+gardien_temple;Gardien du temple;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+gardien_trone;Gardien du trône d'Aether;skeleton_archer;archer;;1.4;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+gardien_volcan;Gardien du Volcan;demon_brute;melee;feu;1.65;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;rouge braise, émissif orange
+geant_roc;Géant des rocs;orc_warrior;melee;;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;teinte naturelle
+gelee_brume;Gelée corrompue;slime;hopper;;1;;SLIME;Stylized Fantasy Slime (N-Hance, 4 styles : sang, huile, eau, toxique);5.0 à 5.4;listing Marketplace non migré sur Fab : peut-être indisponible;teinte naturelle
+gelee_toxique;Gelée toxique;slime;hopper;poison;1;;SLIME;Stylized Fantasy Slime (N-Hance, 4 styles : sang, huile, eau, toxique);5.0 à 5.4;listing Marketplace non migré sur Fab : peut-être indisponible;vert toxique
+goblin_rogue;Gobelin;goblin_rogue;melee;;1;;GOBELIN_BRIGAND;"Fantasy Enemy Pack (gobelins) ; 3Devils Orc Warrior and Goblin";5.0+ (3Devils, Nanite);à vérifier;teinte naturelle
+golem_celeste;Golem céleste;orc_warrior;melee;;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;teinte naturelle
+golem_cristal;Golem de cristal;orc_warrior;melee;;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;teinte naturelle
+golem_fer;Golem de fer;demon_brute;melee;;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;teinte naturelle
+golem_mithral;Golem de mithral;demon_brute;melee;;1;;GOLEM;"Golem Creature 2 (PossumStore, squelette Epic, 3 teintes) ; Dark Elemental Lava Golem";non vérifié;payant ? à vérifier;teinte naturelle
+guerrier_sable;Guerrier des sables;lizard_spearman;melee;;1;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;teinte naturelle
+harpie;Harpie des cols;bee;swooper;poison;1;;VOLANT_HUMANOIDE;Aucun équivalent trouvé : humanoïde ailé (harpie, sylphe);—;sur mesure (Blender);vert toxique
+harpie_tempete;Harpie des tempêtes;bee;swooper;poison;1;;VOLANT_HUMANOIDE;Aucun équivalent trouvé : humanoïde ailé (harpie, sylphe);—;sur mesure (Blender);vert toxique
+horreur;Horreur corrompue;demon_brute;melee;;1;;DEMON_BRUTE;"Paragon : Grux / Sevarog (gratuits, Epic) ; Mythforge Mutant Brute ; Existence Demon Troll";"UE4 (Paragon) ; 5.0 à 5.8 (Mutant Brute)";Paragon gratuit;teinte naturelle
+king_specter;Spectre du dernier roi;king_specter;melee;ombre;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+lezard_marais;Chasseur des marais;lizard_spearman;melee;poison;1;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;vert toxique
+lezard_sauvage;Chasseur lézard sauvage;lizard_spearman;melee;;1;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;teinte naturelle
+lizard_spearman;Homme-lézard;lizard_spearman;melee;;1;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;teinte naturelle
+loup_corrompu;Loup corrompu;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
+loup_dore;Loup des plaines;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
+loup_neiges;Loup des neiges;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
+loup_vent;Loup des hurlevents;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
+mage_cendre;Mage de cendre;dark_mage;caster;;1;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";teinte naturelle
+mage_givre;Mage du givre;dark_mage;caster;;1;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";teinte naturelle
+mineur_maudit;Mineur maudit;orc_warrior;melee;;1;;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+momie_ancienne;Momie ancienne;skeleton_archer;archer;;1;;MOMIE;Mummy (Fab, rig humanoïde UE5);5.1+;à vérifier;teinte naturelle
+momie_archere;Momie archère;skeleton_archer;archer;;1;;MOMIE;Mummy (Fab, rig humanoïde UE5);5.1+;à vérifier;teinte naturelle
+moustique;Moustique géant;bee;swooper;poison;1;;INSECTE_VOLANT;"Même pack (guêpe) ; ou Animalia Honeybee (réaliste)";5.0 à 5.4 / non vérifié;à confirmer;vert toxique
+oeil_prisme;Œil prismatique;eyeball;eye;;1;;OEIL;Monster eye 2 (low poly, 21 animations);5.0 à 5.4;à confirmer;teinte naturelle
+oeil_vide;Œil du Vide;eyeball;eye;;1;;OEIL;Monster eye 2 (low poly, 21 animations);5.0 à 5.4;à confirmer;teinte naturelle
+ogre_fer;Ogre des forges;orc_warrior;melee;;1;;OGRE;Fantasy Enemy Pack (troll) ou Mythforge Mutant Brute (jeux d'armures);5.0 à 5.8 (Mutant Brute);à vérifier;teinte naturelle
+ogre_glace;Ogre des glaces;orc_warrior;melee;;1;;OGRE;Fantasy Enemy Pack (troll) ou Mythforge Mutant Brute (jeux d'armures);5.0 à 5.8 (Mutant Brute);à vérifier;teinte naturelle
+ombre_errante;Ombre errante;dark_mage;caster;ombre;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+ombre_marais;Ombre du marais;dark_mage;caster;;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);teinte naturelle
+ombre_sans_nom;Ombre du Sans-Nom;dark_mage;caster;ombre;1.3;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);violet sombre, translucide
+orc_forge;Orc de la forge;orc_warrior;melee;;1;;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+orc_warrior;Guerrier orc;orc_warrior;melee;;1;;ORC;Fantasy Enemy Pack : Orcs, Skeletons, Lizardmen (19 personnages, squelette Epic);non vérifié;payant ? à vérifier;teinte naturelle
+ours_glace;Ours des glaces;wolf_brute;charger;;1;;BETE_GEANTE;"Paragon : Khaimera (gratuit, Epic) pour bêtes bipèdes ; loup agrandi pour Kragh / Hrafn";UE4, importable en 5.0;gratuit;teinte naturelle
+panthere;Panthère d'ombre;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
+pillard;Pillard du désert;goblin_rogue;melee;;1;;GOBELIN_BRIGAND;"Fantasy Enemy Pack (gobelins) ; 3Devils Orc Warrior and Goblin";5.0+ (3Devils, Nanite);à vérifier;teinte naturelle
+pillard_fjord;Pillard du fjord;goblin_rogue;melee;;1;;GOBELIN_BRIGAND;"Fantasy Enemy Pack (gobelins) ; 3Devils Orc Warrior and Goblin";5.0+ (3Devils, Nanite);à vérifier;teinte naturelle
+pirate_noye;Pirate noyé;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+pretre_enfoui;Prêtre enfoui;dark_mage;caster;ombre;1;;MAGE_ROBE;"Necromancer Girl (a4m, squelette Epic) ; humanoïde à robe de base à teinter";non vérifié;"à vérifier ; sirènes et djinns : sur mesure";violet sombre, translucide
+revenant;Revenant noyé;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+salamandre;Salamandre;lizard_spearman;melee;feu;1;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;rouge braise, émissif orange
+salamandre_geante;Salamandre géante;lizard_spearman;melee;feu;1;;HOMME_LEZARD;Fantasy Enemy Pack (Lizardman Barbarian / Knight);non vérifié;à vérifier;rouge braise, émissif orange
+sans_visage;L'homme sans visage;dark_mage;caster;;1;;SPECTRE;Pas de modèle dédié : squelette ou humanoïde + matériau fantôme (translucide, brume) fait dans Unreal;—;sans Blender (matériau);teinte naturelle
+scorpion_mirage;Scorpion des mirages;snake;lunger;poison;1;;SCORPION;Scorpion | Monster Creature (Fab, rig humanoïde UE5);5.1+;"payant ? à vérifier ; incompatible 5.0.3 à confirmer";vert toxique
+serpent_jungle;Serpent de Sangvert;snake;lunger;poison;1;;SERPENT;Stylized Fantasy Forest Creatures (serpent);5.0 à 5.4;à confirmer;vert toxique
+serpent_mer;Serpent des mers;snake;lunger;eau;1;;SERPENT;Stylized Fantasy Forest Creatures (serpent);5.0 à 5.4;à confirmer;bleu-vert mouillé
+serpent_sable;Serpent des sables;snake;lunger;poison;1;;SERPENT;Stylized Fantasy Forest Creatures (serpent);5.0 à 5.4;à confirmer;vert toxique
+serpent_temple;Serpent du temple;snake;lunger;poison;1;;SERPENT;Stylized Fantasy Forest Creatures (serpent);5.0 à 5.4;à confirmer;vert toxique
+sirene;Sirène de l'archipel;dark_mage;caster;eau;1;;SIRENE;Aucun équivalent trouvé;—;sur mesure (Blender);bleu-vert mouillé
+sirene_brume;Sirène des brumes;dark_mage;caster;eau;1;;SIRENE;Aucun équivalent trouvé;—;sur mesure (Blender);bleu-vert mouillé
+skeleton_archer;Squelette archer;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+slime;Gelée verte;slime;hopper;;1;;SLIME;Stylized Fantasy Slime (N-Hance, 4 styles : sang, huile, eau, toxique);5.0 à 5.4;listing Marketplace non migré sur Fab : peut-être indisponible;teinte naturelle
+snake;Vipère;snake;lunger;poison;1;;SERPENT;Stylized Fantasy Forest Creatures (serpent);5.0 à 5.4;à confirmer;vert toxique
+squelette_gele;Archer gelé;skeleton_archer;archer;;1;;SQUELETTE;Modular Skeleton Archer / Swordsman / Warrior (Fab, squelette Epic);5.0 et plus;payant ? à vérifier;teinte naturelle
+sylphe_celeste;Sylphe céleste;bat;flyer;;1;;VOLANT_HUMANOIDE;Aucun équivalent trouvé : humanoïde ailé (harpie, sylphe);—;sur mesure (Blender);teinte naturelle
+sylphe_cristal;Sylphe de cristal;bat;flyer;;1;;VOLANT_HUMANOIDE;Aucun équivalent trouvé : humanoïde ailé (harpie, sylphe);—;sur mesure (Blender);teinte naturelle
+wolf_brute;Loup-garou;wolf_brute;charger;;1;;BETE_LOUP;"Stylized Fantasy Animals Pack (loup, 6 pelages) ; ou Animalia Gray Wolf";5.0 à 5.4 / non vérifié;le premier : listing non migré sur Fab;teinte naturelle
