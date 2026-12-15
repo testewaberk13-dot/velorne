@@ -25,6 +25,10 @@ public:
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") FString QuestTitle(const FString& Id) const;
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") FString QuestHint(const FString& Id) const;
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") bool IsQuestDone(const FString& Id) const;
+	/** Fiche d'une quête pour le journal (écran Quêtes). */
+	struct FQuestCard { FString Id, Title, Giver, Hint; bool bMain = false, bDone = false, bActive = false; int32 Level = 0, Gold = 0, Xp = 0, Arc = 0; };
+	/** Quêtes en cours puis terminées, dans l'ordre du jeu. */
+	TArray<FQuestCard> QuestCards() const;
 	/** Événement du monde : talk (pnj), go, inspect, kill (type d'ennemi), collect (objet). Renvoie les quêtes avancées. */
 	UFUNCTION(BlueprintCallable, Category = "Velorne|Saga") TArray<FString> Notify(const FString& Type, const FString& Arg, int32 Count = 1);
 	/** Position du héros (coordonnées du monde de jeu, mètres) pour les étapes « aller à ». */

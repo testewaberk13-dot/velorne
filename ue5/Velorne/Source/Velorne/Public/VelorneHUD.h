@@ -19,7 +19,8 @@ public:
 
 private:
 	// écrans plein cadre
-	void DrawWorldMap(class AVelorneCharacter* H);
+	void DrawWorldMapIn(class AVelorneCharacter* H, float X, float Y, float W, float Hh);
+	void DrawAlerts(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
 	void DrawJournal(class AVelorneCharacter* H);
 	// modules du HUD
 	void DrawPlayerFrame(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
@@ -42,6 +43,17 @@ private:
 	void DrawShortcuts(class AVelorneCharacter* H);
 	void DrawQuickUse(class AVelorneCharacter* H);
 	void Corners(float X, float Y, float W, float H);
+	// kit graphique de la refonte des interfaces
+	void Fill(float X, float Y, float W, float H, const FLinearColor& Top, const FLinearColor& Bot);
+	void Tex(const FString& Name, float X, float Y, float W, float H, const FLinearColor& Tint = FLinearColor::White, bool bFlipU = false, bool bFlipV = false, EBlendMode Blend = BLEND_Translucent);
+	void Coins(float X, float Y, float W, float H, float Sz = 0.f);
+	void Disc(float Cx, float Cy, float R, const FLinearColor& Col);
+	void Diamond(float Cx, float Cy, float R, const FLinearColor& Col);
+	void Medal(const FString& Key, float Cx, float Cy, float D, bool bSel = false);
+	void Round(const FString& PicName, float X, float Y, float D);
+	void Wrap(const FString& S, float Wd, float Scale, TArray<FString>& Out);
+	void EquipSlot(class AVelorneCharacter* H, int32 I, float X, float Y, float Sz, FString& Tip);
+	void DrawModel(class AVelorneCharacter* H, float X, float Y, float W, float Hh);
 	/** Icône PNG du dossier Interface/ (provisoire, générée par Outils/generer_icones.py), chargée une fois ; nullptr si absente. */
 	UTexture2D* Icon(const FString& Name);
 	void Pic(const FString& Name, float X, float Y, float W, float H, const FLinearColor& Tint = FLinearColor::White);
@@ -49,7 +61,7 @@ private:
 	TSet<FString> MissingIcons;
 
 	// écrans plein cadre (lots 2 à 4)
-	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation, Craft };
+	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation, Craft, Map };
 	void DrawScreens(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
 	void ScreenSheet(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenInventory(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C, float X, float Y, float W);
@@ -81,6 +93,14 @@ private:
 	int32 SocialTab = 0;
 	bool bClick = false;
 	float Mx = 0.f, My = 0.f;
+
+	// état de la refonte des écrans
+	float ContentH = 600.f;
+	FString ScreenHint, InvTip;
+	int32 InvFilter = 0, InvScroll = 0, InvSel = -1, QuestFilter = 0, QuestSel = 0;
+	float ModelYaw = 25.f, ModelZoom = 1.f, PrevMx = 0.f;
+	UPROPERTY() class UTextureRenderTarget2D* ModelRT = nullptr;
+	UPROPERTY() class ASceneCapture2D* ModelCap = nullptr;
 
 	float PlayerFrameBottom = 0.f;
 	float Ui = 1.f;        // échelle générale (résolution × réglage)

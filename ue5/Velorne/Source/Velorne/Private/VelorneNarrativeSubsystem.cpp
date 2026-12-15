@@ -2,6 +2,7 @@
 #include "VelorneJsonFiles.h"
 #include "VelorneNarrative.h"
 #include "Misc/Paths.h"
+#include <algorithm>
 
 DEFINE_LOG_CATEGORY_STATIC(LogVelorneSaga, Log, All);
 
@@ -50,6 +51,33 @@ TArray<FString> UVelorneNarrativeSubsystem::ActiveQuests() const { return N ? To
 FString UVelorneNarrativeSubsystem::QuestTitle(const FString& Id) const { return N ? FromU8(N->Q.Def(U8(Id)).GetOr("titre", velorne::Json(U8(Id))).Str()) : Id; }
 FString UVelorneNarrativeSubsystem::QuestHint(const FString& Id) const { return N ? FromU8(N->Q.Hint(U8(Id))) : FString(); }
 bool UVelorneNarrativeSubsystem::IsQuestDone(const FString& Id) const { return N && N->S.IsDone(U8(Id)); }
+
+TArray<UVelorneNarrativeSubsystem::FQuestCard> UVelorneNarrativeSubsystem::QuestCards() const
+{
+	TArray<FQuestCard> Out;
+	if (!N) return Out;
+	const std::vector<std::string> Act = N->Q.ActiveIds();
+	for (const std::string& Id : N->Q.Order)
+	{
+		const bool bAct = std::find(Act.begin(), Act.end(), Id) != Act.end();
+		const bool bDone = N->S.IsDone(Id);
+		if (!bAct && !bDone) continue;
+		const velorne::Json& D = N->Q.Def(Id);
+		FQuestCard C;
+		C.Id = FromU8(Id); C.Title = FromU8(D.GetOr("titre", velorne::Json(Id)).Str());
+		const velorne::Json& Gv = D.Get("donneur");
+		C.Giver = Gv.IsArray() && Gv.Size() > 0 ? FromU8(Gv[0].Str()) : FString();
+		C.bMain = D.Get("principale").IsBool() && D.Get("principale").AsBool();
+		C.bActive = bAct; C.bDone = bDone;
+		C.Level = static_cast<int32>(D.Get("niveau").ToInt()); C.Arc = static_cast<int32>(D.Get("arc").ToInt());
+		if (bAct) C.Hint = FromU8(N->Q.Hint(Id));
+		for (const velorne::Json& E : D.Get("fin_effets").Items())
+			if (E.Get("do").IsString() && E.Get("do").Str() == "reward") { C.Gold += static_cast<int32>(E.Get("arg").Get("gold").ToInt()); C.Xp += static_cast<int32>(E.Get("arg").Get("xp").ToInt()); }
+		Out.Add(C);
+	}
+	Out.StableSort([](const FQuestCard& A, const FQuestCard& B) { return A.bActive && !B.bActive; });
+	return Out;
+}
 TArray<FString> UVelorneNarrativeSubsystem::Notify(const FString& Type, const FString& Arg, int32 Count) { return N ? ToArray(N->Q.Notify(U8(Type), velorne::Json(U8(Arg)), Count)) : TArray<FString>(); }
 TArray<FString> UVelorneNarrativeSubsystem::CheckPosition(float X, float Z) { return N ? ToArray(N->Q.CheckPosition(X, Z)) : TArray<FString>(); }
 TArray<FString> UVelorneNarrativeSubsystem::HoldPosition(float X, float Z, float Dt) { return N ? ToArray(N->Q.Hold(X, Z, Dt)) : TArray<FString>(); }

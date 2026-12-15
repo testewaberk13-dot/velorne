@@ -24,6 +24,8 @@ public:
 		: (Brain.St != velorne::EnemyBrain::S::Patrol && Brain.St != velorne::EnemyBrain::S::Dead); }
 	/** Ennemi volant (combat aérien V1.0) : rôle d'aerien_ennemis.json. */
 	bool IsFlying() const { return bAir; }
+	/** L'ennemi arme une attaque (télégraphe) : sert à l'alerte « Attaque ennemie ! » du HUD. */
+	bool IsTelegraphing() const { return bAir ? Air.Telegraphing() : Brain.Telegraphing(); }
 	/** Nom affiché à la place de celui de la fiche (chef de traque). */
 	FString NameOverride;
 	/** Multiplicateur des PV de la fiche (chef de traque : × 6). */
