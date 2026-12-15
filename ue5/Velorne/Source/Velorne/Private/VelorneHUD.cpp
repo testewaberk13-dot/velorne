@@ -1818,6 +1818,9 @@ static float TiHash(int32 N)
 }
 
 static float TiFrac(float V) { return V - FMath::FloorToFloat(V); }
+// Le mélange additif du Canvas (BF_One, BF_One) ignore l'alpha : on prémultiplie la teinte, sinon chaque lueur
+// ajoute sa couleur pleine sur tout son rectangle et le centre de l'écran titre sature en blanc.
+static FLinearColor TiAdd(const FLinearColor& C) { return FLinearColor(C.R * C.A, C.G * C.A, C.B * C.A, 1.f); }
 
 void AVelorneHUD::UpdateTitleState(bool bWant)
 {
@@ -1881,9 +1884,9 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 		UTexture2D* Tex2 = Icon(Name);
 		if (!Tex2) return;
 		const FVector2D A = P(X, Y, L), B = P(X + W, Y + Hh, L);
-		DrawTexture(Tex2, A.X, A.Y, B.X - A.X, B.Y - A.Y, 0.f, 0.f, 1.f, 1.f, Col, Bl, 1.f, false, Rot, Piv);
+		DrawTexture(Tex2, A.X, A.Y, B.X - A.X, B.Y - A.Y, 0.f, 0.f, 1.f, 1.f, Bl == BLEND_Additive ? TiAdd(Col) : Col, Bl, 1.f, false, Rot, Piv);
 	};
-	auto Glow = [&](float X, float Y, float Rx, float Ry, const FLayer& L, const FLinearColor& Col) { Img(TEXT("ui_halo"), X - Rx, Y - Ry, Rx * 2.f, Ry * 2.f, L, Col, BLEND_Additive); };
+	auto Glow = [&](float X, float Y, float Rx, float Ry, const FLayer& L, const FLinearColor& Col) { Img(TEXT("titre_halo"), X - Rx, Y - Ry, Rx * 2.f, Ry * 2.f, L, Col, BLEND_Additive); };
 
 	// ── décor ──
 	DrawRect(FLinearColor::Black, 0.f, 0.f, Cw, Ch);
@@ -1906,7 +1909,7 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 			const FFog& F = Fogs[i];
 			const float U = TiFrac((T + F.Delay) / F.Dur), En = U < 0.18f ? U / 0.18f : (U > 0.82f ? (1.f - U) / 0.18f : 1.f);
 			const float Hy = F.Ht * (0.9f + 0.2f * U);
-			Img(TEXT("ui_halo"), F.Left + (-0.14f + 0.32f * U) * 1300.f, F.Top + F.Ht * 0.5f - Hy * 0.5f, 1300.f, Hy, Lb, FLinearColor(0.84f, 0.89f, 0.96f, 0.42f * En), BLEND_Additive);
+			Img(TEXT("titre_halo"), F.Left + (-0.14f + 0.32f * U) * 1300.f, F.Top + F.Ht * 0.5f - Hy * 0.5f, 1300.f, Hy, Lb, FLinearColor(0.84f, 0.89f, 0.96f, 0.42f * En), BLEND_Additive);
 		}
 	}
 	// cascades : filets d'eau qui défilent + embruns
@@ -1921,7 +1924,7 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 			if (Streak)
 			{
 				const FVector2D A = P(F.X, F.Y, Lb), B = P(F.X + F.W, F.Y + F.Hh, Lb);
-				DrawTexture(Streak, A.X, A.Y, B.X - A.X, B.Y - A.Y, 0.f, TiFrac(T * F.Sp / 256.f), F.W / 32.f, F.Hh / 256.f, FLinearColor(1.f, 1.f, 1.f, F.A), BLEND_Additive);
+				DrawTexture(Streak, A.X, A.Y, B.X - A.X, B.Y - A.Y, 0.f, TiFrac(T * F.Sp / 256.f), F.W / 32.f, F.Hh / 256.f, TiAdd(FLinearColor(1.f, 1.f, 1.f, F.A)), BLEND_Additive);
 			}
 			if (Q >= 1 && F.Sw > 0.f)
 			{
@@ -1938,7 +1941,7 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 	{
 		const float Pu = 0.55f + 0.45f * (0.5f + 0.5f * FMath::Sin(T * 0.87f));
 		Glow(1243.f, 140.f, 75.f, 220.f, Lb, FLinearColor(0.43f, 0.69f, 1.f, 0.55f * Pu));
-		Img(TEXT("ui_halo"), 1225.f, -40.f, 36.f, 360.f, Lb, FLinearColor(0.68f, 0.86f, 1.f, 0.85f * Pu), BLEND_Additive);
+		Img(TEXT("titre_halo"), 1225.f, -40.f, 36.f, 360.f, Lb, FLinearColor(0.68f, 0.86f, 1.f, 0.85f * Pu), BLEND_Additive);
 		Glow(1247.f, 295.f, 40.f, 50.f, Lb, FLinearColor(0.6f, 0.82f, 1.f, 0.9f * (0.55f + 0.45f * FMath::Sin(T * 2.6f))));
 		const int32 NS = Q >= 2 ? 14 : (Q >= 1 ? 6 : 0);
 		for (int32 k = 0; k < NS; ++k)
@@ -1984,7 +1987,7 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 		Img(TEXT("titre_canopee"), 100.f, 0.f, 900.f, 152.f, Lb, FLinearColor::White, BLEND_Translucent, Sway, FVector2D(0.f, 0.4f));
 		Glow(323.f, 110.f, 40.f, 48.f, Lb, FLinearColor(0.63f, 0.84f, 1.f, 0.30f + 0.55f * (0.5f + 0.5f * FMath::Sin(T * 2.2f))));
 		Glow(325.f, 247.f, 25.f, 25.f, Lb, FLinearColor(0.63f, 0.84f, 1.f, 0.25f + 0.55f * (0.5f + 0.5f * FMath::Sin(T * 2.2f + 1.5f))));
-		Img(TEXT("titre_logo"), 50.f, 20.f, 535.f, 285.f, Lb, FLinearColor(1.f, 0.85f, 0.55f, 0.10f + 0.12f * FMath::Sin(T * 0.8f + 0.5f)), BLEND_Additive);
+		Img(TEXT("titre_logo_lueur"), 50.f, 20.f, 535.f, 285.f, Lb, FLinearColor(1.f, 0.85f, 0.55f, 0.10f + 0.12f * FMath::Sin(T * 0.8f + 0.5f)), BLEND_Additive);
 	}
 	// poussière dorée, feuilles qui tombent
 	{
@@ -2035,7 +2038,7 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 		const float Hy = TitleHlY, Sh = TiFrac(T / 2.6f);
 		const float Al = FMath::Clamp((T - 1.4f) / 0.5f, 0.f, 1.f);
 		Glow(264.f, Hy, 215.f, 46.f, Lb, FLinearColor(1.f, 0.78f, 0.40f, 0.42f * Al));
-		Img(TEXT("ui_halo"), 84.f + Sh * 360.f - 45.f, Hy - 24.f, 90.f, 48.f, Lb, FLinearColor(1.f, 0.9f, 0.6f, 0.30f * Al * FMath::Sin(PI * Sh)), BLEND_Additive);
+		Img(TEXT("titre_halo"), 84.f + Sh * 360.f - 45.f, Hy - 24.f, 90.f, 48.f, Lb, FLinearColor(1.f, 0.9f, 0.6f, 0.30f * Al * FMath::Sin(PI * Sh)), BLEND_Additive);
 		const FVector2D A = P(84.f, Hy - 26.f, Lb), B = P(444.f, Hy + 26.f, Lb);
 		const float Th = FMath::Max(1.f, 1.4f * Sc);
 		DrawRect(FLinearColor(Gold.R, Gold.G, Gold.B, 0.95f * Al), A.X, A.Y, B.X - A.X, Th);
