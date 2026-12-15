@@ -1,0 +1,126 @@
+﻿id;nom;Couleur principale;Couleur secondaire;Zones ventrales;Extrémités;Yeux;Griffes;Cornes;Parties lumineuses;Marques, cicatrices, motifs
+boss_fjord;Hrafn, roi des pillards du fjord;brun ours #5A4636;rouge rouille #8E3B22;peau tannée #B08868;fourrure grise #7B7C7E;gris acier #8C98A6;—;—;—;tatouages bleu-noir #23324A, suie #1A1A1A
+boss_neige;Kragh l'Alpha blanc;blanc pur #F4F6F8;gris argent #C4CDD6;blanc crème #EDE6DA;gris bleu #8E9DAD;bleu glacier #6FB6E8;noir #15171A;—;éclats de givre #CFEFFF;médaille de bronze terni #8C6A3A
+gardien_givre;Gardien de Glaçâme;blanc bleuté #DCEAF5;bleu profond #3B6E9E;gris os #CFC8BA;bleu nuit #1F3550;blanc lumineux #F2FBFF;os jauni #BFB49C;glace cristalline #BEE6FF;lueur cyan #7FE3FF;runes gravées #5FA8D8
+ours_glace;Ours des glaces;blanc crème #EEE9DC;gris-bleu #A9B8C6;blanc jauni #E2D7BF;noir peau #1E2024;noir #121316;gris-noir #2C2E32;—;—;glace translucide bleue #9FD3F0
+chacal;Chacal des dunes;sable doré #C9A26B;roux #A8693A;crème #EADBB8;brun foncé #5A4026;ambre clair #E0B050;brun #3F3022;—;—;dos tiqueté noir et argent #4C4A46
+loup_corrompu;Loup corrompu;gris-brun malade #5A5048;noir violacé #2B2230;gris cendre #8A8078;noir #171418;violet corrompu #9A4FD1;noir brillant #0E0C10;—;veines violettes #B266FF;plaques de peau nue rosée #A27A7A
+loup_dore;Loup des plaines;blé doré #C79A4E;ocre fauve #9C6B32;crème #EFE2C4;fauve sombre #6B4A2A;ambre #D49A2A;corne brune #4A3A2C;—;—;selle noire sur le dos #2A231C, masque clair sur les joues #E6D6B0
+loup_neiges;Loup des neiges;blanc cassé #E9ECEF;gris perle #B9C2CC;blanc pur #F7F8FA;gris bleuté #8C99A8;bleu pâle glacé #9CC6E4;gris corne #5C6470;—;—;givre aux pointes #DDEFFF
+loup_vent;Loup des hurlevents;gris ardoise #6E7782;bleu-gris orage #4E5A6B;gris clair #C3C9D0;anthracite #2E3540;argent #D7DEE6;noir #1E2228;—;—;traits clairs en forme de rafales sur les flancs #AEB8C4
+panthere;Panthère d'ombre;noir profond #121214;noir bleuté #1B2130;gris anthracite #2C2C30;noir #0B0B0D;vert jade #4FCB7E;ivoire #D8D2C4;—;—;rosettes visibles seulement à la lumière rasante #262833
+wolf_brute;Loup-garou;brun charbon #3A2E26;gris fumée #5E5650;brun clair #8A7A68;noir #1B1714;jaune soufre #E3C33A;noir corne #1A1612;—;—;cicatrices roses sur les avant-bras #A0706A
+bat;Chauve-souris;brun-gris #5B514C;gris violacé #4A4352;gris clair #8E8480;noir #1C1A1C;rouge sombre #8E1E22;os jauni #CDBF9E;—;—;trous de membrane bordés de rose #B07A7A
+braise_vive;Braise vivante;charbon #1E1612;rouge braise #A3260E;—;noir #0C0908;blanc-jaune #FFF2A8;—;—;flamme #FF8C1A;étincelles #FFD15A
+chauve_ardente;Chauve-souris ardente;noir charbonneux #241C18;brun brûlé #4A2A1C;gris cendre #6A605A;noir #120E0C;orange vif #FF8A2A;noir #0E0A08;—;braise #FF6A1A;fissures orangées #E2551A
+chauve_lave;Chauve-souris de lave;basalte #2E2A28;rouge sombre #6A1E14;gris roche #55504C;noir #141110;jaune magma #FFC23A;noir #100C0A;—;magma #FF5A12;veines de magma #FF7A1E
+chauve_mithral;Chauve-souris de mithral;gris argent #A8AEB6;bleu acier #5E6B7C;gris perle #C8CDD3;argent sombre #6E747C;bleu clair #A8D8FF;mithral #D4DCE6;—;éclats bleutés #BDE6FF;veines de mithral #E2E8F0
+crabe_epave;Crabe des épaves;rouge brique #8E3A2A;brun bois mouillé #4A3A2C;beige #D8C2A0;rouge sombre #5E2218;noir #121212;pointe noire #1E1A18;—;lanterne éteinte #6A6A4A;bernacles blanches #E8E4DA
+crabe_geant;Crabe géant;bleu-violet #3E3A6E;orange corail #E2774A;crème #E8DCC8;violet sombre #2A2448;jaune #E8D23A;noir #141414;—;anémones luminescentes #6AF0D2;taches blanches #EEEAE0
+boss_corrompues;Nyrathos, rejeton de Nyx;noir violacé #0A080C;violet de Nyx #5A2A8A;gris de cendre #4A4650;noir #050406;blanc #FFFFFF;—;—;lumière contraire #E0C0FF / ombre #3A1A5A;sceaux fissurés #8A60C0
+chevalier_demon;Chevalier démon;acier noir #22242A;rouge sang #6A1218;peau rouge sombre #5A2420;noir #0E0E10;orange braise #FF7A2A;acier #3A3E46;noir corne #1A1414;braises sous l'armure #FF5A1A;gravures dorées ternies #8A6E3A
+demon_brute;Démon des ronces;brun écorce #4A3A2A;vert mousse #4E6A34;ocre terne #8A7450;noir humide #1A1612;vert vif #8FE04A;noir #121010;bois sombre #3A2C1E;sève lumineuse #B8F05A;épines rouges #7A2A22
+forgeron_sceaux;Forgeron des sceaux;peau brun-rouge #5A2E22;cuir brûlé #3A2418;gris cendre #6A625C;noir #121010;ombre violette #9A60D0;fer noir #24242A;noir #161214;sceaux luisants #B070FF;brûlures orange #D26A2A
+horreur;Horreur corrompue;chair grise #6A5E5A;violet sombre #3A2448;rose pâle #A88890;noir #141016;violet #B266FF;noir #0E0C0E;—;fente lumineuse #C080FF;veines noires #1A1020
+boss_oasis;Azhar, djinn des mirages;peau bleu nuit #23304E;or #D8A84A;bleu clair #4E6A9A;indigo #1A2038;or blanc #FFF0B0;ongles dorés #E0B050;—;mirage turquoise #7FE8E0;bijoux or et rubis #C02838
+djinn;Djinn des sables;peau bronze #9A6A3E;sable doré #D8B06A;bronze clair #C08A58;bronze sombre #5A3A22;or lumineux #FFD27A;ongles dorés #D8A84A;—;lignes de feu #FF9A3A;tatouages sable #E8C890
+boss_neragor;Néragor, le Fléau des abysses;bleu abyssal #0E2A3E;vert-bleu #1E5A5A;blanc nacré #D8E6E4;noir bleuté #081820;noir à reflet bleu #1A3A5A;os gris #8A9298;—;photophores #3AF0E0;rayures sombres #06141E
+boss_tharzul;Tharz'ul, le Briseur des cieux;gris orage #4A5260;bleu électrique #3A6AD8;blanc nuageux #DCE2EA;anthracite #22262E;bleu blanc #CFE8FF;argent #B8C0CC;argent #C8D0DC;arcs électriques #8FD8FF;nervures lumineuses #5AB0FF
+boss_varkharys;Varkharys, le Dévoreur de soleils;rouge cuivré #9A3A1E;or #D89A2A;jaune pâle #F0D48A;brun brûlé #4A1E10;blanc solaire #FFF8E0;noir #141010;or vieilli #C8902E;cœur solaire #FFD24A;écailles brûlées #2A1A14
+dragon_seuil;Dragon du seuil;pierre rouge #7A3A2A;basalte #3A3230;ocre #B08A5A;noir #181414;orange #FF9A3A;noir #121010;os gris #A89C8C;souffle #FF7A2A;runes du seuil #E8B060
+brigand;Brigand des routes;brun manteau #5A4636;rouge foulard #8E2A22;chemise écrue #D8CCB0;cuir noir #22201E;brun #4A3426;—;—;—;cicatrice au sourcil #A07060
+corsaire;Corsaire des sirènes;bleu marine délavé #2E3A54;rouge #8A2228;chemise blanche #E8E2D4;cuir noir #1E1C1A;brun #4A3426;—;—;—;tatouage d'ancre #2A3A5A
+goblin_rogue;Gobelin;vert-gris #6A7A4E;brun cuir #5A4230;vert pâle #A0AA80;vert sombre #3E4A2A;jaune #E8C83A;noir #1A1612;—;—;peinture de guerre rouge #9A2A1A
+pillard;Pillard du désert;sable #C8A87A;bleu indigo #2A3A6A;blanc cassé #E8DFCC;brun #5A4028;noir #1A1410;—;—;—;khôl autour des yeux #121212
+pillard_fjord;Pillard du fjord;fourrure grise #7A7672;rouge délavé #7A2A22;peau rosée #C8A090;fer #5A5E64;bleu gris #6A8098;—;—;—;peinture bleue sur les yeux #2A4A8A
+boss_cristal;Lumenor, colosse de cristal;cristal blanc #F0F0F8;améthyste #9A6AD8;rose #E8C8D8;violet sombre #4A2A7A;or #FFE8A0;—;—;éclat de Couronne #FFD8A0;arcs-en-ciel projetés #FFFFFF
+boss_lave;Pyrrhos, cœur de magma;basalte #24201E;rouge #A0200A;—;noir #100C0A;jaune #FFE060;—;—;cœur #FF4A10;—
+boss_monts;Gorvak, golem-roi des forges;fer #3A3C40;or #C8A050;—;noir #141618;orange #FF9030;—;—;foyer #FF7020;sceau #8A5AC0
+boss_volcan;Ignaroth, gardien de braise;fonte #3A3230;rouge braise #B03A10;—;noir #141210;jaune #FFD060;—;—;forge #FF7A1A;chaînes #6A6A6A
+echo_magma;Écho de la fournaise;fumée orange #A8502A;rouge #6A1A0A;—;—;blanc #FFF0D0;—;—;contour #FF7A2A;—
+elementaire;Élémentaire de braise;charbon #2A2018;orange #E86A1A;—;noir #120E0A;jaune #FFE070;—;—;flammes #FF8A2A;fissures #FFB040
+elementaire_magma;Élémentaire de magma;basalte #2A2624;rouge #C02A0E;—;noir #100C0A;jaune #FFD040;—;—;magma #FF5A10;craquelures #FF8A20
+gardien_volcan;Gardien du Volcan;basalte #2E2A28;rouge #A02A10;—;noir #121010;jaune #FFD050;—;—;lave #FF6A10;—
+geant_roc;Géant des rocs;granit #7A766E;lichen jaune #B8B05A;—;gris sombre #4A4844;vert pâle #B0E0A0;—;—;—;lichens #8A9A5A
+golem_celeste;Golem céleste;marbre blanc #ECEAE4;or #D8B060;—;gris #A8A49C;or clair #FFE8A0;—;—;filaments #FFF0C0;veines d'or #C8A04A
+golem_cristal;Golem de cristal;quartz rose #E8C8D8;violet améthyste #8A5AB8;—;blanc #F4F0F4;blanc #FFFFFF;—;—;réfraction #E0C8FF;inclusions #6A4A8A
+golem_fer;Golem de fer;fer noir #3A3C40;rouille #8A4A2A;—;fer sombre #24262A;orange foyer #FF8A2A;—;—;foyer #FF6A1A;rivets clairs #A8A8A8
+golem_mithral;Golem de mithral;mithral #C8D2DE;bleu #5A7AA8;—;argent sombre #7A8494;bleu clair #A8E0FF;—;—;runes bleues #7AD0FF;gravures #E8EEF4
+boss_jungle;Ssyrath, reine-serpent;vert émeraude #1E6A3A;or #D8A030;jaune pâle #E8E0A0;vert foncé #0E3A1E;or #FFD040;noir #121010;—;venin #9AF040;motif d'œil sur le capuchon #2A2A1A
+boss_sultan;Sultan Zahrak, roi des sables;écailles or brun #9A6A30;pourpre #5A1A4A;crème #E8D8B0;brun #4A2A18;rouge #FF5030;noir #141010;—;—;sceau #6A3A8A
+gardien_sable;Gardien du Sable Rouge;grès rouge #A0482A;or #D8A040;crème #E8D0A8;brun #5A2A18;rouge clair #FF7050;noir #1A1210;—;lumière du Sable Rouge #FF8A5A;glyphes #E8A060
+guerrier_sable;Guerrier des sables;sable rouge #C07A4A;ocre #D8A060;crème #EAD8B0;brun rouge #6A3A22;or #E8B030;noir #201810;épines #A0603A;—;motifs en losanges #8A4A2A
+lezard_marais;Chasseur des marais;vert vase #4A5238;gris-vert #6A7258;jaune sale #B8B080;noir vaseux #1E201A;jaune-vert #C8D050;noir #141410;—;—;vase séchée #7A7058
+lezard_sauvage;Chasseur lézard sauvage;vert jungle #3A7A3A;turquoise #2A9A8A;jaune #E0E090;vert foncé #1E3A1E;orange #F09030;noir #141414;—;—;crête rouge et bleue #C83A2A/#2A5AC8
+lizard_spearman;Homme-lézard;vert olive #5A6A3A;brun #6A5030;jaune pâle #D8D0A0;vert sombre #3A4428;jaune #E8D040;noir #1E1A14;—;—;bandes sombres #2E3420
+salamandre;Salamandre;noir #1A1614;jaune feu #F0B020;—;noir #0E0C0A;orange #FF8A20;—;—;taches incandescentes #FFB030;taches #E89020
+salamandre_geante;Salamandre géante;noir #141210;rouge #C0300E;—;noir #0C0A08;jaune #FFE050;—;—;crête #FF7A1A;—
+bee;Frelon géant;jaune #E8B020;brun noir #2A1E14;jaune #E8C040;noir #141010;rouge brun #6A2A1A;—;—;—;rayures #1A140E
+frelon_dore;Frelon doré;or #D8A830;brun #5A3A14;—;—;noir #141010;—;—;reflets #FFE080;—
+moustique;Moustique géant;gris #6A6A60;blanc #E8E8E0;—;—;rouge #A02020;—;—;abdomen gorgé #8A1A1A;—
+boss_marais;Mère Grisebrume, reine du marais;gris brume #8A8C88;vert vase #4A5A38;tissu brun #6A5A48;racine sombre #3A2E22;jaune pâle #E8E070;—;—;brume #C8D0C0;cire noire #121212
+cultiste;Cultiste de Malvorak;rouge sang #6A1218;noir #141012;—;—;rouge #FF3A2A;—;—;—;cercle brisé #C8A050
+cultiste_nyx;Cultiste de Nyx;bleu nuit #141A38;violet #3A2A5A;—;noir #0A0A10;violet #B070FF;—;—;étoiles #E0D8FF;—
+dark_mage;Nécromancien;noir #141216;violet #3A2448;peau cireuse #C8C0B0;noir #0C0A0C;vert spectral #7AF0A0;—;—;orbe #7AF0A0;runes #6A4A8A
+echo_maree;Écho de la marée;eau #2A6A8A;écume #E8F4F8;—;—;blanc #FFFFFF;—;—;—;—
+gardien_astral;Gardien des Astres;bleu nuit #0E1430;or #E8C860;—;—;blanc #FFFFFF;—;—;étoiles #FFF4C0;—
+mage_cendre;Mage de cendre;gris cendre #6A625C;orange #C05A1A;—;—;orange #FF8A30;—;—;braises #FF6A1A;—
+mage_givre;Mage du givre;blanc #E8ECF0;bleu #3A6AA8;—;—;bleu #8AD0FF;—;—;bâton #A8E0FF;—
+pretre_enfoui;Prêtre enfoui;lin #C8B890;or #C8A040;—;—;ombre #9A60D0;—;—;bougies #FFC060;—
+dummy;Mannequin d'entraînement;paille #D8C080;jute #A89060;—;bois #6A4A2A;—;—;—;—;cible peinte #A02A1A
+momie_ancienne;Momie ancienne;lin sombre #8A7A58;or #C8A040;—;—;bleu #50A0FF;—;—;—;—
+momie_archere;Momie archère;lin #C8B890;brun #6A4A2A;—;—;or #FFC040;—;—;—;—
+eyeball;Œil errant;blanc #E8E0D8;rose #C88080;—;—;brun #6A4A2A;—;—;—;veines #A02020
+feu_brume;Feu follet de brume;bleu #6AA0E0;blanc #E8F4FF;—;—;blanc #FFFFFF;—;—;flamme #8AC0FF;—
+oeil_prisme;Œil prismatique;cristal #F0E8FF;violet #9A6AD8;—;—;arc-en-ciel #FFFFFF;—;—;—;—
+oeil_vide;Œil du Vide;noir #0A0A0E;violet #3A2050;—;—;vide #000000;—;—;contour #B070FF;—
+ogre_fer;Ogre des forges;peau grise #8A8078;cuir #4A3020;—;—;brun #4A3426;—;—;—;brûlures #A04A2A
+ogre_glace;Ogre des glaces;peau bleu pâle #A8B8C8;fourrure #E8E8E0;—;—;bleu #6AB0E8;—;—;—;givre #DFF0FF
+boss_hurlevents;Skald, géant des vents;gris bleu #6A7A8A;blanc #E8ECF0;—;—;blanc #F4F8FF;—;corne #8A7A60;vent #CFE8FF;peintures bleues #3A5AA0
+boss_mines;Durgrim, roi des mines;gris #6A6A6A;mithral #C8D2DE;—;—;bleu #8AD0FF;—;—;cristaux #BDE6FF;—
+boss_orc_chief;Grakhul, Chef de guerre orc;vert sombre #3E4A2E;rouge sang #7A1A14;—;—;rouge #E04A2A;—;défenses ivoire #E8DCC0;—;cercle brisé gravé #C8A050
+boss_plaines;Bralok, roi des brigands;vert brun #5A5A3A;paille #D8C080;—;—;jaune #E8C030;—;—;—;mini-couronne de métal fendue #A8A0A0
+collecteur;Le Collecteur;vert gris #5A6448;noir #1A1A1E;—;—;jaune #E8C83A;—;défenses cerclées d'or #D8B050;—;sceaux de cire rouge #A0201A
+mineur_maudit;Mineur maudit;gris pierre #6A6A6A;bleu #4A6A9A;—;—;bleu pâle #A0D8FF;—;—;lanterne #FFD080;cristaux #C8E0FF
+orc_forge;Orc de la forge;vert brun rougi #6A5A3A;cuir brûlé #3A2418;—;—;orange #FF8A30;—;défenses noircies #6A5A4A;—;brûlures #A04A2A
+orc_warrior;Guerrier orc;vert-gris #5E6A48;brun cuir #5A4028;vert pâle #8A9A70;vert sombre #33402A;rouge orangé #D0502A;ongles noirs #1A1612;défenses ivoire #E0D4B0;—;peinture blanche d'argile #D8D0C0
+scorpion_mirage;Scorpion des mirages;sable translucide #E8C890;ambre #C88A30;—;—;noir #121010;—;—;dard #E0FF80;reflets #FFF0C0
+serpent_jungle;Serpent de Sangvert;vert vif #3AA03A;jaune #E8E040;jaune #F0F0A0;—;jaune #FFE040;—;—;—;taches blanches #F0F0E0
+serpent_mer;Serpent des mers;bleu #2A5A7A;blanc #E8F0F4;blanc #F0F4F8;—;bleu #6AC0FF;—;—;—;bandes sombres #10283A
+serpent_sable;Serpent des sables;sable #D8B07A;brun #8A6A40;crème #EAD8B8;—;noir #121010;—;cornes #A88A5A;—;taches #8A6A40
+serpent_temple;Serpent du temple;noir #141414;or #D8A830;—;—;or #FFD040;—;—;—;anneaux d'or #D8A830
+snake;Vipère;brun gris #6A5E4E;noir #1A1610;beige #D8C8A8;—;cuivre #C87A3A;—;—;—;zigzag noir #1A1610
+boss_archipel;Nérissa, reine des sirènes;peau nacrée #E8F0F0;bleu profond #1A4A7A;nacre rosée #F0E0E0;violet #4A2A6A;bleu lumineux #8AE0FF;—;corail rouge #C8402A;chant visible #A0F0FF;cire noire de la conque #121212
+sirene;Sirène de l'archipel;peau nacrée #D8E8E8;turquoise #2AA0A0;—;—;vert #6AF0C0;—;—;—;écailles #1E7A7A
+sirene_brume;Sirène des brumes;blanc gris #D8DCDC;gris #8A9090;—;—;blanc #FFFFFF;—;—;brume #E8ECEC;—
+gelee_brume;Gelée corrompue;gris #8A8A88;violet #4A3A5A;—;—;—;—;—;veines #B070FF;—
+gelee_toxique;Gelée toxique;violet #8A4AA0;vert #6AC040;—;—;—;—;—;bulles #C0F060;—
+slime;Gelée verte;vert #5AC05A;vert sombre #2A6A2A;—;—;—;—;—;—;feuilles #6A8A3A
+boss_aether;Séraphel, gardien des îles d'Aether;or pâle #E8C860;blanc lumineux #FFFFFF;ivoire #F4ECD8;or sombre #A8823A;blanc doré #FFE8A0;—;—;ailes et noyau #FFF4D0;inscriptions d'Aether #C8A050
+boss_malvorak;Malvorak, Seigneur démon;noir #0E0A0E;rouge sang #8A1218;or terni #8A6E3A;noir #050405;rouge #FF3A2A;—;noir corne #141010;sceaux #B070FF;cercle brisé #C8A050
+boss_ombres;Vaelor le Déchu;acier noir #22242A;violet #3A2A50;gris #6A6A70;noir #0E0E10;violet #B080FF;—;—;ombres #6A40A0;noms grattés #8A8A8A
+boss_temple;L'Oracle enfoui;lin #C8B890;or #C8A040;ivoire #E8DCC0;bronze #6A4A2A;violet #B070FF;—;—;yeux tenus #E0C0FF;glyphes #8A6A3A
+echo_brume;Écho de la Brume;blanc brume #D8DCDC;gris #9AA0A0;—;gris clair #C0C4C4;blanc #FFFFFF;—;—;halo #E8F0F0;—
+echo_givre;Écho du givre;glace #BFE0F0;bleu #3A6A9A;—;bleu sombre #1E3A5A;blanc bleu #E8F8FF;—;—;cercle de gel #8AE0FF;fissures #6AB0E0
+echo_ombre;Écho de l'Éclipse;noir #0A0A0E;violet #2A1A3A;—;noir #050507;blanc #FFFFFF;—;—;anneau d'éclipse #FFE8C0;—
+gardien_ames;Gardien des Âmes;gris spectral #8A90A0;bleu nuit #1A2238;—;—;bleu pâle #C8E0FF;—;—;âmes #E0F0FF;chaînes #6A6A70
+gardien_silence;Gardien du Silence;marbre #E8E4DC;or #C8A050;—;—;blanc #FFFFFF;—;—;zone de silence #D8E0FF;—
+king_specter;Spectre du dernier roi;acier terni spectral #6A7A8A;bleu fantôme #3A5A7A;—;noir #121620;blanc bleuté #CFE8FF;—;—;contour Fresnel #8AC8FF;couronne de fer rouillé #6A4A3A
+ombre_errante;Ombre errante;noir #0E0E12;gris violacé #2A2632;—;—;blanc #E8E8F0;—;—;—;—
+ombre_marais;Ombre du marais;noir vert #141A14;vert vase #3A4A2A;—;—;vert pâle #A0D080;—;—;—;algues #2A3A1E
+ombre_sans_nom;Ombre du Sans-Nom;noir #08080A;violet #2A1A40;—;—;—;—;—;épines #9A60D0;—
+sans_visage;L'homme sans visage;peau pâle #D8CCC0;brun #5A4636;—;—;—;—;—;—;copie déformée #A09080
+boss_cote;Capitaine Morne, le noyé;os verdâtre #B8B49A;bleu marine délavé #1E2A40;algue #3A5A3A;fer rouillé #6A3A2A;vert noyé #8AF0C0;—;—;œil de verre #A0E0FF;bernacles #E0DCD0
+chevalier_dechu;Chevalier déchu;os gris #B8B0A0;noir #141416;—;acier #4A4E56;violet #A070E0;—;—;—;blason martelé #6A6A6A
+garde_ossements;Garde d'ossements;os blanchi #E0D8C8;rouge sombre #5A1A18;—;fer rouillé #6A4A3A;rouge #FF4A3A;—;—;—;insigne de la Citadelle #C8A050
+gardien_aether;Gardien d'Aether;os marbre #F0ECE4;or #D8B060;—;os #C8C0B0;or pâle #FFF0B0;—;—;arc de lumière #FFF4D0;—
+gardien_temple;Gardien du temple;os doré #C8A860;or #E0B850;—;os #A89870;violet #B070FF;—;—;—;glyphes gravés sur le crâne #6A4A2A
+gardien_trone;Gardien du trône d'Aether;os #E8E0D0;or #D8B050;—;—;or #FFE8A0;—;—;—;—
+pirate_noye;Pirate noyé;os verdâtre #A8A88A;vert algue #3A5A3A;—;—;vert pâle #A0F0C0;—;—;—;bernacles #E0DCD0
+revenant;Revenant noyé;chair bleuie #7A8A90;vase #4A4A38;—;—;blanc #E8F0F0;—;—;—;—
+skeleton_archer;Squelette archer;os gris-jaune #CFC4A8;terre brune #5A4A36;—;os sombre #8A8070;flamme verte pâle #A0F0B0;—;—;—;mousse dans les orbites #4A6A3A
+squelette_gele;Archer gelé;os blanc #E8ECF0;bleu #6AA0D0;—;—;bleu #8AE0FF;—;—;—;givre #DFF0FF
+harpie;Harpie des cols;plumes brunes #6A4A2A;beige #C8A878;—;serres jaunes #D8B040;jaune #E8C030;noir #141010;—;—;—
+harpie_tempete;Harpie des tempêtes;gris orage #6A7080;blanc #E8ECF0;gris clair #B0B6C0;serres grises #8A8A80;bleu électrique #8AD0FF;noir #141416;—;arcs #9AE0FF;—
+sylphe_celeste;Sylphe céleste;blanc #F8F8FF;or #FFE8A0;—;—;or #FFF0C0;—;—;—;—
+sylphe_cristal;Sylphe de cristal;cristal #F0E8FF;violet #9A6AD8;—;—;blanc #FFFFFF;—;—;—;—

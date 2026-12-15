@@ -1,0 +1,126 @@
+﻿id;nom;famille;Hauteur (garrot pour les quadrupèdes);Longueur du corps;Largeur épaules / torse;Envergure;Longueur de la queue;Longueur des membres;Taille de la tête
+boss_fjord;Hrafn, roi des pillards du fjord;BETE_GEANTE;3.4;1.0;1.6;;;2.12;1.17
+boss_neige;Kragh l'Alpha blanc;BETE_GEANTE;2.4;4.35;1.65;;0.3;1.5;0.82
+gardien_givre;Gardien de Glaçâme;BETE_GEANTE;2.6;4.71;1.79;1.8;0.33;1.62;0.89
+ours_glace;Ours des glaces;BETE_GEANTE;1.6;2.9;1.1;;0.2;1.0;0.55
+chacal;Chacal des dunes;BETE_LOUP;0.62;1.17;0.29;;0.34;0.43;0.21
+loup_corrompu;Loup corrompu;BETE_LOUP;0.95;1.79;0.44;;0.53;0.65;0.32
+loup_dore;Loup des plaines;BETE_LOUP;0.92;1.74;0.43;;0.51;0.63;0.31
+loup_neiges;Loup des neiges;BETE_LOUP;0.88;1.66;0.41;;0.49;0.61;0.29
+loup_vent;Loup des hurlevents;BETE_LOUP;0.9;1.7;0.42;;0.5;0.62;0.3
+panthere;Panthère d'ombre;BETE_LOUP;0.72;1.9;0.34;;1.0;0.5;0.24
+wolf_brute;Loup-garou;BETE_LOUP;2.2;0.9;0.95;;0.4;1.52;0.73
+bat;Chauve-souris;CHAUVE_SOURIS;0.45;0.45;0.25;1.4;0.1;0.2;0.12
+braise_vive;Braise vivante;CHAUVE_SOURIS;0.35;0.35;0.19;1.09;0.08;0.16;0.09
+chauve_ardente;Chauve-souris ardente;CHAUVE_SOURIS;0.45;0.45;0.25;1.4;0.1;0.2;0.12
+chauve_lave;Chauve-souris de lave;CHAUVE_SOURIS;0.5;0.5;0.28;1.56;0.11;0.22;0.13
+chauve_mithral;Chauve-souris de mithral;CHAUVE_SOURIS;0.45;0.45;0.25;1.4;0.1;0.2;0.12
+crabe_epave;Crabe des épaves;CRABE;0.6;0.77;0.94;;;0.69;0.17
+crabe_geant;Crabe géant;CRABE;1.2;1.54;1.9;;;1.37;0.34
+boss_corrompues;Nyrathos, rejeton de Nyx;DEMON_BRUTE;4.8;1.8;2.4;;;2.4;0.76
+chevalier_demon;Chevalier démon;DEMON_BRUTE;2.4;0.9;1.2;;;1.2;0.38
+demon_brute;Démon des ronces;DEMON_BRUTE;2.3;0.86;1.15;;;1.15;0.36
+forgeron_sceaux;Forgeron des sceaux;DEMON_BRUTE;3.0;1.12;1.5;;;1.5;0.47
+horreur;Horreur corrompue;DEMON_BRUTE;2.5;0.94;1.25;;;1.25;0.4
+boss_oasis;Azhar, djinn des mirages;DJINN;4.2;1.4;1.6;;2.4;1.7;0.56
+djinn;Djinn des sables;DJINN;2.1;0.7;0.8;;;0.85;0.28
+boss_neragor;Néragor, le Fléau des abysses;DRAGON;3.0;20.0;2.44;;8.0;2.25;1.31
+boss_tharzul;Tharz'ul, le Briseur des cieux;DRAGON;3.2;13.0;2.6;26.0;6.5;2.4;1.4
+boss_varkharys;Varkharys, le Dévoreur de soleils;DRAGON;3.6;16.0;2.93;22.0;7.31;2.7;1.57
+dragon_seuil;Dragon du seuil;DRAGON;2.6;11.0;2.11;12.0;4.5;1.95;1.14
+brigand;Brigand des routes;GOBELIN_BRIGAND;1.78;0.35;0.5;;;0.78;0.24
+corsaire;Corsaire des sirènes;GOBELIN_BRIGAND;1.78;0.35;0.5;;;0.78;0.24
+goblin_rogue;Gobelin;GOBELIN_BRIGAND;1.1;0.22;0.31;;;0.48;0.15
+pillard;Pillard du désert;GOBELIN_BRIGAND;1.8;0.35;0.51;;;0.79;0.24
+pillard_fjord;Pillard du fjord;GOBELIN_BRIGAND;1.85;0.36;0.52;;;0.81;0.25
+boss_cristal;Lumenor, colosse de cristal;GOLEM;4.2;1.65;2.4;;;1.95;0.68
+boss_lave;Pyrrhos, cœur de magma;GOLEM;4.2;1.65;2.4;;;1.95;0.68
+boss_monts;Gorvak, golem-roi des forges;GOLEM;4.4;1.73;2.51;;;2.04;0.71
+boss_volcan;Ignaroth, gardien de braise;GOLEM;4.0;1.57;2.29;;;1.86;0.64
+echo_magma;Écho de la fournaise;GOLEM;2.6;1.02;1.49;;;1.21;0.42
+elementaire;Élémentaire de braise;GOLEM;2.4;0.94;1.37;;;1.11;0.39
+elementaire_magma;Élémentaire de magma;GOLEM;2.6;1.02;1.49;;;1.21;0.42
+gardien_volcan;Gardien du Volcan;GOLEM;4.6;1.81;2.63;;;2.14;0.74
+geant_roc;Géant des rocs;GOLEM;3.2;1.26;1.83;;;1.49;0.51
+golem_celeste;Golem céleste;GOLEM;2.9;1.14;1.66;;;1.35;0.47
+golem_cristal;Golem de cristal;GOLEM;2.8;1.1;1.6;;;1.3;0.45
+golem_fer;Golem de fer;GOLEM;2.8;1.1;1.6;;;1.3;0.45
+golem_mithral;Golem de mithral;GOLEM;2.6;1.02;1.49;;;1.21;0.42
+boss_jungle;Ssyrath, reine-serpent;HOMME_LEZARD;3.8;8.5;1.17;;7.0;1.85;0.62
+boss_sultan;Sultan Zahrak, roi des sables;HOMME_LEZARD;3.6;2.95;1.11;;2.4;1.75;0.59
+gardien_sable;Gardien du Sable Rouge;HOMME_LEZARD;3.1;2.54;0.95;;2.07;1.51;0.51
+guerrier_sable;Guerrier des sables;HOMME_LEZARD;2.0;1.64;0.62;;1.33;0.97;0.33
+lezard_marais;Chasseur des marais;HOMME_LEZARD;1.9;1.56;0.58;;1.27;0.93;0.31
+lezard_sauvage;Chasseur lézard sauvage;HOMME_LEZARD;1.85;1.52;0.57;;1.23;0.9;0.3
+lizard_spearman;Homme-lézard;HOMME_LEZARD;1.95;1.6;0.6;;1.3;0.95;0.32
+salamandre;Salamandre;HOMME_LEZARD;1.4;2.6;0.43;;0.93;0.68;0.23
+salamandre_geante;Salamandre géante;HOMME_LEZARD;1.9;5.0;0.58;;1.27;0.93;0.31
+bee;Frelon géant;INSECTE_VOLANT;0.5;0.9;0.3;1.2;;0.45;0.18
+frelon_dore;Frelon doré;INSECTE_VOLANT;0.5;0.9;0.3;1.2;;0.45;0.18
+moustique;Moustique géant;INSECTE_VOLANT;0.7;1.26;0.42;1.68;;0.63;0.25
+boss_marais;Mère Grisebrume, reine du marais;MAGE_ROBE;3.6;0.78;1.07;;;1.56;0.47
+cultiste;Cultiste de Malvorak;MAGE_ROBE;1.8;0.39;0.54;;;0.78;0.23
+cultiste_nyx;Cultiste de Nyx;MAGE_ROBE;1.8;0.39;0.54;;;0.78;0.23
+dark_mage;Nécromancien;MAGE_ROBE;1.85;0.4;0.55;;;0.8;0.24
+echo_maree;Écho de la marée;MAGE_ROBE;2.4;0.52;0.71;;;1.04;0.31
+gardien_astral;Gardien des Astres;MAGE_ROBE;3.0;0.65;0.89;;;1.3;0.39
+mage_cendre;Mage de cendre;MAGE_ROBE;1.82;0.39;0.54;;;0.79;0.24
+mage_givre;Mage du givre;MAGE_ROBE;1.85;0.4;0.55;;;0.8;0.24
+pretre_enfoui;Prêtre enfoui;MAGE_ROBE;1.8;0.39;0.54;;;0.78;0.23
+dummy;Mannequin d'entraînement;MANNEQUIN;1.8;0.4;0.7;;;;0.3
+momie_ancienne;Momie ancienne;MOMIE;1.95;0.38;0.52;;;0.87;0.26
+momie_archere;Momie archère;MOMIE;1.75;0.34;0.47;;;0.78;0.23
+eyeball;Œil errant;OEIL;0.9;0.9;0.9;;;0.6;0.9
+feu_brume;Feu follet de brume;OEIL;0.6;0.6;0.6;;;0.4;0.6
+oeil_prisme;Œil prismatique;OEIL;0.9;0.9;0.9;;;0.6;0.9
+oeil_vide;Œil du Vide;OEIL;1.0;1.0;1.0;;;0.67;1.0
+ogre_fer;Ogre des forges;OGRE;3.0;1.3;1.7;;;1.3;0.4
+ogre_glace;Ogre des glaces;OGRE;3.1;1.34;1.76;;;1.34;0.41
+boss_hurlevents;Skald, géant des vents;ORC;4.1;1.1;1.7;;;1.8;0.6
+boss_mines;Durgrim, roi des mines;ORC;3.0;0.8;1.24;;;1.32;0.44
+boss_orc_chief;Grakhul, Chef de guerre orc;ORC;3.4;0.91;1.41;;;1.49;0.5
+boss_plaines;Bralok, roi des brigands;ORC;3.3;0.89;1.37;;;1.45;0.48
+collecteur;Le Collecteur;ORC;2.56;0.69;1.06;;;1.12;0.37
+mineur_maudit;Mineur maudit;ORC;1.55;0.42;0.64;;;0.68;0.23
+orc_forge;Orc de la forge;ORC;2.1;0.56;0.87;;;0.92;0.31
+orc_warrior;Guerrier orc;ORC;2.05;0.55;0.85;;;0.9;0.3
+scorpion_mirage;Scorpion des mirages;SCORPION;0.8;2.2;1.1;;1.4;0.8;0.3
+serpent_jungle;Serpent de Sangvert;SERPENT;1.2;5.0;0.14;;0.9;;0.26
+serpent_mer;Serpent des mers;SERPENT;1.8;8.0;0.4;;1.35;;0.39
+serpent_sable;Serpent des sables;SERPENT;0.8;4.0;0.2;;0.6;;0.17
+serpent_temple;Serpent du temple;SERPENT;1.6;6.0;0.32;;1.2;;0.35
+snake;Vipère;SERPENT;0.6;2.0;0.1;;0.45;;0.13
+boss_archipel;Nérissa, reine des sirènes;SIRENE;4.0;6.0;1.0;;4.4;1.5;0.5
+sirene;Sirène de l'archipel;SIRENE;2.0;3.0;0.5;;2.2;0.75;0.25
+sirene_brume;Sirène des brumes;SIRENE;2.0;3.0;0.5;;2.2;0.75;0.25
+gelee_brume;Gelée corrompue;SLIME;0.8;1.0;1.0;;;;
+gelee_toxique;Gelée toxique;SLIME;0.9;1.12;1.12;;;;
+slime;Gelée verte;SLIME;0.8;1.0;1.0;;;;
+boss_aether;Séraphel, gardien des îles d'Aether;SPECTRE;4.0;0.92;1.44;10.0;;1.74;0.53
+boss_malvorak;Malvorak, Seigneur démon;SPECTRE;5.0;1.15;1.79;;;2.18;0.67
+boss_ombres;Vaelor le Déchu;SPECTRE;3.9;0.9;1.4;;;1.7;0.52
+boss_temple;L'Oracle enfoui;SPECTRE;4.0;0.92;1.44;;;1.74;0.53
+echo_brume;Écho de la Brume;SPECTRE;2.0;0.46;0.72;;;0.87;0.27
+echo_givre;Écho du givre;SPECTRE;2.0;0.46;0.72;;;0.87;0.27
+echo_ombre;Écho de l'Éclipse;SPECTRE;2.1;0.48;0.75;;;0.92;0.28
+gardien_ames;Gardien des Âmes;SPECTRE;3.1;0.72;1.11;;;1.35;0.41
+gardien_silence;Gardien du Silence;SPECTRE;2.83;0.65;1.02;;;1.23;0.38
+king_specter;Spectre du dernier roi;SPECTRE;1.98;0.46;0.71;;;0.86;0.26
+ombre_errante;Ombre errante;SPECTRE;1.85;0.43;0.66;;;0.81;0.25
+ombre_marais;Ombre du marais;SPECTRE;1.85;0.43;0.66;;;0.81;0.25
+ombre_sans_nom;Ombre du Sans-Nom;SPECTRE;2.4;0.55;0.86;;;1.05;0.32
+sans_visage;L'homme sans visage;SPECTRE;1.8;0.42;0.65;;;0.78;0.24
+boss_cote;Capitaine Morne, le noyé;SQUELETTE;3.6;0.7;0.96;;;1.6;0.46
+chevalier_dechu;Chevalier déchu;SQUELETTE;1.9;0.37;0.51;;;0.84;0.24
+garde_ossements;Garde d'ossements;SQUELETTE;1.82;0.35;0.49;;;0.81;0.23
+gardien_aether;Gardien d'Aether;SQUELETTE;1.85;0.36;0.49;;;0.82;0.24
+gardien_temple;Gardien du temple;SQUELETTE;1.8;0.35;0.48;;;0.8;0.23
+gardien_trone;Gardien du trône d'Aether;SQUELETTE;2.52;0.49;0.67;;;1.12;0.32
+pirate_noye;Pirate noyé;SQUELETTE;1.78;0.35;0.47;;;0.79;0.23
+revenant;Revenant noyé;SQUELETTE;1.8;0.35;0.48;;;0.8;0.23
+skeleton_archer;Squelette archer;SQUELETTE;1.78;0.35;0.47;;;0.79;0.23
+squelette_gele;Archer gelé;SQUELETTE;1.78;0.35;0.47;;;0.79;0.23
+harpie;Harpie des cols;VOLANT_HUMANOIDE;1.7;0.4;0.5;3.6;;0.75;0.22
+harpie_tempete;Harpie des tempêtes;VOLANT_HUMANOIDE;1.8;0.42;0.53;3.81;;0.79;0.23
+sylphe_celeste;Sylphe céleste;VOLANT_HUMANOIDE;1.7;0.4;0.5;3.6;;0.75;0.22
+sylphe_cristal;Sylphe de cristal;VOLANT_HUMANOIDE;1.7;0.4;0.5;3.6;;0.75;0.22
