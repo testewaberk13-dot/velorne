@@ -180,6 +180,8 @@ private:
 	void Die();
 	void RespawnHero();
 public:
+	/** Sortie de secours si le héros reste coincé dans le décor : retour au départ de Brumeval (menu). */
+	void ReturnToStart() { PlaceAtStart(); }
 	/** Carte du monde ouverte (touche N) : dessinée par le HUD. */
 	bool bMapOpen = false;
 	/** Journal de Brumeval (touche K ; J est le grappin). */

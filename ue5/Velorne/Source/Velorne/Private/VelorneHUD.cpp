@@ -1116,7 +1116,7 @@ void AVelorneHUD::ScreenSheet(AVelorneCharacter* H, float X, float Y, float W)
 	float Sy = By2 + 18.f * Ui;
 	const float Sx = Rx + 8.f * Ui, Sr = Rx - 12.f * Ui + Sw - 26.f * Ui;
 	Txt(TEXT("Statistiques secondaires"), Sx, Sy, Ivory, 1.2f, true); Sy += 36.f * Ui;
-	const float Lh = FMath::Min(26.f * Ui, (By2 + Bh2 - 16.f * Ui - Sy) / 9.f);
+	const float Lh = FMath::Min(26.f * Ui, (By2 + Bh2 - 16.f * Ui - Sy) / 12.f);
 	auto Line = [&](const TCHAR* Icon, const FString& Lab, const FString& Val)
 	{
 		Tex(Icon ? Icon : TEXT("ui_puce"), Sx, Sy - 1.f * Ui, 20.f * Ui, 20.f * Ui);
@@ -1132,6 +1132,9 @@ void AVelorneHUD::ScreenSheet(AVelorneCharacter* H, float X, float Y, float W)
 	Line(TEXT("res_end"), TEXT("Coût d'esquive"), FString::Printf(TEXT("−%.1f %%"), P.DodgeCostReduction() * 100.0));
 	Line(TEXT("slot_bouclier"), TEXT("Parade"), FString::Printf(TEXT("+%.1f %%"), P.ParryBonus() * 100.0));
 	Line(TEXT("icone_vent"), TEXT("Lévitation maximale"), FString::Printf(TEXT("%.0f"), P.MaxLevitation()));
+	Line(TEXT("res_pv"), TEXT("Régénération PV"), FString::Printf(TEXT("+%.1f /s"), Bn.RegenHp));
+	Line(TEXT("res_pm"), TEXT("Régénération PM"), FString::Printf(TEXT("+%.1f /s"), Bn.RegenMp));
+	Line(TEXT("slot_arme"), TEXT("Score d'équipement"), FString::Printf(TEXT("%.0f"), Bn.Def + Bn.Mdef + Bn.Hp * 0.1 + Bn.Mp * 0.1 + Bn.PhysPct * 2.0));
 	Line(TEXT("attr_intelligence"), TEXT("XP totale reçue"), HudThousands(P.TotalXp));
 	// compétences
 	const float Cx2 = Rx - 12.f * Ui + Sw + 12.f * Ui, Cw2 = X + W - Cx2;
@@ -1463,7 +1466,8 @@ void AVelorneHUD::ScreenQuests(AVelorneCharacter* H, float X, float Y, float W)
 
 void AVelorneHUD::ScreenSocial(AVelorneCharacter* H, float X, float Y, float W)
 {
-	Txt(TEXT("Social et échanges"), X, Y, HudGold, 1.5f, true);
+	Panel(X - 14.f * Ui, Y - 10.f * Ui, W + 28.f * Ui, ContentH - 6.f * Ui, 0.8f);
+	Txt(TEXT("Social et échanges"), X + 8.f * Ui, Y + 4.f * Ui, HudGold, 1.5f, true);
 	const TCHAR* Names[] = {TEXT("Groupe"), TEXT("Raid"), TEXT("Guilde"), TEXT("Chat"), TEXT("Échanges"), TEXT("Marchands"), TEXT("Compagnons")};
 	const TCHAR* Info[] = {
 		TEXT("Aucun groupe : le jeu n'a pas encore de serveur ni de joueurs en ligne. Ce panneau montrera les membres, leur vie et leur rôle."),
@@ -1758,8 +1762,9 @@ void AVelorneHUD::ScreenSettings(AVelorneCharacter* H, float X, float Y, float W
 
 void AVelorneHUD::ScreenMenu(AVelorneCharacter* H, float X, float Y, float W)
 {
-	Txt(TEXT("Menu"), X, Y, HudGold, 1.5f, true);
 	const float Bw = 360.f * Ui, Bh = 40.f * Ui;
+	Panel(X - 20.f * Ui, Y - 12.f * Ui, Bw + 40.f * Ui, 7.f * (Bh + 10.f * Ui) + 90.f * Ui, 0.85f);
+	Txt(TEXT("Menu"), X, Y, HudGold, 1.5f, true);
 	float Ry = Y + 50.f * Ui;
 	if (Button(H->GetHeroState().Kills == 0 && H->GetHeroState().Level() <= 1 ? TEXT("Jouer") : TEXT("Reprendre"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); return; }
 	Ry += Bh + 10.f * Ui;
@@ -1771,8 +1776,10 @@ void AVelorneHUD::ScreenMenu(AVelorneCharacter* H, float X, float Y, float W)
 	Ry += Bh + 10.f * Ui;
 	if (Button(TEXT("Commandes (clavier et manette)"), X, Ry, Bw, Bh)) { SettingsTab = 3; Screen = EScreen::Settings; return; }
 	Ry += Bh + 10.f * Ui;
+	if (Button(TEXT("Je suis coincé : retour au départ"), X, Ry, Bw, Bh)) { OpenScreen(H, Screen); H->ReturnToStart(); H->AddMessage(TEXT("Retour au départ de Brumeval"), 3.f); return; }
+	Ry += Bh + 10.f * Ui;
 	if (Button(TEXT("Quitter le jeu"), X, Ry, Bw, Bh)) { if (APlayerController* PC = GetOwningPlayerController()) PC->ConsoleCommand(TEXT("quit")); }
-	Txt(TEXT("Sélection de personnage : une seule sauvegarde pour l'instant (pas de comptes ni de serveur). Le personnage se crée au début d'une nouvelle partie."), X, Ry + Bh + 20.f * Ui, GoldDim, 0.9f);
+	Txt(TEXT("Une seule sauvegarde pour l'instant (pas de comptes ni de serveur). Le personnage se crée au début d'une nouvelle partie."), X + Bw + 60.f * Ui, Y + 50.f * Ui, GoldDim, 0.9f);
 }
 
 void AVelorneHUD::ScreenCreation(AVelorneCharacter* H, float X, float Y, float W)
