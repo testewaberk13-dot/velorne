@@ -67,7 +67,7 @@ private:
 	TSet<FString> MissingIcons;
 
 	// écrans plein cadre (lots 2 à 4)
-	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation, Craft, Map };
+	enum class EScreen : uint8 { None, Sheet, Inventory, Magic, Quests, Social, Settings, Menu, Creation, Craft, Map, Title };
 	void DrawScreens(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C);
 	void ScreenSheet(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenInventory(class AVelorneCharacter* H, class UVelorneCombatSubsystem* C, float X, float Y, float W);
@@ -76,6 +76,10 @@ private:
 	void ScreenSocial(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenSettings(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenMenu(class AVelorneCharacter* H, float X, float Y, float W);
+	/** Écran titre (menu principal) : décor peint en plans, animé dans le code, 9 entrées, confirmations. */
+	void ScreenTitle(class AVelorneCharacter* H, class APlayerController* PC);
+	/** Limite d'images par seconde et arrêt du dessin du monde pendant l'écran titre ; remis à l'état normal à la sortie. */
+	void UpdateTitleState(bool bWant);
 	void ScreenCreation(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenCraft(class AVelorneCharacter* H, float X, float Y, float W);
 	void ScreenMerchant(class AVelorneCharacter* H, float X, float Y, float W);
@@ -107,6 +111,12 @@ private:
 	float ModelYaw = 25.f, ModelZoom = 1.f, PrevMx = 0.f;
 	UPROPERTY() class UTextureRenderTarget2D* ModelRT = nullptr;
 	UPROPERTY() class ASceneCapture2D* ModelCap = nullptr;
+
+	// écran titre
+	bool bTitleShown = false, bFromTitle = false, bTitleHeld = false;
+	int32 TitleAfter = 0, TitleSel = 0, TitleConfirm = 0, TitleConfSel = 1, TitleAutoQ = 2;
+	float TitleStart = 0.f, TitleHlY = 367.f, TitleMx = 0.f, TitleMy = 0.f, TitleDtAvg = 0.016f, SavedMaxFps = 0.f, TitlePrevMx = -1.f, TitlePrevMy = -1.f;
+	bool bTitleAutoDone = false;
 
 	float PlayerFrameBottom = 0.f;
 	float Ui = 1.f;        // échelle générale (résolution × réglage)

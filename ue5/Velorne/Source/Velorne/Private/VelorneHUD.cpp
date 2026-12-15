@@ -26,6 +26,8 @@
 #include "Engine/SceneCapture2D.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/TextureRenderTarget2D.h"
+#include "Engine/GameViewportClient.h"
+#include "Misc/App.h"
 
 namespace
 {
@@ -704,7 +706,8 @@ bool AVelorneHUD::Button(const FString& Label, float X, float Y, float W, float 
 void AVelorneHUD::OpenScreen(AVelorneCharacter* H, EScreen S)
 {
 	APlayerController* PC = GetOwningPlayerController();
-	if (S == Screen) S = EScreen::None;   // même touche : fermeture
+	if (S == Screen) S = (bFromTitle && Screen != EScreen::Title) ? EScreen::Title : EScreen::None;   // même touche : fermeture (retour à l'écran titre si on en vient)
+	if (S == EScreen::None || S == EScreen::Title) bFromTitle = false;
 	Screen = S;
 	H->bUiOpen = S != EScreen::None;
 	if (PC)
@@ -733,6 +736,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 {
 	APlayerController* PC = GetOwningPlayerController();
 	if (!PC) return;
+	UpdateTitleState(Screen == EScreen::Title);
 	// la touche de carte (N) ouvre l'écran Carte, qui se ferme avec la même touche
 	if (H->bMapOpen) { H->bMapOpen = false; OpenScreen(H, EScreen::Map); }
 	// ouverture par les touches réglées dans Paramètres > Commandes (par défaut Échap, C, U, F3, K, F4, F10 ; manette : Options)
@@ -740,14 +744,19 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 	{
 		const int32 P = H->PendingScreen; H->PendingScreen = 0;
 		if (Screen != EScreen::None) OpenScreen(H, Screen);   // referme l'écran ouvert avant d'ouvrir celui demandé
-		if (P == 1) { CraftStation = H->PendingStation; CraftSel = 0; bCraftUpgrade = false; OpenScreen(H, EScreen::Craft); }
+		if (!bTitleShown && (P == 3 || P == 4))   // lancement du jeu : on arrive sur l'écran titre (la création du personnage suit « Jouer »)
+		{
+			bTitleShown = true; bTitleAutoDone = false; bFromTitle = false; TitleAfter = P; TitleSel = 0; TitleConfirm = 0; TitleHlY = 367.f; TitleStart = GetWorld()->GetRealTimeSeconds();
+			OpenScreen(H, EScreen::Title);
+		}
+		else if (P == 1) { CraftStation = H->PendingStation; CraftSel = 0; bCraftUpgrade = false; OpenScreen(H, EScreen::Craft); }
 		else if (P == 2) { SocialTab = 5; OpenScreen(H, EScreen::Social); }
 		else if (P == 3) { bCreaInit = false; OpenScreen(H, EScreen::Creation); }
 		else if (P == 4) OpenScreen(H, EScreen::Menu);   // lancement du jeu : on arrive sur le menu
 	}
 	const bool bCapturing = !RemapId.IsEmpty();
 	const bool bForcedCreation = Screen == EScreen::Creation && !H->bCreated;   // la création initiale ne se ferme pas avant d'être terminée
-	if (!bCapturing && !bForcedCreation && Screen != EScreen::Creation)
+	if (!bCapturing && !bForcedCreation && Screen != EScreen::Creation && Screen != EScreen::Title)
 	{
 		struct FKeyScreen { const char* Id; EScreen S; };
 		static const FKeyScreen Keys[] = {{"ecran_menu", EScreen::Menu}, {"ecran_perso", EScreen::Sheet}, {"ecran_sac", EScreen::Inventory}, {"ecran_magie", EScreen::Magic},
@@ -759,6 +768,12 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 	if (Screen == EScreen::None)
 	{
 		if (ModelCap) { ModelCap->Destroy(); ModelCap = nullptr; }
+		return;
+	}
+	if (Screen == EScreen::Title)   // écran titre : plein cadre, sans barres ni onglets
+	{
+		if (ModelCap) { ModelCap->Destroy(); ModelCap = nullptr; }
+		ScreenTitle(H, PC);
 		return;
 	}
 	// onglets au clavier/manette
@@ -1780,6 +1795,323 @@ void AVelorneHUD::ScreenMenu(AVelorneCharacter* H, float X, float Y, float W)
 	Ry += Bh + 10.f * Ui;
 	if (Button(TEXT("Quitter le jeu"), X, Ry, Bw, Bh)) { if (APlayerController* PC = GetOwningPlayerController()) PC->ConsoleCommand(TEXT("quit")); }
 	Txt(TEXT("Une seule sauvegarde pour l'instant (pas de comptes ni de serveur). Le personnage se crée au début d'une nouvelle partie."), X + Bw + 60.f * Ui, Y + 50.f * Ui, GoldDim, 0.9f);
+}
+
+// ─────────────────────────── Écran titre (menu principal) ───────────────────────────
+// Décor peint en plans (fond, premier plan, feuillage) dessinés avec un léger décalage de profondeur ; tout le mouvement est calculé
+// dans le code à partir de l'horloge (sans état à mettre à jour) : brume, rais, cascades, oiseaux, poussière, feuilles, lanterne.
+// Coordonnées de référence : l'image de la maquette (1672 × 941), adaptée à l'écran en « remplissage ».
+
+namespace
+{
+	TAutoConsoleVariable<int32> CVarMenuQuality(TEXT("velorne.MenuQualite"), -1, TEXT("Qualité de l'écran titre : -1 automatique, 0 basse, 1 moyenne, 2 haute."));
+	TAutoConsoleVariable<float> CVarMenuFps(TEXT("velorne.MenuFpsMax"), 60.f, TEXT("Images par seconde maximum pendant l'écran titre (0 = sans limite)."));
+	TAutoConsoleVariable<int32> CVarMenuNoWorld(TEXT("velorne.MenuSansMonde"), 1, TEXT("1 : le monde 3D n'est pas dessiné derrière l'écran titre (économie de calcul)."));
+}
+
+static float TiHash(int32 N)
+{
+	uint32 X = static_cast<uint32>(N) * 747796405u + 2891336453u;
+	X = ((X >> ((X >> 28u) + 4u)) ^ X) * 277803737u;
+	X = (X >> 22u) ^ X;
+	return static_cast<float>(X & 0xFFFFFFu) / 16777216.f;
+}
+
+static float TiFrac(float V) { return V - FMath::FloorToFloat(V); }
+
+void AVelorneHUD::UpdateTitleState(bool bWant)
+{
+	if (bWant == bTitleHeld) return;
+	bTitleHeld = bWant;
+	if (UWorld* W = GetWorld())
+		if (UGameViewportClient* VC = W->GetGameViewport())
+			VC->bDisableWorldRendering = bWant && CVarMenuNoWorld.GetValueOnGameThread() != 0;
+	if (IConsoleVariable* Cv = IConsoleManager::Get().FindConsoleVariable(TEXT("t.MaxFPS")))
+	{
+		if (bWant)
+		{
+			SavedMaxFps = Cv->GetFloat();
+			const float F = CVarMenuFps.GetValueOnGameThread();
+			if (F > 0.f) Cv->Set(F, ECVF_SetByCode);
+		}
+		else Cv->Set(SavedMaxFps, ECVF_SetByCode);
+	}
+}
+
+void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
+{
+	static const float RowY[9] = {367.f, 423.5f, 475.5f, 527.f, 578.5f, 630.f, 680.5f, 730.5f, 782.f};
+	static const TCHAR* RowName[9] = {TEXT("JOUER"), TEXT("CONTINUER"), TEXT("CHARGER UNE SAUVEGARDE"), TEXT("NOUVELLE PARTIE"), TEXT("PERSONNAGE"), TEXT("INVENTAIRE"), TEXT("COMMANDES"), TEXT("PARAMÈTRES"), TEXT("QUITTER LE JEU")};
+	static const TCHAR* RowIco[9] = {TEXT("titre_ico_jouer"), TEXT("titre_ico_continuer"), TEXT("titre_ico_charger"), TEXT("titre_ico_nouvelle"), TEXT("titre_ico_personnage"),
+		TEXT("titre_ico_inventaire"), TEXT("titre_ico_commandes"), TEXT("titre_ico_parametres"), TEXT("titre_ico_quitter")};
+	constexpr float RefW = 1672.f, RefH = 941.f, OrgX = 735.7f, OrgY = 489.3f;
+
+	const float Cw = Canvas->ClipX, Ch = Canvas->ClipY;
+	const float RealT = GetWorld()->GetRealTimeSeconds();
+	const float Dt = FMath::Clamp(FApp::GetDeltaTime(), 0.001f, 0.1f);
+	const float T = FMath::Max(0.f, RealT - TitleStart);
+	PC->GetMousePosition(Mx, My);
+	bClick = PC->WasInputKeyJustPressed(EKeys::LeftMouseButton);
+	const bool bEnter = PC->WasInputKeyJustPressed(EKeys::Enter) || PC->WasInputKeyJustPressed(EKeys::SpaceBar) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Bottom);
+	const bool bBack = PC->WasInputKeyJustPressed(EKeys::Escape) || PC->WasInputKeyJustPressed(EKeys::Gamepad_FaceButton_Right);
+	const bool bUp = PC->WasInputKeyJustPressed(EKeys::Up) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Up) || PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftStick_Up);
+	const bool bDown = PC->WasInputKeyJustPressed(EKeys::Down) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Down) || PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftStick_Down);
+	const bool bLeft = PC->WasInputKeyJustPressed(EKeys::Left) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Left) || PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftStick_Left);
+	const bool bRight = PC->WasInputKeyJustPressed(EKeys::Right) || PC->WasInputKeyJustPressed(EKeys::Gamepad_DPad_Right) || PC->WasInputKeyJustPressed(EKeys::Gamepad_LeftStick_Right);
+
+	// qualité : réglage manuel, sinon choisie une fois d'après la fluidité mesurée pendant les premières secondes
+	TitleDtAvg += (Dt - TitleDtAvg) * FMath::Min(1.f, Dt * 1.5f);
+	if (!bTitleAutoDone && T > 4.f) { bTitleAutoDone = true; const float Fps = 1.f / FMath::Max(0.001f, TitleDtAvg); TitleAutoQ = Fps < 24.f ? 0 : (Fps < 40.f ? 1 : 2); }
+	const int32 Cv = CVarMenuQuality.GetValueOnGameThread();
+	const int32 Q = Cv >= 0 ? FMath::Clamp(Cv, 0, 2) : TitleAutoQ;
+
+	// caméra : dérive lente, approche d'ouverture, décalage léger selon la souris
+	const float Sc = FMath::Max(Cw / RefW, Ch / RefH);
+	const float Ox = (Cw - RefW * Sc) * 0.5f, Oy = (Ch - RefH * Sc) * 0.5f;
+	TitleMx += (FMath::Clamp((Mx / Cw - 0.5f) * 2.f, -1.f, 1.f) - TitleMx) * FMath::Min(1.f, Dt * 2.f);
+	TitleMy += (FMath::Clamp((My / Ch - 0.5f) * 2.f, -1.f, 1.f) - TitleMy) * FMath::Min(1.f, Dt * 2.f);
+	const float Intro = FMath::Max(0.f, 1.f - T / 6.f), Ease = Intro * Intro * (3.f - 2.f * Intro);
+	const float Dx = FMath::Sin(T * 0.045f) + TitleMx, Dy = FMath::Sin(T * 0.031f + 1.f) * 0.5f + TitleMy * 0.6f;
+	const float Zb = 1.045f + Ease * 0.06f + FMath::Sin(T * 0.02f) * 0.008f;
+	struct FLayer { float Z, Px, Py; };
+	const FLayer Lb{Zb, -Dx * 7.f, -Dy * 4.f}, Lf{Zb + 0.012f, -Dx * 17.f, -Dy * 9.f}, Ld{Zb, -Dx * 13.f, -Dy * 7.f}, Ll{Zb, -Dx * 20.f, -Dy * 10.f};
+	auto P = [&](float X, float Y, const FLayer& L) { return FVector2D(Ox + ((X - OrgX) * L.Z + OrgX + L.Px) * Sc, Oy + ((Y - OrgY) * L.Z + OrgY + L.Py) * Sc); };
+	auto Img = [&](const TCHAR* Name, float X, float Y, float W, float Hh, const FLayer& L, const FLinearColor& Col, EBlendMode Bl, float Rot = 0.f, FVector2D Piv = FVector2D(0.5f, 0.5f))
+	{
+		UTexture2D* Tex2 = Icon(Name);
+		if (!Tex2) return;
+		const FVector2D A = P(X, Y, L), B = P(X + W, Y + Hh, L);
+		DrawTexture(Tex2, A.X, A.Y, B.X - A.X, B.Y - A.Y, 0.f, 0.f, 1.f, 1.f, Col, Bl, 1.f, false, Rot, Piv);
+	};
+	auto Glow = [&](float X, float Y, float Rx, float Ry, const FLayer& L, const FLinearColor& Col) { Img(TEXT("ui_halo"), X - Rx, Y - Ry, Rx * 2.f, Ry * 2.f, L, Col, BLEND_Additive); };
+
+	// ── décor ──
+	DrawRect(FLinearColor::Black, 0.f, 0.f, Cw, Ch);
+	Img(TEXT("titre_fond"), 0.f, 0.f, RefW, RefH, Lb, FLinearColor::White, BLEND_Translucent);
+	// soleil : lueur et rais qui tournent lentement
+	Glow(722.f, 330.f, 280.f, 280.f, Lb, FLinearColor(1.f, 0.78f, 0.45f, 0.40f + 0.18f * FMath::Sin(T * 0.9f)));
+	if (Q >= 1)
+	{
+		Img(TEXT("titre_rais"), 722.f - 750.f, 330.f - 750.f, 1500.f, 1500.f, Lb, FLinearColor(1.f, 1.f, 1.f, 0.55f), BLEND_Additive, T * 1.6f);
+		if (Q >= 2) Img(TEXT("titre_rais"), 722.f - 650.f, 330.f - 650.f, 1300.f, 1300.f, Lb, FLinearColor(1.f, 1.f, 1.f, 0.35f), BLEND_Additive, -T * 1.2f + 40.f);
+	}
+	// brume qui glisse dans les vallées
+	if (Q >= 1)
+	{
+		struct FFog { float Top, Ht, Dur, Delay, Left; };
+		static const FFog Fogs[5] = {{440.f, 120.f, 52.f, 0.f, 330.f}, {520.f, 110.f, 66.f, -22.f, 330.f}, {600.f, 150.f, 58.f, -40.f, 330.f}, {700.f, 140.f, 74.f, -12.f, 420.f}, {360.f, 90.f, 80.f, -55.f, 520.f}};
+		const int32 NF = Q >= 2 ? 5 : 3;
+		for (int32 i = 0; i < NF; ++i)
+		{
+			const FFog& F = Fogs[i];
+			const float U = TiFrac((T + F.Delay) / F.Dur), En = U < 0.18f ? U / 0.18f : (U > 0.82f ? (1.f - U) / 0.18f : 1.f);
+			const float Hy = F.Ht * (0.9f + 0.2f * U);
+			Img(TEXT("ui_halo"), F.Left + (-0.14f + 0.32f * U) * 1300.f, F.Top + F.Ht * 0.5f - Hy * 0.5f, 1300.f, Hy, Lb, FLinearColor(0.84f, 0.89f, 0.96f, 0.42f * En), BLEND_Additive);
+		}
+	}
+	// cascades : filets d'eau qui défilent + embruns
+	{
+		struct FFall { float X, Y, W, Hh, Sp, A, Sx, Sy, Sw; };
+		static const FFall Falls[5] = {{1146.f, 444.f, 76.f, 96.f, 120.f, 0.55f, 1184.f, 540.f, 60.f}, {1153.f, 452.f, 22.f, 80.f, 95.f, 0.35f, 0.f, 0.f, 0.f}, {975.f, 546.f, 28.f, 72.f, 100.f, 0.5f, 989.f, 618.f, 32.f},
+			{868.f, 764.f, 80.f, 88.f, 110.f, 0.5f, 905.f, 852.f, 58.f}, {930.f, 736.f, 15.f, 40.f, 80.f, 0.4f, 0.f, 0.f, 0.f}};
+		UTexture2D* Streak = Icon(TEXT("titre_chute"));
+		for (int32 i = 0; i < 5; ++i)
+		{
+			const FFall& F = Falls[i];
+			if (Streak)
+			{
+				const FVector2D A = P(F.X, F.Y, Lb), B = P(F.X + F.W, F.Y + F.Hh, Lb);
+				DrawTexture(Streak, A.X, A.Y, B.X - A.X, B.Y - A.Y, 0.f, TiFrac(T * F.Sp / 256.f), F.W / 32.f, F.Hh / 256.f, FLinearColor(1.f, 1.f, 1.f, F.A), BLEND_Additive);
+			}
+			if (Q >= 1 && F.Sw > 0.f)
+			{
+				const int32 NM = Q >= 2 ? 9 : 4;
+				for (int32 k = 0; k < NM; ++k)
+				{
+					const float U = TiFrac(T / (1.6f + 1.4f * TiHash(i * 31 + k)) + TiHash(i * 17 + k * 5)), R0 = 6.f + 22.f * U;
+					Glow(F.Sx + (TiHash(i * 13 + k * 3) - 0.5f) * F.Sw, F.Sy - U * 26.f, R0, R0, Lb, FLinearColor(0.9f, 0.95f, 1.f, 0.20f * FMath::Sin(PI * U)));
+				}
+			}
+		}
+	}
+	// faisceau de la cité : pulsation et étincelles
+	{
+		const float Pu = 0.55f + 0.45f * (0.5f + 0.5f * FMath::Sin(T * 0.87f));
+		Glow(1243.f, 140.f, 75.f, 220.f, Lb, FLinearColor(0.43f, 0.69f, 1.f, 0.55f * Pu));
+		Img(TEXT("ui_halo"), 1225.f, -40.f, 36.f, 360.f, Lb, FLinearColor(0.68f, 0.86f, 1.f, 0.85f * Pu), BLEND_Additive);
+		Glow(1247.f, 295.f, 40.f, 50.f, Lb, FLinearColor(0.6f, 0.82f, 1.f, 0.9f * (0.55f + 0.45f * FMath::Sin(T * 2.6f))));
+		const int32 NS = Q >= 2 ? 14 : (Q >= 1 ? 6 : 0);
+		for (int32 k = 0; k < NS; ++k)
+		{
+			const float U = TiFrac(T / (2.4f + 1.8f * TiHash(k * 7 + 1)) + TiHash(k * 3));
+			Glow(1243.f + (TiHash(k * 11) - 0.5f) * 12.f + FMath::Sin(T * 2.f + k) * 3.f, 300.f - U * (70.f + 90.f * TiHash(k * 5 + 2)), 7.f, 7.f, Lb, FLinearColor(0.75f, 0.9f, 1.f, 0.8f * FMath::Sin(PI * U)));
+		}
+	}
+	// oiseaux : trois volées qui traversent le ciel, ailes qui battent
+	{
+		const int32 NFl = Q >= 2 ? 3 : (Q >= 1 ? 2 : 1);
+		for (int32 f = 0; f < NFl; ++f)
+		{
+			const float Dir = (f % 2 == 0) ? 1.f : -1.f, Ph = TiFrac(T / (34.f + 9.f * f) + TiHash(f * 7)), X0 = Dir > 0.f ? 480.f : 1700.f, By = 90.f + TiHash(f * 3 + 1) * 170.f;
+			const int32 NB = 3 + f % 3;
+			for (int32 b = 0; b < NB; ++b)
+			{
+				const float Sz = 0.6f + 0.5f * TiHash(f * 5 + b), Bx = X0 + Dir * Ph * 1250.f - Dir * b * (26.f + 8.f * TiHash(b + f * 11)) * Sz, Byy = By + b * 6.f * Sz + FMath::Sin(T * 0.6f + b) * 3.f;
+				const float Flap = FMath::Sin(T * 7.f + b * 1.3f + f), W = 11.f * Sz, Hw = Flap * 5.f * Sz;
+				const FVector2D L0 = P(Bx - W, Byy - Hw, Lb), C0 = P(Bx, Byy + 1.5f * Sz, Lb), R0 = P(Bx + W, Byy - Hw, Lb);
+				const FLinearColor Col(0.10f, 0.12f, 0.17f, 0.9f);
+				DrawLine(L0.X, L0.Y, C0.X, C0.Y, Col, FMath::Max(1.f, 1.7f * Sc));
+				DrawLine(C0.X, C0.Y, R0.X, R0.Y, Col, FMath::Max(1.f, 1.7f * Sc));
+			}
+		}
+	}
+	// premier plan : rochers, clôture, lanterne (plus décalé que le fond : profondeur) ; la lanterne vacille
+	Img(TEXT("titre_avant"), 950.f, 300.f, 722.f, 641.f, Lf, FLinearColor::White, BLEND_Translucent);
+	{
+		const float Fl = FMath::Clamp(0.78f + 0.14f * FMath::Sin(T * 5.9f) * FMath::Sin(T * 2.4f) + (TiHash(static_cast<int32>(T * 30.f)) - 0.5f) * 0.07f, 0.f, 1.f);
+		Glow(1470.f, 535.f, 85.f, 95.f, Lf, FLinearColor(1.f, 0.69f, 0.27f, 0.75f * Fl));
+		Glow(1470.f, 540.f, 170.f, 160.f, Lf, FLinearColor(1.f, 0.63f, 0.24f, 0.20f * Fl));
+		if (Q >= 1)
+			for (int32 k = 0; k < 3; ++k)
+			{
+				const float A = T * (1.8f + 2.4f * TiHash(k)) + k * 2.1f, Rr = 18.f + 16.f * TiHash(k + 9);
+				Glow(1468.f + FMath::Cos(A) * Rr, 530.f + FMath::Sin(A * 1.7f) * Rr * 0.6f, 4.f, 4.f, Lf, FLinearColor(1.f, 0.9f, 0.7f, 0.9f));
+			}
+	}
+	// feuillage du haut : balancement dans le vent ; logo : lueur des cristaux et reflet doré qui respire
+	{
+		const float Sway = 0.45f * FMath::Sin(T * 0.7f) + 0.25f * FMath::Sin(T * 1.9f + 1.f);
+		Img(TEXT("titre_canopee"), 100.f, 0.f, 900.f, 152.f, Lb, FLinearColor::White, BLEND_Translucent, Sway, FVector2D(0.f, 0.4f));
+		Glow(323.f, 110.f, 40.f, 48.f, Lb, FLinearColor(0.63f, 0.84f, 1.f, 0.30f + 0.55f * (0.5f + 0.5f * FMath::Sin(T * 2.2f))));
+		Glow(325.f, 247.f, 25.f, 25.f, Lb, FLinearColor(0.63f, 0.84f, 1.f, 0.25f + 0.55f * (0.5f + 0.5f * FMath::Sin(T * 2.2f + 1.5f))));
+		Img(TEXT("titre_logo"), 50.f, 20.f, 535.f, 285.f, Lb, FLinearColor(1.f, 0.85f, 0.55f, 0.10f + 0.12f * FMath::Sin(T * 0.8f + 0.5f)), BLEND_Additive);
+	}
+	// poussière dorée, feuilles qui tombent
+	{
+		const int32 ND = Q >= 2 ? 60 : (Q >= 1 ? 28 : 10);
+		for (int32 k = 0; k < ND; ++k)
+		{
+			const float Sp = 3.f + 12.f * TiHash(k * 5 + 2), Xp = TiFrac(T * Sp / 1700.f + TiHash(k)) * 1700.f - 10.f, Yp = 300.f + TiHash(k * 9 + 4) * 640.f - Xp * 0.02f;
+			const float Boost = FMath::Max(0.f, 1.f - FMath::Sqrt(FMath::Square(Xp - 722.f) + FMath::Square(Yp - 330.f)) / 700.f);
+			const float Tw = 0.5f + 0.5f * FMath::Sin(T * (1.f + 2.f * TiHash(k * 3)) + k), Rr = 2.f + 5.f * TiHash(k * 7 + 3);
+			Glow(Xp + FMath::Sin(T * 0.7f + k) * 6.f, Yp, Rr, Rr, Ld, FLinearColor(1.f, 0.89f, 0.63f, (0.15f + 0.5f * TiHash(k * 2 + 6)) * Tw * (0.4f + Boost)));
+		}
+		const int32 NL = Q >= 2 ? 14 : (Q >= 1 ? 7 : 0);
+		for (int32 k = 0; k < NL; ++k)
+		{
+			const float Per = 18.f + 27.f * TiHash(k * 4 + 1), U = TiFrac(T / Per + TiHash(k * 6 + 2));
+			const FVector2D Pt = P(120.f + TiHash(k * 8) * 850.f - U * 150.f + FMath::Sin(T * 1.8f + k) * 18.f, 30.f + U * 930.f, Ll);
+			const FLinearColor Col = TiHash(k * 2 + 5) < 0.65f ? FLinearColor(0.23f, 0.31f, 0.14f, 0.95f) : FLinearColor(0.67f, 0.50f, 0.20f, 0.95f);
+			Diamond(Pt.X, Pt.Y, (2.f + 2.5f * TiHash(k + 3)) * Sc * (0.6f + 0.4f * FMath::Abs(FMath::Sin(T * 2.f + k))), Col);
+		}
+	}
+
+	// ── menu : panneau peint dans le fond, entrées dessinées ici ──
+	const bool bSave = H->HasSave();
+	auto Enabled = [&](int32 i) { return (i != 1 && i != 2) || bSave; };
+	const FLinearColor Gold(0.91f, 0.78f, 0.45f, 1.f);
+	UFont* Ft = LoadFont(TEXT("Cinzel-SemiBold.ttf"), 16);
+	if (!Ft) Ft = GEngine->GetMediumFont();
+	const float TextSc = 1.2f * Sc;
+	const bool bMoved = FMath::Abs(Mx - TitlePrevMx) > 1.f || FMath::Abs(My - TitlePrevMy) > 1.f;
+	TitlePrevMx = Mx; TitlePrevMy = My;
+	int32 Hover = -1;
+	if (T > 1.4f && TitleConfirm == 0)
+		for (int32 i = 0; i < 9; ++i)
+		{
+			const FVector2D A = P(84.f, RowY[i] - 25.5f, Lb), B = P(444.f, RowY[i] + 25.5f, Lb);
+			if (Mx >= A.X && Mx <= B.X && My >= A.Y && My <= B.Y && Enabled(i)) Hover = i;
+		}
+	if (TitleConfirm == 0)
+	{
+		if (Hover >= 0 && bMoved) TitleSel = Hover;
+		auto Step = [&](int32 Dir) { for (int32 n = 0; n < 9; ++n) { TitleSel = (TitleSel + Dir + 9) % 9; if (Enabled(TitleSel)) break; } };
+		if (bDown) Step(1);
+		if (bUp) Step(-1);
+		if (!Enabled(TitleSel)) Step(1);
+	}
+	TitleHlY += (RowY[TitleSel] - TitleHlY) * FMath::Min(1.f, Dt * 14.f);
+	{
+		const float Hy = TitleHlY, Sh = TiFrac(T / 2.6f);
+		const float Al = FMath::Clamp((T - 1.4f) / 0.5f, 0.f, 1.f);
+		Glow(264.f, Hy, 215.f, 46.f, Lb, FLinearColor(1.f, 0.78f, 0.40f, 0.42f * Al));
+		Img(TEXT("ui_halo"), 84.f + Sh * 360.f - 45.f, Hy - 24.f, 90.f, 48.f, Lb, FLinearColor(1.f, 0.9f, 0.6f, 0.30f * Al * FMath::Sin(PI * Sh)), BLEND_Additive);
+		const FVector2D A = P(84.f, Hy - 26.f, Lb), B = P(444.f, Hy + 26.f, Lb);
+		const float Th = FMath::Max(1.f, 1.4f * Sc);
+		DrawRect(FLinearColor(Gold.R, Gold.G, Gold.B, 0.95f * Al), A.X, A.Y, B.X - A.X, Th);
+		DrawRect(FLinearColor(Gold.R, Gold.G, Gold.B, 0.55f * Al), A.X, B.Y - Th, B.X - A.X, Th);
+		DrawRect(FLinearColor(Gold.R, Gold.G, Gold.B, Al), A.X, A.Y + 4.f * Sc, 3.f * Sc, B.Y - A.Y - 8.f * Sc);
+		Diamond(B.X, (A.Y + B.Y) * 0.5f, 9.f * Sc, FLinearColor(Gold.R, Gold.G, Gold.B, Al));
+		Diamond(B.X, (A.Y + B.Y) * 0.5f, 5.5f * Sc, FLinearColor(0.06f, 0.05f, 0.03f, Al));
+	}
+	int32 Act = -1;
+	for (int32 i = 0; i < 9; ++i)
+	{
+		const float Al = FMath::Clamp((T - 1.6f - i * 0.08f) / 0.5f, 0.f, 1.f), Off = (1.f - Al) * -28.f;
+		const bool bOn = Enabled(i), bSel = TitleSel == i && bOn;
+		const float Dim = bOn ? 1.f : 0.38f;
+		if (bSel) Glow(104.f, RowY[i], 38.f, 38.f, Lb, FLinearColor(1.f, 0.82f, 0.45f, 0.55f * Al));
+		Img(RowIco[i], 66.f + Off, RowY[i] - 27.f, 74.f, 54.f, Lb, FLinearColor(1.f, 1.f, 1.f, Al * Dim * (bSel ? 1.f : 0.85f)), BLEND_Translucent);
+		float Tw = 0.f, Thh = 0.f;
+		GetTextSize(RowName[i], Tw, Thh, Ft, TextSc);
+		const FVector2D Pt = P(174.f + Off, RowY[i], Lb);
+		const FLinearColor Col = bSel ? FLinearColor(1.f, 0.93f, 0.76f, Al) : FLinearColor(0.90f, 0.86f, 0.76f, Al * Dim);
+		DrawText(RowName[i], FLinearColor(0.f, 0.f, 0.f, 0.8f * Al), Pt.X + 1.f, Pt.Y - Thh * 0.5f + 1.f, Ft, TextSc);
+		DrawText(RowName[i], Col, Pt.X, Pt.Y - Thh * 0.5f, Ft, TextSc);
+		if (TitleConfirm == 0 && T > 1.4f && Hover == i && bClick) { TitleSel = i; Act = i; }
+	}
+	if (TitleConfirm == 0 && bEnter && T > 1.4f && Enabled(TitleSel)) Act = TitleSel;
+
+	// ── lumière d'ambiance, vignette ──
+	Fill(0.f, 0.f, Cw, Ch, FLinearColor(1.f, 0.67f, 0.31f, 0.05f + 0.03f * FMath::Sin(T * 0.45f)), FLinearColor(0.24f, 0.35f, 0.63f, 0.06f));
+	Tex(TEXT("ui_vignette"), 0.f, 0.f, Cw, Ch, FLinearColor(1.f, 1.f, 1.f, 0.75f));
+	const float HintAl = FMath::Clamp((T - 3.f) / 1.f, 0.f, 1.f) * 0.8f;
+	{
+		const FString Hint = TEXT("Souris, flèches ou croix directionnelle pour choisir  ·  Entrée, clic ou A pour valider");
+		Txt(Hint, (Cw - TextW(Hint, 0.9f)) * 0.5f, Ch - 34.f * Ui, FLinearColor(0.93f, 0.9f, 0.82f, HintAl), 0.9f);
+	}
+
+	// ── confirmations : nouvelle partie, quitter ──
+	if (TitleConfirm != 0)
+	{
+		DrawRect(FLinearColor(0.f, 0.f, 0.02f, 0.62f), 0.f, 0.f, Cw, Ch);
+		const float Bw = 600.f * Ui, Bh = 250.f * Ui, Bx = (Cw - Bw) * 0.5f, By = (Ch - Bh) * 0.5f;
+		Panel(Bx, By, Bw, Bh, 0.97f);
+		const FString Head = TitleConfirm == 1 ? TEXT("Commencer une nouvelle partie ?") : TEXT("Quitter Vélorne ?");
+		const FString Sub = TitleConfirm == 1 ? TEXT("La partie sauvegardée sera remplacée.") : TEXT("La partie est sauvegardée automatiquement toutes les 15 secondes.");
+		Txt(Head, Bx + (Bw - TextW(Head, 1.5f, true)) * 0.5f, By + 38.f * Ui, HudGold, 1.5f, true);
+		Txt(Sub, Bx + (Bw - TextW(Sub, 1.f)) * 0.5f, By + 96.f * Ui, Mist, 1.f);
+		const float Bww = 220.f * Ui, Bhh = 46.f * Ui, Byy = By + Bh - Bhh - 36.f * Ui;
+		const bool bYes = Button(TEXT("Confirmer"), Bx + Bw * 0.5f - Bww - 16.f * Ui, Byy, Bww, Bhh, TitleConfSel == 0);
+		const bool bNo = Button(TEXT("Annuler"), Bx + Bw * 0.5f + 16.f * Ui, Byy, Bww, Bhh, TitleConfSel == 1);
+		if (bLeft || bRight || bUp || bDown) TitleConfSel = 1 - TitleConfSel;
+		bool bOk = bYes || (bEnter && TitleConfSel == 0);
+		if (bNo || bBack || (bEnter && TitleConfSel == 1)) { TitleConfirm = 0; bOk = false; }
+		if (bOk)
+		{
+			const int32 Which = TitleConfirm; TitleConfirm = 0;
+			if (Which == 1) { bFromTitle = false; OpenScreen(H, EScreen::Title); TitleAfter = 0; H->NewGame(); return; }
+			if (Which == 2) { PC->ConsoleCommand(TEXT("quit")); return; }
+		}
+	}
+	else if (Act >= 0)
+	{
+		switch (Act)
+		{
+		case 0: { const bool bCrea = TitleAfter == 3; TitleAfter = 0; bFromTitle = false; OpenScreen(H, EScreen::Title); if (bCrea) H->PendingScreen = 3; return; }
+		case 1: case 2: { TitleAfter = 0; bFromTitle = false; OpenScreen(H, EScreen::Title); H->LoadGame(); return; }
+		case 3: if (bSave) { TitleConfirm = 1; TitleConfSel = 1; } else { TitleAfter = 0; bFromTitle = false; OpenScreen(H, EScreen::Title); H->NewGame(); return; } break;
+		case 4: bFromTitle = true; OpenScreen(H, EScreen::Sheet); return;
+		case 5: bFromTitle = true; OpenScreen(H, EScreen::Inventory); return;
+		case 6: bFromTitle = true; SettingsTab = 3; OpenScreen(H, EScreen::Settings); return;
+		case 7: bFromTitle = true; SettingsTab = 0; OpenScreen(H, EScreen::Settings); return;
+		default: TitleConfirm = 2; TitleConfSel = 1; break;
+		}
+	}
+
+	// ── ouverture : fondu depuis le noir ──
+	const float Black = FMath::Clamp(1.f - (T - 0.6f) / 2.4f, 0.f, 1.f);
+	if (Black > 0.f) DrawRect(FLinearColor(0.f, 0.f, 0.f, Black), 0.f, 0.f, Cw, Ch);
 }
 
 void AVelorneHUD::ScreenCreation(AVelorneCharacter* H, float X, float Y, float W)

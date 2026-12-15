@@ -1133,6 +1133,7 @@ void AVelorneCharacter::ShowNyxDecision()
 // ---------------------------------------------------------------- sauvegarde (SaveSystem Godot, format vel_td_save_v1)
 
 FString AVelorneCharacter::SavePath() const { return FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("velorne_sauvegarde.json")); }
+bool AVelorneCharacter::HasSave() const { return IFileManager::Get().FileExists(*SavePath()); }
 
 bool AVelorneCharacter::SaveGame()
 {
