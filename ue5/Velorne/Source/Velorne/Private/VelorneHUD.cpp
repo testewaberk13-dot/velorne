@@ -2050,20 +2050,24 @@ void AVelorneHUD::ScreenTitle(AVelorneCharacter* H, APlayerController* PC)
 		Diamond(B.X, (A.Y + B.Y) * 0.5f, 9.f * Sc, FLinearColor(Gold.R, Gold.G, Gold.B, Al));
 		Diamond(B.X, (A.Y + B.Y) * 0.5f, 5.5f * Sc, FLinearColor(0.06f, 0.05f, 0.03f, Al));
 	}
+	// Colonne d'icônes : toutes centrées sur le même axe (x = 130 de l'image de référence), chaque pictogramme centré sur sa ligne.
+	// Le texte commence à x = 174. Les images d'icônes sont des canevas 74 × 54 dont le pictogramme est centré.
+	const float IcoCx = 130.f;
 	int32 Act = -1;
 	for (int32 i = 0; i < 9; ++i)
 	{
 		const float Al = FMath::Clamp((T - 1.6f - i * 0.08f) / 0.5f, 0.f, 1.f), Off = (1.f - Al) * -28.f;
 		const bool bOn = Enabled(i), bSel = TitleSel == i && bOn;
 		const float Dim = bOn ? 1.f : 0.38f;
-		if (bSel) Glow(104.f, RowY[i], 38.f, 38.f, Lb, FLinearColor(1.f, 0.82f, 0.45f, 0.55f * Al));
-		Img(RowIco[i], 66.f + Off, RowY[i] - 27.f, 74.f, 54.f, Lb, FLinearColor(1.f, 1.f, 1.f, Al * Dim * (bSel ? 1.f : 0.85f)), BLEND_Translucent);
+		if (bSel) Glow(IcoCx + Off, RowY[i], 38.f, 38.f, Lb, FLinearColor(1.f, 0.82f, 0.45f, 0.55f * Al));
+		Img(RowIco[i], IcoCx - 37.f + Off, RowY[i] - 27.f, 74.f, 54.f, Lb, FLinearColor(1.f, 1.f, 1.f, Al * Dim * (bSel ? 1.f : 0.85f)), BLEND_Translucent);
 		float Tw = 0.f, Thh = 0.f;
 		GetTextSize(RowName[i], Tw, Thh, Ft, TextSc);
 		const FVector2D Pt = P(174.f + Off, RowY[i], Lb);
 		const FLinearColor Col = bSel ? FLinearColor(1.f, 0.93f, 0.76f, Al) : FLinearColor(0.90f, 0.86f, 0.76f, Al * Dim);
-		DrawText(RowName[i], FLinearColor(0.f, 0.f, 0.f, 0.8f * Al), Pt.X + 1.f, Pt.Y - Thh * 0.5f + 1.f, Ft, TextSc);
-		DrawText(RowName[i], Col, Pt.X, Pt.Y - Thh * 0.5f, Ft, TextSc);
+		const float TyC = Pt.Y - Thh * 0.5f + Thh * 0.036f;
+		DrawText(RowName[i], FLinearColor(0.f, 0.f, 0.f, 0.8f * Al), Pt.X + 1.f, TyC + 1.f, Ft, TextSc);
+		DrawText(RowName[i], Col, Pt.X, TyC, Ft, TextSc);
 		if (TitleConfirm == 0 && T > 1.4f && Hover == i && bClick) { TitleSel = i; Act = i; }
 	}
 	if (TitleConfirm == 0 && bEnter && T > 1.4f && Enabled(TitleSel)) Act = TitleSel;
