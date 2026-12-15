@@ -22,6 +22,7 @@
 #include "VelorneCamp.h"
 #include "VelorneBindings.h"
 #include "VelorneEnemy.h"
+#include "Fonts/CompositeFont.h"
 #include "Engine/SceneCapture2D.h"
 #include "Components/SceneCaptureComponent2D.h"
 #include "Engine/TextureRenderTarget2D.h"
@@ -166,15 +167,44 @@ void AVelorneHUD::Round(const FString& PicName, float X, float Y, float D)
 	Tex(TEXT("ui_anneau"), X, Y, D, D);
 }
 
+void AVelorneHUD::Slice(const FString& Name, float X, float Y, float W, float H, float BorderTex, float BorderScr, const FLinearColor& Tint)
+{
+	UTexture2D* T = Icon(Name);
+	if (!T || W <= 0.f || H <= 0.f) return;
+	const float Tw = static_cast<float>(FMath::Max(1, T->GetSizeX())), Th = static_cast<float>(FMath::Max(1, T->GetSizeY()));
+	const float Bs = FMath::Min(BorderScr, FMath::Min(W, H) * 0.5f);
+	const float Bu = BorderTex / Tw, Bv = BorderTex / Th;
+	const float Xs[4] = {X, X + Bs, X + W - Bs, X + W}, Ys[4] = {Y, Y + Bs, Y + H - Bs, Y + H};
+	const float Us[4] = {0.f, Bu, 1.f - Bu, 1.f}, Vs[4] = {0.f, Bv, 1.f - Bv, 1.f};
+	for (int32 j = 0; j < 3; ++j)
+		for (int32 i = 0; i < 3; ++i)
+		{
+			const float Dw = Xs[i + 1] - Xs[i], Dh = Ys[j + 1] - Ys[j];
+			if (Dw <= 0.f || Dh <= 0.f) continue;
+			DrawTexture(T, Xs[i], Ys[j], Dw, Dh, Us[i], Vs[j], Us[i + 1] - Us[i], Vs[j + 1] - Vs[j], Tint, BLEND_Translucent);
+		}
+}
+
+void AVelorneHUD::Cell(float X, float Y, float S, const FLinearColor& Edge, bool bLit)
+{
+	// case ornée (texture ui_case), liseré de rareté ou de sélection par-dessus
+	const bool bEmpty = Edge.A <= 0.f && !bLit;
+	if (Icon(TEXT("ui_case"))) Slice(TEXT("ui_case"), X, Y, S, S, 32.f, FMath::Clamp(S * 0.24f, 10.f, 20.f * Ui), bEmpty ? FLinearColor(0.62f, 0.62f, 0.66f, 0.85f) : FLinearColor::White);
+	else { Fill(X, Y, S, S, FLinearColor(0.12f, 0.125f, 0.155f, 0.95f), FLinearColor(0.03f, 0.03f, 0.045f, 0.95f)); Frame(X, Y, S, S, GoldDim, 1.f); }
+	if (Edge.A > 0.f) Frame(X + S * 0.07f, Y + S * 0.07f, S * 0.86f, S * 0.86f, Edge, bLit ? FMath::Max(2.f, 2.f * Ui) : FMath::Max(1.f, Ui));
+	if (bLit) Tex(TEXT("ui_halo"), X - S * 0.25f, Y - S * 0.25f, S * 1.5f, S * 1.5f, FLinearColor(1.f, 0.85f, 0.5f, 0.55f), false, false, BLEND_Additive);
+}
+
 void AVelorneHUD::Panel(float X, float Y, float W, float H, float Alpha)
 {
 	if (Alpha < 0.f) Alpha = Opacity;
+	if (Icon(TEXT("ui_cadre")))
+	{
+		Slice(TEXT("ui_cadre"), X, Y, W, H, 64.f, FMath::Clamp(FMath::Min(W, H) * 0.25f, 16.f * Ui, 44.f * Ui), FLinearColor(1.f, 1.f, 1.f, FMath::Clamp(Alpha + 0.1f, 0.f, 1.f)));
+		return;
+	}
 	Fill(X, Y, W, H, FLinearColor(0.085f, 0.09f, 0.11f, Alpha), FLinearColor(0.03f, 0.032f, 0.045f, Alpha));
-	Frame(X - 1.f, Y - 1.f, W + 2.f, H + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
 	Frame(X, Y, W, H, GoldDim, FMath::Max(1.f, Ui));
-	const float In = 3.f * Ui;
-	if (W > 40.f * Ui && H > 30.f * Ui) Frame(X + In, Y + In, W - 2.f * In, H - 2.f * In, FLinearColor(HudGold.R, HudGold.G, HudGold.B, 0.18f), 1.f);
-	if (W >= 90.f * Ui && H >= 60.f * Ui) Coins(X, Y, W, H);
 }
 
 void AVelorneHUD::Frame(float X, float Y, float W, float H, const FLinearColor& Color, float Thick)
@@ -185,16 +215,52 @@ void AVelorneHUD::Frame(float X, float Y, float W, float H, const FLinearColor& 
 	DrawRect(Color, X + W - Thick, Y, Thick, H);
 }
 
+UFont* AVelorneHUD::LoadFont(const TCHAR* File, int32 Size)
+{
+	// polices libres (OFL) chargées depuis Interface/Polices au premier usage ; nullptr si absente (repli sur la police d'Unreal)
+	const FString Key = FString::Printf(TEXT("%s@%d"), File, Size);
+	if (UFont** Found = Fonts.Find(Key)) return *Found;
+	UFont* F = nullptr;
+	const FString Path = FPaths::ConvertRelativePathToFull(FPaths::ProjectDir() / TEXT("Interface/Polices") / File);
+	if (FPaths::FileExists(Path))
+	{
+		F = NewObject<UFont>(this);
+		F->FontCacheType = EFontCacheType::Runtime;
+		F->LegacyFontSize = Size;
+		FTypefaceEntry& E = F->CompositeFont.DefaultTypeface.Fonts.AddDefaulted_GetRef();
+		E.Name = TEXT("Regular");
+		PRAGMA_DISABLE_DEPRECATION_WARNINGS
+		E.Font = FFontData(Path, EFontHinting::Default, EFontLoadingPolicy::LazyLoad);
+		PRAGMA_ENABLE_DEPRECATION_WARNINGS
+	}
+	Fonts.Add(Key, F);
+	return F;
+}
+
+UFont* AVelorneHUD::PickFont(bool bMedium)
+{
+	if (UFont* F = bMedium ? LoadFont(TEXT("EBGaramond-SemiBold.ttf"), 13) : LoadFont(TEXT("EBGaramond-Medium.ttf"), 12)) return F;
+	return bMedium ? GEngine->GetMediumFont() : GEngine->GetSmallFont();
+}
+
 float AVelorneHUD::TextW(const FString& S, float Scale, bool bMedium)
 {
 	float Tw = 0.f, Th = 0.f;
-	GetTextSize(S, Tw, Th, bMedium ? GEngine->GetMediumFont() : GEngine->GetSmallFont(), Scale * Tx);
+	GetTextSize(S, Tw, Th, PickFont(bMedium), Scale * Tx);
 	return Tw;
+}
+
+void AVelorneHUD::Logo(const FString& S, float X, float Y, const FLinearColor& Color, float Scale)
+{
+	UFont* F = LoadFont(TEXT("Cinzel-SemiBold.ttf"), 16);
+	if (!F) { Txt(S, X, Y, Color, Scale, true); return; }
+	DrawText(S, FLinearColor(0.f, 0.f, 0.f, 0.85f), X + 1.f, Y + 1.f, F, Scale * Tx);
+	DrawText(S, Color, X, Y, F, Scale * Tx);
 }
 
 void AVelorneHUD::Txt(const FString& S, float X, float Y, const FLinearColor& Color, float Scale, bool bMedium)
 {
-	UFont* F = bMedium ? GEngine->GetMediumFont() : GEngine->GetSmallFont();
+	UFont* F = PickFont(bMedium);
 	DrawText(S, FLinearColor(0.f, 0.f, 0.f, Color.A * 0.85f), X + 1.f, Y + 1.f, F, Scale * Tx);   // ombre : lisible sur tous les fonds
 	DrawText(S, Color, X, Y, F, Scale * Tx);
 }
@@ -209,21 +275,21 @@ void AVelorneHUD::Badge(const FString& Key, float X, float Y, float Size)
 
 void AVelorneHUD::Bar(float X, float Y, float W, float H, float Ratio, const FLinearColor& Color, const FString& Label)
 {
-	Frame(X - 1.f, Y - 1.f, W + 2.f, H + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-	Fill(X, Y, W, H, FLinearColor(0.02f, 0.02f, 0.03f, 0.92f), FLinearColor(0.07f, 0.07f, 0.09f, 0.92f));
 	const float R = FMath::Clamp(Ratio, 0.f, 1.f);
+	const float P = FMath::Clamp(H * 0.16f, 1.f, 3.f * Ui);
+	if (Icon(TEXT("ui_barre_cadre"))) Slice(TEXT("ui_barre_cadre"), X - P, Y - P, W + 2.f * P, H + 2.f * P, 12.f, FMath::Min(8.f * Ui, (H + 2.f * P) * 0.5f));
+	else { Frame(X - 1.f, Y - 1.f, W + 2.f, H + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f); DrawRect(FLinearColor(0.02f, 0.02f, 0.03f, 0.92f), X, Y, W, H); Frame(X, Y, W, H, GoldDim, 1.f); }
 	if (R > 0.f)
 	{
-		const FLinearColor Hi(FMath::Min(1.f, Color.R * 1.35f + 0.12f), FMath::Min(1.f, Color.G * 1.35f + 0.12f), FMath::Min(1.f, Color.B * 1.35f + 0.12f), 1.f);
-		const FLinearColor Lo(Color.R * 0.55f, Color.G * 0.55f, Color.B * 0.55f, 1.f);
-		Fill(X, Y, W * R, H, Hi, Lo);
-		DrawRect(FLinearColor(1.f, 1.f, 1.f, 0.16f), X, Y, W * R, FMath::Max(1.f, H * 0.28f));
+		const FLinearColor Lit(FMath::Min(1.f, Color.R * 1.45f + 0.06f), FMath::Min(1.f, Color.G * 1.45f + 0.06f), FMath::Min(1.f, Color.B * 1.45f + 0.06f), 1.f);
+		if (UTexture2D* G = Icon(TEXT("ui_barre_eclat"))) DrawTexture(G, X, Y, W * R, H, 0.f, 0.f, R, 1.f, Lit, BLEND_Translucent);
+		else Fill(X, Y, W * R, H, Lit, FLinearColor(Color.R * 0.55f, Color.G * 0.55f, Color.B * 0.55f, 1.f));
+		if (R < 1.f) DrawRect(FLinearColor(1.f, 0.95f, 0.8f, 0.55f), X + W * R - 1.f, Y, FMath::Max(1.f, Ui), H);   // tête de barre lumineuse
 	}
-	Frame(X, Y, W, H, GoldDim, 1.f);
 	if (!Label.IsEmpty())
 	{
 		const float Fs = H >= 14.f * Ui ? 0.9f : 0.75f;
-		Txt(Label, X + (W - TextW(Label, Fs)) * 0.5f, Y + (H - 11.f * Tx * Fs) * 0.5f - 1.f, Mist, Fs);
+		Txt(Label, X + (W - TextW(Label, Fs)) * 0.5f, Y + (H - 11.f * Tx * Fs) * 0.5f - 1.f, Ivory, Fs);
 	}
 }
 
@@ -412,9 +478,7 @@ void AVelorneHUD::DrawQuickUse(AVelorneCharacter* H)
 	float X = X0 - 3.f * (S + Gap) - 14.f * Ui;
 	for (const FQ& E : Q)
 	{
-		Fill(X, Y, S, S, FLinearColor(0.11f, 0.115f, 0.14f, 0.92f), FLinearColor(0.03f, 0.03f, 0.045f, 0.92f));
-		Frame(X - 1.f, Y - 1.f, S + 2.f, S + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-		Frame(X, Y, S, S, E.Count > 0 ? HudGold : GoldDim, FMath::Max(1.f, Ui));
+		Cell(X, Y, S, FLinearColor(0.f, 0.f, 0.f, 0.f), false);
 		Tex(E.Icon, X + S * 0.12f, Y + S * 0.10f, S * 0.76f, S * 0.76f, E.Count > 0 ? FLinearColor::White : FLinearColor(0.5f, 0.5f, 0.5f, 0.55f));
 		const FString Cnt = FString::Printf(TEXT("%d"), E.Count);
 		Txt(Cnt, X + S - TextW(Cnt, 0.85f) - 4.f * Ui, Y + S - 15.f * Ui * Tx, E.Count > 0 ? Ivory : GoldDim, 0.85f);
@@ -426,9 +490,8 @@ void AVelorneHUD::DrawQuickUse(AVelorneCharacter* H)
 	{
 		const bool bAct = H->RaceSt.Active(), bCd = H->RaceSt.CdT > 0;
 		const float Rw = S * 1.7f;
-		Fill(X, Y, Rw, S, FLinearColor(0.11f, 0.115f, 0.14f, 0.92f), FLinearColor(0.03f, 0.03f, 0.045f, 0.92f));
-		Frame(X - 1.f, Y - 1.f, Rw + 2.f, S + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-		Frame(X, Y, Rw, S, bAct ? FLinearColor(0.6f, 1.f, 0.7f) : (bCd ? GoldDim : HudGold), FMath::Max(1.f, Ui));
+		Slice(TEXT("ui_case"), X, Y, Rw, S, 32.f, S * 0.24f);
+		if (bAct) Frame(X + 3.f * Ui, Y + 3.f * Ui, Rw - 6.f * Ui, S - 6.f * Ui, FLinearColor(0.6f, 1.f, 0.7f), FMath::Max(1.f, Ui));
 		Txt(UTF8_TO_TCHAR(R->ActiveName.c_str()), X + 5.f * Ui, Y + 5.f * Ui, Mist, 0.65f);
 		Txt(bAct ? FString::Printf(TEXT("actif %.0f s"), H->RaceSt.ActiveT) : (bCd ? FString::Printf(TEXT("%.0f s"), H->RaceSt.CdT) : FString(TEXT("prête"))), X + 5.f * Ui, Y + 24.f * Ui, bAct ? FLinearColor(0.6f, 1.f, 0.7f) : (bCd ? GoldDim : HudGold), 0.85f);
 		Medal(BindLabel(H, "race", 0).Left(4), X + Rw * 0.5f, Y + S + 13.f * Ui, 22.f * Ui);
@@ -485,8 +548,8 @@ void AVelorneHUD::DrawSkillBar(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 		const FString Id = H->MagicSlots.IsValidIndex(i - 1) ? H->MagicSlots[i - 1] : FString::Printf(TEXT("F%d"), i);
 		const float Cd = C->GetCooldown(Id);
 		const bool bSel = H->GetSelectedSlot() == i;
-		Fill(X, Y0, Sz, Sz, FLinearColor(0.12f, 0.125f, 0.16f, 0.92f), FLinearColor(0.03f, 0.03f, 0.05f, 0.92f));
-		Tex(MagicIcon.IsEmpty() ? FString(TEXT("icone_epee")) : MagicIcon, X + 2.f, Y0 + 2.f, Sz - 4.f, Sz - 4.f);   // icône provisoire : celle de la famille de magie active
+		Cell(X, Y0, Sz, FLinearColor(0.f, 0.f, 0.f, 0.f), bSel);
+		Tex(MagicIcon.IsEmpty() ? FString(TEXT("icone_epee")) : MagicIcon, X + Sz * 0.12f, Y0 + Sz * 0.10f, Sz * 0.76f, Sz * 0.76f);   // icône provisoire : celle de la famille de magie active
 		const FString Lbl = Id.Len() > 6 ? Id.Left(6) : Id;
 		Txt(Lbl, X + (Sz - TextW(Lbl, 0.7f)) * 0.5f, Y0 + Sz - 15.f * Ui, Mist, 0.7f);
 		if (Cd > 0.f)
@@ -495,9 +558,7 @@ void AVelorneHUD::DrawSkillBar(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 			const FString Cs = Cd >= 10.f ? FString::Printf(TEXT("%.0f"), Cd) : FString::Printf(TEXT("%.1f"), Cd);
 			Txt(Cs, X + (Sz - TextW(Cs, 1.2f, true)) * 0.5f, Y0 + Sz * 0.3f, FLinearColor(1.f, 0.85f, 0.5f), 1.2f, true);
 		}
-		Frame(X - 1.f, Y0 - 1.f, Sz + 2.f, Sz + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-		Frame(X, Y0, Sz, Sz, bSel ? HudGold : GoldDim, bSel ? FMath::Max(2.f, 2.f * Ui) : FMath::Max(1.f, Ui));
-		if (bSel) Frame(X - 3.f * Ui, Y0 - 3.f * Ui, Sz + 6.f * Ui, Sz + 6.f * Ui, FLinearColor(HudGold.R, HudGold.G, HudGold.B, 0.30f), 1.f);
+		if (bSel) Frame(X + Sz * 0.07f, Y0 + Sz * 0.07f, Sz * 0.86f, Sz * 0.86f, HudGold, FMath::Max(2.f, 2.f * Ui));
 		const FString Key = i == 10 ? FString(TEXT("0")) : FString::Printf(TEXT("%d"), i);
 		Medal(Key, X + Sz * 0.5f, Y0 + Sz + 14.f * Ui, 22.f * Ui, bSel);
 	}
@@ -629,11 +690,14 @@ void AVelorneHUD::DrawDeath(AVelorneCharacter* H)
 bool AVelorneHUD::Button(const FString& Label, float X, float Y, float W, float H, bool bActive)
 {
 	const bool bHover = Mx >= X && Mx <= X + W && My >= Y && My <= Y + H;
-	const FLinearColor Tp = bActive ? FLinearColor(0.27f, 0.20f, 0.08f, 0.98f) : (bHover ? FLinearColor(0.17f, 0.16f, 0.15f, 0.98f) : FLinearColor(0.10f, 0.105f, 0.125f, 0.93f));
-	Fill(X, Y, W, H, Tp, FLinearColor(Tp.R * 0.4f, Tp.G * 0.4f, Tp.B * 0.4f, Tp.A));
-	Frame(X - 1.f, Y - 1.f, W + 2.f, H + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-	Frame(X, Y, W, H, (bActive || bHover) ? HudGold : GoldDim, FMath::Max(1.f, Ui));
-	Txt(Label, X + (W - TextW(Label, 0.95f)) * 0.5f, Y + (H - 14.f * Tx) * 0.5f, bActive ? HudGold : (bHover ? Ivory : Mist), 0.95f);
+	const FString Tn = bActive ? TEXT("ui_bouton_actif") : TEXT("ui_bouton");
+	if (Icon(Tn)) Slice(Tn, X, Y, W, H, 32.f, FMath::Min(10.f * Ui, H * 0.5f), bHover && !bActive ? FLinearColor(1.35f, 1.3f, 1.2f, 1.f) : FLinearColor::White);
+	else
+	{
+		Fill(X, Y, W, H, FLinearColor(0.10f, 0.105f, 0.125f, 0.93f), FLinearColor(0.04f, 0.04f, 0.05f, 0.93f));
+		Frame(X, Y, W, H, (bActive || bHover) ? HudGold : GoldDim, FMath::Max(1.f, Ui));
+	}
+	Txt(Label, X + (W - TextW(Label, 0.95f)) * 0.5f, Y + (H - 14.f * Tx) * 0.5f, bActive ? FLinearColor(1.f, 0.9f, 0.62f) : (bHover ? Ivory : Mist), 0.95f);
 	return bClick && bHover;
 }
 
@@ -710,13 +774,15 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 
 	const float Cw0 = Canvas->ClipX, Ch0 = Canvas->ClipY;
 	const float Tb = 58.f * Ui, Bb = 44.f * Ui;
-	Fill(0.f, 0.f, Cw0, Ch0, FLinearColor(0.045f, 0.05f, 0.068f, 0.97f), FLinearColor(0.012f, 0.014f, 0.02f, 0.98f));
+	if (Screen == EScreen::Sheet) DrawModel(H, 0.f, 0.f, Cw0, Ch0);
+	else if (Icon(TEXT("ui_fond"))) Tex(TEXT("ui_fond"), 0.f, 0.f, Cw0, Ch0, FLinearColor(1.f, 1.f, 1.f, 0.97f));
+	else Fill(0.f, 0.f, Cw0, Ch0, FLinearColor(0.045f, 0.05f, 0.068f, 0.97f), FLinearColor(0.012f, 0.014f, 0.02f, 0.98f));
 	// barre du haut : logo, onglets, accès au menu
-	Fill(0.f, 0.f, Cw0, Tb, FLinearColor(0.08f, 0.085f, 0.105f, 1.f), FLinearColor(0.025f, 0.028f, 0.038f, 1.f));
+	Fill(0.f, 0.f, Cw0, Tb, FLinearColor(0.05f, 0.055f, 0.075f, 0.92f), FLinearColor(0.02f, 0.022f, 0.03f, 0.80f));
 	DrawRect(GoldDim, 0.f, Tb - 1.f, Cw0, 1.f);
 	DrawRect(FLinearColor(HudGold.R, HudGold.G, HudGold.B, 0.22f), 0.f, Tb + 3.f * Ui, Cw0, 1.f);
 	Diamond(34.f * Ui, Tb * 0.5f, 13.f * Ui, HudGold); Diamond(34.f * Ui, Tb * 0.5f, 9.f * Ui, FLinearColor(0.03f, 0.03f, 0.04f, 1.f)); Diamond(34.f * Ui, Tb * 0.5f, 4.f * Ui, HudGold);
-	Txt(TEXT("VÉLORNE"), 60.f * Ui, Tb * 0.5f - 13.f * Tx, HudGold, 2.0f, true);
+	Logo(TEXT("VÉLORNE"), 60.f * Ui, Tb * 0.5f - 14.f * Tx, HudGold, 1.25f);
 	struct FTab { const TCHAR* Name; EScreen S; };
 	static const FTab Tabs[] = {{TEXT("Personnage"), EScreen::Sheet}, {TEXT("Inventaire"), EScreen::Inventory}, {TEXT("Magies"), EScreen::Magic}, {TEXT("Quêtes"), EScreen::Quests},
 		{TEXT("Carte"), EScreen::Map}, {TEXT("Social"), EScreen::Social}, {TEXT("Système"), EScreen::Settings}};
@@ -732,7 +798,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 		const float Tw = TextW(Tabs[i].Name, 1.15f, true);
 		const bool bAct = Screen == Tabs[i].S, bHov = Mx >= Tx0 - 14.f * Ui && Mx <= Tx0 + Tw + 14.f * Ui && My <= Tb;
 		Txt(Tabs[i].Name, Tx0, Tb * 0.5f - 8.f * Tx, bAct ? HudGold : (bHov ? Ivory : FLinearColor(0.68f, 0.70f, 0.74f)), 1.15f, true);
-		if (bAct) { DrawRect(HudGold, Tx0 - 8.f * Ui, Tb - 6.f * Ui, Tw + 16.f * Ui, 2.f * Ui); DrawRect(FLinearColor(HudGold.R, HudGold.G, HudGold.B, 0.18f), Tx0 - 14.f * Ui, Tb - 24.f * Ui, Tw + 28.f * Ui, 18.f * Ui); }
+		if (bAct) { Tex(TEXT("ui_halo"), Tx0 - 20.f * Ui, Tb - 40.f * Ui, Tw + 40.f * Ui, 60.f * Ui, FLinearColor(1.f, 0.8f, 0.45f, 0.45f), false, false, BLEND_Additive); DrawRect(HudGold, Tx0 - 8.f * Ui, Tb - 5.f * Ui, Tw + 16.f * Ui, 2.f * Ui); Diamond(Tx0 + Tw * 0.5f, Tb - 4.f * Ui, 4.f * Ui, HudGold); }
 		if (i + 1 < NTabs) DrawRect(FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.6f), Tx0 + Tw + Gx * 0.5f, Tb * 0.5f - 10.f * Ui, 1.f, 20.f * Ui);
 		if (bClick && bHov && !bForcedCreation && Screen != EScreen::Creation && Screen != EScreen::Craft) Next = Tabs[i].S;
 		Tx0 += Tw + Gx;
@@ -744,7 +810,7 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 		if (bClick && bHov && !bForcedCreation) Next = EScreen::Menu;
 	}
 	// barre du bas : aide contextuelle à gauche, touches à droite
-	Fill(0.f, Ch0 - Bb, Cw0, Bb, FLinearColor(0.03f, 0.032f, 0.044f, 1.f), FLinearColor(0.07f, 0.075f, 0.095f, 1.f));
+	Fill(0.f, Ch0 - Bb, Cw0, Bb, FLinearColor(0.02f, 0.022f, 0.03f, 0.80f), FLinearColor(0.05f, 0.055f, 0.075f, 0.92f));
 	DrawRect(GoldDim, 0.f, Ch0 - Bb, Cw0, 1.f);
 	{
 		struct FHint { FString Key, Label; };
@@ -754,9 +820,11 @@ void AVelorneHUD::DrawScreens(AVelorneCharacter* H, UVelorneCombatSubsystem* C)
 		{
 			const float Lw = TextW(Hints[i].Label, 0.95f);
 			Rx -= Lw; Txt(Hints[i].Label, Rx, Ch0 - Bb * 0.5f - 7.f * Tx, Ivory, 0.95f);
-			const float Md = Hints[i].Key.Len() > 3 ? 70.f * Ui : 26.f * Ui;
-			Rx -= Md + 6.f * Ui; Medal(Hints[i].Key, Rx + Md * 0.5f, Ch0 - Bb * 0.5f, FMath::Min(Md, 26.f * Ui));
-			Rx -= 26.f * Ui;
+			const float Kw = FMath::Max(28.f * Ui, TextW(Hints[i].Key, 0.85f) + 16.f * Ui), Kh = 26.f * Ui;
+			Rx -= Kw + 8.f * Ui;
+			Slice(TEXT("ui_bouton"), Rx, Ch0 - Bb * 0.5f - Kh * 0.5f, Kw, Kh, 32.f, 8.f * Ui);
+			Txt(Hints[i].Key, Rx + (Kw - TextW(Hints[i].Key, 0.85f)) * 0.5f, Ch0 - Bb * 0.5f - 9.f * Tx, HudGold, 0.85f);
+			Rx -= 30.f * Ui;
 		}
 	}
 	ScreenHint.Empty();
@@ -803,10 +871,7 @@ void AVelorneHUD::EquipSlot(AVelorneCharacter* H, int32 I, float X, float Y, flo
 	const velorne::ItemDef* D = In.N > 0 ? velorne::FindItem(In.Id) : nullptr;
 	const bool bHover = Mx >= X && Mx <= X + Sz && My >= Y && My <= Y + Sz;
 	const FLinearColor Rc = D ? HudRarity(D->Rarity) : GoldDim;
-	Fill(X, Y, Sz, Sz, FLinearColor(0.12f, 0.125f, 0.155f, 0.95f), FLinearColor(0.03f, 0.03f, 0.045f, 0.95f));
-	Frame(X - 1.f, Y - 1.f, Sz + 2.f, Sz + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-	Frame(X, Y, Sz, Sz, (bHover || D) ? (D ? Rc : HudGold) : GoldDim, D ? FMath::Max(2.f, 2.f * Ui) : FMath::Max(1.f, Ui));
-	Frame(X + 3.f * Ui, Y + 3.f * Ui, Sz - 6.f * Ui, Sz - 6.f * Ui, FLinearColor(Rc.R, Rc.G, Rc.B, 0.25f), 1.f);
+	Cell(X, Y, Sz, D ? Rc : (bHover ? HudGold : FLinearColor(0.f, 0.f, 0.f, 0.f)), bHover);
 	Tex(HudSlotIcon(I), X + Sz * 0.12f, Y + Sz * 0.12f, Sz * 0.76f, Sz * 0.76f, D ? FLinearColor(0.55f + 0.45f * Rc.R, 0.55f + 0.45f * Rc.G, 0.55f + 0.45f * Rc.B, 1.f) : FLinearColor(0.7f, 0.7f, 0.7f, 0.45f));
 	if (D && In.Lvl > 0) Txt(FString::Printf(TEXT("+%d"), In.Lvl), X + 4.f * Ui, Y + 3.f * Ui, HudGold, 0.7f);
 	if (bHover)
@@ -818,13 +883,14 @@ void AVelorneHUD::EquipSlot(AVelorneCharacter* H, int32 I, float X, float Y, flo
 
 void AVelorneHUD::DrawModel(AVelorneCharacter* H, float X, float Y, float W, float Hh)
 {
+	// fiche personnage : le héros filmé dans son vrai décor, en plein écran (comme la référence), la caméra tourne autour de lui
 	UWorld* Wd = GetWorld();
 	APlayerController* PC = GetOwningPlayerController();
 	if (!Wd || !PC) return;
 	if (!ModelRT)
 	{
 		ModelRT = NewObject<UTextureRenderTarget2D>(this);
-		ModelRT->InitCustomFormat(512, 768, PF_B8G8R8A8, false);
+		ModelRT->InitCustomFormat(1600, 900, PF_B8G8R8A8, false);
 		ModelRT->ClearColor = FLinearColor::Black;
 		ModelRT->UpdateResourceImmediate(true);
 	}
@@ -836,43 +902,43 @@ void AVelorneHUD::DrawModel(AVelorneCharacter* H, float X, float Y, float W, flo
 		{
 			USceneCaptureComponent2D* Cc = ModelCap->GetCaptureComponent2D();
 			Cc->bCaptureEveryFrame = false; Cc->bCaptureOnMovement = false;
-			Cc->PrimitiveRenderMode = ESceneCapturePrimitiveRenderMode::PRM_UseShowOnlyList;
+			Cc->PrimitiveRenderMode = ESceneCapturePrimitiveRenderMode::PRM_RenderScenePrimitives;
 			Cc->CaptureSource = ESceneCaptureSource::SCS_FinalColorLDR;
-			Cc->FOVAngle = 28.f;
+			Cc->FOVAngle = 34.f;
 			Cc->TextureTarget = ModelRT;
 		}
 	}
 	if (!ModelCap) return;
-	// rectangle d'affichage 2:3 centré
-	float Rw = W, Rh = W * 1.5f;
-	if (Rh > Hh) { Rh = Hh; Rw = Hh / 1.5f; }
-	const float Rx = X + (W - Rw) * 0.5f, Ry = Y + (Hh - Rh) * 0.5f;
-	// rotation (glisser, flèches, stick droit) et zoom (molette, stick droit vertical)
 	const float Dt = Wd->GetDeltaSeconds();
-	const bool bOver = Mx >= Rx && Mx <= Rx + Rw && My >= Ry && My <= Ry + Rh;
-	if (bOver && PC->IsInputKeyDown(EKeys::LeftMouseButton)) ModelYaw += (Mx - PrevMx) * 0.5f;
+	const bool bOver = Mx >= X && Mx <= X + W && My >= Y && My <= Y + Hh;
+	if (bOver && PC->IsInputKeyDown(EKeys::LeftMouseButton)) ModelYaw += (Mx - PrevMx) * 0.4f;
 	PrevMx = Mx;
 	if (PC->IsInputKeyDown(EKeys::Left)) ModelYaw -= 100.f * Dt;
 	if (PC->IsInputKeyDown(EKeys::Right)) ModelYaw += 100.f * Dt;
+	if (PC->IsInputKeyDown(EKeys::R)) ModelYaw += 60.f * Dt;
 	ModelYaw += PC->GetInputAnalogKeyState(EKeys::Gamepad_RightX) * 110.f * Dt;
-	ModelZoom = FMath::Clamp(ModelZoom + PC->GetInputAnalogKeyState(EKeys::Gamepad_RightY) * 0.8f * Dt, 0.6f, 2.2f);
-	if (bOver && PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) ModelZoom = FMath::Min(2.2f, ModelZoom + 0.1f);
-	if (bOver && PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) ModelZoom = FMath::Max(0.6f, ModelZoom - 0.1f);
+	ModelZoom = FMath::Clamp(ModelZoom + PC->GetInputAnalogKeyState(EKeys::Gamepad_RightY) * 0.8f * Dt, 0.7f, 1.8f);
+	if (bOver && PC->WasInputKeyJustPressed(EKeys::MouseScrollUp)) ModelZoom = FMath::Min(1.8f, ModelZoom + 0.1f);
+	if (bOver && PC->WasInputKeyJustPressed(EKeys::MouseScrollDown)) ModelZoom = FMath::Max(0.7f, ModelZoom - 0.1f);
 	USceneCaptureComponent2D* Cc = ModelCap->GetCaptureComponent2D();
-	Cc->ShowOnlyActors.Reset();
-	Cc->ShowOnlyActors.Add(H);
-	TArray<AActor*> Att; H->GetAttachedActors(Att);
-	for (AActor* A : Att) Cc->ShowOnlyActors.Add(A);
-	const FVector Ctr = H->GetActorLocation() + FVector(0.f, 0.f, 10.f);
-	const float Dist = 430.f / ModelZoom;
-	const FVector Cam = Ctr + FRotator(0.f, H->GetActorRotation().Yaw + ModelYaw, 0.f).Vector() * Dist;
-	ModelCap->SetActorLocationAndRotation(Cam, (Ctr - Cam).Rotation());
+	const FVector Ctr = H->GetActorLocation() + FVector(0.f, 0.f, 15.f);
+	const FRotator Around(0.f, H->GetActorRotation().Yaw + 180.f + ModelYaw, 0.f);   // de face par défaut
+	const float Dist = 520.f / ModelZoom;
+	const FVector Back = -Around.Vector();
+	const FVector Cam = Ctr - Back * 0.f + Around.Vector() * Dist + FVector(0.f, 0.f, 40.f);
+	// le héros est cadré un peu à gauche du centre (44 % de la largeur, comme la référence)
+	const FVector Right = FRotationMatrix((Ctr - Cam).Rotation()).GetUnitAxis(EAxis::Y);
+	const FVector Look = Ctr + Right * (Dist * 0.035f);
+	ModelCap->SetActorLocationAndRotation(Cam, (Look - Cam).Rotation());
 	Cc->CaptureScene();
-	// halo derrière le personnage, puis l'image (fond noir : ajout de lumière seulement)
-	Fill(Rx, Ry, Rw, Rh, FLinearColor(0.10f, 0.11f, 0.15f, 0.9f), FLinearColor(0.02f, 0.02f, 0.03f, 0.9f));
-	DrawTexture(ModelRT, Rx, Ry, Rw, Rh, 0.f, 0.f, 1.f, 1.f, FLinearColor::White, BLEND_Additive);
-	Frame(Rx, Ry, Rw, Rh, FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.5f), 1.f);
-	ScreenHint = TEXT("Glisser ou flèches gauche/droite : tourner   ·   molette : zoom   ·   le corps est provisoire (modèles Blender à venir)");
+	// recadrage par coordonnées de texture (le Canvas ne découpe pas) : l'image couvre exactement la boîte, centrée sur le héros
+	const float Ar = 16.f / 9.f, Ab = W / FMath::Max(1.f, Hh);
+	float Uw = 1.f, Vh = 1.f;
+	if (Ab < Ar) Uw = Ab / Ar; else Vh = Ar / Ab;
+	const float U0 = FMath::Clamp(0.44f - Uw * 0.5f, 0.f, 1.f - Uw), V0 = (1.f - Vh) * 0.5f;
+	DrawTexture(ModelRT, X, Y, W, Hh, U0, V0, Uw, Vh, FLinearColor::White, BLEND_Opaque);
+	// assombrissement des bords pour la lisibilité des panneaux (fiche plein écran)
+	if (Screen == EScreen::Sheet && Icon(TEXT("ui_vignette"))) Tex(TEXT("ui_vignette"), X, Y, W, Hh);
 }
 
 void AVelorneHUD::Wrap(const FString& S, float Wd, float Scale, TArray<FString>& Out)
@@ -961,102 +1027,128 @@ void AVelorneHUD::ScreenSheet(AVelorneCharacter* H, float X, float Y, float W)
 	UVelorneCombatSubsystem* C = GetWorld()->GetSubsystem<UVelorneCombatSubsystem>();
 	FString Tip;
 	// identité : bannière, nom, niveau, expérience, race
-	Tex(TEXT("ui_embleme"), X + 6.f * Ui, Y + 2.f * Ui, 62.f * Ui, 78.f * Ui);
-	Txt(H->HeroName, X + 86.f * Ui, Y, Ivory, 2.0f, true);
-	Txt(FString::Printf(TEXT("Niveau %d"), P.Level), X + 86.f * Ui, Y + 34.f * Ui, Ivory, 1.1f);
+	Tex(TEXT("ui_embleme"), X + 4.f * Ui, Y + 4.f * Ui, 104.f * Ui, 130.f * Ui);
+	const float Ix = X + 130.f * Ui;
+	Txt(H->HeroName, Ix, Y + 6.f * Ui, Ivory, 2.1f, true);
+	Txt(FString::Printf(TEXT("Niveau %d"), P.Level), Ix, Y + 50.f * Ui, Ivory, 1.35f);
 	const double Need = static_cast<double>(velorne::Progression::XpToNext(P.Level));
-	Bar(X + 86.f * Ui, Y + 60.f * Ui, 240.f * Ui, 8.f * Ui, Need > 0.0 ? static_cast<float>(static_cast<double>(P.XpInLevel) / Need) : 1.f, HudGold, FString());
-	Txt(FString::Printf(TEXT("EXP : %s / %s"), *HudThousands(P.XpInLevel), *HudThousands(static_cast<int64>(Need))), X + 86.f * Ui, Y + 72.f * Ui, GoldDim, 0.8f);
-	if (const velorne::RaceDef* Rd = velorne::FindRace(H->RaceSt.Id)) Txt(FString::Printf(TEXT("Race : %s"), *HudU(Rd->Name)), X + 6.f * Ui, Y + 96.f * Ui, Mist, 0.95f);
-	// emplacements d'équipement : les dix catégories réelles du jeu, deux colonnes comme sur la référence
-	const float Sl = FMath::Min(Hh * 0.095f, W * 0.052f), Gp = Sl * 0.18f;
-	const float Ya = Y + Hh * 0.27f;
-	for (int32 i = 0; i < 5; ++i) EquipSlot(H, i, X + W * 0.03f, Ya + i * (Sl + Gp), Sl, Tip);
-	for (int32 i = 0; i < 5; ++i) EquipSlot(H, 5 + i, X + W * 0.19f, Ya + i * (Sl + Gp), Sl, Tip);
-	// personnage au centre
-	DrawModel(H, X + W * 0.29f, Y, W * 0.38f, Hh * 0.93f);
-	// colonne de droite : ressources
-	const float Rx = X + W * 0.69f, Rw = W * 0.31f;
-	Panel(Rx, Y, Rw, Hh * 0.20f, 0.85f);
+	Bar(Ix, Y + 84.f * Ui, 300.f * Ui, 9.f * Ui, Need > 0.0 ? static_cast<float>(static_cast<double>(P.XpInLevel) / Need) : 1.f, HudGold, FString());
+	const FString Ex = FString::Printf(TEXT("EXP : %s / %s"), *HudThousands(P.XpInLevel), *HudThousands(static_cast<int64>(Need)));
+	Txt(Ex, Ix + (300.f * Ui - TextW(Ex, 1.0f)) * 0.5f, Y + 100.f * Ui, Mist, 1.0f);
+	DrawRect(FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.5f), Ix, Y + 128.f * Ui, 300.f * Ui, 1.f);
+	Diamond(Ix + 150.f * Ui, Y + 128.f * Ui, 3.f * Ui, HudGold);
+	if (const velorne::RaceDef* Rd = velorne::FindRace(H->RaceSt.Id))
 	{
-		const float Ry = Y + Hh * 0.02f, Rh = Hh * 0.056f;
-		const float Bx = Rx + 52.f * Ui, Bw = Rw - 70.f * Ui;
-		Tex(TEXT("res_pv"), Rx + 14.f * Ui, Ry, 30.f * Ui, 30.f * Ui);
-		Bar(Bx, Ry + 4.f * Ui, Bw, 20.f * Ui, static_cast<float>(S.Health.Value / FMath::Max(1.0, S.Health.Max)), FLinearColor(0.80f, 0.10f, 0.10f), FString::Printf(TEXT("%s / %s"), *HudThousands(static_cast<int64>(S.Health.Value)), *HudThousands(static_cast<int64>(S.Health.Max))));
-		Tex(TEXT("res_pm"), Rx + 14.f * Ui, Ry + Rh, 30.f * Ui, 30.f * Ui);
-		if (C) Bar(Bx, Ry + Rh + 4.f * Ui, Bw, 20.f * Ui, C->GetMana() / FMath::Max(1.f, C->GetMaxMana()), FLinearColor(0.14f, 0.55f, 0.97f), FString::Printf(TEXT("%s / %s"), *HudThousands(static_cast<int64>(C->GetMana())), *HudThousands(static_cast<int64>(C->GetMaxMana()))));
-		Tex(TEXT("res_end"), Rx + 14.f * Ui, Ry + 2.f * Rh, 30.f * Ui, 30.f * Ui);
-		Bar(Bx, Ry + 2.f * Rh + 4.f * Ui, Bw, 20.f * Ui, static_cast<float>(S.Stamina.Value / FMath::Max(1.0, S.Stamina.Max)), FLinearColor(0.88f, 0.68f, 0.16f), FString::Printf(TEXT("%.0f / %.0f"), S.Stamina.Value, S.Stamina.Max));
+		Tex(TEXT("icone_perso"), Ix, Y + 140.f * Ui, 20.f * Ui, 20.f * Ui);
+		Txt(FString::Printf(TEXT("Race : %s"), *HudU(Rd->Name)), Ix + 28.f * Ui, Y + 140.f * Ui, Ivory, 1.05f);
+	}
+	// emplacements d'équipement : deux colonnes de part et d'autre du héros (dix catégories réelles du jeu)
+	const float Sl = FMath::Min(Hh * 0.094f, 88.f * Ui), Gp = 7.f * Ui;
+	const float Ya = Y + Hh * 0.36f;
+	for (int32 i = 0; i < 5; ++i) EquipSlot(H, i, X + 0.012f * W + 36.f * Ui, Ya + i * (Sl + Gp), Sl, Tip);
+	for (int32 i = 0; i < 5; ++i) EquipSlot(H, 5 + i, X + 0.235f * W, Ya + i * (Sl + Gp), Sl, Tip);
+	if (!Tip.IsEmpty())
+	{
+		TArray<FString> Parts; Tip.ParseIntoArray(Parts, TEXT("  ·  "), true);
+		const float Tw2 = 340.f * Ui, Tx2 = X + 0.012f * W + 36.f * Ui + Sl + 14.f * Ui, Ty2 = Ya;
+		Panel(Tx2, Ty2, Tw2, 40.f * Ui + Parts.Num() * 20.f * Ui, 0.95f);
+		float Yy = Ty2 + 16.f * Ui;
+		for (int32 i = 0; i < Parts.Num(); ++i) { Txt(Parts[i], Tx2 + 18.f * Ui, Yy, i == 0 ? HudGold : Mist, i == 0 ? 1.1f : 0.95f, i == 0); Yy += (i == 0 ? 26.f : 20.f) * Ui; }
+	}
+	// aide de rotation (bas gauche, comme la référence)
+	Medal(TEXT("R"), X + 52.f * Ui, Y + Hh - 14.f * Ui, 26.f * Ui);
+	Txt(TEXT("Faire tourner"), X + 72.f * Ui, Y + Hh - 23.f * Ui, Ivory, 1.0f);
+	Txt(TEXT("Molette : zoom"), X + 220.f * Ui, Y + Hh - 23.f * Ui, Ivory, 1.0f);
+	// colonne de droite : ressources (libellé, barre fine, valeur à droite)
+	const float Rx = X + W * 0.665f, Rw = W - (Rx - X);
+	{
+		struct FRes { const TCHAR* Icon; const TCHAR* Name; float Ratio; FLinearColor Col; FString Val; };
+		const FRes Rs[3] = {
+			{TEXT("res_pv"), TEXT("PV"), static_cast<float>(S.Health.Value / FMath::Max(1.0, S.Health.Max)), FLinearColor(0.80f, 0.10f, 0.10f), FString::Printf(TEXT("%s / %s"), *HudThousands(static_cast<int64>(S.Health.Value)), *HudThousands(static_cast<int64>(S.Health.Max)))},
+			{TEXT("res_pm"), TEXT("PM"), C ? C->GetMana() / FMath::Max(1.f, C->GetMaxMana()) : 0.f, FLinearColor(0.14f, 0.50f, 0.97f), C ? FString::Printf(TEXT("%s / %s"), *HudThousands(static_cast<int64>(C->GetMana())), *HudThousands(static_cast<int64>(C->GetMaxMana()))) : FString(TEXT("—"))},
+			{TEXT("res_end"), TEXT("Endurance"), static_cast<float>(S.Stamina.Value / FMath::Max(1.0, S.Stamina.Max)), FLinearColor(0.90f, 0.66f, 0.12f), FString::Printf(TEXT("%.0f / %.0f"), S.Stamina.Value, S.Stamina.Max)}};
+		for (int32 k = 0; k < 3; ++k)
+		{
+			const float Ry = Y + 8.f * Ui + k * 52.f * Ui, Bx = Rx + W * 0.04f + 44.f * Ui;
+			Tex(Rs[k].Icon, Rx + W * 0.04f, Ry + 6.f * Ui, 34.f * Ui, 34.f * Ui);
+			Txt(Rs[k].Name, Bx, Ry, Mist, 0.9f);
+			const float Vw = TextW(Rs[k].Val, 1.15f);
+			const float Bw = Rw - (Bx - Rx) - Vw - 30.f * Ui;
+			Bar(Bx, Ry + 22.f * Ui, Bw, 9.f * Ui, Rs[k].Ratio, Rs[k].Col, FString());
+			Txt(Rs[k].Val, X + W - Vw - 8.f * Ui, Ry + 12.f * Ui, Ivory, 1.15f);
+		}
 	}
 	// attributs
-	const float Ay = Y + Hh * 0.23f, Ah = Hh * 0.36f;
-	Panel(Rx, Ay, Rw, Ah, 0.85f);
-	Txt(TEXT("Attributs"), Rx + 18.f * Ui, Ay + 10.f * Ui, Ivory, 1.2f, true);
+	const float Ay = Y + Hh * 0.215f, Ah = Hh * 0.355f;
+	Panel(Rx, Ay, Rw, Ah, 0.82f);
+	Txt(TEXT("Attributs"), Rx + 26.f * Ui, Ay + 18.f * Ui, Ivory, 1.45f, true);
 	{
-		const FString Pr = FString::Printf(TEXT("Points restants : %d"), P.AttrPoints);
-		Txt(Pr, Rx + Rw - TextW(Pr, 0.95f) - 52.f * Ui, Ay + 14.f * Ui, P.AttrPoints > 0 ? HudGold : Mist, 0.95f);
-		Diamond(Rx + Rw - 30.f * Ui, Ay + 22.f * Ui, 12.f * Ui, P.AttrPoints > 0 ? HudGold : GoldDim);
-		Diamond(Rx + Rw - 30.f * Ui, Ay + 22.f * Ui, 9.f * Ui, FLinearColor(0.04f, 0.04f, 0.05f, 1.f));
-		Txt(TEXT("+"), Rx + Rw - 30.f * Ui - TextW(TEXT("+"), 1.f) * 0.5f, Ay + 22.f * Ui - 7.f * Tx, P.AttrPoints > 0 ? HudGold : GoldDim, 1.f);
+		const FString Pr = FString::Printf(TEXT("Points restants :  %d"), P.AttrPoints);
+		Txt(Pr, Rx + Rw - TextW(Pr, 1.1f) - 66.f * Ui, Ay + 22.f * Ui, P.AttrPoints > 0 ? Ivory : Mist, 1.1f);
+		const float Dx = Rx + Rw - 38.f * Ui, Dy = Ay + 32.f * Ui;
+		Diamond(Dx, Dy, 15.f * Ui, P.AttrPoints > 0 ? HudGold : GoldDim); Diamond(Dx, Dy, 12.f * Ui, FLinearColor(0.04f, 0.04f, 0.05f, 1.f));
+		Txt(TEXT("+"), Dx - TextW(TEXT("+"), 1.3f, true) * 0.5f, Dy - 10.f * Tx, P.AttrPoints > 0 ? HudGold : GoldDim, 1.3f, true);
 	}
 	static const TCHAR* ANames[5] = {TEXT("Force"), TEXT("Magie"), TEXT("Intelligence"), TEXT("Vitalité"), TEXT("Agilité")};
 	static const TCHAR* AIcons[5] = {TEXT("attr_force"), TEXT("attr_magie"), TEXT("attr_intelligence"), TEXT("attr_vitalite"), TEXT("attr_agilite")};
-	const float RowH = (Ah - 54.f * Ui) / 5.f;
+	const float RowH = (Ah - 76.f * Ui) / 5.f;
 	for (int32 A = 0; A < 5; ++A)
 	{
-		const float Ry = Ay + 48.f * Ui + A * RowH;
-		DrawRect(FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.25f), Rx + 14.f * Ui, Ry + RowH - 1.f, Rw - 28.f * Ui, 1.f);
-		const float Is = FMath::Min(RowH - 6.f * Ui, 34.f * Ui);
-		Tex(AIcons[A], Rx + 18.f * Ui, Ry + (RowH - Is) * 0.5f, Is, Is);
-		Txt(ANames[A], Rx + 64.f * Ui, Ry + (RowH - 14.f * Tx) * 0.5f, Ivory, 1.1f);
+		const float Ry = Ay + 64.f * Ui + A * RowH;
+		if (A < 4) DrawRect(FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.25f), Rx + 26.f * Ui, Ry + RowH - 1.f, Rw - 52.f * Ui, 1.f);
+		const float Is = FMath::Min(RowH - 8.f * Ui, 32.f * Ui);
+		Tex(AIcons[A], Rx + 30.f * Ui, Ry + (RowH - Is) * 0.5f, Is, Is);
+		Txt(ANames[A], Rx + 78.f * Ui, Ry + (RowH - 17.f * Tx) * 0.5f, Ivory, 1.25f);
 		const FString V = FString::Printf(TEXT("%d"), P.Value(static_cast<velorne::Attr>(A)));
-		Txt(V, Rx + Rw - 86.f * Ui - TextW(V, 1.15f, true), Ry + (RowH - 14.f * Tx) * 0.5f, Ivory, 1.15f, true);
-		const float Bs = FMath::Min(RowH - 10.f * Ui, 28.f * Ui), Bx = Rx + Rw - Bs - 18.f * Ui, By = Ry + (RowH - Bs) * 0.5f;
+		Txt(V, Rx + Rw - 82.f * Ui - TextW(V, 1.3f), Ry + (RowH - 17.f * Tx) * 0.5f, Ivory, 1.3f);
+		const float Bs = FMath::Min(RowH - 12.f * Ui, 26.f * Ui), Bx = Rx + Rw - Bs - 30.f * Ui, By = Ry + (RowH - Bs) * 0.5f;
 		const bool bCan = P.AttrPoints > 0 && P.Invested[A] < velorne::Progression::MaxInvest;
 		const bool bHov = bCan && Mx >= Bx && Mx <= Bx + Bs && My >= By && My <= By + Bs;
-		Fill(Bx, By, Bs, Bs, bHov ? FLinearColor(0.28f, 0.21f, 0.08f, 1.f) : FLinearColor(0.10f, 0.105f, 0.125f, 1.f), FLinearColor(0.04f, 0.04f, 0.05f, 1.f));
-		Frame(Bx, By, Bs, Bs, bCan ? HudGold : GoldDim, FMath::Max(1.f, Ui));
-		Txt(TEXT("+"), Bx + (Bs - TextW(TEXT("+"), 1.2f, true)) * 0.5f, By + (Bs - 14.f * Tx) * 0.5f, bCan ? HudGold : GoldDim, 1.2f, true);
+		Fill(Bx, By, Bs, Bs, bHov ? FLinearColor(0.30f, 0.22f, 0.08f, 1.f) : FLinearColor(0.08f, 0.08f, 0.10f, 0.9f), FLinearColor(0.03f, 0.03f, 0.04f, 0.9f));
+		Frame(Bx, By, Bs, Bs, bCan ? Ivory : GoldDim, FMath::Max(1.f, Ui));
+		Txt(TEXT("+"), Bx + (Bs - TextW(TEXT("+"), 1.2f)) * 0.5f, By + (Bs - 16.f * Tx) * 0.5f, bCan ? Ivory : GoldDim, 1.2f);
 		if (bCan && bClick && bHov) H->InvestAttribute(A);
-		if (Mx >= Rx + 14.f * Ui && Mx <= Rx + Rw && My >= Ry && My < Ry + RowH) Tip = FString::Printf(TEXT("%s : %d point(s) investi(s) sur %d"), ANames[A], P.Invested[A], velorne::Progression::MaxInvest);
 	}
-	// statistiques secondaires (réelles, calculées par la progression et l'équipement porté)
+	// statistiques secondaires (réelles)
 	const velorne::Bonus Bn = H->Pack.Total();
-	const float By2 = Y + Hh * 0.62f, Bh2 = Hh * 0.34f, Sw = Rw * 0.58f;
-	Panel(Rx, By2, Sw, Bh2, 0.85f);
-	float Sy = By2 + 10.f * Ui;
-	Txt(TEXT("Statistiques secondaires"), Rx + 14.f * Ui, Sy, Ivory, 1.05f, true); Sy += 28.f * Ui;
+	const float By2 = Ay + Ah + 12.f * Ui, Bh2 = Y + Hh - 44.f * Ui - By2, Sw = Rw * 0.54f;
+	Panel(Rx - 12.f * Ui, By2, Sw, Bh2, 0.82f);
+	float Sy = By2 + 18.f * Ui;
+	const float Sx = Rx + 8.f * Ui, Sr = Rx - 12.f * Ui + Sw - 26.f * Ui;
+	Txt(TEXT("Statistiques secondaires"), Sx, Sy, Ivory, 1.2f, true); Sy += 36.f * Ui;
+	const float Lh = FMath::Min(26.f * Ui, (By2 + Bh2 - 16.f * Ui - Sy) / 9.f);
 	auto Line = [&](const TCHAR* Icon, const FString& Lab, const FString& Val)
 	{
-		if (Icon) Tex(Icon, Rx + 12.f * Ui, Sy - 2.f * Ui, 18.f * Ui, 18.f * Ui);
-		Txt(Lab, Rx + 36.f * Ui, Sy, Mist, 0.85f);
-		Txt(Val, Rx + Sw - 14.f * Ui - TextW(Val, 0.85f), Sy, Ivory, 0.85f);
-		Sy += 21.f * Ui;
+		Tex(Icon ? Icon : TEXT("ui_puce"), Sx, Sy - 1.f * Ui, 20.f * Ui, 20.f * Ui);
+		Txt(Lab, Sx + 30.f * Ui, Sy, Mist, 1.0f);
+		Txt(Val, Sr - TextW(Val, 1.0f), Sy, Ivory, 1.0f);
+		Sy += Lh;
 	};
 	Line(TEXT("stat_defphys"), TEXT("Défense physique"), FString::Printf(TEXT("%.0f"), Bn.Def));
 	Line(TEXT("stat_defmag"), TEXT("Défense magique"), FString::Printf(TEXT("%.0f"), Bn.Mdef));
-	Line(nullptr, TEXT("Dégâts physiques"), FString::Printf(TEXT("+%.1f %%"), P.PhysBonus() * 100.0));
-	Line(nullptr, TEXT("Puissance magique"), FString::Printf(TEXT("+%.1f %%"), P.MagBonus() * 100.0));
-	Line(nullptr, TEXT("Vitesse"), FString::Printf(TEXT("+%.1f %%"), P.SpeedBonus() * 100.0));
-	Line(nullptr, TEXT("Coût d'esquive"), FString::Printf(TEXT("−%.1f %%"), P.DodgeCostReduction() * 100.0));
-	Line(nullptr, TEXT("Parade"), FString::Printf(TEXT("+%.1f %%"), P.ParryBonus() * 100.0));
-	Line(nullptr, TEXT("Lévitation maximale"), FString::Printf(TEXT("%.0f"), P.MaxLevitation()));
-	Line(nullptr, TEXT("XP totale reçue"), HudThousands(P.TotalXp));
+	Line(TEXT("attr_force"), TEXT("Dégâts physiques"), FString::Printf(TEXT("+%.1f %%"), P.PhysBonus() * 100.0));
+	Line(TEXT("attr_magie"), TEXT("Puissance magique"), FString::Printf(TEXT("+%.1f %%"), P.MagBonus() * 100.0));
+	Line(TEXT("attr_agilite"), TEXT("Vitesse"), FString::Printf(TEXT("+%.1f %%"), P.SpeedBonus() * 100.0));
+	Line(TEXT("res_end"), TEXT("Coût d'esquive"), FString::Printf(TEXT("−%.1f %%"), P.DodgeCostReduction() * 100.0));
+	Line(TEXT("slot_bouclier"), TEXT("Parade"), FString::Printf(TEXT("+%.1f %%"), P.ParryBonus() * 100.0));
+	Line(TEXT("icone_vent"), TEXT("Lévitation maximale"), FString::Printf(TEXT("%.0f"), P.MaxLevitation()));
+	Line(TEXT("attr_intelligence"), TEXT("XP totale reçue"), HudThousands(P.TotalXp));
 	// compétences
-	const float Cx2 = Rx + Sw + 12.f * Ui, Cw2 = Rw - Sw - 12.f * Ui;
-	Panel(Cx2, By2, Cw2, Bh2 * 0.44f, 0.85f);
-	Txt(TEXT("Compétences"), Cx2 + 12.f * Ui, By2 + 10.f * Ui, Ivory, 1.0f, true);
-	Txt(FString::Printf(TEXT("Points : %d"), P.SkillPoints), Cx2 + 12.f * Ui, By2 + 36.f * Ui, Mist, 0.85f);
-	if (Button(TEXT("Voir les magies  >"), Cx2 + 10.f * Ui, By2 + Bh2 * 0.44f - 44.f * Ui, Cw2 - 20.f * Ui, 32.f * Ui)) Screen = EScreen::Magic;
+	const float Cx2 = Rx - 12.f * Ui + Sw + 12.f * Ui, Cw2 = X + W - Cx2;
+	const float Kh = Bh2 * 0.56f;
+	Panel(Cx2, By2, Cw2, Kh, 0.82f);
+	Tex(TEXT("icone_epee"), Cx2 + 20.f * Ui, By2 + 16.f * Ui, 26.f * Ui, 26.f * Ui);
+	Txt(TEXT("Compétences"), Cx2 + 54.f * Ui, By2 + 18.f * Ui, Ivory, 1.15f, true);
+	const FString Pd = FString::Printf(TEXT("Points disponibles : %d"), P.SkillPoints);
+	Txt(Pd, Cx2 + (Cw2 - TextW(Pd, 1.05f)) * 0.5f, By2 + 64.f * Ui, Ivory, 1.05f);
+	if (Button(TEXT("Voir les magies   ›"), Cx2 + 22.f * Ui, By2 + Kh - 62.f * Ui, Cw2 - 44.f * Ui, 40.f * Ui)) Screen = EScreen::Magic;
 	// équipement : bonus réels portés
-	const float Ey = By2 + Bh2 * 0.44f + 10.f * Ui, Eh = Bh2 * 0.56f - 10.f * Ui;
-	Panel(Cx2, Ey, Cw2, Eh, 0.85f);
-	Txt(TEXT("Équipement"), Cx2 + 12.f * Ui, Ey + 8.f * Ui, Ivory, 1.0f, true);
-	Txt(FString::Printf(TEXT("+%.0f PV   +%.0f mana"), Bn.Hp, Bn.Mp), Cx2 + 12.f * Ui, Ey + 34.f * Ui, Mist, 0.85f);
-	Txt(FString::Printf(TEXT("+%.1f %% dégâts"), Bn.PhysPct), Cx2 + 12.f * Ui, Ey + 54.f * Ui, Mist, 0.85f);
-	if (!Tip.IsEmpty()) { InvTip = Tip; }
-	if (!InvTip.IsEmpty()) Txt(InvTip, X + W * 0.03f, Y + Hh * 0.27f - 28.f * Ui, FLinearColor(1.f, 0.95f, 0.65f), 0.85f);
-	if (Tip.IsEmpty()) InvTip.Empty();
+	const float Ey = By2 + Kh + 10.f * Ui, Eh = Bh2 - Kh - 10.f * Ui;
+	Panel(Cx2, Ey, Cw2, Eh, 0.82f);
+	Tex(TEXT("slot_arme"), Cx2 + 20.f * Ui, Ey + 14.f * Ui, 26.f * Ui, 26.f * Ui);
+	Txt(TEXT("Équipement"), Cx2 + 54.f * Ui, Ey + 16.f * Ui, Ivory, 1.15f, true);
+	Txt(FString::Printf(TEXT("+%.0f PV  ·  +%.0f PM  ·  +%.1f %% dégâts"), Bn.Hp, Bn.Mp, Bn.PhysPct), Cx2 + 22.f * Ui, Ey + 52.f * Ui, Ivory, 0.95f);
+	ScreenHint.Empty();
 }
 
 void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem* C, float X, float Y, float W)
@@ -1066,7 +1158,8 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 	const float Hh = ContentH;
 	Txt(TEXT("Inventaire"), X, Y, HudGold, 1.6f, true);
 	const FString Gold = FString::Printf(TEXT("Or : %s"), *HudThousands(H->GetHeroState().Gold));
-	Txt(Gold, X + W * 0.64f - TextW(Gold, 1.1f), Y + 6.f * Ui, HudGold, 1.1f);
+	const float GridR = X + FMath::Min(W * 0.64f, 7.f * 86.f * Ui + 36.f * Ui);
+	Txt(Gold, GridR - TextW(Gold, 1.1f), Y + 6.f * Ui, HudGold, 1.1f);
 	// filtres
 	static const TCHAR* Filters[4] = {TEXT("Tout"), TEXT("Équipement"), TEXT("Consommables"), TEXT("Autres")};
 	float Fx = X;
@@ -1094,8 +1187,8 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 	}
 	const int32 Cols = 7;
 	const float Gp = 6.f * Ui, GridW = W * 0.64f, Gy = Fy + 42.f * Ui;
-	const float Cell = (GridW - (Cols - 1) * Gp) / Cols;
-	const int32 RowsVis = FMath::Max(1, static_cast<int32>((Y + Hh - 8.f * Ui - Gy) / (Cell + Gp)));
+	const float CellSz = FMath::Min((GridW - (Cols - 1) * Gp) / Cols, 86.f * Ui);
+	const int32 RowsVis = FMath::Max(1, static_cast<int32>((Y + Hh - 8.f * Ui - Gy) / (CellSz + Gp)));
 	const int32 RowsTot = (Idx.Num() + Cols - 1) / Cols;
 	const bool bOverGrid = Mx >= X && Mx <= X + GridW && My >= Gy;
 	if (PC && bOverGrid)
@@ -1137,28 +1230,26 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 			const int32 K = (InvScroll + r) * Cols + c;
 			if (!Idx.IsValidIndex(K)) break;
 			const int32 I = Idx[K];
-			const float Bx = X + c * (Cell + Gp), By = Gy + r * (Cell + Gp);
+			const float Bx = X + c * (CellSz + Gp), By = Gy + r * (CellSz + Gp);
 			const velorne::Inst& St = P.Bag[static_cast<size_t>(I)];
 			const velorne::ItemDef* D = St.N > 0 ? velorne::FindItem(St.Id) : nullptr;
-			const bool bHover = Mx >= Bx && Mx <= Bx + Cell && My >= By && My <= By + Cell;
+			const bool bHover = Mx >= Bx && Mx <= Bx + CellSz && My >= By && My <= By + CellSz;
 			const bool bSel = InvSel == I;
 			const FLinearColor Rc = D ? HudRarity(D->Rarity) : GoldDim;
-			Fill(Bx, By, Cell, Cell, FLinearColor(0.12f, 0.125f, 0.155f, 0.95f), FLinearColor(0.035f, 0.035f, 0.05f, 0.95f));
-			Frame(Bx - 1.f, By - 1.f, Cell + 2.f, Cell + 2.f, FLinearColor(0.f, 0.f, 0.f, 0.9f), 1.f);
-			Frame(Bx, By, Cell, Cell, D ? Rc : FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.55f), D ? FMath::Max(1.f, Ui) : 1.f);
+			Cell(Bx, By, CellSz, D ? Rc : FLinearColor(0.f, 0.f, 0.f, 0.f), bSel);
 			if (D)
 			{
-				Tex(HudItemIcon(D), Bx + Cell * 0.14f, By + Cell * 0.10f, Cell * 0.72f, Cell * 0.72f, FLinearColor(0.55f + 0.45f * Rc.R, 0.55f + 0.45f * Rc.G, 0.55f + 0.45f * Rc.B, 1.f));
-				if (St.N > 1) { const FString Cn = FString::Printf(TEXT("%d"), St.N); Txt(Cn, Bx + Cell - TextW(Cn, 0.85f) - 5.f * Ui, By + Cell - 17.f * Ui, Ivory, 0.85f); }
+				Tex(HudItemIcon(D), Bx + CellSz * 0.14f, By + CellSz * 0.10f, CellSz * 0.72f, CellSz * 0.72f, FLinearColor(0.55f + 0.45f * Rc.R, 0.55f + 0.45f * Rc.G, 0.55f + 0.45f * Rc.B, 1.f));
+				if (St.N > 1) { const FString Cn = FString::Printf(TEXT("%d"), St.N); Txt(Cn, Bx + CellSz - TextW(Cn, 0.85f) - 5.f * Ui, By + CellSz - 17.f * Ui, Ivory, 0.85f); }
 				else if (St.Lvl > 0) Txt(FString::Printf(TEXT("+%d"), St.Lvl), Bx + 5.f * Ui, By + 4.f * Ui, HudGold, 0.8f);
 			}
-			if (bSel) Frame(Bx - 3.f * Ui, By - 3.f * Ui, Cell + 6.f * Ui, Cell + 6.f * Ui, HudGold, FMath::Max(2.f, 2.f * Ui));
-			else if (bHover) Frame(Bx, By, Cell, Cell, Ivory, FMath::Max(1.f, Ui));
+			if (bSel) Frame(Bx + CellSz * 0.04f, By + CellSz * 0.04f, CellSz * 0.92f, CellSz * 0.92f, HudGold, FMath::Max(2.f, 2.f * Ui));
+			else if (bHover) Frame(Bx + CellSz * 0.07f, By + CellSz * 0.07f, CellSz * 0.86f, CellSz * 0.86f, Ivory, FMath::Max(1.f, Ui));
 			if (bHover && bClick && PC && PC->WasInputKeyJustPressed(EKeys::LeftMouseButton)) InvSel = I;
 		}
 	if (RowsTot > RowsVis)
 	{
-		const float Th = RowsVis * (Cell + Gp), Sx = X + GridW + 8.f * Ui;
+		const float Th = RowsVis * (CellSz + Gp), Sx = X + Cols * (CellSz + Gp) + 2.f * Ui;
 		DrawRect(FLinearColor(0.f, 0.f, 0.f, 0.5f), Sx, Gy, 4.f * Ui, Th);
 		DrawRect(GoldDim, Sx, Gy + Th * (static_cast<float>(InvScroll) / RowsTot), 4.f * Ui, Th * (static_cast<float>(RowsVis) / RowsTot));
 	}
@@ -1166,9 +1257,20 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 	// colonne de droite : emplacements portés, puis détails
 	const float Rx = X + W * 0.68f, Rw = W * 0.32f;
 	FString Tip;
-	const float Es = FMath::Min(Rw / 5.f - 8.f * Ui, 54.f * Ui);
-	for (int32 i = 0; i < velorne::SlotCount; ++i) EquipSlot(H, i, Rx + (i % 5) * (Es + 8.f * Ui), Y + (i / 5) * (Es + 8.f * Ui), Es, Tip);
-	const float Dy = Y + 2.f * (Es + 8.f * Ui) + 4.f * Ui, Dh = Hh - (Dy - Y) - 4.f * Ui;
+	// centre : le héros (vraie image du jeu) entre ses deux colonnes d'équipement, comme la référence
+	const float Mx0 = GridR + 30.f * Ui, Mx1 = Rx - 24.f * Ui;
+	const float Es = FMath::Min(66.f * Ui, (Hh - 40.f * Ui) / 5.f - 10.f * Ui), Eg = 10.f * Ui;
+	const float Ey0 = Y + (Hh - (5.f * Es + 4.f * Eg)) * 0.5f;
+	if (Mx1 - Mx0 > 2.f * Es + 120.f * Ui)
+	{
+		const float Px0 = Mx0 + Es + 14.f * Ui, Pw = Mx1 - Es - 14.f * Ui - Px0;
+		DrawModel(H, Px0, Y + 4.f * Ui, Pw, Hh - 8.f * Ui);
+		Frame(Px0, Y + 4.f * Ui, Pw, Hh - 8.f * Ui, FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.6f), 1.f);
+		for (int32 i = 0; i < 5; ++i) EquipSlot(H, i, Mx0, Ey0 + i * (Es + Eg), Es, Tip);
+		for (int32 i = 0; i < 5; ++i) EquipSlot(H, 5 + i, Mx1 - Es, Ey0 + i * (Es + Eg), Es, Tip);
+	}
+	else for (int32 i = 0; i < velorne::SlotCount; ++i) EquipSlot(H, i, Mx0 + (i % 5) * (Es + 8.f * Ui), Y + (i / 5) * (Es + 8.f * Ui), Es, Tip);
+	const float Dy = Y, Dh = Hh - 4.f * Ui;
 	Panel(Rx, Dy, Rw, Dh, 0.88f);
 	const velorne::Inst* Sel = (InvSel >= 0 && P.Bag[static_cast<size_t>(InvSel)].N > 0) ? &P.Bag[static_cast<size_t>(InvSel)] : nullptr;
 	const velorne::ItemDef* SD = Sel ? velorne::FindItem(Sel->Id) : nullptr;
@@ -1182,16 +1284,16 @@ void AVelorneHUD::ScreenInventory(AVelorneCharacter* H, UVelorneCombatSubsystem*
 		const FLinearColor Nc = (Tip.IsEmpty() && SD) ? HudRarity(SD->Rarity) : Ivory;
 		if (Tip.IsEmpty() && SD) Tex(HudItemIcon(SD), Rx + 14.f * Ui, Ty, 52.f * Ui, 52.f * Ui, Nc);
 		const float Nx = Rx + 14.f * Ui + ((Tip.IsEmpty() && SD) ? 62.f * Ui : 0.f);
-		if (Parts.Num() > 0) Txt(Parts[0], Nx, Ty, Nc, 1.2f, true);
-		if (Parts.Num() > 1) Txt(Parts[1], Nx, Ty + 28.f * Ui, Mist, 0.95f);
+		if (Parts.Num() > 0) Txt(Parts[0], Nx, Ty, Nc, 1.4f, true);
+		if (Parts.Num() > 1) Txt(Parts[1], Nx, Ty + 32.f * Ui, Mist, 1.05f);
 		Ty += ((Tip.IsEmpty() && SD) ? 68.f : 56.f) * Ui;
 		DrawRect(FLinearColor(GoldDim.R, GoldDim.G, GoldDim.B, 0.6f), Rx + 14.f * Ui, Ty - 6.f * Ui, Tw, 1.f);
-		for (int32 i = 2; i < Parts.Num(); ++i) { Txt(Parts[i], Rx + 14.f * Ui, Ty, Mist, 0.9f); Ty += 20.f * Ui; }
+		for (int32 i = 2; i < Parts.Num(); ++i) { Diamond(Rx + 20.f * Ui, Ty + 11.f * Ui, 3.f * Ui, HudGold); Txt(Parts[i], Rx + 32.f * Ui, Ty, Ivory, 1.05f); Ty += 26.f * Ui; }
 		if (Tip.IsEmpty() && SD && !SD->Desc.empty())
 		{
 			Ty += 6.f * Ui;
-			TArray<FString> Ls; Wrap(HudU(SD->Desc), Tw, 0.85f, Ls);
-			for (const FString& L : Ls) { if (Ty > Dy + Dh - 80.f * Ui) break; Txt(L, Rx + 14.f * Ui, Ty, FLinearColor(0.72f, 0.74f, 0.80f), 0.85f); Ty += 17.f * Ui; }
+			TArray<FString> Ls; Wrap(HudU(SD->Desc), Tw, 0.95f, Ls);
+			for (const FString& L : Ls) { if (Ty > Dy + Dh - 80.f * Ui) break; Txt(L, Rx + 14.f * Ui, Ty, FLinearColor(0.72f, 0.74f, 0.80f), 0.95f); Ty += 22.f * Ui; }
 		}
 		if (Tip.IsEmpty() && SD)
 		{
@@ -1220,8 +1322,7 @@ void AVelorneHUD::ScreenMagic(AVelorneCharacter* H, UVelorneCombatSubsystem* C, 
 	Txt(TEXT("Magie portée"), X + 14.f * Ui, Ly + 12.f * Ui, Ivory, 1.05f, true);
 	if (bHas)
 	{
-		Fill(X + 10.f * Ui, Ly + 44.f * Ui, Lw - 20.f * Ui, 58.f * Ui, FLinearColor(0.25f, 0.19f, 0.07f, 0.95f), FLinearColor(0.10f, 0.08f, 0.04f, 0.95f));
-		Frame(X + 10.f * Ui, Ly + 44.f * Ui, Lw - 20.f * Ui, 58.f * Ui, HudGold, FMath::Max(1.f, Ui));
+		Slice(TEXT("ui_bouton_actif"), X + 14.f * Ui, Ly + 50.f * Ui, Lw - 28.f * Ui, 62.f * Ui, 32.f, 10.f * Ui);
 		Tex(Ic, X + 16.f * Ui, Ly + 50.f * Ui, 46.f * Ui, 46.f * Ui);
 		Txt(Fam, X + 70.f * Ui, Ly + 52.f * Ui, HudGold, 1.0f);
 		Txt(FString::Printf(TEXT("Palier %d"), H->MagicTier), X + 70.f * Ui, Ly + 74.f * Ui, Mist, 0.85f);
@@ -1232,6 +1333,7 @@ void AVelorneHUD::ScreenMagic(AVelorneCharacter* H, UVelorneCombatSubsystem* C, 
 	Panel(Cx, Ly, Cw, Hh - 52.f * Ui, 0.7f);
 	{
 		const float Sz = FMath::Min(Cw * 0.62f, (Hh - 52.f * Ui) * 0.5f);
+		if (bHas) Tex(TEXT("ui_halo"), Cx + Cw * 0.5f - Sz, Ly + (Hh - 52.f * Ui) * 0.40f - Sz, Sz * 2.f, Sz * 2.f, FLinearColor(1.f, 0.55f, 0.2f, 0.6f), false, false, BLEND_Additive);
 		Disc(Cx + Cw * 0.5f, Ly + (Hh - 52.f * Ui) * 0.40f, Sz * 0.62f, FLinearColor(0.02f, 0.025f, 0.04f, 1.f));
 		Tex(Ic, Cx + (Cw - Sz) * 0.5f, Ly + (Hh - 52.f * Ui) * 0.40f - Sz * 0.5f, Sz, Sz, bHas ? FLinearColor::White : FLinearColor(0.5f, 0.5f, 0.5f, 0.5f));
 		const FString T = bHas ? Fam : FString(TEXT("Aucune magie"));
@@ -1259,8 +1361,7 @@ void AVelorneHUD::ScreenMagic(AVelorneCharacter* H, UVelorneCombatSubsystem* C, 
 		const float Cd = C ? C->GetCooldown(Id) : 0.f;
 		const float Bx = Dx + 14.f * Ui + ((i - 1) % 5) * (Ss + 6.f * Ui), By = Sy + ((i - 1) / 5) * (Ss * 0.62f + 6.f * Ui);
 		const bool bSel = H->GetSelectedSlot() == i;
-		Fill(Bx, By, Ss, Ss * 0.62f, FLinearColor(0.12f, 0.125f, 0.155f, 0.95f), FLinearColor(0.035f, 0.035f, 0.05f, 0.95f));
-		Frame(Bx, By, Ss, Ss * 0.62f, bSel ? HudGold : GoldDim, FMath::Max(1.f, Ui));
+		Slice(bSel ? TEXT("ui_bouton_actif") : TEXT("ui_bouton"), Bx, By, Ss, Ss * 0.62f, 32.f, 8.f * Ui);
 		Txt(FString::Printf(TEXT("%d  %s"), i % 10, *Id.Left(5)), Bx + 4.f * Ui, By + 3.f * Ui, bSel ? HudGold : Mist, 0.7f);
 		Txt(Cd > 0.f ? FString::Printf(TEXT("%.1f s"), Cd) : FString(TEXT("prête")), Bx + 4.f * Ui, By + Ss * 0.62f - 15.f * Ui, Cd > 0.f ? FLinearColor(1.f, 0.85f, 0.5f) : GoldDim, 0.7f);
 	}
@@ -1325,8 +1426,7 @@ void AVelorneHUD::ScreenQuests(AVelorneCharacter* H, float X, float Y, float W)
 		const float By = Ly + 8.f * Ui + (k - First) * (Rh + 4.f * Ui);
 		const bool bSel = k == QuestSel;
 		const bool bHov = Mx >= Lx + 8.f * Ui && Mx <= Lx + Lw - 8.f * Ui && My >= By && My <= By + Rh;
-		Fill(Lx + 8.f * Ui, By, Lw - 16.f * Ui, Rh, bSel ? FLinearColor(0.25f, 0.19f, 0.07f, 0.95f) : FLinearColor(0.10f, 0.105f, 0.13f, 0.9f), FLinearColor(0.04f, 0.04f, 0.05f, 0.9f));
-		Frame(Lx + 8.f * Ui, By, Lw - 16.f * Ui, Rh, (bSel || bHov) ? HudGold : GoldDim, FMath::Max(1.f, Ui));
+		Slice(bSel ? TEXT("ui_bouton_actif") : TEXT("ui_bouton"), Lx + 12.f * Ui, By, Lw - 24.f * Ui, Rh, 32.f, 10.f * Ui, bHov && !bSel ? FLinearColor(1.3f, 1.25f, 1.15f, 1.f) : FLinearColor::White);
 		Diamond(Lx + 24.f * Ui, By + Rh * 0.5f, 6.f * Ui, Q.bDone ? FLinearColor(0.45f, 0.85f, 0.45f) : (Q.bMain ? HudGold : Mist));
 		Txt(Q.Title.Left(34), Lx + 40.f * Ui, By + 7.f * Ui, bSel ? HudGold : Ivory, 0.95f);
 		Txt(Q.Level > 0 ? FString::Printf(TEXT("Niveau %d"), Q.Level) : FString(), Lx + 40.f * Ui, By + 28.f * Ui, GoldDim, 0.8f);

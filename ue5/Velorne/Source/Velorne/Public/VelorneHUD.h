@@ -51,6 +51,12 @@ private:
 	void Diamond(float Cx, float Cy, float R, const FLinearColor& Col);
 	void Medal(const FString& Key, float Cx, float Cy, float D, bool bSel = false);
 	void Round(const FString& PicName, float X, float Y, float D);
+	void Slice(const FString& Name, float X, float Y, float W, float H, float BorderTex, float BorderScr, const FLinearColor& Tint = FLinearColor::White);
+	void Cell(float X, float Y, float S, const FLinearColor& Edge, bool bLit);
+	class UFont* LoadFont(const TCHAR* File, int32 Size);
+	class UFont* PickFont(bool bMedium);
+	void Logo(const FString& S, float X, float Y, const FLinearColor& Color, float Scale = 1.f);
+	UPROPERTY() TMap<FString, class UFont*> Fonts;
 	void Wrap(const FString& S, float Wd, float Scale, TArray<FString>& Out);
 	void EquipSlot(class AVelorneCharacter* H, int32 I, float X, float Y, float Sz, FString& Tip);
 	void DrawModel(class AVelorneCharacter* H, float X, float Y, float W, float Hh);
